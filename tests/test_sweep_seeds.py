@@ -57,7 +57,7 @@ def test_a_page_that_raises_is_recorded_not_raised(monkeypatch):
 
 
 def test_a_failed_page_fails_the_run(monkeypatch, capsys):
-    monkeypatch.setitem(sweep_seeds.PROBES, "sheet", lambda name, seed: "broken")
+    monkeypatch.setitem(sweep_seeds.PROBES, "sheet", lambda name, seed: ("broken", {}))
     argv = ["sheet", "--only", "linear_balance", "--last", "2", "--workers", "1"]
     assert sweep_seeds.main(argv) == 1
     out = capsys.readouterr().out
@@ -82,3 +82,41 @@ def test_every_seed_of_every_sheet_builds(name):
         if (r := probe(Page("sheet", name, seed))).err
     ]
     assert failed == []
+
+
+# ── --pins: the pin check in the same pass ───────────────────────────────────
+
+
+def test_a_swept_paper_pins_the_same_as_the_pin_check():
+    """The sweep builds a paper once and hashes what it rendered; that must be the
+    hash pin_outputs gets building it on its own."""
+    from worksheets import pin_outputs as po
+
+    r = probe(Page("paper", "2025_mj_p1", 5))
+    assert r.err == ""
+    assert r.pins == po.paper_hashes("2025_mj_p1", 5)
+
+
+def test_the_sweep_checks_pins_and_its_check_can_be_accepted(tmp_path, monkeypatch):
+    from worksheets import pin_outputs as po
+
+    monkeypatch.setattr(po, "PIN_DIR", tmp_path / "pins")
+    monkeypatch.setattr(po, "FOUND_DIR", tmp_path / "found")
+    sheet = po.docs(["sheet"])[0]
+    run = ["sheet", "--only", sheet.name, "--last", "2", "--workers", "1", "--pins"]
+    assert sweep_seeds.main(run) == 1  # never pinned: moved
+    assert po.read_pins(sheet) is None  # the sweep writes no pins
+    assert po.main(["accept"]) == 0
+    assert po.read_pins(sheet) == po.generate([sheet], range(1, 3), workers=1)[sheet]
+    assert sweep_seeds.main(run) == 0  # nothing moved now
+
+
+def test_failed_pages_leave_the_pins_unchecked(tmp_path, monkeypatch, capsys):
+    from worksheets import pin_outputs as po
+
+    monkeypatch.setattr(po, "FOUND_DIR", tmp_path / "found")
+    monkeypatch.setitem(sweep_seeds.PROBES, "sheet", lambda name, seed: ("broken", {}))
+    run = ["sheet", "--only", "linear_balance", "--last", "2", "--workers", "1"]
+    assert sweep_seeds.main([*run, "--pins"]) == 1
+    assert "pins: not checked" in capsys.readouterr().out
+    assert not (tmp_path / "found").exists()  # nothing for accept to take

@@ -358,7 +358,19 @@ def paper(
         if parts:
             raise HTTPException(422, "a redo set names its seed")
         return _pin(f"/paper/{pid}")
-    rendered = _build_paper(pid, spec, seed)
+    return paper_page(pid, spec, seed, _build_paper(pid, spec, seed), memo, parts)
+
+
+def paper_page(
+    pid: str,
+    spec: PaperSpec,
+    seed: int,
+    rendered: list[RenderedSlot],
+    memo: str = "1",
+    parts: str | None = None,
+) -> Response:
+    """The /paper page for a paper already built at *seed* (the seed sweep builds it
+    once, to pin and to render)."""
     sub = None
     if parts:
         # The same document at this seed, only fewer of its parts: a report or a

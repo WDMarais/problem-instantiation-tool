@@ -96,12 +96,13 @@ Check a feature against these before building it.
   what to edit and let the user do it.
 - Deploys, and anything outward-facing (pushes, posts, fetches that publish), wait
   for the user's go-ahead. Before deploying a change to a served generator, run
-  `uv run python -m worksheets.sweep_seeds paper sheet` (about 2½ hours as of 2026-11-27) on its
-  own.
+  `uv run python -m worksheets.sweep_seeds paper sheet --pins` on its own: the seed
+  sweep and the pin check in one pass (about 1½ hours, projected 2026-12-16).
 - Draft papers (`DRAFT_PAPERS`) are not served, so they can change freely; a served
   paper's seeds are links people hold, so changing what a seed draws is a decision.
   `tests/pins/` holds a hash of every served link (document, seed, question);
-  `uv run python -m worksheets.pin_outputs check` (about 65 minutes) names what a
-  change moved, and `pin_outputs accept` then writes what that check found (no second
-  run; refused if the code changed since) once that is the change meant.
+  the sweep's `--pins` (or `uv run python -m worksheets.pin_outputs check` alone)
+  names what a change moved, and `pin_outputs accept` then writes what that check
+  found (no second run; refused if the code changed since) once that is the change
+  meant.
   The suite checks seeds 1–3 against them.

@@ -202,10 +202,9 @@ Lint and format with [ruff](https://docs.astral.sh/ruff/) (`E`/`F`/`I`, line len
 88). The pre-commit hook runs both on staged files; `finish.py` runs them in the right
 order.
 
-Before deploying a change to a served generator, run the seed sweep
-(`tools/dev/heavy.sh uv run python -m worksheets.sweep_seeds paper sheet`, about 2½
-hours) and the pin check (`tools/dev/heavy.sh uv run python -m worksheets.pin_outputs
-check`, about an hour), one at a time. See `AGENTS.md` for when each is needed.
+Before deploying a change to a served generator, run the seed sweep with the pin
+check in the same pass (`tools/dev/heavy.sh uv run python -m worksheets.sweep_seeds
+paper sheet --pins`, about 1½ hours). See `AGENTS.md` for when it is needed.
 
 ## Docs
 

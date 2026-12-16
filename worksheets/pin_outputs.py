@@ -24,9 +24,10 @@ ran on; ``accept`` writes those pins without regenerating anything, and refuses
 (``StaleCheckError``) if the code has changed since. So a check that names the
 moves meant is accepted in seconds, not with a second run.
 
-About 65 minutes for everything at 4 workers (eight papers); not part of the test
-suite (which checks a few seeds against the pins). The exit status of ``check`` is 1
-if anything moved and was not accepted.
+About two hours for everything on its own (ten papers, 4 workers, 2026-12-15);
+before a deploy, run it inside the seed sweep instead (``sweep_seeds --pins``). Not
+part of the test suite (which checks a few seeds against the pins). The exit status
+of ``check`` is 1 if anything moved and was not accepted.
 """
 
 from __future__ import annotations
@@ -81,10 +82,17 @@ def _h(text: str) -> str:
 def paper_hashes(name: str, seed: int) -> dict[str, str]:
     """{question: hash} for a served paper at *seed*; a question is a top-level
     number ("4" holds 4's stem and 4.1–4.9)."""
-    from worksheets.paper import PAPERS, build_paper, question_of
+    from worksheets.paper import PAPERS, build_paper
+
+    return hash_paper(build_paper(PAPERS[name], seed=seed))
+
+
+def hash_paper(rendered) -> dict[str, str]:
+    """{question: hash} for a paper already built (a list of RenderedSlot)."""
+    from worksheets.paper import question_of
 
     parts: dict[str, list[str]] = {}
-    for rs in build_paper(PAPERS[name], seed=seed):
+    for rs in rendered:
         q = question_of(rs.slot.number)
         parts.setdefault(q, []).append(
             repr(
@@ -109,7 +117,12 @@ def sheet_hashes(name: str, seed: int) -> dict[str, str]:
     dataclass repr names every field."""
     from demo.app import _make_sheet
 
-    return {"sheet": _h(repr(_make_sheet(name)(seed=seed)))}
+    return hash_sheet(_make_sheet(name)(seed=seed))
+
+
+def hash_sheet(data) -> dict[str, str]:
+    """{"sheet": hash} for a sheet's data already built."""
+    return {"sheet": _h(repr(data))}
 
 
 HASHERS = {"paper": paper_hashes, "sheet": sheet_hashes}
@@ -330,6 +343,11 @@ def generate(todo: list[Doc], seeds: range, workers: int) -> dict[Doc, Pins]:
     if workers > 1:
         pool.close()
         pool.join()
+    return gather(found)
+
+
+def gather(found: dict[Doc, dict[int, dict[str, str]]]) -> dict[Doc, Pins]:
+    """{document: {seed: {question: hash}}} as one Pins per document."""
     out = {}
     for doc, by_seed in found.items():
         questions = tuple(next(iter(by_seed.values())))
@@ -347,6 +365,22 @@ def merge(old: Pins | None, now: Pins) -> Pins:
     if old is None or old.questions != now.questions:
         return now
     return Pins(now.questions, {**old.seeds, **now.seeds})
+
+
+def review(
+    todo: Iterable[Doc], found: dict[Doc, Pins], checked: int, accept: bool = False
+) -> tuple[list[str], bool]:
+    """Each document's report against its pins, and whether anything moved; with
+    *accept*, a document that moved has its pins rewritten."""
+    lines, moved = [], False
+    for doc in todo:
+        old = read_pins(doc)
+        m = compare(doc, old, found[doc])
+        lines += report(m, checked)
+        moved |= m.any
+        if accept and m.any:
+            write_pins(doc, merge(old, found[doc]))
+    return lines, moved
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -389,14 +423,7 @@ def main(argv: list[str] | None = None) -> int:
         tree = tree_state()  # before: a file edited mid-run must not be trusted
         found = generate(todo, seeds, args.workers)
         save_check(found, seeds, tree)
-    lines, moved = [], False
-    for doc in todo:
-        old = read_pins(doc)
-        m = compare(doc, old, found[doc])
-        lines += report(m, len(seeds))
-        moved |= m.any
-        if args.accept and m.any:
-            write_pins(doc, merge(old, found[doc]))
+    lines, moved = review(todo, found, len(seeds), accept=args.accept)
     secs = time.perf_counter() - t
     print(
         f"{len(todo)} documents × {len(seeds)} seeds in {secs:.0f}s: "
