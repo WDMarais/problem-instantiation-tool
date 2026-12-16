@@ -1008,11 +1008,48 @@ class VerifierChain:
         ]
 
 
+# A tolerance read from the params is widened by this relative hair, so an answer
+# typed exactly on the edge of the band (32.7 for 33 ± 0.3) is not lost to binary
+# rounding in the float comparison.
+_TOLERANCE_HAIR = 1e-9
+
+
+def _resolve_tolerance(spec: dict, params: dict) -> dict:
+    """``spec`` with a ``tolerance_key`` turned into its ``tolerance``: the band a
+    numeric answer may fall in when it depends on the draw (a map's scale: a
+    millimetre of measuring error is more kilometres at 1 cm to 5 km than at 1 cm
+    to 2 km). A spec without one comes back as it is."""
+    if "tolerance_key" not in spec:
+        return spec
+    key = spec["tolerance_key"]
+    kind = spec.get("kind", "symbolic_equality")
+    if kind != "numeric_equality":
+        raise CanonicalResolutionError(
+            kind, list(params), "only a numeric_equality step takes a tolerance_key"
+        )
+    if "tolerance" in spec:
+        raise CanonicalResolutionError(
+            kind, list(params), "give a tolerance or a tolerance_key, not both"
+        )
+    if key not in params:
+        raise CanonicalResolutionError(
+            kind,
+            list(params),
+            f"verifier names tolerance_key '{key}', but the generator produced no "
+            "such param",
+        )
+    tolerance = float(params[key])
+    return {k: v for k, v in spec.items() if k != "tolerance_key"} | {
+        "tolerance": tolerance * (1 + _TOLERANCE_HAIR)
+    }
+
+
 def build_verifier_chain(
     verifier_spec: dict | list[dict],
     params: dict,
 ) -> VerifierChain:
     specs = verifier_spec if isinstance(verifier_spec, list) else [verifier_spec]
+    specs = [_resolve_tolerance(spec, params) for spec in specs]
     canonicals = _compute_canonicals(specs, params)
     step_specs = [_StepSpec(spec, can) for spec, can in zip(specs, canonicals)]
     return VerifierChain(step_specs)
