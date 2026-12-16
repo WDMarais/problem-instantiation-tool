@@ -4923,58 +4923,18 @@ _C0580_P4 = PaperSpec(
             "simplify an algebraic fraction",
             problem_id="algebraic_fraction_simplify",
         ),
+        # 22 — triangle_vectors_collinear, built for it (2026-12-16): the two
+        # ratios drawn; (a)(i) and (a)(ii) graded on the vector (a correct final
+        # answer implies the M1), (b)'s "show that" marked by hand (M1 A1).
         PaperSlot(
-            "22(a)(i)",
-            2,
-            "vectors: a part of a side",
-            static=StaticContent(
-                instruction=(
-                    "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and "
-                    "$\\overrightarrow{OB} = \\mathbf{b}$. $M$ is the midpoint of "
-                    "$OB$, and $N$ is on $AB$ with $BN : NA = 2 : 1$. Find "
-                    "$\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and "
-                    "$\\mathbf{b}$, in its simplest form."
-                ),
-                memo_steps=(
-                    r"\overrightarrow{AB} = \mathbf{b} - \mathbf{a}",
-                    r"\overrightarrow{AN} = \tfrac{1}{3}(\mathbf{b} - \mathbf{a})",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "22(a)(ii)",
-            2,
-            "vectors: a route through the triangle",
-            static=StaticContent(
-                instruction=(
-                    "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and "
-                    "$\\mathbf{b}$, in its simplest form."
-                ),
-                memo_steps=(
-                    r"\overrightarrow{MN} = \overrightarrow{MB} + \overrightarrow{BN}"
-                    r" = \tfrac{1}{2}\mathbf{b}"
-                    r" + \tfrac{2}{3}(\mathbf{a} - \mathbf{b})",
-                    r"= \tfrac{2}{3}\mathbf{a} - \tfrac{1}{6}\mathbf{b}",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "22(b)",
-            2,
-            "vectors: show a point lies on a line",
-            static=StaticContent(
-                instruction=(
-                    "$MN$ is extended to the point $Q$, where "
-                    "$\\overrightarrow{MQ} = 2\\mathbf{a} - \\tfrac{1}{2}\\mathbf{b}$. "
-                    "Show that $Q$ lies on $OA$ extended."
-                ),
-                memo_steps=(
-                    r"\overrightarrow{OQ} = \overrightarrow{OM} + \overrightarrow{MQ}"
-                    r" = \tfrac{1}{2}\mathbf{b} + 2\mathbf{a} - \tfrac{1}{2}\mathbf{b}",
-                    r"\overrightarrow{OQ} = 2\mathbf{a}, \text{ a multiple of }"
-                    r" \overrightarrow{OA}, \text{ so } Q \text{ is on } OA"
-                    r"\text{ extended}",
-                ),
+            "22",
+            6,
+            "vectors in a triangle: a part of a side, a route, a point on a line",
+            problem_id="triangle_vectors_collinear",
+            parts=(
+                PartPick("side", 2, "(a)(i)"),
+                PartPick("route", 2, "(a)(ii)"),
+                PartPick("show", 2, "(b)"),
             ),
         ),
         # 23 — bounds_greatest_speed, built for it (2026-12-16): the distance to
