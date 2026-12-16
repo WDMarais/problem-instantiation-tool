@@ -20,6 +20,11 @@ from content.problems.counting_arrangements import (
     counting_together,
 )
 from content.problems.digit_count_exactly_one import digit_count_exactly_one
+from content.problems.fraction_tree_complete import (
+    CONTEXTS as FRACTION_TREE_CONTEXTS,
+)
+from content.problems.fraction_tree_complete import fraction_tree_complete
+from content.problems.fraction_tree_complete import model as fraction_tree_model
 from content.problems.game_expected_payout import game_expected_payout
 from content.problems.independent_events import (
     independent_decide,
@@ -1565,3 +1570,97 @@ VENN_TWO_SET_COUNTS_PARTS = (
 )
 
 
+@registers(fraction_tree_complete)
+def template_fraction_tree_complete(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 specimen P4 7: three
+    fractions for a two-stage day, and the tree with the first event's branch and
+    the second's after it filled in (see
+    ``content/problems/fraction_tree_complete.py``)."""
+    p = params
+    c = FRACTION_TREE_CONTEXTS[p["context"]]
+    return ProblemCard(
+        instruction=(
+            f"On any day, the probability that {c['first']} is ${_ft(p['p'])}$. "
+            f"{c['if_yes']}, the probability that {c['second']} is "
+            f"${_ft(p['q1'])}$. {c['if_no']}, the probability that {c['second']} "
+            f"is ${_ft(p['q2'])}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=_fraction_tree(p, given_only=True),
+        subparts=compose_parts(
+            bind_conv(FRACTION_TREE_COMPLETE_PARTS, conv),
+            fraction_tree_complete,
+            {**p, **fraction_tree_model(p).results()},
+            detail,
+        ),
+    )
+
+
+def _ft(r) -> str:
+    """A probability as a small LaTeX fraction (no $ delimiters)."""
+    r = sympy.Rational(r)
+    return str(r.p) if r.q == 1 else rf"\tfrac{{{r.p}}}{{{r.q}}}"
+
+
+_TREE_BLANK = "______"
+
+
+def _fraction_tree(p: dict, *, given_only: bool = False) -> str:
+    """The tree with every branch's fraction, or (``given_only``) only the first
+    event's branch and the second's after it, the other four left blank to fill."""
+    shown = ("p", "q1") if given_only else _TREE_BRANCHES
+    probs = {
+        k: (f"{p[k].p}/{p[k].q}" if k in shown else _TREE_BLANK) for k in _TREE_BRANCHES
+    }
+    return _tree_svg(FRACTION_TREE_CONTEXTS[p["context"]]["labels"], probs)
+
+
+def _fraction_tree_complete_expected(p: dict, *, conv: Conventions) -> PartText:
+    c = FRACTION_TREE_CONTEXTS[p["context"]]
+    return PartText(
+        f"In a period of {p['n']} days, on how many days would you expect "
+        f"{c['expect']}?",
+        [rf"{p['n']} \times {_ft(p['p'])} = {p['expected']}"],
+    )
+
+
+def _fraction_tree_complete_tree(p: dict, *, conv: Conventions) -> PartText:
+    a, a_not, b, b_not = FRACTION_TREE_CONTEXTS[p["context"]]["labels"]
+    f = {k: _ft(p[k]) for k in _TREE_BRANCHES}
+    return PartText(
+        "Complete the tree diagram.",
+        [
+            rf"\text{{{a_not}: }} 1 - {f['p']} = {f['p_not']}",
+            rf"\text{{after {a}, {b_not}: }} 1 - {f['q1']} = {f['q1_not']}",
+            rf"\text{{after {a_not}, {b}: }} {f['q2']}"
+            r"\quad\text{(given)}",
+            rf"\text{{after {a_not}, {b_not}: }} 1 - {f['q2']} = {f['q2_not']}",
+            r"\text{M1 for two or three of the four right}",
+        ],
+        memo_svg=_fraction_tree(p),
+    )
+
+
+def _fraction_tree_complete_total(p: dict, *, conv: Conventions) -> PartText:
+    c = FRACTION_TREE_CONTEXTS[p["context"]]
+    a, a_not, b, _ = c["labels"]
+    f = {k: _ft(p[k]) for k in (*_TREE_BRANCHES, "via_first", "via_other", "answer")}
+    return PartText(
+        f"Find the probability that, on any day, {c['second']}.",
+        [
+            rf"P(\text{{{b}}}) = P(\text{{{a}, {b}}}) + P(\text{{{a_not}, {b}}})",
+            rf"= {f['p']} \times {f['q1']} + {f['p_not']} \times {f['q2']}"
+            r"\quad\text{(M1 for one product)}",
+            rf"= {f['via_first']} + {f['via_other']} = {f['answer']}",
+        ],
+    )
+
+
+FRACTION_TREE_COMPLETE_PARTS = (
+    PartSpec("expected", _fraction_tree_complete_expected, default_marks=1),
+    PartSpec("tree", _fraction_tree_complete_tree, default_marks=2),
+    PartSpec("total", _fraction_tree_complete_total, default_marks=3),
+)
