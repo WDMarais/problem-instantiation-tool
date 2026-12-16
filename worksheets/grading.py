@@ -82,6 +82,8 @@ _GLYPHS = str.maketrans(
 _BARE_ROOT = re.compile(r"√\s*(\d+(?:[.,]\d+)?|[A-Za-z])")
 _DEGREES = re.compile(r"\s*(?:°|º|\^\\circ|\\circ|degrees?)")
 _DECIMAL_COMMA = re.compile(r"(?<=\d),(?=\d)")
+# "099°": a bearing's three figures, whose leading zeros Python will not parse
+_LEADING_ZEROS = re.compile(r"(?<![\d.])0+(?=\d)")
 # "2y" and "3(x + 1)": juxtaposition is multiplication, as on paper
 _IMPLICIT = re.compile(r"(?<=[\d)])\s*(?=[A-Za-z(])")
 
@@ -161,6 +163,7 @@ def read_value(text: str | int | float) -> sympy.Expr:
     s = _DEGREES.sub(" ", s)  # before the glyphs, which make ^\circ a power
     s = _BARE_ROOT.sub(r"sqrt(\1)", s).translate(_GLYPHS)
     s = _DECIMAL_COMMA.sub(".", s)
+    s = _LEADING_ZEROS.sub("", s)
     s = _IMPLICIT.sub("*", s.strip())
     if not s:
         raise UnreadableValueError("nothing typed")
