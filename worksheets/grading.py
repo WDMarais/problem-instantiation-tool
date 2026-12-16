@@ -50,7 +50,9 @@ from problem_instantiation_tool.schemas import (
 # the verifier's own reason matcher, so "which theorem did this name" agrees with
 # "was it the right one" by construction
 from problem_instantiation_tool.verifier import accuracy_of, reasons_named, rounded_text
+from worksheets.conventions import CAMBRIDGE
 from worksheets.generate import PROBLEMS
+from worksheets.templates._format import _dec_exact
 from worksheets.variants import _draw, _engine, _entry
 
 MAX_VALUE_CHARS = 200  # an answer, not an essay
@@ -231,6 +233,17 @@ def reason_problems() -> list[str]:
 _NEVER_EQUAL = sympy.Dummy("unreadable")  # equal to no answer, by construction
 
 
+def _terminates(value: Any) -> bool:
+    """Whether ``value`` is a fraction (not a whole number) with an exact decimal."""
+    if not isinstance(value, sympy.Rational) or value.is_integer:
+        return False
+    den = int(value.q)
+    for p in (2, 5):
+        while den % p == 0:
+            den //= p
+    return den == 1
+
+
 def _submitted(slot: dict, answer: Any) -> tuple[Any, bool]:
     """One answer entry as the value the verifier grades, and whether the typed
     value could be read at all."""
@@ -365,6 +378,9 @@ def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) ->
                 step["expected_value"] = rounded_text(
                     expected, accuracy_of(specs[r.index])
                 )
+            elif slot["kind"] == "numeric_equality" and _terminates(expected):
+                # a measured answer (33 ± 0.3 km) as a decimal, not 321/10
+                step["expected_value"] = _dec_exact(expected, CAMBRIDGE)
             else:
                 step["expected_value"] = str(expected)
         steps.append(step)
