@@ -4817,31 +4817,15 @@ _C0580_P4 = PaperSpec(
                 PartPick("only", 1, "(b)"),
             ),
         ),
+        # 12 — grouped_mean_estimate, built for it (2026-12-16): the mid-values
+        # (M1), Σfx (M1), ÷ 100 (M1 dep) and the estimate (A1), all on the exact
+        # answer; a correct estimate implies the method marks. The table is a
+        # row per class: a row per column overflows the A4 print width.
         PaperSlot(
             "12",
             4,
             "estimated mean from grouped data",
-            static=StaticContent(
-                instruction=(
-                    "The masses, $m$ kg, of 50 parcels are recorded in the table. "
-                    "Calculate an estimate of the mean mass."
-                ),
-                # one row per class: a row per column overflowed the A4 print
-                # width, and Chrome then shrank every page (and the Q5 map) to fit
-                display_math=(
-                    r"\begin{array}{c|c}"
-                    r"\text{mass } (m\text{ kg}) & \text{frequency} \\ \hline "
-                    r"0 < m \leqslant 20 & 5 \\ 20 < m \leqslant 30 & 12 \\ "
-                    r"30 < m \leqslant 35 & 18 \\ 35 < m \leqslant 50 & 15"
-                    r"\end{array}"
-                ),
-                memo_steps=(
-                    r"\text{mid-values } 10,\ 25,\ 32.5,\ 42.5",
-                    r"\Sigma f x = 5(10) + 12(25) + 18(32.5) + 15(42.5) = 1572.5",
-                    r"1572.5 \div 50",
-                    r"= 31.45\ \text{kg}",
-                ),
-            ),
+            problem_id="grouped_mean_estimate",
         ),
         # 13 — quadrilateral_two_triangles, built for it (2026-12-16): the figure
         # drawn to scale, answers to 3 sf and 1 dp graded by the mark scheme's

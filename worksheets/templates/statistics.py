@@ -20,6 +20,10 @@ from content.problems.cumulative_skew_missing import (
 )
 from content.problems.grouped_absent import grouped_absent
 from content.problems.grouped_absent import model as absent_model
+from content.problems.grouped_mean_estimate import (
+    grouped_mean_estimate,
+    mid_values,
+)
 from content.problems.grouped_mean_solve import grouped_mean_solve
 from content.problems.grouped_mean_solve import model as mean_solve_model
 from content.problems.grouped_ogive import grouped_ogive, monotone_cubic
@@ -63,7 +67,7 @@ from worksheets.templates._compound import (
     bind_conv,
     compose_parts,
 )
-from worksheets.templates._format import _half_up
+from worksheets.templates._format import _dec_exact, _half_up
 
 # ── statistics (ladder 6) ───────────────────────────────────────────────────────
 
@@ -2065,3 +2069,37 @@ CUMULATIVE_SKEW_MISSING_PARTS = (
     PartSpec("skew", _csm_skew, default_marks=1, suffix="1.4"),
     PartSpec("outside", _csm_outside, default_marks=5, suffix="2"),
 )
+
+
+@registers(grouped_mean_estimate)
+def template_grouped_mean_estimate(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0580 2025 Specimen P4 12: the heights of 100
+    students grouped in four classes of unequal width; an estimate of the mean
+    (see ``content/problems/grouped_mean_estimate.py``)."""
+    bounds, freqs = params["bounds"], params["freqs"]
+    mids = [_dec_exact(m, conv) for m in mid_values(bounds)]
+    sum_fx = _dec_exact(params["sum_fx"], conv)
+    # one row per class: a row per column overflows the A4 print width
+    rows = r" \\ ".join(
+        rf"{a} < h {conv.le} {b} & {f}" for a, b, f in zip(bounds, bounds[1:], freqs)
+    )
+    products = " + ".join(f"{f}({m})" for f, m in zip(freqs, mids))
+    full = [
+        MemoLine(r"\text{mid-values } " + r",\ ".join(mids), engine=1),
+        MemoLine(rf"\Sigma f x = {products} = {sum_fx}", engine=1),
+        MemoLine(rf"\bar{{h}} = {sum_fx} \div {sum(freqs)}", engine=1),
+        MemoLine(rf"= {_dec_exact(params['mean'], conv)}\ \text{{cm}}", engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"The table groups the heights, $h$ cm, of {sum(freqs)} students. "
+            "Calculate an estimate of their mean height."
+        ),
+        display_math=(
+            r"\begin{array}{c|c}\text{height } (h\text{ cm}) & \text{frequency}"
+            r" \\ \hline " + rows + r"\end{array}"
+        ),
+        worked_steps=full if detail == "full" else full[-2:],
+    )
