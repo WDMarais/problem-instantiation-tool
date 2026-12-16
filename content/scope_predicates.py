@@ -41,6 +41,7 @@ from content.problems.arithmetic_sequence import (
     nth_term_formula,
 )
 from content.problems.arithmetic_series import arithmetic_series
+from content.problems.bounds_greatest_speed import bounds_greatest_speed
 from content.problems.box_whisker_in_x import box_whisker_in_x
 from content.problems.centre_cyclic_quad_in_x import centre_cyclic_quad_in_x
 from content.problems.chord_through_small_circle import chord_through_small_circle
@@ -6718,4 +6719,27 @@ def interest_simple_compound_in_scope(instance: ProblemInstance) -> list[str]:
     growth = (ba / bp) ** (1 / by) - 1
     if not 0.0099 <= growth <= 0.0801:
         reasons.append(f"${bp} to ${ba} in {by} years is {100 * growth:.3f}% a year")
+    return reasons
+
+
+@in_scope_of(bounds_greatest_speed)
+def bounds_greatest_speed_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a walk's distance to the nearest 100 m and its time to the
+    nearest minute. The tutee finds the greatest possible average speed. In scope
+    when the distance is 2.0 to 15.0 km to 1 decimal place and the minutes a whole
+    number giving a pace of 3 to 6 km/h — checked in fractions, independently of
+    the generator."""
+    p = instance.params
+    tenths = Fraction(str(p["distance"])) * 10
+    minutes = p["minutes"]
+    if tenths.denominator != 1:
+        return [f"distance {p['distance']} km not to 1 decimal place"]
+    if not isinstance(minutes, int) or isinstance(minutes, bool):
+        return [f"time {minutes!r} not a whole number of minutes"]
+    reasons: list[str] = []
+    if not 20 <= tenths <= 150:
+        reasons.append(f"distance {p['distance']} km outside 2.0 to 15.0")
+    pace = tenths / 10 / Fraction(minutes, 60)
+    if not 3 <= pace <= 6:
+        reasons.append(f"pace {float(pace):.2f} km/h outside 3 to 6")
     return reasons
