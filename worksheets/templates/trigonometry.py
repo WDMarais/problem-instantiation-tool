@@ -26,6 +26,7 @@ from content.problems.double_angle_tan_graph import HALVES as DAT_HALVES
 from content.problems.double_angle_tan_graph import double_angle_tan_graph, tan_zeros
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
+from content.problems.map_bearing_back import map_bearing_back
 from content.problems.mast_area_angle import mast_area_angle
 from content.problems.prism_equilateral_surface import prism_equilateral_surface
 from content.problems.puppet_stage import puppet_stage
@@ -4567,3 +4568,157 @@ CUBOID_SPHERES_LEFT_PARTS = (
     PartSpec("height", _cuboid_spheres_left_height, default_marks=2),
     PartSpec("left", _cuboid_spheres_left_left, default_marks=2),
 )
+
+
+@registers(map_bearing_back)
+def template_map_bearing_back(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 Specimen P4 5: a map to
+    scale; (a) an actual distance, (b) a measured bearing, (c) the bearing back
+    (see ``content/problems/map_bearing_back.py``)."""
+    return ProblemCard(
+        instruction=(
+            "The map shows two villages, $P$ and $Q$, with a north line at each. "
+            f"It is drawn to a scale of 1 cm to {params['scale']} km."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=map_bearing_back_svg(params),
+        subparts=compose_parts(
+            bind_conv(MAP_BEARING_BACK_PARTS, conv), map_bearing_back, params, detail
+        ),
+    )
+
+
+def _cm(mm: int, conv: Conventions) -> str:
+    """A whole number of millimetres in centimetres to 1 dp, as measured: 11.0."""
+    return conv.num_tex(f"{mm // 10}.{mm % 10}")
+
+
+def _map_bearing_back_distance(p: dict, *, conv: Conventions) -> PartText:
+    k, cm = p["scale"], _cm(p["map_mm"], conv)
+    lo = _cm(p["map_mm"] - 1, conv)
+    hi = _cm(p["map_mm"] + 1, conv)
+    km = _dec_exact(p["distance"], conv)
+    band_lo = _dec_exact(p["distance"] - p["distance_tolerance"], conv)
+    band_hi = _dec_exact(p["distance"] + p["distance_tolerance"], conv)
+    return PartText(
+        "Find the actual distance from $P$ to $Q$, in kilometres.",
+        [
+            rf"PQ = {cm}\ \text{{cm on the map (accept {lo} to {hi})}}",
+            MemoLine(
+                rf"{cm} \times {k} = {km}\ \text{{km}}"
+                rf"\quad \text{{(accept {band_lo} to {band_hi})}}",
+                engine=1,
+            ),
+        ],
+    )
+
+
+def _accept_degrees(b: int) -> str:
+    """The memo's band for a bearing measured to a degree: (accept 118° to 120°)."""
+    return (
+        rf"\text{{(accept }}{b - 1:03d}^\circ\text{{ to }}{b + 1:03d}^\circ"
+        r"\text{)}"
+    )
+
+
+def _map_bearing_back_bearing(p: dict, *, conv: Conventions) -> PartText:
+    b = p["bearing"]
+    return PartText(
+        "Measure the bearing of $Q$ from $P$.",
+        [
+            MemoLine(
+                rf"{b:03d}^\circ \quad" + _accept_degrees(b),
+                engine=1,
+            ),
+        ],
+    )
+
+
+def _map_bearing_back_back(p: dict, *, conv: Conventions) -> PartText:
+    b, back = p["bearing"], p["back"]
+    return PartText(
+        "Work out the bearing of $P$ from $Q$. Show your working.",
+        [
+            r"\text{the bearings of a line from each end differ by } 180^\circ",
+            MemoLine(
+                rf"{b:03d}^\circ + 180^\circ = {back:03d}^\circ \quad"
+                + _accept_degrees(back),
+                engine=2,
+            ),
+            r"\text{(follow through: their (b)} + 180^\circ \text{ earns both marks)}",
+        ],
+    )
+
+
+MAP_BEARING_BACK_PARTS = (
+    PartSpec("distance", _map_bearing_back_distance, default_marks=1),
+    PartSpec("bearing", _map_bearing_back_bearing, default_marks=1),
+    PartSpec("back", _map_bearing_back_back, default_marks=2),
+)
+
+
+def _map_north(x: float, y: float) -> str:
+    """A north line standing on (x, y), in the map's millimetres, with its arrow."""
+    return (
+        f'<line x1="{x:.2f}" y1="{y:.2f}" x2="{x:.2f}" y2="{y - 12:.2f}" '
+        'stroke="#000" stroke-width="0.3"/>'
+        f'<path d="M{x - 1.2:.2f},{y - 9.5:.2f} L{x:.2f},{y - 12:.2f} '
+        f'L{x + 1.2:.2f},{y - 9.5:.2f}" fill="none" stroke="#000" '
+        'stroke-width="0.3"/>'
+        f'<text x="{x - 1.3:.2f}" y="{y - 13.2:.2f}" font-size="3.5">N</text>'
+    )
+
+
+def _map_scale_bar(x: float, y: float, scale: int) -> str:
+    """A 4 cm scale bar from (x, y), a segment a centimetre, labelled in km. It is
+    part of the drawing, so if a printer shrinks the page it shrinks with the map
+    and the distance still comes out right."""
+    out = []
+    for i in range(4):
+        fill = "#000" if i % 2 == 0 else "#fff"
+        out.append(
+            f'<rect x="{x + 10 * i:.2f}" y="{y:.2f}" width="10" height="1.5" '
+            f'fill="{fill}" stroke="#000" stroke-width="0.25"/>'
+        )
+    for i in range(5):
+        out.append(
+            f'<text x="{x + 10 * i:.2f}" y="{y + 4.8:.2f}" font-size="3" '
+            f'text-anchor="middle">{scale * i}</text>'
+        )
+    out.append(f'<text x="{x + 44:.2f}" y="{y + 4.8:.2f}" font-size="3">km</text>')
+    return "".join(out)
+
+
+def map_bearing_back_svg(p: dict) -> str:
+    """The map, drawn to true size: the SVG's width and height are in millimetres,
+    so a page printed at 100% measures PQ at the drawn length and the bearing at
+    the drawn angle (an angle survives any shrinking; the scale bar keeps the
+    distance)."""
+    d, theta = p["map_mm"], math.radians(p["bearing"])
+    dx, dy = d * math.sin(theta), -d * math.cos(theta)  # y grows down the page
+    px, py = 12.0, 20.0  # room for P's label and its north line above
+    qx, qy = px + dx, py + dy
+    bar_y = max(py, qy) + 10
+    width = max(qx + 12, 12 + 50)
+    height = bar_y + 8
+    body = (
+        f'<line x1="{px:.2f}" y1="{py:.2f}" x2="{qx:.2f}" y2="{qy:.2f}" '
+        'stroke="#000" stroke-width="0.35"/>'
+        f'<circle cx="{px:.2f}" cy="{py:.2f}" r="0.7"/>'
+        f'<circle cx="{qx:.2f}" cy="{qy:.2f}" r="0.7"/>'
+        f'<text x="{px - 5:.2f}" y="{py + 1.3:.2f}" font-size="4" '
+        'font-style="italic">P</text>'
+        f'<text x="{qx + 2:.2f}" y="{qy + 4.5:.2f}" font-size="4" '
+        'font-style="italic">Q</text>'
+        + _map_north(px, py)
+        + _map_north(qx, qy)
+        + _map_scale_bar(12, bar_y, p["scale"])
+    )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.1f}mm" '
+        f'height="{height:.1f}mm" viewBox="0 0 {width:.1f} {height:.1f}" '
+        f'font-family="serif">{body}</svg>'
+    )

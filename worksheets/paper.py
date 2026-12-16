@@ -4687,52 +4687,6 @@ _C0580_DISCLAIMER = (
 )
 
 
-def _north(x: float, y: float) -> str:
-    """A north arrow standing on (x, y), in the map's millimetres."""
-    return (
-        f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y - 11}" stroke="#000" '
-        'stroke-width="0.3"/>'
-        f'<path d="M{x - 1.2},{y - 9} L{x},{y - 11.5} L{x + 1.2},{y - 9}" '
-        'fill="none" stroke="#000" stroke-width="0.3"/>'
-        f'<text x="{x - 1.3}" y="{y - 12.5}" font-size="3.5">N</text>'
-    )
-
-
-def _scale_bar(x: float, y: float) -> str:
-    """A 4 cm scale bar from (x, y), one segment per centimetre (2 km), labelled in km.
-    It is part of the drawing, so if a printer shrinks the page it shrinks with the
-    map and the answer still comes out right."""
-    out = []
-    for i in range(4):
-        fill = "#000" if i % 2 == 0 else "#fff"
-        out.append(
-            f'<rect x="{x + 10 * i}" y="{y}" width="10" height="1.5" fill="{fill}" '
-            'stroke="#000" stroke-width="0.25"/>'
-        )
-    for i in range(5):
-        out.append(
-            f'<text x="{x + 10 * i}" y="{y + 4.8}" font-size="3" '
-            f'text-anchor="middle">{2 * i}</text>'
-        )
-    out.append(f'<text x="{x + 43}" y="{y + 4.8}" font-size="3">km</text>')
-    return "".join(out)
-
-
-# The map to scale: PQ = 6.5 cm on a bearing of 064°, drawn in millimetres so the page
-# prints it true size, with a scale bar in case a printer shrinks it.
-_C0580_MAP_SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="50mm" '
-    'viewBox="0 0 80 50" font-family="serif">'
-    '<line x1="10" y1="44" x2="68.42" y2="15.51" stroke="#000" stroke-width="0.4"/>'
-    '<circle cx="10" cy="44" r="0.8"/><circle cx="68.42" cy="15.51" r="0.8"/>'
-    '<text x="5" y="47.5" font-size="4">P</text>'
-    '<text x="71" y="19" font-size="4">Q</text>'
-    + _north(10, 44)
-    + _north(68.42, 15.51)
-    + _scale_bar(28, 42)
-    + "</svg>"
-)
-
 _C0580_P4 = PaperSpec(
     title="Mathematics 0580 P4 · Specimen 2025 · Extended",
     source="Cambridge 0580 2025 Specimen P4",
@@ -4783,51 +4737,22 @@ _C0580_P4 = PaperSpec(
             "range of a linear function on a finite domain",
             problem_id="linear_function_range",
         ),
+        # 5 — map_bearing_back, built for it (2026-12-16): the map drawn to true
+        # size; the distance within 0.1 cm of measuring times the scale, both
+        # bearings within 1°, as the source's memo. (c) is marked against the drawn
+        # bearing; following through a student's own (b) is by hand.
         # STAND-IN: the source states the scale in words only; ours also draws a
         # scale bar, so the item survives a printer's "fit to page".
         PaperSlot(
-            "5(a)",
-            1,
-            "map scale: actual distance",
+            "5",
+            4,
+            "map scale, a measured bearing and the bearing back",
+            problem_id="map_bearing_back",
             stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "The map shows two villages, $P$ and $Q$. The scale of the map "
-                    "is 1 cm to 2 km. Find the actual distance between $P$ and $Q$, "
-                    "in km."
-                ),
-                figure_svg=_C0580_MAP_SVG,
-                memo_steps=(
-                    r"PQ = 6.5\text{ cm on the map (accept 6.4 to 6.6)}",
-                    r"6.5 \times 2 = 13\text{ km (accept 12.8 to 13.2)}",
-                    r"\text{or read against the scale bar: } 13\text{ km}",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "5(b)",
-            1,
-            "measure a bearing",
-            static=StaticContent(
-                instruction="Measure the bearing of $Q$ from $P$.",
-                memo_steps=(
-                    r"064^\circ \text{ (accept } 062^\circ \text{ to } 066^\circ)",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "5(c)",
-            2,
-            "back bearing by calculation",
-            static=StaticContent(
-                instruction=(
-                    "Calculate the bearing of $P$ from $Q$. Show all your working."
-                ),
-                memo_steps=(
-                    r"\text{the back bearing differs by } 180^\circ",
-                    r"064^\circ + 180^\circ = 244^\circ \quad"
-                    r"\text{(follow through their (b) } + 180^\circ)",
-                ),
+            parts=(
+                PartPick("distance", 1, "(a)"),
+                PartPick("bearing", 1, "(b)"),
+                PartPick("back", 2, "(c)"),
             ),
         ),
         # 6 — cuboid_spheres_left, built for it (2026-12-16): the radius to 2 dp as
