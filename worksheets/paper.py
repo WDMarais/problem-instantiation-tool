@@ -4984,29 +4984,19 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
+        # 15 — root_formula_substitute_rearrange, built for it (2026-12-16): (a) the
+        # value graded for its B2; (b) the expression graded for both marks (a
+        # correct Cambridge answer implies the M1 squared line). Past the source: k
+        # in y = √(k u² x) is 1 to 5 (the source's is 1), so (b)'s answer is not
+        # the same on every card.
         PaperSlot(
-            "15(a)",
-            2,
-            "substitute into a formula",
-            static=StaticContent(
-                instruction="$v = \\sqrt{2as}$. Find $v$ when $a = 4$ and $s = 8$.",
-                memo_steps=(
-                    r"v = \sqrt{2 \times 4 \times 8} = \sqrt{64}"
-                    r"\quad\text{(B1 for 64)}",
-                    r"v = 8",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "15(b)",
-            2,
-            "change the subject of a formula",
-            static=StaticContent(
-                instruction="Rearrange the formula to make $s$ the subject.",
-                memo_steps=(
-                    r"v^2 = 2as",
-                    r"s = \dfrac{v^2}{2a}",
-                ),
+            "15",
+            4,
+            "substitute into a formula, then change its subject",
+            problem_id="root_formula_substitute_rearrange",
+            parts=(
+                PartPick("value", 2, "(a)"),
+                PartPick("subject", 2, "(b)"),
             ),
         ),
         PaperSlot(
