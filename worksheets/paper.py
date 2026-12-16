@@ -4877,42 +4877,16 @@ _C0580_P4 = PaperSpec(
                 PartPick("total", 3, "(c)"),
             ),
         ),
-        # STAND-IN: the source prints the grid; ours names it and the student draws
-        # it.
+        # 8 — lines_region_draw, built for it (2026-12-16): the grid printed, both
+        # parts drawn on it and marked by hand against the memo's figures.
         PaperSlot(
-            "8(a)",
-            3,
-            "draw two straight lines",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "On a grid with $0 \\leqslant x \\leqslant 8$ and "
-                    "$0 \\leqslant y \\leqslant 8$, draw the lines $y = 2x$ and "
-                    "$x + y = 6$."
-                ),
-                memo_steps=(
-                    r"y = 2x \text{ ruled through } (0, 0) \text{ and } (4, 8)"
-                    r"\quad\text{(B1)}",
-                    r"x + y = 6 \text{ ruled through } (0, 6) \text{ and } (6, 0)"
-                    r"\quad\text{(B2; B1 for gradient } -1"
-                    r"\text{ or through one intercept)}",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "8(b)",
-            1,
-            "label a region",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "Region $R$ satisfies $x \\geqslant 0$, $y \\geqslant 2x$ and "
-                    "$x + y \\leqslant 6$. Label $R$ on your grid."
-                ),
-                memo_steps=(
-                    r"R \text{ is the triangle with vertices }"
-                    r" (0, 0),\ (2, 4),\ (0, 6)",
-                ),
+            "8",
+            4,
+            "draw two straight lines; label a region of three inequalities",
+            problem_id="lines_region_draw",
+            parts=(
+                PartPick("lines", 3, "(a)"),
+                PartPick("region", 1, "(b)"),
             ),
         ),
         # 9 — speed_time_decelerate, built for it (2026-12-16): the graph drawn,
