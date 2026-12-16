@@ -4678,57 +4678,17 @@ _C0580_P4 = PaperSpec(
                 ),
             ),
         ),
+        # 7: a correct total earns its M2 with it (Cambridge's full marks); the
+        # completed tree is hand-marked (M1 for two or three of the four branches).
         PaperSlot(
-            "7(a)",
-            1,
-            "expected frequency",
-            static=StaticContent(
-                instruction=(
-                    "On any day, the probability that it is windy is $\\frac{2}{5}$. "
-                    "When it is windy, the probability that Tomas goes sailing is "
-                    "$\\frac{1}{4}$; when it is not windy, it is $\\frac{2}{3}$. In a "
-                    "period of 30 days, on how many days would you expect it to be "
-                    "windy?"
-                ),
-                memo_steps=(r"30 \times \tfrac{2}{5} = 12",),
-            ),
-        ),
-        # STAND-IN: the source prints a part-filled tree to complete; ours has the
-        # student draw the whole tree.
-        PaperSlot(
-            "7(b)",
-            2,
-            "tree diagram",
-            stand_in="given",
-            static=StaticContent(
-                instruction=(
-                    "Draw a tree diagram for the weather and whether Tomas goes "
-                    "sailing, with the probability on every branch."
-                ),
-                memo_steps=(
-                    r"\text{windy } \tfrac{2}{5},\quad \text{not windy } \tfrac{3}{5}",
-                    r"\text{windy: sails } \tfrac{1}{4},"
-                    r"\ \text{does not } \tfrac{3}{4}",
-                    r"\text{not windy: sails } \tfrac{2}{3},"
-                    r"\ \text{does not } \tfrac{1}{3}",
-                    r"\text{M1 for 2 or 3 of the four new probabilities right}",
-                ),
-            ),
-        ),
-        PaperSlot(
-            "7(c)",
-            3,
-            "total probability from a tree",
-            static=StaticContent(
-                instruction=(
-                    "Find the probability that, on any day, Tomas goes sailing."
-                ),
-                memo_steps=(
-                    r"\tfrac{2}{5}\times\tfrac{1}{4} + \tfrac{3}{5}\times\tfrac{2}{3}"
-                    r"\quad\text{(M1 for one product)}",
-                    r"= \tfrac{1}{10} + \tfrac{2}{5}",
-                    r"= \tfrac{1}{2}",
-                ),
+            "7",
+            6,
+            "expected count, complete a tree, total probability",
+            problem_id="fraction_tree_complete",
+            parts=(
+                PartPick("expected", 1, "(a)"),
+                PartPick("tree", 2, "(b)"),
+                PartPick("total", 3, "(c)"),
             ),
         ),
         # STAND-IN: the source prints the grid; ours names it and the student draws
