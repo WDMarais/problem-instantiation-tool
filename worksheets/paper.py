@@ -5018,23 +5018,13 @@ _C0580_P4 = PaperSpec(
             "equation with an algebraic fraction",
             problem_id="fraction_equation_cross_multiply",
         ),
+        # 19 — prism_equilateral_surface, built for it (2026-12-16): the area to
+        # 3 sf by rounded_equality (or the exact surd); a correct area earns the M3.
         PaperSlot(
             "19",
             4,
             "surface area of a triangular prism",
-            static=StaticContent(
-                instruction=(
-                    "A prism has a cross-section that is an equilateral triangle of "
-                    "side 4 cm, and a length of 15 cm. Calculate its total surface "
-                    "area, as an exact value."
-                ),
-                memo_steps=(
-                    r"\text{rectangles: } 3 \times 4 \times 15 = 180",
-                    r"\text{triangles: } 2 \times \tfrac{1}{2} \times 4 \times 4"
-                    r"\sin 60^\circ = 8\sqrt{3}",
-                    r"180 + 8\sqrt{3}\ \text{cm}^2",
-                ),
-            ),
+            problem_id="prism_equilateral_surface",
         ),
         # STAND-IN: the source gives the derivative and asks for the unknown power and
         # coefficient; derivative_polynomial asks it the other way round.
