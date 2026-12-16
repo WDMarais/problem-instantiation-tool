@@ -5,8 +5,11 @@ family, the quadratics family and the quadratic formula.
 
 from __future__ import annotations
 
+import math
+
 import sympy
 
+from content.problems.algebraic_fraction_simplify import algebraic_fraction_simplify
 from content.problems.discriminant_nature import discriminant_nature
 from content.problems.factorise_by_grouping import factorise_by_grouping
 from content.problems.factorise_skills import (
@@ -1082,6 +1085,43 @@ def template_factorise_by_grouping(
         instruction="Factorise completely.",
         display_math=terms,
         worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+@registers(algebraic_fraction_simplify)
+def template_algebraic_fraction_simplify(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Simplify (ap² + acp)/(bp² − br²): factorise top and bottom, cancel the
+    shared bracket (Cambridge 0580 2025 Specimen P4 21)."""
+    v, a, b, r, c = (params[k] for k in ("letter", "a", "b", "r", "c"))
+    top = f"{a}{v}^{{2}} {_add_term(a * c, v)}"
+    bottom = f"{b}{v}^{{2}} - {b * r * r}"
+    shared = f"({v} {_add_const(c)})"
+    other = f"({v} {_add_const(-c)})"
+    plus, minus = f"({v} + {r})", f"({v} - {r})"
+
+    def over(num: int, den: int) -> str:
+        n = f"{num}{v}" if num != 1 else v
+        d = f"{den}{other}" if den != 1 else other[1:-1]
+        return rf"\dfrac{{{n}}}{{{d}}}"
+
+    cancelled = (
+        rf"\dfrac{{{a}{v}{shared}}}{{{b}{plus}{minus}}} = {over(a, b)}"
+        r" \quad \text{(cancel the common bracket)}"
+    )
+    full = [
+        rf"{top} = {a}{v}{shared}",
+        rf"{bottom} = {b}({v}^{{2}} - {r * r}) = {b}{plus}{minus}",
+        cancelled,
+    ]
+    g = math.gcd(a, b)
+    if g > 1:
+        full.append(rf"= {over(a // g, b // g)} \quad \text{{(and cancel {g})}}")
+    return ProblemCard(
+        instruction="Simplify.",
+        display_math=rf"\dfrac{{{top}}}{{{bottom}}}",
+        worked_steps=full if detail == "full" else full[2:],
     )
 
 
