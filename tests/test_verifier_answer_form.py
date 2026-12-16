@@ -179,6 +179,29 @@ def test_a_memo_that_is_itself_unfactorised_is_caught_at_instantiation():
     assert exc.value.form == "factorised"
 
 
+# ── "lowest_terms": an algebraic fraction with its common factor cancelled ─────
+
+_p = sympy.Symbol("p")
+_REDUCED = 5 * _p / (2 * (_p + 4))
+
+
+def test_a_fraction_in_lowest_terms_passes_in_either_spelling():
+    problem = _problem(_REDUCED, form="lowest_terms")
+    for answer in ("5*p/(2*(p + 4))", "5*p/(2*p + 8)", "-5*p/(-2*p - 8)"):
+        assert _rate(problem, answer).marks_awarded == 2, answer
+
+
+def test_the_fraction_copied_back_keeps_its_common_factor_and_is_rejected():
+    copied = "(5*p**2 - 20*p)/(2*p**2 - 32)"
+    assert sympy.simplify(sympy.sympify(copied) - _REDUCED) == 0
+    assert _rate(_problem(_REDUCED, form="lowest_terms"), copied).marks_awarded == 0
+
+
+def test_a_whole_expression_is_in_lowest_terms():
+    # nothing over it to cancel against
+    assert _rate(_problem(_p + 4, form="lowest_terms"), "p + 4").marks_awarded == 2
+
+
 # ── "single_ratio": a number times one trig function ───────────────────────────
 
 
