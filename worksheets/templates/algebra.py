@@ -1355,11 +1355,14 @@ def template_linear_function_range(
     def _set(values) -> str:
         return r"\{" + r",\ ".join(str(v) for v in values) + r"\}"
 
-    times = {1: "", -1: "-"}.get(a, str(a))  # 3(-2), -(-2), (-2)
+    times = {1: "", -1: "-"}.get(a, str(a))  # 3(-2), -(4), -2: a value after a
+    # coefficient always in brackets, or -6 and 4 would print as -64
+
+    def _times(x: int) -> str:
+        return _paren(x) if not times else f"{times}({x})"
+
     full = [
-        f"f({x}) = "
-        + " ".join(filter(None, (f"{times}{_paren(x)}", _add_const(b))))
-        + f" = {y}"
+        f"f({x}) = " + " ".join(filter(None, (_times(x), _add_const(b)))) + f" = {y}"
         for x, y in zip(params["domain"], params["images"], strict=True)
     ]
     full.append(r"\text{range} = " + _set(sorted(params["images"])))
