@@ -1187,7 +1187,7 @@ def template_integers_in_double_inequality(
     listed = sorted(int(n) for n in params["answer"])
     full = [
         rf"{_end(lo, params['lo_strict'])},\ {_end(hi, params['hi_strict'])}",
-        "n = " + r",\ ".join(str(n) for n in listed),
+        MemoLine("n = " + r",\ ".join(str(n) for n in listed), engine=2),
     ]
     return ProblemCard(
         instruction="List the integers $n$ that satisfy the inequality.",
@@ -1206,9 +1206,12 @@ def template_factorise_by_grouping(
     terms = f"{p}x {_add_const(p * q)} {_add_term(s, 'xy')} {_add_term(s * q, 'y')}"
     bracket = f"(x {_add_const(q)})"
     full = [
-        rf"{p}{bracket} {_add_term(s, 'y' + bracket)}"
-        r" \quad \text{(each pair's common factor out)}",
-        rf"= {bracket}({p} {_add_term(s, 'y')})",
+        MemoLine(
+            rf"{p}{bracket} {_add_term(s, 'y' + bracket)}"
+            r" \quad \text{(each pair's common factor out)}",
+            engine=1,
+        ),
+        MemoLine(rf"= {bracket}({p} {_add_term(s, 'y')})", engine=1),
     ]
     return ProblemCard(
         instruction="Factorise completely.",
@@ -1240,13 +1243,14 @@ def template_algebraic_fraction_simplify(
         r" \quad \text{(cancel the common bracket)}"
     )
     full = [
-        rf"{top} = {a}{v}{shared}",
-        rf"{bottom} = {b}({v}^{{2}} - {r * r}) = {b}{plus}{minus}",
+        MemoLine(rf"{top} = {a}{v}{shared}", engine=1),
+        MemoLine(rf"{bottom} = {b}({v}^{{2}} - {r * r}) = {b}{plus}{minus}", engine=1),
         cancelled,
     ]
     g = math.gcd(a, b)
     if g > 1:
         full.append(rf"= {over(a // g, b // g)} \quad \text{{(and cancel {g})}}")
+    full[-1] = MemoLine(full[-1], engine=1)  # the final form, whichever line it is
     return ProblemCard(
         instruction="Simplify.",
         display_math=rf"\dfrac{{{top}}}{{{bottom}}}",
@@ -1269,11 +1273,12 @@ def template_fraction_equation_cross_multiply(
     full = [
         rf"{q} \times {a}{v} = {right}"
         r" \quad \text{(multiply both sides by both denominators)}",
-        rf"{q * a}{v} = {p * b}{v} {_add_const(p * c)}",
+        MemoLine(rf"{q * a}{v} = {p * b}{v} {_add_const(p * c)}", engine=2),
         rf"{_lead(k)}{v} = {p * c}",
     ]
     if k != 1:
         full.append(rf"{v} = {sign}{_nr_frac(abs(ans))}")
+    full[-1] = MemoLine(full[-1], engine=1)  # the answer, whichever line it is
     return ProblemCard(
         instruction="Solve.",
         display_math=rf"\dfrac{{{a}{v}}}{{{bracket}}} = \dfrac{{{p}}}{{{q}}}",
@@ -1316,7 +1321,7 @@ def _root_formula_substitute_rearrange_value(p: dict, *, conv: Conventions) -> P
         memo_steps=[
             rf"{y} = \sqrt{{{head}{uv}^{{2}}{times}{xv}}}"
             rf" = \sqrt{{{head}{uv * uv}{times}{xv}}} = \sqrt{{{k * uv * uv * xv}}}",
-            rf"{y} = {p['answer_value']}",
+            MemoLine(rf"{y} = {p['answer_value']}", engine=2),
         ],
     )
 
@@ -1331,8 +1336,11 @@ def _root_formula_substitute_rearrange_subject(
             f"Rearrange the formula to write ${x}$ in terms of ${u}$ and ${y}$."
         ),
         memo_steps=[
-            rf"{y}^{{2}} = {_rf_radicand(p)} \quad \text{{(square both sides)}}",
-            rf"{x} = \dfrac{{{y}^{{2}}}}{{{under}}}",
+            MemoLine(
+                rf"{y}^{{2}} = {_rf_radicand(p)} \quad \text{{(square both sides)}}",
+                engine=1,
+            ),
+            MemoLine(rf"{x} = \dfrac{{{y}^{{2}}}}{{{under}}}", engine=1),
         ],
     )
 
@@ -1365,7 +1373,7 @@ def template_linear_function_range(
         f"f({x}) = " + " ".join(filter(None, (_times(x), _add_const(b)))) + f" = {y}"
         for x, y in zip(params["domain"], params["images"], strict=True)
     ]
-    full.append(r"\text{range} = " + _set(sorted(params["images"])))
+    full.append(MemoLine(r"\text{range} = " + _set(sorted(params["images"])), engine=2))
     return ProblemCard(
         instruction=(
             f"The domain of $f$ is ${_set(params['domain'])}$. Find the range of $f$."

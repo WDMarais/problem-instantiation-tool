@@ -1727,9 +1727,15 @@ def _venn_two_set_counts_intersection(p: dict, *, conv: Conventions) -> PartText
     return PartText(
         r"Find $n(A \cap B)$.",
         [
-            rf"n(A \cup B) = {p['n_total']} - {p['none']} = {p['union']}",
-            rf"n(A \cap B) = {p['n_a']} + {p['n_b']} - {p['union']} = {p['both']}"
-            r" \quad \text{(the overlap is counted in both totals)}",
+            MemoLine(
+                rf"n(A \cup B) = {p['n_total']} - {p['none']} = {p['union']}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"n(A \cap B) = {p['n_a']} + {p['n_b']} - {p['union']} = {p['both']}"
+                r" \quad \text{(the overlap is counted in both totals)}",
+                engine=1,
+            ),
         ],
         memo_svg=venn2(filled),
     )
@@ -1742,7 +1748,11 @@ def _venn_two_set_counts_only(p: dict, *, conv: Conventions) -> PartText:
         asked, total = r"A \cap B'", p["n_a"]
     return PartText(
         f"Find $n({asked})$.",
-        [rf"n({asked}) = {total} - {p['both']} = {p['answer_only']}"],
+        [
+            MemoLine(
+                rf"n({asked}) = {total} - {p['both']} = {p['answer_only']}", engine=1
+            )
+        ],
     )
 
 
@@ -1805,7 +1815,7 @@ def _fraction_tree_complete_expected(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         f"In a period of {p['n']} days, on how many days would you expect "
         f"{c['expect']}?",
-        [rf"{p['n']} \times {_ft(p['p'])} = {p['expected']}"],
+        [MemoLine(rf"{p['n']} \times {_ft(p['p'])} = {p['expected']}", engine=1)],
     )
 
 
@@ -1816,10 +1826,16 @@ def _fraction_tree_complete_tree(p: dict, *, conv: Conventions) -> PartText:
         "Complete the tree diagram.",
         [
             rf"\text{{{a_not}: }} 1 - {f['p']} = {f['p_not']}",
-            rf"\text{{after {a}, {b_not}: }} 1 - {f['q1']} = {f['q1_not']}",
+            MemoLine(
+                rf"\text{{after {a}, {b_not}: }} 1 - {f['q1']} = {f['q1_not']}",
+                hand=1,
+            ),
             rf"\text{{after {a_not}, {b}: }} {f['q2']}"
             r"\quad\text{(given)}",
-            rf"\text{{after {a_not}, {b_not}: }} 1 - {f['q2']} = {f['q2_not']}",
+            MemoLine(
+                rf"\text{{after {a_not}, {b_not}: }} 1 - {f['q2']} = {f['q2_not']}",
+                hand=1,
+            ),
             r"\text{M1 for two or three of the four right}",
         ],
         memo_svg=_fraction_tree(p),
@@ -1834,9 +1850,14 @@ def _fraction_tree_complete_total(p: dict, *, conv: Conventions) -> PartText:
         f"Find the probability that, on any day, {c['second']}.",
         [
             rf"P(\text{{{b}}}) = P(\text{{{a}, {b}}}) + P(\text{{{a_not}, {b}}})",
-            rf"= {f['p']} \times {f['q1']} + {f['p_not']} \times {f['q2']}"
-            r"\quad\text{(M1 for one product)}",
-            rf"= {f['via_first']} + {f['via_other']} = {f['answer']}",
+            MemoLine(
+                rf"= {f['p']} \times {f['q1']} + {f['p_not']} \times {f['q2']}"
+                r"\quad\text{(M1 for one product)}",
+                engine=2,
+            ),
+            MemoLine(
+                rf"= {f['via_first']} + {f['via_other']} = {f['answer']}", engine=1
+            ),
         ],
     )
 

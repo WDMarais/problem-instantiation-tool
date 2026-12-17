@@ -3042,8 +3042,11 @@ def speed_time_svg(v: int, t1: int, t2: int) -> str:
 
 def _speed_time_decelerate_decel(p: dict, *, conv: Conventions) -> PartText:
     steps = [
-        rf"\text{{deceleration}} = \frac{{{p['v']}}}{{{p['t2']} - {p['t1']}}}"
-        rf" = {sympy.latex(p['decel'])}\ \text{{m/s}}^2"
+        MemoLine(
+            rf"\text{{deceleration}} = \frac{{{p['v']}}}{{{p['t2']} - {p['t1']}}}"
+            rf" = {sympy.latex(p['decel'])}\ \text{{m/s}}^2",
+            engine=1,
+        )
     ]
     if not p["decel"].is_Integer:
         sf3 = f"{float(p['decel']):.3g}"
@@ -3061,10 +3064,16 @@ def _speed_time_decelerate_distance(p: dict, *, conv: Conventions) -> PartText:
         f"Calculate the total distance travelled in the {p['t2']} seconds, in metres.",
         [
             r"\text{distance} = \text{area under the graph}",
-            rf"{t1} \times {v} = {p['cruise']} \quad \text{{(rectangle)}}",
+            MemoLine(
+                rf"{t1} \times {v} = {p['cruise']} \quad \text{{(rectangle)}}",
+                engine=1,
+            ),
             rf"\tfrac{{1}}{{2}} \times {slow} \times {v} = {p['slowing']}"
             r" \quad \text{(triangle)}",
-            rf"{p['cruise']} + {p['slowing']} = {p['distance']}\ \text{{m}}",
+            MemoLine(
+                rf"{p['cruise']} + {p['slowing']} = {p['distance']}\ \text{{m}}",
+                engine=1,
+            ),
         ],
     )
 
