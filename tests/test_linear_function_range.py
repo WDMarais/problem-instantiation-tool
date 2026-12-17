@@ -95,6 +95,24 @@ def test_a_unit_gradient_prints_without_its_one(a, b, rule, first):
     assert card.worked_steps[0] == first
 
 
+def test_a_positive_value_after_a_coefficient_is_bracketed():
+    # -6 times 4 once printed as "-64 - 10": every value after a coefficient now
+    # sits in brackets, a negative one as before
+    card = template_linear_function_range(
+        {"a": -6, "b": -10, "domain": (-4, -2, 4), "images": (14, 2, -34)},
+        conv=CAMBRIDGE,
+    )
+    assert card.worked_steps[2] == "f(4) = -6(4) - 10 = -34"
+    assert card.worked_steps[0] == "f(-4) = -6(-4) - 10 = 14"
+    # the products, read back off every seed's memo, give its images
+    for seed in _SEEDS:
+        p, card = _card(seed)
+        for line, y in zip(card.worked_steps, p["images"], strict=False):
+            m = re.match(r"f\((-?\d+)\) = (-?\d*)\((-?\d+)\)", line)
+            if m and m[2] not in ("", "-"):
+                assert int(m[2]) * int(m[3]) + p["b"] == y, line
+
+
 def test_both_signs_of_gradient_and_a_zero_intercept_occur():
     eng = _eng()
     signs, zero_b = set(), False
