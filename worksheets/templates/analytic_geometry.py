@@ -42,6 +42,9 @@ from content.problems.parallelogram_foot_area import parallelogram_foot_area
 from content.problems.perpendicular_foot import perpendicular_foot
 from content.problems.right_triangle_circumcentre import right_triangle_circumcentre
 from content.problems.segment_length_perpendicular import segment_length_perpendicular
+from content.problems.triangle_vectors_collinear import A as AV
+from content.problems.triangle_vectors_collinear import B as BV
+from content.problems.triangle_vectors_collinear import triangle_vectors_collinear
 from content.steps import lines
 from problem_instantiation_tool.model import ProblemModel
 from render.cartesian import (
@@ -51,6 +54,8 @@ from render.cartesian import (
     render_scene,
 )
 from render.cartesian import Point as ScenePoint
+from render.geometry import GeometryFigure, Segment, render_figure
+from render.geometry import Point as FigPoint
 from worksheets.cards import MemoLine, ProblemCard, Ticked
 from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
@@ -2723,9 +2728,13 @@ def _sf3(x) -> str:
 
 
 def _segment_length_perpendicular_length(p: dict, *, conv: Conventions) -> PartText:
-    steps = [length_memo("AB", p["A"], p["B"])]
-    if not p["length"].is_Integer:
-        steps.append(rf"= {_sf3(p['length'])} \quad \text{{(3 sf)}}")
+    # M2 for the root, A1 for its value: on one line when the length is whole
+    whole = p["length"].is_Integer
+    steps = [MemoLine(length_memo("AB", p["A"], p["B"]), engine=3 if whole else 2)]
+    if not whole:
+        steps.append(
+            MemoLine(rf"= {_sf3(p['length'])} \quad \text{{(3 sf)}}", engine=1)
+        )
     return PartText("Calculate the length of $AB$.", steps)
 
 
@@ -2735,10 +2744,10 @@ def _segment_length_perpendicular_line(p: dict, *, conv: Conventions) -> PartTex
         f"through the point ${_comma_pt(p['P'])}$. Give your answer in the form "
         "$y = mx + c$.",
         [
-            gradient_memo("AB", p["A"], p["B"]),
-            perpendicular_memo(r"\perp", "AB", p["m_ab"]),
-            intercept_memo(p["m_perp"], p["P"]),
-            line_memo(None, p["m_perp"], p["c"]),
+            MemoLine(gradient_memo("AB", p["A"], p["B"]), engine=1),
+            MemoLine(perpendicular_memo(r"\perp", "AB", p["m_ab"]), engine=1),
+            MemoLine(intercept_memo(p["m_perp"], p["P"]), engine=1),
+            MemoLine(line_memo(None, p["m_perp"], p["c"]), engine=1),
         ],
     )
 
@@ -2747,3 +2756,177 @@ SEGMENT_LENGTH_PERPENDICULAR_PARTS = (
     PartSpec("length", _segment_length_perpendicular_length, default_marks=3),
     PartSpec("line", _segment_length_perpendicular_line, default_marks=4),
 )
+
+
+@registers(triangle_vectors_collinear)
+def template_triangle_vectors_collinear(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 Specimen P4 22: triangle
+    OAB, M on OB and N on AB in given ratios; (a)(i) AN, (a)(ii) MN, (b) Q on OA
+    extended (see ``content/problems/triangle_vectors_collinear.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            rf"In triangle $OAB$, ${_arrow('OA')} = \mathbf{{a}}$ and "
+            rf"${_arrow('OB')} = \mathbf{{b}}$. $M$ is on $OB$ with "
+            f"$OM : MB = {p['om']} : {p['mb']}$, and $N$ is on $AB$ with "
+            f"$BN : NA = {p['bn']} : {p['na']}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=triangle_vectors_svg(p),
+        subparts=compose_parts(
+            bind_conv(TRIANGLE_VECTORS_COLLINEAR_PARTS, conv),
+            triangle_vectors_collinear,
+            params,
+            detail,
+        ),
+    )
+
+
+def _arrow(name: str) -> str:
+    return rf"\overrightarrow{{{name}}}"
+
+
+def _frac(q: sympy.Rational) -> str:
+    """A coefficient as the memo writes it: 2, 3/4 as a small fraction."""
+    q = sympy.Rational(q)
+    return str(q) if q.q == 1 else rf"\tfrac{{{q.p}}}{{{q.q}}}"
+
+
+def vec_tex(expr: sympy.Expr) -> str:
+    """A combination of a and b in bold, a's term first: 2/3 a − 1/3 b."""
+    out = ""
+    for sym in (AV, BV):
+        c = sympy.Rational(sympy.expand(expr).coeff(sym))
+        if c == 0:
+            continue
+        mag = "" if abs(c) == 1 else _frac(abs(c))
+        term = rf"{mag}\mathbf{{{sym}}}"
+        if not out:
+            out = term if c > 0 else f"-{term}"
+        else:
+            out += f" + {term}" if c > 0 else f" - {term}"
+    return out
+
+
+def _share(x: int, y: int) -> str:
+    """x's share of a line cut x : y, as a coefficient."""
+    return _frac(sympy.Rational(x, x + y))
+
+
+def _in_terms() -> str:
+    return r"in terms of $\mathbf{a}$ and $\mathbf{b}$, in its simplest form."
+
+
+def _triangle_vectors_collinear_side(p: dict, *, conv: Conventions) -> PartText:
+    an = _share(p["na"], p["bn"])
+    return PartText(
+        f"Find ${_arrow('AN')}$ " + _in_terms(),
+        [
+            MemoLine(rf"{_arrow('AB')} = \mathbf{{b}} - \mathbf{{a}}", engine=1),
+            MemoLine(
+                rf"{_arrow('AN')} = {an}(\mathbf{{b}} - \mathbf{{a}})"
+                rf" = {vec_tex(p['side'])}",
+                engine=1,
+            ),
+        ],
+    )
+
+
+def _triangle_vectors_collinear_route(p: dict, *, conv: Conventions) -> PartText:
+    mb = _share(p["mb"], p["om"])
+    bn = _share(p["bn"], p["na"])
+    mb_term = r"\mathbf{b}" if mb == "1" else rf"{mb}\mathbf{{b}}"
+    return PartText(
+        f"Find ${_arrow('MN')}$ " + _in_terms(),
+        [
+            MemoLine(
+                rf"{_arrow('MN')} = {_arrow('MB')} + {_arrow('BN')}"
+                rf" = {mb_term} + {bn}(\mathbf{{a}} - \mathbf{{b}})",
+                engine=1,
+            ),
+            MemoLine(rf"= {vec_tex(p['route'])}", engine=1),
+        ],
+    )
+
+
+def _triangle_vectors_collinear_show(p: dict, *, conv: Conventions) -> PartText:
+    om = _share(p["om"], p["mb"])
+    om_term = rf"{om}\mathbf{{b}}"
+    return PartText(
+        rf"$MN$ is extended to the point $Q$, where ${_arrow('MQ')} = "
+        f"{vec_tex(p['mq'])}$. Show that $Q$ lies on $OA$ extended.",
+        [
+            MemoLine(
+                rf"{_arrow('OQ')} = {_arrow('OM')} + {_arrow('MQ')}"
+                rf" = {om_term} + {vec_tex(p['mq'])}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"{_arrow('OQ')} = {vec_tex(p['oq'])}, \text{{ a multiple of }}"
+                rf" {_arrow('OA')}, \text{{ so }} Q \text{{ is on }} OA"
+                r"\text{ extended}",
+                hand=1,
+            ),
+        ],
+    )
+
+
+TRIANGLE_VECTORS_COLLINEAR_PARTS = (
+    PartSpec(
+        "side", _triangle_vectors_collinear_side, default_marks=2, suffix="(a)(i)"
+    ),
+    PartSpec(
+        "route", _triangle_vectors_collinear_route, default_marks=2, suffix="(a)(ii)"
+    ),
+    PartSpec("show", _triangle_vectors_collinear_show, default_marks=2, suffix="(b)"),
+)
+
+
+def triangle_vectors_svg(p: dict) -> str:
+    """Triangle OAB on a fixed shape, O bottom left, A bottom right and B above:
+    M and N placed at their ratios, MN drawn, OA and OB arrowed and labelled."""
+    ox, oy, ax, ay, bx, by = 0.0, 0.0, 10.0, 0.0, 3.5, 7.0
+    k = p["om"] / (p["om"] + p["mb"])
+    t = p["bn"] / (p["bn"] + p["na"])
+    mx, my = ox + k * (bx - ox), oy + k * (by - oy)
+    nx, ny = bx + t * (ax - bx), by + t * (ay - by)
+    return render_figure(
+        GeometryFigure(
+            points=[
+                FigPoint("O", ox, oy),
+                FigPoint("A", ax, ay),
+                FigPoint("B", bx, by),
+                FigPoint("M", mx, my, label_dir=(-1.0, 0.3)),
+                FigPoint("N", nx, ny, label_dir=(1.0, 0.3)),
+                FigPoint(
+                    "la",
+                    ax / 2,
+                    0.0,
+                    dot=False,
+                    label="a",
+                    bold=True,
+                    label_dir=(0.0, -1.0),
+                ),
+                FigPoint(
+                    "lb",
+                    bx * 0.5,
+                    by * 0.5,
+                    dot=False,
+                    label="b",
+                    bold=True,
+                    label_dir=(-1.0, 0.2),
+                ),
+            ],  # fmt: skip
+            segments=[
+                Segment("O", "A", arrows=1, mark_pos=0.3),
+                Segment("O", "B", arrows=1, mark_pos=0.3),
+                Segment("A", "B"),
+                Segment("M", "N"),
+            ],
+            width=320,
+            height=240,
+        )
+    )

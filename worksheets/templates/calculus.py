@@ -52,6 +52,7 @@ from content.problems.motion_calculus import motion_calculus
 from content.problems.optimisation_solve import optimisation_solve
 from content.problems.parabola_inverse import parabola_inverse
 from content.problems.poster_margins import poster_margins
+from content.problems.power_rule_unknowns import power_rule_unknowns
 from content.problems.speed_distance import model as speed_model
 from content.problems.speed_distance import speed_distance
 from content.problems.tangent_line import model as tangent_model
@@ -2099,3 +2100,30 @@ CUBIC_PRODUCT_SIGN_LINE_PARTS = (
     PartSpec("product", _cp_product, default_marks=4),
     PartSpec("line", _cp_line, default_marks=6),
 )
+
+
+@registers(power_rule_unknowns)
+def template_power_rule_unknowns(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    a, p, m, q = params["a"], params["p"], params["m"], params["q"]
+    dp, dq = params["dp"], params["dq"]
+    full = [
+        r"\frac{d}{dx}\left(kx^{n}\right) = knx^{n-1}"
+        r"\ \text{: match each term's coefficient}",
+        MemoLine(rf"{a}p = {dp} \Rightarrow p = {p}", engine=1),
+        MemoLine(rf"{m}q = {dq} \Rightarrow q = {q}", engine=1),
+    ]
+    return ProblemCard(
+        instruction="Find the value of $p$ and the value of $q$.",
+        display_math=(
+            rf"y = {a}x^{{p}} + qx^{{{m}}}, \qquad "
+            rf"\frac{{dy}}{{dx}} = {dp}x^{{p-1}} + {dq}{_x_power(m - 1)}"
+        ),
+        worked_steps=full if detail == "full" else full[1:],
+    )
+
+
+def _x_power(n: int) -> str:
+    """x to a whole power n >= 1, as printed: x, x^{2}, ..."""
+    return "x" if n == 1 else f"x^{{{n}}}"

@@ -269,12 +269,11 @@ def test_a_question_s_time_has_its_self_marked_score_beside_it(page):
     assert _times(page)[1] == ["Q1", "4:00", q1, f"{out - 1}/{out}"]
 
 
-def test_a_lettered_paper_s_marks_are_tallied_by_question(browser, monkeypatch):
+def test_a_lettered_paper_s_marks_are_tallied_by_question(browser):
     # 5(a) and 5(b) are one question's lines: one score each question, not each line
-    from worksheets.paper import DRAFT_PAPERS, question_of
+    from worksheets.paper import PAPERS, question_of
 
-    monkeypatch.setattr(app_module, "SITE_PAPERS", app_module._site_papers("1"))
-    spec = DRAFT_PAPERS["0580_2025_specimen_p4"]
+    spec = PAPERS["0580_2025_specimen_p4"]
     context = browser.new_context(viewport={"width": 1280, "height": 800})
     context.route(f"{ORIGIN}/**", _serve)
     page = context.new_page()

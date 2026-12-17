@@ -203,7 +203,7 @@ P2 = Pin(
 NOV_P1 = Pin(name="2025_nov_p1", spec=_NOV2025_P1)
 NOV_P2 = Pin(name="2025_nov_p2", spec=_NOV2025_P2)
 
-# A draft (DRAFT_PAPERS), and our first Cambridge paper: 100 marks, parts numbered
+# Our first Cambridge paper: 100 marks, parts numbered
 # "5(a)" and "14(a)(i)". Built item for item, so it carries the specimen's own
 # numbers and marks throughout; its STAND-IN slots differ in what they ask, not in
 # what they are worth.

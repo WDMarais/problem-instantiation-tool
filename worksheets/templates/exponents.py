@@ -380,7 +380,7 @@ def template_monomial_quotient_indices(
     answer = monomial((params["x_index"], params["y_index"]))
     full = [
         rf"{subtracted} \quad \text{{(divide: subtract the indices)}}",
-        rf"= {answer}",
+        MemoLine(rf"= {answer}", engine=2),  # B2, the final answer
     ]
     return ProblemCard(
         instruction="Simplify.",

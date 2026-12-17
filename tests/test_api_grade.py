@@ -223,6 +223,11 @@ def test_the_reason_problems_are_the_geometry_families():
         ("90 − 2y", "90 - 2*y"),
         ("√60", "2*sqrt(15)"),
         ("2√3", "2*sqrt(3)"),
+        ("099°", "99"),
+        ("007", "7"),
+        ("0.05", "1/20"),
+        ("100", "100"),
+        ("2,05", "41/20"),
     ],
 )
 def test_a_value_is_read_as_typed(typed, want):

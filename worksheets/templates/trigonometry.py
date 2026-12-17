@@ -16,6 +16,7 @@ from content.problems.ap_trig_general_solution import ap_trig_general_solution
 from content.problems.building_worker import building_worker
 from content.problems.compound_angle_collapse import compound_angle_collapse
 from content.problems.cubes_identity_proof import cubes_identity_proof
+from content.problems.cuboid_spheres_left import cuboid_spheres_left
 from content.problems.double_angle_extreme import double_angle_extreme
 from content.problems.double_angle_extreme import model as dae_model
 from content.problems.double_angle_in_p import double_angle_in_p
@@ -25,8 +26,11 @@ from content.problems.double_angle_tan_graph import HALVES as DAT_HALVES
 from content.problems.double_angle_tan_graph import double_angle_tan_graph, tan_zeros
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
+from content.problems.map_bearing_back import map_bearing_back
 from content.problems.mast_area_angle import mast_area_angle
+from content.problems.prism_equilateral_surface import prism_equilateral_surface
 from content.problems.puppet_stage import puppet_stage
+from content.problems.quadrilateral_two_triangles import quadrilateral_two_triangles
 from content.problems.quotient_identity import quotient_identity
 from content.problems.ratio_double_reduction import model as rdr_model
 from content.problems.ratio_double_reduction import ratio_double_reduction
@@ -52,6 +56,7 @@ from content.problems.tan_given_in_k import DENOMINATORS as TGK_DENOMINATORS
 from content.problems.tan_given_in_k import tan_given_in_k
 from content.problems.terminal_arm_compound import model as tac_model
 from content.problems.terminal_arm_compound import terminal_arm_compound
+from content.problems.triangle_area_sine import triangle_area_sine
 from content.problems.trig import trig_cast_ratios, trig_equation, trig_special_angles
 from content.problems.trig_3d_tower import problem as trig_3d_tower
 from content.problems.trig_given_ratio import trig_given_ratio
@@ -92,7 +97,7 @@ from render.graph import render_trig_graph
 from render.scene3d import Face, Guide, Point3D, Scene3D, View
 from render.scene3d import render_scene3d as _render_scene3d
 from worksheets.cards import MemoLine, ProblemCard, Ticked
-from worksheets.conventions import NSC, Conventions
+from worksheets.conventions import CAMBRIDGE, NSC, Conventions
 from worksheets.registration import registers
 from worksheets.templates._compound import (
     PartSpec,
@@ -100,6 +105,7 @@ from worksheets.templates._compound import (
     bind_conv,
     compose_parts,
 )
+from worksheets.templates._format import _calc_long, _calc_value, _dec_exact
 
 _CUP = r"\ \cup\ "  # between the intervals of a union
 
@@ -4245,3 +4251,474 @@ PUPPET_STAGE_PARTS = (
     PartSpec("base", _puppet_stage_base, default_marks=2),
     PartSpec("apex", _puppet_stage_apex, default_marks=4),
 )
+
+
+@registers(quadrilateral_two_triangles)
+def template_quadrilateral_two_triangles(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 Specimen P4 13: the
+    quadrilateral ABCD of two triangles on AC, right-angled at B; (a) angle BAC,
+    (b) BD, (c) the distance from D to AC (see
+    ``content/problems/quadrilateral_two_triangles.py``)."""
+    p = params
+    return ProblemCard(
+        instruction=(
+            f"The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ "
+            f"and $ACD$. Angle $ABC = 90^\\circ$, $AB = {p['ab']}$ cm, "
+            f"$BC = {p['bc']}$ cm, $AD = {p['ad']}$ cm and angle "
+            f"$DAC = {p['dac']}^\\circ$."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=quadrilateral_two_triangles_svg(p),
+        subparts=compose_parts(
+            bind_conv(QUADRILATERAL_TWO_TRIANGLES_PARTS, conv),
+            quadrilateral_two_triangles,
+            params,
+            detail,
+        ),
+    )
+
+
+def quadrilateral_two_triangles_svg(p: dict) -> str:
+    """ABCD drawn to scale: A at the origin, AB along the x-axis, BC up from B,
+    and D on the far side of AC from B. BD, the length asked for, is not drawn."""
+    ab, bc, ad = p["ab"], p["bc"], p["ad"]
+    to_d = math.atan2(bc, ab) + math.radians(p["dac"])
+    dx, dy = ad * math.cos(to_d), ad * math.sin(to_d)
+
+    def side(name: str, x0: float, y0: float, x1: float, y1: float, text: str):
+        # a bare label at the side's midpoint, pushed out on its right-hand normal
+        # (each side runs anticlockwise round the figure, so right is outside)
+        return Point(
+            name, (x0 + x1) / 2, (y0 + y1) / 2, dot=False,
+            label=text, label_dir=(y1 - y0, x0 - x1),
+        )  # fmt: skip
+
+    fig = GeometryFigure(
+        points=[
+            Point("A", 0.0, 0.0, label_dir=(-1.0, -0.4)),
+            Point("B", float(ab), 0.0, label_dir=(1.0, -0.4)),
+            Point("C", float(ab), float(bc)),
+            Point("D", dx, dy),
+            side("sAB", 0.0, 0.0, ab, 0.0, f"{ab} cm"),
+            side("sBC", ab, 0.0, ab, bc, f"{bc} cm"),
+            side("sAD", dx, dy, 0.0, 0.0, f"{ad} cm"),
+        ],
+        segments=[
+            Segment("A", "B"),
+            Segment("B", "C"),
+            Segment("C", "D"),
+            Segment("D", "A"),
+            Segment("A", "C"),
+        ],
+        angles=[
+            Angle(vertex="B", a="A", b="C", right=True),
+            Angle(vertex="A", a="C", b="D", label=f"{p['dac']}°", radius=34),
+        ],
+        width=320,
+        height=260,
+    )
+    return render_figure(fig)
+
+
+_QTT_DP1 = ("dp", 1)
+_QTT_DEG = r"^\circ"
+_QTT_CM = r"\ \text{cm}"
+_QTT_SF3 = ("sf", 3)
+
+
+def _quadrilateral_two_triangles_angle(p: dict, *, conv: Conventions) -> PartText:
+    return PartText(
+        "Calculate angle $BAC$.",
+        [
+            MemoLine(
+                rf"\tan(\text{{angle }} BAC) = \frac{{BC}}{{AB}}"
+                rf" = \frac{{{p['bc']}}}{{{p['ab']}}}",
+                engine=1,
+            ),
+            MemoLine(
+                r"\text{angle } BAC = "
+                + _calc_value(p["bac"], _QTT_DP1, conv, _QTT_DEG),
+                engine=1,
+            ),
+        ],
+    )
+
+
+def _quadrilateral_two_triangles_diagonal(p: dict, *, conv: Conventions) -> PartText:
+    ab, ad = p["ab"], p["ad"]
+    bad = _calc_long(p["bad"], _QTT_DP1, conv)
+    return PartText(
+        "Calculate $BD$.",
+        [
+            MemoLine(
+                rf"\text{{angle }} BAD = {p['dac']}^\circ + "
+                rf"{_calc_long(p['bac'], _QTT_DP1, conv)}^\circ"
+                rf" = {_calc_value(p['bad'], _QTT_DP1, conv, _QTT_DEG)}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"BD^2 = {ab}^2 + {ad}^2 - 2 \times {ab} \times {ad}"
+                rf" \cos {bad}^\circ = {_calc_long(p['bd2'], _QTT_SF3, conv)}",
+                engine=2,
+            ),
+            MemoLine(
+                rf"BD = {_calc_value(p['bd'], _QTT_SF3, conv, _QTT_CM)}", engine=1
+            ),
+        ],
+    )
+
+
+def _quadrilateral_two_triangles_distance(p: dict, *, conv: Conventions) -> PartText:
+    return PartText(
+        "Calculate the shortest distance from $D$ to $AC$.",
+        [
+            r"\text{the shortest distance is along the perpendicular from } D"
+            r"\text{ to } AC",
+            rf"\sin {p['dac']}^\circ = \frac{{\text{{distance}}}}{{{p['ad']}}}",
+            MemoLine(
+                rf"\text{{distance}} = {p['ad']} \sin {p['dac']}^\circ"
+                rf" = {_calc_value(p['distance'], _QTT_SF3, conv, _QTT_CM)}",
+                engine=3,
+            ),
+        ],
+    )
+
+
+QUADRILATERAL_TWO_TRIANGLES_PARTS = (
+    PartSpec("angle", _quadrilateral_two_triangles_angle, default_marks=2),
+    PartSpec("diagonal", _quadrilateral_two_triangles_diagonal, default_marks=4),
+    PartSpec("distance", _quadrilateral_two_triangles_distance, default_marks=3),
+)
+
+
+@registers(triangle_area_sine)
+def template_triangle_area_sine(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0580 2025 Specimen P4 17: two sides and the angle
+    x between them drawn, the area given; sin x by the area rule (see
+    ``content/problems/triangle_area_sine.py``)."""
+    a, b, area = params["a"], params["b"], params["area"]
+    sin_x = _calc_value(params["sin_x"], ("sf", 3), conv)
+    full = [
+        MemoLine(
+            rf"\tfrac{{1}}{{2}} \times {a} \times {b} \times \sin x = {area}",
+            engine=1,
+        ),
+        MemoLine(
+            rf"\sin x = \frac{{2 \times {area}}}{{{a} \times {b}}}"
+            rf" = \frac{{{2 * area}}}{{{a * b}}} = {sin_x}",
+            engine=1,
+        ),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"The diagram shows a triangle with sides of {a} cm and {b} cm and the "
+            f"angle $x^\\circ$ between them. The area of this triangle is "
+            f"{area} cm². Find $\\sin x$."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+        graph_svg=triangle_area_sine_svg(params),
+    )
+
+
+def triangle_area_sine_svg(p: dict) -> str:
+    """The triangle, not to scale: the vertex at x on the left, side a along the
+    bottom and side b up at a fixed 50°, each drawn in proportion to its length.
+    The third side carries no label."""
+    a, b = p["a"], p["b"]
+    up = math.radians(50)
+    bx, by = b * math.cos(up), b * math.sin(up)
+    return render_figure(
+        GeometryFigure(
+            points=[
+                Point("V", 0.0, 0.0, dot=False, label=""),
+                Point("P", float(a), 0.0, dot=False, label=""),
+                Point("Q", bx, by, dot=False, label=""),
+                Point(
+                    "sa",
+                    a / 2,
+                    0.0,
+                    dot=False,
+                    label=f"{a} cm",
+                    label_dir=(0.0, -1.0),
+                ),
+                Point(
+                    "sb",
+                    bx / 2,
+                    by / 2,
+                    dot=False,
+                    label=f"{b} cm",
+                    label_dir=(-1.0, 0.25),
+                ),
+            ],  # fmt: skip
+            segments=[Segment("V", "P"), Segment("P", "Q"), Segment("Q", "V")],
+            angles=[Angle(vertex="V", a="P", b="Q", label="x°", radius=30)],
+            width=300,
+            height=220,
+        )
+    )
+
+
+@registers(prism_equilateral_surface)
+def template_prism_equilateral_surface(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0580 2025 Specimen P4 19: a prism with an
+    equilateral cross-section; its total surface area (see
+    ``content/problems/prism_equilateral_surface.py``)."""
+    s, length = params["side"], params["length"]
+    sf3 = ("sf", 3)
+    cm2 = r"\ \text{cm}^2"
+    ends = _calc_long(params["ends"], sf3, conv)
+    full = [
+        MemoLine(
+            rf"\text{{three rectangles}} = 3 \times {s} \times {length}"
+            rf" = {params['rectangles']}",
+            engine=1,
+        ),
+        MemoLine(
+            rf"\text{{two ends}} = 2 \times \tfrac{{1}}{{2}} \times {s} \times {s}"
+            rf" \times \sin 60^\circ = {ends}",
+            engine=1,
+        ),
+        MemoLine(
+            rf"\text{{total}} = {params['rectangles']} + {ends}"
+            rf" = {_calc_value(params['area'], sf3, conv, cm2)}",
+            engine=2,
+        ),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A prism is {length} cm long. Its cross-section is an equilateral "
+            f"triangle with sides of {s} cm. Calculate the total surface area of "
+            "the prism."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+@registers(cuboid_spheres_left)
+def template_cuboid_spheres_left(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 Specimen P4 6: a solid
+    metal cuboid of known volume; (a) its height, (b) the metal left after casting
+    spheres (see ``content/problems/cuboid_spheres_left.py``)."""
+    return ProblemCard(
+        instruction=(
+            f"A cuboid of solid metal has a volume of {params['volume']} cm³."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            bind_conv(CUBOID_SPHERES_LEFT_PARTS, conv),
+            cuboid_spheres_left,
+            params,
+            detail,
+        ),
+    )
+
+
+def _cuboid_spheres_left_height(p: dict, *, conv: Conventions) -> PartText:
+    ln, w, v = p["length"], p["width"], p["volume"]
+    return PartText(
+        f"The base of the cuboid measures {ln} cm by {w} cm. "
+        "Calculate the height of the cuboid.",
+        [
+            MemoLine(rf"{ln} \times {w} \times h = {v}", engine=1),
+            MemoLine(
+                rf"h = \frac{{{v}}}{{{ln} \times {w}}} = {p['height']}\ \text{{cm}}",
+                engine=1,
+            ),
+        ],
+    )
+
+
+def _cuboid_spheres_left_left(p: dict, *, conv: Conventions) -> PartText:
+    sf3, cm3 = ("sf", 3), r"\ \text{cm}^3"
+    r = _dec_exact(p["radius"], conv)
+    spheres = _calc_long(p["spheres_volume"], sf3, conv)
+    radius = conv.num_text(_dec_exact(p["radius"], CAMBRIDGE))
+    return PartText(
+        f"The cuboid is melted down and cast into {p['count']} spheres, each of "
+        f"radius {radius} cm, with some metal left over. Find the volume of the "
+        "metal left over.",
+        [
+            MemoLine(
+                rf"\text{{volume of the spheres}} = {p['count']} \times"
+                rf" \tfrac{{4}}{{3}} \pi \times {r}^3 = {spheres}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"\text{{left over}} = {p['volume']} - {spheres}"
+                rf" = {_calc_value(p['left'], sf3, conv, cm3)}",
+                engine=1,
+            ),
+        ],
+    )
+
+
+CUBOID_SPHERES_LEFT_PARTS = (
+    PartSpec("height", _cuboid_spheres_left_height, default_marks=2),
+    PartSpec("left", _cuboid_spheres_left_left, default_marks=2),
+)
+
+
+@registers(map_bearing_back)
+def template_map_bearing_back(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 Specimen P4 5: a map to
+    scale; (a) an actual distance, (b) a measured bearing, (c) the bearing back
+    (see ``content/problems/map_bearing_back.py``)."""
+    return ProblemCard(
+        instruction=(
+            "The map shows two villages, $P$ and $Q$, with a north line at each. "
+            f"It is drawn to a scale of 1 cm to {params['scale']} km."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=map_bearing_back_svg(params),
+        subparts=compose_parts(
+            bind_conv(MAP_BEARING_BACK_PARTS, conv), map_bearing_back, params, detail
+        ),
+    )
+
+
+def _cm(mm: int, conv: Conventions) -> str:
+    """A whole number of millimetres in centimetres to 1 dp, as measured: 11.0."""
+    return conv.num_tex(f"{mm // 10}.{mm % 10}")
+
+
+def _map_bearing_back_distance(p: dict, *, conv: Conventions) -> PartText:
+    k, cm = p["scale"], _cm(p["map_mm"], conv)
+    lo = _cm(p["map_mm"] - 1, conv)
+    hi = _cm(p["map_mm"] + 1, conv)
+    km = _dec_exact(p["distance"], conv)
+    band_lo = _dec_exact(p["distance"] - p["distance_tolerance"], conv)
+    band_hi = _dec_exact(p["distance"] + p["distance_tolerance"], conv)
+    return PartText(
+        "Find the actual distance from $P$ to $Q$, in kilometres.",
+        [
+            rf"PQ = {cm}\ \text{{cm on the map (accept {lo} to {hi})}}",
+            MemoLine(
+                rf"{cm} \times {k} = {km}\ \text{{km}}"
+                rf"\quad \text{{(accept {band_lo} to {band_hi})}}",
+                engine=1,
+            ),
+        ],
+    )
+
+
+def _accept_degrees(b: int) -> str:
+    """The memo's band for a bearing measured to a degree: (accept 118° to 120°)."""
+    return (
+        rf"\text{{(accept }}{b - 1:03d}^\circ\text{{ to }}{b + 1:03d}^\circ"
+        r"\text{)}"
+    )
+
+
+def _map_bearing_back_bearing(p: dict, *, conv: Conventions) -> PartText:
+    b = p["bearing"]
+    return PartText(
+        "Measure the bearing of $Q$ from $P$.",
+        [
+            MemoLine(
+                rf"{b:03d}^\circ \quad" + _accept_degrees(b),
+                engine=1,
+            ),
+        ],
+    )
+
+
+def _map_bearing_back_back(p: dict, *, conv: Conventions) -> PartText:
+    b, back = p["bearing"], p["back"]
+    return PartText(
+        "Work out the bearing of $P$ from $Q$. Show your working.",
+        [
+            r"\text{the bearings of a line from each end differ by } 180^\circ",
+            MemoLine(
+                rf"{b:03d}^\circ + 180^\circ = {back:03d}^\circ \quad"
+                + _accept_degrees(back),
+                engine=2,
+            ),
+            r"\text{(follow through: their (b)} + 180^\circ \text{ earns both marks)}",
+        ],
+    )
+
+
+MAP_BEARING_BACK_PARTS = (
+    PartSpec("distance", _map_bearing_back_distance, default_marks=1),
+    PartSpec("bearing", _map_bearing_back_bearing, default_marks=1),
+    PartSpec("back", _map_bearing_back_back, default_marks=2),
+)
+
+
+def _map_north(x: float, y: float) -> str:
+    """A north line standing on (x, y), in the map's millimetres, with its arrow."""
+    return (
+        f'<line x1="{x:.2f}" y1="{y:.2f}" x2="{x:.2f}" y2="{y - 12:.2f}" '
+        'stroke="#000" stroke-width="0.3"/>'
+        f'<path d="M{x - 1.2:.2f},{y - 9.5:.2f} L{x:.2f},{y - 12:.2f} '
+        f'L{x + 1.2:.2f},{y - 9.5:.2f}" fill="none" stroke="#000" '
+        'stroke-width="0.3"/>'
+        f'<text x="{x - 1.3:.2f}" y="{y - 13.2:.2f}" font-size="3.5">N</text>'
+    )
+
+
+def _map_scale_bar(x: float, y: float, scale: int) -> str:
+    """A 4 cm scale bar from (x, y), a segment a centimetre, labelled in km. It is
+    part of the drawing, so if a printer shrinks the page it shrinks with the map
+    and the distance still comes out right."""
+    out = []
+    for i in range(4):
+        fill = "#000" if i % 2 == 0 else "#fff"
+        out.append(
+            f'<rect x="{x + 10 * i:.2f}" y="{y:.2f}" width="10" height="1.5" '
+            f'fill="{fill}" stroke="#000" stroke-width="0.25"/>'
+        )
+    for i in range(5):
+        out.append(
+            f'<text x="{x + 10 * i:.2f}" y="{y + 4.8:.2f}" font-size="3" '
+            f'text-anchor="middle">{scale * i}</text>'
+        )
+    out.append(f'<text x="{x + 44:.2f}" y="{y + 4.8:.2f}" font-size="3">km</text>')
+    return "".join(out)
+
+
+def map_bearing_back_svg(p: dict) -> str:
+    """The map, drawn to true size: the SVG's width and height are in millimetres,
+    so a page printed at 100% measures PQ at the drawn length and the bearing at
+    the drawn angle (an angle survives any shrinking; the scale bar keeps the
+    distance)."""
+    d, theta = p["map_mm"], math.radians(p["bearing"])
+    dx, dy = d * math.sin(theta), -d * math.cos(theta)  # y grows down the page
+    px, py = 12.0, 20.0  # room for P's label and its north line above
+    qx, qy = px + dx, py + dy
+    bar_y = max(py, qy) + 10
+    width = max(qx + 12, 12 + 50)
+    height = bar_y + 8
+    body = (
+        f'<line x1="{px:.2f}" y1="{py:.2f}" x2="{qx:.2f}" y2="{qy:.2f}" '
+        'stroke="#000" stroke-width="0.35"/>'
+        f'<circle cx="{px:.2f}" cy="{py:.2f}" r="0.7"/>'
+        f'<circle cx="{qx:.2f}" cy="{qy:.2f}" r="0.7"/>'
+        f'<text x="{px - 5:.2f}" y="{py + 1.3:.2f}" font-size="4" '
+        'font-style="italic">P</text>'
+        f'<text x="{qx + 2:.2f}" y="{qy + 4.5:.2f}" font-size="4" '
+        'font-style="italic">Q</text>'
+        + _map_north(px, py)
+        + _map_north(qx, qy)
+        + _map_scale_bar(12, bar_y, p["scale"])
+    )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.1f}mm" '
+        f'height="{height:.1f}mm" viewBox="0 0 {width:.1f} {height:.1f}" '
+        f'font-family="serif">{body}</svg>'
+    )

@@ -73,6 +73,11 @@ from content.problems.triangle_angles import (
     triangle_exterior,
     triangle_isosceles,
 )
+from content.problems.triangle_construct_sss import (
+    apex,
+    extent,
+    triangle_construct_sss,
+)
 from render.geometry import (
     Angle,
     GeometryFigure,
@@ -3814,3 +3819,94 @@ CYCLIC_QUAD_TANGENT_PROPORTION_PARTS = (
     PartSpec("equal", _tangent_proportion_equal, default_marks=3),
     PartSpec("combined", _tangent_proportion_combined, default_marks=4),
 )
+
+
+@registers(triangle_construct_sss)
+def template_triangle_construct_sss(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0580 2025 Specimen P4 2: the side PQ printed to
+    true size; construct triangle PQR from QR and PR (see
+    ``content/problems/triangle_construct_sss.py``). Wholly hand-marked; the memo
+    draws the construction to mark against."""
+    pq, qr, pr = params["pq"], params["qr"], params["pr"]
+    full = [
+        rf"\text{{an arc of radius {qr} cm centred on }} Q",
+        rf"\text{{an arc of radius {pr} cm centred on }} P",
+        MemoLine(
+            r"R \text{ where the arcs cross; } QR \text{ and } PR"
+            r"\text{ ruled, arcs shown}",
+            hand=2,
+        ),
+        r"\text{one mark of the two instead for the triangle without arcs}",
+    ]
+    return ProblemCard(
+        instruction=(
+            f"The line $PQ$, {pq}\u00a0cm long, is one side of triangle $PQR$, in "
+            f"which $QR = {qr}$\u00a0cm and $PR = {pr}$\u00a0cm. Using a ruler and "
+            "compasses only, "
+            "construct triangle $PQR$. Leave your construction arcs."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[2:3],
+        graph_svg=triangle_construct_svg(params),
+        memo_svg=triangle_construct_svg(params, constructed=True),
+    )
+
+
+_TCS_MARGIN = 15.0  # mm round the drawing space, for the labels
+
+
+def _tcs_frame() -> tuple[float, float, float, float]:
+    """P's place and the drawing's size, in mm: fixed over every draw, so the
+    space left for the construction says nothing about where R goes."""
+    right, above, below = extent()
+    px, py = _TCS_MARGIN, _TCS_MARGIN + 10 * above
+    return px, py, px + 10 * right + _TCS_MARGIN, py + 10 * below + _TCS_MARGIN
+
+
+def _tcs_arc(cx: float, cy: float, r: float, through: tuple[float, float]) -> str:
+    """A short arc of radius r (mm) centred on (cx, cy), 12° either side of the
+    point it passes through."""
+    mid = math.atan2(through[1] - cy, through[0] - cx)
+    a, b = mid - math.radians(12), mid + math.radians(12)
+    x1, y1 = cx + r * math.cos(a), cy + r * math.sin(a)
+    x2, y2 = cx + r * math.cos(b), cy + r * math.sin(b)
+    return (
+        f'<path d="M{x1:.2f},{y1:.2f} A{r:.2f},{r:.2f} 0 0 1 {x2:.2f},{y2:.2f}" '
+        'fill="none" stroke="#000" stroke-width="0.25"/>'
+    )
+
+
+def triangle_construct_svg(p: dict, *, constructed: bool = False) -> str:
+    """PQ upright to true size (the SVG's units are millimetres), in a drawing
+    space fixed for every draw; ``constructed`` adds the arcs, R and the two
+    sides, for the memo."""
+    px, py, width, height = _tcs_frame()
+    qx, qy = px, py + 10 * p["pq"]
+    body = [
+        f'<line x1="{px:.2f}" y1="{py:.2f}" x2="{qx:.2f}" y2="{qy:.2f}" '
+        'stroke="#000" stroke-width="0.35"/>',
+        f'<text x="{px - 5:.2f}" y="{py + 1.3:.2f}" font-size="4" '
+        'font-style="italic">P</text>',
+        f'<text x="{qx - 5:.2f}" y="{qy + 1.3:.2f}" font-size="4" '
+        'font-style="italic">Q</text>',
+    ]
+    if constructed:
+        ax, ay = apex(p["pq"], p["qr"], p["pr"])
+        rx, ry = px + 10 * ax, py + 10 * ay
+        body += [
+            _tcs_arc(qx, qy, 10 * p["qr"], (rx, ry)),
+            _tcs_arc(px, py, 10 * p["pr"], (rx, ry)),
+            f'<line x1="{px:.2f}" y1="{py:.2f}" x2="{rx:.2f}" y2="{ry:.2f}" '
+            'stroke="#000" stroke-width="0.35"/>',
+            f'<line x1="{qx:.2f}" y1="{qy:.2f}" x2="{rx:.2f}" y2="{ry:.2f}" '
+            'stroke="#000" stroke-width="0.35"/>',
+            f'<text x="{rx + 6:.2f}" y="{ry + 1.3:.2f}" font-size="4" '
+            'font-style="italic">R</text>',
+        ]
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:.1f}mm" '
+        f'height="{height:.1f}mm" viewBox="0 0 {width:.1f} {height:.1f}" '
+        f'font-family="serif">{"".join(body)}</svg>'
+    )
