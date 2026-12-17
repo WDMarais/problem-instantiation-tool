@@ -4905,14 +4905,14 @@ _C0580_P4 = PaperSpec(
             "surface area of a triangular prism",
             problem_id="prism_equilateral_surface",
         ),
-        # STAND-IN: the source gives the derivative and asks for the unknown power and
-        # coefficient; derivative_polynomial asks it the other way round.
+        # 20 — power_rule_unknowns, built for it (2026-12-16): y with an unknown
+        # power and an unknown coefficient, and its derivative; B1 each, graded on
+        # the value.
         PaperSlot(
             "20",
             2,
-            "differentiate powers of x",
-            problem_id="derivative_polynomial",
-            stand_in="direction",
+            "the power rule backwards: an unknown power and coefficient",
+            problem_id="power_rule_unknowns",
         ),
         # 21 — algebraic_fraction_simplify, built for it (2026-12-16): B1 each
         # factorisation, A1 the answer in lowest terms; a correct answer implies the
