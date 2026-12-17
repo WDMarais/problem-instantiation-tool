@@ -11,7 +11,6 @@ import pytest
 from content.renderers.katex_static import _deno_bin
 from worksheets.generate import _chrome_slot
 from worksheets.paper import (
-    DRAFT_PAPERS,
     PAPERS,
     QNAV_TABS_MAX,
     build_paper,
@@ -54,7 +53,7 @@ def page_file(tmp_path_factory):
 @pytest.fixture(scope="module")
 def cambridge_file(tmp_path_factory):
     # lettered parts with no dots in their numbers: 5(a), 14(a)(ii)
-    spec = DRAFT_PAPERS["0580_2025_specimen_p4"]
+    spec = PAPERS["0580_2025_specimen_p4"]
     path = tmp_path_factory.mktemp("tabs") / "c0580.html"
     path.write_text(render_paper_html(spec, build_paper(spec, seed=7), seed=7))
     return path.as_uri()
