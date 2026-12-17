@@ -26,6 +26,7 @@ import random
 import re
 import urllib.request
 from contextlib import asynccontextmanager
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
@@ -985,10 +986,18 @@ def _landing_page(*, tool: str, url: str) -> HTMLResponse:
     ).replace("__TOOL__", tool)
     # one <select> rather than a tab per paper: a row of tabs ran off a phone's
     # screen (and off the card on a desktop) once there were ten papers
+    # grouped by board, as in the tool's menu
     papers = "".join(
-        f'<option value="{pid}" data-pid="{pid}" '
-        f'data-qs="{",".join(_home_questions(pid))}">{html.escape(spec.source)}</option>'
-        for pid, spec in PAPERS.items()
+        f'<optgroup label="{html.escape(_PAPER_GROUPS[group][0])}">'
+        + "".join(
+            f'<option value="{pid}" data-pid="{pid}" '
+            f'data-qs="{",".join(_home_questions(pid))}">'
+            f"{html.escape(name.sitting)} · {name.paper}</option>"
+            for papers in sittings.values()
+            for pid, _spec, name in papers
+        )
+        + "</optgroup>"
+        for group, sittings in _grouped_papers(PAPERS).items()
     )
     return HTMLResponse(
         page.replace("<!--katex-style-->", KATEX_LINK)
@@ -1034,6 +1043,101 @@ def index() -> HTMLResponse:
     )
 
 
+class UnlabelledPaper(ValueError):
+    """A paper's source doesn't read as "<year> <May/June|November> P<n>" (NSC) or
+    "Cambridge <syllabus> <year> <sitting> P<n>"."""
+
+
+class UnknownPaperGroup(ValueError):
+    """A paper belongs in a menu group that _PAPER_GROUPS doesn't list, or its
+    PaperSpec.curriculum isn't the board its source names."""
+
+
+_SOURCE = re.compile(r"^(\d{4}) (May/June|November) P([12])$")
+_CAMBRIDGE_SOURCE = re.compile(
+    r"^Cambridge (\d{4}) (\d{4}) (Specimen|Feb/March|May/June|Oct/Nov) P([1-6])$"
+)
+
+
+@dataclass(frozen=True)
+class PaperName:
+    """How the site names a paper, read off its source."""
+
+    group: str  # its menu group, a key of _PAPER_GROUPS: "nsc", "cambridge 0580"
+    board: str  # "" for the NSC, else "Cambridge 0580": leads the name on its own
+    sitting: str  # "May/June 2026", "Specimen 2025"
+    paper: str  # "Paper 1"
+
+    @property
+    def label(self) -> str:
+        return " · ".join(p for p in (self.board, self.sitting, self.paper) if p)
+
+
+def _paper_name(source: str) -> PaperName:
+    m = _SOURCE.match(source.removesuffix(" (partial)"))
+    if m is not None:
+        return PaperName("nsc", "", f"{m[2]} {m[1]}", f"Paper {m[3]}")
+    m = _CAMBRIDGE_SOURCE.match(source)
+    if m is not None:
+        return PaperName(
+            f"cambridge {m[1]}", f"Cambridge {m[1]}", f"{m[3]} {m[2]}", f"Paper {m[4]}"
+        )
+    raise UnlabelledPaper(f"can't name the paper from its source {source!r}")
+
+
+def _paper_label(source: str) -> str:
+    """A paper's name where it stands alone: "May/June 2026 · Paper 1"; a paper of
+    another board than the NSC leads with it, "Cambridge 0580 · Specimen 2025 ·
+    Paper 4"."""
+    return _paper_name(source).label
+
+
+# The menu's paper groups, in order: each one's heading, and who it is not
+# affiliated with (its disclaimer). A key's first word is its board, which is the
+# PaperSpec.curriculum of every paper in it.
+# The board switch's name for each board (the first word of a group's key), in
+# the switch's order.
+_BOARDS = {"nsc": "NSC", "cambridge": "Cambridge"}
+_PAPER_GROUPS = {
+    "nsc": ("NSC Grade 12 Maths", "the Department of Basic Education"),
+    "cambridge 0580": (
+        "Cambridge IGCSE Maths 0580",
+        "Cambridge University Press & Assessment",
+    ),
+}
+
+
+def _paper_group(pid: str, spec: PaperSpec) -> PaperName:
+    """*spec*'s name, checked against the menu's groups."""
+    name = _paper_name(spec.source)
+    if name.group not in _PAPER_GROUPS:
+        raise UnknownPaperGroup(
+            f"{pid}: menu group {name.group!r} is not one of {list(_PAPER_GROUPS)}"
+        )
+    if name.group.split()[0] not in _BOARDS:
+        raise UnknownPaperGroup(
+            f"{pid}: board {name.group.split()[0]!r} is not one of {list(_BOARDS)}"
+        )
+    if name.group.split()[0] != spec.curriculum:
+        raise UnknownPaperGroup(
+            f"{pid}: its source names the board {name.group.split()[0]!r}, "
+            f"its curriculum is {spec.curriculum!r}"
+        )
+    return name
+
+
+def _grouped_papers(
+    papers: dict[str, PaperSpec],
+) -> dict[str, dict[str, list[tuple[str, PaperSpec, PaperName]]]]:
+    """*papers* by menu group (in _PAPER_GROUPS's order), then by sitting (in the
+    papers' own order: newest first)."""
+    groups: dict[str, dict[str, list]] = {g: {} for g in _PAPER_GROUPS}
+    for pid, spec in papers.items():
+        name = _paper_group(pid, spec)
+        groups[name.group].setdefault(name.sitting, []).append((pid, spec, name))
+    return {g: sittings for g, sittings in groups.items() if sittings}
+
+
 def _button(doc: str, form: str, title: str, short: str = "") -> str:
     # *short* names the document in a few words, where a list of hand-outs needs it
     data = f' data-short="{html.escape(short)}"' if short else ""
@@ -1044,64 +1148,79 @@ def _button(doc: str, form: str, title: str, short: str = "") -> str:
     )
 
 
-def _section(heading: str, tier: str, buttons: list[str]) -> str:
+def _tier_tag(heading: str, tier: str) -> str:
     if tier not in TIERS:
         raise UnknownTier(
             f"menu section {heading!r}: tier {tier!r} is not one of {sorted(TIERS)}"
         )
-    tag = f'<span class="tier tier-{tier}">{TIERS[tier]}</span>'
+    return f'<span class="tier tier-{tier}">{TIERS[tier]}</span>'
+
+
+def _section(heading: str, tier: str, buttons: list[str]) -> str:
     return (
-        f'<section class="menu-section"><h2>{heading} {tag}</h2>'
+        f'<section class="menu-section"><h2>{heading} {_tier_tag(heading, tier)}</h2>'
         f"<ul>{''.join(buttons)}</ul></section>"
     )
 
 
-class UnlabelledPaper(ValueError):
-    """A paper's source doesn't read as "<year> <May/June|November> P<n>" (NSC) or
-    "Cambridge <syllabus> <year> <sitting> P<n>"."""
+def _paper_button(pid: str, spec: PaperSpec, name: PaperName) -> str:
+    # In the menu a row names the sitting and the group the board, so the button
+    # shows only "Paper 1"; the chooser copies the whole button, lead and all, and
+    # so names the paper in full.
+    lead = " · ".join(p for p in (name.board, name.sitting) if p)
+    draft = pid not in PAPERS
+    return _button(
+        f"paper/{pid}",
+        f'<span class="doc-lead">{html.escape(lead)} · </span>{name.paper}',
+        f"{'Draft · ' if draft else ''}{spec.total_marks} marks",
+        short=f"{'Draft ' if draft else ''}{spec.source}",
+    )
 
 
-_SOURCE = re.compile(r"^(\d{4}) (May/June|November) P([12])$")
-_CAMBRIDGE_SOURCE = re.compile(
-    r"^Cambridge (\d{4}) (\d{4}) (Specimen|Feb/March|May/June|Oct/Nov) P([1-6])$"
-)
-
-
-def _paper_label(source: str) -> str:
-    """The menu's name for a paper: "May/June 2026 · Paper 1", from its source;
-    a Cambridge one leads with its syllabus, "0580 · Specimen 2025 · Paper 4"."""
-    m = _SOURCE.match(source.removesuffix(" (partial)"))
-    if m is not None:
-        return f"{m[2]} {m[1]} · Paper {m[3]}"
-    m = _CAMBRIDGE_SOURCE.match(source)
-    if m is not None:
-        return f"{m[1]} · {m[3]} {m[2]} · Paper {m[4]}"
-    raise UnlabelledPaper(f"can't name the paper from its source {source!r}")
+def _paper_section(group: str, sittings: dict[str, list]) -> str:
+    heading, body = _PAPER_GROUPS[group]
+    rows = "".join(
+        f'<li class="sitting"><span class="sitting-name">{html.escape(sitting)}</span>'
+        f'<ul class="sitting-papers">'
+        + "".join(_paper_button(pid, spec, name) for pid, spec, name in papers)
+        + "</ul></li>"
+        for sitting, papers in sittings.items()
+    )
+    return (
+        f'<section class="menu-section papers" data-board="{group.split()[0]}">'
+        f"<h2>{heading} {_tier_tag(heading, _PAPER_TIER)}</h2>"
+        f"<ul>{rows}</ul>"
+        f'<p class="disclaimer">Independent practice material, not affiliated with'
+        f" or endorsed by {html.escape(body)}.</p></section>"
+    )
 
 
 @lru_cache(maxsize=1)
 def _menu_html() -> str:
     # the papers lead, on the left: they are what most visitors came for, and the
     # first document in the menu is the one a bare / opens; the sheets stack on the
-    # right (one column on a phone), so the menu only ever scrolls down
-    papers = [
-        _button(
-            f"paper/{pid}",
-            _paper_label(spec.source),
-            f"{spec.total_marks} marks",
-            short=spec.source,
+    # right (one column on a phone), so the menu only ever scrolls down. Served
+    # papers come before drafts, each group under its board's heading.
+    drafts = {pid: s for pid, s in SITE_PAPERS.items() if pid not in PAPERS}
+    groups = _grouped_papers({**PAPERS, **drafts})
+    papers = "".join(
+        _paper_section(group, sittings) for group, sittings in groups.items()
+    )
+    # A teacher works to one board, so with more than one the menu shows one at a
+    # time (demo.js): the open paper's, else the one last picked. Without the
+    # script every board shows, one under the other.
+    boards = [b for b in _BOARDS if any(g.split()[0] == b for g in groups)]
+    if len(boards) > 1:
+        papers = (
+            '<div class="boards" role="group" aria-label="Exam board">'
+            + "".join(
+                f'<button type="button" data-board="{b}" aria-pressed="false">'
+                f"{_BOARDS[b]}</button>"
+                for b in boards
+            )
+            + "</div>"
+            + papers
         )
-        for pid, spec in PAPERS.items()
-    ] + [
-        _button(
-            f"paper/{pid}",
-            _paper_label(spec.source),
-            f"Draft · {spec.total_marks} of 150 marks",
-            short=f"Draft {spec.source}",
-        )
-        for pid, spec in SITE_PAPERS.items()
-        if pid not in PAPERS
-    ]
     sheets = []
     for heading, prefix, tier in _SHEET_SECTIONS:
         buttons = []
@@ -1111,7 +1230,7 @@ def _menu_html() -> str:
         sheets.append(_section(heading, tier, buttons))
     return prerender_body(
         '<div class="menu-col">'
-        + _section("Exam papers", _PAPER_TIER, papers)
+        + papers
         + '</div><div class="menu-col">'
         + "".join(sheets)
         + "</div>"

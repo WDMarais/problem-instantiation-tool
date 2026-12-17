@@ -458,7 +458,9 @@ def test_paper_class_set_shows_each_students_own_questions():
 def test_every_menu_section_shows_its_tier():
     menu = _menu_html()
     headings = re.findall(r"<h2>(.*?)</h2>", menu)
-    assert len(headings) == len(_SHEET_SECTIONS) + 1  # the sheets, then the papers
+    # the papers, a section per board's group, then the sheets
+    groups = {app_module._paper_name(s.source).group for s in PAPERS.values()}
+    assert len(headings) == len(_SHEET_SECTIONS) + len(groups)
     for heading in headings:
         assert re.search(r'<span class="tier tier-[a-z]+">', heading), heading
 
@@ -474,7 +476,7 @@ def test_a_paper_is_named_by_its_sitting_and_number():
 
 def test_a_cambridge_paper_is_named_by_its_syllabus_sitting_and_number():
     assert app_module._paper_label("Cambridge 0580 2025 Specimen P4") == (
-        "0580 · Specimen 2025 · Paper 4"
+        "Cambridge 0580 · Specimen 2025 · Paper 4"
     )
     with pytest.raises(app_module.UnlabelledPaper, match="Paper 4"):
         app_module._paper_label("Cambridge 0580 2025 specimen Paper 4")
@@ -483,14 +485,89 @@ def test_a_cambridge_paper_is_named_by_its_syllabus_sitting_and_number():
 @needs_deno
 def test_the_menu_names_no_paper_in_house_jargon():
     menu = _menu_html()
-    for spec in PAPERS.values():
-        assert app_module._paper_label(spec.source) in menu
+    for pid, spec in PAPERS.items():
+        # the button's own words, its lead included (the chooser shows them all)
+        button = re.search(rf'data-doc="paper/{pid}"[^>]*>(.*?)</button>', menu)[1]
+        form = re.search(r'<span class="doc-form">(.*?)</span><span', button)[1]
+        text = html.unescape(re.sub(r"<[^>]+>", "", form))
+        assert text == app_module._paper_label(spec.source)
     assert "Variable instantiation" not in menu and "—" not in menu
 
 
 def test_a_section_with_an_unknown_tier_raises():
     with pytest.raises(UnknownTier, match="tier 'gratis' is not one of"):
         _section("Somewhere", "gratis", [])
+
+
+def _paper_sections(menu: str) -> dict[str, str]:
+    return dict(
+        re.findall(
+            r'<section class="menu-section papers" data-board="([a-z]+)">'
+            r"(.*?)</section>",
+            menu,
+        )
+    )
+
+
+@needs_deno
+def test_the_papers_are_grouped_by_board_each_with_its_own_disclaimer():
+    sections = _paper_sections(_menu_html())
+    assert list(sections) == ["nsc", "cambridge"]
+    for pid, spec in PAPERS.items():
+        assert f'data-doc="paper/{pid}"' in sections[spec.curriculum], pid
+    assert "Department of Basic Education" in sections["nsc"]
+    assert "Cambridge" not in sections["nsc"]
+    assert "Cambridge University Press &amp; Assessment" in sections["cambridge"]
+    assert "Department of Basic Education" not in sections["cambridge"]
+
+
+@needs_deno
+def test_a_sitting_s_papers_share_its_row():
+    nsc = _paper_sections(_menu_html())["nsc"]
+    row = re.search(
+        r'<li class="sitting"><span class="sitting-name">'
+        r"May/June 2026</span>(.*?)</ul></li>",
+        nsc,
+    )[1]
+    assert re.findall(r'data-doc="paper/([^"]+)"', row) == ["2026_mj_p1", "2026_mj_p2"]
+
+
+@needs_deno
+def test_the_board_switch_names_each_board_the_menu_holds():
+    switch = re.search(r'<div class="boards"[^>]*>(.*?)</div>', _menu_html())[1]
+    assert re.findall(r'data-board="([a-z]+)"[^>]*>([^<]+)<', switch) == [
+        ("nsc", "NSC"),
+        ("cambridge", "Cambridge"),
+    ]
+
+
+def test_a_paper_of_an_unknown_board_raises(monkeypatch):
+    monkeypatch.delitem(app_module._BOARDS, "cambridge")
+    with pytest.raises(app_module.UnknownPaperGroup, match="board 'cambridge'"):
+        app_module._paper_group("p", PAPERS["0580_2025_specimen_p4"])
+
+
+def test_a_paper_outside_the_menu_s_groups_raises():
+    from dataclasses import replace
+
+    spec = PAPERS["0580_2025_specimen_p4"]
+    physics = replace(spec, source="Cambridge 0625 2025 Specimen P4")
+    with pytest.raises(app_module.UnknownPaperGroup, match="'cambridge 0625'"):
+        app_module._paper_group("p", physics)
+    wrong_board = replace(spec, source="2025 May/June P1")
+    with pytest.raises(app_module.UnknownPaperGroup, match="curriculum is 'cambridge'"):
+        app_module._paper_group("p", wrong_board)
+
+
+def test_the_front_page_lists_its_papers_by_board():
+    page = client.get("/home").text
+    groups = re.findall(r'<optgroup label="([^"]+)">(.*?)</optgroup>', page)
+    assert [label for label, _ in groups] == [
+        "NSC Grade 12 Maths",
+        "Cambridge IGCSE Maths 0580",
+    ]
+    assert '<option value="0580_2025_specimen_p4"' in groups[1][1]
+    assert ">Specimen 2025 · Paper 4</option>" in groups[1][1]
 
 
 @pytest.mark.parametrize(
@@ -1027,7 +1104,7 @@ def test_with_the_flag_a_draft_is_served_and_labelled(monkeypatch, a_draft):
     _menu_html.cache_clear()
     try:
         menu = _menu_html()
-        assert "November 2022 · Paper 2" in menu and "Draft · " in menu
+        assert "November 2022 · </span>Paper 2" in menu and "Draft · " in menu
         assert client.get(f"/paper/{a_draft}?seed=1").status_code == 200
         assert set(DRAFT_PAPERS) <= set(app_module.SITE_PAPERS)
     finally:

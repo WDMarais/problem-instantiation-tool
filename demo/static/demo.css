@@ -127,7 +127,7 @@ body {
 .menu-section { padding-bottom: 12px; }
 .picker h2 {
     font: bold 11px/1 var(--ui); letter-spacing: 0.07em; text-transform: uppercase;
-    color: var(--faint); margin: 4px 8px 6px;
+    color: var(--muted); margin: 4px 8px 6px;  /* --faint fails contrast at 11px */
 }
 .picker ul { list-style: none; }
 .picker .tier {
@@ -135,9 +135,29 @@ body {
     font-size: 10px; letter-spacing: 0.06em; vertical-align: 1px;
 }
 .picker .tier-free { color: var(--free-ink); background: var(--free-bg); }
-.picker .disclaimer {
-    grid-column: 1 / -1; margin: 0 8px; font: 12px/1.4 var(--ui); color: var(--muted);
+.picker .disclaimer { margin: 4px 8px 0; font: 12px/1.4 var(--ui); color: var(--muted); }
+/* A paper row: its sitting, then its papers side by side. The board is the
+   section's heading and the sitting the row's, so a button shows only "Paper 1";
+   the chooser, which copies the button, shows the lead too. */
+.picker .doc-lead { display: none; }
+.picker section.papers[hidden] { display: none; }
+/* the board switch: one board's papers at a time (demo.js) */
+.picker .boards { display: flex; gap: 0; margin: 2px 8px 10px; font: 13px/1 var(--ui); }
+.picker .boards button {
+    flex: 1; padding: 7px 10px; cursor: pointer; color: inherit; background: none;
+    border: 1px solid var(--line-strong);
 }
+.picker .boards button + button { border-left: 0; }
+.picker .boards button:first-child { border-radius: 4px 0 0 4px; }
+.picker .boards button:last-child { border-radius: 0 4px 4px 0; }
+.picker .boards button[aria-pressed="true"] {
+    background: var(--accent-soft); border-color: var(--accent); font-weight: 600;
+}
+.picker .boards button[aria-pressed="true"] + button { border-left: 1px solid var(--accent); }
+.picker li.sitting { display: flex; align-items: center; gap: 4px; }
+.picker .sitting-name { flex: 0 0 7.4em; padding-left: 8px; font-size: 14px; }
+.picker .sitting-papers { display: flex; flex: 1; gap: 2px; min-width: 0; }
+.picker .sitting-papers li { flex: 1; min-width: 0; }
 .toolbar button.doc {
     display: block; width: 100%; text-align: left; cursor: pointer;
     font: inherit; color: inherit; background: none;
