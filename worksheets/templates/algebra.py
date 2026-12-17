@@ -24,6 +24,7 @@ from content.problems.fraction_equation_cross_multiply import (
     fraction_equation_cross_multiply,
 )
 from content.problems.integers_in_double_inequality import integers_in_double_inequality
+from content.problems.line_curve_meet_2dp import line_curve_meet_2dp
 from content.problems.linear_equation import problem as linear_add_pos_problem
 from content.problems.linear_equations import (
     linear_double_inequality,
@@ -62,6 +63,7 @@ from content.problems.zero_product_rule import (
 )
 from content.steps.simultaneous import letters
 from content.steps.zero_product import factor
+from problem_instantiation_tool.verifier import rounded_text
 from worksheets.cards import (
     MemoLine,
     ProblemCard,
@@ -1406,3 +1408,63 @@ def template_bounds_greatest_speed(
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
     )
+
+
+@registers(line_curve_meet_2dp)
+def template_line_curve_meet_2dp(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    m, k, p, q = params["m"], params["k"], params["p"], params["q"]
+    b, c, disc = params["b"], params["c"], params["disc"]
+    xa, ya, xb, yb = params["xa"], params["ya"], params["xb"], params["yb"]
+    line = _linear_latex(m, k)
+    dp2 = ("dp", 2)
+
+    def point(x, y) -> str:
+        return f"({_dp2_tex(x, conv)}{conv.point_sep}{_dp2_tex(y, conv)})"
+
+    full = [
+        rf"{_poly_latex(p, q)} = {line}",
+        rf"{_poly_latex(b, c)} = 0",
+        rf"x = \dfrac{{{-b} \pm \sqrt{{{disc}}}}}{{2}}"
+        + (
+            rf" = \dfrac{{{-b} \pm {sympy.sqrt(disc)}}}{{2}}"
+            if sympy.sqrt(disc).is_Integer
+            else ""
+        ),
+        MemoLine.of(  # B4: the two x values, 2 marks each
+            Ticked(rf"x = {_calc_value(xa, dp2, conv)}", engine=2),
+            r" \;\text{ or }\; ",
+            Ticked(rf"x = {_calc_value(xb, dp2, conv)}", engine=2),
+        ),
+        MemoLine.of(  # B6 with the y values, a mark each
+            rf"y = {line}:\; A",
+            Ticked(point(xa, ya), engine=1),
+            r" \;\text{ and }\; B",
+            Ticked(point(xb, yb), engine=1),
+        ),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"The line $y = {line}$ and the curve $y = {_poly_latex(p, q)}$ meet "
+            "at two points, $A$ and $B$, with $A$ to the left of $B$. Find the "
+            "coordinates of $A$ and of $B$, each correct to 2 decimal places."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-2:],
+    )
+
+
+def _linear_latex(m: int, k: int) -> str:
+    """mx + k as printed: '2x + 1', '-x', '4' (a level line)."""
+    if m == 0:
+        return f"{k}"
+    return f"{_term(m, 'x')} {_add_const(k)}".strip()
+
+
+def _dp2_tex(v, conv: Conventions) -> str:
+    """A coordinate to 2 dp, or exactly where it is exact at 2 dp (1.5, not 1.50)."""
+    rounded = rounded_text(v, ("dp", 2))
+    if sympy.N(v - sympy.Rational(rounded), 30) == 0:
+        return _dec_exact(v, conv)
+    return conv.num_tex(rounded)

@@ -4946,15 +4946,14 @@ _C0580_P4 = PaperSpec(
             "upper and lower bounds: greatest speed",
             problem_id="bounds_greatest_speed",
         ),
-        # STAND-IN: the source's roots are irrational and wanted to 2 dp, priced 6;
-        # nonlinear_simultaneous draws integer roots and engine-grades 4 of the 6.
+        # 24 — line_curve_meet_2dp, built for it (2026-12-17): the roots irrational
+        # at their natural rate, wanted to 2 dp; graded as the source's B6/B4, 2
+        # marks each x and 1 each y.
         PaperSlot(
             "24",
             6,
-            "a line meets a parabola",
-            problem_id="nonlinear_simultaneous",
-            auto_marks=4,
-            stand_in="given",
+            "a line meets a parabola: both points to 2 decimal places",
+            problem_id="line_curve_meet_2dp",
         ),
     ),
 )
