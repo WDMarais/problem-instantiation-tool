@@ -2728,9 +2728,13 @@ def _sf3(x) -> str:
 
 
 def _segment_length_perpendicular_length(p: dict, *, conv: Conventions) -> PartText:
-    steps = [length_memo("AB", p["A"], p["B"])]
-    if not p["length"].is_Integer:
-        steps.append(rf"= {_sf3(p['length'])} \quad \text{{(3 sf)}}")
+    # M2 for the root, A1 for its value: on one line when the length is whole
+    whole = p["length"].is_Integer
+    steps = [MemoLine(length_memo("AB", p["A"], p["B"]), engine=3 if whole else 2)]
+    if not whole:
+        steps.append(
+            MemoLine(rf"= {_sf3(p['length'])} \quad \text{{(3 sf)}}", engine=1)
+        )
     return PartText("Calculate the length of $AB$.", steps)
 
 
@@ -2740,10 +2744,10 @@ def _segment_length_perpendicular_line(p: dict, *, conv: Conventions) -> PartTex
         f"through the point ${_comma_pt(p['P'])}$. Give your answer in the form "
         "$y = mx + c$.",
         [
-            gradient_memo("AB", p["A"], p["B"]),
-            perpendicular_memo(r"\perp", "AB", p["m_ab"]),
-            intercept_memo(p["m_perp"], p["P"]),
-            line_memo(None, p["m_perp"], p["c"]),
+            MemoLine(gradient_memo("AB", p["A"], p["B"]), engine=1),
+            MemoLine(perpendicular_memo(r"\perp", "AB", p["m_ab"]), engine=1),
+            MemoLine(intercept_memo(p["m_perp"], p["P"]), engine=1),
+            MemoLine(line_memo(None, p["m_perp"], p["c"]), engine=1),
         ],
     )
 
