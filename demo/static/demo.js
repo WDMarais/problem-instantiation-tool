@@ -308,7 +308,28 @@ function setSlim(slim) {
   if (slim) { setMenu(false); setBulk(false); }
 }
 
+// The papers show one exam board at a time: the open paper's, else the one last
+// picked here, else the first. Picking a board keeps it for next time.
+const boardButtons = [...menu.querySelectorAll('.boards button')];
+const boardSections = [...menu.querySelectorAll('section.papers')];
+function showBoard(board) {
+  if (!boardButtons.some(b => b.dataset.board === board)) board = boardButtons[0]?.dataset.board;
+  boardButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.board === board)));
+  boardSections.forEach(s => { s.hidden = boardButtons.length > 0 && s.dataset.board !== board; });
+}
+function openBoard() {
+  const open = menu.querySelector('[aria-current="true"]')?.closest('section.papers');
+  let kept = '';
+  try { kept = localStorage.getItem('pit.board') || ''; } catch {}
+  showBoard(open?.dataset.board || kept);
+}
+boardButtons.forEach(b => b.addEventListener('click', () => {
+  try { localStorage.setItem('pit.board', b.dataset.board); } catch {}
+  showBoard(b.dataset.board);
+}));
+
 function setMenu(open) {
+  if (open) openBoard();
   menu.hidden = !open;
   chooser.setAttribute('aria-expanded', String(open));
   if (open) menu.querySelector('[aria-current="true"]')?.focus();
