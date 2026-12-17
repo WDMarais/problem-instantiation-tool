@@ -265,6 +265,10 @@ class UnknownMemoBreak(ValueError):
     """A PaperSpec's memo_page_breaks names a question the paper does not have."""
 
 
+class UnknownPaperBreak(ValueError):
+    """A PaperSpec's paper_page_breaks names a slot the paper does not have."""
+
+
 @dataclass(frozen=True)
 class PaperSpec:
     """An ordered manifest mirroring a real paper's skeleton."""
@@ -278,6 +282,10 @@ class PaperSpec:
     # page boundary across seeds needs a break that fixes where its last pages
     # start. Named by question ("11"), not part.
     memo_page_breaks: tuple[str, ...] = ()
+    # The student copy's counterpart: slots ("5(c)") that start a fresh printed
+    # page, for a question whose last part straddles a page boundary across seeds.
+    # Named by the slot's printed number, a picked part's included.
+    paper_page_breaks: tuple[str, ...] = ()
     # Whose paper this mirrors: "nsc" (the DBE's NSC) or "cambridge" (IGCSE). What
     # reads it: the NSC corpus tags (corpus/coverage.py), which a Cambridge paper
     # has none of.
@@ -295,6 +303,18 @@ class PaperSpec:
             raise UnknownMemoBreak(
                 f"{self.source}: memo_page_breaks names {unknown}, "
                 "which are not questions of this paper"
+            )
+        numbers = {s.number for s in self.slots} | {
+            part_number(s.number, p.suffix if p.suffix is not None else str(i))
+            for s in self.slots
+            if s.parts
+            for i, p in enumerate(_picks(s), start=1)
+        }
+        unknown = [n for n in self.paper_page_breaks if n not in numbers]
+        if unknown:
+            raise UnknownPaperBreak(
+                f"{self.source}: paper_page_breaks names {unknown}, "
+                "which are not slots of this paper"
             )
 
     @property
@@ -777,7 +797,7 @@ body.tabbed .qsection.active { display: block; }
                    line-height: 1.6; }
     .memo-num.jump { text-decoration: none; }
     .q-memo-toggle, .q-memo { display: none; }
-    .memo-row.memo-break { break-before: page; }
+    .memo-row.memo-break, .slot.page-break { break-before: page; }
     @page { size: A4; margin: 18mm 16mm; }
 }
 """
@@ -1054,7 +1074,7 @@ _TABS_JS = """
 """
 
 
-def _slot_html(rs: RenderedSlot) -> str:
+def _slot_html(rs: RenderedSlot, *, page_break: bool = False) -> str:
     # one more than the levels below the question, capped at 3, the deepest the CSS
     # indents: NSC's 1.1.1 and its lettered 6.2.2(a) are 3, Cambridge's 14(a)(i) is
     # 3 under its 14(a)'s 2
@@ -1084,7 +1104,7 @@ def _slot_html(rs: RenderedSlot) -> str:
         )
     h = _working_height_mm(rs.slot.marks)
     return (
-        f'<div class="slot depth-{depth}">'
+        f'<div class="slot depth-{depth}{" page-break" if page_break else ""}">'
         f'<span class="slot-num">{rs.slot.number}</span>'
         f'<div class="slot-content">'
         f'<div class="slot-instruction">{rs.instruction}</div>'
@@ -1257,9 +1277,12 @@ def _masthead_html(
     )
 
 
-def _question_sections(rendered: list[RenderedSlot]) -> list[tuple[str, str]]:
+def _question_sections(
+    rendered: list[RenderedSlot], page_breaks: tuple[str, ...] = ()
+) -> list[tuple[str, str]]:
     """One ``(head, section_html)`` per question, grouping consecutive slots by
-    their leading question number ("1" of "1.1.1")."""
+    their leading question number ("1" of "1.1.1"). A slot in *page_breaks*
+    starts a printed page."""
     groups: list[tuple[str, list[RenderedSlot]]] = []
     for rs in rendered:
         head = question_of(rs.slot.number)
@@ -1269,7 +1292,9 @@ def _question_sections(rendered: list[RenderedSlot]) -> list[tuple[str, str]]:
     sections: list[tuple[str, str]] = []
     for head, slots in groups:
         q_marks = sum(rs.slot.marks for rs in slots)
-        body = "".join(_slot_html(rs) for rs in slots)
+        body = "".join(
+            _slot_html(rs, page_break=rs.slot.number in page_breaks) for rs in slots
+        )
         sections.append(
             (
                 head,
@@ -1352,7 +1377,7 @@ def render_paper_html(
     # a paper handed out without its memo, or the memo sent on its own afterwards
     if not (memo or questions):
         raise ValueError("a paper page with neither its questions nor its memo")
-    sections = _question_sections(rendered) if questions else []
+    sections = _question_sections(rendered, spec.paper_page_breaks) if questions else []
     nav_links = [
         f'<a href="#q{head}" data-target="q{head}">Q{head}</a>' for head, _ in sections
     ]
@@ -1383,7 +1408,9 @@ def _paper_body(
     spec: PaperSpec, rendered: list[RenderedSlot], *, seed: int | None = None
 ) -> str:
     """The student copy: masthead + questions — no memo, no tabs."""
-    sections = "".join(html for _, html in _question_sections(rendered))
+    sections = "".join(
+        html for _, html in _question_sections(rendered, spec.paper_page_breaks)
+    )
     return f'<div class="doc">{_masthead_html(spec, seed=seed)}{sections}</div>'
 
 
@@ -4693,6 +4720,10 @@ _C0580_P4 = PaperSpec(
     source="Cambridge 0580 2025 Specimen P4",
     disclaimer=_C0580_DISCLAIMER,
     curriculum="cambridge",
+    # 5(c) and 7(c) ran onto a second page on some seeds and not others (the
+    # map's and the tree's heights vary), so the student copy's count moved
+    # between 26 and 28 pages; both now always start a page (2026-12-17).
+    paper_page_breaks=("5(c)", "7(c)"),
     slots=(
         # 1 — integers_in_double_inequality, built for it (2026-12-14): one strict
         # end and one inclusive, the list graded whole for both marks.

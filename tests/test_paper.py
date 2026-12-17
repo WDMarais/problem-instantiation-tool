@@ -942,3 +942,29 @@ def test_a_memo_page_break_must_name_a_question_of_the_paper():
 
     with pytest.raises(UnknownMemoBreak, match="12"):
         replace(PAPERS["2024_nov_p2"], memo_page_breaks=("12",))
+
+
+def test_a_paper_page_break_starts_its_slot_and_nowhere_else():
+    # the student copy's counterpart: a question whose last part straddles a page
+    # boundary across seeds starts that part on a fresh page, so the count is fixed
+    from worksheets.paper import _question_sections, render_paper_html
+
+    spec = {**PAPERS, **DRAFT_PAPERS}["0580_2025_specimen_p4"]
+    rendered = build_paper(spec, seed=1)
+    html = "".join(h for _, h in _question_sections(rendered, spec.paper_page_breaks))
+    broken = re.findall(
+        r'<div class="slot depth-\d page-break"><span class="slot-num">([^<]+)<', html
+    )
+    assert broken == list(spec.paper_page_breaks)
+    assert "page-break" not in "".join(h for _, h in _question_sections(rendered))
+    assert "page-break" in render_paper_html(spec, rendered, seed=1)
+
+
+def test_a_paper_page_break_must_name_a_slot_of_the_paper():
+    from dataclasses import replace
+
+    from worksheets.paper import UnknownPaperBreak
+
+    spec = {**PAPERS, **DRAFT_PAPERS}["0580_2025_specimen_p4"]
+    with pytest.raises(UnknownPaperBreak, match=r"5\(d\)"):
+        replace(spec, paper_page_breaks=("5(d)",))
