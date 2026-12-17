@@ -532,6 +532,21 @@ def test_a_sitting_s_papers_share_its_row():
     assert re.findall(r'data-doc="paper/([^"]+)"', row) == ["2026_mj_p1", "2026_mj_p2"]
 
 
+@needs_deno
+def test_the_board_switch_names_each_board_the_menu_holds():
+    switch = re.search(r'<div class="boards"[^>]*>(.*?)</div>', _menu_html())[1]
+    assert re.findall(r'data-board="([a-z]+)"[^>]*>([^<]+)<', switch) == [
+        ("nsc", "NSC"),
+        ("cambridge", "Cambridge"),
+    ]
+
+
+def test_a_paper_of_an_unknown_board_raises(monkeypatch):
+    monkeypatch.delitem(app_module._BOARDS, "cambridge")
+    with pytest.raises(app_module.UnknownPaperGroup, match="board 'cambridge'"):
+        app_module._paper_group("p", PAPERS["0580_2025_specimen_p4"])
+
+
 def test_a_paper_outside_the_menu_s_groups_raises():
     from dataclasses import replace
 

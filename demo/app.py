@@ -1095,6 +1095,9 @@ def _paper_label(source: str) -> str:
 # The menu's paper groups, in order: each one's heading, and who it is not
 # affiliated with (its disclaimer). A key's first word is its board, which is the
 # PaperSpec.curriculum of every paper in it.
+# The board switch's name for each board (the first word of a group's key), in
+# the switch's order.
+_BOARDS = {"nsc": "NSC", "cambridge": "Cambridge"}
 _PAPER_GROUPS = {
     "nsc": ("NSC Grade 12 Maths", "the Department of Basic Education"),
     "cambridge 0580": (
@@ -1110,6 +1113,10 @@ def _paper_group(pid: str, spec: PaperSpec) -> PaperName:
     if name.group not in _PAPER_GROUPS:
         raise UnknownPaperGroup(
             f"{pid}: menu group {name.group!r} is not one of {list(_PAPER_GROUPS)}"
+        )
+    if name.group.split()[0] not in _BOARDS:
+        raise UnknownPaperGroup(
+            f"{pid}: board {name.group.split()[0]!r} is not one of {list(_BOARDS)}"
         )
     if name.group.split()[0] != spec.curriculum:
         raise UnknownPaperGroup(
@@ -1195,10 +1202,25 @@ def _menu_html() -> str:
     # right (one column on a phone), so the menu only ever scrolls down. Served
     # papers come before drafts, each group under its board's heading.
     drafts = {pid: s for pid, s in SITE_PAPERS.items() if pid not in PAPERS}
+    groups = _grouped_papers({**PAPERS, **drafts})
     papers = "".join(
-        _paper_section(group, sittings)
-        for group, sittings in _grouped_papers({**PAPERS, **drafts}).items()
+        _paper_section(group, sittings) for group, sittings in groups.items()
     )
+    # A teacher works to one board, so with more than one the menu shows one at a
+    # time (demo.js): the open paper's, else the one last picked. Without the
+    # script every board shows, one under the other.
+    boards = [b for b in _BOARDS if any(g.split()[0] == b for g in groups)]
+    if len(boards) > 1:
+        papers = (
+            '<div class="boards" role="group" aria-label="Exam board">'
+            + "".join(
+                f'<button type="button" data-board="{b}" aria-pressed="false">'
+                f"{_BOARDS[b]}</button>"
+                for b in boards
+            )
+            + "</div>"
+            + papers
+        )
     sheets = []
     for heading, prefix, tier in _SHEET_SECTIONS:
         buttons = []
