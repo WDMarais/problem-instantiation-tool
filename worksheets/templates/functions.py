@@ -28,6 +28,7 @@ from content.problems.hyperbola_from_line_meetings import hyperbola_from_line_me
 from content.problems.hyperbola_properties import hyperbola_properties
 from content.problems.hyperbola_properties import model as hyperbola_model
 from content.problems.line_from_graph import line_from_graph
+from content.problems.lines_region_draw import lines_region_draw
 from content.problems.log_inverse_shifted_range import log_inverse_shifted_range
 from content.problems.parabola_and_exponential import model as parabola_exp_model
 from content.problems.parabola_and_exponential import parabola_and_exponential
@@ -48,6 +49,7 @@ from render.cartesian import (
     ConstantLine,
     Label,
     Polyline,
+    Region,
     render_scene,
 )
 from render.cartesian import Point as ScenePoint
@@ -3040,8 +3042,11 @@ def speed_time_svg(v: int, t1: int, t2: int) -> str:
 
 def _speed_time_decelerate_decel(p: dict, *, conv: Conventions) -> PartText:
     steps = [
-        rf"\text{{deceleration}} = \frac{{{p['v']}}}{{{p['t2']} - {p['t1']}}}"
-        rf" = {sympy.latex(p['decel'])}\ \text{{m/s}}^2"
+        MemoLine(
+            rf"\text{{deceleration}} = \frac{{{p['v']}}}{{{p['t2']} - {p['t1']}}}"
+            rf" = {sympy.latex(p['decel'])}\ \text{{m/s}}^2",
+            engine=1,
+        )
     ]
     if not p["decel"].is_Integer:
         sf3 = f"{float(p['decel']):.3g}"
@@ -3059,10 +3064,16 @@ def _speed_time_decelerate_distance(p: dict, *, conv: Conventions) -> PartText:
         f"Calculate the total distance travelled in the {p['t2']} seconds, in metres.",
         [
             r"\text{distance} = \text{area under the graph}",
-            rf"{t1} \times {v} = {p['cruise']} \quad \text{{(rectangle)}}",
+            MemoLine(
+                rf"{t1} \times {v} = {p['cruise']} \quad \text{{(rectangle)}}",
+                engine=1,
+            ),
             rf"\tfrac{{1}}{{2}} \times {slow} \times {v} = {p['slowing']}"
             r" \quad \text{(triangle)}",
-            rf"{p['cruise']} + {p['slowing']} = {p['distance']}\ \text{{m}}",
+            MemoLine(
+                rf"{p['cruise']} + {p['slowing']} = {p['distance']}\ \text{{m}}",
+                engine=1,
+            ),
         ],
     )
 
@@ -3070,4 +3081,130 @@ def _speed_time_decelerate_distance(p: dict, *, conv: Conventions) -> PartText:
 SPEED_TIME_DECELERATE_PARTS = (
     PartSpec("decel", _speed_time_decelerate_decel, default_marks=1),
     PartSpec("distance", _speed_time_decelerate_distance, default_marks=2),
+)
+
+
+@registers(lines_region_draw)
+def template_lines_region_draw(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Draw y = mx and x + y = c on a grid from 0 to 8, then label the region
+    three inequalities define (Cambridge 0580 2025 Specimen P4 8)."""
+    return ProblemCard(
+        instruction=(
+            f"The grid shows ${conv.le.join(['0 ', ' x ', ' 8'])}$ and "
+            f"${conv.le.join(['0 ', ' y ', ' 8'])}$."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=lines_region_svg(params),
+        subparts=compose_parts(
+            bind_conv(LINES_REGION_DRAW_PARTS, conv), lines_region_draw, params, detail
+        ),
+    )
+
+
+def _lrd_line(m: int) -> str:
+    return "y = x" if m == 1 else f"y = {m}x"
+
+
+def _lrd_inequalities(p: dict, conv: Conventions) -> list[str]:
+    """R's three inequalities, in the source's order: the axis, y against mx,
+    then x + y against c."""
+    m, c = p["m"], p["c"]
+    rhs = "x" if m == 1 else f"{m}x"
+    if p["below"]:
+        first, second = f"y {conv.ge} 0", f"y {conv.le} {rhs}"
+    else:
+        first, second = f"x {conv.ge} 0", f"y {conv.ge} {rhs}"
+    third = f"x + y {conv.ge if p['beyond'] else conv.le} {c}"
+    return [first, second, third]
+
+
+def lines_region_svg(p: dict, *, lines: bool = False, region: bool = False) -> str:
+    """The 8 by 8 grid; with ``lines`` it draws y = mx and x + y = c, with
+    ``region`` it shades R and labels it at its centroid."""
+    m, c = p["m"], p["c"]
+    items: list = []
+    if region:
+        pts = p["corners"]
+        items.append(Region(tuple((float(x), float(y)) for x, y in pts)))
+        cx = float(sum(x for x, _ in pts)) / len(pts)
+        cy = float(sum(y for _, y in pts)) / len(pts)
+        items.append(Label(cx, cy - 0.15, "R", italic=True))
+    if lines:
+        top = min(8, 8 / m)
+        items.append(Polyline(((0, 0), (top, m * top))))
+        items.append(Polyline(((0, c), (c, 0))))
+        items.append(Label(top, m * top + 0.25, _lrd_line(m), anchor="end"))
+        # on the line a fifth of the way up from (c, 0), clear of the x-axis name
+        items.append(
+            Label(0.8 * c + 0.3, 0.2 * c + 0.3, f"x + y = {c}", anchor="start")
+        )
+    return render_scene(
+        CartesianScene(
+            x_min=0,
+            x_max=8,
+            y_min=0,
+            y_max=8,
+            items=tuple(items),
+            x_ticks=tuple(range(9)),
+            y_ticks=tuple(range(9)),
+            equal_aspect=True,
+        ),
+        width=320,
+        height=320,
+    )
+
+
+def _lines_region_draw_lines(p: dict, *, conv: Conventions) -> PartText:
+    m, c = p["m"], p["c"]
+    k, mk = p["through"]
+    return PartText(
+        f"On the grid, draw the lines ${_lrd_line(m)}$ and $x + y = {c}$.",
+        [
+            MemoLine(
+                rf"{_lrd_line(m)} \text{{ ruled through }} {conv.pt(0, 0)}"
+                rf" \text{{ and }} {conv.pt(k, mk)}",
+                hand=1,
+            ),
+            MemoLine(
+                rf"x + y = {c} \text{{ ruled through }} {conv.pt(0, c)}"
+                rf" \text{{ and }} {conv.pt(c, 0)}",
+                hand=2,
+            ),
+            r"\text{one mark of the two instead for a ruled line of gradient } -1"
+            rf" \text{{ or through }} {conv.pt(0, c)} \text{{ or }} {conv.pt(c, 0)}",
+        ],
+        memo_svg=lines_region_svg(p, lines=True),
+    )
+
+
+def _lines_region_draw_region(p: dict, *, conv: Conventions) -> PartText:
+    first, second, third = _lrd_inequalities(p, conv)
+    m, c = p["m"], p["c"]
+    if p["below"]:
+        sides = rf"\text{{below }} {_lrd_line(m)} \text{{, above the }} x\text{{-axis}}"
+    else:
+        sides = (
+            rf"\text{{above }} {_lrd_line(m)} \text{{, right of the }} y\text{{-axis}}"
+        )
+    away = "away from" if p["beyond"] else "towards"
+    corners = ",\\ ".join(conv.pt(x, y) for x, y in p["corners"])
+    return PartText(
+        f"Label the region $R$ on the grid, where $R$ satisfies ${first}$, "
+        f"${second}$ and ${third}$.",
+        [
+            rf"R: {sides} \text{{, and on the side of }} x + y = {c}"
+            rf"\text{{ {away} the origin}}",
+            rf"\text{{corners on the grid: }} {corners}",
+            MemoLine(r"R \text{ labelled in that region}", hand=1),
+        ],
+        memo_svg=lines_region_svg(p, lines=True, region=True),
+    )
+
+
+LINES_REGION_DRAW_PARTS = (
+    PartSpec("lines", _lines_region_draw_lines, default_marks=3),
+    PartSpec("region", _lines_region_draw_region, default_marks=1),
 )

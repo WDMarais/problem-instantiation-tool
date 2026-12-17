@@ -379,8 +379,9 @@ def sheet(name: str, seed: Seed = None) -> Response:
 MemoSetting = Literal["1", "0", "only"]
 
 
-# a redo set: the parts a student dropped marks on, as "1.1.2,4.3,6.2.2(b)"
-_PART = r"[\d.]+(\([a-z]\))?"
+# a redo set: the parts a student dropped marks on, as "1.1.2,4.3,6.2.2(b)", or
+# Cambridge's "14(a)(ii)"
+_PART = r"[\d.]+(\([a-z]+\))*"
 Parts = Annotated[str | None, Query(max_length=400, pattern=rf"^{_PART}(,{_PART})*$")]
 
 

@@ -30,6 +30,7 @@ from content.problems.future_value_annuity import (
     fv_annuity_n,
 )
 from content.problems.home_loan_term_total import home_loan_term_total
+from content.problems.interest_simple_compound import interest_simple_compound
 from content.problems.loan_deferred_final_payment import loan_deferred_final_payment
 from content.problems.loan_extra_payment import loan_extra_payment
 from content.problems.monthly_growth_rate import monthly_growth_rate
@@ -43,12 +44,13 @@ from content.problems.present_value_annuity import (
     pv_annuity_payment,
     pv_annuity_total_interest,
 )
+from problem_instantiation_tool.verifier import rounded_text
 from worksheets.cards import (
     MemoLine,
     ProblemCard,
     Ticked,
 )
-from worksheets.conventions import NSC, Conventions
+from worksheets.conventions import CAMBRIDGE, NSC, Conventions
 from worksheets.registration import registers
 from worksheets.templates._compound import (
     PartSpec,
@@ -56,7 +58,12 @@ from worksheets.templates._compound import (
     bind_conv,
     compose_parts,
 )
-from worksheets.templates._format import _half_up
+from worksheets.templates._format import (
+    _calc_long,
+    _calc_value,
+    _dec_exact,
+    _half_up,
+)
 
 # ── finance / annuities: display helpers ────────────────────────────────────────
 
@@ -1100,4 +1107,161 @@ def _ld_final(p: dict, conv: Conventions) -> PartText:
 LOAN_DEFERRED_FINAL_PAYMENT_PARTS = (
     PartSpec("months", _ld_months, default_marks=5),
     PartSpec("final", _ld_final, default_marks=4),
+)
+
+
+@registers(interest_simple_compound)
+def template_interest_simple_compound(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0580 2025 Specimen P4 14: an
+    amount in two equal halves, one at simple and one at compound interest; (a)
+    the values after n years, the percentage increase, the years for the compound
+    half to pass a target; (b) the rate of a separate compound investment (see
+    ``content/problems/interest_simple_compound.py``)."""
+    p = params
+    half = p["half"]
+    return ProblemCard(
+        instruction=(
+            f"An amount of {conv.money_text(2 * half, 0)} is invested in two equal "
+            f"halves. One {conv.money_text(half, 0)} earns simple interest at "
+            f"{_isc_rate_text(p['s'], conv)}% per year and the other "
+            f"{conv.money_text(half, 0)} earns compound interest at "
+            f"{_isc_rate_text(p['c'], conv)}% per year."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            bind_conv(INTEREST_SIMPLE_COMPOUND_PARTS, conv),
+            interest_simple_compound,
+            params,
+            detail,
+        ),
+    )
+
+
+_ISC_CENTS = ("dp", 2)
+_ISC_SF3 = ("sf", 3)
+_ISC_PCT = r"\%"
+
+
+def _isc_rate_text(rate: sympy.Rational, conv: Conventions) -> str:
+    """A rate in prose: ``2.5`` (``2,5`` for NSC)."""
+    return conv.num_text(_dec_exact(rate, CAMBRIDGE))
+
+
+def _isc_money(x: sympy.Rational, conv: Conventions) -> str:
+    """An amount exact to the cent in math: whole dollars bare (``$2400``), else
+    to the cent (``$2450.50``)."""
+    return conv.money_tex(float(x), 0 if x == int(x) else 2)
+
+
+def _isc_calc_money(x: sympy.Expr, conv: Conventions) -> str:
+    r"""A calculator amount: unrounded, then to the cent (``2343.3188\ldots =
+    $2343.32``); once where the two agree."""
+    longer = _calc_long(x, _ISC_CENTS, conv)
+    cents = sympy.Rational(rounded_text(x, _ISC_CENTS))
+    shown = conv.money_tex(float(cents))
+    if longer == _dec_exact(cents, conv):
+        return shown
+    return f"{conv.currency_tex}{longer} = {shown}"
+
+
+def _isc_factor(rate: sympy.Rational, conv: Conventions) -> str:
+    """The yearly multiplier 1 + rate/100, exactly: ``1.025``."""
+    return _dec_exact(1 + rate / 100, conv)
+
+
+def _interest_simple_compound_values(p: dict, *, conv: Conventions) -> PartText:
+    half, n = p["half"], p["n"]
+    return PartText(
+        f"Find the value of each investment after {n} years.",
+        [
+            MemoLine(
+                rf"\text{{simple interest}} = \frac{{{half} \times "
+                rf"{_dec_exact(p['s'], conv)} \times {n}}}{{100}}"
+                rf" = {_isc_money(p['interest'], conv)}",
+                engine=2,
+            ),
+            MemoLine(
+                rf"\text{{simple interest investment}} = {half} + "
+                rf"{_dec_exact(p['interest'], conv)}"
+                rf" = {_isc_money(p['simple_value'], conv)}",
+                engine=1,
+            ),
+            MemoLine(
+                rf"\text{{compound interest investment}} = {half} \times "
+                rf"{_isc_factor(p['c'], conv)}^{{{n}}}"
+                rf" = {_isc_calc_money(p['compound_value'], conv)}",
+                engine=2,
+            ),
+        ],
+    )
+
+
+def _interest_simple_compound_increase(p: dict, *, conv: Conventions) -> PartText:
+    half = p["half"]
+    compound_interest = p["compound_value"] - half
+    total = p["interest"] + compound_interest
+    total_long = _calc_long(total, _ISC_CENTS, conv)
+    increase = _calc_value(p["increase"], _ISC_SF3, conv, _ISC_PCT)
+    return PartText(
+        f"Find the percentage increase in the whole {conv.money_text(2 * half, 0)}"
+        f" after {p['n']} years.",
+        [
+            rf"\text{{total interest}} = {_dec_exact(p['interest'], conv)} + "
+            rf"{_calc_long(compound_interest, _ISC_CENTS, conv)} = {total_long}",
+            MemoLine(
+                rf"\text{{percentage increase}} = \frac{{{total_long}}}{{{2 * half}}}"
+                rf" \times 100 = {increase}",
+                engine=2,
+            ),
+        ],
+    )
+
+
+def _interest_simple_compound_years(p: dict, *, conv: Conventions) -> PartText:
+    half, years, target = p["half"], p["years"], p["target"]
+    factor = 1 + p["c"] / 100
+    shown = _isc_factor(p["c"], conv)
+
+    def trial(k: int, sign: str) -> str:
+        value = half * factor**k
+        return (
+            rf"{half} \times {shown}^{{{k}}} = {_calc_long(value, _ISC_CENTS, conv)}"
+            rf" {sign} {target}"
+        )
+
+    return PartText(
+        "Find the least whole number of years after which the compound interest "
+        f"investment is worth more than {conv.money_text(target, 0)}.",
+        [
+            trial(years - 1, conv.le),
+            trial(years, ">"),
+            MemoLine(rf"{years} \text{{ years}}", engine=3),
+        ],
+    )
+
+
+def _interest_simple_compound_rate(p: dict, *, conv: Conventions) -> PartText:
+    bp, by, ba = p["b_principal"], p["b_years"], p["b_amount"]
+    factor = 1 + p["rate"] / 100
+    return PartText(
+        f"A separate investment of {conv.money_text(bp, 0)} earns compound interest"
+        f" at $r$% per year. After {by} years it is worth "
+        f"{conv.money_text(ba, 0)}. Find $r$.",
+        [
+            rf"{bp}\left(1 + \frac{{r}}{{100}}\right)^{{{by}}} = {ba}",
+            rf"1 + \frac{{r}}{{100}} = \sqrt[{by}]{{\frac{{{ba}}}{{{bp}}}}}"
+            rf" = {_calc_long(factor, ('dp', 4), conv)}",
+            MemoLine(rf"r = {_calc_value(p['rate'], _ISC_SF3, conv)}", engine=3),
+        ],
+    )
+
+
+INTEREST_SIMPLE_COMPOUND_PARTS = (
+    PartSpec("values", _interest_simple_compound_values, default_marks=5),
+    PartSpec("increase", _interest_simple_compound_increase, default_marks=2),
+    PartSpec("years", _interest_simple_compound_years, default_marks=3),
+    PartSpec("rate", _interest_simple_compound_rate, default_marks=3),
 )

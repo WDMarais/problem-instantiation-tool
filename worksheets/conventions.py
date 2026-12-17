@@ -35,6 +35,12 @@ class Conventions:
     group_from: int  # the least integer part that is grouped: 1000 or 10000
     le: str  # the inclusive signs in math
     ge: str
+    point_sep: str  # between a point's coordinates in math: ";" (NSC), ", "
+
+    def pt(self, x, y) -> str:
+        """A point in math, fractions and all: ``(3;\\frac{7}{2})`` (NSC),
+        ``(3, \\frac{7}{2})`` (Cambridge)."""
+        return f"({sympy.latex(x)}{self.point_sep}{sympy.latex(y)})"
 
     def _grouped(self, x: float, dp: int, group: str, mark: str) -> str:
         whole, _, frac = f"{x:.{dp}f}".partition(".")
@@ -101,6 +107,7 @@ NSC = Conventions(
     group_from=1000,
     le=r"\le",
     ge=r"\ge",
+    point_sep=";",
 )
 
 CAMBRIDGE = Conventions(
@@ -114,6 +121,7 @@ CAMBRIDGE = Conventions(
     group_from=10000,
     le=r"\leqslant",
     ge=r"\geqslant",
+    point_sep=", ",
 )
 
 _BY_CURRICULUM = {c.name: c for c in (NSC, CAMBRIDGE)}

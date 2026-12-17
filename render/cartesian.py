@@ -133,6 +133,17 @@ class Band:
 
 
 @dataclass(frozen=True)
+class Region:
+    """A translucent filled polygon in data coordinates, clipped to the plot: a
+    region of the plane, such as one a set of inequalities defines. Declare it
+    first so the lines that bound it draw over it."""
+
+    points: tuple[tuple[float, float], ...]
+    color: str = _CURVE_COLOR
+    opacity: float = 0.18
+
+
+@dataclass(frozen=True)
 class CartesianScene:
     """A window plus a list of primitives, all in data coordinates.
 
@@ -484,6 +495,12 @@ def _emit_item(
         return _emit_circle(item, sx, sy, clip_id)
     if isinstance(item, Band):
         return _emit_band(item, sx, sy, ml, mt, pw, ph)
+    if isinstance(item, Region):
+        pts = " ".join(f"{sx(x):.1f},{sy(y):.1f}" for x, y in item.points)
+        return [
+            f'<polygon points="{pts}" fill="{item.color}" opacity="{item.opacity}"'
+            f' stroke="none" clip-path="url(#{clip_id})"/>'
+        ]
     if isinstance(item, Point):
         # draw drop-lines + dot now (in declared z-order); defer the label so it can
         # avoid every fixed label and dot on the scene. The dot is registered as an

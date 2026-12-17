@@ -49,8 +49,10 @@ from problem_instantiation_tool.schemas import (
 
 # the verifier's own reason matcher, so "which theorem did this name" agrees with
 # "was it the right one" by construction
-from problem_instantiation_tool.verifier import reasons_named
+from problem_instantiation_tool.verifier import accuracy_of, reasons_named, rounded_text
+from worksheets.conventions import CAMBRIDGE
 from worksheets.generate import PROBLEMS
+from worksheets.templates._format import _dec_exact
 from worksheets.variants import _draw, _engine, _entry
 
 MAX_VALUE_CHARS = 200  # an answer, not an essay
@@ -82,6 +84,8 @@ _GLYPHS = str.maketrans(
 _BARE_ROOT = re.compile(r"√\s*(\d+(?:[.,]\d+)?|[A-Za-z])")
 _DEGREES = re.compile(r"\s*(?:°|º|\^\\circ|\\circ|degrees?)")
 _DECIMAL_COMMA = re.compile(r"(?<=\d),(?=\d)")
+# "099°": a bearing's three figures, whose leading zeros Python will not parse
+_LEADING_ZEROS = re.compile(r"(?<![\d.])0+(?=\d)")
 # "2y" and "3(x + 1)": juxtaposition is multiplication, as on paper
 _IMPLICIT = re.compile(r"(?<=[\d)])\s*(?=[A-Za-z(])")
 
@@ -161,6 +165,7 @@ def read_value(text: str | int | float) -> sympy.Expr:
     s = _DEGREES.sub(" ", s)  # before the glyphs, which make ^\circ a power
     s = _BARE_ROOT.sub(r"sqrt(\1)", s).translate(_GLYPHS)
     s = _DECIMAL_COMMA.sub(".", s)
+    s = _LEADING_ZEROS.sub("", s)
     s = _IMPLICIT.sub("*", s.strip())
     if not s:
         raise UnreadableValueError("nothing typed")
@@ -226,6 +231,17 @@ def reason_problems() -> list[str]:
 # ── grading ───────────────────────────────────────────────────────────────────
 
 _NEVER_EQUAL = sympy.Dummy("unreadable")  # equal to no answer, by construction
+
+
+def _terminates(value: Any) -> bool:
+    """Whether ``value`` is a fraction (not a whole number) with an exact decimal."""
+    if not isinstance(value, sympy.Rational) or value.is_integer:
+        return False
+    den = int(value.q)
+    for p in (2, 5):
+        while den % p == 0:
+            den //= p
+    return den == 1
 
 
 def _submitted(slot: dict, answer: Any) -> tuple[Any, bool]:
@@ -357,6 +373,14 @@ def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) ->
             if isinstance(expected, dict):
                 step["expected_value"] = str(expected["value"])
                 step["expected_reason_id"] = expected["reason"]
+            elif slot["kind"] == "rounded_equality":
+                # the rounded answer, as the paper wants it written
+                step["expected_value"] = rounded_text(
+                    expected, accuracy_of(specs[r.index])
+                )
+            elif slot["kind"] == "numeric_equality" and _terminates(expected):
+                # a measured answer (33 ± 0.3 km) as a decimal, not 321/10
+                step["expected_value"] = _dec_exact(expected, CAMBRIDGE)
             else:
                 step["expected_value"] = str(expected)
         steps.append(step)

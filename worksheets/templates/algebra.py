@@ -10,6 +10,7 @@ import math
 import sympy
 
 from content.problems.algebraic_fraction_simplify import algebraic_fraction_simplify
+from content.problems.bounds_greatest_speed import bounds_greatest_speed
 from content.problems.discriminant_nature import discriminant_nature
 from content.problems.factorise_by_grouping import factorise_by_grouping
 from content.problems.factorise_skills import (
@@ -23,6 +24,7 @@ from content.problems.fraction_equation_cross_multiply import (
     fraction_equation_cross_multiply,
 )
 from content.problems.integers_in_double_inequality import integers_in_double_inequality
+from content.problems.line_curve_meet_2dp import line_curve_meet_2dp
 from content.problems.linear_equation import problem as linear_add_pos_problem
 from content.problems.linear_equations import (
     linear_double_inequality,
@@ -61,14 +63,16 @@ from content.problems.zero_product_rule import (
 )
 from content.steps.simultaneous import letters
 from content.steps.zero_product import factor
+from problem_instantiation_tool.verifier import rounded_text
 from worksheets.cards import (
     MemoLine,
     ProblemCard,
     Ticked,
 )
-from worksheets.conventions import NSC, Conventions
+from worksheets.conventions import CAMBRIDGE, NSC, Conventions
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, bind_conv, compose_parts
+from worksheets.templates._format import _calc_value, _dec_exact
 
 
 def _poly_latex(b: int, c: int, a: int = 1) -> str:
@@ -1183,7 +1187,7 @@ def template_integers_in_double_inequality(
     listed = sorted(int(n) for n in params["answer"])
     full = [
         rf"{_end(lo, params['lo_strict'])},\ {_end(hi, params['hi_strict'])}",
-        "n = " + r",\ ".join(str(n) for n in listed),
+        MemoLine("n = " + r",\ ".join(str(n) for n in listed), engine=2),
     ]
     return ProblemCard(
         instruction="List the integers $n$ that satisfy the inequality.",
@@ -1202,9 +1206,12 @@ def template_factorise_by_grouping(
     terms = f"{p}x {_add_const(p * q)} {_add_term(s, 'xy')} {_add_term(s * q, 'y')}"
     bracket = f"(x {_add_const(q)})"
     full = [
-        rf"{p}{bracket} {_add_term(s, 'y' + bracket)}"
-        r" \quad \text{(each pair's common factor out)}",
-        rf"= {bracket}({p} {_add_term(s, 'y')})",
+        MemoLine(
+            rf"{p}{bracket} {_add_term(s, 'y' + bracket)}"
+            r" \quad \text{(each pair's common factor out)}",
+            engine=1,
+        ),
+        MemoLine(rf"= {bracket}({p} {_add_term(s, 'y')})", engine=1),
     ]
     return ProblemCard(
         instruction="Factorise completely.",
@@ -1236,13 +1243,14 @@ def template_algebraic_fraction_simplify(
         r" \quad \text{(cancel the common bracket)}"
     )
     full = [
-        rf"{top} = {a}{v}{shared}",
-        rf"{bottom} = {b}({v}^{{2}} - {r * r}) = {b}{plus}{minus}",
+        MemoLine(rf"{top} = {a}{v}{shared}", engine=1),
+        MemoLine(rf"{bottom} = {b}({v}^{{2}} - {r * r}) = {b}{plus}{minus}", engine=1),
         cancelled,
     ]
     g = math.gcd(a, b)
     if g > 1:
         full.append(rf"= {over(a // g, b // g)} \quad \text{{(and cancel {g})}}")
+    full[-1] = MemoLine(full[-1], engine=1)  # the final form, whichever line it is
     return ProblemCard(
         instruction="Simplify.",
         display_math=rf"\dfrac{{{top}}}{{{bottom}}}",
@@ -1265,11 +1273,12 @@ def template_fraction_equation_cross_multiply(
     full = [
         rf"{q} \times {a}{v} = {right}"
         r" \quad \text{(multiply both sides by both denominators)}",
-        rf"{q * a}{v} = {p * b}{v} {_add_const(p * c)}",
+        MemoLine(rf"{q * a}{v} = {p * b}{v} {_add_const(p * c)}", engine=2),
         rf"{_lead(k)}{v} = {p * c}",
     ]
     if k != 1:
         full.append(rf"{v} = {sign}{_nr_frac(abs(ans))}")
+    full[-1] = MemoLine(full[-1], engine=1)  # the answer, whichever line it is
     return ProblemCard(
         instruction="Solve.",
         display_math=rf"\dfrac{{{a}{v}}}{{{bracket}}} = \dfrac{{{p}}}{{{q}}}",
@@ -1312,7 +1321,7 @@ def _root_formula_substitute_rearrange_value(p: dict, *, conv: Conventions) -> P
         memo_steps=[
             rf"{y} = \sqrt{{{head}{uv}^{{2}}{times}{xv}}}"
             rf" = \sqrt{{{head}{uv * uv}{times}{xv}}} = \sqrt{{{k * uv * uv * xv}}}",
-            rf"{y} = {p['answer_value']}",
+            MemoLine(rf"{y} = {p['answer_value']}", engine=2),
         ],
     )
 
@@ -1327,8 +1336,11 @@ def _root_formula_substitute_rearrange_subject(
             f"Rearrange the formula to write ${x}$ in terms of ${u}$ and ${y}$."
         ),
         memo_steps=[
-            rf"{y}^{{2}} = {_rf_radicand(p)} \quad \text{{(square both sides)}}",
-            rf"{x} = \dfrac{{{y}^{{2}}}}{{{under}}}",
+            MemoLine(
+                rf"{y}^{{2}} = {_rf_radicand(p)} \quad \text{{(square both sides)}}",
+                engine=1,
+            ),
+            MemoLine(rf"{x} = \dfrac{{{y}^{{2}}}}{{{under}}}", engine=1),
         ],
     )
 
@@ -1351,14 +1363,17 @@ def template_linear_function_range(
     def _set(values) -> str:
         return r"\{" + r",\ ".join(str(v) for v in values) + r"\}"
 
-    times = {1: "", -1: "-"}.get(a, str(a))  # 3(-2), -(-2), (-2)
+    times = {1: "", -1: "-"}.get(a, str(a))  # 3(-2), -(4), -2: a value after a
+    # coefficient always in brackets, or -6 and 4 would print as -64
+
+    def _times(x: int) -> str:
+        return _paren(x) if not times else f"{times}({x})"
+
     full = [
-        f"f({x}) = "
-        + " ".join(filter(None, (f"{times}{_paren(x)}", _add_const(b))))
-        + f" = {y}"
+        f"f({x}) = " + " ".join(filter(None, (_times(x), _add_const(b)))) + f" = {y}"
         for x, y in zip(params["domain"], params["images"], strict=True)
     ]
-    full.append(r"\text{range} = " + _set(sorted(params["images"])))
+    full.append(MemoLine(r"\text{range} = " + _set(sorted(params["images"])), engine=2))
     return ProblemCard(
         instruction=(
             f"The domain of $f$ is ${_set(params['domain'])}$. Find the range of $f$."
@@ -1366,3 +1381,101 @@ def template_linear_function_range(
         display_math=f"f(x) = {rule}",
         worked_steps=full if detail == "full" else full[-1:],
     )
+
+
+@registers(bounds_greatest_speed)
+def template_bounds_greatest_speed(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0580 2025 Specimen P4 23: a walk's distance to the
+    nearest 100 m and time to the nearest minute; the greatest possible average
+    speed (see ``content/problems/bounds_greatest_speed.py``)."""
+    p = params
+    d, du = _dec_exact(p["distance"], conv), _dec_exact(p["distance_upper"], conv)
+    tl = _dec_exact(p["minutes_lower"], conv)
+    half_tenth = _dec_exact(sympy.Rational(1, 20), conv)
+    half_minute = _dec_exact(sympy.Rational(1, 2), conv)
+    speed = _calc_value(p["speed"], ("sf", 3), conv, r"\ \text{km/h}")
+    walk = conv.num_text(_dec_exact(p["distance"], CAMBRIDGE))
+    full = [
+        MemoLine(
+            rf"\text{{upper bound of the distance}} = {d} + {half_tenth}"
+            rf" = {du}\ \text{{km}}",
+            engine=1,
+        ),
+        rf"\text{{lower bound of the time}} = {p['minutes']} - {half_minute}"
+        rf" = {tl}\ \text{{min}}",
+        r"\text{greatest speed} = \frac{\text{greatest distance}}"
+        r"{\text{least time}}",
+        MemoLine(rf"= \frac{{{du}}}{{{tl} \div 60}} = {speed}", engine=2),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A walk is {walk} km long, correct to the nearest 100 m, "
+            f"and takes {p['minutes']} minutes, correct to the nearest minute. "
+            "Calculate the greatest possible average speed of the walk, in "
+            "kilometres per hour."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+@registers(line_curve_meet_2dp)
+def template_line_curve_meet_2dp(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    m, k, p, q = params["m"], params["k"], params["p"], params["q"]
+    b, c, disc = params["b"], params["c"], params["disc"]
+    xa, ya, xb, yb = params["xa"], params["ya"], params["xb"], params["yb"]
+    line = _linear_latex(m, k)
+    dp2 = ("dp", 2)
+
+    def point(x, y) -> str:
+        return f"({_dp2_tex(x, conv)}{conv.point_sep}{_dp2_tex(y, conv)})"
+
+    full = [
+        rf"{_poly_latex(p, q)} = {line}",
+        rf"{_poly_latex(b, c)} = 0",
+        rf"x = \dfrac{{{-b} \pm \sqrt{{{disc}}}}}{{2}}"
+        + (
+            rf" = \dfrac{{{-b} \pm {sympy.sqrt(disc)}}}{{2}}"
+            if sympy.sqrt(disc).is_Integer
+            else ""
+        ),
+        MemoLine.of(  # B4: the two x values, 2 marks each
+            Ticked(rf"x = {_calc_value(xa, dp2, conv)}", engine=2),
+            r" \;\text{ or }\; ",
+            Ticked(rf"x = {_calc_value(xb, dp2, conv)}", engine=2),
+        ),
+        MemoLine.of(  # B6 with the y values, a mark each
+            rf"y = {line}:\; A",
+            Ticked(point(xa, ya), engine=1),
+            r" \;\text{ and }\; B",
+            Ticked(point(xb, yb), engine=1),
+        ),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"The line $y = {line}$ and the curve $y = {_poly_latex(p, q)}$ meet "
+            "at two points, $A$ and $B$, with $A$ to the left of $B$. Find the "
+            "coordinates of $A$ and of $B$, each correct to 2 decimal places."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-2:],
+    )
+
+
+def _linear_latex(m: int, k: int) -> str:
+    """mx + k as printed: '2x + 1', '-x', '4' (a level line)."""
+    if m == 0:
+        return f"{k}"
+    return f"{_term(m, 'x')} {_add_const(k)}".strip()
+
+
+def _dp2_tex(v, conv: Conventions) -> str:
+    """A coordinate to 2 dp, or exactly where it is exact at 2 dp (1.5, not 1.50)."""
+    rounded = rounded_text(v, ("dp", 2))
+    if sympy.N(v - sympy.Rational(rounded), 30) == 0:
+        return _dec_exact(v, conv)
+    return conv.num_tex(rounded)

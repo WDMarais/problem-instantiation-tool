@@ -41,6 +41,7 @@ from content.problems.arithmetic_sequence import (
     nth_term_formula,
 )
 from content.problems.arithmetic_series import arithmetic_series
+from content.problems.bounds_greatest_speed import bounds_greatest_speed
 from content.problems.box_whisker_in_x import box_whisker_in_x
 from content.problems.centre_cyclic_quad_in_x import centre_cyclic_quad_in_x
 from content.problems.chord_through_small_circle import chord_through_small_circle
@@ -65,6 +66,7 @@ from content.problems.cubic_positive_gradient import cubic_positive_gradient
 from content.problems.cubic_product_sign_line import cubic_product_sign_line
 from content.problems.cubic_shared_analysis import cubic_shared_analysis
 from content.problems.cubic_stationary_points import cubic_stationary_points
+from content.problems.cuboid_spheres_left import cuboid_spheres_left
 from content.problems.cumulative_skew_missing import cumulative_skew_missing
 from content.problems.cyclic_quad_equal_chords import cyclic_quad_equal_chords
 from content.problems.cyclic_quad_half_angle import cyclic_quad_half_angle
@@ -118,6 +120,7 @@ from content.problems.geometric_sequence import (
     from_two_terms as geo_seq_from_two_terms,
 )
 from content.problems.grouped_absent import grouped_absent
+from content.problems.grouped_mean_estimate import grouped_mean_estimate
 from content.problems.grouped_mean_solve import grouped_mean_solve
 from content.problems.grouped_ogive import grouped_ogive
 from content.problems.home_loan_term_total import home_loan_term_total
@@ -127,6 +130,7 @@ from content.problems.hyperbola_from_features import hyperbola_from_features
 from content.problems.hyperbola_from_line_meetings import hyperbola_from_line_meetings
 from content.problems.hyperbola_properties import hyperbola_properties
 from content.problems.integers_in_double_inequality import integers_in_double_inequality
+from content.problems.interest_simple_compound import interest_simple_compound
 from content.problems.isosceles_cyclic_two_tangents import (
     NUMBERED as ISOSCELES_TANGENTS_NUMBERED,
 )
@@ -134,6 +138,7 @@ from content.problems.isosceles_cyclic_two_tangents import (
     ROLES as ISOSCELES_TANGENTS_ROLES,
 )
 from content.problems.isosceles_cyclic_two_tangents import isosceles_cyclic_two_tangents
+from content.problems.line_curve_meet_2dp import line_curve_meet_2dp
 from content.problems.line_equation import line_equation
 from content.problems.line_gap_arrangement import line_gap_arrangement
 from content.problems.line_order_gap_arrangement import line_order_gap_arrangement
@@ -146,10 +151,12 @@ from content.problems.linear_equations import (
     simultaneous_2x2,
 )
 from content.problems.linear_function_range import linear_function_range
+from content.problems.lines_region_draw import lines_region_draw
 from content.problems.linked_series_first_term import linked_series_first_term
 from content.problems.loan_deferred_final_payment import loan_deferred_final_payment
 from content.problems.loan_extra_payment import loan_extra_payment
 from content.problems.log_inverse_shifted_range import log_inverse_shifted_range
+from content.problems.map_bearing_back import map_bearing_back
 from content.problems.monic_factorise import problem as monic_factorise
 from content.problems.monomial_quotient_indices import monomial_quotient_indices
 from content.problems.monthly_growth_rate import monthly_growth_rate
@@ -179,6 +186,8 @@ from content.problems.parallelogram_foot_area import parallelogram_foot_area
 from content.problems.parallelogram_produced_side import parallelogram_produced_side
 from content.problems.perpendicular_foot import perpendicular_foot
 from content.problems.poster_margins import poster_margins
+from content.problems.power_rule_unknowns import power_rule_unknowns
+from content.problems.prism_equilateral_surface import prism_equilateral_surface
 from content.problems.probability_venn import (
     prob_count_intersection,
     prob_venn_intersection,
@@ -194,6 +203,7 @@ from content.problems.quadratic_inequality import (
 )
 from content.problems.quadratic_roots import problem as quadratic_factor
 from content.problems.quadratic_sequence import find_n as quad_seq_find_n
+from content.problems.quadrilateral_two_triangles import quadrilateral_two_triangles
 from content.problems.reciprocal_simultaneous import reciprocal_simultaneous
 from content.problems.reduce_sqrt_real import reduce_sqrt_real
 from content.problems.reduce_to_compound_ratio import reduce_to_compound_ratio
@@ -224,6 +234,9 @@ from content.problems.three_event_venn import three_event_venn
 from content.problems.touching_circles_similar import touching_circles_similar
 from content.problems.touching_circles_tangent import touching_circles_tangent
 from content.problems.tree_total_backwards import tree_total_backwards
+from content.problems.triangle_area_sine import triangle_area_sine
+from content.problems.triangle_construct_sss import triangle_construct_sss
+from content.problems.triangle_vectors_collinear import triangle_vectors_collinear
 from content.problems.trig import trig_special_angles
 from content.problems.trig_graph_properties import trig_graph_solve
 from content.problems.trig_half_angle_show import trig_half_angle_show
@@ -6616,4 +6629,343 @@ def speed_time_decelerate_in_scope(instance: ProblemInstance) -> list[str]:
         reasons.append(f"slowing for {t2 - t1} s, not 2 to 8")
     elif v * (t2 - t1) % 2:
         reasons.append("the triangle's area is a half: the distance is not whole")
+    return reasons
+
+
+@in_scope_of(lines_region_draw)
+def lines_region_draw_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a grid from 0 to 8, the lines y = mx and x + y = c, and three
+    inequalities. The tutee draws the lines and labels the region. In scope when m
+    is an integer 1 to 4 and c 2 to 8 (so x + y = c meets both axes on the grid),
+    the grid point printed in the memo lies on y = mx and on the grid, and some
+    point of the grid satisfies all three inequalities strictly (the region has
+    area) — checked on a quarter-unit mesh, independently of the generator."""
+    p = instance.params
+    reasons: list[str] = []
+    m, c = p["m"], p["c"]
+    if not all(isinstance(n, int) for n in (m, c)):
+        reasons.append(f"m, c = {m!r}, {c!r} are not integers")
+        return reasons
+    if not 1 <= m <= 4:
+        reasons.append(f"gradient {m} outside 1 to 4")
+    if not 2 <= c <= 8:
+        reasons.append(f"x + y = {c}: an intercept is off the 0 to 8 grid")
+    k, mk = p["through"]
+    if mk != m * k or not (0 < k <= 8 and 0 < mk <= 8):
+        reasons.append(f"({k}, {mk}) is not a grid point of y = {m}x")
+
+    def inside(x: sympy.Rational, y: sympy.Rational) -> bool:
+        wedge = (y > 0 and y < m * x) if p["below"] else (x > 0 and y > m * x)
+        band = x + y > c if p["beyond"] else x + y < c
+        return wedge and band
+
+    mesh = [sympy.Rational(i, 4) for i in range(1, 32)]
+    if not any(inside(x, y) for x in mesh for y in mesh):
+        reasons.append("no point of the grid satisfies all three inequalities")
+    return reasons
+
+
+@in_scope_of(quadrilateral_two_triangles)
+def quadrilateral_two_triangles_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: the quadrilateral ABCD of two triangles on AC, with AB, BC
+    (right-angled at B), AD and angle DAC. The tutee finds angle BAC, BD and the
+    distance from D to AC. In scope when the three sides are whole centimetres 5
+    to 20 and the angle a whole number of degrees 20 to 80, and angle BAD (BAC +
+    DAC) is under 180°, so BD crosses a quadrilateral rather than a reflex corner
+    at A — checked in floats, independently of the generator."""
+    p = instance.params
+    reasons: list[str] = []
+    sides = {k: p[k] for k in ("ab", "bc", "ad")}
+    if not all(isinstance(v, int) and not isinstance(v, bool) for v in sides.values()):
+        return [f"sides {sides} are not whole centimetres"]
+    if not isinstance(p["dac"], int):
+        return [f"angle DAC = {p['dac']!r} is not a whole number of degrees"]
+    for k, v in sides.items():
+        if not 5 <= v <= 20:
+            reasons.append(f"{k.upper()} = {v} cm outside 5 to 20")
+    if not 20 <= p["dac"] <= 80:
+        reasons.append(f"angle DAC = {p['dac']}° outside 20° to 80°")
+    bad = math.degrees(math.atan(p["bc"] / p["ab"])) + p["dac"]
+    if bad >= 180:
+        reasons.append(f"angle BAD = {bad:.1f}°: A is a reflex corner")
+    return reasons
+
+
+@in_scope_of(interest_simple_compound)
+def interest_simple_compound_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: an amount in two equal halves, one at s% simple and one at c%
+    compound interest for n years, a target for the compound half, and a separate
+    principal that grows to a printed whole-dollar value in N years. The tutee
+    finds both values, the percentage increase, the years to pass the target and
+    the rate. In scope when each half is a whole number of hundreds of dollars
+    $1000 to $5000; s and c are 1% to 6% in half percents; n is 2 to 15; the
+    target is a whole number of hundreds above the half and at most double it;
+    the separate principal is $1000 to $10 000 in hundreds, N is 5 to 20, and the
+    printed value is whole dollars implying a rate of 1% to 8% (with a cent's
+    room either side) — checked in fractions, independently of the generator."""
+    p = instance.params
+    reasons: list[str] = []
+    ints = ("half", "n", "target", "b_principal", "b_years", "b_amount")
+    bad = [k for k in ints if not isinstance(p[k], int) or isinstance(p[k], bool)]
+    if bad:
+        return [f"{', '.join(bad)} not whole numbers"]
+    half, target = p["half"], p["target"]
+    if half % 100 or not 1000 <= half <= 5000:
+        reasons.append(f"half ${half} not hundreds from $1000 to $5000")
+    for key in ("s", "c"):
+        rate = Fraction(str(p[key]))
+        if (2 * rate).denominator != 1 or not 1 <= rate <= 6:
+            reasons.append(f"{key} = {rate}% not 1% to 6% in half percents")
+    if not 2 <= p["n"] <= 15:
+        reasons.append(f"n = {p['n']} years outside 2 to 15")
+    if target % 100 or not half < target <= 2 * half:
+        reasons.append(f"target ${target} not hundreds above ${half} up to double")
+    bp, by, ba = p["b_principal"], p["b_years"], p["b_amount"]
+    if bp % 100 or not 1000 <= bp <= 10000:
+        reasons.append(f"principal ${bp} not hundreds from $1000 to $10 000")
+    if not 5 <= by <= 20:
+        reasons.append(f"N = {by} years outside 5 to 20")
+    growth = (ba / bp) ** (1 / by) - 1
+    if not 0.0099 <= growth <= 0.0801:
+        reasons.append(f"${bp} to ${ba} in {by} years is {100 * growth:.3f}% a year")
+    return reasons
+
+
+@in_scope_of(bounds_greatest_speed)
+def bounds_greatest_speed_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a walk's distance to the nearest 100 m and its time to the
+    nearest minute. The tutee finds the greatest possible average speed. In scope
+    when the distance is 2.0 to 15.0 km to 1 decimal place and the minutes a whole
+    number giving a pace of 3 to 6 km/h — checked in fractions, independently of
+    the generator."""
+    p = instance.params
+    tenths = Fraction(str(p["distance"])) * 10
+    minutes = p["minutes"]
+    if tenths.denominator != 1:
+        return [f"distance {p['distance']} km not to 1 decimal place"]
+    if not isinstance(minutes, int) or isinstance(minutes, bool):
+        return [f"time {minutes!r} not a whole number of minutes"]
+    reasons: list[str] = []
+    if not 20 <= tenths <= 150:
+        reasons.append(f"distance {p['distance']} km outside 2.0 to 15.0")
+    pace = tenths / 10 / Fraction(minutes, 60)
+    if not 3 <= pace <= 6:
+        reasons.append(f"pace {float(pace):.2f} km/h outside 3 to 6")
+    return reasons
+
+
+@in_scope_of(triangle_area_sine)
+def triangle_area_sine_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: two sides a and b, the angle x between them and the area. The
+    tutee finds sin x. In scope when the sides are whole centimetres, 5 to 20,
+    and the area a whole number of cm² with 0 < sin x ≤ 1, i.e. 1 ≤ area ≤ ½ab
+    — checked independently of the generator."""
+    p = instance.params
+    reasons = []
+    a, b, area = p.get("a"), p.get("b"), p.get("area")
+    for name, v in (("a", a), ("b", b), ("area", area)):
+        if not isinstance(v, int) or isinstance(v, bool):
+            reasons.append(f"{name} = {v!r} is not a whole number")
+    if reasons:
+        return reasons
+    for name, v in (("a", a), ("b", b)):
+        if not 5 <= v <= 20:
+            reasons.append(f"side {name} = {v} outside 5 to 20 cm")
+    if area < 1:
+        reasons.append(f"area {area} is not positive")
+    if 2 * area > a * b:
+        reasons.append(f"area {area} exceeds half of {a} x {b}: sin x > 1")
+    return reasons
+
+
+@in_scope_of(prism_equilateral_surface)
+def prism_equilateral_surface_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a prism's length and the side of its equilateral cross-section.
+    The tutee finds the total surface area. In scope when the side is a whole
+    number of centimetres from 2 to 15 and the length from 5 to 40 — checked
+    independently of the generator."""
+    p = instance.params
+    reasons = []
+    for name, lo, hi in (("side", 2, 15), ("length", 5, 40)):
+        v = p.get(name)
+        if not isinstance(v, int) or isinstance(v, bool):
+            reasons.append(f"{name} = {v!r} is not a whole number")
+        elif not lo <= v <= hi:
+            reasons.append(f"{name} = {v} outside {lo} to {hi} cm")
+    return reasons
+
+
+@in_scope_of(cuboid_spheres_left)
+def cuboid_spheres_left_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a metal cuboid's volume and the sides of its base, then a count
+    of spheres and their radius. The tutee finds the height, then the metal left
+    over. In scope when the base is whole centimetres 4 to 15 each way and the
+    height they leave a whole number 2 to 12; the radius 0.20 to 0.99 cm to 2
+    decimal places; the count a multiple of ten from 10; and the spheres take less
+    than the whole cuboid — checked in fractions and floats, independently of the
+    generator."""
+    p = instance.params
+    reasons = []
+    for name in ("volume", "length", "width", "count"):
+        v = p.get(name)
+        if not isinstance(v, int) or isinstance(v, bool):
+            reasons.append(f"{name} = {v!r} is not a whole number")
+    if reasons:
+        return reasons
+    for name in ("length", "width"):
+        if not 4 <= p[name] <= 15:
+            reasons.append(f"base side {name} = {p[name]} outside 4 to 15 cm")
+    height = Fraction(p["volume"], p["length"] * p["width"])
+    if height.denominator != 1 or not 2 <= height <= 12:
+        reasons.append(f"height {height} is not a whole number from 2 to 12 cm")
+    radius = Fraction(str(p["radius"]))
+    if (radius * 100).denominator != 1:
+        reasons.append(f"radius {radius} is not to 2 decimal places")
+    elif not Fraction(20, 100) <= radius <= Fraction(99, 100):
+        reasons.append(f"radius {float(radius)} outside 0.20 to 0.99 cm")
+    if p["count"] < 10 or p["count"] % 10:
+        reasons.append(f"count {p['count']} is not a multiple of ten from 10")
+    used = p["count"] * 4 / 3 * math.pi * float(radius) ** 3
+    if used >= p["volume"]:
+        reasons.append(f"the spheres take {used:.1f} cm³ of {p['volume']}: none left")
+    return reasons
+
+
+@in_scope_of(map_bearing_back)
+def map_bearing_back_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: a map drawn to true size, two villages on it and its scale. The
+    tutee finds the actual distance, measures a bearing and works out the bearing
+    back. In scope when the scale is a whole 1 to 10 km to the centimetre; the
+    line on the map a whole number of millimetres, 60 to 110 (long enough to
+    measure, short enough to print across a page); and the bearing a whole 91° to
+    170° (Q below and right of P, the line back 10° clear of Q's north line) —
+    checked independently of the generator."""
+    p = instance.params
+    reasons = []
+    for name, lo, hi in (("scale", 1, 10), ("map_mm", 60, 110), ("bearing", 91, 170)):
+        v = p.get(name)
+        if not isinstance(v, int) or isinstance(v, bool):
+            reasons.append(f"{name} = {v!r} is not a whole number")
+        elif not lo <= v <= hi:
+            reasons.append(f"{name} = {v} outside {lo} to {hi}")
+    return reasons
+
+
+@in_scope_of(triangle_construct_sss)
+def triangle_construct_sss_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: one side of a triangle, PQ, printed to size, and the other two
+    sides' lengths. The tutee constructs the triangle. In scope when all three
+    are whole centimetres, PQ 6 to 10 and QR and PR 5 to 12, and each is shorter
+    than the other two together (a triangle, not a line) — checked independently
+    of the generator."""
+    p = instance.params
+    reasons = []
+    for name, lo, hi in (("pq", 6, 10), ("qr", 5, 12), ("pr", 5, 12)):
+        v = p.get(name)
+        if not isinstance(v, int) or isinstance(v, bool):
+            reasons.append(f"{name} = {v!r} is not a whole number")
+        elif not lo <= v <= hi:
+            reasons.append(f"{name} = {v} outside {lo} to {hi} cm")
+    if reasons:
+        return reasons
+    sides = sorted((p["pq"], p["qr"], p["pr"]))
+    if sides[2] >= sides[0] + sides[1]:
+        reasons.append(f"sides {sides} make no triangle: the longest is too long")
+    return reasons
+
+
+@in_scope_of(grouped_mean_estimate)
+def grouped_mean_estimate_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: the heights of 100 students in four classes, with their
+    frequencies. The tutee estimates the mean from the classes' mid-values. In
+    scope when the five boundaries are whole centimetres, rising, the first 90 to
+    140 in tens, the last at most 200 and each width 5 to 50 in fives, and the
+    four frequencies are positive whole numbers summing to 100 — checked
+    independently of the generator."""
+    p = instance.params
+    bounds, freqs = p.get("bounds"), p.get("freqs")
+    reasons = []
+    if not isinstance(bounds, list) or len(bounds) != 5:
+        return [f"bounds = {bounds!r} is not five boundaries"]
+    if not isinstance(freqs, list) or len(freqs) != 4:
+        return [f"freqs = {freqs!r} is not four frequencies"]
+    if any(not isinstance(b, int) or isinstance(b, bool) for b in bounds):
+        return [f"bounds = {bounds!r} are not all whole numbers"]
+    if bounds[0] not in range(90, 141, 10):
+        reasons.append(f"first boundary {bounds[0]} not 90 to 140 in tens")
+    if bounds[-1] > 200:
+        reasons.append(f"last boundary {bounds[-1]} above 200 cm")
+    for lo, hi in zip(bounds, bounds[1:]):
+        if hi - lo not in range(5, 51, 5):
+            reasons.append(f"class {lo} to {hi}: width not 5 to 50 in fives")
+    if any(not isinstance(f, int) or isinstance(f, bool) or f < 1 for f in freqs):
+        reasons.append(f"freqs = {freqs!r} are not all positive whole numbers")
+    elif sum(freqs) != 100:
+        reasons.append(f"frequencies sum to {sum(freqs)}, not 100")
+    return reasons
+
+
+@in_scope_of(triangle_vectors_collinear)
+def triangle_vectors_collinear_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: triangle OAB with OA = a and OB = b, M on OB with OM : MB
+    given and N on AB with BN : NA given, then MQ along MN extended. The tutee
+    finds AN and MN and shows Q is on OA extended. In scope when each ratio is two
+    whole numbers 1 to 5 in lowest terms, and the line MN meets OA's line beyond
+    A: with M a fraction s of the way up OB and N a fraction t of the way from B
+    to A, that is s + t > 1 (at s + t = 1, MN is parallel to OA) — checked
+    independently of the generator."""
+    p = instance.params
+    reasons = []
+    for name in ("om", "mb", "bn", "na"):
+        v = p.get(name)
+        if not isinstance(v, int) or isinstance(v, bool) or not 1 <= v <= 5:
+            reasons.append(f"{name} = {v!r} is not a whole number 1 to 5")
+    if reasons:
+        return reasons
+    for x, y in (("om", "mb"), ("bn", "na")):
+        if math.gcd(p[x], p[y]) != 1:
+            reasons.append(f"{x} : {y} = {p[x]} : {p[y]} is not in lowest terms")
+    s = Fraction(p["om"], p["om"] + p["mb"])
+    t = Fraction(p["bn"], p["bn"] + p["na"])
+    if s + t <= 1:
+        reasons.append(f"MN does not meet OA beyond A (s + t = {s + t})")
+    return reasons
+
+
+@in_scope_of(power_rule_unknowns)
+def power_rule_unknowns_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: y = a x^p + q x^m and its derivative, with p and q unknown.
+    The tutee finds p and q. In scope when a is 2 to 5, p 2 to 12, m and q 2 to
+    9, all whole numbers, and p differs from m (else y's two terms are one power
+    and the derivative cannot tell them apart) — checked independently of the
+    generator."""
+    params = instance.params
+    reasons = []
+    for name, lo, hi in (("a", 2, 5), ("p", 2, 12), ("m", 2, 9), ("q", 2, 9)):
+        v = params.get(name)
+        if not isinstance(v, int) or isinstance(v, bool) or not lo <= v <= hi:
+            reasons.append(f"{name} = {v!r} is not a whole number {lo} to {hi}")
+    if not reasons and params["p"] == params["m"]:
+        reasons.append(f"p = m = {params['m']}: y's two terms are one power")
+    return reasons
+
+
+@in_scope_of(line_curve_meet_2dp)
+def line_curve_meet_2dp_in_scope(instance: ProblemInstance) -> list[str]:
+    """Presented: the line y = mx + k and the curve y = x^2 + px + q. The tutee
+    finds the two points where they meet, to 2 dp. In scope when m is -3 to 3, k
+    and p -5 to 5 and q -9 to 9, all whole numbers, and the line crosses the
+    curve twice: x^2 + (p - m)x + (q - k) = 0 has a positive discriminant —
+    checked independently of the generator."""
+    params = instance.params
+    reasons = []
+    for name, lo, hi in (("m", -3, 3), ("k", -5, 5), ("p", -5, 5), ("q", -9, 9)):
+        v = params.get(name)
+        if not isinstance(v, int) or isinstance(v, bool) or not lo <= v <= hi:
+            reasons.append(f"{name} = {v!r} is not a whole number {lo} to {hi}")
+    if reasons:
+        return reasons
+    m, k, p, q = (params[n] for n in ("m", "k", "p", "q"))
+    if (p - m) ** 2 - 4 * (q - k) <= 0:
+        reasons.append("the line does not cross the curve at two points")
     return reasons
