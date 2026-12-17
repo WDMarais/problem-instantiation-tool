@@ -1445,6 +1445,7 @@ PRINTED_PAGES: dict[str, dict[str, int]] = {
     "2023_nov_p1": {"paper": 22, "memo": 7},
     "2024_nov_p2": {"paper": 23, "memo": 7},
     "2023_nov_p2": {"paper": 24, "memo": 6},
+    "0580_2025_specimen_p4": {"paper": 28, "memo": 7},
 }
 
 
@@ -5002,12 +5003,11 @@ PAPERS: dict[str, PaperSpec] = {
     "2024_nov_p2": _NOV2024_P2,
     "2023_nov_p1": _NOV2023_P1,
     "2023_nov_p2": _NOV2023_P2,
+    "0580_2025_specimen_p4": _C0580_P4,
 }
 
 # Specs still being filled in: the CLI reaches them, the demo site does not.
-DRAFT_PAPERS: dict[str, PaperSpec] = {
-    "0580_2025_specimen_p4": _C0580_P4,
-}
+DRAFT_PAPERS: dict[str, PaperSpec] = {}
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────

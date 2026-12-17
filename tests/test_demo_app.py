@@ -254,8 +254,8 @@ def test_a_paper_with_its_memo_can_be_self_marked(memo):
         assert client.get(f"/static/{asset}").status_code == 200
 
 
-# a part's number: 4.3, or 6.2.2(b) where a part is lettered
-NUM = r"[\d.]+(?:\([a-z]\))?"
+# a part's number: 4.3, 6.2.2(b) where a part is lettered, or Cambridge's 14(a)(ii)
+NUM = r"[\d.]+(?:\([a-z]+\))*"
 
 
 @needs_deno
@@ -265,7 +265,8 @@ def test_the_memo_carries_what_self_marking_reads(pid):
     # if that markup moves, the totals would quietly come out wrong
     page = client.get(f"/paper/{pid}", params={"seed": 7}).text
     memo = page.partition('<section class="qsection" id="memo">')[2]
-    assert '<div class="memo"><h2>' in memo and '<nav class="qnav">' in page
+    # past a row's worth of questions the tabs give way to "qnav long"
+    assert '<div class="memo"><h2>' in memo and '<nav class="qnav' in page
     rows = re.findall(
         rf'<div class="memo-row(?: memo-break)?" id="m{NUM}" data-q="\d+">'
         rf'<span class="memo-num">({NUM})</span>'
@@ -305,6 +306,16 @@ def test_a_redo_set_can_name_a_lettered_part():
     redo = client.get("/paper/2026_mj_p1", params={"seed": 7, "parts": "6.2.2(b)"})
     assert redo.status_code == 200
     assert MEMO_NUMS.findall(redo.text) == ["6.2.2(b)"]
+
+
+@needs_deno
+def test_a_redo_set_can_name_a_cambridge_sub_part():
+    # 0580 P4 numbers its parts 14(a)(ii): a lettered part with a roman one under it
+    params = {"seed": 7, "parts": "14(a)(ii),22(b)"}
+    redo = client.get("/paper/0580_2025_specimen_p4", params=params)
+    assert redo.status_code == 200
+    assert MEMO_NUMS.findall(redo.text) == ["14(a)(ii)", "22(b)"]
+    assert SLOT_NUMS.findall(redo.text) == ["14(a)(ii)", "22(b)"]
 
 
 MEMO_ROW = re.compile(
