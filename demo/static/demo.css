@@ -135,9 +135,15 @@ body {
     font-size: 10px; letter-spacing: 0.06em; vertical-align: 1px;
 }
 .picker .tier-free { color: var(--free-ink); background: var(--free-bg); }
-.picker .disclaimer {
-    grid-column: 1 / -1; margin: 0 8px; font: 12px/1.4 var(--ui); color: var(--muted);
-}
+.picker .disclaimer { margin: 4px 8px 0; font: 12px/1.4 var(--ui); color: var(--muted); }
+/* A paper row: its sitting, then its papers side by side. The board is the
+   section's heading and the sitting the row's, so a button shows only "Paper 1";
+   the chooser, which copies the button, shows the lead too. */
+.picker .doc-lead { display: none; }
+.picker li.sitting { display: flex; align-items: center; gap: 4px; }
+.picker .sitting-name { flex: 0 0 7.4em; padding-left: 8px; font-size: 14px; }
+.picker .sitting-papers { display: flex; flex: 1; gap: 2px; min-width: 0; }
+.picker .sitting-papers li { flex: 1; min-width: 0; }
 .toolbar button.doc {
     display: block; width: 100%; text-align: left; cursor: pointer;
     font: inherit; color: inherit; background: none;
