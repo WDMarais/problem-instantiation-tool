@@ -727,6 +727,12 @@ body.tabbed .qsection.active { display: block; }
 .memo-steps > .ml { display: flex; align-items: baseline; overflow: visible; }
 .ml-body { min-width: 0; overflow-x: auto; overflow-y: hidden; }
 .mt { color: var(--tick); }
+/* memo prose lifted out of the maths to wrap (generate._lift_prose), in KaTeX's
+   text font and size so it reads as the \\text{} it was */
+.mprose { font-family: KaTeX_Main, Georgia, serif; font-size: 1.21em;
+          line-height: 1.2; }
+/* and the maths between: each piece whole, the line breaking only in the prose */
+.mmath { white-space: nowrap; }
 /* the memo's own size and a tight line: the symbol font's taller line box at
    11pt made every ticked line taller, a page per memo in print */
 .ml-ticks { flex: none; margin-left: 2mm; color: var(--tick); font-size: 10pt;
