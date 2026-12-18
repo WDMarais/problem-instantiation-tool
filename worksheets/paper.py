@@ -752,7 +752,8 @@ body.tabbed .qsection.active { display: block; }
     .paper-id { white-space: nowrap; }
     .slot { padding: 2.5mm 9mm 2.5mm 11mm; }
     .slot.depth-3 { margin-left: 3mm; }
-    .slot-graph svg { max-width: 100%; height: auto; }
+    /* a diagram, in a question or under its memo lines, shrinks to the column */
+    :is(.slot-graph, .memo-figure) svg { max-width: 100%; height: auto; }
     /* a display wider than the column (a data table: maths won't wrap an array)
        scrolls in its own box, as a memo step does, rather than widening the page */
     .slot-eq { overflow-x: auto; overflow-y: hidden; }
@@ -857,7 +858,7 @@ def _compact_print_css(seed: int) -> str:
     .name-line {{ width: 45mm; }}
     .paper-id {{ white-space: nowrap; }}
     .slot {{ padding: 2.5mm 10mm 2.5mm 11mm; }}
-    .slot-graph svg {{ max-width: 100%; height: auto; }}
+    :is(.slot-graph, .memo-figure) svg {{ max-width: 100%; height: auto; }}
     @page {{
         size: A5;
         margin: {top}mm {right}mm {bottom}mm {left}mm;
