@@ -1,8 +1,9 @@
 """
 Everything after the design work on a build, in one fixed order, stopping at the
 first failure: lint the changed files, record a new compound's snapshot, run its
-tests and then the full suite, show coverage, and (with --paper) check KaTeX and
-write a review page of question and memo screenshots.
+tests, then whatever failed last time, then the full suite,
+show coverage, and (with --paper) check KaTeX and write a review page of question
+and memo screenshots.
 
     uv run python tools/dev/finish.py                              # lint .. coverage
     uv run python tools/dev/finish.py --paper 2026_mj_p2 --q 7 5   # .. + review page
@@ -18,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import json
 import os
 import subprocess
 import sys
@@ -118,6 +120,28 @@ def pytest(tests: list[str] | None) -> str:
     return out.strip().splitlines()[-1]
 
 
+def last_failures() -> str:
+    """Only what failed last time (pytest's cache, per worktree): a fix is
+    checked in seconds before the full suite starts. Nothing failed: no tests."""
+    cache = ROOT / ".pytest_cache" / "v" / "cache" / "lastfailed"
+    if not cache.exists() or not json.loads(cache.read_text()):
+        return "none recorded"  # skip pytest's ~45 s of start-up for nothing
+    with _heavy():
+        proc = subprocess.run(
+            ["uv", "run", "pytest", "-q", "--lf", "--lfnf=none"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+    out = proc.stdout + proc.stderr
+    if proc.returncode == 5:  # pytest: no tests collected, so nothing failed last time
+        return "none recorded"
+    if proc.returncode:
+        print(out[-6000:])
+        raise StepFailedError("pytest --lf")
+    return out.strip().splitlines()[-1]
+
+
 def coverage(papers: list[str]) -> str:
     out = _run(["uv", "run", "python", "-m", "corpus.coverage", "papers"])
     keys = [p.replace("_mj_", "_may_") for p in papers]
@@ -181,8 +205,12 @@ def main() -> None:
         ("lint", lambda: lint(files)),
         ("snapshot", snapshot),
         ("targeted tests", lambda: pytest(targeted_tests(files))),
+        ("last failures", last_failures),
     ]
     if not a.quick:
+        # no --ff/--maxfail here: xdist's worksteal hands each worker its share
+        # up front and lets it finish, so a planted failure that ran first still
+        # cost a whole suite (2026-12-18); the step above is the fast check
         steps.append(("full suite", lambda: pytest(None)))
     steps.append(("coverage", lambda: coverage([a.paper] if a.paper else [])))
     if a.paper and a.q:
