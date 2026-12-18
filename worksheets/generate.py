@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import fcntl
+import html
 import importlib
 import os
 import pkgutil
@@ -286,6 +287,12 @@ body {
     );
 }
 
+/* memo prose lifted out of the maths to wrap (_lift_prose), in KaTeX's text font */
+.mprose { font-family: KaTeX_Main, Georgia, serif; font-size: 1.21em;
+          line-height: 1.2; }
+/* and the maths between: each piece whole, the line breaking only in the prose */
+.mmath { white-space: nowrap; }
+
 /* ── answer key: not a fixed-height page, just a trailing block ── */
 .answer-key {
     width: 210mm;
@@ -441,7 +448,90 @@ def _memo_step_html(s: str) -> str:
     overflows the column), and KaTeX renders the ``$…$`` islands in place."""
     if "$" in s:
         return s
+    lifted = _lift_prose(s)
+    if lifted is not None:
+        return lifted
     return f"${_tex_html(s)}$"
+
+
+# A \text{} run of at least this many words is prose: lifted out of the maths so a
+# phone can wrap it. Shorter runs (a unit, "or", "R") stay in the maths, unchanged.
+_PROSE_MIN_WORDS = 2
+# a maths piece this short (TeX characters) is kept whole beside lifted prose, so
+# "x + y = 7" never breaks after its "="; a longer one may break where KaTeX allows
+_WHOLE_MATH_MAX = 40
+# commands that take no argument, so a \text{} straight after one is not its argument
+_ARGLESS = frozenset(
+    "quad qquad Rightarrow Leftarrow Leftrightarrow implies iff therefore because "
+    "ldots dots cdots circ checkmark to text".split()
+)
+# a line whose maths can't be cut at the top level and still render in pieces
+_UNCUTTABLE = ("\\left", "\\right", "\\begin", "&", "\\\\")
+
+
+def _lift_prose(s: str) -> str | None:
+    """A bare-LaTeX step with long ``\\text{}`` prose, as the mixed prose +
+    ``$…$`` form, so the prose wraps instead of one ``\\text{}`` box overflowing
+    the column on a phone. The prose keeps KaTeX's text font (``.mprose``), so
+    the line looks the same where it fits; a short maths piece stays whole
+    (``.mmath``), so "x + y = 7" never breaks after its "=". None when there is
+    nothing to lift, or
+    when cutting the maths could change what it renders: a ``\\left``/``\\begin``/
+    ``&`` anywhere, a ``\\text{}`` inside braces, after ``^``/``_`` or after a
+    command that may take it as an argument, or prose holding any markup."""
+    if any(u in s for u in _UNCUTTABLE):
+        return None
+    pieces: list[tuple[str, str]] = []  # ("math" | "prose", text)
+    depth, start, i, lifted = 0, 0, 0, False
+    while i < len(s):
+        c = s[i]
+        if c == "\\" and s.startswith("\\text{", i) and depth == 0:
+            end = s.find("}", i + 6)
+            body = s[i + 6 : end] if end != -1 else ""
+            before = s[start:i].rstrip()
+            command = before[before.rfind("\\") + 1 :] if "\\" in before else ""
+            liftable = (
+                end != -1
+                and not any(ch in body for ch in "\\{$")
+                and len(body.split()) >= _PROSE_MIN_WORDS
+                and not before.endswith(("^", "_"))
+                and not (
+                    command.isalpha()
+                    and before.endswith(command)
+                    and command not in _ARGLESS
+                )
+            )
+            if liftable:
+                pieces.append(("math", s[start:i]))
+                pieces.append(("prose", body))
+                i = start = end + 1
+                lifted = True
+                continue
+        if c == "\\":
+            i += 2  # an escaped character (\{, \}, \,) is never a brace
+            continue
+        depth += {"{": 1, "}": -1}.get(c, 0)
+        i += 1
+    if not lifted or depth != 0:
+        return None
+    pieces.append(("math", s[start:]))
+    out = []
+    for kind, text in pieces:
+        if kind == "prose":
+            out.append(f'<span class="mprose">{html.escape(text, quote=False)}</span>')
+        elif text.strip():
+            lead = " " if text[:1].isspace() else ""
+            trail = " " if text[-1:].isspace() else ""
+            tex = text.strip()
+            if tex.endswith("\\"):  # a "\ " space: keep the space it escapes
+                tex += " "
+            math = f"${_tex_html(tex)}$"
+            if len(tex) <= _WHOLE_MATH_MAX:
+                math = f'<span class="mmath">{math}</span>'
+            out.append(f"{lead}{math}{trail}")
+        elif text:
+            out.append(" ")
+    return "".join(out)
 
 
 def _problem_html(n: int, card: ProblemCard) -> str:
