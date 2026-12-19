@@ -77,6 +77,18 @@ def test_the_table_is_bounded(monkeypatch):
         def __init__(self, a):
             self.params = {"a": a}
 
+    def predicate(instance):
+        return []
+
     for a in range(10):
-        verdict("zz", lambda i: [], Instance(a))
-    assert len(verdict_cache._tables["zz"]) == 3
+        verdict("zz", predicate, Instance(a))
+    assert len(verdict_cache._tables[("zz", predicate)]) == 3
+
+
+def test_a_swapped_in_predicate_is_consulted():
+    class Instance:
+        params = {"a": 1}
+
+    verdict_cache.clear()
+    assert verdict("zz", lambda i: [], Instance()) == []
+    assert verdict("zz", lambda i: ["out"], Instance()) == ["out"]
