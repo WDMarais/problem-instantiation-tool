@@ -101,9 +101,15 @@ def last_failures() -> str:
     """Only what failed last time (pytest's cache, per worktree): a fix is
     checked in seconds before the full suite starts. Nothing failed: no tests."""
     cache = ROOT / ".pytest_cache" / "v" / "cache" / "lastfailed"
-    if not cache.exists() or not json.loads(cache.read_text()):
+    recorded = json.loads(cache.read_text()) if cache.exists() else {}
+    # only files that still exist: when none of the recorded failures can be
+    # collected (their file was deleted), --lf runs the whole suite instead
+    files = sorted(
+        {f for f in (i.split("::")[0] for i in recorded) if (ROOT / f).exists()}
+    )
+    if not files:
         return "none recorded"  # skip pytest's ~45 s of start-up for nothing
-    cmd = ["uv", "run", "pytest", "-q", "--lf", "--lfnf=none"]
+    cmd = ["uv", "run", "pytest", "-q", "--lf", "--lfnf=none", *files]
     with _heavy(shlex.join(cmd)) as lease:
         proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
         lease.ok = proc.returncode == 0
