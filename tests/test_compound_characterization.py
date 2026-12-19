@@ -8,7 +8,9 @@ split templates into stem + parts, derive ``auto_marks``) is *checked* to be
 behaviour-preserving rather than asserted to be. Per compound id × seed it records
 the params, the card (stem instruction/display/memo, an SVG hash, every sub-part's
 suffix/instruction/display/marks/auto_marks/memo), the verifier steps and their
-canonicals; per paper × seed, every rendered slot.
+canonicals; per paper × seed, every rendered slot. One file per record:
+``tests/snapshots/compound/<id>.json`` and ``compound/papers/<paper>.json``, so a
+test reads only its own and a change re-pins only its own.
 
 A verifier step's ``part`` key is stripped before recording: tagging steps with
 their sub-part is metadata the refactor adds, not a change in what is graded.
@@ -36,7 +38,8 @@ from problem_instantiation_tool.registry import InMemoryRegistry
 from worksheets.generate import PROBLEMS, REGISTRY
 from worksheets.paper import _MJ2025_P1, _MJ2025_P2, build_paper
 
-SNAPSHOT = Path(__file__).parent / "snapshots" / "compound_characterization.json"
+SNAPSHOTS = Path(__file__).parent / "snapshots" / "compound"
+PAPER_SNAPSHOTS = SNAPSHOTS / "papers"
 
 SEEDS = range(30)
 PAPERS = {"2025_mj_p1": _MJ2025_P1, "2025_mj_p2": _MJ2025_P2}
@@ -162,19 +165,17 @@ def compound_ids() -> list[str]:
 
 
 # the compounds the snapshot pins; test_every_compound_is_pinned holds it to all
-PINNED = sorted(json.loads(SNAPSHOT.read_text())["compounds"])
+PINNED = sorted(p.stem for p in SNAPSHOTS.glob("*.json"))
 
 
-def _collect() -> dict:
-    return {
-        "compounds": {pid: _collect_compound(pid) for pid in compound_ids()},
-        "papers": {name: _collect_paper(name) for name in PAPERS},
-    }
+def _read(folder: Path, name: str) -> dict:
+    return json.loads((folder / f"{name}.json").read_text())
 
 
-@pytest.fixture(scope="module")
-def snapshot() -> dict:
-    return json.loads(SNAPSHOT.read_text())
+def _write(folder: Path, name: str, record: dict) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(record, indent=1, sort_keys=True) + "\n"
+    (folder / f"{name}.json").write_text(text)
 
 
 def test_every_compound_is_pinned():
@@ -186,16 +187,16 @@ def test_every_compound_is_pinned():
 
 
 @pytest.mark.parametrize("pid", PINNED)
-def test_compound_matches_snapshot(pid, snapshot):
-    want = snapshot["compounds"][pid]
+def test_compound_matches_snapshot(pid):
+    want = _read(SNAPSHOTS, pid)
     got = _collect_compound(pid)
     for seed in want:
         assert got[seed] == want[seed], f"{pid} seed {seed}"
 
 
 @pytest.mark.parametrize("name", PAPERS)
-def test_paper_matches_snapshot(name, snapshot):
-    want = snapshot["papers"][name]
+def test_paper_matches_snapshot(name):
+    want = _read(PAPER_SNAPSHOTS, name)
     got = _collect_paper(name)
     for seed in want:
         assert got[seed] == want[seed], f"{name} seed {seed}"
@@ -205,16 +206,25 @@ def _add(pids: list[str] | None = None) -> list[str]:
     """Record the named compounds, or (by default) the ones the snapshot lacks;
     every other record stays as it was, so one change can't quietly re-pin
     another compound."""
-    snap = json.loads(SNAPSHOT.read_text())
     compounds = compound_ids()
     unknown = set(pids or ()) - set(compounds)
     if unknown:
         sys.exit(f"not a compound: {', '.join(sorted(unknown))}")
-    new = pids or [pid for pid in compounds if pid not in snap["compounds"]]
+    new = pids or [pid for pid in compounds if pid not in PINNED]
     for pid in new:
-        snap["compounds"][pid] = _collect_compound(pid)
-    SNAPSHOT.write_text(json.dumps(snap, indent=1, sort_keys=True) + "\n")
+        _write(SNAPSHOTS, pid, _collect_compound(pid))
     return new
+
+
+def _write_all() -> None:
+    """Every record afresh; a compound that is no longer one loses its file."""
+    compounds = compound_ids()
+    for pid in set(PINNED) - set(compounds):
+        (SNAPSHOTS / f"{pid}.json").unlink()
+    for pid in compounds:
+        _write(SNAPSHOTS, pid, _collect_compound(pid))
+    for name in PAPERS:
+        _write(PAPER_SNAPSHOTS, name, _collect_paper(name))
 
 
 if __name__ == "__main__":
@@ -226,6 +236,5 @@ if __name__ == "__main__":
         sys.exit()
     if sys.argv[1:] != ["--write"]:
         sys.exit(f"usage: {sys.argv[0]} --write | --add | --repin ID ...")
-    SNAPSHOT.parent.mkdir(exist_ok=True)
-    SNAPSHOT.write_text(json.dumps(_collect(), indent=1, sort_keys=True) + "\n")
-    print(f"wrote {SNAPSHOT} ({SNAPSHOT.stat().st_size // 1024} KiB)")
+    _write_all()
+    print(f"wrote {SNAPSHOTS}")
