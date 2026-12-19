@@ -184,6 +184,105 @@ def write_pins(doc: Doc, pins: Pins, folder: Path | None = None) -> None:
     doc.path_in(folder).write_text("\n".join(lines) + "\n")
 
 
+# ── compact pins ──────────────────────────────────────────────────────────────
+
+# What is committed: a hash per question for seeds 1–50 (what the suite checks)
+# and for any seed outside a whole bucket, and one digest per question for each
+# whole bucket of 100 seeds. About 15 KB a paper instead of 0.9 MB; the full table
+# can stay as a local cache.
+#
+#   # paper 2025_mj_p2: compact pins (pin_outputs)
+#   seed 1 2 3 4 5 6 7 8 9 10 11
+#   1 3f0c2a1 9b1e…           (seeds 1–50, one by one)
+#   1-100 8c01d2e 51aa…       (a digest per question over seeds 1–100)
+
+KEPT = range(1, 51)  # seeds pinned one by one, whatever the buckets hold
+BUCKET = 100
+LAST_SEED = 9999  # demo.app.MAX_SEED (a test holds them equal; this stays light)
+
+
+def bucket(seed: int) -> range:
+    """The bucket of 100 seeds *seed* falls in (the last one has 99)."""
+    if not 1 <= seed <= LAST_SEED:
+        raise PinFileError(f"seed {seed} is outside 1..{LAST_SEED}")
+    start = (seed - 1) // BUCKET * BUCKET + 1
+    return range(start, min(start + BUCKET, LAST_SEED + 1))
+
+
+def digest(rows: Iterable[tuple[int, str]]) -> str:
+    """One question's digest over a bucket: its (seed, hash) rows in seed order."""
+    return _h("\n".join(f"{s} {h}" for s, h in rows))
+
+
+@dataclass
+class Compact:
+    questions: tuple[str, ...]
+    seeds: dict[int, tuple[str, ...]]  # seeds pinned one by one
+    buckets: dict[int, tuple[str, ...]]  # a whole bucket's start -> digest per q
+
+
+def compact(pins: Pins) -> Compact:
+    """*pins* as committed: whole buckets as digests, the rest seed by seed."""
+    buckets, whole = {}, set()
+    for start in sorted({bucket(s).start for s in pins.seeds}):
+        b = bucket(start)
+        if all(s in pins.seeds for s in b):
+            buckets[start] = tuple(
+                digest((s, pins.seeds[s][i]) for s in b)
+                for i in range(len(pins.questions))
+            )
+            whole.update(b)
+    seeds = {s: h for s, h in pins.seeds.items() if s in KEPT or s not in whole}
+    return Compact(pins.questions, seeds, buckets)
+
+
+def compact_path(doc: Doc, folder: Path | None = None) -> Path:
+    return (folder or PIN_DIR) / f"{doc.kind}-{doc.name}.pins"
+
+
+def read_compact(doc: Doc, folder: Path | None = None) -> Compact | None:
+    """The committed compact pins of *doc*, or None when it has never been pinned."""
+    path = compact_path(doc, folder)
+    if not path.exists():
+        return None
+    lines = path.read_text().splitlines()
+    if (
+        len(lines) < 2
+        or not lines[0].startswith("#")
+        or not lines[1].startswith("seed")
+    ):
+        raise PinFileError(f"{path}: no header")
+    questions = tuple(lines[1].split()[1:])
+    seeds, buckets = {}, {}
+    for n, line in enumerate(lines[2:], 3):
+        key, *hashes = line.split()
+        if len(hashes) != len(questions):
+            raise PinFileError(
+                f"{path}:{n}: {len(hashes)} hashes, not {len(questions)}"
+            )
+        if "-" in key:
+            first, last = map(int, key.split("-"))
+            b = bucket(first)
+            if (first, last) != (b.start, b[-1]):
+                raise PinFileError(f"{path}:{n}: {key} is not a bucket")
+            buckets[first] = tuple(hashes)
+        else:
+            seeds[int(key)] = tuple(hashes)
+    return Compact(questions, seeds, buckets)
+
+
+def write_compact(doc: Doc, c: Compact, folder: Path | None = None) -> None:
+    path = compact_path(doc, folder)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = [
+        f"# {doc.kind} {doc.name}: compact pins (pin_outputs)",
+        "seed " + " ".join(c.questions),
+        *(f"{s} " + " ".join(c.seeds[s]) for s in sorted(c.seeds)),
+        *(f"{b}-{bucket(b)[-1]} " + " ".join(c.buckets[b]) for b in sorted(c.buckets)),
+    ]
+    path.write_text("\n".join(lines) + "\n")
+
+
 # ── the saved check ───────────────────────────────────────────────────────────
 
 

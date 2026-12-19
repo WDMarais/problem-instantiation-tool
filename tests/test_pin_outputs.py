@@ -138,3 +138,61 @@ def test_served_links_match_their_pins(doc):
         "`pin_outputs check` (heavy.sh) and then `pin_outputs accept`: "
         + "; ".join(report(m, 3))
     )
+
+
+# ── compact pins ──────────────────────────────────────────────────────────────
+
+
+def test_the_last_seed_is_the_sites():
+    from demo.app import MAX_SEED
+
+    assert po.LAST_SEED == MAX_SEED
+
+
+def test_buckets_are_100_seeds_and_the_last_is_99():
+    assert po.bucket(1) == range(1, 101) and po.bucket(100) == range(1, 101)
+    assert po.bucket(101) == range(101, 201)
+    assert po.bucket(9999) == range(9901, 10000)
+    with pytest.raises(PinFileError):
+        po.bucket(10000)
+
+
+def _full(seeds, moved=()):
+    return Pins(
+        ("1", "2"),
+        {s: (f"a{s}", "XXX" if s in moved else f"b{s}") for s in seeds},
+    )
+
+
+def test_compact_keeps_seeds_1_to_50_and_digests_whole_buckets():
+    c = po.compact(_full(range(1, 251)))
+    assert sorted(c.seeds) == list(range(1, 51)) + list(range(201, 251))
+    assert sorted(c.buckets) == [1, 101]  # 201–300 isn't whole: kept seed by seed
+
+
+def test_a_moved_seed_moves_its_buckets_digest_for_its_question_only():
+    before = po.compact(_full(range(1, 201)))
+    after = po.compact(_full(range(1, 201), moved={150}))
+    assert before.buckets[1] == after.buckets[1]
+    assert before.buckets[101][0] == after.buckets[101][0]
+    assert before.buckets[101][1] != after.buckets[101][1]
+
+
+def test_compact_pins_round_trip(tmp_path):
+    c = po.compact(_full(range(1, 251)))
+    po.write_compact(_DOC, c, tmp_path)
+    assert po.read_compact(_DOC, tmp_path) == c
+    assert po.read_compact(Doc("paper", "never"), tmp_path) is None
+
+
+def test_a_row_that_is_not_a_bucket_is_a_loud_error(tmp_path):
+    (tmp_path / "paper-p.pins").write_text("# p\nseed 1 2\n1-50 aaa bbb\n")
+    with pytest.raises(PinFileError, match="not a bucket"):
+        po.read_compact(_DOC, tmp_path)
+
+
+@pytest.mark.parametrize("doc", po.docs(po.KINDS), ids=lambda d: d.name)
+def test_the_compact_pins_say_what_the_full_pins_say(doc):
+    """Moving to compact pins changes nothing: each committed compact file is the
+    compact form of the full table beside it."""
+    assert po.read_compact(doc) == po.compact(po.read_pins(doc))
