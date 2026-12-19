@@ -85,35 +85,62 @@ def test_code_in_paper_py_is_everything(m):
     assert _select(m, c).everything
 
 
-# ── scope_predicates.py ───────────────────────────────────────────────────────
+# ── predicates: content/scope/ ────────────────────────────────────────────────
 
 
 def _a_predicate(m) -> tuple[str, str, str]:
-    """(a predicate's def line, a problem it scopes, a paper using that problem)."""
-    from content import scope_predicates as sp
+    """(a predicate's module path, its def line, its problem), for a predicate
+    some papers use but not all."""
+    from content.scope_predicates import PREDICATES
 
-    for pid, fn in sp.PREDICATES.items():
+    for pid, fn in PREDICATES.items():
         users = m.papers_using({pid})
-        if fn.__module__ == sp.__name__ and users and users != set(m.papers):
-            return f"def {fn.__name__}(", pid, sorted(users)[0]
+        if users and users != set(m.papers):
+            path = fn.__module__.replace(".", "/") + ".py"
+            return path, f"def {fn.__name__}(", pid
     raise AssertionError("no predicate used by some papers but not all")
 
 
-def test_a_predicate_body_reaches_the_papers_using_its_problems(m):
-    head, pid, paper = _a_predicate(m)
-    text = (ROOT / g.PREDICATES_PY).read_text()
+def test_a_predicate_is_a_root_of_its_family(m):
+    from content.scope_predicates import PREDICATES
+
+    for pid in m.roots:
+        if pid in PREDICATES:
+            assert PREDICATES[pid].__module__ in m.roots[pid]
+
+
+def test_a_predicate_body_reaches_the_papers_using_its_module(m):
+    from content.scope_predicates import PREDICATES
+
+    path, head, pid = _a_predicate(m)
+    text = (ROOT / path).read_text()
     start = text.index(head)
     body = text.index("\n", start) + 1  # the line after the def: inside the body
     new = text[:body] + "    _ = None  # an edit\n" + text[body:]
-    sel = _select(m, _change(g.PREDICATES_PY, text, new))
+    sel = _select(m, _change(path, text, new))
+    module = path[:-3].replace("/", ".")
+    same = {q for q, fn in PREDICATES.items() if fn.__module__ == module}
     assert not sel.everything
-    assert paper in sel.papers
-    assert sel.papers == m.papers_using({pid}) | sel.papers  # nothing beyond its users
-    assert sel.papers != set(m.papers)
+    assert m.papers_using({pid}) <= sel.papers == m.papers_using(same)
 
 
-def test_a_helper_in_scope_predicates_is_everything(m):
-    c = _edit(g.PREDICATES_PY, "import math\n", "import math\nimport cmath\n")
+def test_a_shared_predicate_helper_reaches_the_families_importing_it(m):
+    c = _edit("content/scope/_shared.py", "def _integer_roots(", "def _integer_roots( ")
+    sel = _select(m, c)
+    assert not sel.everything
+    assert sel.papers == m.papers_reaching("content.scope._shared")
+    assert sel.papers and sel.papers != set(m.papers)  # its families, not all
+
+
+@pytest.mark.parametrize(
+    "path", ["content/scope_predicates.py", "content/scope/__init__.py"]
+)
+def test_the_predicate_registry_is_everything(m, path):
+    c = _edit(
+        path,
+        "from __future__ import annotations\n",
+        "from __future__ import annotations\n\n",
+    )
     assert _select(m, c).everything
 
 

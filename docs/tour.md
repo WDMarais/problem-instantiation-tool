@@ -41,7 +41,7 @@ a discriminant that makes a "factorise" question unfactorisable. That is pit's o
 mathematical failure mode for generated items (called F1).
 [`scope.py`](../problem_instantiation_tool/scope.py) turns it into a checked
 property. Each problem has an in-scope predicate in
-[`content/scope_predicates.py`](../content/scope_predicates.py), written
+[`content/scope/`](../content/scope/) (one module per family), written
 independently of the generator and stated on the presented problem, not on how it
 was built. A predicate that only restates the generator's construction catches
 nothing, so the rule is that it re-derives the property from what the student sees.

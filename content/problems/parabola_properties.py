@@ -23,7 +23,7 @@ integer coefficients and 5.3's "g' > 0 everywhere ⇒ g strictly increasing"
 conclusion holds; ``q > 0`` so the no-real-roots bound ``k < -q`` is a genuine
 negative and g' has a positive minimum; and B must be a real second point
 (``bx ≠ h``). The predicate re-derives ``a = (by - q)/(bx - h)^2`` from the
-*presented* C and B — see ``content/scope_predicates.py``.
+*presented* C and B — see ``content/scope/parabola_properties.py``.
 """
 
 from __future__ import annotations

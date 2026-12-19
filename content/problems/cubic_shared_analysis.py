@@ -33,7 +33,7 @@ point (``3 | k + 2p`` and ``x₂ ≠ k``) so 9.2 has two distinct turning points
 has a clean interval; the concavity point ``q`` must miss the inflection
 (``f″(q) ≠ 0``) so 9.3 has a definite answer; and d = h − f must have exactly one
 interior stationary point on (k ; x₂) that attains the maximum gap. The predicate
-re-derives all of this from p, k, q — see ``content/scope_predicates.py``.
+re-derives all of this from p, k, q — see ``content/scope/cubic_shared_analysis.py``.
 """
 
 from __future__ import annotations
