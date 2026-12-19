@@ -4,6 +4,7 @@ Which served papers a change can reach: the deploy check's scope for a diff.
     uv run python -m worksheets.change_gate main          # since main, worktree too
     uv run python -m worksheets.change_gate A B           # commits A..B
     uv run python -m worksheets.change_gate main --why    # each file's reason
+    uv run python -m worksheets.change_gate main --problems  # scope lattice's
 
 It prints the papers to sweep (``sweep_seeds paper sheet --pins --only ...``; the
 sheets are seconds, so they always run) or ``everything``. It fails safe: a file it
@@ -58,6 +59,9 @@ ENTRY = (
 # a file under these, or a top-level *.md, runs in no page unless imported by one
 NOT_RUN = ("tests/", "docs/", "tools/", "deploy/")
 PAPER_PY = "worksheets/paper.py"
+# the scope lattice (every gated problem, seeds 0-1999): its own code, outside the
+# families it draws
+LATTICE = ("tests.test_scope", "tests.conftest")
 
 
 class GateError(RuntimeError):
@@ -66,14 +70,23 @@ class GateError(RuntimeError):
 
 @dataclass
 class Selection:
-    """What a diff reaches. ``everything`` wins over ``papers``."""
+    """What a diff reaches. ``everything`` wins over ``papers`` and ``problems``
+    (the problems whose family code changed, served on a paper or not)."""
 
     everything: bool = False
     papers: set[str] = field(default_factory=set)
     why: dict[str, str] = field(default_factory=dict)  # path → reason
+    problems: set[str] = field(default_factory=set)
 
-    def add(self, path: str, papers: Iterable[str], reason: str) -> None:
+    def add(
+        self,
+        path: str,
+        papers: Iterable[str],
+        reason: str,
+        problems: Iterable[str] = (),
+    ) -> None:
         self.papers |= set(papers)
+        self.problems |= set(problems)
         self.why[path] = reason
 
     def all(self, path: str, reason: str) -> None:
@@ -168,6 +181,7 @@ class Map:
     # template module that its template (and sequence function) can run
     indexes: dict[str, TopLevel] = field(default_factory=dict)
     uses: dict[str, dict[str, set[str]]] = field(default_factory=dict)
+    graph: dict[str, set[str]] = field(default_factory=dict)
 
     def names(self, paper: str) -> dict[str, set[str]]:
         """Template module → the top-level names the paper's templates can run."""
@@ -185,8 +199,11 @@ class Map:
         ids = set(problem_ids)
         return {p for p, used in self.papers.items() if used & ids}
 
+    def problems_reaching(self, module: str) -> set[str]:
+        return {p for p, mods in self.reach.items() if module in mods}
+
     def papers_reaching(self, module: str) -> set[str]:
-        return self.papers_using(p for p, mods in self.reach.items() if module in mods)
+        return self.papers_using(self.problems_reaching(module))
 
     def deps(self, paper: str) -> set[str]:
         """Every module the paper can run: shared code and its families'."""
@@ -463,7 +480,7 @@ def build_map() -> Map:
         for pid, spec in paper.PAPERS.items()
         if val is spec and var != "PAPERS"
     }
-    return Map(papers, roots, reach, infra, spec_vars, modules, indexes, uses)
+    return Map(papers, roots, reach, infra, spec_vars, modules, indexes, uses, graph)
 
 
 # ── the diff ──────────────────────────────────────────────────────────────────
@@ -664,7 +681,7 @@ def _paper_py(c: Change, m: Map) -> set[str] | None:
 
 
 def _template_module(c: Change, mod: str, m: Map) -> set[str] | None:
-    """The papers whose templates run a top-level name these lines change, or
+    """The problems whose templates run a top-level name these lines change, or
     None if a line is module-level code (an ``if``, a ``register(...)`` call) or
     a name that is gone (whatever ran it now fails)."""
     now = index(mod, c.new_text, m.modules)
@@ -681,7 +698,7 @@ def _template_module(c: Change, mod: str, m: Map) -> set[str] | None:
     # only the names whose code or binding changed: not a comment, nor a name
     # that shares an import line with one that did
     names = {n for n in names if before.form(n) != now.form(n)}
-    return m.papers_using(m.problems_using(mod, names))
+    return m.problems_using(mod, names)
 
 
 def place(c: Change, m: Map, sel: Selection) -> None:
@@ -695,22 +712,32 @@ def place(c: Change, m: Map, sel: Selection) -> None:
             sel.add(c.path, papers, f"specs of {sorted(papers) or 'no served paper'}")
         return
     if mod in m.indexes and c.old_text is not None and c.new_text is not None:
-        papers = _template_module(c, mod, m)
-        if papers is None:
-            papers = m.papers_reaching(mod)
+        problems = _template_module(c, mod, m)
+        if problems is None:
+            problems = m.problems_reaching(mod)
             reason = "module-level code: every family in it"
         else:
             reason = "the templates it changes"
-        sel.add(c.path, papers, f"{reason}: {sorted(papers) or 'no served paper'}")
+        papers = m.papers_using(problems)
+        sel.add(
+            c.path,
+            papers,
+            f"{reason}: {sorted(papers) or 'no served paper'}",
+            problems,
+        )
         return
     if mod is not None and known:
         if mod in m.infra:
             sel.all(c.path, "shared by every page")
             return
         if mod in m.modules:
-            papers = m.papers_reaching(mod)
+            problems = m.problems_reaching(mod)
+            papers = m.papers_using(problems)
             sel.add(
-                c.path, papers, f"families of {sorted(papers) or 'no served paper'}"
+                c.path,
+                papers,
+                f"families of {sorted(papers) or 'no served paper'}",
+                problems,
             )
             return
         # deleted: whatever imported it changed too, and is placed on its own
@@ -736,6 +763,20 @@ def select(cs: Iterable[Change], m: Map | None = None) -> Selection:
     return sel
 
 
+def lattice_problems(cs: Iterable[Change], m: Map | None = None) -> set[str] | None:
+    """The problems whose scope lattice a diff can change, or None for all of
+    them: when the gate says everything, or the lattice's own code changed."""
+    m = m or build_map()
+    cs = list(cs)
+    sel = select(cs, m)
+    if sel.everything:
+        return None
+    own = closure(LATTICE, m.graph, stop=set().union(*m.roots.values()))
+    if any(module_of(c.path) in own for c in cs):
+        return None
+    return sel.problems
+
+
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
@@ -743,12 +784,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("base", help="the commit the deploy check last passed at")
     ap.add_argument("head", nargs="?", help="default: the worktree, untracked too")
     ap.add_argument("--why", action="store_true", help="each file's reason")
+    ap.add_argument(
+        "--problems",
+        action="store_true",
+        help="print the problems whose scope lattice it can change, not papers",
+    )
     a = ap.parse_args(argv)
     if a.head is not None and _git("rev-parse", a.head) != _git("rev-parse", "HEAD"):
         raise GateError(
             f"the map is read from the checked-out code, so {a.head} must be "
             "checked out (or leave it out to use the worktree)"
         )
+    if a.problems:
+        got = lattice_problems(changes(a.base, a.head))
+        print("everything" if got is None else " ".join(sorted(got)))
+        return 0
     sel = select(changes(a.base, a.head))
     if a.why:
         for path, reason in sorted(sel.why.items()):
