@@ -157,19 +157,19 @@ def test_unplaceable_files_are_everything(m):
 # ── soundness: the map covers what a real build runs ─────────────────────────
 
 
-@pytest.mark.parametrize("paper", sorted(__import__("worksheets.paper").paper.PAPERS))
-def test_every_file_a_build_runs_is_in_its_papers_map(m, paper):
+def ran_by(paper: str, seeds) -> set[tuple[str, int]]:
+    """(file, first line) of every function a real build of the paper runs."""
     from demo.app import _build_paper, _paper_spec, paper_page
     from worksheets.pin_outputs import hash_paper
 
-    ran: set[str] = set()
+    ran: set[tuple[str, int]] = set()
 
     def prof(frame, event, arg):
         if event == "call":
-            ran.add(frame.f_code.co_filename)
+            ran.add((frame.f_code.co_filename, frame.f_code.co_firstlineno))
 
     spec = _paper_spec(paper)
-    for seed in (1, 2):
+    for seed in seeds:
         sys.setprofile(prof)
         try:
             rendered = _build_paper(paper, spec, seed)
@@ -177,10 +177,30 @@ def test_every_file_a_build_runs_is_in_its_papers_map(m, paper):
             hash_paper(rendered)
         finally:
             sys.setprofile(None)
-    mods = set()
-    for f in ran:
+    return ran
+
+
+def outside_map(m: g.Map, paper: str, ran) -> list[str]:
+    """What a build ran that the map leaves out: a module, or a top-level name
+    in a template module that none of the paper's templates is said to run."""
+    names = m.names(paper)
+    deps = m.deps(paper)
+    out = []
+    for f, line in ran:
         p = Path(f)
-        if p.is_relative_to(ROOT) and ".venv" not in p.parts:
-            mods.add(g.module_of(p.relative_to(ROOT).as_posix()))
-    missing = mods - m.deps(paper)
-    assert not missing, f"{paper} ran modules the gate's map leaves out: {missing}"
+        if not p.is_relative_to(ROOT) or ".venv" in p.parts:
+            continue
+        mod = g.module_of(p.relative_to(ROOT).as_posix())
+        if mod not in deps:
+            out.append(mod)
+        elif mod in m.indexes:
+            owner = m.indexes[mod].names_at(line)
+            if owner is not None and owner and not owner & names.get(mod, set()):
+                out.append(f"{mod}:{sorted(owner)}")
+    return sorted(set(out))
+
+
+@pytest.mark.parametrize("paper", sorted(__import__("worksheets.paper").paper.PAPERS))
+def test_everything_a_build_runs_is_in_its_papers_map(m, paper):
+    missing = outside_map(m, paper, ran_by(paper, (1, 2)))
+    assert not missing, f"{paper} ran what the gate's map leaves out: {missing}"
