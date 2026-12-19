@@ -102,12 +102,14 @@ def test_the_sweep_checks_pins_and_its_check_can_be_accepted(tmp_path, monkeypat
 
     monkeypatch.setattr(po, "PIN_DIR", tmp_path / "pins")
     monkeypatch.setattr(po, "FOUND_DIR", tmp_path / "found")
+    monkeypatch.setattr(po, "CACHE_DIR", tmp_path / "full")
     sheet = po.docs(["sheet"])[0]
     run = ["sheet", "--only", sheet.name, "--last", "2", "--workers", "1", "--pins"]
     assert sweep_seeds.main(run) == 1  # never pinned: moved
-    assert po.read_pins(sheet) is None  # the sweep writes no pins
+    assert po.read_compact(sheet) is None  # the sweep writes no pins
     assert po.main(["accept"]) == 0
-    assert po.read_pins(sheet) == po.generate([sheet], range(1, 3), workers=1)[sheet]
+    now = po.generate([sheet], range(1, 3), workers=1)[sheet]
+    assert po.read_compact(sheet) == po.compact(now)
     assert sweep_seeds.main(run) == 0  # nothing moved now
 
 

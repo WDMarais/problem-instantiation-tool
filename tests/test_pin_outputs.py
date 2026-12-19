@@ -115,12 +115,15 @@ def test_the_tree_state_leaves_out_the_pins_and_sees_any_other_change(tmp_path):
 def test_check_then_accept_writes_what_the_check_found(tmp_path, monkeypatch):
     monkeypatch.setattr(po, "PIN_DIR", tmp_path / "pins")
     monkeypatch.setattr(po, "FOUND_DIR", tmp_path / "found")
+    monkeypatch.setattr(po, "CACHE_DIR", tmp_path / "full")
     sheet = po.docs(["sheet"])[0]
     run = ["--kind", "sheet", "--only", sheet.name, "--last", "2", "--workers", "1"]
     assert po.main(["check", *run]) == 1  # never pinned: moved
-    assert po.read_pins(sheet) is None  # a check writes nothing
+    assert po.read_compact(sheet) is None  # a check writes nothing
     assert po.main(["accept"]) == 0
-    assert po.read_pins(sheet) == po.read_pins(sheet, tmp_path / "found")
+    found = po.read_pins(sheet, tmp_path / "found")
+    assert po.read_compact(sheet) == po.compact(found)
+    assert po.read_pins(sheet, tmp_path / "full") == found  # cached in full
     assert po.main(["check", *run]) == 0  # nothing moved now
 
 
@@ -129,10 +132,11 @@ def test_check_then_accept_writes_what_the_check_found(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("doc", po.docs(po.KINDS), ids=lambda d: d.name)
 def test_served_links_match_their_pins(doc):
-    pins = po.read_pins(doc)
-    assert pins is not None, f"{doc.name} is served but not pinned: run pin_outputs"
+    assert po.read_compact(doc) is not None, (
+        f"{doc.name} is served but not pinned: run pin_outputs"
+    )
     now = po.generate([doc], range(1, 4), workers=1)[doc]
-    m = compare(doc, pins, now)
+    m = po.against(doc, now, cache=False)  # the committed pins alone
     assert not m.any, (
         "served links moved; if that is meant, run "
         "`pin_outputs check` (heavy.sh) and then `pin_outputs accept`: "
@@ -196,3 +200,69 @@ def test_the_compact_pins_say_what_the_full_pins_say(doc):
     """Moving to compact pins changes nothing: each committed compact file is the
     compact form of the full table beside it."""
     assert po.read_compact(doc) == po.compact(po.read_pins(doc))
+
+
+@pytest.fixture
+def pinned(tmp_path, monkeypatch):
+    """_DOC pinned compactly over seeds 1–200, with no full table cached."""
+    monkeypatch.setattr(po, "PIN_DIR", tmp_path / "pins")
+    monkeypatch.setattr(po, "CACHE_DIR", tmp_path / "full")
+    po.write_compact(_DOC, po.compact(_full(range(1, 201))))
+    return tmp_path
+
+
+def test_with_no_full_table_a_moved_bucket_is_named_by_its_seeds_range(pinned):
+    m = po.against(_DOC, _full(range(1, 201), moved={150}))
+    assert m.any and m.by_bucket == {"1": [], "2": [101]}
+    assert not any(m.by_question.values())
+    assert report(m, 200) == [
+        "paper p Q2: moved in 1 buckets of 100 seeds (e.g. 101-200); "
+        "no full table in var/pins-full to name the seeds"
+    ]
+
+
+def test_with_no_full_table_seeds_1_to_50_are_still_checked_one_by_one(pinned):
+    m = po.against(_DOC, _full(range(1, 4), moved={2}))
+    assert m.by_question == {"1": [], "2": [2]} and not m.unchecked_seeds
+
+
+def test_part_of_a_bucket_cannot_be_checked_without_the_full_table(pinned):
+    m = po.against(_DOC, _full(range(60, 81)))
+    assert m.any and m.unchecked_seeds == 21
+
+
+def test_a_cached_full_table_names_the_seeds_that_moved(pinned):
+    po.write_pins(_DOC, _full(range(1, 201)), pinned / "full")
+    m = po.against(_DOC, _full(range(1, 201), moved={150}))
+    assert m.by_question == {"1": [], "2": [150]}
+    assert po.against(_DOC, _full(range(60, 81))).any is False
+
+
+def test_a_cached_table_that_disagrees_with_the_pins_is_not_used(pinned):
+    po.write_pins(_DOC, _full(range(1, 201), moved={7}), pinned / "full")
+    assert po.cached(_DOC, po.read_compact(_DOC)) is None
+
+
+def test_accepting_whole_buckets_needs_no_full_table(pinned):
+    now = _full(range(101, 201), moved={150})
+    pins, full = po.accepted(_DOC, now)
+    assert pins == po.compact(_full(range(1, 201), moved={150}))
+    assert full is None  # seeds 1–100 aren't in hand to cache
+
+
+def test_accepting_part_of_a_bucket_without_the_full_table_is_refused(pinned):
+    with pytest.raises(PinFileError, match="only whole buckets"):
+        po.accepted(_DOC, _full(range(1, 4), moved={2}))
+
+
+def test_accepting_part_of_a_bucket_with_the_full_table_merges_it(pinned):
+    po.write_pins(_DOC, _full(range(1, 201)), pinned / "full")
+    pins, full = po.accepted(_DOC, _full(range(1, 4), moved={2}))
+    assert full == _full(range(1, 201), moved={2})
+    assert pins == po.compact(full)
+
+
+def test_a_full_check_that_moved_nothing_fills_the_cache(pinned):
+    now = _full(range(1, 201))
+    lines, moved = po.review([_DOC], {_DOC: now}, 200)
+    assert not moved and po.read_pins(_DOC, pinned / "full") == now
