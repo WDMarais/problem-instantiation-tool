@@ -18,7 +18,7 @@ import pytest
 
 from content.problems import grouped_absent as module
 from content.problems.grouped_absent import grouped_absent
-from content.scope_predicates import grouped_absent_in_scope
+from content.scope.grouped_absent import grouped_absent_in_scope
 from content.steps import stats
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same

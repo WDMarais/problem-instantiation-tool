@@ -23,7 +23,7 @@ from content.problems.diameter_tangent_angles import (
     TANGENT_REASONS,
     diameter_tangent_angles,
 )
-from content.scope_predicates import diameter_tangent_angles_in_scope
+from content.scope.diameter_tangent_angles import diameter_tangent_angles_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

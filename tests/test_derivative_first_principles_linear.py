@@ -20,7 +20,9 @@ from content.problems.derivative_first_principles_linear import (
     _gen,
     derivative_first_principles_linear,
 )
-from content.scope_predicates import derivative_first_principles_linear_in_scope
+from content.scope.derivative_first_principles_linear import (
+    derivative_first_principles_linear_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

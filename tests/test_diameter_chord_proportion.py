@@ -17,7 +17,7 @@ from fractions import Fraction
 import pytest
 
 from content.problems.diameter_chord_proportion import diameter_chord_proportion
-from content.scope_predicates import diameter_chord_proportion_in_scope
+from content.scope.diameter_chord_proportion import diameter_chord_proportion_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

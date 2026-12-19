@@ -20,7 +20,9 @@ import sympy
 
 from content.problems import right_triangle_circumcentre as module
 from content.problems.right_triangle_circumcentre import right_triangle_circumcentre
-from content.scope_predicates import right_triangle_circumcentre_in_scope
+from content.scope.right_triangle_circumcentre import (
+    right_triangle_circumcentre_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

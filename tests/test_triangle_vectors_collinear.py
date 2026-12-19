@@ -18,7 +18,7 @@ from content.problems.triangle_vectors_collinear import (
     answers,
     triangle_vectors_collinear,
 )
-from content.scope_predicates import triangle_vectors_collinear_in_scope
+from content.scope.triangle_vectors_collinear import triangle_vectors_collinear_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

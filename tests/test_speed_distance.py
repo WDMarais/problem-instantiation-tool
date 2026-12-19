@@ -16,7 +16,7 @@ import sympy
 
 from content.problems import speed_distance as module
 from content.problems.speed_distance import speed_distance
-from content.scope_predicates import speed_distance_in_scope
+from content.scope.speed_distance import speed_distance_in_scope
 from content.steps.cubic import NotOneRootError, only_positive, undo_derivative
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same

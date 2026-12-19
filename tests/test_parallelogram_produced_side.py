@@ -21,7 +21,9 @@ from content.problems.parallelogram_produced_side import (
     _POOL,
     parallelogram_produced_side,
 )
-from content.scope_predicates import parallelogram_produced_side_in_scope
+from content.scope.parallelogram_produced_side import (
+    parallelogram_produced_side_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

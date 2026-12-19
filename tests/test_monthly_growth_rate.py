@@ -16,7 +16,7 @@ import sympy
 
 from content.problems import monthly_growth_rate as module
 from content.problems.monthly_growth_rate import monthly_growth_rate
-from content.scope_predicates import monthly_growth_rate_in_scope
+from content.scope.monthly_growth_rate import monthly_growth_rate_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

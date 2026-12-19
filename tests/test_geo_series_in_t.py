@@ -16,7 +16,7 @@ import pytest
 import sympy
 
 from content.problems.geo_series_in_t import _gen, geo_series_in_t
-from content.scope_predicates import geo_series_in_t_in_scope
+from content.scope.geo_series_in_t import geo_series_in_t_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

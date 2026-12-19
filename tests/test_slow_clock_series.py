@@ -18,7 +18,7 @@ import types
 import sympy
 
 from content.problems.slow_clock_series import clock, slow_clock_series
-from content.scope_predicates import slow_clock_series_in_scope
+from content.scope.slow_clock_series import slow_clock_series_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

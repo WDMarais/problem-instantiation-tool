@@ -19,7 +19,7 @@ import sympy
 
 from content.problems import tan_given_in_k as module
 from content.problems.tan_given_in_k import K, tan_given_in_k
-from content.scope_predicates import tan_given_in_k_in_scope
+from content.scope.tan_given_in_k import tan_given_in_k_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

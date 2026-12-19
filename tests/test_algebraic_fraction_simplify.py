@@ -19,7 +19,9 @@ from sympy.parsing.sympy_parser import (
 )
 
 from content.problems.algebraic_fraction_simplify import algebraic_fraction_simplify
-from content.scope_predicates import algebraic_fraction_simplify_in_scope
+from content.scope.algebraic_fraction_simplify import (
+    algebraic_fraction_simplify_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

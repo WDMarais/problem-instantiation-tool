@@ -21,7 +21,7 @@ import sympy
 
 from content.problems import parallelogram_foot_area as module
 from content.problems.parallelogram_foot_area import parallelogram_foot_area
-from content.scope_predicates import parallelogram_foot_area_in_scope
+from content.scope.parallelogram_foot_area import parallelogram_foot_area_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

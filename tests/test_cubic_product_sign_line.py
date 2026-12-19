@@ -25,7 +25,7 @@ from content.problems.cubic_product_sign_line import (
     solve,
     source_params,
 )
-from content.scope_predicates import cubic_product_sign_line_in_scope
+from content.scope.cubic_product_sign_line import cubic_product_sign_line_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

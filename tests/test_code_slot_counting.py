@@ -15,7 +15,7 @@ import sympy
 
 from content.problems import code_slot_counting as module
 from content.problems.code_slot_counting import code_slot_counting
-from content.scope_predicates import code_slot_counting_in_scope
+from content.scope.code_slot_counting import code_slot_counting_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

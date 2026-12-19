@@ -19,7 +19,7 @@ import sympy
 
 from content.problems import regression_target as module
 from content.problems.regression_target import regression_target
-from content.scope_predicates import regression_target_in_scope
+from content.scope.regression_target import regression_target_in_scope
 from content.steps import stats
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same

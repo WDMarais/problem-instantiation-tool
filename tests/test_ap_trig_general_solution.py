@@ -23,7 +23,7 @@ from content.problems.ap_trig_general_solution import (
     SQUARES,
     ap_trig_general_solution,
 )
-from content.scope_predicates import ap_trig_general_solution_in_scope
+from content.scope.ap_trig_general_solution import ap_trig_general_solution_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

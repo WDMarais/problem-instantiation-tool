@@ -17,7 +17,7 @@ import pytest
 import sympy
 
 from content.problems.reduce_to_compound_ratio import P, reduce_to_compound_ratio
-from content.scope_predicates import reduce_to_compound_ratio_in_scope
+from content.scope.reduce_to_compound_ratio import reduce_to_compound_ratio_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

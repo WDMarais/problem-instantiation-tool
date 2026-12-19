@@ -16,7 +16,7 @@ from fractions import Fraction
 import pytest
 
 from content.problems.triangle_area_sine import answers, triangle_area_sine
-from content.scope_predicates import triangle_area_sine_in_scope
+from content.scope.triangle_area_sine import triangle_area_sine_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

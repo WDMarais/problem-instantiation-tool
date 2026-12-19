@@ -16,7 +16,7 @@ import pytest
 import sympy
 
 from content.problems.compound_angle_collapse import compound_angle_collapse
-from content.scope_predicates import compound_angle_collapse_in_scope
+from content.scope.compound_angle_collapse import compound_angle_collapse_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

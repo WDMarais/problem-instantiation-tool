@@ -13,7 +13,7 @@ import pytest
 import sympy
 
 from content.problems.grouped_mean_estimate import answers, grouped_mean_estimate
-from content.scope_predicates import grouped_mean_estimate_in_scope
+from content.scope.grouped_mean_estimate import grouped_mean_estimate_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

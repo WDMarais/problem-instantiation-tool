@@ -23,7 +23,7 @@ from sympy.parsing.sympy_parser import (
 )
 
 from content.problems.flagpole_sine_rule_show import flagpole_sine_rule_show
-from content.scope_predicates import flagpole_sine_rule_show_in_scope
+from content.scope.flagpole_sine_rule_show import flagpole_sine_rule_show_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 

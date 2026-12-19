@@ -20,7 +20,7 @@ from sympy.parsing.sympy_parser import (
 
 from content.problems import factorised_roots as module
 from content.problems.factorised_roots import factorised_roots
-from content.scope_predicates import factorised_roots_in_scope
+from content.scope.factorised_roots import factorised_roots_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

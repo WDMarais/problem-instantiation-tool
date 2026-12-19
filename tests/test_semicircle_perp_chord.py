@@ -16,7 +16,7 @@ import pytest
 import sympy
 
 from content.problems.semicircle_perp_chord import THEOREMS, semicircle_perp_chord
-from content.scope_predicates import semicircle_perp_chord_in_scope
+from content.scope.semicircle_perp_chord import semicircle_perp_chord_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

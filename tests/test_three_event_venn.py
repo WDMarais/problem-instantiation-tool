@@ -15,7 +15,7 @@ import types
 import sympy
 
 from content.problems.three_event_venn import _TRIPLES, REGIONS, three_event_venn
-from content.scope_predicates import three_event_venn_in_scope
+from content.scope.three_event_venn import three_event_venn_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

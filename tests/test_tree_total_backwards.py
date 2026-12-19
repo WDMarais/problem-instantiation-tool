@@ -20,7 +20,7 @@ from content.problems.tree_total_backwards import (
     _gen,
     tree_total_backwards,
 )
-from content.scope_predicates import tree_total_backwards_in_scope
+from content.scope.tree_total_backwards import tree_total_backwards_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

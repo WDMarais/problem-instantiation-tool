@@ -19,7 +19,7 @@ from sympy.parsing.sympy_parser import (
 
 from content.problems import reciprocal_simultaneous as module
 from content.problems.reciprocal_simultaneous import reciprocal_simultaneous
-from content.scope_predicates import reciprocal_simultaneous_in_scope
+from content.scope.reciprocal_simultaneous import reciprocal_simultaneous_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

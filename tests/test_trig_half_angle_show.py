@@ -14,7 +14,7 @@ import types
 import pytest
 
 from content.problems.trig_half_angle_show import trig_half_angle_show
-from content.scope_predicates import trig_half_angle_show_in_scope
+from content.scope.trig_half_angle_show import trig_half_angle_show_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 

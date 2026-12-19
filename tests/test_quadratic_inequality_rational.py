@@ -17,7 +17,7 @@ from sympy.parsing.sympy_parser import (
     standard_transformations,
 )
 
-from content.scope_predicates import quadratic_inequality_rational_in_scope
+from content.scope.quadratic_inequality import quadratic_inequality_rational_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

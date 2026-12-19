@@ -20,7 +20,9 @@ from content.problems.isosceles_cyclic_two_tangents import (
     T_RANGE,
     isosceles_cyclic_two_tangents,
 )
-from content.scope_predicates import isosceles_cyclic_two_tangents_in_scope
+from content.scope.isosceles_cyclic_two_tangents import (
+    isosceles_cyclic_two_tangents_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 

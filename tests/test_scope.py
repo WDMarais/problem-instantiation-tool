@@ -16,45 +16,52 @@ import types
 import pytest
 import sympy
 
-from content.scope_predicates import (
-    PREDICATES,
-    PROBLEMS,
+from content.scope.arithmetic_sequence import (
     arith_find_missing_in_scope,
     arith_find_n_in_scope,
     arith_from_two_terms_in_scope,
-    arith_series_find_n_in_scope,
-    circle_equation_in_scope,
-    circle_tangent_in_scope,
-    circumcentre_in_scope,
-    cubic_stationary_points_in_scope,
-    discriminant_nature_in_scope,
-    exponential_equation_in_scope,
+)
+from content.scope.circle_equation import circle_equation_in_scope
+from content.scope.circle_tangent import circle_tangent_in_scope
+from content.scope.circumcentre import circumcentre_in_scope
+from content.scope.cubic_stationary_points import cubic_stationary_points_in_scope
+from content.scope.discriminant_nature import discriminant_nature_in_scope
+from content.scope.exponential_equation import exponential_equation_in_scope
+from content.scope.geometric_sequence import (
     geo_find_missing_in_scope,
     geo_find_n_in_scope,
     geo_from_two_terms_in_scope,
-    grouped_mean_solve_in_scope,
-    line_equation_in_scope,
-    linear_add_pos_in_scope,
+)
+from content.scope.grouped_mean_solve import grouped_mean_solve_in_scope
+from content.scope.line_equation import line_equation_in_scope
+from content.scope.linear_equation import linear_add_pos_in_scope
+from content.scope.linear_equations import (
     linear_double_inequality_in_scope,
     linear_expand_in_scope,
     linear_literal_in_scope,
     linear_rational_in_scope,
-    monic_factorise_in_scope,
-    motion_calculus_in_scope,
+    simultaneous_2x2_in_scope,
+)
+from content.scope.monic_factorise import monic_factorise_in_scope
+from content.scope.motion_calculus import motion_calculus_in_scope
+from content.scope.nonlinear_simultaneous import (
     nonlinear_simultaneous_conic_in_scope,
     nonlinear_simultaneous_in_scope,
-    optimisation_solve_in_scope,
-    perpendicular_foot_in_scope,
+)
+from content.scope.optimisation_solve import optimisation_solve_in_scope
+from content.scope.perpendicular_foot import perpendicular_foot_in_scope
+from content.scope.probability_venn import (
     prob_count_intersection_in_scope,
     prob_venn_intersection_in_scope,
-    quad_seq_find_n_in_scope,
-    quadratic_inequality_in_scope,
-    rform_solve_in_scope,
-    simultaneous_2x2_in_scope,
-    surd_equation_in_scope,
-    trig_graph_solve_in_scope,
-    trig_special_angles_in_scope,
 )
+from content.scope.quadratic_inequality import quadratic_inequality_in_scope
+from content.scope.quadratic_sequence import quad_seq_find_n_in_scope
+from content.scope.rform_skills import rform_solve_in_scope
+from content.scope.series import arith_series_find_n_in_scope
+from content.scope.surd_equation import surd_equation_in_scope
+from content.scope.trig import trig_special_angles_in_scope
+from content.scope.trig_graph_properties import trig_graph_solve_in_scope
+from content.scope_predicates import PREDICATES, PROBLEMS
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.exceptions import ScopeViolationError
 from problem_instantiation_tool.registry import InMemoryRegistry

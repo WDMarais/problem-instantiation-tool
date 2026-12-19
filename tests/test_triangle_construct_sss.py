@@ -18,7 +18,7 @@ from content.problems.triangle_construct_sss import (
     is_triangle,
     triangle_construct_sss,
 )
-from content.scope_predicates import triangle_construct_sss_in_scope
+from content.scope.triangle_construct_sss import triangle_construct_sss_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import ProblemInstance

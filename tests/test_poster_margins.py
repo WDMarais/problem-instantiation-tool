@@ -25,7 +25,7 @@ from sympy.parsing.sympy_parser import (
 
 from content.problems import poster_margins as module
 from content.problems.poster_margins import poster_margins
-from content.scope_predicates import poster_margins_in_scope
+from content.scope.poster_margins import poster_margins_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

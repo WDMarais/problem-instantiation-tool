@@ -18,7 +18,7 @@ import sympy
 
 from content.problems import telescoping_product as module
 from content.problems.telescoping_product import telescoping_product
-from content.scope_predicates import telescoping_product_in_scope
+from content.scope.telescoping_product import telescoping_product_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

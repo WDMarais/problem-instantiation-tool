@@ -21,7 +21,9 @@ from content.problems.loan_deferred_final_payment import (
     solve,
     source_params,
 )
-from content.scope_predicates import loan_deferred_final_payment_in_scope
+from content.scope.loan_deferred_final_payment import (
+    loan_deferred_final_payment_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

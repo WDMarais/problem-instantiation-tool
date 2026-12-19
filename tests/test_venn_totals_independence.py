@@ -15,7 +15,7 @@ import sympy
 
 from content.problems import venn_totals_independence as module
 from content.problems.venn_totals_independence import venn_totals_independence
-from content.scope_predicates import venn_totals_independence_in_scope
+from content.scope.venn_totals_independence import venn_totals_independence_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

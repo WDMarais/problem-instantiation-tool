@@ -17,7 +17,7 @@ import pytest
 import sympy
 
 from content.problems.bounds_greatest_speed import answers, bounds_greatest_speed
-from content.scope_predicates import bounds_greatest_speed_in_scope
+from content.scope.bounds_greatest_speed import bounds_greatest_speed_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

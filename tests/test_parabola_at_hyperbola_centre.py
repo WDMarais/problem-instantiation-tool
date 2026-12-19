@@ -21,7 +21,9 @@ from content.problems.parabola_at_hyperbola_centre import (
     solve,
     source_params,
 )
-from content.scope_predicates import parabola_at_hyperbola_centre_in_scope
+from content.scope.parabola_at_hyperbola_centre import (
+    parabola_at_hyperbola_centre_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

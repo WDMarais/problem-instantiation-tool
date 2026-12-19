@@ -17,7 +17,7 @@ import types
 import pytest
 
 from content.problems.sine_rule_proof import sine_rule_proof
-from content.scope_predicates import sine_rule_proof_in_scope
+from content.scope.sine_rule_proof import sine_rule_proof_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 

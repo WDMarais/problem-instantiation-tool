@@ -21,7 +21,9 @@ from sympy.parsing.sympy_parser import (
 from content.problems.fraction_equation_cross_multiply import (
     fraction_equation_cross_multiply,
 )
-from content.scope_predicates import fraction_equation_cross_multiply_in_scope
+from content.scope.fraction_equation_cross_multiply import (
+    fraction_equation_cross_multiply_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

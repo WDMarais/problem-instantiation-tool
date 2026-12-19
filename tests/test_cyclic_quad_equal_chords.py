@@ -17,7 +17,7 @@ import types
 import pytest
 
 from content.problems.cyclic_quad_equal_chords import cyclic_quad_equal_chords
-from content.scope_predicates import cyclic_quad_equal_chords_in_scope
+from content.scope.cyclic_quad_equal_chords import cyclic_quad_equal_chords_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

@@ -21,7 +21,7 @@ import sympy
 
 from content.problems import circle_tangents_apex as module
 from content.problems.circle_tangents_apex import circle_tangents_apex
-from content.scope_predicates import circle_tangents_apex_in_scope
+from content.scope.circle_tangents_apex import circle_tangents_apex_in_scope
 from content.steps import circle
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay, same

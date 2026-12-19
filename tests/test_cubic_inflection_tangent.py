@@ -20,7 +20,7 @@ import sympy
 from content.problems import cubic_inflection_tangent as module
 from content.problems.cubic_double_root import STEMS
 from content.problems.cubic_inflection_tangent import cubic_inflection_tangent
-from content.scope_predicates import cubic_inflection_tangent_in_scope
+from content.scope.cubic_inflection_tangent import cubic_inflection_tangent_in_scope
 from content.steps.cubic import NotOneRootError, in_order
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import check, replay, same

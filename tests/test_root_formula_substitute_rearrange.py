@@ -21,7 +21,9 @@ from sympy.parsing.sympy_parser import (
 from content.problems.root_formula_substitute_rearrange import (
     root_formula_substitute_rearrange,
 )
-from content.scope_predicates import root_formula_substitute_rearrange_in_scope
+from content.scope.root_formula_substitute_rearrange import (
+    root_formula_substitute_rearrange_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

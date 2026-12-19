@@ -16,7 +16,7 @@ import pytest
 import sympy
 
 from content.problems.map_bearing_back import answers, map_bearing_back
-from content.scope_predicates import map_bearing_back_in_scope
+from content.scope.map_bearing_back import map_bearing_back_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

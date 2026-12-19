@@ -19,7 +19,7 @@ import pytest
 import sympy
 
 from content.problems.touching_circles_similar import RATIOS, touching_circles_similar
-from content.scope_predicates import touching_circles_similar_in_scope
+from content.scope.touching_circles_similar import touching_circles_similar_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

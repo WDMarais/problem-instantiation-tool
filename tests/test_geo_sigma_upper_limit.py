@@ -15,7 +15,7 @@ import pytest
 import sympy
 
 from content.problems.geo_sigma_upper_limit import geo_sigma_upper_limit
-from content.scope_predicates import geo_sigma_upper_limit_in_scope
+from content.scope.geo_sigma_upper_limit import geo_sigma_upper_limit_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

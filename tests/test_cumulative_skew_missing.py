@@ -19,7 +19,7 @@ import pytest
 
 from content.problems import cumulative_skew_missing as module
 from content.problems.cumulative_skew_missing import cumulative_skew_missing
-from content.scope_predicates import cumulative_skew_missing_in_scope
+from content.scope.cumulative_skew_missing import cumulative_skew_missing_in_scope
 from content.steps import stats
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same

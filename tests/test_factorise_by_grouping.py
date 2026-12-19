@@ -18,7 +18,7 @@ from sympy.parsing.sympy_parser import (
 )
 
 from content.problems.factorise_by_grouping import factorise_by_grouping
-from content.scope_predicates import factorise_by_grouping_in_scope
+from content.scope.factorise_by_grouping import factorise_by_grouping_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (
