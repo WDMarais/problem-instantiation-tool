@@ -123,3 +123,27 @@ def pytest_sessionstart(session):
         yellow=True,
         bold=True,
     )
+
+
+# The scope lattice (tests/test_scope.py: every gated problem at seeds 0-1999) is
+# about half the suite's time. PIT_SCOPE_ONLY="a b" runs it for those problems
+# only; "" for none; unset, for all. finish.py --fast sets it from
+# `worksheets.change_gate BASE --problems`, the problems a diff can move.
+_LATTICE = "test_generator_draws_are_all_in_scope"
+
+
+def pytest_collection_modifyitems(config, items):
+    only = os.environ.get("PIT_SCOPE_ONLY")
+    if only is None:
+        return
+    keep = set(only.replace(",", " ").split())
+    dropped = [
+        it
+        for it in items
+        if getattr(it, "originalname", None) == _LATTICE
+        and it.callspec.params["problem_id"] not in keep
+    ]
+    if dropped:
+        gone = set(map(id, dropped))
+        items[:] = [it for it in items if id(it) not in gone]
+        config.hook.pytest_deselected(items=dropped)
