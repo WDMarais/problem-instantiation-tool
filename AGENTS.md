@@ -34,6 +34,9 @@ Check a feature against these before building it.
 - Start with `tools/dev/scaffold.py`; end with `tools/dev/finish.py`. Use the tools
   in `tools/dev/` rather than re-deriving their steps or rebuilding them in a
   scratch directory. If one is missing a step you keep repeating, extend it.
+  A stream checks each step with `finish.py --fast` (the scope lattice narrowed to
+  the problems its diff can move); the integrator runs the plain `finish.py` (full
+  suite) on main once per batch, before a deploy.
 - Templates register with `@registers(problem)`, predicates with
   `@in_scope_of(problem)`. Nothing is listed by hand in `generate.py`, and the
   compound snapshot's ids are derived. New tests import templates from their topic
@@ -96,8 +99,12 @@ Check a feature against these before building it.
   what to edit and let the user do it.
 - Deploys, and anything outward-facing (pushes, posts, fetches that publish), wait
   for the user's go-ahead. Before deploying a change to a served generator, run
-  `uv run python -m worksheets.sweep_seeds paper sheet --pins` on its own: the seed
-  sweep and the pin check in one pass (about 1½ hours, projected 2026-12-16).
+  `uv run python -m worksheets.sweep_seeds paper sheet --pins --changed-since BASE`
+  on its own, BASE being the last deployed commit: the seed sweep and the pin check
+  in one pass, over only the papers the change can reach (`worksheets.change_gate`;
+  anything it can't place sweeps every paper). Drop `--changed-since` (every paper,
+  about 1½ hours, projected 2026-12-16) when the gate says everything, when unsure
+  of BASE, and at least weekly.
 - Draft papers (`DRAFT_PAPERS`) are not served, so they can change freely; a served
   paper's seeds are links people hold, so changing what a seed draws is a decision.
   `tests/pins/` holds a hash of every served link (document, seed, question;
