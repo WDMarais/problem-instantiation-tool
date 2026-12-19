@@ -1,0 +1,2781 @@
+{
+ "0": {
+  "canonicals": [
+   "54",
+   "245/299"
+  ],
+  "card": {
+   "display_math": "\\{701,\\ 702,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $701$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $6$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{7, \\dots, 9\\},\\ \\text{so } H \\neq 6;\\ \\text{count over } [700; 999]",
+      "H \\neq 6,\\ T = 6,\\ U \\neq 6:\\ 3\\times 1\\times 9 = 27",
+      "H \\neq 6,\\ T \\neq 6,\\ U = 6:\\ 3\\times 9\\times 1 = 27",
+      "2\\times 27 = 54\\ (700 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 701 \\text{ to } 999:\\ 999 - 701 + 1 = 299",
+      "P(\\text{not}) = \\frac{299 - 54}{299} = \\frac{245}{299} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{701,\\ 702,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $701$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $6$?",
+     "marks": 4,
+     "memo_steps": [
+      "2\\times 27 = 54\\ (700 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{299 - 54}{299} = \\frac{245}{299} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 54,
+   "answer_11_2": "245/299",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": false,
+   "k": 7,
+   "other_hundreds": 3,
+   "start": 701,
+   "t": 6,
+   "total": 299
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "189",
+   "170/233"
+  ],
+  "card": {
+   "display_math": "\\{301,\\ 302,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $301$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{3, \\dots, 9\\};\\ \\text{count over } [300; 999]",
+      "H = 9,\\ T \\neq 9,\\ U \\neq 9:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 9,\\ T = 9,\\ U \\neq 9:\\ 6\\times 1\\times 9 = 54",
+      "H \\neq 9,\\ T \\neq 9,\\ U = 9:\\ 6\\times 9\\times 1 = 54",
+      "81 + 2\\times 54 = 189\\ (300 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 301 \\text{ to } 999:\\ 999 - 301 + 1 = 699",
+      "P(\\text{not}) = \\frac{699 - 189}{699} = \\frac{170}{233} \\approx 0{,}73"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{301,\\ 302,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $301$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 54 = 189\\ (300 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{699 - 189}{699} = \\frac{170}{233} \\approx 0{,}73"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 189,
+   "answer_11_2": "170/233",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 3,
+   "other_hundreds": 6,
+   "start": 301,
+   "t": 9,
+   "total": 699
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "225",
+   "674/899"
+  ],
+  "card": {
+   "display_math": "\\{101,\\ 102,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $101$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $6$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{1, \\dots, 9\\};\\ \\text{count over } [100; 999]",
+      "H = 6,\\ T \\neq 6,\\ U \\neq 6:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 6,\\ T = 6,\\ U \\neq 6:\\ 8\\times 1\\times 9 = 72",
+      "H \\neq 6,\\ T \\neq 6,\\ U = 6:\\ 8\\times 9\\times 1 = 72",
+      "81 + 2\\times 72 = 225\\ (100 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 101 \\text{ to } 999:\\ 999 - 101 + 1 = 899",
+      "P(\\text{not}) = \\frac{899 - 225}{899} = \\frac{674}{899} \\approx 0{,}75"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{101,\\ 102,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $101$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $6$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 72 = 225\\ (100 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{899 - 225}{899} = \\frac{674}{899} \\approx 0{,}75"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 225,
+   "answer_11_2": "674/899",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 1,
+   "other_hundreds": 8,
+   "start": 101,
+   "t": 6,
+   "total": 899
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "98",
+   "101/199"
+  ],
+  "card": {
+   "display_math": "\\{801,\\ 802,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $801$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $8$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{8, \\dots, 9\\};\\ \\text{count over } [800; 999]",
+      "H = 8,\\ T \\neq 8,\\ U \\neq 8:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 8,\\ T = 8,\\ U \\neq 8:\\ 1\\times 1\\times 9 = 9",
+      "H \\neq 8,\\ T \\neq 8,\\ U = 8:\\ 1\\times 9\\times 1 = 9",
+      "81 + 2\\times 9 = 99;\\ \\text{drop } 800\\ (\\text{one } 8):\\ = 98"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 801 \\text{ to } 999:\\ 999 - 801 + 1 = 199",
+      "P(\\text{not}) = \\frac{199 - 98}{199} = \\frac{101}{199} \\approx 0{,}51"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{801,\\ 802,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $801$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $8$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 9 = 99;\\ \\text{drop } 800\\ (\\text{one } 8):\\ = 98"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{199 - 98}{199} = \\frac{101}{199} \\approx 0{,}51"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 98,
+   "answer_11_2": "101/199",
+   "drop_k00": true,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 8,
+   "other_hundreds": 1,
+   "start": 801,
+   "t": 8,
+   "total": 199
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "36",
+   "163/199"
+  ],
+  "card": {
+   "display_math": "\\{801,\\ 802,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $801$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{8, \\dots, 9\\},\\ \\text{so } H \\neq 4;\\ \\text{count over } [800; 999]",
+      "H \\neq 4,\\ T = 4,\\ U \\neq 4:\\ 2\\times 1\\times 9 = 18",
+      "H \\neq 4,\\ T \\neq 4,\\ U = 4:\\ 2\\times 9\\times 1 = 18",
+      "2\\times 18 = 36\\ (800 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 801 \\text{ to } 999:\\ 999 - 801 + 1 = 199",
+      "P(\\text{not}) = \\frac{199 - 36}{199} = \\frac{163}{199} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{801,\\ 802,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $801$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "2\\times 18 = 36\\ (800 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{199 - 36}{199} = \\frac{163}{199} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 36,
+   "answer_11_2": "163/199",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": false,
+   "k": 8,
+   "other_hundreds": 2,
+   "start": 801,
+   "t": 4,
+   "total": 199
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "90",
+   "409/499"
+  ],
+  "card": {
+   "display_math": "\\{501,\\ 502,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $501$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{5, \\dots, 9\\},\\ \\text{so } H \\neq 4;\\ \\text{count over } [500; 999]",
+      "H \\neq 4,\\ T = 4,\\ U \\neq 4:\\ 5\\times 1\\times 9 = 45",
+      "H \\neq 4,\\ T \\neq 4,\\ U = 4:\\ 5\\times 9\\times 1 = 45",
+      "2\\times 45 = 90\\ (500 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 501 \\text{ to } 999:\\ 999 - 501 + 1 = 499",
+      "P(\\text{not}) = \\frac{499 - 90}{499} = \\frac{409}{499} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{501,\\ 502,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $501$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "2\\times 45 = 90\\ (500 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{499 - 90}{499} = \\frac{409}{499} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 90,
+   "answer_11_2": "409/499",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": false,
+   "k": 5,
+   "other_hundreds": 5,
+   "start": 501,
+   "t": 4,
+   "total": 499
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "207",
+   "592/799"
+  ],
+  "card": {
+   "display_math": "\\{201,\\ 202,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $201$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{2, \\dots, 9\\};\\ \\text{count over } [200; 999]",
+      "H = 9,\\ T \\neq 9,\\ U \\neq 9:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 9,\\ T = 9,\\ U \\neq 9:\\ 7\\times 1\\times 9 = 63",
+      "H \\neq 9,\\ T \\neq 9,\\ U = 9:\\ 7\\times 9\\times 1 = 63",
+      "81 + 2\\times 63 = 207\\ (200 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 201 \\text{ to } 999:\\ 999 - 201 + 1 = 799",
+      "P(\\text{not}) = \\frac{799 - 207}{799} = \\frac{592}{799} \\approx 0{,}74"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{201,\\ 202,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $201$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 63 = 207\\ (200 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{799 - 207}{799} = \\frac{592}{799} \\approx 0{,}74"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 207,
+   "answer_11_2": "592/799",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 2,
+   "other_hundreds": 7,
+   "start": 201,
+   "t": 9,
+   "total": 799
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "108",
+   "491/599"
+  ],
+  "card": {
+   "display_math": "\\{401,\\ 402,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $401$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $0$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{4, \\dots, 9\\},\\ \\text{so } H \\neq 0;\\ \\text{count over } [400; 999]",
+      "H \\neq 0,\\ T = 0,\\ U \\neq 0:\\ 6\\times 1\\times 9 = 54",
+      "H \\neq 0,\\ T \\neq 0,\\ U = 0:\\ 6\\times 9\\times 1 = 54",
+      "2\\times 54 = 108\\ (400 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 401 \\text{ to } 999:\\ 999 - 401 + 1 = 599",
+      "P(\\text{not}) = \\frac{599 - 108}{599} = \\frac{491}{599} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{401,\\ 402,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $401$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $0$?",
+     "marks": 4,
+     "memo_steps": [
+      "2\\times 54 = 108\\ (400 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{599 - 108}{599} = \\frac{491}{599} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 108,
+   "answer_11_2": "491/599",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": false,
+   "k": 4,
+   "other_hundreds": 6,
+   "start": 401,
+   "t": 0,
+   "total": 599
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "135",
+   "88/133"
+  ],
+  "card": {
+   "display_math": "\\{601,\\ 602,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $601$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $7$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{6, \\dots, 9\\};\\ \\text{count over } [600; 999]",
+      "H = 7,\\ T \\neq 7,\\ U \\neq 7:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 7,\\ T = 7,\\ U \\neq 7:\\ 3\\times 1\\times 9 = 27",
+      "H \\neq 7,\\ T \\neq 7,\\ U = 7:\\ 3\\times 9\\times 1 = 27",
+      "81 + 2\\times 27 = 135\\ (600 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 601 \\text{ to } 999:\\ 999 - 601 + 1 = 399",
+      "P(\\text{not}) = \\frac{399 - 135}{399} = \\frac{88}{133} \\approx 0{,}66"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{601,\\ 602,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $601$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $7$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 27 = 135\\ (600 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{399 - 135}{399} = \\frac{88}{133} \\approx 0{,}66"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 135,
+   "answer_11_2": "88/133",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 6,
+   "other_hundreds": 3,
+   "start": 601,
+   "t": 7,
+   "total": 399
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "54",
+   "245/299"
+  ],
+  "card": {
+   "display_math": "\\{701,\\ 702,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $701$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{7, \\dots, 9\\},\\ \\text{so } H \\neq 4;\\ \\text{count over } [700; 999]",
+      "H \\neq 4,\\ T = 4,\\ U \\neq 4:\\ 3\\times 1\\times 9 = 27",
+      "H \\neq 4,\\ T \\neq 4,\\ U = 4:\\ 3\\times 9\\times 1 = 27",
+      "2\\times 27 = 54\\ (700 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 701 \\text{ to } 999:\\ 999 - 701 + 1 = 299",
+      "P(\\text{not}) = \\frac{299 - 54}{299} = \\frac{245}{299} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{701,\\ 702,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $701$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "2\\times 27 = 54\\ (700 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{299 - 54}{299} = \\frac{245}{299} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 54,
+   "answer_11_2": "245/299",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": false,
+   "k": 7,
+   "other_hundreds": 3,
+   "start": 701,
+   "t": 4,
+   "total": 299
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "126",
+   "191/233"
+  ],
+  "card": {
+   "display_math": "\\{301,\\ 302,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $301$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $1$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{3, \\dots, 9\\},\\ \\text{so } H \\neq 1;\\ \\text{count over } [300; 999]",
+      "H \\neq 1,\\ T = 1,\\ U \\neq 1:\\ 7\\times 1\\times 9 = 63",
+      "H \\neq 1,\\ T \\neq 1,\\ U = 1:\\ 7\\times 9\\times 1 = 63",
+      "2\\times 63 = 126\\ (300 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 301 \\text{ to } 999:\\ 999 - 301 + 1 = 699",
+      "P(\\text{not}) = \\frac{699 - 126}{699} = \\frac{191}{233} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{301,\\ 302,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $301$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $1$?",
+     "marks": 4,
+     "memo_steps": [
+      "2\\times 63 = 126\\ (300 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{699 - 126}{699} = \\frac{191}{233} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 126,
+   "answer_11_2": "191/233",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": false,
+   "k": 3,
+   "other_hundreds": 7,
+   "start": 301,
+   "t": 1,
+   "total": 699
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "225",
+   "674/899"
+  ],
+  "card": {
+   "display_math": "\\{101,\\ 102,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $101$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $8$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{1, \\dots, 9\\};\\ \\text{count over } [100; 999]",
+      "H = 8,\\ T \\neq 8,\\ U \\neq 8:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 8,\\ T = 8,\\ U \\neq 8:\\ 8\\times 1\\times 9 = 72",
+      "H \\neq 8,\\ T \\neq 8,\\ U = 8:\\ 8\\times 9\\times 1 = 72",
+      "81 + 2\\times 72 = 225\\ (100 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 101 \\text{ to } 999:\\ 999 - 101 + 1 = 899",
+      "P(\\text{not}) = \\frac{899 - 225}{899} = \\frac{674}{899} \\approx 0{,}75"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{101,\\ 102,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $101$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $8$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 72 = 225\\ (100 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{899 - 225}{899} = \\frac{674}{899} \\approx 0{,}75"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 225,
+   "answer_11_2": "674/899",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 1,
+   "other_hundreds": 8,
+   "start": 101,
+   "t": 8,
+   "total": 899
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "224",
+   "675/899"
+  ],
+  "card": {
+   "display_math": "\\{101,\\ 102,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $101$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $1$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{1, \\dots, 9\\};\\ \\text{count over } [100; 999]",
+      "H = 1,\\ T \\neq 1,\\ U \\neq 1:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 1,\\ T = 1,\\ U \\neq 1:\\ 8\\times 1\\times 9 = 72",
+      "H \\neq 1,\\ T \\neq 1,\\ U = 1:\\ 8\\times 9\\times 1 = 72",
+      "81 + 2\\times 72 = 225;\\ \\text{drop } 100\\ (\\text{one } 1):\\ = 224"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 101 \\text{ to } 999:\\ 999 - 101 + 1 = 899",
+      "P(\\text{not}) = \\frac{899 - 224}{899} = \\frac{675}{899} \\approx 0{,}75"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{101,\\ 102,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $101$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $1$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 72 = 225;\\ \\text{drop } 100\\ (\\text{one } 1):\\ = 224"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{899 - 224}{899} = \\frac{675}{899} \\approx 0{,}75"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 224,
+   "answer_11_2": "675/899",
+   "drop_k00": true,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 1,
+   "other_hundreds": 8,
+   "start": 101,
+   "t": 1,
+   "total": 899
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "189",
+   "170/233"
+  ],
+  "card": {
+   "display_math": "\\{301,\\ 302,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $301$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{3, \\dots, 9\\};\\ \\text{count over } [300; 999]",
+      "H = 4,\\ T \\neq 4,\\ U \\neq 4:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 4,\\ T = 4,\\ U \\neq 4:\\ 6\\times 1\\times 9 = 54",
+      "H \\neq 4,\\ T \\neq 4,\\ U = 4:\\ 6\\times 9\\times 1 = 54",
+      "81 + 2\\times 54 = 189\\ (300 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 301 \\text{ to } 999:\\ 999 - 301 + 1 = 699",
+      "P(\\text{not}) = \\frac{699 - 189}{699} = \\frac{170}{233} \\approx 0{,}73"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{301,\\ 302,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $301$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 54 = 189\\ (300 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{699 - 189}{699} = \\frac{170}{233} \\approx 0{,}73"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 189,
+   "answer_11_2": "170/233",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 3,
+   "other_hundreds": 6,
+   "start": 301,
+   "t": 4,
+   "total": 699
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "189",
+   "170/233"
+  ],
+  "card": {
+   "display_math": "\\{301,\\ 302,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $301$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $6$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{3, \\dots, 9\\};\\ \\text{count over } [300; 999]",
+      "H = 6,\\ T \\neq 6,\\ U \\neq 6:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 6,\\ T = 6,\\ U \\neq 6:\\ 6\\times 1\\times 9 = 54",
+      "H \\neq 6,\\ T \\neq 6,\\ U = 6:\\ 6\\times 9\\times 1 = 54",
+      "81 + 2\\times 54 = 189\\ (300 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 301 \\text{ to } 999:\\ 999 - 301 + 1 = 699",
+      "P(\\text{not}) = \\frac{699 - 189}{699} = \\frac{170}{233} \\approx 0{,}73"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{301,\\ 302,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $301$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $6$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 54 = 189\\ (300 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{699 - 189}{699} = \\frac{170}{233} \\approx 0{,}73"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 189,
+   "answer_11_2": "170/233",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 3,
+   "other_hundreds": 6,
+   "start": 301,
+   "t": 6,
+   "total": 699
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "188",
+   "511/699"
+  ],
+  "card": {
+   "display_math": "\\{301,\\ 302,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $301$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $3$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{3, \\dots, 9\\};\\ \\text{count over } [300; 999]",
+      "H = 3,\\ T \\neq 3,\\ U \\neq 3:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 3,\\ T = 3,\\ U \\neq 3:\\ 6\\times 1\\times 9 = 54",
+      "H \\neq 3,\\ T \\neq 3,\\ U = 3:\\ 6\\times 9\\times 1 = 54",
+      "81 + 2\\times 54 = 189;\\ \\text{drop } 300\\ (\\text{one } 3):\\ = 188"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 301 \\text{ to } 999:\\ 999 - 301 + 1 = 699",
+      "P(\\text{not}) = \\frac{699 - 188}{699} = \\frac{511}{699} \\approx 0{,}73"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{301,\\ 302,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $301$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $3$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 54 = 189;\\ \\text{drop } 300\\ (\\text{one } 3):\\ = 188"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{699 - 188}{699} = \\frac{511}{699} \\approx 0{,}73"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 188,
+   "answer_11_2": "511/699",
+   "drop_k00": true,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 3,
+   "other_hundreds": 6,
+   "start": 301,
+   "t": 3,
+   "total": 699
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "90",
+   "409/499"
+  ],
+  "card": {
+   "display_math": "\\{501,\\ 502,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $501$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $1$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{5, \\dots, 9\\},\\ \\text{so } H \\neq 1;\\ \\text{count over } [500; 999]",
+      "H \\neq 1,\\ T = 1,\\ U \\neq 1:\\ 5\\times 1\\times 9 = 45",
+      "H \\neq 1,\\ T \\neq 1,\\ U = 1:\\ 5\\times 9\\times 1 = 45",
+      "2\\times 45 = 90\\ (500 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 501 \\text{ to } 999:\\ 999 - 501 + 1 = 499",
+      "P(\\text{not}) = \\frac{499 - 90}{499} = \\frac{409}{499} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{501,\\ 502,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $501$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $1$?",
+     "marks": 4,
+     "memo_steps": [
+      "2\\times 45 = 90\\ (500 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{499 - 90}{499} = \\frac{409}{499} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 90,
+   "answer_11_2": "409/499",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": false,
+   "k": 5,
+   "other_hundreds": 5,
+   "start": 501,
+   "t": 1,
+   "total": 499
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "117",
+   "14/23"
+  ],
+  "card": {
+   "display_math": "\\{701,\\ 702,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $701$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{7, \\dots, 9\\};\\ \\text{count over } [700; 999]",
+      "H = 9,\\ T \\neq 9,\\ U \\neq 9:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 9,\\ T = 9,\\ U \\neq 9:\\ 2\\times 1\\times 9 = 18",
+      "H \\neq 9,\\ T \\neq 9,\\ U = 9:\\ 2\\times 9\\times 1 = 18",
+      "81 + 2\\times 18 = 117\\ (700 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 701 \\text{ to } 999:\\ 999 - 701 + 1 = 299",
+      "P(\\text{not}) = \\frac{299 - 117}{299} = \\frac{14}{23} \\approx 0{,}61"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{701,\\ 702,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $701$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 18 = 117\\ (700 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{299 - 117}{299} = \\frac{14}{23} \\approx 0{,}61"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 117,
+   "answer_11_2": "14/23",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 7,
+   "other_hundreds": 2,
+   "start": 701,
+   "t": 9,
+   "total": 299
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "54",
+   "245/299"
+  ],
+  "card": {
+   "display_math": "\\{701,\\ 702,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $701$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $0$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{7, \\dots, 9\\},\\ \\text{so } H \\neq 0;\\ \\text{count over } [700; 999]",
+      "H \\neq 0,\\ T = 0,\\ U \\neq 0:\\ 3\\times 1\\times 9 = 27",
+      "H \\neq 0,\\ T \\neq 0,\\ U = 0:\\ 3\\times 9\\times 1 = 27",
+      "2\\times 27 = 54\\ (700 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 701 \\text{ to } 999:\\ 999 - 701 + 1 = 299",
+      "P(\\text{not}) = \\frac{299 - 54}{299} = \\frac{245}{299} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{701,\\ 702,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $701$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $0$?",
+     "marks": 4,
+     "memo_steps": [
+      "2\\times 27 = 54\\ (700 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{299 - 54}{299} = \\frac{245}{299} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 54,
+   "answer_11_2": "245/299",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": false,
+   "k": 7,
+   "other_hundreds": 3,
+   "start": 701,
+   "t": 0,
+   "total": 299
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "108",
+   "491/599"
+  ],
+  "card": {
+   "display_math": "\\{401,\\ 402,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $401$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $3$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{4, \\dots, 9\\},\\ \\text{so } H \\neq 3;\\ \\text{count over } [400; 999]",
+      "H \\neq 3,\\ T = 3,\\ U \\neq 3:\\ 6\\times 1\\times 9 = 54",
+      "H \\neq 3,\\ T \\neq 3,\\ U = 3:\\ 6\\times 9\\times 1 = 54",
+      "2\\times 54 = 108\\ (400 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 401 \\text{ to } 999:\\ 999 - 401 + 1 = 599",
+      "P(\\text{not}) = \\frac{599 - 108}{599} = \\frac{491}{599} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{401,\\ 402,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $401$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $3$?",
+     "marks": 4,
+     "memo_steps": [
+      "2\\times 54 = 108\\ (400 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{599 - 108}{599} = \\frac{491}{599} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 108,
+   "answer_11_2": "491/599",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": false,
+   "k": 4,
+   "other_hundreds": 6,
+   "start": 401,
+   "t": 3,
+   "total": 599
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "36",
+   "163/199"
+  ],
+  "card": {
+   "display_math": "\\{801,\\ 802,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $801$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{8, \\dots, 9\\},\\ \\text{so } H \\neq 4;\\ \\text{count over } [800; 999]",
+      "H \\neq 4,\\ T = 4,\\ U \\neq 4:\\ 2\\times 1\\times 9 = 18",
+      "H \\neq 4,\\ T \\neq 4,\\ U = 4:\\ 2\\times 9\\times 1 = 18",
+      "2\\times 18 = 36\\ (800 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 801 \\text{ to } 999:\\ 999 - 801 + 1 = 199",
+      "P(\\text{not}) = \\frac{199 - 36}{199} = \\frac{163}{199} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{801,\\ 802,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $801$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "2\\times 18 = 36\\ (800 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{199 - 36}{199} = \\frac{163}{199} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 36,
+   "answer_11_2": "163/199",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": false,
+   "k": 8,
+   "other_hundreds": 2,
+   "start": 801,
+   "t": 4,
+   "total": 199
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "206",
+   "593/799"
+  ],
+  "card": {
+   "display_math": "\\{201,\\ 202,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $201$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $2$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{2, \\dots, 9\\};\\ \\text{count over } [200; 999]",
+      "H = 2,\\ T \\neq 2,\\ U \\neq 2:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 2,\\ T = 2,\\ U \\neq 2:\\ 7\\times 1\\times 9 = 63",
+      "H \\neq 2,\\ T \\neq 2,\\ U = 2:\\ 7\\times 9\\times 1 = 63",
+      "81 + 2\\times 63 = 207;\\ \\text{drop } 200\\ (\\text{one } 2):\\ = 206"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 201 \\text{ to } 999:\\ 999 - 201 + 1 = 799",
+      "P(\\text{not}) = \\frac{799 - 206}{799} = \\frac{593}{799} \\approx 0{,}74"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{201,\\ 202,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $201$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $2$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 63 = 207;\\ \\text{drop } 200\\ (\\text{one } 2):\\ = 206"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{799 - 206}{799} = \\frac{593}{799} \\approx 0{,}74"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 206,
+   "answer_11_2": "593/799",
+   "drop_k00": true,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 2,
+   "other_hundreds": 7,
+   "start": 201,
+   "t": 2,
+   "total": 799
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "207",
+   "592/799"
+  ],
+  "card": {
+   "display_math": "\\{201,\\ 202,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $201$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $5$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{2, \\dots, 9\\};\\ \\text{count over } [200; 999]",
+      "H = 5,\\ T \\neq 5,\\ U \\neq 5:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 5,\\ T = 5,\\ U \\neq 5:\\ 7\\times 1\\times 9 = 63",
+      "H \\neq 5,\\ T \\neq 5,\\ U = 5:\\ 7\\times 9\\times 1 = 63",
+      "81 + 2\\times 63 = 207\\ (200 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 201 \\text{ to } 999:\\ 999 - 201 + 1 = 799",
+      "P(\\text{not}) = \\frac{799 - 207}{799} = \\frac{592}{799} \\approx 0{,}74"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{201,\\ 202,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $201$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $5$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 63 = 207\\ (200 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{799 - 207}{799} = \\frac{592}{799} \\approx 0{,}74"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 207,
+   "answer_11_2": "592/799",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 2,
+   "other_hundreds": 7,
+   "start": 201,
+   "t": 5,
+   "total": 799
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "171",
+   "428/599"
+  ],
+  "card": {
+   "display_math": "\\{401,\\ 402,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $401$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{4, \\dots, 9\\};\\ \\text{count over } [400; 999]",
+      "H = 9,\\ T \\neq 9,\\ U \\neq 9:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 9,\\ T = 9,\\ U \\neq 9:\\ 5\\times 1\\times 9 = 45",
+      "H \\neq 9,\\ T \\neq 9,\\ U = 9:\\ 5\\times 9\\times 1 = 45",
+      "81 + 2\\times 45 = 171\\ (400 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 401 \\text{ to } 999:\\ 999 - 401 + 1 = 599",
+      "P(\\text{not}) = \\frac{599 - 171}{599} = \\frac{428}{599} \\approx 0{,}71"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{401,\\ 402,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $401$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 45 = 171\\ (400 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{599 - 171}{599} = \\frac{428}{599} \\approx 0{,}71"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 171,
+   "answer_11_2": "428/599",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 4,
+   "other_hundreds": 5,
+   "start": 401,
+   "t": 9,
+   "total": 599
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "170",
+   "429/599"
+  ],
+  "card": {
+   "display_math": "\\{401,\\ 402,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $401$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{4, \\dots, 9\\};\\ \\text{count over } [400; 999]",
+      "H = 4,\\ T \\neq 4,\\ U \\neq 4:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 4,\\ T = 4,\\ U \\neq 4:\\ 5\\times 1\\times 9 = 45",
+      "H \\neq 4,\\ T \\neq 4,\\ U = 4:\\ 5\\times 9\\times 1 = 45",
+      "81 + 2\\times 45 = 171;\\ \\text{drop } 400\\ (\\text{one } 4):\\ = 170"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 401 \\text{ to } 999:\\ 999 - 401 + 1 = 599",
+      "P(\\text{not}) = \\frac{599 - 170}{599} = \\frac{429}{599} \\approx 0{,}72"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{401,\\ 402,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $401$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $4$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 45 = 171;\\ \\text{drop } 400\\ (\\text{one } 4):\\ = 170"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{599 - 170}{599} = \\frac{429}{599} \\approx 0{,}72"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 170,
+   "answer_11_2": "429/599",
+   "drop_k00": true,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 4,
+   "other_hundreds": 5,
+   "start": 401,
+   "t": 4,
+   "total": 599
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "152",
+   "347/499"
+  ],
+  "card": {
+   "display_math": "\\{501,\\ 502,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $501$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $5$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{5, \\dots, 9\\};\\ \\text{count over } [500; 999]",
+      "H = 5,\\ T \\neq 5,\\ U \\neq 5:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 5,\\ T = 5,\\ U \\neq 5:\\ 4\\times 1\\times 9 = 36",
+      "H \\neq 5,\\ T \\neq 5,\\ U = 5:\\ 4\\times 9\\times 1 = 36",
+      "81 + 2\\times 36 = 153;\\ \\text{drop } 500\\ (\\text{one } 5):\\ = 152"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 501 \\text{ to } 999:\\ 999 - 501 + 1 = 499",
+      "P(\\text{not}) = \\frac{499 - 152}{499} = \\frac{347}{499} \\approx 0{,}7"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{501,\\ 502,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $501$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $5$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 36 = 153;\\ \\text{drop } 500\\ (\\text{one } 5):\\ = 152"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{499 - 152}{499} = \\frac{347}{499} \\approx 0{,}7"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 152,
+   "answer_11_2": "347/499",
+   "drop_k00": true,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 5,
+   "other_hundreds": 4,
+   "start": 501,
+   "t": 5,
+   "total": 499
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "207",
+   "592/799"
+  ],
+  "card": {
+   "display_math": "\\{201,\\ 202,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $201$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $7$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{2, \\dots, 9\\};\\ \\text{count over } [200; 999]",
+      "H = 7,\\ T \\neq 7,\\ U \\neq 7:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 7,\\ T = 7,\\ U \\neq 7:\\ 7\\times 1\\times 9 = 63",
+      "H \\neq 7,\\ T \\neq 7,\\ U = 7:\\ 7\\times 9\\times 1 = 63",
+      "81 + 2\\times 63 = 207\\ (200 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 201 \\text{ to } 999:\\ 999 - 201 + 1 = 799",
+      "P(\\text{not}) = \\frac{799 - 207}{799} = \\frac{592}{799} \\approx 0{,}74"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{201,\\ 202,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $201$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $7$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 63 = 207\\ (200 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{799 - 207}{799} = \\frac{592}{799} \\approx 0{,}74"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 207,
+   "answer_11_2": "592/799",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 2,
+   "other_hundreds": 7,
+   "start": 201,
+   "t": 7,
+   "total": 799
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "72",
+   "109/133"
+  ],
+  "card": {
+   "display_math": "\\{601,\\ 602,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $601$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $2$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{6, \\dots, 9\\},\\ \\text{so } H \\neq 2;\\ \\text{count over } [600; 999]",
+      "H \\neq 2,\\ T = 2,\\ U \\neq 2:\\ 4\\times 1\\times 9 = 36",
+      "H \\neq 2,\\ T \\neq 2,\\ U = 2:\\ 4\\times 9\\times 1 = 36",
+      "2\\times 36 = 72\\ (600 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 601 \\text{ to } 999:\\ 999 - 601 + 1 = 399",
+      "P(\\text{not}) = \\frac{399 - 72}{399} = \\frac{109}{133} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{601,\\ 602,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $601$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $2$?",
+     "marks": 4,
+     "memo_steps": [
+      "2\\times 36 = 72\\ (600 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{399 - 72}{399} = \\frac{109}{133} \\approx 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 72,
+   "answer_11_2": "109/133",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": false,
+   "k": 6,
+   "other_hundreds": 4,
+   "start": 601,
+   "t": 2,
+   "total": 399
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "171",
+   "428/599"
+  ],
+  "card": {
+   "display_math": "\\{401,\\ 402,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $401$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $5$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{4, \\dots, 9\\};\\ \\text{count over } [400; 999]",
+      "H = 5,\\ T \\neq 5,\\ U \\neq 5:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 5,\\ T = 5,\\ U \\neq 5:\\ 5\\times 1\\times 9 = 45",
+      "H \\neq 5,\\ T \\neq 5,\\ U = 5:\\ 5\\times 9\\times 1 = 45",
+      "81 + 2\\times 45 = 171\\ (400 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 401 \\text{ to } 999:\\ 999 - 401 + 1 = 599",
+      "P(\\text{not}) = \\frac{599 - 171}{599} = \\frac{428}{599} \\approx 0{,}71"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{401,\\ 402,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $401$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $5$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 45 = 171\\ (400 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{599 - 171}{599} = \\frac{428}{599} \\approx 0{,}71"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 171,
+   "answer_11_2": "428/599",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 4,
+   "other_hundreds": 5,
+   "start": 401,
+   "t": 5,
+   "total": 599
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "99",
+   "100/199"
+  ],
+  "card": {
+   "display_math": "\\{801,\\ 802,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $801$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{hundreds } H \\in \\{8, \\dots, 9\\};\\ \\text{count over } [800; 999]",
+      "H = 9,\\ T \\neq 9,\\ U \\neq 9:\\ 1 \\times 9 \\times 9 = 81",
+      "H \\neq 9,\\ T = 9,\\ U \\neq 9:\\ 1\\times 1\\times 9 = 9",
+      "H \\neq 9,\\ T \\neq 9,\\ U = 9:\\ 1\\times 9\\times 1 = 9",
+      "81 + 2\\times 9 = 99\\ (800 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{numbers from } 801 \\text{ to } 999:\\ 999 - 801 + 1 = 199",
+      "P(\\text{not}) = \\frac{199 - 99}{199} = \\frac{100}{199} \\approx 0{,}5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\{801,\\ 802,\\ \\dots,\\ 999\\}",
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $801$ up to $999$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+     "marks": 4,
+     "memo_steps": [
+      "81 + 2\\times 9 = 99\\ (800 \\text{ is not counted, so none to drop})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{not}) = \\frac{199 - 99}{199} = \\frac{100}{199} \\approx 0{,}5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_11_1": 99,
+   "answer_11_2": "100/199",
+   "drop_k00": false,
+   "end": 999,
+   "hundreds_can_be_t": true,
+   "k": 8,
+   "other_hundreds": 1,
+   "start": 801,
+   "t": 9,
+   "total": 199
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_11_2"
+   }
+  ]
+ }
+}

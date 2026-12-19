@@ -1,0 +1,3032 @@
+{
+ "0": {
+  "canonicals": [
+   "36",
+   "353/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b484a1152a2af4bf",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 27$ m. Two observers stand at $P$ and $Q$, $48$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $36{,}87^\\circ$. $P\\hat{K}Q = 125{,}58^\\circ$. The angle of elevation of $W$ from $Q$ is $37^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 36{,}87^\\circ = \\dfrac{KL}{PK} = \\dfrac{27}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{27}{\\tan 36{,}87^\\circ} = 36\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "48^2 = x^2 + 36^2 - 2x(36)\\cos 125{,}58^\\circ",
+      "x^2 + 41{,}89x - 1008 = 0",
+      "KQ = x = 17{,}09\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 37^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 37^\\circ = \\dfrac{KW}{KQ}:\\ KW = 17{,}09\\tan 37^\\circ = 12{,}88\\text{ m}",
+      "LW = 27 - 12{,}88 = 14{,}12\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b484a1152a2af4bf",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 27$ m. Two observers stand at $P$ and $Q$, $48$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $36{,}87^\\circ$. $P\\hat{K}Q = 125{,}58^\\circ$. The angle of elevation of $W$ from $Q$ is $37^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{27}{\\tan 36{,}87^\\circ} = 36\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 27 - 12{,}88 = 14{,}12\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "6279/50",
+   "angle_w": "37",
+   "answer_base": "36",
+   "answer_below": "353/25",
+   "at_p": "depression",
+   "at_w": "elevation_of_w",
+   "b": "4189/100",
+   "c": "-1008",
+   "d": 48,
+   "given_w": 37,
+   "h": 27,
+   "rise": "322/25",
+   "side": "1709/100",
+   "theta": "3687/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "19",
+   "121/4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "19658b5e0d144914",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 32$ m. Two observers stand at $P$ and $Q$, $26$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $59{,}30^\\circ$. $P\\hat{K}Q = 109{,}93^\\circ$. $L\\hat{W}Q = 98^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 59{,}30^\\circ = \\dfrac{KL}{PK} = \\dfrac{32}{PK}",
+      "PK = \\dfrac{32}{\\tan 59{,}30^\\circ} = 19\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "26^2 = x^2 + 19^2 - 2x(19)\\cos 109{,}93^\\circ",
+      "x^2 + 12{,}95x - 315 = 0",
+      "KQ = x = 12{,}42\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 98^\\circ = 82^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 82^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{12{,}42}{\\tan 82^\\circ} = 1{,}75\\text{ m}",
+      "LW = 32 - 1{,}75 = 30{,}25\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "19658b5e0d144914",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 32$ m. Two observers stand at $P$ and $Q$, $26$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $59{,}30^\\circ$. $P\\hat{K}Q = 109{,}93^\\circ$. $L\\hat{W}Q = 98^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{32}{\\tan 59{,}30^\\circ} = 19\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 32 - 1{,}75 = 30{,}25\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "10993/100",
+   "angle_w": "82",
+   "answer_base": "19",
+   "answer_below": "121/4",
+   "at_p": "elevation",
+   "at_w": "obtuse_at_w",
+   "b": "259/20",
+   "c": "-315",
+   "d": 26,
+   "given_w": 98,
+   "h": 32,
+   "rise": "7/4",
+   "side": "621/50",
+   "theta": "593/10"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "16",
+   "813/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6ded2aecc3411e09",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 25$ m. Two observers stand at $P$ and $Q$, $19$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $57{,}38^\\circ$. $P\\hat{K}Q = 115{,}30^\\circ$. The angle of elevation of $W$ from $Q$ is $72^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 57{,}38^\\circ = \\dfrac{KL}{PK} = \\dfrac{25}{PK}",
+      "PK = \\dfrac{25}{\\tan 57{,}38^\\circ} = 16\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "19^2 = x^2 + 16^2 - 2x(16)\\cos 115{,}30^\\circ",
+      "x^2 + 13{,}68x - 105 = 0",
+      "KQ = x = 5{,}48\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 72^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 72^\\circ = \\dfrac{KW}{KQ}:\\ KW = 5{,}48\\tan 72^\\circ = 16{,}87\\text{ m}",
+      "LW = 25 - 16{,}87 = 8{,}13\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6ded2aecc3411e09",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 25$ m. Two observers stand at $P$ and $Q$, $19$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $57{,}38^\\circ$. $P\\hat{K}Q = 115{,}30^\\circ$. The angle of elevation of $W$ from $Q$ is $72^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{25}{\\tan 57{,}38^\\circ} = 16\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 25 - 16{,}87 = 8{,}13\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "1153/10",
+   "angle_w": "72",
+   "answer_base": "16",
+   "answer_below": "813/100",
+   "at_p": "elevation",
+   "at_w": "elevation_of_w",
+   "b": "342/25",
+   "c": "-105",
+   "d": 19,
+   "given_w": 72,
+   "h": 25,
+   "rise": "1687/100",
+   "side": "137/25",
+   "theta": "2869/50"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "36",
+   "2273/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "97a0c1c6d0d268f2",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 40$ m. Two observers stand at $P$ and $Q$, $57$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $48{,}01^\\circ$. $P\\hat{K}Q = 130{,}59^\\circ$. The angle of elevation of $W$ from $Q$ is $33^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 48{,}01^\\circ = \\dfrac{KL}{PK} = \\dfrac{40}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{40}{\\tan 48{,}01^\\circ} = 36\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "57^2 = x^2 + 36^2 - 2x(36)\\cos 130{,}59^\\circ",
+      "x^2 + 46{,}85x - 1953 = 0",
+      "KQ = x = 26{,}59\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 33^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 33^\\circ = \\dfrac{KW}{KQ}:\\ KW = 26{,}59\\tan 33^\\circ = 17{,}27\\text{ m}",
+      "LW = 40 - 17{,}27 = 22{,}73\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "97a0c1c6d0d268f2",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 40$ m. Two observers stand at $P$ and $Q$, $57$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $48{,}01^\\circ$. $P\\hat{K}Q = 130{,}59^\\circ$. The angle of elevation of $W$ from $Q$ is $33^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{40}{\\tan 48{,}01^\\circ} = 36\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 40 - 17{,}27 = 22{,}73\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "13059/100",
+   "angle_w": "33",
+   "answer_base": "36",
+   "answer_below": "2273/100",
+   "at_p": "depression",
+   "at_w": "elevation_of_w",
+   "b": "937/20",
+   "c": "-1953",
+   "d": 57,
+   "given_w": 33,
+   "h": 40,
+   "rise": "1727/100",
+   "side": "2659/100",
+   "theta": "4801/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "23",
+   "573/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f8c1d1cc6221e5dc",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 38$ m. Two observers stand at $P$ and $Q$, $53$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $58{,}82^\\circ$. $P\\hat{K}Q = 143{,}14^\\circ$. The angle of elevation of $W$ from $Q$ is $39^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 58{,}82^\\circ = \\dfrac{KL}{PK} = \\dfrac{38}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{38}{\\tan 58{,}82^\\circ} = 23\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "53^2 = x^2 + 23^2 - 2x(23)\\cos 143{,}14^\\circ",
+      "x^2 + 36{,}80x - 2280 = 0",
+      "KQ = x = 32{,}77\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 39^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 39^\\circ = \\dfrac{KW}{KQ}:\\ KW = 32{,}77\\tan 39^\\circ = 26{,}54\\text{ m}",
+      "LW = 38 - 26{,}54 = 11{,}46\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f8c1d1cc6221e5dc",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 38$ m. Two observers stand at $P$ and $Q$, $53$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $58{,}82^\\circ$. $P\\hat{K}Q = 143{,}14^\\circ$. The angle of elevation of $W$ from $Q$ is $39^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{38}{\\tan 58{,}82^\\circ} = 23\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 38 - 26{,}54 = 11{,}46\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "7157/50",
+   "angle_w": "39",
+   "answer_base": "23",
+   "answer_below": "573/50",
+   "at_p": "depression",
+   "at_w": "elevation_of_w",
+   "b": "184/5",
+   "c": "-2280",
+   "d": 53,
+   "given_w": 39,
+   "h": 38,
+   "rise": "1327/50",
+   "side": "3277/100",
+   "theta": "2941/50"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "3299/100",
+   "201/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e466bfcdf91431ee",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 9$ m. Two observers stand at $P$ and $Q$, $37$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $15{,}26^\\circ$. $P\\hat{K}Q = 142{,}09^\\circ$. The angle of elevation of $W$ from $Q$ is $11^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 15{,}26^\\circ = \\dfrac{KL}{PK} = \\dfrac{9}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{9}{\\tan 15{,}26^\\circ} = 32{,}99\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "37^2 = x^2 + 32{,}99^2 - 2x(32{,}99)\\cos 142{,}09^\\circ",
+      "x^2 + 52{,}06x - 280{,}66 = 0",
+      "KQ = x = 4{,}93\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 11^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 11^\\circ = \\dfrac{KW}{KQ}:\\ KW = 4{,}93\\tan 11^\\circ = 0{,}96\\text{ m}",
+      "LW = 9 - 0{,}96 = 8{,}04\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e466bfcdf91431ee",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 9$ m. Two observers stand at $P$ and $Q$, $37$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $15{,}26^\\circ$. $P\\hat{K}Q = 142{,}09^\\circ$. The angle of elevation of $W$ from $Q$ is $11^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{9}{\\tan 15{,}26^\\circ} = 32{,}99\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 9 - 0{,}96 = 8{,}04\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "14209/100",
+   "angle_w": "11",
+   "answer_base": "3299/100",
+   "answer_below": "201/25",
+   "at_p": "depression",
+   "at_w": "elevation_of_w",
+   "b": "2603/50",
+   "c": "-14033/50",
+   "d": 37,
+   "given_w": 11,
+   "h": 9,
+   "rise": "24/25",
+   "side": "493/100",
+   "theta": "763/50"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "7",
+   "2123/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "90c7b3a38bcc9a12",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 29$ m. Two observers stand at $P$ and $Q$, $13$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $76{,}43^\\circ$. $P\\hat{K}Q = 74{,}90^\\circ$. $L\\hat{W}Q = 121^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 76{,}43^\\circ = \\dfrac{KL}{PK} = \\dfrac{29}{PK}",
+      "PK = \\dfrac{29}{\\tan 76{,}43^\\circ} = 7\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "13^2 = x^2 + 7^2 - 2x(7)\\cos 74{,}90^\\circ",
+      "x^2 - 3{,}65x - 120 = 0",
+      "KQ = x = 12{,}93\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 121^\\circ = 59^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 59^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{12{,}93}{\\tan 59^\\circ} = 7{,}77\\text{ m}",
+      "LW = 29 - 7{,}77 = 21{,}23\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "90c7b3a38bcc9a12",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 29$ m. Two observers stand at $P$ and $Q$, $13$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $76{,}43^\\circ$. $P\\hat{K}Q = 74{,}90^\\circ$. $L\\hat{W}Q = 121^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{29}{\\tan 76{,}43^\\circ} = 7\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 29 - 7{,}77 = 21{,}23\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "749/10",
+   "angle_w": "59",
+   "answer_base": "7",
+   "answer_below": "2123/100",
+   "at_p": "elevation",
+   "at_w": "obtuse_at_w",
+   "b": "-73/20",
+   "c": "-120",
+   "d": 13,
+   "given_w": 121,
+   "h": 29,
+   "rise": "777/100",
+   "side": "1293/100",
+   "theta": "7643/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "16",
+   "59/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8663abd527cc9f14",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 10$ m. Two observers stand at $P$ and $Q$, $32$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $32{,}01^\\circ$. $P\\hat{K}Q = 32{,}76^\\circ$. $L\\hat{W}Q = 102^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 32{,}01^\\circ = \\dfrac{KL}{PK} = \\dfrac{10}{PK}",
+      "PK = \\dfrac{10}{\\tan 32{,}01^\\circ} = 16\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "32^2 = x^2 + 16^2 - 2x(16)\\cos 32{,}76^\\circ",
+      "x^2 - 26{,}91x - 768 = 0",
+      "KQ = x = 44{,}26\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 102^\\circ = 78^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 78^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{44{,}26}{\\tan 78^\\circ} = 9{,}41\\text{ m}",
+      "LW = 10 - 9{,}41 = 0{,}59\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8663abd527cc9f14",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 10$ m. Two observers stand at $P$ and $Q$, $32$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $32{,}01^\\circ$. $P\\hat{K}Q = 32{,}76^\\circ$. $L\\hat{W}Q = 102^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{10}{\\tan 32{,}01^\\circ} = 16\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 10 - 9{,}41 = 0{,}59\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "819/25",
+   "angle_w": "78",
+   "answer_base": "16",
+   "answer_below": "59/100",
+   "at_p": "elevation",
+   "at_w": "obtuse_at_w",
+   "b": "-2691/100",
+   "c": "-768",
+   "d": 32,
+   "given_w": 102,
+   "h": 10,
+   "rise": "941/100",
+   "side": "2213/50",
+   "theta": "3201/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "20",
+   "41/4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6da854ba861d0eab",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 23$ m. Two observers stand at $P$ and $Q$, $21$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $48{,}99^\\circ$. $P\\hat{K}Q = 78{,}59^\\circ$. The angle of elevation of $W$ from $Q$ is $48^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 48{,}99^\\circ = \\dfrac{KL}{PK} = \\dfrac{23}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{23}{\\tan 48{,}99^\\circ} = 20\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "21^2 = x^2 + 20^2 - 2x(20)\\cos 78{,}59^\\circ",
+      "x^2 - 7{,}91x - 41 = 0",
+      "KQ = x = 11{,}48\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 48^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 48^\\circ = \\dfrac{KW}{KQ}:\\ KW = 11{,}48\\tan 48^\\circ = 12{,}75\\text{ m}",
+      "LW = 23 - 12{,}75 = 10{,}25\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6da854ba861d0eab",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 23$ m. Two observers stand at $P$ and $Q$, $21$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $48{,}99^\\circ$. $P\\hat{K}Q = 78{,}59^\\circ$. The angle of elevation of $W$ from $Q$ is $48^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{23}{\\tan 48{,}99^\\circ} = 20\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 23 - 12{,}75 = 10{,}25\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "7859/100",
+   "angle_w": "48",
+   "answer_base": "20",
+   "answer_below": "41/4",
+   "at_p": "depression",
+   "at_w": "elevation_of_w",
+   "b": "-791/100",
+   "c": "-41",
+   "d": 21,
+   "given_w": 48,
+   "h": 23,
+   "rise": "51/4",
+   "side": "287/25",
+   "theta": "4899/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "13",
+   "353/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "929cf9ef29fd8738",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 25$ m. Two observers stand at $P$ and $Q$, $15$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $62{,}53^\\circ$. $P\\hat{K}Q = 70{,}78^\\circ$. The angle of elevation of $W$ from $Q$ is $59^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 62{,}53^\\circ = \\dfrac{KL}{PK} = \\dfrac{25}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{25}{\\tan 62{,}53^\\circ} = 13\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "15^2 = x^2 + 13^2 - 2x(13)\\cos 70{,}78^\\circ",
+      "x^2 - 8{,}56x - 56 = 0",
+      "KQ = x = 12{,}90\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 59^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 59^\\circ = \\dfrac{KW}{KQ}:\\ KW = 12{,}90\\tan 59^\\circ = 21{,}47\\text{ m}",
+      "LW = 25 - 21{,}47 = 3{,}53\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "929cf9ef29fd8738",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 25$ m. Two observers stand at $P$ and $Q$, $15$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $62{,}53^\\circ$. $P\\hat{K}Q = 70{,}78^\\circ$. The angle of elevation of $W$ from $Q$ is $59^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{25}{\\tan 62{,}53^\\circ} = 13\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 25 - 21{,}47 = 3{,}53\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "3539/50",
+   "angle_w": "59",
+   "answer_base": "13",
+   "answer_below": "353/100",
+   "at_p": "depression",
+   "at_w": "elevation_of_w",
+   "b": "-214/25",
+   "c": "-56",
+   "d": 15,
+   "given_w": 59,
+   "h": 25,
+   "rise": "2147/100",
+   "side": "129/10",
+   "theta": "6253/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "18",
+   "1713/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3e3d80d9206534d4",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 24$ m. Two observers stand at $P$ and $Q$, $35$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $53{,}13^\\circ$. $P\\hat{K}Q = 143{,}35^\\circ$. $L\\hat{W}Q = 110^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 53{,}13^\\circ = \\dfrac{KL}{PK} = \\dfrac{24}{PK}",
+      "PK = \\dfrac{24}{\\tan 53{,}13^\\circ} = 18\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "35^2 = x^2 + 18^2 - 2x(18)\\cos 143{,}35^\\circ",
+      "x^2 + 28{,}88x - 901 = 0",
+      "KQ = x = 18{,}87\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 110^\\circ = 70^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 70^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{18{,}87}{\\tan 70^\\circ} = 6{,}87\\text{ m}",
+      "LW = 24 - 6{,}87 = 17{,}13\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3e3d80d9206534d4",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 24$ m. Two observers stand at $P$ and $Q$, $35$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $53{,}13^\\circ$. $P\\hat{K}Q = 143{,}35^\\circ$. $L\\hat{W}Q = 110^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{24}{\\tan 53{,}13^\\circ} = 18\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 24 - 6{,}87 = 17{,}13\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "2867/20",
+   "angle_w": "70",
+   "answer_base": "18",
+   "answer_below": "1713/100",
+   "at_p": "elevation",
+   "at_w": "obtuse_at_w",
+   "b": "722/25",
+   "c": "-901",
+   "d": 35,
+   "given_w": 110,
+   "h": 24,
+   "rise": "687/100",
+   "side": "1887/100",
+   "theta": "5313/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "15",
+   "191/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ee6527c6268bf64e",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 26$ m. Two observers stand at $P$ and $Q$, $54$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $60{,}02^\\circ$. $P\\hat{K}Q = 72{,}77^\\circ$. $L\\hat{W}Q = 108^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 60{,}02^\\circ = \\dfrac{KL}{PK} = \\dfrac{26}{PK}",
+      "PK = \\dfrac{26}{\\tan 60{,}02^\\circ} = 15\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "54^2 = x^2 + 15^2 - 2x(15)\\cos 72{,}77^\\circ",
+      "x^2 - 8{,}89x - 2691 = 0",
+      "KQ = x = 56{,}51\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 108^\\circ = 72^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 72^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{56{,}51}{\\tan 72^\\circ} = 18{,}36\\text{ m}",
+      "LW = 26 - 18{,}36 = 7{,}64\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ee6527c6268bf64e",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 26$ m. Two observers stand at $P$ and $Q$, $54$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $60{,}02^\\circ$. $P\\hat{K}Q = 72{,}77^\\circ$. $L\\hat{W}Q = 108^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{26}{\\tan 60{,}02^\\circ} = 15\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 26 - 18{,}36 = 7{,}64\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "7277/100",
+   "angle_w": "72",
+   "answer_base": "15",
+   "answer_below": "191/25",
+   "at_p": "elevation",
+   "at_w": "obtuse_at_w",
+   "b": "-889/100",
+   "c": "-2691",
+   "d": 54,
+   "given_w": 108,
+   "h": 26,
+   "rise": "459/25",
+   "side": "5651/100",
+   "theta": "3001/50"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "2899/100",
+   "33/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "fff4f0ec465e6156",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 13$ m. Two observers stand at $P$ and $Q$, $39$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $24{,}15^\\circ$. $P\\hat{K}Q = 139{,}72^\\circ$. $L\\hat{W}Q = 134^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 24{,}15^\\circ = \\dfrac{KL}{PK} = \\dfrac{13}{PK}",
+      "PK = \\dfrac{13}{\\tan 24{,}15^\\circ} = 28{,}99\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "39^2 = x^2 + 28{,}99^2 - 2x(28{,}99)\\cos 139{,}72^\\circ",
+      "x^2 + 44{,}23x - 680{,}58 = 0",
+      "KQ = x = 12{,}09\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 134^\\circ = 46^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 46^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{12{,}09}{\\tan 46^\\circ} = 11{,}68\\text{ m}",
+      "LW = 13 - 11{,}68 = 1{,}32\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "fff4f0ec465e6156",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 13$ m. Two observers stand at $P$ and $Q$, $39$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $24{,}15^\\circ$. $P\\hat{K}Q = 139{,}72^\\circ$. $L\\hat{W}Q = 134^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{13}{\\tan 24{,}15^\\circ} = 28{,}99\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 13 - 11{,}68 = 1{,}32\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "3493/25",
+   "angle_w": "46",
+   "answer_base": "2899/100",
+   "answer_below": "33/25",
+   "at_p": "elevation",
+   "at_w": "obtuse_at_w",
+   "b": "4423/100",
+   "c": "-34029/50",
+   "d": 39,
+   "given_w": 134,
+   "h": 13,
+   "rise": "292/25",
+   "side": "1209/100",
+   "theta": "483/20"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "10",
+   "837/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "7ced8f7812cdb917",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 34$ m. Two observers stand at $P$ and $Q$, $17$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $73{,}61^\\circ$. $P\\hat{K}Q = 50{,}49^\\circ$. The angle of elevation of $W$ from $Q$ is $50^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 73{,}61^\\circ = \\dfrac{KL}{PK} = \\dfrac{34}{PK}",
+      "PK = \\dfrac{34}{\\tan 73{,}61^\\circ} = 10\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "17^2 = x^2 + 10^2 - 2x(10)\\cos 50{,}49^\\circ",
+      "x^2 - 12{,}72x - 189 = 0",
+      "KQ = x = 21{,}51\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 50^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 50^\\circ = \\dfrac{KW}{KQ}:\\ KW = 21{,}51\\tan 50^\\circ = 25{,}63\\text{ m}",
+      "LW = 34 - 25{,}63 = 8{,}37\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "7ced8f7812cdb917",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 34$ m. Two observers stand at $P$ and $Q$, $17$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $73{,}61^\\circ$. $P\\hat{K}Q = 50{,}49^\\circ$. The angle of elevation of $W$ from $Q$ is $50^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{34}{\\tan 73{,}61^\\circ} = 10\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 34 - 25{,}63 = 8{,}37\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "5049/100",
+   "angle_w": "50",
+   "answer_base": "10",
+   "answer_below": "837/100",
+   "at_p": "elevation",
+   "at_w": "elevation_of_w",
+   "b": "-318/25",
+   "c": "-189",
+   "d": 17,
+   "given_w": 50,
+   "h": 34,
+   "rise": "2563/100",
+   "side": "2151/100",
+   "theta": "7361/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "17",
+   "639/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f6e48f51e0023d3e",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 40$ m. Two observers stand at $P$ and $Q$, $50$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $66{,}97^\\circ$. $P\\hat{K}Q = 116{,}43^\\circ$. The angle of elevation of $W$ from $Q$ is $40^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 66{,}97^\\circ = \\dfrac{KL}{PK} = \\dfrac{40}{PK}",
+      "PK = \\dfrac{40}{\\tan 66{,}97^\\circ} = 17\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "50^2 = x^2 + 17^2 - 2x(17)\\cos 116{,}43^\\circ",
+      "x^2 + 15{,}13x - 2211 = 0",
+      "KQ = x = 40{,}06\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 40^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 40^\\circ = \\dfrac{KW}{KQ}:\\ KW = 40{,}06\\tan 40^\\circ = 33{,}61\\text{ m}",
+      "LW = 40 - 33{,}61 = 6{,}39\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f6e48f51e0023d3e",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 40$ m. Two observers stand at $P$ and $Q$, $50$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $66{,}97^\\circ$. $P\\hat{K}Q = 116{,}43^\\circ$. The angle of elevation of $W$ from $Q$ is $40^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{40}{\\tan 66{,}97^\\circ} = 17\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 40 - 33{,}61 = 6{,}39\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "11643/100",
+   "angle_w": "40",
+   "answer_base": "17",
+   "answer_below": "639/100",
+   "at_p": "elevation",
+   "at_w": "elevation_of_w",
+   "b": "1513/100",
+   "c": "-2211",
+   "d": 50,
+   "given_w": 40,
+   "h": 40,
+   "rise": "3361/100",
+   "side": "2003/50",
+   "theta": "6697/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "3399/100",
+   "171/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b6ba834eedf22e6d",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 9$ m. Two observers stand at $P$ and $Q$, $39$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $14{,}83^\\circ$. $P\\hat{K}Q = 145^\\circ$. $L\\hat{W}Q = 110^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 14{,}83^\\circ = \\dfrac{KL}{PK} = \\dfrac{9}{PK}",
+      "PK = \\dfrac{9}{\\tan 14{,}83^\\circ} = 33{,}99\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "39^2 = x^2 + 33{,}99^2 - 2x(33{,}99)\\cos 145^\\circ",
+      "x^2 + 55{,}69x - 365{,}68 = 0",
+      "KQ = x = 5{,}93\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 110^\\circ = 70^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 70^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{5{,}93}{\\tan 70^\\circ} = 2{,}16\\text{ m}",
+      "LW = 9 - 2{,}16 = 6{,}84\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b6ba834eedf22e6d",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 9$ m. Two observers stand at $P$ and $Q$, $39$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $14{,}83^\\circ$. $P\\hat{K}Q = 145^\\circ$. $L\\hat{W}Q = 110^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{9}{\\tan 14{,}83^\\circ} = 33{,}99\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 9 - 2{,}16 = 6{,}84\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "145",
+   "angle_w": "70",
+   "answer_base": "3399/100",
+   "answer_below": "171/25",
+   "at_p": "elevation",
+   "at_w": "obtuse_at_w",
+   "b": "5569/100",
+   "c": "-9142/25",
+   "d": 39,
+   "given_w": 110,
+   "h": 9,
+   "rise": "54/25",
+   "side": "593/100",
+   "theta": "1483/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "20",
+   "18/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e9ca3dbf49ba306e",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 8$ m. Two observers stand at $P$ and $Q$, $60$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $21{,}80^\\circ$. $P\\hat{K}Q = 104{,}55^\\circ$. $L\\hat{W}Q = 98^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 21{,}80^\\circ = \\dfrac{KL}{PK} = \\dfrac{8}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{8}{\\tan 21{,}80^\\circ} = 20\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "60^2 = x^2 + 20^2 - 2x(20)\\cos 104{,}55^\\circ",
+      "x^2 + 10{,}05x - 3200 = 0",
+      "KQ = x = 51{,}77\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 98^\\circ = 82^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 82^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{51{,}77}{\\tan 82^\\circ} = 7{,}28\\text{ m}",
+      "LW = 8 - 7{,}28 = 0{,}72\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e9ca3dbf49ba306e",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 8$ m. Two observers stand at $P$ and $Q$, $60$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $21{,}80^\\circ$. $P\\hat{K}Q = 104{,}55^\\circ$. $L\\hat{W}Q = 98^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{8}{\\tan 21{,}80^\\circ} = 20\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 8 - 7{,}28 = 0{,}72\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "2091/20",
+   "angle_w": "82",
+   "answer_base": "20",
+   "answer_below": "18/25",
+   "at_p": "depression",
+   "at_w": "obtuse_at_w",
+   "b": "201/20",
+   "c": "-3200",
+   "d": 60,
+   "given_w": 98,
+   "h": 8,
+   "rise": "182/25",
+   "side": "5177/100",
+   "theta": "109/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "16",
+   "56/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "77a67ec7292135af",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 21$ m. Two observers stand at $P$ and $Q$, $29$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $52{,}70^\\circ$. $P\\hat{K}Q = 57{,}75^\\circ$. $L\\hat{W}Q = 106^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 52{,}70^\\circ = \\dfrac{KL}{PK} = \\dfrac{21}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{21}{\\tan 52{,}70^\\circ} = 16\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "29^2 = x^2 + 16^2 - 2x(16)\\cos 57{,}75^\\circ",
+      "x^2 - 17{,}08x - 585 = 0",
+      "KQ = x = 34{,}19\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 106^\\circ = 74^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 74^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{34{,}19}{\\tan 74^\\circ} = 9{,}80\\text{ m}",
+      "LW = 21 - 9{,}80 = 11{,}20\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "77a67ec7292135af",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 21$ m. Two observers stand at $P$ and $Q$, $29$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $52{,}70^\\circ$. $P\\hat{K}Q = 57{,}75^\\circ$. $L\\hat{W}Q = 106^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{21}{\\tan 52{,}70^\\circ} = 16\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 21 - 9{,}80 = 11{,}20\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "231/4",
+   "angle_w": "74",
+   "answer_base": "16",
+   "answer_below": "56/5",
+   "at_p": "depression",
+   "at_w": "obtuse_at_w",
+   "b": "-427/25",
+   "c": "-585",
+   "d": 29,
+   "given_w": 106,
+   "h": 21,
+   "rise": "49/5",
+   "side": "3419/100",
+   "theta": "527/10"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "38",
+   "1091/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "882b0af55e124e60",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 30$ m. Two observers stand at $P$ and $Q$, $54$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $38{,}29^\\circ$. $P\\hat{K}Q = 115{,}95^\\circ$. $L\\hat{W}Q = 108^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 38{,}29^\\circ = \\dfrac{KL}{PK} = \\dfrac{30}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{30}{\\tan 38{,}29^\\circ} = 38\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "54^2 = x^2 + 38^2 - 2x(38)\\cos 115{,}95^\\circ",
+      "x^2 + 33{,}26x - 1472 = 0",
+      "KQ = x = 25{,}19\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 108^\\circ = 72^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 72^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{25{,}19}{\\tan 72^\\circ} = 8{,}18\\text{ m}",
+      "LW = 30 - 8{,}18 = 21{,}82\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "882b0af55e124e60",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 30$ m. Two observers stand at $P$ and $Q$, $54$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $38{,}29^\\circ$. $P\\hat{K}Q = 115{,}95^\\circ$. $L\\hat{W}Q = 108^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{30}{\\tan 38{,}29^\\circ} = 38\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 30 - 8{,}18 = 21{,}82\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "2319/20",
+   "angle_w": "72",
+   "answer_base": "38",
+   "answer_below": "1091/50",
+   "at_p": "depression",
+   "at_w": "obtuse_at_w",
+   "b": "1663/50",
+   "c": "-1472",
+   "d": 54,
+   "given_w": 108,
+   "h": 30,
+   "rise": "409/50",
+   "side": "2519/100",
+   "theta": "3829/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "32",
+   "359/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "fe2e341d84d2cf2a",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 23$ m. Two observers stand at $P$ and $Q$, $55$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $35{,}71^\\circ$. $P\\hat{K}Q = 63{,}08^\\circ$. $L\\hat{W}Q = 98^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 35{,}71^\\circ = \\dfrac{KL}{PK} = \\dfrac{23}{PK}",
+      "PK = \\dfrac{23}{\\tan 35{,}71^\\circ} = 32\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "55^2 = x^2 + 32^2 - 2x(32)\\cos 63{,}08^\\circ",
+      "x^2 - 28{,}98x - 2001 = 0",
+      "KQ = x = 61{,}51\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 98^\\circ = 82^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 82^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{61{,}51}{\\tan 82^\\circ} = 8{,}64\\text{ m}",
+      "LW = 23 - 8{,}64 = 14{,}36\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "fe2e341d84d2cf2a",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 23$ m. Two observers stand at $P$ and $Q$, $55$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $35{,}71^\\circ$. $P\\hat{K}Q = 63{,}08^\\circ$. $L\\hat{W}Q = 98^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{23}{\\tan 35{,}71^\\circ} = 32\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 23 - 8{,}64 = 14{,}36\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "1577/25",
+   "angle_w": "82",
+   "answer_base": "32",
+   "answer_below": "359/25",
+   "at_p": "elevation",
+   "at_w": "obtuse_at_w",
+   "b": "-1449/50",
+   "c": "-2001",
+   "d": 55,
+   "given_w": 98,
+   "h": 23,
+   "rise": "216/25",
+   "side": "6151/100",
+   "theta": "3571/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "22",
+   "211/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3fcc4546ee443c8a",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 29$ m. Two observers stand at $P$ and $Q$, $46$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $52{,}82^\\circ$. $P\\hat{K}Q = 96{,}01^\\circ$. The angle of elevation of $W$ from $Q$ is $33^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 52{,}82^\\circ = \\dfrac{KL}{PK} = \\dfrac{29}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{29}{\\tan 52{,}82^\\circ} = 22\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "46^2 = x^2 + 22^2 - 2x(22)\\cos 96{,}01^\\circ",
+      "x^2 + 4{,}61x - 1632 = 0",
+      "KQ = x = 38{,}16\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 33^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 33^\\circ = \\dfrac{KW}{KQ}:\\ KW = 38{,}16\\tan 33^\\circ = 24{,}78\\text{ m}",
+      "LW = 29 - 24{,}78 = 4{,}22\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3fcc4546ee443c8a",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 29$ m. Two observers stand at $P$ and $Q$, $46$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $52{,}82^\\circ$. $P\\hat{K}Q = 96{,}01^\\circ$. The angle of elevation of $W$ from $Q$ is $33^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{29}{\\tan 52{,}82^\\circ} = 22\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 29 - 24{,}78 = 4{,}22\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "9601/100",
+   "angle_w": "33",
+   "answer_base": "22",
+   "answer_below": "211/50",
+   "at_p": "depression",
+   "at_w": "elevation_of_w",
+   "b": "461/100",
+   "c": "-1632",
+   "d": 46,
+   "given_w": 33,
+   "h": 29,
+   "rise": "1239/50",
+   "side": "954/25",
+   "theta": "2641/50"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "13",
+   "47/20"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ae2041428766ad57",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 25$ m. Two observers stand at $P$ and $Q$, $50$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $62{,}53^\\circ$. $P\\hat{K}Q = 98{,}36^\\circ$. $L\\hat{W}Q = 116^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 62{,}53^\\circ = \\dfrac{KL}{PK} = \\dfrac{25}{PK}",
+      "PK = \\dfrac{25}{\\tan 62{,}53^\\circ} = 13\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "50^2 = x^2 + 13^2 - 2x(13)\\cos 98{,}36^\\circ",
+      "x^2 + 3{,}78x - 2331 = 0",
+      "KQ = x = 46{,}43\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 116^\\circ = 64^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 64^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{46{,}43}{\\tan 64^\\circ} = 22{,}65\\text{ m}",
+      "LW = 25 - 22{,}65 = 2{,}35\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ae2041428766ad57",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 25$ m. Two observers stand at $P$ and $Q$, $50$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $62{,}53^\\circ$. $P\\hat{K}Q = 98{,}36^\\circ$. $L\\hat{W}Q = 116^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{25}{\\tan 62{,}53^\\circ} = 13\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 25 - 22{,}65 = 2{,}35\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "2459/25",
+   "angle_w": "64",
+   "answer_base": "13",
+   "answer_below": "47/20",
+   "at_p": "elevation",
+   "at_w": "obtuse_at_w",
+   "b": "189/50",
+   "c": "-2331",
+   "d": 50,
+   "given_w": 116,
+   "h": 25,
+   "rise": "453/20",
+   "side": "4643/100",
+   "theta": "6253/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "7",
+   "397/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "11d544b2ed9575cf",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 34$ m. Two observers stand at $P$ and $Q$, $10$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $78{,}37^\\circ$. $P\\hat{K}Q = 46{,}99^\\circ$. The angle of elevation of $W$ from $Q$ is $66^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 78{,}37^\\circ = \\dfrac{KL}{PK} = \\dfrac{34}{PK}",
+      "PK = \\dfrac{34}{\\tan 78{,}37^\\circ} = 7\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "10^2 = x^2 + 7^2 - 2x(7)\\cos 46{,}99^\\circ",
+      "x^2 - 9{,}55x - 51 = 0",
+      "KQ = x = 13{,}37\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 66^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 66^\\circ = \\dfrac{KW}{KQ}:\\ KW = 13{,}37\\tan 66^\\circ = 30{,}03\\text{ m}",
+      "LW = 34 - 30{,}03 = 3{,}97\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "11d544b2ed9575cf",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 34$ m. Two observers stand at $P$ and $Q$, $10$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $78{,}37^\\circ$. $P\\hat{K}Q = 46{,}99^\\circ$. The angle of elevation of $W$ from $Q$ is $66^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{34}{\\tan 78{,}37^\\circ} = 7\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 34 - 30{,}03 = 3{,}97\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "4699/100",
+   "angle_w": "66",
+   "answer_base": "7",
+   "answer_below": "397/100",
+   "at_p": "elevation",
+   "at_w": "elevation_of_w",
+   "b": "-191/20",
+   "c": "-51",
+   "d": 10,
+   "given_w": 66,
+   "h": 34,
+   "rise": "3003/100",
+   "side": "1337/100",
+   "theta": "7837/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "36",
+   "613/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a10f38369d9a8ab0",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 31$ m. Two observers stand at $P$ and $Q$, $57$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $40{,}73^\\circ$. $P\\hat{K}Q = 125{,}16^\\circ$. $L\\hat{W}Q = 103^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 40{,}73^\\circ = \\dfrac{KL}{PK} = \\dfrac{31}{PK}",
+      "PK = \\dfrac{31}{\\tan 40{,}73^\\circ} = 36\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "57^2 = x^2 + 36^2 - 2x(36)\\cos 125{,}16^\\circ",
+      "x^2 + 41{,}46x - 1953 = 0",
+      "KQ = x = 28{,}08\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 103^\\circ = 77^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 77^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{28{,}08}{\\tan 77^\\circ} = 6{,}48\\text{ m}",
+      "LW = 31 - 6{,}48 = 24{,}52\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a10f38369d9a8ab0",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 31$ m. Two observers stand at $P$ and $Q$, $57$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $40{,}73^\\circ$. $P\\hat{K}Q = 125{,}16^\\circ$. $L\\hat{W}Q = 103^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{31}{\\tan 40{,}73^\\circ} = 36\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 31 - 6{,}48 = 24{,}52\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "3129/25",
+   "angle_w": "77",
+   "answer_base": "36",
+   "answer_below": "613/25",
+   "at_p": "elevation",
+   "at_w": "obtuse_at_w",
+   "b": "2073/50",
+   "c": "-1953",
+   "d": 57,
+   "given_w": 103,
+   "h": 31,
+   "rise": "162/25",
+   "side": "702/25",
+   "theta": "4073/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "17",
+   "198/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "35487df751c2543c",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 25$ m. Two observers stand at $P$ and $Q$, $24$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $55{,}78^\\circ$. $P\\hat{K}Q = 72{,}88^\\circ$. The angle of elevation of $W$ from $Q$ is $37^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 55{,}78^\\circ = \\dfrac{KL}{PK} = \\dfrac{25}{PK}",
+      "PK = \\dfrac{25}{\\tan 55{,}78^\\circ} = 17\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "24^2 = x^2 + 17^2 - 2x(17)\\cos 72{,}88^\\circ",
+      "x^2 - 10{,}01x - 287 = 0",
+      "KQ = x = 22{,}67\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 37^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 37^\\circ = \\dfrac{KW}{KQ}:\\ KW = 22{,}67\\tan 37^\\circ = 17{,}08\\text{ m}",
+      "LW = 25 - 17{,}08 = 7{,}92\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "35487df751c2543c",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 25$ m. Two observers stand at $P$ and $Q$, $24$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $55{,}78^\\circ$. $P\\hat{K}Q = 72{,}88^\\circ$. The angle of elevation of $W$ from $Q$ is $37^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{25}{\\tan 55{,}78^\\circ} = 17\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 25 - 17{,}08 = 7{,}92\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "1822/25",
+   "angle_w": "37",
+   "answer_base": "17",
+   "answer_below": "198/25",
+   "at_p": "elevation",
+   "at_w": "elevation_of_w",
+   "b": "-1001/100",
+   "c": "-287",
+   "d": 24,
+   "given_w": 37,
+   "h": 25,
+   "rise": "427/25",
+   "side": "2267/100",
+   "theta": "2789/50"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "40",
+   "2631/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "210ef5730e8b70a5",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 32$ m. Two observers stand at $P$ and $Q$, $44$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $38{,}66^\\circ$. $P\\hat{K}Q = 124{,}03^\\circ$. The angle of elevation of $W$ from $Q$ is $41^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 38{,}66^\\circ = \\dfrac{KL}{PK} = \\dfrac{32}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{32}{\\tan 38{,}66^\\circ} = 40\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "44^2 = x^2 + 40^2 - 2x(40)\\cos 124{,}03^\\circ",
+      "x^2 + 44{,}77x - 336 = 0",
+      "KQ = x = 6{,}55\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 41^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 41^\\circ = \\dfrac{KW}{KQ}:\\ KW = 6{,}55\\tan 41^\\circ = 5{,}69\\text{ m}",
+      "LW = 32 - 5{,}69 = 26{,}31\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "210ef5730e8b70a5",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 32$ m. Two observers stand at $P$ and $Q$, $44$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $38{,}66^\\circ$. $P\\hat{K}Q = 124{,}03^\\circ$. The angle of elevation of $W$ from $Q$ is $41^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{32}{\\tan 38{,}66^\\circ} = 40\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 32 - 5{,}69 = 26{,}31\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "12403/100",
+   "angle_w": "41",
+   "answer_base": "40",
+   "answer_below": "2631/100",
+   "at_p": "depression",
+   "at_w": "elevation_of_w",
+   "b": "4477/100",
+   "c": "-336",
+   "d": 44,
+   "given_w": 41,
+   "h": 32,
+   "rise": "569/100",
+   "side": "131/20",
+   "theta": "1933/50"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "3199/100",
+   "497/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "77d53bf1d960133c",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 20$ m. Two observers stand at $P$ and $Q$, $49$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $32{,}01^\\circ$. $P\\hat{K}Q = 118{,}35^\\circ$. The angle of elevation of $W$ from $Q$ is $22^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 32{,}01^\\circ = \\dfrac{KL}{PK} = \\dfrac{20}{PK}",
+      "PK = \\dfrac{20}{\\tan 32{,}01^\\circ} = 31{,}99\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "49^2 = x^2 + 31{,}99^2 - 2x(31{,}99)\\cos 118{,}35^\\circ",
+      "x^2 + 30{,}38x - 1377{,}64 = 0",
+      "KQ = x = 24{,}91\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 22^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 22^\\circ = \\dfrac{KW}{KQ}:\\ KW = 24{,}91\\tan 22^\\circ = 10{,}06\\text{ m}",
+      "LW = 20 - 10{,}06 = 9{,}94\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "77d53bf1d960133c",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 20$ m. Two observers stand at $P$ and $Q$, $49$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $32{,}01^\\circ$. $P\\hat{K}Q = 118{,}35^\\circ$. The angle of elevation of $W$ from $Q$ is $22^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{20}{\\tan 32{,}01^\\circ} = 31{,}99\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 20 - 10{,}06 = 9{,}94\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "2367/20",
+   "angle_w": "22",
+   "answer_base": "3199/100",
+   "answer_below": "497/50",
+   "at_p": "elevation",
+   "at_w": "elevation_of_w",
+   "b": "1519/50",
+   "c": "-34441/25",
+   "d": 49,
+   "given_w": 22,
+   "h": 20,
+   "rise": "503/50",
+   "side": "2491/100",
+   "theta": "3201/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "9",
+   "769/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "038867b7e6067808",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 33$ m. Two observers stand at $P$ and $Q$, $14$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $74{,}74^\\circ$. $P\\hat{K}Q = 117{,}79^\\circ$. $L\\hat{W}Q = 107^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 74{,}74^\\circ = \\dfrac{KL}{PK} = \\dfrac{33}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{33}{\\tan 74{,}74^\\circ} = 9\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "14^2 = x^2 + 9^2 - 2x(9)\\cos 117{,}79^\\circ",
+      "x^2 + 8{,}39x - 115 = 0",
+      "KQ = x = 7{,}32\\text{ m}\\quad(x > 0)",
+      "Q\\hat{W}K = 180^\\circ - 107^\\circ = 73^\\circ\\quad(\\angle\\text{s on a straight line})",
+      "\\tan 73^\\circ = \\dfrac{KQ}{KW}:\\ KW = \\dfrac{7{,}32}{\\tan 73^\\circ} = 2{,}24\\text{ m}",
+      "LW = 33 - 2{,}24 = 30{,}76\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "038867b7e6067808",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 33$ m. Two observers stand at $P$ and $Q$, $14$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $74{,}74^\\circ$. $P\\hat{K}Q = 117{,}79^\\circ$. $L\\hat{W}Q = 107^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{33}{\\tan 74{,}74^\\circ} = 9\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 33 - 2{,}24 = 30{,}76\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "11779/100",
+   "angle_w": "73",
+   "answer_base": "9",
+   "answer_below": "769/25",
+   "at_p": "depression",
+   "at_w": "obtuse_at_w",
+   "b": "839/100",
+   "c": "-115",
+   "d": 14,
+   "given_w": 107,
+   "h": 33,
+   "rise": "56/25",
+   "side": "183/25",
+   "theta": "3737/50"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "14",
+   "1409/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "547a9f3231befe76",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 32$ m. Two observers stand at $P$ and $Q$, $27$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $66{,}37^\\circ$. $P\\hat{K}Q = 145{,}47^\\circ$. The angle of elevation of $W$ from $Q$ is $15^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 66{,}37^\\circ = \\dfrac{KL}{PK} = \\dfrac{32}{PK}",
+      "PK = \\dfrac{32}{\\tan 66{,}37^\\circ} = 14\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "27^2 = x^2 + 14^2 - 2x(14)\\cos 145{,}47^\\circ",
+      "x^2 + 23{,}07x - 533 = 0",
+      "KQ = x = 14{,}27\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 15^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 15^\\circ = \\dfrac{KW}{KQ}:\\ KW = 14{,}27\\tan 15^\\circ = 3{,}82\\text{ m}",
+      "LW = 32 - 3{,}82 = 28{,}18\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "547a9f3231befe76",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 32$ m. Two observers stand at $P$ and $Q$, $27$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of elevation of $L$ from $P$ is $66{,}37^\\circ$. $P\\hat{K}Q = 145{,}47^\\circ$. The angle of elevation of $W$ from $Q$ is $15^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{32}{\\tan 66{,}37^\\circ} = 14\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 32 - 3{,}82 = 28{,}18\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "14547/100",
+   "angle_w": "15",
+   "answer_base": "14",
+   "answer_below": "1409/50",
+   "at_p": "elevation",
+   "at_w": "elevation_of_w",
+   "b": "2307/100",
+   "c": "-533",
+   "d": 27,
+   "given_w": 15,
+   "h": 32,
+   "rise": "191/50",
+   "side": "1427/100",
+   "theta": "6637/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "14",
+   "113/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "69797286ec388b10",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 25$ m. Two observers stand at $P$ and $Q$, $26$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $60{,}75^\\circ$. $P\\hat{K}Q = 140{,}86^\\circ$. The angle of elevation of $W$ from $Q$ is $10^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 60{,}75^\\circ = \\dfrac{KL}{PK} = \\dfrac{25}{PK}\\quad(\\text{alt. }\\angle\\text{s})",
+      "PK = \\dfrac{25}{\\tan 60{,}75^\\circ} = 14\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "PQ^2 = KQ^2 + PK^2 - 2(KQ)(PK)\\cos P\\hat{K}Q\\quad(\\text{cosine rule})",
+      "26^2 = x^2 + 14^2 - 2x(14)\\cos 140{,}86^\\circ",
+      "x^2 + 21{,}72x - 480 = 0",
+      "KQ = x = 13{,}59\\text{ m}\\quad(x > 0)",
+      "W\\hat{Q}K = 10^\\circ,\\ W\\hat{K}Q = 90^\\circ",
+      "\\tan 10^\\circ = \\dfrac{KW}{KQ}:\\ KW = 13{,}59\\tan 10^\\circ = 2{,}40\\text{ m}",
+      "LW = 25 - 2{,}40 = 22{,}60\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "69797286ec388b10",
+   "instruction": "$KL$ is a vertical building with its foot $K$ and its top $L$, and $KL = 25$ m. Two observers stand at $P$ and $Q$, $26$ m apart, in the same horizontal plane as $K$. A worker is at $W$ on $KL$. The angle of depression from $L$ to $P$ is $60{,}75^\\circ$. $P\\hat{K}Q = 140{,}86^\\circ$. The angle of elevation of $W$ from $Q$ is $10^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How far is $P$ from $K$?",
+     "marks": 2,
+     "memo_steps": [
+      "PK = \\dfrac{25}{\\tan 60{,}75^\\circ} = 14\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $LW$, how far the worker is below the top.",
+     "marks": 7,
+     "memo_steps": [
+      "LW = 25 - 2{,}40 = 22{,}60\\text{ m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "angle_k": "7043/50",
+   "angle_w": "10",
+   "answer_base": "14",
+   "answer_below": "113/5",
+   "at_p": "depression",
+   "at_w": "elevation_of_w",
+   "b": "543/25",
+   "c": "-480",
+   "d": 26,
+   "given_w": 10,
+   "h": 25,
+   "rise": "12/5",
+   "side": "1359/100",
+   "theta": "243/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_base",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_below",
+    "tolerance": 0.1
+   }
+  ]
+ }
+}

@@ -1,0 +1,3753 @@
+{
+ "0": {
+  "canonicals": [
+   "2*sin(6*x)*cos(5*x)",
+   "frozenset({25, 18, 5})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)+\\sin(A+B)\\\\&=2\\sin A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)+(\\sin A\\cos B+\\cos A\\sin B)",
+      "=2\\sin A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin x + \\sin 11x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=6x,\\quad B=5x",
+      "\\sin x + \\sin 11x=2\\sin 6x\\,\\cos 5x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\sin x + \\sin 11x = \\cos 5x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 6x\\,\\cos 5x=\\cos 5x",
+      "\\cos 5x\\big(2\\sin 6x - 1\\big) = 0",
+      "\\cos 5x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=5^\\circ,\\quad x=18^\\circ,\\quad x=25^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)+\\sin(A+B)\\\\&=2\\sin A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\sin A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin x + \\sin 11x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin x + \\sin 11x=2\\sin 6x\\,\\cos 5x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\sin x + \\sin 11x = \\cos 5x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=5^\\circ,\\quad x=18^\\circ,\\quad x=25^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "answer_simplify": "2*sin(6*x)*cos(5*x)",
+   "answer_solutions": "frozenset({25, 18, 5})",
+   "b": 5,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)+(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\cos 5x\\big(2\\sin 6x - 1\\big) = 0",
+   "form": "sin_sum",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)+\\sin(A+B)=2\\sin A\\cos B",
+   "lhs_latex": "\\sin x + \\sin 11x",
+   "p": 1,
+   "product_latex": "2\\sin 6x\\,\\cos 5x",
+   "q": 11,
+   "rhs_latex": "\\cos 5x",
+   "solutions_sorted": [
+    "5",
+    "18",
+    "25"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:sin_sum:6:5:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "-2*sin(x)*cos(6*x)",
+   "frozenset({0, 40, 20})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 5x - \\sin 7x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=6x,\\quad B=x",
+      "\\sin 5x - \\sin 7x=-2\\cos 6x\\,\\sin x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\sin 5x - \\sin 7x = \\sin x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 6x\\,\\sin x=\\sin x",
+      "\\sin x\\big(-2\\cos 6x - 1\\big) = 0",
+      "\\sin x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=20^\\circ,\\quad x=40^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 5x - \\sin 7x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 5x - \\sin 7x=-2\\cos 6x\\,\\sin x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\sin 5x - \\sin 7x = \\sin x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=20^\\circ,\\quad x=40^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "answer_simplify": "-2*sin(x)*cos(6*x)",
+   "answer_solutions": "frozenset({0, 40, 20})",
+   "b": 1,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin x\\big(-2\\cos 6x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 5x - \\sin 7x",
+   "p": 5,
+   "product_latex": "-2\\cos 6x\\,\\sin x",
+   "q": 7,
+   "rhs_latex": "\\sin x",
+   "solutions_sorted": [
+    "0",
+    "20",
+    "40"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:sin_diff:6:1:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "2*sin(3*x)*sin(10*x)",
+   "frozenset({0, 3, 39, 15})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 7x - \\cos 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=10x,\\quad B=3x",
+      "\\cos 7x - \\cos 13x=2\\sin 10x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 7x - \\cos 13x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 10x\\,\\sin 3x=\\sin 3x",
+      "\\sin 3x\\big(2\\sin 10x - 1\\big) = 0",
+      "\\sin 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=3^\\circ,\\quad x=15^\\circ,\\quad x=39^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 7x - \\cos 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos 7x - \\cos 13x=2\\sin 10x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 7x - \\cos 13x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=3^\\circ,\\quad x=15^\\circ,\\quad x=39^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 10,
+   "answer_simplify": "2*sin(3*x)*sin(10*x)",
+   "answer_solutions": "frozenset({0, 3, 39, 15})",
+   "b": 3,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\sin 3x\\big(2\\sin 10x - 1\\big) = 0",
+   "form": "cos_diff",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)-\\cos(A+B)=2\\sin A\\sin B",
+   "lhs_latex": "\\cos 7x - \\cos 13x",
+   "p": 7,
+   "product_latex": "2\\sin 10x\\,\\sin 3x",
+   "q": 13,
+   "rhs_latex": "\\sin 3x",
+   "solutions_sorted": [
+    "0",
+    "3",
+    "15",
+    "39"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:cos_diff:10:3:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "2*sin(x)*sin(5*x)",
+   "frozenset({0, 6, 30})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 4x - \\cos 6x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=5x,\\quad B=x",
+      "\\cos 4x - \\cos 6x=2\\sin 5x\\,\\sin x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\cos 4x - \\cos 6x = \\sin x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 5x\\,\\sin x=\\sin x",
+      "\\sin x\\big(2\\sin 5x - 1\\big) = 0",
+      "\\sin x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=6^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 4x - \\cos 6x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos 4x - \\cos 6x=2\\sin 5x\\,\\sin x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\cos 4x - \\cos 6x = \\sin x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=6^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 5,
+   "answer_simplify": "2*sin(x)*sin(5*x)",
+   "answer_solutions": "frozenset({0, 6, 30})",
+   "b": 1,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\sin x\\big(2\\sin 5x - 1\\big) = 0",
+   "form": "cos_diff",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)-\\cos(A+B)=2\\sin A\\sin B",
+   "lhs_latex": "\\cos 4x - \\cos 6x",
+   "p": 4,
+   "product_latex": "2\\sin 5x\\,\\sin x",
+   "q": 6,
+   "rhs_latex": "\\sin x",
+   "solutions_sorted": [
+    "0",
+    "6",
+    "30"
+   ],
+   "upper_deg": 60,
+   "variant": "s2p:cos_diff:5:1:60"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "2*sin(3*x)*sin(5*x)",
+   "frozenset({0, 6, 30})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 2x - \\cos 8x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=5x,\\quad B=3x",
+      "\\cos 2x - \\cos 8x=2\\sin 5x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 2x - \\cos 8x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 5x\\,\\sin 3x=\\sin 3x",
+      "\\sin 3x\\big(2\\sin 5x - 1\\big) = 0",
+      "\\sin 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=6^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 2x - \\cos 8x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos 2x - \\cos 8x=2\\sin 5x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 2x - \\cos 8x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=6^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 5,
+   "answer_simplify": "2*sin(3*x)*sin(5*x)",
+   "answer_solutions": "frozenset({0, 6, 30})",
+   "b": 3,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\sin 3x\\big(2\\sin 5x - 1\\big) = 0",
+   "form": "cos_diff",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)-\\cos(A+B)=2\\sin A\\sin B",
+   "lhs_latex": "\\cos 2x - \\cos 8x",
+   "p": 2,
+   "product_latex": "2\\sin 5x\\,\\sin 3x",
+   "q": 8,
+   "rhs_latex": "\\sin 3x",
+   "solutions_sorted": [
+    "0",
+    "6",
+    "30"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:cos_diff:5:3:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-2*sin(3*x)*cos(10*x)",
+   "frozenset({0, 24, 12})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 7x - \\sin 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=10x,\\quad B=3x",
+      "\\sin 7x - \\sin 13x=-2\\cos 10x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin 7x - \\sin 13x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 10x\\,\\sin 3x=\\sin 3x",
+      "\\sin 3x\\big(-2\\cos 10x - 1\\big) = 0",
+      "\\sin 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=12^\\circ,\\quad x=24^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 7x - \\sin 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 7x - \\sin 13x=-2\\cos 10x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin 7x - \\sin 13x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=12^\\circ,\\quad x=24^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 10,
+   "answer_simplify": "-2*sin(3*x)*cos(10*x)",
+   "answer_solutions": "frozenset({0, 24, 12})",
+   "b": 3,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin 3x\\big(-2\\cos 10x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 7x - \\sin 13x",
+   "p": 7,
+   "product_latex": "-2\\cos 10x\\,\\sin 3x",
+   "q": 13,
+   "rhs_latex": "\\sin 3x",
+   "solutions_sorted": [
+    "0",
+    "12",
+    "24"
+   ],
+   "upper_deg": 30,
+   "variant": "s2p:sin_diff:10:3:30"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "-2*sin(3*x)*cos(5*x)",
+   "frozenset({0, 24})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 2x - \\sin 8x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=5x,\\quad B=3x",
+      "\\sin 2x - \\sin 8x=-2\\cos 5x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\sin 2x - \\sin 8x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 5x\\,\\sin 3x=\\sin 3x",
+      "\\sin 3x\\big(-2\\cos 5x - 1\\big) = 0",
+      "\\sin 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=24^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 2x - \\sin 8x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 2x - \\sin 8x=-2\\cos 5x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\sin 2x - \\sin 8x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=24^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 5,
+   "answer_simplify": "-2*sin(3*x)*cos(5*x)",
+   "answer_solutions": "frozenset({0, 24})",
+   "b": 3,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin 3x\\big(-2\\cos 5x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 2x - \\sin 8x",
+   "p": 2,
+   "product_latex": "-2\\cos 5x\\,\\sin 3x",
+   "q": 8,
+   "rhs_latex": "\\sin 3x",
+   "solutions_sorted": [
+    "0",
+    "24"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:sin_diff:5:3:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-2*sin(2*x)*cos(8*x)",
+   "frozenset({0, 30, 15})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 6x - \\sin 10x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=8x,\\quad B=2x",
+      "\\sin 6x - \\sin 10x=-2\\cos 8x\\,\\sin 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\sin 6x - \\sin 10x = \\sin 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 8x\\,\\sin 2x=\\sin 2x",
+      "\\sin 2x\\big(-2\\cos 8x - 1\\big) = 0",
+      "\\sin 2x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=15^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 6x - \\sin 10x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 6x - \\sin 10x=-2\\cos 8x\\,\\sin 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\sin 6x - \\sin 10x = \\sin 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=15^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 8,
+   "answer_simplify": "-2*sin(2*x)*cos(8*x)",
+   "answer_solutions": "frozenset({0, 30, 15})",
+   "b": 2,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin 2x\\big(-2\\cos 8x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 6x - \\sin 10x",
+   "p": 6,
+   "product_latex": "-2\\cos 8x\\,\\sin 2x",
+   "q": 10,
+   "rhs_latex": "\\sin 2x",
+   "solutions_sorted": [
+    "0",
+    "15",
+    "30"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:sin_diff:8:2:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "2*sin(6*x)*cos(2*x)",
+   "frozenset({25, 45, 5})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)+\\sin(A+B)\\\\&=2\\sin A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)+(\\sin A\\cos B+\\cos A\\sin B)",
+      "=2\\sin A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 4x + \\sin 8x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=6x,\\quad B=2x",
+      "\\sin 4x + \\sin 8x=2\\sin 6x\\,\\cos 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\sin 4x + \\sin 8x = \\cos 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 6x\\,\\cos 2x=\\cos 2x",
+      "\\cos 2x\\big(2\\sin 6x - 1\\big) = 0",
+      "\\cos 2x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=5^\\circ,\\quad x=25^\\circ,\\quad x=45^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)+\\sin(A+B)\\\\&=2\\sin A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\sin A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 4x + \\sin 8x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 4x + \\sin 8x=2\\sin 6x\\,\\cos 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\sin 4x + \\sin 8x = \\cos 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=5^\\circ,\\quad x=25^\\circ,\\quad x=45^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "answer_simplify": "2*sin(6*x)*cos(2*x)",
+   "answer_solutions": "frozenset({25, 45, 5})",
+   "b": 2,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)+(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\cos 2x\\big(2\\sin 6x - 1\\big) = 0",
+   "form": "sin_sum",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)+\\sin(A+B)=2\\sin A\\cos B",
+   "lhs_latex": "\\sin 4x + \\sin 8x",
+   "p": 4,
+   "product_latex": "2\\sin 6x\\,\\cos 2x",
+   "q": 8,
+   "rhs_latex": "\\cos 2x",
+   "solutions_sorted": [
+    "5",
+    "25",
+    "45"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:sin_sum:6:2:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "2*sin(3*x)*sin(6*x)",
+   "frozenset({0, 25, 5})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 3x - \\cos 9x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=6x,\\quad B=3x",
+      "\\cos 3x - \\cos 9x=2\\sin 6x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 3x - \\cos 9x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 6x\\,\\sin 3x=\\sin 3x",
+      "\\sin 3x\\big(2\\sin 6x - 1\\big) = 0",
+      "\\sin 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=5^\\circ,\\quad x=25^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 3x - \\cos 9x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos 3x - \\cos 9x=2\\sin 6x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 3x - \\cos 9x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=5^\\circ,\\quad x=25^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "answer_simplify": "2*sin(3*x)*sin(6*x)",
+   "answer_solutions": "frozenset({0, 25, 5})",
+   "b": 3,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\sin 3x\\big(2\\sin 6x - 1\\big) = 0",
+   "form": "cos_diff",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)-\\cos(A+B)=2\\sin A\\sin B",
+   "lhs_latex": "\\cos 3x - \\cos 9x",
+   "p": 3,
+   "product_latex": "2\\sin 6x\\,\\sin 3x",
+   "q": 9,
+   "rhs_latex": "\\sin 3x",
+   "solutions_sorted": [
+    "0",
+    "5",
+    "25"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:cos_diff:6:3:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-2*sin(5*x)*cos(6*x)",
+   "frozenset({0, 20})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin x - \\sin 11x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=6x,\\quad B=5x",
+      "\\sin x - \\sin 11x=-2\\cos 6x\\,\\sin 5x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin x - \\sin 11x = \\sin 5x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 6x\\,\\sin 5x=\\sin 5x",
+      "\\sin 5x\\big(-2\\cos 6x - 1\\big) = 0",
+      "\\sin 5x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=20^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin x - \\sin 11x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin x - \\sin 11x=-2\\cos 6x\\,\\sin 5x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin x - \\sin 11x = \\sin 5x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=20^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "answer_simplify": "-2*sin(5*x)*cos(6*x)",
+   "answer_solutions": "frozenset({0, 20})",
+   "b": 5,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin 5x\\big(-2\\cos 6x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin x - \\sin 11x",
+   "p": 1,
+   "product_latex": "-2\\cos 6x\\,\\sin 5x",
+   "q": 11,
+   "rhs_latex": "\\sin 5x",
+   "solutions_sorted": [
+    "0",
+    "20"
+   ],
+   "upper_deg": 30,
+   "variant": "s2p:sin_diff:6:5:30"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "2*cos(3*x)*cos(6*x)",
+   "frozenset({10, 30})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)+\\cos(A+B)\\\\&=2\\cos A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)+(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\cos A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 3x + \\cos 9x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=6x,\\quad B=3x",
+      "\\cos 3x + \\cos 9x=2\\cos 6x\\,\\cos 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 3x + \\cos 9x = \\cos 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\cos 6x\\,\\cos 3x=\\cos 3x",
+      "\\cos 3x\\big(2\\cos 6x - 1\\big) = 0",
+      "\\cos 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=10^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)+\\cos(A+B)\\\\&=2\\cos A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\cos A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 3x + \\cos 9x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos 3x + \\cos 9x=2\\cos 6x\\,\\cos 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 3x + \\cos 9x = \\cos 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=10^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "answer_simplify": "2*cos(3*x)*cos(6*x)",
+   "answer_solutions": "frozenset({10, 30})",
+   "b": 3,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)+(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\cos 3x\\big(2\\cos 6x - 1\\big) = 0",
+   "form": "cos_sum",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)+\\cos(A+B)=2\\cos A\\cos B",
+   "lhs_latex": "\\cos 3x + \\cos 9x",
+   "p": 3,
+   "product_latex": "2\\cos 6x\\,\\cos 3x",
+   "q": 9,
+   "rhs_latex": "\\cos 3x",
+   "solutions_sorted": [
+    "10",
+    "30"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:cos_sum:6:3:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-2*sin(3*x)*cos(4*x)",
+   "frozenset({0, 30})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin x - \\sin 7x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=4x,\\quad B=3x",
+      "\\sin x - \\sin 7x=-2\\cos 4x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin x - \\sin 7x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 4x\\,\\sin 3x=\\sin 3x",
+      "\\sin 3x\\big(-2\\cos 4x - 1\\big) = 0",
+      "\\sin 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin x - \\sin 7x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin x - \\sin 7x=-2\\cos 4x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin x - \\sin 7x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_simplify": "-2*sin(3*x)*cos(4*x)",
+   "answer_solutions": "frozenset({0, 30})",
+   "b": 3,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin 3x\\big(-2\\cos 4x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin x - \\sin 7x",
+   "p": 1,
+   "product_latex": "-2\\cos 4x\\,\\sin 3x",
+   "q": 7,
+   "rhs_latex": "\\sin 3x",
+   "solutions_sorted": [
+    "0",
+    "30"
+   ],
+   "upper_deg": 30,
+   "variant": "s2p:sin_diff:4:3:30"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "2*cos(2*x)*cos(12*x)",
+   "frozenset({45, 25, 35, 5})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)+\\cos(A+B)\\\\&=2\\cos A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)+(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\cos A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 10x + \\cos 14x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=12x,\\quad B=2x",
+      "\\cos 10x + \\cos 14x=2\\cos 12x\\,\\cos 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 10x + \\cos 14x = \\cos 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\cos 12x\\,\\cos 2x=\\cos 2x",
+      "\\cos 2x\\big(2\\cos 12x - 1\\big) = 0",
+      "\\cos 2x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=5^\\circ,\\quad x=25^\\circ,\\quad x=35^\\circ,\\quad x=45^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)+\\cos(A+B)\\\\&=2\\cos A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\cos A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 10x + \\cos 14x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos 10x + \\cos 14x=2\\cos 12x\\,\\cos 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 10x + \\cos 14x = \\cos 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=5^\\circ,\\quad x=25^\\circ,\\quad x=35^\\circ,\\quad x=45^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 12,
+   "answer_simplify": "2*cos(2*x)*cos(12*x)",
+   "answer_solutions": "frozenset({45, 25, 35, 5})",
+   "b": 2,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)+(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\cos 2x\\big(2\\cos 12x - 1\\big) = 0",
+   "form": "cos_sum",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)+\\cos(A+B)=2\\cos A\\cos B",
+   "lhs_latex": "\\cos 10x + \\cos 14x",
+   "p": 10,
+   "product_latex": "2\\cos 12x\\,\\cos 2x",
+   "q": 14,
+   "rhs_latex": "\\cos 2x",
+   "solutions_sorted": [
+    "5",
+    "25",
+    "35",
+    "45"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:cos_sum:12:2:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "-2*sin(3*x)*cos(6*x)",
+   "frozenset({0, 40, 20, 60})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 3x - \\sin 9x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=6x,\\quad B=3x",
+      "\\sin 3x - \\sin 9x=-2\\cos 6x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin 3x - \\sin 9x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 6x\\,\\sin 3x=\\sin 3x",
+      "\\sin 3x\\big(-2\\cos 6x - 1\\big) = 0",
+      "\\sin 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=20^\\circ,\\quad x=40^\\circ,\\quad x=60^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 3x - \\sin 9x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 3x - \\sin 9x=-2\\cos 6x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin 3x - \\sin 9x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=20^\\circ,\\quad x=40^\\circ,\\quad x=60^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "answer_simplify": "-2*sin(3*x)*cos(6*x)",
+   "answer_solutions": "frozenset({0, 40, 20, 60})",
+   "b": 3,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin 3x\\big(-2\\cos 6x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 3x - \\sin 9x",
+   "p": 3,
+   "product_latex": "-2\\cos 6x\\,\\sin 3x",
+   "q": 9,
+   "rhs_latex": "\\sin 3x",
+   "solutions_sorted": [
+    "0",
+    "20",
+    "40",
+    "60"
+   ],
+   "upper_deg": 60,
+   "variant": "s2p:sin_diff:6:3:60"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "-2*sin(x)*cos(6*x)",
+   "frozenset({0, 40, 20})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 5x - \\sin 7x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=6x,\\quad B=x",
+      "\\sin 5x - \\sin 7x=-2\\cos 6x\\,\\sin x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin 5x - \\sin 7x = \\sin x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 6x\\,\\sin x=\\sin x",
+      "\\sin x\\big(-2\\cos 6x - 1\\big) = 0",
+      "\\sin x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=20^\\circ,\\quad x=40^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 5x - \\sin 7x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 5x - \\sin 7x=-2\\cos 6x\\,\\sin x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin 5x - \\sin 7x = \\sin x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=20^\\circ,\\quad x=40^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "answer_simplify": "-2*sin(x)*cos(6*x)",
+   "answer_solutions": "frozenset({0, 40, 20})",
+   "b": 1,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin x\\big(-2\\cos 6x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 5x - \\sin 7x",
+   "p": 5,
+   "product_latex": "-2\\cos 6x\\,\\sin x",
+   "q": 7,
+   "rhs_latex": "\\sin x",
+   "solutions_sorted": [
+    "0",
+    "20",
+    "40"
+   ],
+   "upper_deg": 60,
+   "variant": "s2p:sin_diff:6:1:60"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-2*sin(2*x)*cos(12*x)",
+   "frozenset({0, 10, 20})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 10x - \\sin 14x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=12x,\\quad B=2x",
+      "\\sin 10x - \\sin 14x=-2\\cos 12x\\,\\sin 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin 10x - \\sin 14x = \\sin 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 12x\\,\\sin 2x=\\sin 2x",
+      "\\sin 2x\\big(-2\\cos 12x - 1\\big) = 0",
+      "\\sin 2x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=10^\\circ,\\quad x=20^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 10x - \\sin 14x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 10x - \\sin 14x=-2\\cos 12x\\,\\sin 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin 10x - \\sin 14x = \\sin 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=10^\\circ,\\quad x=20^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 12,
+   "answer_simplify": "-2*sin(2*x)*cos(12*x)",
+   "answer_solutions": "frozenset({0, 10, 20})",
+   "b": 2,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin 2x\\big(-2\\cos 12x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 10x - \\sin 14x",
+   "p": 10,
+   "product_latex": "-2\\cos 12x\\,\\sin 2x",
+   "q": 14,
+   "rhs_latex": "\\sin 2x",
+   "solutions_sorted": [
+    "0",
+    "10",
+    "20"
+   ],
+   "upper_deg": 30,
+   "variant": "s2p:sin_diff:12:2:30"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "2*cos(3*x)*cos(10*x)",
+   "frozenset({42, 6, 30})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)+\\cos(A+B)\\\\&=2\\cos A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)+(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\cos A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 7x + \\cos 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=10x,\\quad B=3x",
+      "\\cos 7x + \\cos 13x=2\\cos 10x\\,\\cos 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\cos 7x + \\cos 13x = \\cos 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\cos 10x\\,\\cos 3x=\\cos 3x",
+      "\\cos 3x\\big(2\\cos 10x - 1\\big) = 0",
+      "\\cos 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=6^\\circ,\\quad x=30^\\circ,\\quad x=42^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)+\\cos(A+B)\\\\&=2\\cos A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\cos A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 7x + \\cos 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos 7x + \\cos 13x=2\\cos 10x\\,\\cos 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\cos 7x + \\cos 13x = \\cos 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=6^\\circ,\\quad x=30^\\circ,\\quad x=42^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 10,
+   "answer_simplify": "2*cos(3*x)*cos(10*x)",
+   "answer_solutions": "frozenset({42, 6, 30})",
+   "b": 3,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)+(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\cos 3x\\big(2\\cos 10x - 1\\big) = 0",
+   "form": "cos_sum",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)+\\cos(A+B)=2\\cos A\\cos B",
+   "lhs_latex": "\\cos 7x + \\cos 13x",
+   "p": 7,
+   "product_latex": "2\\cos 10x\\,\\cos 3x",
+   "q": 13,
+   "rhs_latex": "\\cos 3x",
+   "solutions_sorted": [
+    "6",
+    "30",
+    "42"
+   ],
+   "upper_deg": 60,
+   "variant": "s2p:cos_sum:10:3:60"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "2*sin(6*x)*cos(3*x)",
+   "frozenset({25, 5, 30})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)+\\sin(A+B)\\\\&=2\\sin A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)+(\\sin A\\cos B+\\cos A\\sin B)",
+      "=2\\sin A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 3x + \\sin 9x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=6x,\\quad B=3x",
+      "\\sin 3x + \\sin 9x=2\\sin 6x\\,\\cos 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin 3x + \\sin 9x = \\cos 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 6x\\,\\cos 3x=\\cos 3x",
+      "\\cos 3x\\big(2\\sin 6x - 1\\big) = 0",
+      "\\cos 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=5^\\circ,\\quad x=25^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)+\\sin(A+B)\\\\&=2\\sin A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\sin A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 3x + \\sin 9x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 3x + \\sin 9x=2\\sin 6x\\,\\cos 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin 3x + \\sin 9x = \\cos 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=5^\\circ,\\quad x=25^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "answer_simplify": "2*sin(6*x)*cos(3*x)",
+   "answer_solutions": "frozenset({25, 5, 30})",
+   "b": 3,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)+(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\cos 3x\\big(2\\sin 6x - 1\\big) = 0",
+   "form": "sin_sum",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)+\\sin(A+B)=2\\sin A\\cos B",
+   "lhs_latex": "\\sin 3x + \\sin 9x",
+   "p": 3,
+   "product_latex": "2\\sin 6x\\,\\cos 3x",
+   "q": 9,
+   "rhs_latex": "\\cos 3x",
+   "solutions_sorted": [
+    "5",
+    "25",
+    "30"
+   ],
+   "upper_deg": 60,
+   "variant": "s2p:sin_sum:6:3:60"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "-2*sin(x)*cos(8*x)",
+   "frozenset({0, 60, 30, 15})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 7x - \\sin 9x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=8x,\\quad B=x",
+      "\\sin 7x - \\sin 9x=-2\\cos 8x\\,\\sin x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin 7x - \\sin 9x = \\sin x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 8x\\,\\sin x=\\sin x",
+      "\\sin x\\big(-2\\cos 8x - 1\\big) = 0",
+      "\\sin x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=15^\\circ,\\quad x=30^\\circ,\\quad x=60^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 7x - \\sin 9x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 7x - \\sin 9x=-2\\cos 8x\\,\\sin x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin 7x - \\sin 9x = \\sin x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=15^\\circ,\\quad x=30^\\circ,\\quad x=60^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 8,
+   "answer_simplify": "-2*sin(x)*cos(8*x)",
+   "answer_solutions": "frozenset({0, 60, 30, 15})",
+   "b": 1,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin x\\big(-2\\cos 8x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 7x - \\sin 9x",
+   "p": 7,
+   "product_latex": "-2\\cos 8x\\,\\sin x",
+   "q": 9,
+   "rhs_latex": "\\sin x",
+   "solutions_sorted": [
+    "0",
+    "15",
+    "30",
+    "60"
+   ],
+   "upper_deg": 60,
+   "variant": "s2p:sin_diff:8:1:60"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "2*cos(3*x)*cos(5*x)",
+   "frozenset({12, 30})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)+\\cos(A+B)\\\\&=2\\cos A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)+(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\cos A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 2x + \\cos 8x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=5x,\\quad B=3x",
+      "\\cos 2x + \\cos 8x=2\\cos 5x\\,\\cos 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 2x + \\cos 8x = \\cos 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\cos 5x\\,\\cos 3x=\\cos 3x",
+      "\\cos 3x\\big(2\\cos 5x - 1\\big) = 0",
+      "\\cos 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=12^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)+\\cos(A+B)\\\\&=2\\cos A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\cos A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 2x + \\cos 8x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos 2x + \\cos 8x=2\\cos 5x\\,\\cos 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 2x + \\cos 8x = \\cos 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=12^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 5,
+   "answer_simplify": "2*cos(3*x)*cos(5*x)",
+   "answer_solutions": "frozenset({12, 30})",
+   "b": 3,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)+(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\cos 3x\\big(2\\cos 5x - 1\\big) = 0",
+   "form": "cos_sum",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)+\\cos(A+B)=2\\cos A\\cos B",
+   "lhs_latex": "\\cos 2x + \\cos 8x",
+   "p": 2,
+   "product_latex": "2\\cos 5x\\,\\cos 3x",
+   "q": 8,
+   "rhs_latex": "\\cos 3x",
+   "solutions_sorted": [
+    "12",
+    "30"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:cos_sum:5:3:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-2*sin(3*x)*cos(5*x)",
+   "frozenset({0, 24, 48, 60})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 2x - \\sin 8x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=5x,\\quad B=3x",
+      "\\sin 2x - \\sin 8x=-2\\cos 5x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin 2x - \\sin 8x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 5x\\,\\sin 3x=\\sin 3x",
+      "\\sin 3x\\big(-2\\cos 5x - 1\\big) = 0",
+      "\\sin 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=24^\\circ,\\quad x=48^\\circ,\\quad x=60^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 2x - \\sin 8x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 2x - \\sin 8x=-2\\cos 5x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin 2x - \\sin 8x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=24^\\circ,\\quad x=48^\\circ,\\quad x=60^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 5,
+   "answer_simplify": "-2*sin(3*x)*cos(5*x)",
+   "answer_solutions": "frozenset({0, 24, 48, 60})",
+   "b": 3,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin 3x\\big(-2\\cos 5x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 2x - \\sin 8x",
+   "p": 2,
+   "product_latex": "-2\\cos 5x\\,\\sin 3x",
+   "q": 8,
+   "rhs_latex": "\\sin 3x",
+   "solutions_sorted": [
+    "0",
+    "24",
+    "48",
+    "60"
+   ],
+   "upper_deg": 60,
+   "variant": "s2p:sin_diff:5:3:60"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "2*sin(5*x)*sin(6*x)",
+   "frozenset({0, 25, 36, 5})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos x - \\cos 11x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=6x,\\quad B=5x",
+      "\\cos x - \\cos 11x=2\\sin 6x\\,\\sin 5x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\cos x - \\cos 11x = \\sin 5x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 6x\\,\\sin 5x=\\sin 5x",
+      "\\sin 5x\\big(2\\sin 6x - 1\\big) = 0",
+      "\\sin 5x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=5^\\circ,\\quad x=25^\\circ,\\quad x=36^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos x - \\cos 11x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos x - \\cos 11x=2\\sin 6x\\,\\sin 5x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\cos x - \\cos 11x = \\sin 5x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=5^\\circ,\\quad x=25^\\circ,\\quad x=36^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "answer_simplify": "2*sin(5*x)*sin(6*x)",
+   "answer_solutions": "frozenset({0, 25, 36, 5})",
+   "b": 5,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\sin 5x\\big(2\\sin 6x - 1\\big) = 0",
+   "form": "cos_diff",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)-\\cos(A+B)=2\\sin A\\sin B",
+   "lhs_latex": "\\cos x - \\cos 11x",
+   "p": 1,
+   "product_latex": "2\\sin 6x\\,\\sin 5x",
+   "q": 11,
+   "rhs_latex": "\\sin 5x",
+   "solutions_sorted": [
+    "0",
+    "5",
+    "25",
+    "36"
+   ],
+   "upper_deg": 60,
+   "variant": "s2p:cos_diff:6:5:60"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "-2*sin(5*x)*cos(8*x)",
+   "frozenset({0, 30, 15})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 3x - \\sin 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=8x,\\quad B=5x",
+      "\\sin 3x - \\sin 13x=-2\\cos 8x\\,\\sin 5x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin 3x - \\sin 13x = \\sin 5x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 8x\\,\\sin 5x=\\sin 5x",
+      "\\sin 5x\\big(-2\\cos 8x - 1\\big) = 0",
+      "\\sin 5x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=15^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 3x - \\sin 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 3x - \\sin 13x=-2\\cos 8x\\,\\sin 5x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin 3x - \\sin 13x = \\sin 5x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=15^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 8,
+   "answer_simplify": "-2*sin(5*x)*cos(8*x)",
+   "answer_solutions": "frozenset({0, 30, 15})",
+   "b": 5,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin 5x\\big(-2\\cos 8x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 3x - \\sin 13x",
+   "p": 3,
+   "product_latex": "-2\\cos 8x\\,\\sin 5x",
+   "q": 13,
+   "rhs_latex": "\\sin 5x",
+   "solutions_sorted": [
+    "0",
+    "15",
+    "30"
+   ],
+   "upper_deg": 30,
+   "variant": "s2p:sin_diff:8:5:30"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-2*sin(5*x)*cos(8*x)",
+   "frozenset({0, 30, 15})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 3x - \\sin 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=8x,\\quad B=5x",
+      "\\sin 3x - \\sin 13x=-2\\cos 8x\\,\\sin 5x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin 3x - \\sin 13x = \\sin 5x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 8x\\,\\sin 5x=\\sin 5x",
+      "\\sin 5x\\big(-2\\cos 8x - 1\\big) = 0",
+      "\\sin 5x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=15^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 3x - \\sin 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 3x - \\sin 13x=-2\\cos 8x\\,\\sin 5x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin 3x - \\sin 13x = \\sin 5x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=15^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 8,
+   "answer_simplify": "-2*sin(5*x)*cos(8*x)",
+   "answer_solutions": "frozenset({0, 30, 15})",
+   "b": 5,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin 5x\\big(-2\\cos 8x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 3x - \\sin 13x",
+   "p": 3,
+   "product_latex": "-2\\cos 8x\\,\\sin 5x",
+   "q": 13,
+   "rhs_latex": "\\sin 5x",
+   "solutions_sorted": [
+    "0",
+    "15",
+    "30"
+   ],
+   "upper_deg": 30,
+   "variant": "s2p:sin_diff:8:5:30"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "2*cos(3*x)*cos(4*x)",
+   "frozenset({30, 15})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)+\\cos(A+B)\\\\&=2\\cos A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)+(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\cos A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos x + \\cos 7x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=4x,\\quad B=3x",
+      "\\cos x + \\cos 7x=2\\cos 4x\\,\\cos 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\cos x + \\cos 7x = \\cos 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\cos 4x\\,\\cos 3x=\\cos 3x",
+      "\\cos 3x\\big(2\\cos 4x - 1\\big) = 0",
+      "\\cos 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=15^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)+\\cos(A+B)\\\\&=2\\cos A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\cos A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos x + \\cos 7x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos x + \\cos 7x=2\\cos 4x\\,\\cos 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\cos x + \\cos 7x = \\cos 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=15^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_simplify": "2*cos(3*x)*cos(4*x)",
+   "answer_solutions": "frozenset({30, 15})",
+   "b": 3,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)+(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\cos 3x\\big(2\\cos 4x - 1\\big) = 0",
+   "form": "cos_sum",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)+\\cos(A+B)=2\\cos A\\cos B",
+   "lhs_latex": "\\cos x + \\cos 7x",
+   "p": 1,
+   "product_latex": "2\\cos 4x\\,\\cos 3x",
+   "q": 7,
+   "rhs_latex": "\\cos 3x",
+   "solutions_sorted": [
+    "15",
+    "30"
+   ],
+   "upper_deg": 60,
+   "variant": "s2p:cos_sum:4:3:60"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "2*sin(3*x)*sin(10*x)",
+   "frozenset({0, 3, 39, 15})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 7x - \\cos 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=10x,\\quad B=3x",
+      "\\cos 7x - \\cos 13x=2\\sin 10x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 7x - \\cos 13x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 10x\\,\\sin 3x=\\sin 3x",
+      "\\sin 3x\\big(2\\sin 10x - 1\\big) = 0",
+      "\\sin 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=3^\\circ,\\quad x=15^\\circ,\\quad x=39^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 7x - \\cos 13x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos 7x - \\cos 13x=2\\sin 10x\\,\\sin 3x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 7x - \\cos 13x = \\sin 3x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=3^\\circ,\\quad x=15^\\circ,\\quad x=39^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 10,
+   "answer_simplify": "2*sin(3*x)*sin(10*x)",
+   "answer_solutions": "frozenset({0, 3, 39, 15})",
+   "b": 3,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\sin 3x\\big(2\\sin 10x - 1\\big) = 0",
+   "form": "cos_diff",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)-\\cos(A+B)=2\\sin A\\sin B",
+   "lhs_latex": "\\cos 7x - \\cos 13x",
+   "p": 7,
+   "product_latex": "2\\sin 10x\\,\\sin 3x",
+   "q": 13,
+   "rhs_latex": "\\sin 3x",
+   "solutions_sorted": [
+    "0",
+    "3",
+    "15",
+    "39"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:cos_diff:10:3:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "2*sin(3*x)*cos(2*x)",
+   "frozenset({10, 50, 45})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)+\\sin(A+B)\\\\&=2\\sin A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)+(\\sin A\\cos B+\\cos A\\sin B)",
+      "=2\\sin A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin x + \\sin 5x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=3x,\\quad B=2x",
+      "\\sin x + \\sin 5x=2\\sin 3x\\,\\cos 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin x + \\sin 5x = \\cos 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 3x\\,\\cos 2x=\\cos 2x",
+      "\\cos 2x\\big(2\\sin 3x - 1\\big) = 0",
+      "\\cos 2x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=10^\\circ,\\quad x=45^\\circ,\\quad x=50^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)+\\sin(A+B)\\\\&=2\\sin A\\cos B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\sin A\\cos B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin x + \\sin 5x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin x + \\sin 5x=2\\sin 3x\\,\\cos 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\sin x + \\sin 5x = \\cos 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=10^\\circ,\\quad x=45^\\circ,\\quad x=50^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "answer_simplify": "2*sin(3*x)*cos(2*x)",
+   "answer_solutions": "frozenset({10, 50, 45})",
+   "b": 2,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)+(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\cos 2x\\big(2\\sin 3x - 1\\big) = 0",
+   "form": "sin_sum",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)+\\sin(A+B)=2\\sin A\\cos B",
+   "lhs_latex": "\\sin x + \\sin 5x",
+   "p": 1,
+   "product_latex": "2\\sin 3x\\,\\cos 2x",
+   "q": 5,
+   "rhs_latex": "\\cos 2x",
+   "solutions_sorted": [
+    "10",
+    "45",
+    "50"
+   ],
+   "upper_deg": 60,
+   "variant": "s2p:sin_sum:3:2:60"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-2*sin(4*x)*cos(8*x)",
+   "frozenset({0, 30, 15})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 4x - \\sin 12x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=8x,\\quad B=4x",
+      "\\sin 4x - \\sin 12x=-2\\cos 8x\\,\\sin 4x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin 4x - \\sin 12x = \\sin 4x$",
+     "marks": 5,
+     "memo_steps": [
+      "-2\\cos 8x\\,\\sin 4x=\\sin 4x",
+      "\\sin 4x\\big(-2\\cos 8x - 1\\big) = 0",
+      "\\sin 4x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=15^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=-2\\cos A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\sin 4x - \\sin 12x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin 4x - \\sin 12x=-2\\cos 8x\\,\\sin 4x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin 4x - \\sin 12x = \\sin 4x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=15^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 8,
+   "answer_simplify": "-2*sin(4*x)*cos(8*x)",
+   "answer_solutions": "frozenset({0, 30, 15})",
+   "b": 4,
+   "expand_latex": "(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+   "factor_latex": "\\sin 4x\\big(-2\\cos 8x - 1\\big) = 0",
+   "form": "sin_diff",
+   "half_latex": "- \\frac{1}{2}",
+   "identity_latex": "\\sin(A-B)-\\sin(A+B)=-2\\cos A\\sin B",
+   "lhs_latex": "\\sin 4x - \\sin 12x",
+   "p": 4,
+   "product_latex": "-2\\cos 8x\\,\\sin 4x",
+   "q": 12,
+   "rhs_latex": "\\sin 4x",
+   "solutions_sorted": [
+    "0",
+    "15",
+    "30"
+   ],
+   "upper_deg": 30,
+   "variant": "s2p:sin_diff:8:4:30"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "2*sin(2*x)*sin(5*x)",
+   "frozenset({0, 6, 30})"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 3x - \\cos 7x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "A=5x,\\quad B=2x",
+      "\\cos 3x - \\cos 7x=2\\sin 5x\\,\\sin 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 3x - \\cos 7x = \\sin 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 5x\\,\\sin 2x=\\sin 2x",
+      "\\sin 2x\\big(2\\sin 5x - 1\\big) = 0",
+      "\\sin 2x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=6^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "\\begin{aligned}&\\cos(A-B)-\\cos(A+B)\\\\&=2\\sin A\\sin B\\end{aligned}",
+     "instruction": "Prove the following identity:",
+     "marks": 2,
+     "memo_steps": [
+      "=2\\sin A\\sin B=\\text{RHS}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence simplify $\\cos 3x - \\cos 7x$ to a product.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos 3x - \\cos 7x=2\\sin 5x\\,\\sin 2x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\cos 3x - \\cos 7x = \\sin 2x$",
+     "marks": 5,
+     "memo_steps": [
+      "\\Rightarrow\\ x=0^\\circ,\\quad x=6^\\circ,\\quad x=30^\\circ"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 5,
+   "answer_simplify": "2*sin(2*x)*sin(5*x)",
+   "answer_solutions": "frozenset({0, 6, 30})",
+   "b": 2,
+   "expand_latex": "(\\cos A\\cos B+\\sin A\\sin B)-(\\cos A\\cos B-\\sin A\\sin B)",
+   "factor_latex": "\\sin 2x\\big(2\\sin 5x - 1\\big) = 0",
+   "form": "cos_diff",
+   "half_latex": "\\frac{1}{2}",
+   "identity_latex": "\\cos(A-B)-\\cos(A+B)=2\\sin A\\sin B",
+   "lhs_latex": "\\cos 3x - \\cos 7x",
+   "p": 3,
+   "product_latex": "2\\sin 5x\\,\\sin 2x",
+   "q": 7,
+   "rhs_latex": "\\sin 2x",
+   "solutions_sorted": [
+    "0",
+    "6",
+    "30"
+   ],
+   "upper_deg": 45,
+   "variant": "s2p:cos_diff:5:2:45"
+  },
+  "verifier_steps": [
+   {
+    "answer_form": "product",
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "answer_solutions"
+   }
+  ]
+ }
+}

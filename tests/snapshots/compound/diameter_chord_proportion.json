@@ -1,0 +1,3904 @@
+{
+ "0": {
+  "canonicals": [
+   "84"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "90b8ab6a798108d4",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : JH = 1 : 4$ and $FH = 56$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "DG = GF\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DO = OE\\quad(\\text{radii})",
+      "OG \\parallel EF\\ \\text{and}\\ OG = \\tfrac{1}{2}EF\\quad(\\text{midpoint theorem in }\\triangle DEF)",
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DH$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle HGO:\\ FJ \\parallel GO\\quad(\\text{shown in the first part})",
+      "\\frac{GF}{FH} = \\frac{OJ}{JH} = \\frac{1}{4}\\quad(\\text{prop theorem; }FJ \\parallel GO)",
+      "GF = \\frac{56}{4} = 14",
+      "DG = GF = 14\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DH = DG + GF + FH = 14 + 14 + 56 = 84\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "90b8ab6a798108d4",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : JH = 1 : 4$ and $FH = 56$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DH$.",
+     "marks": 4,
+     "memo_steps": [
+      "DH = DG + GF + FH = 14 + 14 + 56 = 84\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "84",
+   "ask": "PT",
+   "h": 0.357,
+   "labels": {
+    "P": "D",
+    "R": "G",
+    "S": "F",
+    "T": "H",
+    "V": "J",
+    "W": "E"
+   },
+   "n": 5,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 205.1,
+    "scale": 0.995
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.357,
+     -0.934104383888653
+    ],
+    "R": [
+     0.0,
+     -0.934104383888653
+    ],
+    "S": [
+     0.357,
+     -0.934104383888653
+    ],
+    "T": [
+     1.785,
+     -0.934104383888653
+    ],
+    "V": [
+     0.357,
+     -0.1868208767777306
+    ],
+    "W": [
+     0.357,
+     0.934104383888653
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 14,
+   "st": 56,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "76"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3066a1637267d865",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : JH = 1 : 2$ and $FH = 38$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "DG = GF\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DO = OE\\quad(\\text{radii})",
+      "OG \\parallel EF\\ \\text{and}\\ OG = \\tfrac{1}{2}EF\\quad(\\text{midpoint theorem in }\\triangle DEF)",
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DH$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle HGO:\\ FJ \\parallel GO\\quad(\\text{shown in the first part})",
+      "\\frac{GF}{FH} = \\frac{OJ}{JH} = \\frac{1}{2}\\quad(\\text{prop theorem; }FJ \\parallel GO)",
+      "GF = \\frac{38}{2} = 19",
+      "DG = GF = 19\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DH = DG + GF + FH = 19 + 19 + 38 = 76\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3066a1637267d865",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : JH = 1 : 2$ and $FH = 38$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DH$.",
+     "marks": 4,
+     "memo_steps": [
+      "DH = DG + GF + FH = 19 + 19 + 38 = 76\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "76",
+   "ask": "PT",
+   "h": 0.428,
+   "labels": {
+    "P": "D",
+    "R": "G",
+    "S": "F",
+    "T": "H",
+    "V": "J",
+    "W": "E"
+   },
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 178.3,
+    "scale": 0.968
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.428,
+     -0.9037787339830474
+    ],
+    "R": [
+     0.0,
+     -0.9037787339830474
+    ],
+    "S": [
+     0.428,
+     -0.9037787339830474
+    ],
+    "T": [
+     1.284,
+     -0.9037787339830474
+    ],
+    "V": [
+     0.428,
+     -0.30125957799434916
+    ],
+    "W": [
+     0.428,
+     0.9037787339830474
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 19,
+   "st": 38,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "cc3285c4e62fcca0",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : OE = 1 : 6$ and $CE = 10$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "AD = DC\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AO = OB\\quad(\\text{radii})",
+      "OD \\parallel BC\\ \\text{and}\\ OD = \\tfrac{1}{2}BC\\quad(\\text{midpoint theorem in }\\triangle ABC)",
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle EDO:\\ CF \\parallel DO\\quad(\\text{shown in the first part})",
+      "OF : FE = 1 : (6 - 1) = 1 : 5\\quad(OF : OE = 1 : 6)",
+      "\\frac{DC}{CE} = \\frac{OF}{FE} = \\frac{1}{5}\\quad(\\text{prop theorem; }CF \\parallel DO)",
+      "DC = \\frac{10}{5} = 2",
+      "DE = DC + CE = 2 + 10 = 12\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "cc3285c4e62fcca0",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : OE = 1 : 6$ and $CE = 10$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DE$.",
+     "marks": 4,
+     "memo_steps": [
+      "DE = DC + CE = 2 + 10 = 12\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "12",
+   "ask": "RT",
+   "h": 0.364,
+   "labels": {
+    "P": "A",
+    "R": "D",
+    "S": "C",
+    "T": "E",
+    "V": "F",
+    "W": "B"
+   },
+   "n": 6,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 177.8,
+    "scale": 0.974
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.364,
+     -0.931398947819891
+    ],
+    "R": [
+     0.0,
+     -0.931398947819891
+    ],
+    "S": [
+     0.364,
+     -0.931398947819891
+    ],
+    "T": [
+     2.184,
+     -0.931398947819891
+    ],
+    "V": [
+     0.364,
+     -0.15523315796998183
+    ],
+    "W": [
+     0.364,
+     0.931398947819891
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 2,
+   "st": 10,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "90"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "81878cf803b62c86",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : OE = 1 : 5$ and $CE = 72$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "AD = DC\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AO = OB\\quad(\\text{radii})",
+      "OD \\parallel BC\\ \\text{and}\\ OD = \\tfrac{1}{2}BC\\quad(\\text{midpoint theorem in }\\triangle ABC)",
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle EDO:\\ CF \\parallel DO\\quad(\\text{shown in the first part})",
+      "OF : FE = 1 : (5 - 1) = 1 : 4\\quad(OF : OE = 1 : 5)",
+      "\\frac{DC}{CE} = \\frac{OF}{FE} = \\frac{1}{4}\\quad(\\text{prop theorem; }CF \\parallel DO)",
+      "DC = \\frac{72}{4} = 18",
+      "DE = DC + CE = 18 + 72 = 90\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "81878cf803b62c86",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : OE = 1 : 5$ and $CE = 72$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DE$.",
+     "marks": 4,
+     "memo_steps": [
+      "DE = DC + CE = 18 + 72 = 90\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "90",
+   "ask": "RT",
+   "h": 0.399,
+   "labels": {
+    "P": "A",
+    "R": "D",
+    "S": "C",
+    "T": "E",
+    "V": "F",
+    "W": "B"
+   },
+   "n": 5,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 198.2,
+    "scale": 0.944
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.399,
+     -0.916950925622522
+    ],
+    "R": [
+     0.0,
+     -0.916950925622522
+    ],
+    "S": [
+     0.399,
+     -0.916950925622522
+    ],
+    "T": [
+     1.995,
+     -0.916950925622522
+    ],
+    "V": [
+     0.399,
+     -0.1833901851245044
+    ],
+    "W": [
+     0.399,
+     0.916950925622522
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 18,
+   "st": 72,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "45"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "7313c5517d84949b",
+   "instruction": "$O$ is the centre of the circle, and $K$, $L$ and $M$ lie on it with $KL$ a diameter. $N$ is the point on $KM$ with $ON \\perp KM$. $KM$ is produced to $P$, and $ML$ meets $OP$ at $Q$. $OQ : OP = 1 : 5$ and $MP = 36$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ON : LM = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "KN = NM\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "KO = OL\\quad(\\text{radii})",
+      "ON \\parallel LM\\ \\text{and}\\ ON = \\tfrac{1}{2}LM\\quad(\\text{midpoint theorem in }\\triangle KLM)",
+      "ON : LM = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $NP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PNO:\\ MQ \\parallel NO\\quad(\\text{shown in the first part})",
+      "OQ : QP = 1 : (5 - 1) = 1 : 4\\quad(OQ : OP = 1 : 5)",
+      "\\frac{NM}{MP} = \\frac{OQ}{QP} = \\frac{1}{4}\\quad(\\text{prop theorem; }MQ \\parallel NO)",
+      "NM = \\frac{36}{4} = 9",
+      "NP = NM + MP = 9 + 36 = 45\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "7313c5517d84949b",
+   "instruction": "$O$ is the centre of the circle, and $K$, $L$ and $M$ lie on it with $KL$ a diameter. $N$ is the point on $KM$ with $ON \\perp KM$. $KM$ is produced to $P$, and $ML$ meets $OP$ at $Q$. $OQ : OP = 1 : 5$ and $MP = 36$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ON : LM = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "ON : LM = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $NP$.",
+     "marks": 4,
+     "memo_steps": [
+      "NP = NM + MP = 9 + 36 = 45\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "45",
+   "ask": "RT",
+   "h": 0.331,
+   "labels": {
+    "P": "K",
+    "R": "N",
+    "S": "M",
+    "T": "P",
+    "V": "Q",
+    "W": "L"
+   },
+   "n": 5,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 179.0,
+    "scale": 0.954
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.331,
+     -0.9436307540558436
+    ],
+    "R": [
+     0.0,
+     -0.9436307540558436
+    ],
+    "S": [
+     0.331,
+     -0.9436307540558436
+    ],
+    "T": [
+     1.655,
+     -0.9436307540558436
+    ],
+    "V": [
+     0.331,
+     -0.18872615081116872
+    ],
+    "W": [
+     0.331,
+     0.9436307540558436
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 9,
+   "st": 36,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "52b86ae46b18da13",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : OE = 1 : 4$ and $CE = 30$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "AD = DC\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AO = OB\\quad(\\text{radii})",
+      "OD \\parallel BC\\ \\text{and}\\ OD = \\tfrac{1}{2}BC\\quad(\\text{midpoint theorem in }\\triangle ABC)",
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle EDO:\\ CF \\parallel DO\\quad(\\text{shown in the first part})",
+      "OF : FE = 1 : (4 - 1) = 1 : 3\\quad(OF : OE = 1 : 4)",
+      "\\frac{DC}{CE} = \\frac{OF}{FE} = \\frac{1}{3}\\quad(\\text{prop theorem; }CF \\parallel DO)",
+      "DC = \\frac{30}{3} = 10",
+      "AD = DC = 10\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AE = AD + DC + CE = 10 + 10 + 30 = 50\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "52b86ae46b18da13",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : OE = 1 : 4$ and $CE = 30$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "AE = AD + DC + CE = 10 + 10 + 30 = 50\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "50",
+   "ask": "PT",
+   "h": 0.528,
+   "labels": {
+    "P": "A",
+    "R": "D",
+    "S": "C",
+    "T": "E",
+    "V": "F",
+    "W": "B"
+   },
+   "n": 4,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 8.5,
+    "scale": 0.87
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.528,
+     -0.8492443700137199
+    ],
+    "R": [
+     0.0,
+     -0.8492443700137199
+    ],
+    "S": [
+     0.528,
+     -0.8492443700137199
+    ],
+    "T": [
+     2.112,
+     -0.8492443700137199
+    ],
+    "V": [
+     0.528,
+     -0.21231109250342997
+    ],
+    "W": [
+     0.528,
+     0.8492443700137199
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 10,
+   "st": 30,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "60"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2728570167f756f9",
+   "instruction": "$O$ is the centre of the circle, and $K$, $L$ and $M$ lie on it with $KL$ a diameter. $N$ is the point on $KM$ with $ON \\perp KM$. $KM$ is produced to $P$, and $ML$ meets $OP$ at $Q$. $OQ : QP = 1 : 1$ and $MP = 20$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ON : LM = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "KN = NM\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "KO = OL\\quad(\\text{radii})",
+      "ON \\parallel LM\\ \\text{and}\\ ON = \\tfrac{1}{2}LM\\quad(\\text{midpoint theorem in }\\triangle KLM)",
+      "ON : LM = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PNO:\\ MQ \\parallel NO\\quad(\\text{shown in the first part})",
+      "\\frac{NM}{MP} = \\frac{OQ}{QP} = \\frac{1}{1}\\quad(\\text{prop theorem; }MQ \\parallel NO)",
+      "NM = MP = 20",
+      "KN = NM = 20\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "KP = KN + NM + MP = 20 + 20 + 20 = 60\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2728570167f756f9",
+   "instruction": "$O$ is the centre of the circle, and $K$, $L$ and $M$ lie on it with $KL$ a diameter. $N$ is the point on $KM$ with $ON \\perp KM$. $KM$ is produced to $P$, and $ML$ meets $OP$ at $Q$. $OQ : QP = 1 : 1$ and $MP = 20$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ON : LM = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "ON : LM = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KP$.",
+     "marks": 4,
+     "memo_steps": [
+      "KP = KN + NM + MP = 20 + 20 + 20 = 60\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "60",
+   "ask": "PT",
+   "h": 0.436,
+   "labels": {
+    "P": "K",
+    "R": "N",
+    "S": "M",
+    "T": "P",
+    "V": "Q",
+    "W": "L"
+   },
+   "n": 2,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 194.0,
+    "scale": 0.895
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.436,
+     -0.899946665086326
+    ],
+    "R": [
+     0.0,
+     -0.899946665086326
+    ],
+    "S": [
+     0.436,
+     -0.899946665086326
+    ],
+    "T": [
+     0.872,
+     -0.899946665086326
+    ],
+    "V": [
+     0.436,
+     -0.449973332543163
+    ],
+    "W": [
+     0.436,
+     0.899946665086326
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 20,
+   "st": 20,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6a22d2b1763c4bdc",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : OT = 1 : 3$ and $ST = 2$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "PR = RS\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "PO = OW\\quad(\\text{radii})",
+      "OR \\parallel WS\\ \\text{and}\\ OR = \\tfrac{1}{2}WS\\quad(\\text{midpoint theorem in }\\triangle PWS)",
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRO:\\ SV \\parallel RO\\quad(\\text{shown in the first part})",
+      "OV : VT = 1 : (3 - 1) = 1 : 2\\quad(OV : OT = 1 : 3)",
+      "\\frac{RS}{ST} = \\frac{OV}{VT} = \\frac{1}{2}\\quad(\\text{prop theorem; }SV \\parallel RO)",
+      "RS = \\frac{2}{2} = 1",
+      "PR = RS = 1\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "PT = PR + RS + ST = 1 + 1 + 2 = 4\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6a22d2b1763c4bdc",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : OT = 1 : 3$ and $ST = 2$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "PT = PR + RS + ST = 1 + 1 + 2 = 4\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "4",
+   "ask": "PT",
+   "h": 0.379,
+   "labels": {
+    "P": "P",
+    "R": "R",
+    "S": "S",
+    "T": "T",
+    "V": "V",
+    "W": "W"
+   },
+   "n": 3,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": -26.7,
+    "scale": 0.979
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.379,
+     -0.9253966717035457
+    ],
+    "R": [
+     0.0,
+     -0.9253966717035457
+    ],
+    "S": [
+     0.379,
+     -0.9253966717035457
+    ],
+    "T": [
+     1.137,
+     -0.9253966717035457
+    ],
+    "V": [
+     0.379,
+     -0.30846555723451524
+    ],
+    "W": [
+     0.379,
+     0.9253966717035457
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 1,
+   "st": 2,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "64"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "636749c70352fade",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : OH = 1 : 4$ and $FH = 48$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "DG = GF\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DO = OE\\quad(\\text{radii})",
+      "OG \\parallel EF\\ \\text{and}\\ OG = \\tfrac{1}{2}EF\\quad(\\text{midpoint theorem in }\\triangle DEF)",
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $GH$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle HGO:\\ FJ \\parallel GO\\quad(\\text{shown in the first part})",
+      "OJ : JH = 1 : (4 - 1) = 1 : 3\\quad(OJ : OH = 1 : 4)",
+      "\\frac{GF}{FH} = \\frac{OJ}{JH} = \\frac{1}{3}\\quad(\\text{prop theorem; }FJ \\parallel GO)",
+      "GF = \\frac{48}{3} = 16",
+      "GH = GF + FH = 16 + 48 = 64\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "636749c70352fade",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : OH = 1 : 4$ and $FH = 48$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $GH$.",
+     "marks": 4,
+     "memo_steps": [
+      "GH = GF + FH = 16 + 48 = 64\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "64",
+   "ask": "RT",
+   "h": 0.4,
+   "labels": {
+    "P": "D",
+    "R": "G",
+    "S": "F",
+    "T": "H",
+    "V": "J",
+    "W": "E"
+   },
+   "n": 4,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 150.4,
+    "scale": 0.886
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.4,
+     -0.916515138991168
+    ],
+    "R": [
+     0.0,
+     -0.916515138991168
+    ],
+    "S": [
+     0.4,
+     -0.916515138991168
+    ],
+    "T": [
+     1.6,
+     -0.916515138991168
+    ],
+    "V": [
+     0.4,
+     -0.229128784747792
+    ],
+    "W": [
+     0.4,
+     0.916515138991168
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 16,
+   "st": 48,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "84"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "903cf48bff156e73",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : FE = 1 : 5$ and $CE = 70$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "AD = DC\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AO = OB\\quad(\\text{radii})",
+      "OD \\parallel BC\\ \\text{and}\\ OD = \\tfrac{1}{2}BC\\quad(\\text{midpoint theorem in }\\triangle ABC)",
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle EDO:\\ CF \\parallel DO\\quad(\\text{shown in the first part})",
+      "\\frac{DC}{CE} = \\frac{OF}{FE} = \\frac{1}{5}\\quad(\\text{prop theorem; }CF \\parallel DO)",
+      "DC = \\frac{70}{5} = 14",
+      "DE = DC + CE = 14 + 70 = 84\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "903cf48bff156e73",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : FE = 1 : 5$ and $CE = 70$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DE$.",
+     "marks": 4,
+     "memo_steps": [
+      "DE = DC + CE = 14 + 70 = 84\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "84",
+   "ask": "RT",
+   "h": 0.428,
+   "labels": {
+    "P": "A",
+    "R": "D",
+    "S": "C",
+    "T": "E",
+    "V": "F",
+    "W": "B"
+   },
+   "n": 6,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 196.0,
+    "scale": 0.867
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.428,
+     -0.9037787339830474
+    ],
+    "R": [
+     0.0,
+     -0.9037787339830474
+    ],
+    "S": [
+     0.428,
+     -0.9037787339830474
+    ],
+    "T": [
+     2.568,
+     -0.9037787339830474
+    ],
+    "V": [
+     0.428,
+     -0.15062978899717458
+    ],
+    "W": [
+     0.428,
+     0.9037787339830474
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 14,
+   "st": 70,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f1d92530238fb088",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : OH = 1 : 3$ and $FH = 8$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "DG = GF\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DO = OE\\quad(\\text{radii})",
+      "OG \\parallel EF\\ \\text{and}\\ OG = \\tfrac{1}{2}EF\\quad(\\text{midpoint theorem in }\\triangle DEF)",
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $GH$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle HGO:\\ FJ \\parallel GO\\quad(\\text{shown in the first part})",
+      "OJ : JH = 1 : (3 - 1) = 1 : 2\\quad(OJ : OH = 1 : 3)",
+      "\\frac{GF}{FH} = \\frac{OJ}{JH} = \\frac{1}{2}\\quad(\\text{prop theorem; }FJ \\parallel GO)",
+      "GF = \\frac{8}{2} = 4",
+      "GH = GF + FH = 4 + 8 = 12\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f1d92530238fb088",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : OH = 1 : 3$ and $FH = 8$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $GH$.",
+     "marks": 4,
+     "memo_steps": [
+      "GH = GF + FH = 4 + 8 = 12\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "12",
+   "ask": "RT",
+   "h": 0.467,
+   "labels": {
+    "P": "D",
+    "R": "G",
+    "S": "F",
+    "T": "H",
+    "V": "J",
+    "W": "E"
+   },
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 7.7,
+    "scale": 0.922
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.467,
+     -0.8842573154913677
+    ],
+    "R": [
+     0.0,
+     -0.8842573154913677
+    ],
+    "S": [
+     0.467,
+     -0.8842573154913677
+    ],
+    "T": [
+     1.401,
+     -0.8842573154913677
+    ],
+    "V": [
+     0.467,
+     -0.29475243849712257
+    ],
+    "W": [
+     0.467,
+     0.8842573154913677
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 4,
+   "st": 8,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "51"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e89a12c88be3fb6b",
+   "instruction": "$O$ is the centre of the circle, and $K$, $L$ and $M$ lie on it with $KL$ a diameter. $N$ is the point on $KM$ with $ON \\perp KM$. $KM$ is produced to $P$, and $ML$ meets $OP$ at $Q$. $OQ : QP = 1 : 1$ and $MP = 17$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ON : LM = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "KN = NM\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "KO = OL\\quad(\\text{radii})",
+      "ON \\parallel LM\\ \\text{and}\\ ON = \\tfrac{1}{2}LM\\quad(\\text{midpoint theorem in }\\triangle KLM)",
+      "ON : LM = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PNO:\\ MQ \\parallel NO\\quad(\\text{shown in the first part})",
+      "\\frac{NM}{MP} = \\frac{OQ}{QP} = \\frac{1}{1}\\quad(\\text{prop theorem; }MQ \\parallel NO)",
+      "NM = MP = 17",
+      "KN = NM = 17\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "KP = KN + NM + MP = 17 + 17 + 17 = 51\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e89a12c88be3fb6b",
+   "instruction": "$O$ is the centre of the circle, and $K$, $L$ and $M$ lie on it with $KL$ a diameter. $N$ is the point on $KM$ with $ON \\perp KM$. $KM$ is produced to $P$, and $ML$ meets $OP$ at $Q$. $OQ : QP = 1 : 1$ and $MP = 17$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ON : LM = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "ON : LM = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KP$.",
+     "marks": 4,
+     "memo_steps": [
+      "KP = KN + NM + MP = 17 + 17 + 17 = 51\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "51",
+   "ask": "PT",
+   "h": 0.556,
+   "labels": {
+    "P": "K",
+    "R": "N",
+    "S": "M",
+    "T": "P",
+    "V": "Q",
+    "W": "L"
+   },
+   "n": 2,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 209.8,
+    "scale": 0.938
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.556,
+     -0.8311822904754407
+    ],
+    "R": [
+     0.0,
+     -0.8311822904754407
+    ],
+    "S": [
+     0.556,
+     -0.8311822904754407
+    ],
+    "T": [
+     1.112,
+     -0.8311822904754407
+    ],
+    "V": [
+     0.556,
+     -0.41559114523772034
+    ],
+    "W": [
+     0.556,
+     0.8311822904754407
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 17,
+   "st": 17,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "824799b6459b78e5",
+   "instruction": "$O$ is the centre of the circle, and $K$, $L$ and $M$ lie on it with $KL$ a diameter. $N$ is the point on $KM$ with $ON \\perp KM$. $KM$ is produced to $P$, and $ML$ meets $OP$ at $Q$. $OQ : OP = 1 : 2$ and $MP = 3$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ON : LM = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "KN = NM\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "KO = OL\\quad(\\text{radii})",
+      "ON \\parallel LM\\ \\text{and}\\ ON = \\tfrac{1}{2}LM\\quad(\\text{midpoint theorem in }\\triangle KLM)",
+      "ON : LM = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PNO:\\ MQ \\parallel NO\\quad(\\text{shown in the first part})",
+      "OQ : QP = 1 : (2 - 1) = 1 : 1\\quad(OQ : OP = 1 : 2)",
+      "\\frac{NM}{MP} = \\frac{OQ}{QP} = \\frac{1}{1}\\quad(\\text{prop theorem; }MQ \\parallel NO)",
+      "NM = MP = 3",
+      "KN = NM = 3\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "KP = KN + NM + MP = 3 + 3 + 3 = 9\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "824799b6459b78e5",
+   "instruction": "$O$ is the centre of the circle, and $K$, $L$ and $M$ lie on it with $KL$ a diameter. $N$ is the point on $KM$ with $ON \\perp KM$. $KM$ is produced to $P$, and $ML$ meets $OP$ at $Q$. $OQ : OP = 1 : 2$ and $MP = 3$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ON : LM = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "ON : LM = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KP$.",
+     "marks": 4,
+     "memo_steps": [
+      "KP = KN + NM + MP = 3 + 3 + 3 = 9\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "9",
+   "ask": "PT",
+   "h": 0.481,
+   "labels": {
+    "P": "K",
+    "R": "N",
+    "S": "M",
+    "T": "P",
+    "V": "Q",
+    "W": "L"
+   },
+   "n": 2,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": -14.9,
+    "scale": 0.941
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.481,
+     -0.876720594032101
+    ],
+    "R": [
+     0.0,
+     -0.876720594032101
+    ],
+    "S": [
+     0.481,
+     -0.876720594032101
+    ],
+    "T": [
+     0.962,
+     -0.876720594032101
+    ],
+    "V": [
+     0.481,
+     -0.4383602970160505
+    ],
+    "W": [
+     0.481,
+     0.876720594032101
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 3,
+   "st": 3,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "36"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a2e4dde5a45bfbf4",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : OT = 1 : 3$ and $ST = 18$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "PR = RS\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "PO = OW\\quad(\\text{radii})",
+      "OR \\parallel WS\\ \\text{and}\\ OR = \\tfrac{1}{2}WS\\quad(\\text{midpoint theorem in }\\triangle PWS)",
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRO:\\ SV \\parallel RO\\quad(\\text{shown in the first part})",
+      "OV : VT = 1 : (3 - 1) = 1 : 2\\quad(OV : OT = 1 : 3)",
+      "\\frac{RS}{ST} = \\frac{OV}{VT} = \\frac{1}{2}\\quad(\\text{prop theorem; }SV \\parallel RO)",
+      "RS = \\frac{18}{2} = 9",
+      "PR = RS = 9\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "PT = PR + RS + ST = 9 + 9 + 18 = 36\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a2e4dde5a45bfbf4",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : OT = 1 : 3$ and $ST = 18$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "PT = PR + RS + ST = 9 + 9 + 18 = 36\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "36",
+   "ask": "PT",
+   "h": 0.736,
+   "labels": {
+    "P": "P",
+    "R": "R",
+    "S": "S",
+    "T": "T",
+    "V": "V",
+    "W": "W"
+   },
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": -5.3,
+    "scale": 0.865
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.736,
+     -0.6769815359372809
+    ],
+    "R": [
+     0.0,
+     -0.6769815359372809
+    ],
+    "S": [
+     0.736,
+     -0.6769815359372809
+    ],
+    "T": [
+     2.208,
+     -0.6769815359372809
+    ],
+    "V": [
+     0.736,
+     -0.22566051197909365
+    ],
+    "W": [
+     0.736,
+     0.6769815359372809
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 9,
+   "st": 18,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "42"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4e2b3671cc6e5181",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : FE = 1 : 2$ and $CE = 28$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "AD = DC\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AO = OB\\quad(\\text{radii})",
+      "OD \\parallel BC\\ \\text{and}\\ OD = \\tfrac{1}{2}BC\\quad(\\text{midpoint theorem in }\\triangle ABC)",
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle EDO:\\ CF \\parallel DO\\quad(\\text{shown in the first part})",
+      "\\frac{DC}{CE} = \\frac{OF}{FE} = \\frac{1}{2}\\quad(\\text{prop theorem; }CF \\parallel DO)",
+      "DC = \\frac{28}{2} = 14",
+      "DE = DC + CE = 14 + 28 = 42\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4e2b3671cc6e5181",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : FE = 1 : 2$ and $CE = 28$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DE$.",
+     "marks": 4,
+     "memo_steps": [
+      "DE = DC + CE = 14 + 28 = 42\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "42",
+   "ask": "RT",
+   "h": 0.617,
+   "labels": {
+    "P": "A",
+    "R": "D",
+    "S": "C",
+    "T": "E",
+    "V": "F",
+    "W": "B"
+   },
+   "n": 3,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 209.4,
+    "scale": 0.971
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.617,
+     -0.786963150344411
+    ],
+    "R": [
+     0.0,
+     -0.786963150344411
+    ],
+    "S": [
+     0.617,
+     -0.786963150344411
+    ],
+    "T": [
+     1.851,
+     -0.786963150344411
+    ],
+    "V": [
+     0.617,
+     -0.26232105011480367
+    ],
+    "W": [
+     0.617,
+     0.786963150344411
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 14,
+   "st": 28,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "32"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "7cdcaa76cf6f55f6",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : FE = 1 : 2$ and $CE = 16$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "AD = DC\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AO = OB\\quad(\\text{radii})",
+      "OD \\parallel BC\\ \\text{and}\\ OD = \\tfrac{1}{2}BC\\quad(\\text{midpoint theorem in }\\triangle ABC)",
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle EDO:\\ CF \\parallel DO\\quad(\\text{shown in the first part})",
+      "\\frac{DC}{CE} = \\frac{OF}{FE} = \\frac{1}{2}\\quad(\\text{prop theorem; }CF \\parallel DO)",
+      "DC = \\frac{16}{2} = 8",
+      "AD = DC = 8\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AE = AD + DC + CE = 8 + 8 + 16 = 32\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "7cdcaa76cf6f55f6",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : FE = 1 : 2$ and $CE = 16$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "AE = AD + DC + CE = 8 + 8 + 16 = 32\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "32",
+   "ask": "PT",
+   "h": 0.607,
+   "labels": {
+    "P": "A",
+    "R": "D",
+    "S": "C",
+    "T": "E",
+    "V": "F",
+    "W": "B"
+   },
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 192.1,
+    "scale": 0.969
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.607,
+     -0.7947018308774682
+    ],
+    "R": [
+     0.0,
+     -0.7947018308774682
+    ],
+    "S": [
+     0.607,
+     -0.7947018308774682
+    ],
+    "T": [
+     1.821,
+     -0.7947018308774682
+    ],
+    "V": [
+     0.607,
+     -0.2649006102924894
+    ],
+    "W": [
+     0.607,
+     0.7947018308774682
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 8,
+   "st": 16,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "15"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b0ebf8dde3543721",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : JH = 1 : 3$ and $FH = 9$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "DG = GF\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DO = OE\\quad(\\text{radii})",
+      "OG \\parallel EF\\ \\text{and}\\ OG = \\tfrac{1}{2}EF\\quad(\\text{midpoint theorem in }\\triangle DEF)",
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DH$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle HGO:\\ FJ \\parallel GO\\quad(\\text{shown in the first part})",
+      "\\frac{GF}{FH} = \\frac{OJ}{JH} = \\frac{1}{3}\\quad(\\text{prop theorem; }FJ \\parallel GO)",
+      "GF = \\frac{9}{3} = 3",
+      "DG = GF = 3\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DH = DG + GF + FH = 3 + 3 + 9 = 15\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b0ebf8dde3543721",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : JH = 1 : 3$ and $FH = 9$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DH$.",
+     "marks": 4,
+     "memo_steps": [
+      "DH = DG + GF + FH = 3 + 3 + 9 = 15\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "15",
+   "ask": "PT",
+   "h": 0.507,
+   "labels": {
+    "P": "D",
+    "R": "G",
+    "S": "F",
+    "T": "H",
+    "V": "J",
+    "W": "E"
+   },
+   "n": 4,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 1.8,
+    "scale": 0.959
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.507,
+     -0.8619460539964203
+    ],
+    "R": [
+     0.0,
+     -0.8619460539964203
+    ],
+    "S": [
+     0.507,
+     -0.8619460539964203
+    ],
+    "T": [
+     2.028,
+     -0.8619460539964203
+    ],
+    "V": [
+     0.507,
+     -0.21548651349910508
+    ],
+    "W": [
+     0.507,
+     0.8619460539964203
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 3,
+   "st": 9,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "114"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "57746f5f9cd7df8f",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : OE = 1 : 5$ and $CE = 76$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "AD = DC\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AO = OB\\quad(\\text{radii})",
+      "OD \\parallel BC\\ \\text{and}\\ OD = \\tfrac{1}{2}BC\\quad(\\text{midpoint theorem in }\\triangle ABC)",
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle EDO:\\ CF \\parallel DO\\quad(\\text{shown in the first part})",
+      "OF : FE = 1 : (5 - 1) = 1 : 4\\quad(OF : OE = 1 : 5)",
+      "\\frac{DC}{CE} = \\frac{OF}{FE} = \\frac{1}{4}\\quad(\\text{prop theorem; }CF \\parallel DO)",
+      "DC = \\frac{76}{4} = 19",
+      "AD = DC = 19\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AE = AD + DC + CE = 19 + 19 + 76 = 114\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "57746f5f9cd7df8f",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : OE = 1 : 5$ and $CE = 76$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "AE = AD + DC + CE = 19 + 19 + 76 = 114\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "114",
+   "ask": "PT",
+   "h": 0.348,
+   "labels": {
+    "P": "A",
+    "R": "D",
+    "S": "C",
+    "T": "E",
+    "V": "F",
+    "W": "B"
+   },
+   "n": 5,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": -19.8,
+    "scale": 0.956
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.348,
+     -0.9374945333173949
+    ],
+    "R": [
+     0.0,
+     -0.9374945333173949
+    ],
+    "S": [
+     0.348,
+     -0.9374945333173949
+    ],
+    "T": [
+     1.7399999999999998,
+     -0.9374945333173949
+    ],
+    "V": [
+     0.348,
+     -0.18749890666347896
+    ],
+    "W": [
+     0.348,
+     0.9374945333173949
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 19,
+   "st": 76,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "651f1c44d50210f4",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : JH = 1 : 4$ and $FH = 4$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "DG = GF\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DO = OE\\quad(\\text{radii})",
+      "OG \\parallel EF\\ \\text{and}\\ OG = \\tfrac{1}{2}EF\\quad(\\text{midpoint theorem in }\\triangle DEF)",
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DH$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle HGO:\\ FJ \\parallel GO\\quad(\\text{shown in the first part})",
+      "\\frac{GF}{FH} = \\frac{OJ}{JH} = \\frac{1}{4}\\quad(\\text{prop theorem; }FJ \\parallel GO)",
+      "GF = \\frac{4}{4} = 1",
+      "DG = GF = 1\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DH = DG + GF + FH = 1 + 1 + 4 = 6\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "651f1c44d50210f4",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : JH = 1 : 4$ and $FH = 4$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DH$.",
+     "marks": 4,
+     "memo_steps": [
+      "DH = DG + GF + FH = 1 + 1 + 4 = 6\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "6",
+   "ask": "PT",
+   "h": 0.505,
+   "labels": {
+    "P": "D",
+    "R": "G",
+    "S": "F",
+    "T": "H",
+    "V": "J",
+    "W": "E"
+   },
+   "n": 5,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 152.5,
+    "scale": 0.855
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.505,
+     -0.8631193428489481
+    ],
+    "R": [
+     0.0,
+     -0.8631193428489481
+    ],
+    "S": [
+     0.505,
+     -0.8631193428489481
+    ],
+    "T": [
+     2.525,
+     -0.8631193428489481
+    ],
+    "V": [
+     0.505,
+     -0.17262386856978962
+    ],
+    "W": [
+     0.505,
+     0.8631193428489481
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 1,
+   "st": 4,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "45c3a9ce658fd696",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : OE = 1 : 3$ and $CE = 14$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "AD = DC\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AO = OB\\quad(\\text{radii})",
+      "OD \\parallel BC\\ \\text{and}\\ OD = \\tfrac{1}{2}BC\\quad(\\text{midpoint theorem in }\\triangle ABC)",
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle EDO:\\ CF \\parallel DO\\quad(\\text{shown in the first part})",
+      "OF : FE = 1 : (3 - 1) = 1 : 2\\quad(OF : OE = 1 : 3)",
+      "\\frac{DC}{CE} = \\frac{OF}{FE} = \\frac{1}{2}\\quad(\\text{prop theorem; }CF \\parallel DO)",
+      "DC = \\frac{14}{2} = 7",
+      "DE = DC + CE = 7 + 14 = 21\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "45c3a9ce658fd696",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : OE = 1 : 3$ and $CE = 14$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DE$.",
+     "marks": 4,
+     "memo_steps": [
+      "DE = DC + CE = 7 + 14 = 21\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "21",
+   "ask": "RT",
+   "h": 0.6,
+   "labels": {
+    "P": "A",
+    "R": "D",
+    "S": "C",
+    "T": "E",
+    "V": "F",
+    "W": "B"
+   },
+   "n": 3,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 196.6,
+    "scale": 0.856
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.6,
+     -0.8
+    ],
+    "R": [
+     0.0,
+     -0.8
+    ],
+    "S": [
+     0.6,
+     -0.8
+    ],
+    "T": [
+     1.7999999999999998,
+     -0.8
+    ],
+    "V": [
+     0.6,
+     -0.26666666666666666
+    ],
+    "W": [
+     0.6,
+     0.8
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 7,
+   "st": 14,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "45"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6aaf2833e8e6d4d6",
+   "instruction": "$O$ is the centre of the circle, and $K$, $L$ and $M$ lie on it with $KL$ a diameter. $N$ is the point on $KM$ with $ON \\perp KM$. $KM$ is produced to $P$, and $ML$ meets $OP$ at $Q$. $OQ : OP = 1 : 5$ and $MP = 36$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ON : LM = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "KN = NM\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "KO = OL\\quad(\\text{radii})",
+      "ON \\parallel LM\\ \\text{and}\\ ON = \\tfrac{1}{2}LM\\quad(\\text{midpoint theorem in }\\triangle KLM)",
+      "ON : LM = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $NP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PNO:\\ MQ \\parallel NO\\quad(\\text{shown in the first part})",
+      "OQ : QP = 1 : (5 - 1) = 1 : 4\\quad(OQ : OP = 1 : 5)",
+      "\\frac{NM}{MP} = \\frac{OQ}{QP} = \\frac{1}{4}\\quad(\\text{prop theorem; }MQ \\parallel NO)",
+      "NM = \\frac{36}{4} = 9",
+      "NP = NM + MP = 9 + 36 = 45\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6aaf2833e8e6d4d6",
+   "instruction": "$O$ is the centre of the circle, and $K$, $L$ and $M$ lie on it with $KL$ a diameter. $N$ is the point on $KM$ with $ON \\perp KM$. $KM$ is produced to $P$, and $ML$ meets $OP$ at $Q$. $OQ : OP = 1 : 5$ and $MP = 36$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ON : LM = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "ON : LM = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $NP$.",
+     "marks": 4,
+     "memo_steps": [
+      "NP = NM + MP = 9 + 36 = 45\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "45",
+   "ask": "RT",
+   "h": 0.343,
+   "labels": {
+    "P": "K",
+    "R": "N",
+    "S": "M",
+    "T": "P",
+    "V": "Q",
+    "W": "L"
+   },
+   "n": 5,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 199.5,
+    "scale": 0.888
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.343,
+     -0.9393354033570757
+    ],
+    "R": [
+     0.0,
+     -0.9393354033570757
+    ],
+    "S": [
+     0.343,
+     -0.9393354033570757
+    ],
+    "T": [
+     1.715,
+     -0.9393354033570757
+    ],
+    "V": [
+     0.343,
+     -0.18786708067141514
+    ],
+    "W": [
+     0.343,
+     0.9393354033570757
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 9,
+   "st": 36,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "15"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "70d562b5615de796",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : JH = 1 : 1$ and $FH = 5$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "DG = GF\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DO = OE\\quad(\\text{radii})",
+      "OG \\parallel EF\\ \\text{and}\\ OG = \\tfrac{1}{2}EF\\quad(\\text{midpoint theorem in }\\triangle DEF)",
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DH$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle HGO:\\ FJ \\parallel GO\\quad(\\text{shown in the first part})",
+      "\\frac{GF}{FH} = \\frac{OJ}{JH} = \\frac{1}{1}\\quad(\\text{prop theorem; }FJ \\parallel GO)",
+      "GF = FH = 5",
+      "DG = GF = 5\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DH = DG + GF + FH = 5 + 5 + 5 = 15\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "70d562b5615de796",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : JH = 1 : 1$ and $FH = 5$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $DH$.",
+     "marks": 4,
+     "memo_steps": [
+      "DH = DG + GF + FH = 5 + 5 + 5 = 15\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "15",
+   "ask": "PT",
+   "h": 0.413,
+   "labels": {
+    "P": "D",
+    "R": "G",
+    "S": "F",
+    "T": "H",
+    "V": "J",
+    "W": "E"
+   },
+   "n": 2,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": -17.3,
+    "scale": 0.909
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.413,
+     -0.9107310250562457
+    ],
+    "R": [
+     0.0,
+     -0.9107310250562457
+    ],
+    "S": [
+     0.413,
+     -0.9107310250562457
+    ],
+    "T": [
+     0.826,
+     -0.9107310250562457
+    ],
+    "V": [
+     0.413,
+     -0.45536551252812285
+    ],
+    "W": [
+     0.413,
+     0.9107310250562457
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 5,
+   "st": 5,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "18"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ac437f9191b011e0",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : VT = 1 : 5$ and $ST = 15$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "PR = RS\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "PO = OW\\quad(\\text{radii})",
+      "OR \\parallel WS\\ \\text{and}\\ OR = \\tfrac{1}{2}WS\\quad(\\text{midpoint theorem in }\\triangle PWS)",
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRO:\\ SV \\parallel RO\\quad(\\text{shown in the first part})",
+      "\\frac{RS}{ST} = \\frac{OV}{VT} = \\frac{1}{5}\\quad(\\text{prop theorem; }SV \\parallel RO)",
+      "RS = \\frac{15}{5} = 3",
+      "RT = RS + ST = 3 + 15 = 18\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ac437f9191b011e0",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : VT = 1 : 5$ and $ST = 15$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$.",
+     "marks": 4,
+     "memo_steps": [
+      "RT = RS + ST = 3 + 15 = 18\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "18",
+   "ask": "RT",
+   "h": 0.38,
+   "labels": {
+    "P": "P",
+    "R": "R",
+    "S": "S",
+    "T": "T",
+    "V": "V",
+    "W": "W"
+   },
+   "n": 6,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 180.6,
+    "scale": 0.909
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.38,
+     -0.9249864863877743
+    ],
+    "R": [
+     0.0,
+     -0.9249864863877743
+    ],
+    "S": [
+     0.38,
+     -0.9249864863877743
+    ],
+    "T": [
+     2.2800000000000002,
+     -0.9249864863877743
+    ],
+    "V": [
+     0.38,
+     -0.15416441439796238
+    ],
+    "W": [
+     0.38,
+     0.9249864863877743
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 3,
+   "st": 15,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "76"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "bdbf90fd7bdf3c3b",
+   "instruction": "$O$ is the centre of the circle, and $X$, $Y$ and $Z$ lie on it with $XY$ a diameter. $W$ is the point on $XZ$ with $OW \\perp XZ$. $XZ$ is produced to $T$, and $ZY$ meets $OT$ at $V$. $OV : VT = 1 : 2$ and $ZT = 38$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OW : YZ = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "XW = WZ\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "XO = OY\\quad(\\text{radii})",
+      "OW \\parallel YZ\\ \\text{and}\\ OW = \\tfrac{1}{2}YZ\\quad(\\text{midpoint theorem in }\\triangle XYZ)",
+      "OW : YZ = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $XT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TWO:\\ ZV \\parallel WO\\quad(\\text{shown in the first part})",
+      "\\frac{WZ}{ZT} = \\frac{OV}{VT} = \\frac{1}{2}\\quad(\\text{prop theorem; }ZV \\parallel WO)",
+      "WZ = \\frac{38}{2} = 19",
+      "XW = WZ = 19\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "XT = XW + WZ + ZT = 19 + 19 + 38 = 76\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "bdbf90fd7bdf3c3b",
+   "instruction": "$O$ is the centre of the circle, and $X$, $Y$ and $Z$ lie on it with $XY$ a diameter. $W$ is the point on $XZ$ with $OW \\perp XZ$. $XZ$ is produced to $T$, and $ZY$ meets $OT$ at $V$. $OV : VT = 1 : 2$ and $ZT = 38$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OW : YZ = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OW : YZ = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $XT$.",
+     "marks": 4,
+     "memo_steps": [
+      "XT = XW + WZ + ZT = 19 + 19 + 38 = 76\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "76",
+   "ask": "PT",
+   "h": 0.485,
+   "labels": {
+    "P": "X",
+    "R": "W",
+    "S": "Z",
+    "T": "T",
+    "V": "V",
+    "W": "Y"
+   },
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": -26.1,
+    "scale": 0.986
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.485,
+     -0.8745141508289045
+    ],
+    "R": [
+     0.0,
+     -0.8745141508289045
+    ],
+    "S": [
+     0.485,
+     -0.8745141508289045
+    ],
+    "T": [
+     1.455,
+     -0.8745141508289045
+    ],
+    "V": [
+     0.485,
+     -0.29150471694296815
+    ],
+    "W": [
+     0.485,
+     0.8745141508289045
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 19,
+   "st": 38,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "40"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "273c23a614a2fa81",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : FE = 1 : 2$ and $CE = 20$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "AD = DC\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AO = OB\\quad(\\text{radii})",
+      "OD \\parallel BC\\ \\text{and}\\ OD = \\tfrac{1}{2}BC\\quad(\\text{midpoint theorem in }\\triangle ABC)",
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle EDO:\\ CF \\parallel DO\\quad(\\text{shown in the first part})",
+      "\\frac{DC}{CE} = \\frac{OF}{FE} = \\frac{1}{2}\\quad(\\text{prop theorem; }CF \\parallel DO)",
+      "DC = \\frac{20}{2} = 10",
+      "AD = DC = 10\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "AE = AD + DC + CE = 10 + 10 + 20 = 40\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "273c23a614a2fa81",
+   "instruction": "$O$ is the centre of the circle, and $A$, $B$ and $C$ lie on it with $AB$ a diameter. $D$ is the point on $AC$ with $OD \\perp AC$. $AC$ is produced to $E$, and $CB$ meets $OE$ at $F$. $OF : FE = 1 : 2$ and $CE = 20$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OD : BC = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OD : BC = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "AE = AD + DC + CE = 10 + 10 + 20 = 40\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "40",
+   "ask": "PT",
+   "h": 0.661,
+   "labels": {
+    "P": "A",
+    "R": "D",
+    "S": "C",
+    "T": "E",
+    "V": "F",
+    "W": "B"
+   },
+   "n": 3,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": -24.6,
+    "scale": 0.91
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.661,
+     -0.7503859007204225
+    ],
+    "R": [
+     0.0,
+     -0.7503859007204225
+    ],
+    "S": [
+     0.661,
+     -0.7503859007204225
+    ],
+    "T": [
+     1.983,
+     -0.7503859007204225
+    ],
+    "V": [
+     0.661,
+     -0.2501286335734742
+    ],
+    "W": [
+     0.661,
+     0.7503859007204225
+    ]
+   },
+   "ratio_form": "VT",
+   "rs": 10,
+   "st": 20,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "54"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a77795bbb75e9368",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : OH = 1 : 6$ and $FH = 45$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "DG = GF\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "DO = OE\\quad(\\text{radii})",
+      "OG \\parallel EF\\ \\text{and}\\ OG = \\tfrac{1}{2}EF\\quad(\\text{midpoint theorem in }\\triangle DEF)",
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $GH$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle HGO:\\ FJ \\parallel GO\\quad(\\text{shown in the first part})",
+      "OJ : JH = 1 : (6 - 1) = 1 : 5\\quad(OJ : OH = 1 : 6)",
+      "\\frac{GF}{FH} = \\frac{OJ}{JH} = \\frac{1}{5}\\quad(\\text{prop theorem; }FJ \\parallel GO)",
+      "GF = \\frac{45}{5} = 9",
+      "GH = GF + FH = 9 + 45 = 54\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a77795bbb75e9368",
+   "instruction": "$O$ is the centre of the circle, and $D$, $E$ and $F$ lie on it with $DE$ a diameter. $G$ is the point on $DF$ with $OG \\perp DF$. $DF$ is produced to $H$, and $FE$ meets $OH$ at $J$. $OJ : OH = 1 : 6$ and $FH = 45$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OG : EF = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OG : EF = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $GH$.",
+     "marks": 4,
+     "memo_steps": [
+      "GH = GF + FH = 9 + 45 = 54\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "54",
+   "ask": "RT",
+   "h": 0.406,
+   "labels": {
+    "P": "D",
+    "R": "G",
+    "S": "F",
+    "T": "H",
+    "V": "J",
+    "W": "E"
+   },
+   "n": 6,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 16.6,
+    "scale": 0.947
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.406,
+     -0.9138730765264945
+    ],
+    "R": [
+     0.0,
+     -0.9138730765264945
+    ],
+    "S": [
+     0.406,
+     -0.9138730765264945
+    ],
+    "T": [
+     2.436,
+     -0.9138730765264945
+    ],
+    "V": [
+     0.406,
+     -0.1523121794210824
+    ],
+    "W": [
+     0.406,
+     0.9138730765264945
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 9,
+   "st": 45,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "18"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "84e1de147caa27ee",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : OT = 1 : 6$ and $ST = 15$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "PR = RS\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "PO = OW\\quad(\\text{radii})",
+      "OR \\parallel WS\\ \\text{and}\\ OR = \\tfrac{1}{2}WS\\quad(\\text{midpoint theorem in }\\triangle PWS)",
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRO:\\ SV \\parallel RO\\quad(\\text{shown in the first part})",
+      "OV : VT = 1 : (6 - 1) = 1 : 5\\quad(OV : OT = 1 : 6)",
+      "\\frac{RS}{ST} = \\frac{OV}{VT} = \\frac{1}{5}\\quad(\\text{prop theorem; }SV \\parallel RO)",
+      "RS = \\frac{15}{5} = 3",
+      "RT = RS + ST = 3 + 15 = 18\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "84e1de147caa27ee",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : OT = 1 : 6$ and $ST = 15$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$.",
+     "marks": 4,
+     "memo_steps": [
+      "RT = RS + ST = 3 + 15 = 18\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "18",
+   "ask": "RT",
+   "h": 0.402,
+   "labels": {
+    "P": "P",
+    "R": "R",
+    "S": "S",
+    "T": "T",
+    "V": "V",
+    "W": "W"
+   },
+   "n": 6,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 158.7,
+    "scale": 0.995
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.402,
+     -0.9156396671180208
+    ],
+    "R": [
+     0.0,
+     -0.9156396671180208
+    ],
+    "S": [
+     0.402,
+     -0.9156396671180208
+    ],
+    "T": [
+     2.412,
+     -0.9156396671180208
+    ],
+    "V": [
+     0.402,
+     -0.1526066111863368
+    ],
+    "W": [
+     0.402,
+     0.9156396671180208
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 3,
+   "st": 15,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "20"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "19aad2b241aff430",
+   "instruction": "$O$ is the centre of the circle, and $X$, $Y$ and $Z$ lie on it with $XY$ a diameter. $W$ is the point on $XZ$ with $OW \\perp XZ$. $XZ$ is produced to $T$, and $ZY$ meets $OT$ at $V$. $OV : OT = 1 : 4$ and $ZT = 15$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OW : YZ = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "XW = WZ\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "XO = OY\\quad(\\text{radii})",
+      "OW \\parallel YZ\\ \\text{and}\\ OW = \\tfrac{1}{2}YZ\\quad(\\text{midpoint theorem in }\\triangle XYZ)",
+      "OW : YZ = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $WT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TWO:\\ ZV \\parallel WO\\quad(\\text{shown in the first part})",
+      "OV : VT = 1 : (4 - 1) = 1 : 3\\quad(OV : OT = 1 : 4)",
+      "\\frac{WZ}{ZT} = \\frac{OV}{VT} = \\frac{1}{3}\\quad(\\text{prop theorem; }ZV \\parallel WO)",
+      "WZ = \\frac{15}{3} = 5",
+      "WT = WZ + ZT = 5 + 15 = 20\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "19aad2b241aff430",
+   "instruction": "$O$ is the centre of the circle, and $X$, $Y$ and $Z$ lie on it with $XY$ a diameter. $W$ is the point on $XZ$ with $OW \\perp XZ$. $XZ$ is produced to $T$, and $ZY$ meets $OT$ at $V$. $OV : OT = 1 : 4$ and $ZT = 15$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OW : YZ = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OW : YZ = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $WT$.",
+     "marks": 4,
+     "memo_steps": [
+      "WT = WZ + ZT = 5 + 15 = 20\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "20",
+   "ask": "RT",
+   "h": 0.528,
+   "labels": {
+    "P": "X",
+    "R": "W",
+    "S": "Z",
+    "T": "T",
+    "V": "V",
+    "W": "Y"
+   },
+   "n": 4,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": -24.4,
+    "scale": 0.986
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.528,
+     -0.8492443700137199
+    ],
+    "R": [
+     0.0,
+     -0.8492443700137199
+    ],
+    "S": [
+     0.528,
+     -0.8492443700137199
+    ],
+    "T": [
+     2.112,
+     -0.8492443700137199
+    ],
+    "V": [
+     0.528,
+     -0.21231109250342997
+    ],
+    "W": [
+     0.528,
+     0.8492443700137199
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 5,
+   "st": 15,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "36"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1f034c9e9e97469e",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : OT = 1 : 3$ and $ST = 24$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "PR = RS\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "PO = OW\\quad(\\text{radii})",
+      "OR \\parallel WS\\ \\text{and}\\ OR = \\tfrac{1}{2}WS\\quad(\\text{midpoint theorem in }\\triangle PWS)",
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRO:\\ SV \\parallel RO\\quad(\\text{shown in the first part})",
+      "OV : VT = 1 : (3 - 1) = 1 : 2\\quad(OV : OT = 1 : 3)",
+      "\\frac{RS}{ST} = \\frac{OV}{VT} = \\frac{1}{2}\\quad(\\text{prop theorem; }SV \\parallel RO)",
+      "RS = \\frac{24}{2} = 12",
+      "RT = RS + ST = 12 + 24 = 36\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1f034c9e9e97469e",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : OT = 1 : 3$ and $ST = 24$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$.",
+     "marks": 4,
+     "memo_steps": [
+      "RT = RS + ST = 12 + 24 = 36\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "36",
+   "ask": "RT",
+   "h": 0.363,
+   "labels": {
+    "P": "P",
+    "R": "R",
+    "S": "S",
+    "T": "T",
+    "V": "V",
+    "W": "W"
+   },
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": -21.8,
+    "scale": 0.91
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.363,
+     -0.9317891392369843
+    ],
+    "R": [
+     0.0,
+     -0.9317891392369843
+    ],
+    "S": [
+     0.363,
+     -0.9317891392369843
+    ],
+    "T": [
+     1.089,
+     -0.9317891392369843
+    ],
+    "V": [
+     0.363,
+     -0.3105963797456614
+    ],
+    "W": [
+     0.363,
+     0.9317891392369843
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 12,
+   "st": 24,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "27710a90d52c33b4",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : OT = 1 : 5$ and $ST = 80$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "PR = RS\\quad(\\text{line from centre} \\perp \\text{chord})",
+      "PO = OW\\quad(\\text{radii})",
+      "OR \\parallel WS\\ \\text{and}\\ OR = \\tfrac{1}{2}WS\\quad(\\text{midpoint theorem in }\\triangle PWS)",
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRO:\\ SV \\parallel RO\\quad(\\text{shown in the first part})",
+      "OV : VT = 1 : (5 - 1) = 1 : 4\\quad(OV : OT = 1 : 5)",
+      "\\frac{RS}{ST} = \\frac{OV}{VT} = \\frac{1}{4}\\quad(\\text{prop theorem; }SV \\parallel RO)",
+      "RS = \\frac{80}{4} = 20",
+      "RT = RS + ST = 20 + 80 = 100\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "27710a90d52c33b4",
+   "instruction": "$O$ is the centre of the circle, and $P$, $W$ and $S$ lie on it with $PW$ a diameter. $R$ is the point on $PS$ with $OR \\perp PS$. $PS$ is produced to $T$, and $SW$ meets $OT$ at $V$. $OV : OT = 1 : 5$ and $ST = 80$ units.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $OR : WS = 1 : 2$, giving reasons.",
+     "marks": 5,
+     "memo_steps": [
+      "OR : WS = 1 : 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$.",
+     "marks": 4,
+     "memo_steps": [
+      "RT = RS + ST = 20 + 80 = 100\\text{ units}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_length": "100",
+   "ask": "RT",
+   "h": 0.359,
+   "labels": {
+    "P": "P",
+    "R": "R",
+    "S": "S",
+    "T": "T",
+    "V": "V",
+    "W": "W"
+   },
+   "n": 5,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 170.3,
+    "scale": 0.985
+   },
+   "pts": {
+    "O": [
+     0.0,
+     0.0
+    ],
+    "P": [
+     -0.359,
+     -0.9333375595142414
+    ],
+    "R": [
+     0.0,
+     -0.9333375595142414
+    ],
+    "S": [
+     0.359,
+     -0.9333375595142414
+    ],
+    "T": [
+     1.795,
+     -0.9333375595142414
+    ],
+    "V": [
+     0.359,
+     -0.18666751190284828
+    ],
+    "W": [
+     0.359,
+     0.9333375595142414
+    ]
+   },
+   "ratio_form": "OT",
+   "rs": 20,
+   "st": 80,
+   "variant": "dcp"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ }
+}

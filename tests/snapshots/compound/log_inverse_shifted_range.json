@@ -1,0 +1,6092 @@
+{
+ "0": {
+  "canonicals": [
+   "-1",
+   "(1, 0)",
+   "(1/4)**x",
+   "0",
+   "Interval.open(0, 1)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{4}} x",
+   "graph_svg": "fb02a871df11f546",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{4}} x$ is drawn below. A is the $x$-intercept of $f$, and $(4;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{4}} 4",
+      "\\left(\\frac{1}{4}\\right)^{t} = 4 = 4^{1} = \\left(\\frac{1}{4}\\right)^{-1}",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{4}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{4}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{4}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{4}} y",
+      "y = \\left(\\frac{1}{4}\\right)^{x} \\quad (= 4^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{4} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{4}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (-1;\\ 4)"
+     ],
+     "memo_svg": "bf0cfc94fd7d510d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 4$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{4}\\right)^{x - 4}",
+      "h(4) = \\left(\\frac{1}{4}\\right)^{0} = 1:\\ (4;\\ 1) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 4:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{4}} x",
+   "graph_svg": "fb02a871df11f546",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{4}} x$ is drawn below. A is the $x$-intercept of $f$, and $(4;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{4}\\right)^{x} \\quad (= 4^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (-1;\\ 4)"
+     ],
+     "memo_svg": "bf0cfc94fd7d510d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 4$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 4:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 4,
+   "asymptote": 0,
+   "d": 4,
+   "inverse": "(1/4)**x",
+   "j": 0,
+   "k": 1,
+   "n": 4,
+   "shifted_range": "Interval.open(0, 1)",
+   "t": -1,
+   "top": 1,
+   "x_from": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "-3",
+   "(1, 0)",
+   "(1/2)**x",
+   "0",
+   "Interval.open(0, 1)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "281a6eae22e7c3d1",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(8;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{2}} 8",
+      "\\left(\\frac{1}{2}\\right)^{t} = 8 = 2^{3} = \\left(\\frac{1}{2}\\right)^{-3}",
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{2}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{2}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{2}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{2}} y",
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{2} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{2}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 5 units to the right. Determine the $y$-values of $h$ where $x > 5$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{2}\\right)^{x - 5}",
+      "h(5) = \\left(\\frac{1}{2}\\right)^{0} = 1:\\ (5;\\ 1) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 5:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "281a6eae22e7c3d1",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(8;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 5 units to the right. Determine the $y$-values of $h$ where $x > 5$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 5:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 8,
+   "asymptote": 0,
+   "d": 5,
+   "inverse": "(1/2)**x",
+   "j": 0,
+   "k": 3,
+   "n": 2,
+   "shifted_range": "Interval.open(0, 1)",
+   "t": -3,
+   "top": 1,
+   "x_from": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/5)**x",
+   "0",
+   "Interval.open(0, 5)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{5}} x",
+   "graph_svg": "c15dd379d5941cfc",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{5}} x$ is drawn below. A is the $x$-intercept of $f$, and $(25;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{5}} 25",
+      "\\left(\\frac{1}{5}\\right)^{t} = 25 = 5^{2} = \\left(\\frac{1}{5}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{5}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{5}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{5}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{5}} y",
+      "y = \\left(\\frac{1}{5}\\right)^{x} \\quad (= 5^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{5} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{5}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (-1;\\ 5)"
+     ],
+     "memo_svg": "26a4d2f63c2ba75c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{5}\\right)^{x - 1}",
+      "h(0) = \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (0;\\ 5) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 0:\\quad 0 < y < 5"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{5}} x",
+   "graph_svg": "c15dd379d5941cfc",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{5}} x$ is drawn below. A is the $x$-intercept of $f$, and $(25;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{5}\\right)^{x} \\quad (= 5^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (-1;\\ 5)"
+     ],
+     "memo_svg": "26a4d2f63c2ba75c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 0:\\quad 0 < y < 5"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 25,
+   "asymptote": 0,
+   "d": 1,
+   "inverse": "(1/5)**x",
+   "j": 1,
+   "k": 2,
+   "n": 5,
+   "shifted_range": "Interval.open(0, 5)",
+   "t": -2,
+   "top": 5,
+   "x_from": 0
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/4)**x",
+   "0",
+   "Interval.open(0, 4)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{4}} x",
+   "graph_svg": "5553a81f71a659a2",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{4}} x$ is drawn below. A is the $x$-intercept of $f$, and $(16;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{4}} 16",
+      "\\left(\\frac{1}{4}\\right)^{t} = 16 = 4^{2} = \\left(\\frac{1}{4}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{4}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{4}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{4}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{4}} y",
+      "y = \\left(\\frac{1}{4}\\right)^{x} \\quad (= 4^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{4} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{4}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (-1;\\ 4)"
+     ],
+     "memo_svg": "bf0cfc94fd7d510d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 5 units to the right. Determine the $y$-values of $h$ where $x > 4$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{4}\\right)^{x - 5}",
+      "h(4) = \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (4;\\ 4) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 4:\\quad 0 < y < 4"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{4}} x",
+   "graph_svg": "5553a81f71a659a2",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{4}} x$ is drawn below. A is the $x$-intercept of $f$, and $(16;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{4}\\right)^{x} \\quad (= 4^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (-1;\\ 4)"
+     ],
+     "memo_svg": "bf0cfc94fd7d510d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 5 units to the right. Determine the $y$-values of $h$ where $x > 4$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 4:\\quad 0 < y < 4"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 16,
+   "asymptote": 0,
+   "d": 5,
+   "inverse": "(1/4)**x",
+   "j": 1,
+   "k": 2,
+   "n": 4,
+   "shifted_range": "Interval.open(0, 4)",
+   "t": -2,
+   "top": 4,
+   "x_from": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/4)**x",
+   "0",
+   "Interval.open(0, 16)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{4}} x",
+   "graph_svg": "5553a81f71a659a2",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{4}} x$ is drawn below. A is the $x$-intercept of $f$, and $(16;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{4}} 16",
+      "\\left(\\frac{1}{4}\\right)^{t} = 16 = 4^{2} = \\left(\\frac{1}{4}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{4}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{4}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{4}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{4}} y",
+      "y = \\left(\\frac{1}{4}\\right)^{x} \\quad (= 4^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{4} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{4}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (-1;\\ 4)"
+     ],
+     "memo_svg": "bf0cfc94fd7d510d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 3 units to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{4}\\right)^{x - 3}",
+      "h(1) = \\left(\\frac{1}{4}\\right)^{-2} = 16:\\ (1;\\ 16) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 16"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{4}} x",
+   "graph_svg": "5553a81f71a659a2",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{4}} x$ is drawn below. A is the $x$-intercept of $f$, and $(16;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{4}\\right)^{x} \\quad (= 4^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (-1;\\ 4)"
+     ],
+     "memo_svg": "bf0cfc94fd7d510d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 3 units to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 16"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 16,
+   "asymptote": 0,
+   "d": 3,
+   "inverse": "(1/4)**x",
+   "j": 2,
+   "k": 2,
+   "n": 4,
+   "shifted_range": "Interval.open(0, 16)",
+   "t": -2,
+   "top": 16,
+   "x_from": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/3)**x",
+   "0",
+   "Interval.open(0, 9)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "ff159655c3136364",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(9;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{3}} 9",
+      "\\left(\\frac{1}{3}\\right)^{t} = 9 = 3^{2} = \\left(\\frac{1}{3}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{3}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{3}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{3}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{3}} y",
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{3} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{3}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 3 units to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{3}\\right)^{x - 3}",
+      "h(1) = \\left(\\frac{1}{3}\\right)^{-2} = 9:\\ (1;\\ 9) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 9"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "ff159655c3136364",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(9;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 3 units to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 9"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 9,
+   "asymptote": 0,
+   "d": 3,
+   "inverse": "(1/3)**x",
+   "j": 2,
+   "k": 2,
+   "n": 3,
+   "shifted_range": "Interval.open(0, 9)",
+   "t": -2,
+   "top": 9,
+   "x_from": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/2)**x",
+   "0",
+   "Interval.open(0, 4)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "785e797740780dad",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(4;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{2}} 4",
+      "\\left(\\frac{1}{2}\\right)^{t} = 4 = 2^{2} = \\left(\\frac{1}{2}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{2}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{2}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{2}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{2}} y",
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{2} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{2}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 5 units to the right. Determine the $y$-values of $h$ where $x > 3$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{2}\\right)^{x - 5}",
+      "h(3) = \\left(\\frac{1}{2}\\right)^{-2} = 4:\\ (3;\\ 4) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 3:\\quad 0 < y < 4"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "785e797740780dad",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(4;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 5 units to the right. Determine the $y$-values of $h$ where $x > 3$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 3:\\quad 0 < y < 4"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 4,
+   "asymptote": 0,
+   "d": 5,
+   "inverse": "(1/2)**x",
+   "j": 2,
+   "k": 2,
+   "n": 2,
+   "shifted_range": "Interval.open(0, 4)",
+   "t": -2,
+   "top": 4,
+   "x_from": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-1",
+   "(1, 0)",
+   "(1/3)**x",
+   "0",
+   "Interval.open(0, 9)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "7b2765a97e910631",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(3;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{3}} 3",
+      "\\left(\\frac{1}{3}\\right)^{t} = 3 = 3^{1} = \\left(\\frac{1}{3}\\right)^{-1}",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{3}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{3}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{3}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{3}} y",
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{3} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{3}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{3}\\right)^{x - 1}",
+      "h(-1) = \\left(\\frac{1}{3}\\right)^{-2} = 9:\\ (-1;\\ 9) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > -1:\\quad 0 < y < 9"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "7b2765a97e910631",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(3;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > -1:\\quad 0 < y < 9"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 3,
+   "asymptote": 0,
+   "d": 1,
+   "inverse": "(1/3)**x",
+   "j": 2,
+   "k": 1,
+   "n": 3,
+   "shifted_range": "Interval.open(0, 9)",
+   "t": -1,
+   "top": 9,
+   "x_from": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "-3",
+   "(1, 0)",
+   "(1/3)**x",
+   "0",
+   "Interval.open(0, 3)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "57edc55fdf3cac86",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(27;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{3}} 27",
+      "\\left(\\frac{1}{3}\\right)^{t} = 27 = 3^{3} = \\left(\\frac{1}{3}\\right)^{-3}",
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{3}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{3}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{3}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{3}} y",
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{3} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{3}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 3$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{3}\\right)^{x - 4}",
+      "h(3) = \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (3;\\ 3) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 3:\\quad 0 < y < 3"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "57edc55fdf3cac86",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(27;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 3$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 3:\\quad 0 < y < 3"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 27,
+   "asymptote": 0,
+   "d": 4,
+   "inverse": "(1/3)**x",
+   "j": 1,
+   "k": 3,
+   "n": 3,
+   "shifted_range": "Interval.open(0, 3)",
+   "t": -3,
+   "top": 3,
+   "x_from": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "-1",
+   "(1, 0)",
+   "(1/5)**x",
+   "0",
+   "Interval.open(0, 5)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{5}} x",
+   "graph_svg": "0384e470b4d92115",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{5}} x$ is drawn below. A is the $x$-intercept of $f$, and $(5;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{5}} 5",
+      "\\left(\\frac{1}{5}\\right)^{t} = 5 = 5^{1} = \\left(\\frac{1}{5}\\right)^{-1}",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{5}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{5}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{5}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{5}} y",
+      "y = \\left(\\frac{1}{5}\\right)^{x} \\quad (= 5^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{5} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{5}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (-1;\\ 5)"
+     ],
+     "memo_svg": "26a4d2f63c2ba75c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 3$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{5}\\right)^{x - 4}",
+      "h(3) = \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (3;\\ 5) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 3:\\quad 0 < y < 5"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{5}} x",
+   "graph_svg": "0384e470b4d92115",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{5}} x$ is drawn below. A is the $x$-intercept of $f$, and $(5;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{5}\\right)^{x} \\quad (= 5^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (-1;\\ 5)"
+     ],
+     "memo_svg": "26a4d2f63c2ba75c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 3$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 3:\\quad 0 < y < 5"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 5,
+   "asymptote": 0,
+   "d": 4,
+   "inverse": "(1/5)**x",
+   "j": 1,
+   "k": 1,
+   "n": 5,
+   "shifted_range": "Interval.open(0, 5)",
+   "t": -1,
+   "top": 5,
+   "x_from": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-3",
+   "(1, 0)",
+   "(1/2)**x",
+   "0",
+   "Interval.open(0, 4)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "281a6eae22e7c3d1",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(8;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{2}} 8",
+      "\\left(\\frac{1}{2}\\right)^{t} = 8 = 2^{3} = \\left(\\frac{1}{2}\\right)^{-3}",
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{2}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{2}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{2}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{2}} y",
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{2} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{2}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{2}\\right)^{x - 1}",
+      "h(-1) = \\left(\\frac{1}{2}\\right)^{-2} = 4:\\ (-1;\\ 4) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > -1:\\quad 0 < y < 4"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "281a6eae22e7c3d1",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(8;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > -1:\\quad 0 < y < 4"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 8,
+   "asymptote": 0,
+   "d": 1,
+   "inverse": "(1/2)**x",
+   "j": 2,
+   "k": 3,
+   "n": 2,
+   "shifted_range": "Interval.open(0, 4)",
+   "t": -3,
+   "top": 4,
+   "x_from": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "-1",
+   "(1, 0)",
+   "(1/6)**x",
+   "0",
+   "Interval.open(0, 36)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{6}} x",
+   "graph_svg": "f46d05e36297bd2d",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{6}} x$ is drawn below. A is the $x$-intercept of $f$, and $(6;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{6}} 6",
+      "\\left(\\frac{1}{6}\\right)^{t} = 6 = 6^{1} = \\left(\\frac{1}{6}\\right)^{-1}",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{6}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{6}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{6}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{6}} y",
+      "y = \\left(\\frac{1}{6}\\right)^{x} \\quad (= 6^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{6} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{6}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{6}\\right)^{-1} = 6:\\ (-1;\\ 6)"
+     ],
+     "memo_svg": "5908134506188f89",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{6}\\right)^{x - 1}",
+      "h(-1) = \\left(\\frac{1}{6}\\right)^{-2} = 36:\\ (-1;\\ 36) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > -1:\\quad 0 < y < 36"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{6}} x",
+   "graph_svg": "f46d05e36297bd2d",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{6}} x$ is drawn below. A is the $x$-intercept of $f$, and $(6;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{6}\\right)^{x} \\quad (= 6^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{6}\\right)^{-1} = 6:\\ (-1;\\ 6)"
+     ],
+     "memo_svg": "5908134506188f89",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > -1:\\quad 0 < y < 36"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 6,
+   "asymptote": 0,
+   "d": 1,
+   "inverse": "(1/6)**x",
+   "j": 2,
+   "k": 1,
+   "n": 6,
+   "shifted_range": "Interval.open(0, 36)",
+   "t": -1,
+   "top": 36,
+   "x_from": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-1",
+   "(1, 0)",
+   "(1/2)**x",
+   "0",
+   "Interval.open(0, 1)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "cedcaa5aa3e58fa2",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(2;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{2}} 2",
+      "\\left(\\frac{1}{2}\\right)^{t} = 2 = 2^{1} = \\left(\\frac{1}{2}\\right)^{-1}",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{2}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{2}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{2}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{2}} y",
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{2} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{2}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{2}\\right)^{x - 1}",
+      "h(1) = \\left(\\frac{1}{2}\\right)^{0} = 1:\\ (1;\\ 1) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "cedcaa5aa3e58fa2",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(2;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 2,
+   "asymptote": 0,
+   "d": 1,
+   "inverse": "(1/2)**x",
+   "j": 0,
+   "k": 1,
+   "n": 2,
+   "shifted_range": "Interval.open(0, 1)",
+   "t": -1,
+   "top": 1,
+   "x_from": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/6)**x",
+   "0",
+   "Interval.open(0, 1)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{6}} x",
+   "graph_svg": "c28fb35f4a5f218d",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{6}} x$ is drawn below. A is the $x$-intercept of $f$, and $(36;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{6}} 36",
+      "\\left(\\frac{1}{6}\\right)^{t} = 36 = 6^{2} = \\left(\\frac{1}{6}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{6}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{6}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{6}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{6}} y",
+      "y = \\left(\\frac{1}{6}\\right)^{x} \\quad (= 6^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{6} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{6}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{6}\\right)^{-1} = 6:\\ (-1;\\ 6)"
+     ],
+     "memo_svg": "5908134506188f89",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 6 units to the right. Determine the $y$-values of $h$ where $x > 6$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{6}\\right)^{x - 6}",
+      "h(6) = \\left(\\frac{1}{6}\\right)^{0} = 1:\\ (6;\\ 1) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 6:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{6}} x",
+   "graph_svg": "c28fb35f4a5f218d",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{6}} x$ is drawn below. A is the $x$-intercept of $f$, and $(36;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{6}\\right)^{x} \\quad (= 6^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{6}\\right)^{-1} = 6:\\ (-1;\\ 6)"
+     ],
+     "memo_svg": "5908134506188f89",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 6 units to the right. Determine the $y$-values of $h$ where $x > 6$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 6:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 36,
+   "asymptote": 0,
+   "d": 6,
+   "inverse": "(1/6)**x",
+   "j": 0,
+   "k": 2,
+   "n": 6,
+   "shifted_range": "Interval.open(0, 1)",
+   "t": -2,
+   "top": 1,
+   "x_from": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "-3",
+   "(1, 0)",
+   "(1/2)**x",
+   "0",
+   "Interval.open(0, 4)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "281a6eae22e7c3d1",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(8;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{2}} 8",
+      "\\left(\\frac{1}{2}\\right)^{t} = 8 = 2^{3} = \\left(\\frac{1}{2}\\right)^{-3}",
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{2}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{2}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{2}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{2}} y",
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{2} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{2}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{2}\\right)^{x - 4}",
+      "h(2) = \\left(\\frac{1}{2}\\right)^{-2} = 4:\\ (2;\\ 4) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 2:\\quad 0 < y < 4"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "281a6eae22e7c3d1",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(8;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 2:\\quad 0 < y < 4"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 8,
+   "asymptote": 0,
+   "d": 4,
+   "inverse": "(1/2)**x",
+   "j": 2,
+   "k": 3,
+   "n": 2,
+   "shifted_range": "Interval.open(0, 4)",
+   "t": -3,
+   "top": 4,
+   "x_from": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "-3",
+   "(1, 0)",
+   "(1/2)**x",
+   "0",
+   "Interval.open(0, 1)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "281a6eae22e7c3d1",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(8;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{2}} 8",
+      "\\left(\\frac{1}{2}\\right)^{t} = 8 = 2^{3} = \\left(\\frac{1}{2}\\right)^{-3}",
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{2}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{2}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{2}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{2}} y",
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{2} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{2}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 2 units to the right. Determine the $y$-values of $h$ where $x > 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{2}\\right)^{x - 2}",
+      "h(2) = \\left(\\frac{1}{2}\\right)^{0} = 1:\\ (2;\\ 1) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 2:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "281a6eae22e7c3d1",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(8;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 2 units to the right. Determine the $y$-values of $h$ where $x > 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 2:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 8,
+   "asymptote": 0,
+   "d": 2,
+   "inverse": "(1/2)**x",
+   "j": 0,
+   "k": 3,
+   "n": 2,
+   "shifted_range": "Interval.open(0, 1)",
+   "t": -3,
+   "top": 1,
+   "x_from": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/3)**x",
+   "0",
+   "Interval.open(0, 1)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "ff159655c3136364",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(9;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{3}} 9",
+      "\\left(\\frac{1}{3}\\right)^{t} = 9 = 3^{2} = \\left(\\frac{1}{3}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{3}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{3}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{3}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{3}} y",
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{3} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{3}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{3}\\right)^{x - 1}",
+      "h(1) = \\left(\\frac{1}{3}\\right)^{0} = 1:\\ (1;\\ 1) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "ff159655c3136364",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(9;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 9,
+   "asymptote": 0,
+   "d": 1,
+   "inverse": "(1/3)**x",
+   "j": 0,
+   "k": 2,
+   "n": 3,
+   "shifted_range": "Interval.open(0, 1)",
+   "t": -2,
+   "top": 1,
+   "x_from": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/6)**x",
+   "0",
+   "Interval.open(0, 36)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{6}} x",
+   "graph_svg": "c28fb35f4a5f218d",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{6}} x$ is drawn below. A is the $x$-intercept of $f$, and $(36;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{6}} 36",
+      "\\left(\\frac{1}{6}\\right)^{t} = 36 = 6^{2} = \\left(\\frac{1}{6}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{6}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{6}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{6}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{6}} y",
+      "y = \\left(\\frac{1}{6}\\right)^{x} \\quad (= 6^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{6} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{6}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{6}\\right)^{-1} = 6:\\ (-1;\\ 6)"
+     ],
+     "memo_svg": "5908134506188f89",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{6}\\right)^{x - 4}",
+      "h(2) = \\left(\\frac{1}{6}\\right)^{-2} = 36:\\ (2;\\ 36) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 2:\\quad 0 < y < 36"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{6}} x",
+   "graph_svg": "c28fb35f4a5f218d",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{6}} x$ is drawn below. A is the $x$-intercept of $f$, and $(36;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{6}\\right)^{x} \\quad (= 6^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{6}\\right)^{-1} = 6:\\ (-1;\\ 6)"
+     ],
+     "memo_svg": "5908134506188f89",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 2:\\quad 0 < y < 36"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 36,
+   "asymptote": 0,
+   "d": 4,
+   "inverse": "(1/6)**x",
+   "j": 2,
+   "k": 2,
+   "n": 6,
+   "shifted_range": "Interval.open(0, 36)",
+   "t": -2,
+   "top": 36,
+   "x_from": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "-1",
+   "(1, 0)",
+   "(1/4)**x",
+   "0",
+   "Interval.open(0, 1)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{4}} x",
+   "graph_svg": "fb02a871df11f546",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{4}} x$ is drawn below. A is the $x$-intercept of $f$, and $(4;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{4}} 4",
+      "\\left(\\frac{1}{4}\\right)^{t} = 4 = 4^{1} = \\left(\\frac{1}{4}\\right)^{-1}",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{4}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{4}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{4}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{4}} y",
+      "y = \\left(\\frac{1}{4}\\right)^{x} \\quad (= 4^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{4} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{4}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (-1;\\ 4)"
+     ],
+     "memo_svg": "bf0cfc94fd7d510d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{4}\\right)^{x - 1}",
+      "h(1) = \\left(\\frac{1}{4}\\right)^{0} = 1:\\ (1;\\ 1) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{4}} x",
+   "graph_svg": "fb02a871df11f546",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{4}} x$ is drawn below. A is the $x$-intercept of $f$, and $(4;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{4}\\right)^{x} \\quad (= 4^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (-1;\\ 4)"
+     ],
+     "memo_svg": "bf0cfc94fd7d510d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 4,
+   "asymptote": 0,
+   "d": 1,
+   "inverse": "(1/4)**x",
+   "j": 0,
+   "k": 1,
+   "n": 4,
+   "shifted_range": "Interval.open(0, 1)",
+   "t": -1,
+   "top": 1,
+   "x_from": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/6)**x",
+   "0",
+   "Interval.open(0, 36)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{6}} x",
+   "graph_svg": "c28fb35f4a5f218d",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{6}} x$ is drawn below. A is the $x$-intercept of $f$, and $(36;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{6}} 36",
+      "\\left(\\frac{1}{6}\\right)^{t} = 36 = 6^{2} = \\left(\\frac{1}{6}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{6}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{6}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{6}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{6}} y",
+      "y = \\left(\\frac{1}{6}\\right)^{x} \\quad (= 6^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{6} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{6}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{6}\\right)^{-1} = 6:\\ (-1;\\ 6)"
+     ],
+     "memo_svg": "5908134506188f89",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 2 units to the right. Determine the $y$-values of $h$ where $x > 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{6}\\right)^{x - 2}",
+      "h(0) = \\left(\\frac{1}{6}\\right)^{-2} = 36:\\ (0;\\ 36) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 0:\\quad 0 < y < 36"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{6}} x",
+   "graph_svg": "c28fb35f4a5f218d",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{6}} x$ is drawn below. A is the $x$-intercept of $f$, and $(36;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{6}\\right)^{x} \\quad (= 6^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{6}\\right)^{-1} = 6:\\ (-1;\\ 6)"
+     ],
+     "memo_svg": "5908134506188f89",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 2 units to the right. Determine the $y$-values of $h$ where $x > 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 0:\\quad 0 < y < 36"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 36,
+   "asymptote": 0,
+   "d": 2,
+   "inverse": "(1/6)**x",
+   "j": 2,
+   "k": 2,
+   "n": 6,
+   "shifted_range": "Interval.open(0, 36)",
+   "t": -2,
+   "top": 36,
+   "x_from": 0
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "-1",
+   "(1, 0)",
+   "(1/6)**x",
+   "0",
+   "Interval.open(0, 36)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{6}} x",
+   "graph_svg": "f46d05e36297bd2d",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{6}} x$ is drawn below. A is the $x$-intercept of $f$, and $(6;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{6}} 6",
+      "\\left(\\frac{1}{6}\\right)^{t} = 6 = 6^{1} = \\left(\\frac{1}{6}\\right)^{-1}",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{6}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{6}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{6}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{6}} y",
+      "y = \\left(\\frac{1}{6}\\right)^{x} \\quad (= 6^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{6} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{6}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{6}\\right)^{-1} = 6:\\ (-1;\\ 6)"
+     ],
+     "memo_svg": "5908134506188f89",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{6}\\right)^{x - 4}",
+      "h(2) = \\left(\\frac{1}{6}\\right)^{-2} = 36:\\ (2;\\ 36) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 2:\\quad 0 < y < 36"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{6}} x",
+   "graph_svg": "f46d05e36297bd2d",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{6}} x$ is drawn below. A is the $x$-intercept of $f$, and $(6;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{6}\\right)^{x} \\quad (= 6^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{6}\\right)^{-1} = 6:\\ (-1;\\ 6)"
+     ],
+     "memo_svg": "5908134506188f89",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 4 units to the right. Determine the $y$-values of $h$ where $x > 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 2:\\quad 0 < y < 36"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 6,
+   "asymptote": 0,
+   "d": 4,
+   "inverse": "(1/6)**x",
+   "j": 2,
+   "k": 1,
+   "n": 6,
+   "shifted_range": "Interval.open(0, 36)",
+   "t": -1,
+   "top": 36,
+   "x_from": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/2)**x",
+   "0",
+   "Interval.open(0, 1)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "785e797740780dad",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(4;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{2}} 4",
+      "\\left(\\frac{1}{2}\\right)^{t} = 4 = 2^{2} = \\left(\\frac{1}{2}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{2}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{2}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{2}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{2}} y",
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{2} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{2}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 6 units to the right. Determine the $y$-values of $h$ where $x > 6$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{2}\\right)^{x - 6}",
+      "h(6) = \\left(\\frac{1}{2}\\right)^{0} = 1:\\ (6;\\ 1) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 6:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{2}} x",
+   "graph_svg": "785e797740780dad",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{2}} x$ is drawn below. A is the $x$-intercept of $f$, and $(4;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{2}\\right)^{x} \\quad (= 2^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{2}\\right)^{-1} = 2:\\ (-1;\\ 2)"
+     ],
+     "memo_svg": "7a3417574c80bf66",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 6 units to the right. Determine the $y$-values of $h$ where $x > 6$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 6:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 4,
+   "asymptote": 0,
+   "d": 6,
+   "inverse": "(1/2)**x",
+   "j": 0,
+   "k": 2,
+   "n": 2,
+   "shifted_range": "Interval.open(0, 1)",
+   "t": -2,
+   "top": 1,
+   "x_from": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "-1",
+   "(1, 0)",
+   "(1/5)**x",
+   "0",
+   "Interval.open(0, 5)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{5}} x",
+   "graph_svg": "0384e470b4d92115",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{5}} x$ is drawn below. A is the $x$-intercept of $f$, and $(5;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{5}} 5",
+      "\\left(\\frac{1}{5}\\right)^{t} = 5 = 5^{1} = \\left(\\frac{1}{5}\\right)^{-1}",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{5}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{5}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{5}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{5}} y",
+      "y = \\left(\\frac{1}{5}\\right)^{x} \\quad (= 5^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{5} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{5}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (-1;\\ 5)"
+     ],
+     "memo_svg": "26a4d2f63c2ba75c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{5}\\right)^{x - 1}",
+      "h(0) = \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (0;\\ 5) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 0:\\quad 0 < y < 5"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{5}} x",
+   "graph_svg": "0384e470b4d92115",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{5}} x$ is drawn below. A is the $x$-intercept of $f$, and $(5;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{5}\\right)^{x} \\quad (= 5^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (-1;\\ 5)"
+     ],
+     "memo_svg": "26a4d2f63c2ba75c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 0:\\quad 0 < y < 5"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 5,
+   "asymptote": 0,
+   "d": 1,
+   "inverse": "(1/5)**x",
+   "j": 1,
+   "k": 1,
+   "n": 5,
+   "shifted_range": "Interval.open(0, 5)",
+   "t": -1,
+   "top": 5,
+   "x_from": 0
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "-1",
+   "(1, 0)",
+   "(1/3)**x",
+   "0",
+   "Interval.open(0, 9)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "7b2765a97e910631",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(3;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{3}} 3",
+      "\\left(\\frac{1}{3}\\right)^{t} = 3 = 3^{1} = \\left(\\frac{1}{3}\\right)^{-1}",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{3}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{3}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{3}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{3}} y",
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{3} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{3}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 5 units to the right. Determine the $y$-values of $h$ where $x > 3$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{3}\\right)^{x - 5}",
+      "h(3) = \\left(\\frac{1}{3}\\right)^{-2} = 9:\\ (3;\\ 9) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 3:\\quad 0 < y < 9"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "7b2765a97e910631",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(3;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 5 units to the right. Determine the $y$-values of $h$ where $x > 3$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 3:\\quad 0 < y < 9"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 3,
+   "asymptote": 0,
+   "d": 5,
+   "inverse": "(1/3)**x",
+   "j": 2,
+   "k": 1,
+   "n": 3,
+   "shifted_range": "Interval.open(0, 9)",
+   "t": -1,
+   "top": 9,
+   "x_from": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-1",
+   "(1, 0)",
+   "(1/3)**x",
+   "0",
+   "Interval.open(0, 1)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "7b2765a97e910631",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(3;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{3}} 3",
+      "\\left(\\frac{1}{3}\\right)^{t} = 3 = 3^{1} = \\left(\\frac{1}{3}\\right)^{-1}",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{3}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{3}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{3}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{3}} y",
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{3} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{3}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 3 units to the right. Determine the $y$-values of $h$ where $x > 3$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{3}\\right)^{x - 3}",
+      "h(3) = \\left(\\frac{1}{3}\\right)^{0} = 1:\\ (3;\\ 1) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 3:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "7b2765a97e910631",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(3;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 3 units to the right. Determine the $y$-values of $h$ where $x > 3$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 3:\\quad 0 < y < 1"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 3,
+   "asymptote": 0,
+   "d": 3,
+   "inverse": "(1/3)**x",
+   "j": 0,
+   "k": 1,
+   "n": 3,
+   "shifted_range": "Interval.open(0, 1)",
+   "t": -1,
+   "top": 1,
+   "x_from": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/5)**x",
+   "0",
+   "Interval.open(0, 25)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{5}} x",
+   "graph_svg": "c15dd379d5941cfc",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{5}} x$ is drawn below. A is the $x$-intercept of $f$, and $(25;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{5}} 25",
+      "\\left(\\frac{1}{5}\\right)^{t} = 25 = 5^{2} = \\left(\\frac{1}{5}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{5}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{5}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{5}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{5}} y",
+      "y = \\left(\\frac{1}{5}\\right)^{x} \\quad (= 5^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{5} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{5}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (-1;\\ 5)"
+     ],
+     "memo_svg": "26a4d2f63c2ba75c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 3 units to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{5}\\right)^{x - 3}",
+      "h(1) = \\left(\\frac{1}{5}\\right)^{-2} = 25:\\ (1;\\ 25) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 25"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{5}} x",
+   "graph_svg": "c15dd379d5941cfc",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{5}} x$ is drawn below. A is the $x$-intercept of $f$, and $(25;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{5}\\right)^{x} \\quad (= 5^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (-1;\\ 5)"
+     ],
+     "memo_svg": "26a4d2f63c2ba75c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 3 units to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 25"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 25,
+   "asymptote": 0,
+   "d": 3,
+   "inverse": "(1/5)**x",
+   "j": 2,
+   "k": 2,
+   "n": 5,
+   "shifted_range": "Interval.open(0, 25)",
+   "t": -2,
+   "top": 25,
+   "x_from": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/5)**x",
+   "0",
+   "Interval.open(0, 5)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{5}} x",
+   "graph_svg": "c15dd379d5941cfc",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{5}} x$ is drawn below. A is the $x$-intercept of $f$, and $(25;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{5}} 25",
+      "\\left(\\frac{1}{5}\\right)^{t} = 25 = 5^{2} = \\left(\\frac{1}{5}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{5}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{5}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{5}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{5}} y",
+      "y = \\left(\\frac{1}{5}\\right)^{x} \\quad (= 5^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{5} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{5}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (-1;\\ 5)"
+     ],
+     "memo_svg": "26a4d2f63c2ba75c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{5}\\right)^{x - 1}",
+      "h(0) = \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (0;\\ 5) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 0:\\quad 0 < y < 5"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{5}} x",
+   "graph_svg": "c15dd379d5941cfc",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{5}} x$ is drawn below. A is the $x$-intercept of $f$, and $(25;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{5}\\right)^{x} \\quad (= 5^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{5}\\right)^{-1} = 5:\\ (-1;\\ 5)"
+     ],
+     "memo_svg": "26a4d2f63c2ba75c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 1 unit to the right. Determine the $y$-values of $h$ where $x > 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 0:\\quad 0 < y < 5"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 25,
+   "asymptote": 0,
+   "d": 1,
+   "inverse": "(1/5)**x",
+   "j": 1,
+   "k": 2,
+   "n": 5,
+   "shifted_range": "Interval.open(0, 5)",
+   "t": -2,
+   "top": 5,
+   "x_from": 0
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-3",
+   "(1, 0)",
+   "(1/3)**x",
+   "0",
+   "Interval.open(0, 3)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "57edc55fdf3cac86",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(27;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{3}} 27",
+      "\\left(\\frac{1}{3}\\right)^{t} = 27 = 3^{3} = \\left(\\frac{1}{3}\\right)^{-3}",
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{3}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{3}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{3}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{3}} y",
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{3} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{3}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 2 units to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{3}\\right)^{x - 2}",
+      "h(1) = \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (1;\\ 3) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 3"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "57edc55fdf3cac86",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(27;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 2 units to the right. Determine the $y$-values of $h$ where $x > 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 1:\\quad 0 < y < 3"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 27,
+   "asymptote": 0,
+   "d": 2,
+   "inverse": "(1/3)**x",
+   "j": 1,
+   "k": 3,
+   "n": 3,
+   "shifted_range": "Interval.open(0, 3)",
+   "t": -3,
+   "top": 3,
+   "x_from": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-1",
+   "(1, 0)",
+   "(1/3)**x",
+   "0",
+   "Interval.open(0, 3)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "7b2765a97e910631",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(3;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{3}} 3",
+      "\\left(\\frac{1}{3}\\right)^{t} = 3 = 3^{1} = \\left(\\frac{1}{3}\\right)^{-1}",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{3}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{3}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{3}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{3}} y",
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{3} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{3}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 3 units to the right. Determine the $y$-values of $h$ where $x > 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{3}\\right)^{x - 3}",
+      "h(2) = \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (2;\\ 3) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 2:\\quad 0 < y < 3"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{3}} x",
+   "graph_svg": "7b2765a97e910631",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{3}} x$ is drawn below. A is the $x$-intercept of $f$, and $(3;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{3}\\right)^{x} \\quad (= 3^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{3}\\right)^{-1} = 3:\\ (-1;\\ 3)"
+     ],
+     "memo_svg": "f14b7bd6e4c47888",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 3 units to the right. Determine the $y$-values of $h$ where $x > 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 2:\\quad 0 < y < 3"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 3,
+   "asymptote": 0,
+   "d": 3,
+   "inverse": "(1/3)**x",
+   "j": 1,
+   "k": 1,
+   "n": 3,
+   "shifted_range": "Interval.open(0, 3)",
+   "t": -1,
+   "top": 3,
+   "x_from": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "-2",
+   "(1, 0)",
+   "(1/4)**x",
+   "0",
+   "Interval.open(0, 4)"
+  ],
+  "card": {
+   "display_math": "f(x) = \\log_{\\frac{1}{4}} x",
+   "graph_svg": "5553a81f71a659a2",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{4}} x$ is drawn below. A is the $x$-intercept of $f$, and $(16;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = \\log_{\\frac{1}{4}} 16",
+      "\\left(\\frac{1}{4}\\right)^{t} = 16 = 4^{2} = \\left(\\frac{1}{4}\\right)^{-2}",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "\\log_{\\frac{1}{4}} x = 0 \\;\\Rightarrow\\; x = \\left(\\frac{1}{4}\\right)^{0} = 1",
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\log_{\\frac{1}{4}} x",
+      "\\text{swap } x \\leftrightarrow y:\\quad x = \\log_{\\frac{1}{4}} y",
+      "y = \\left(\\frac{1}{4}\\right)^{x} \\quad (= 4^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: falling, since } 0 < \\tfrac{1}{4} < 1",
+      "\\text{y-intercept: } \\left(\\frac{1}{4}\\right)^{0} = 1:\\ (0;\\ 1); \\text{ no x-intercept}",
+      "\\text{asymptote: } y = 0",
+      "\\text{another point: } \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (-1;\\ 4)"
+     ],
+     "memo_svg": "bf0cfc94fd7d510d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 5 units to the right. Determine the $y$-values of $h$ where $x > 4$.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\left(\\frac{1}{4}\\right)^{x - 5}",
+      "h(4) = \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (4;\\ 4) \\text{ lies on } h",
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 4:\\quad 0 < y < 4"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\log_{\\frac{1}{4}} x",
+   "graph_svg": "5553a81f71a659a2",
+   "instruction": "The graph of $f(x) = \\log_{\\frac{1}{4}} x$ is drawn below. A is the $x$-intercept of $f$, and $(16;\\ t)$ lies on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $t$.",
+     "marks": 1,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the coordinates of A.",
+     "marks": 1,
+     "memo_steps": [
+      "A(1;\\ 0)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$, the inverse of $f$, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\left(\\frac{1}{4}\\right)^{x} \\quad (= 4^{-x})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "f \\text{ has the asymptote } x = 0, \\text{ so } f^{-1} \\text{ has } y = 0"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f^{-1}$. Show its intercepts with the axes, one other point on it, and its asymptote.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{another point: } \\left(\\frac{1}{4}\\right)^{-1} = 4:\\ (-1;\\ 4)"
+     ],
+     "memo_svg": "bf0cfc94fd7d510d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $h$ is $f^{-1}$ translated 5 units to the right. Determine the $y$-values of $h$ where $x > 4$.",
+     "marks": 2,
+     "memo_steps": [
+      "h \\text{ falls towards } y = 0, \\text{ so for } x > 4:\\quad 0 < y < 4"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    1,
+    0
+   ],
+   "P": 16,
+   "asymptote": 0,
+   "d": 5,
+   "inverse": "(1/4)**x",
+   "j": 1,
+   "k": 2,
+   "n": 4,
+   "shifted_range": "Interval.open(0, 4)",
+   "t": -2,
+   "top": 4,
+   "x_from": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "A"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "inverse"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "shifted_range"
+   }
+  ]
+ }
+}

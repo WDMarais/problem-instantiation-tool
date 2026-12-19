@@ -1,0 +1,5402 @@
+{
+ "0": {
+  "canonicals": [
+   "2",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} \\\\ &= (x - 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 3 + 2k = 3",
+      "\\Rightarrow\\ 2k = 0\\ \\Rightarrow\\ k = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 6 x = 3x(x - 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 0\\ \\text{or}\\ x = 2",
+      "f(0) = 0,\\quad f(2) = -4",
+      "\\text{turning points: } (0;\\ 0)\\ \\text{and}\\ (2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 1\\right)",
+      "f''(-4) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 3\\ (\\text{single}),\\ x = 0\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 0",
+      "\\text{turning points: } (0;\\ 0),\\ (2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $0 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 12 x",
+      "d(x) = h(x) - f(x) = - x^{3} - 3 x^{2} + 12 x",
+      "d'(x) = - 3 x^{2} - 6 x + 12 = 0\\ \\Rightarrow\\ x = -1 + \\sqrt{5}\\in (0;\\ 2)",
+      "d(-1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} \\\\ &= (x - 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 0\\ \\Rightarrow\\ k = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (0;\\ 0)\\ \\text{and}\\ (2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-4) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (0;\\ 0),\\ (2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $0 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 3*x**2 + 12*x",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x - 1)",
+   "f_double_q": -30,
+   "f_expanded": "x**3 - 3*x**2",
+   "f_prime": "3*x**2 - 6*x",
+   "h": "-6*x**2 + 12*x",
+   "hi": 2,
+   "k": 0,
+   "lo": 0,
+   "p": 3,
+   "q": -4,
+   "x2": 2,
+   "x_star": "-1 + sqrt(5)",
+   "y2": -4,
+   "y_intercept": 0
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "3",
+   "-32",
+   "concave_down",
+   "32*sqrt(2)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} - 9 x - 5 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 5 + 2k = 3",
+      "\\Rightarrow\\ 2k = -2\\ \\Rightarrow\\ k = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 6 x - 9 = 3(x + 1)(x - 3)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -1\\ \\text{or}\\ x = 3",
+      "f(-1) = 0,\\quad f(3) = -32",
+      "\\text{turning points: } (-1;\\ 0)\\ \\text{and}\\ (3;\\ -32)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 1\\right)",
+      "f''(-5) = -36 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 5\\ (\\text{single}),\\ x = -1\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -5",
+      "\\text{turning points: } (-1;\\ 0),\\ (3;\\ -32)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 12 x + 18",
+      "d(x) = h(x) - f(x) = - x^{3} - 3 x^{2} + 21 x + 23",
+      "d'(x) = - 3 x^{2} - 6 x + 21 = 0\\ \\Rightarrow\\ x = -1 + 2 \\sqrt{2}\\in (-1;\\ 3)",
+      "d(-1 + 2 \\sqrt{2}) = 32 \\sqrt{2} \\approx 45{,}25"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} - 9 x - 5 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -2\\ \\Rightarrow\\ k = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-1;\\ 0)\\ \\text{and}\\ (3;\\ -32)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-5) = -36 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-1;\\ 0),\\ (3;\\ -32)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-1 + 2 \\sqrt{2}) = 32 \\sqrt{2} \\approx 45{,}25"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 3*x**2 + 21*x + 23",
+   "d_max": "32*sqrt(2)",
+   "f_double": "6*(x - 1)",
+   "f_double_q": -36,
+   "f_expanded": "x**3 - 3*x**2 - 9*x - 5",
+   "f_prime": "3*x**2 - 6*x - 9",
+   "h": "-6*x**2 + 12*x + 18",
+   "hi": 3,
+   "k": -1,
+   "lo": -1,
+   "p": 5,
+   "q": -5,
+   "x2": 3,
+   "x_star": "-1 + 2*sqrt(2)",
+   "y2": -32,
+   "y_intercept": -5
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-3",
+   "4",
+   "concave_down",
+   "-18 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 6 x^{2} + 9 x + 4 \\\\ &= (x + 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ -4 + 2k = -6",
+      "\\Rightarrow\\ 2k = -2\\ \\Rightarrow\\ k = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 12 x + 9 = 3(x + 1)(x + 3)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -1\\ \\text{or}\\ x = -3",
+      "f(-1) = 0,\\quad f(-3) = 4",
+      "\\text{turning points: } (-1;\\ 0)\\ \\text{and}\\ (-3;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -7$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 2\\right)",
+      "f''(-7) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = -4\\ (\\text{single}),\\ x = -1\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 4",
+      "\\text{turning points: } (-1;\\ 0),\\ (-3;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-3 < x < -1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 24 x - 18",
+      "d(x) = h(x) - f(x) = - x^{3} - 12 x^{2} - 33 x - 22",
+      "d'(x) = - 3 x^{2} - 24 x - 33 = 0\\ \\Rightarrow\\ x = -4 + \\sqrt{5}\\in (-3;\\ -1)",
+      "d(-4 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 6 x^{2} + 9 x + 4 \\\\ &= (x + 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -2\\ \\Rightarrow\\ k = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-1;\\ 0)\\ \\text{and}\\ (-3;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -7$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-7) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-1;\\ 0),\\ (-3;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-3 < x < -1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-4 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 12*x**2 - 33*x - 22",
+   "d_max": "-18 + 10*sqrt(5)",
+   "f_double": "6*(x + 2)",
+   "f_double_q": -30,
+   "f_expanded": "x**3 + 6*x**2 + 9*x + 4",
+   "f_prime": "3*x**2 + 12*x + 9",
+   "h": "-6*x**2 - 24*x - 18",
+   "hi": -1,
+   "k": -1,
+   "lo": -3,
+   "p": -4,
+   "q": -7,
+   "x2": -3,
+   "x_star": "-4 + sqrt(5)",
+   "y2": 4,
+   "y_intercept": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "3",
+   "-32",
+   "concave_down",
+   "32*sqrt(2)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} - 9 x - 5 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 5 + 2k = 3",
+      "\\Rightarrow\\ 2k = -2\\ \\Rightarrow\\ k = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 6 x - 9 = 3(x + 1)(x - 3)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -1\\ \\text{or}\\ x = 3",
+      "f(-1) = 0,\\quad f(3) = -32",
+      "\\text{turning points: } (-1;\\ 0)\\ \\text{and}\\ (3;\\ -32)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 1\\right)",
+      "f''(-3) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 5\\ (\\text{single}),\\ x = -1\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -5",
+      "\\text{turning points: } (-1;\\ 0),\\ (3;\\ -32)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 12 x + 18",
+      "d(x) = h(x) - f(x) = - x^{3} - 3 x^{2} + 21 x + 23",
+      "d'(x) = - 3 x^{2} - 6 x + 21 = 0\\ \\Rightarrow\\ x = -1 + 2 \\sqrt{2}\\in (-1;\\ 3)",
+      "d(-1 + 2 \\sqrt{2}) = 32 \\sqrt{2} \\approx 45{,}25"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} - 9 x - 5 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -2\\ \\Rightarrow\\ k = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-1;\\ 0)\\ \\text{and}\\ (3;\\ -32)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-3) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-1;\\ 0),\\ (3;\\ -32)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-1 + 2 \\sqrt{2}) = 32 \\sqrt{2} \\approx 45{,}25"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 3*x**2 + 21*x + 23",
+   "d_max": "32*sqrt(2)",
+   "f_double": "6*(x - 1)",
+   "f_double_q": -24,
+   "f_expanded": "x**3 - 3*x**2 - 9*x - 5",
+   "f_prime": "3*x**2 - 6*x - 9",
+   "h": "-6*x**2 + 12*x + 18",
+   "hi": 3,
+   "k": -1,
+   "lo": -1,
+   "p": 5,
+   "q": -3,
+   "x2": 3,
+   "x_star": "-1 + 2*sqrt(2)",
+   "y2": -32,
+   "y_intercept": -5
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "2",
+   "-108",
+   "concave_down",
+   "38 + 26*sqrt(13)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} - 24 x - 80 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 5 + 2k = -3",
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 6 x - 24 = 3(x + 4)(x - 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -4\\ \\text{or}\\ x = 2",
+      "f(-4) = 0,\\quad f(2) = -108",
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (2;\\ -108)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -6$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 1\\right)",
+      "f''(-6) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 5\\ (\\text{single}),\\ x = -4\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -80",
+      "\\text{turning points: } (-4;\\ 0),\\ (2;\\ -108)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 12 x + 48",
+      "d(x) = h(x) - f(x) = - x^{3} - 9 x^{2} + 12 x + 128",
+      "d'(x) = - 3 x^{2} - 18 x + 12 = 0\\ \\Rightarrow\\ x = -3 + \\sqrt{13}\\in (-4;\\ 2)",
+      "d(-3 + \\sqrt{13}) = 38 + 26 \\sqrt{13} \\approx 131{,}74"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} - 24 x - 80 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (2;\\ -108)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -6$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-6) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0),\\ (2;\\ -108)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-3 + \\sqrt{13}) = 38 + 26 \\sqrt{13} \\approx 131{,}74"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 9*x**2 + 12*x + 128",
+   "d_max": "38 + 26*sqrt(13)",
+   "f_double": "6*(x + 1)",
+   "f_double_q": -30,
+   "f_expanded": "x**3 + 3*x**2 - 24*x - 80",
+   "f_prime": "3*x**2 + 6*x - 24",
+   "h": "-6*x**2 - 12*x + 48",
+   "hi": 2,
+   "k": -4,
+   "lo": -4,
+   "p": 5,
+   "q": -6,
+   "x2": 2,
+   "x_star": "-3 + sqrt(13)",
+   "y2": -108,
+   "y_intercept": -80
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "4",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 9 x^{2} + 24 x - 20 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 5 + 2k = 9",
+      "\\Rightarrow\\ 2k = 4\\ \\Rightarrow\\ k = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 18 x + 24 = 3(x - 2)(x - 4)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 2\\ \\text{or}\\ x = 4",
+      "f(2) = 0,\\quad f(4) = -4",
+      "\\text{turning points: } (2;\\ 0)\\ \\text{and}\\ (4;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 3\\right)",
+      "f''(-1) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 5\\ (\\text{single}),\\ x = 2\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -20",
+      "\\text{turning points: } (2;\\ 0),\\ (4;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $2 < x < 4$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 36 x - 48",
+      "d(x) = h(x) - f(x) = - x^{3} + 3 x^{2} + 12 x - 28",
+      "d'(x) = - 3 x^{2} + 6 x + 12 = 0\\ \\Rightarrow\\ x = 1 + \\sqrt{5}\\in (2;\\ 4)",
+      "d(1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 9 x^{2} + 24 x - 20 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 4\\ \\Rightarrow\\ k = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (2;\\ 0)\\ \\text{and}\\ (4;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-1) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (2;\\ 0),\\ (4;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $2 < x < 4$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 + 3*x**2 + 12*x - 28",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x - 3)",
+   "f_double_q": -24,
+   "f_expanded": "x**3 - 9*x**2 + 24*x - 20",
+   "f_prime": "3*x**2 - 18*x + 24",
+   "h": "-6*x**2 + 36*x - 48",
+   "hi": 4,
+   "k": 2,
+   "lo": 2,
+   "p": 5,
+   "q": -1,
+   "x2": 4,
+   "x_star": "1 + sqrt(5)",
+   "y2": -4,
+   "y_intercept": -20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "1",
+   "-32",
+   "concave_down",
+   "32*sqrt(2)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} - 9 x - 27 \\\\ &= (x - 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 3 + 2k = -3",
+      "\\Rightarrow\\ 2k = -6\\ \\Rightarrow\\ k = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 6 x - 9 = 3(x + 3)(x - 1)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -3\\ \\text{or}\\ x = 1",
+      "f(-3) = 0,\\quad f(1) = -32",
+      "\\text{turning points: } (-3;\\ 0)\\ \\text{and}\\ (1;\\ -32)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -6$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 1\\right)",
+      "f''(-6) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 3\\ (\\text{single}),\\ x = -3\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -27",
+      "\\text{turning points: } (-3;\\ 0),\\ (1;\\ -32)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-3 < x < 1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 12 x + 18",
+      "d(x) = h(x) - f(x) = - x^{3} - 9 x^{2} - 3 x + 45",
+      "d'(x) = - 3 x^{2} - 18 x - 3 = 0\\ \\Rightarrow\\ x = -3 + 2 \\sqrt{2}\\in (-3;\\ 1)",
+      "d(-3 + 2 \\sqrt{2}) = 32 \\sqrt{2} \\approx 45{,}25"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} - 9 x - 27 \\\\ &= (x - 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -6\\ \\Rightarrow\\ k = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-3;\\ 0)\\ \\text{and}\\ (1;\\ -32)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -6$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-6) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-3;\\ 0),\\ (1;\\ -32)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-3 < x < 1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-3 + 2 \\sqrt{2}) = 32 \\sqrt{2} \\approx 45{,}25"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 9*x**2 - 3*x + 45",
+   "d_max": "32*sqrt(2)",
+   "f_double": "6*(x + 1)",
+   "f_double_q": -30,
+   "f_expanded": "x**3 + 3*x**2 - 9*x - 27",
+   "f_prime": "3*x**2 + 6*x - 9",
+   "h": "-6*x**2 - 12*x + 18",
+   "hi": 1,
+   "k": -3,
+   "lo": -3,
+   "p": 3,
+   "q": -6,
+   "x2": 1,
+   "x_star": "-3 + 2*sqrt(2)",
+   "y2": -32,
+   "y_intercept": -27
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-2",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 9 x^{2} + 24 x + 16 \\\\ &= (x + 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ -1 + 2k = -9",
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 18 x + 24 = 3(x + 4)(x + 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -4\\ \\text{or}\\ x = -2",
+      "f(-4) = 0,\\quad f(-2) = -4",
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (-2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 3\\right)",
+      "f''(-5) = -12 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = -1\\ (\\text{single}),\\ x = -4\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 16",
+      "\\text{turning points: } (-4;\\ 0),\\ (-2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < -2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 36 x - 48",
+      "d(x) = h(x) - f(x) = - x^{3} - 15 x^{2} - 60 x - 64",
+      "d'(x) = - 3 x^{2} - 30 x - 60 = 0\\ \\Rightarrow\\ x = -5 + \\sqrt{5}\\in (-4;\\ -2)",
+      "d(-5 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 9 x^{2} + 24 x + 16 \\\\ &= (x + 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (-2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-5) = -12 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0),\\ (-2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < -2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-5 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 15*x**2 - 60*x - 64",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x + 3)",
+   "f_double_q": -12,
+   "f_expanded": "x**3 + 9*x**2 + 24*x + 16",
+   "f_prime": "3*x**2 + 18*x + 24",
+   "h": "-6*x**2 - 36*x - 48",
+   "hi": -2,
+   "k": -4,
+   "lo": -4,
+   "p": -1,
+   "q": -5,
+   "x2": -2,
+   "x_star": "-5 + sqrt(5)",
+   "y2": -4,
+   "y_intercept": 16
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "2",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} \\\\ &= (x - 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 3 + 2k = 3",
+      "\\Rightarrow\\ 2k = 0\\ \\Rightarrow\\ k = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 6 x = 3x(x - 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 0\\ \\text{or}\\ x = 2",
+      "f(0) = 0,\\quad f(2) = -4",
+      "\\text{turning points: } (0;\\ 0)\\ \\text{and}\\ (2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -2$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 1\\right)",
+      "f''(-2) = -18 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 3\\ (\\text{single}),\\ x = 0\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 0",
+      "\\text{turning points: } (0;\\ 0),\\ (2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $0 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 12 x",
+      "d(x) = h(x) - f(x) = - x^{3} - 3 x^{2} + 12 x",
+      "d'(x) = - 3 x^{2} - 6 x + 12 = 0\\ \\Rightarrow\\ x = -1 + \\sqrt{5}\\in (0;\\ 2)",
+      "d(-1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} \\\\ &= (x - 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 0\\ \\Rightarrow\\ k = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (0;\\ 0)\\ \\text{and}\\ (2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -2$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-2) = -18 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (0;\\ 0),\\ (2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $0 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 3*x**2 + 12*x",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x - 1)",
+   "f_double_q": -18,
+   "f_expanded": "x**3 - 3*x**2",
+   "f_prime": "3*x**2 - 6*x",
+   "h": "-6*x**2 + 12*x",
+   "hi": 2,
+   "k": 0,
+   "lo": 0,
+   "p": 3,
+   "q": -2,
+   "x2": 2,
+   "x_star": "-1 + sqrt(5)",
+   "y2": -4,
+   "y_intercept": 0
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "4",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 9 x^{2} + 24 x - 20 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 5 + 2k = 9",
+      "\\Rightarrow\\ 2k = 4\\ \\Rightarrow\\ k = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 18 x + 24 = 3(x - 2)(x - 4)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 2\\ \\text{or}\\ x = 4",
+      "f(2) = 0,\\quad f(4) = -4",
+      "\\text{turning points: } (2;\\ 0)\\ \\text{and}\\ (4;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 3\\right)",
+      "f''(-1) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 5\\ (\\text{single}),\\ x = 2\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -20",
+      "\\text{turning points: } (2;\\ 0),\\ (4;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $2 < x < 4$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 36 x - 48",
+      "d(x) = h(x) - f(x) = - x^{3} + 3 x^{2} + 12 x - 28",
+      "d'(x) = - 3 x^{2} + 6 x + 12 = 0\\ \\Rightarrow\\ x = 1 + \\sqrt{5}\\in (2;\\ 4)",
+      "d(1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 9 x^{2} + 24 x - 20 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 4\\ \\Rightarrow\\ k = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (2;\\ 0)\\ \\text{and}\\ (4;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-1) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (2;\\ 0),\\ (4;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $2 < x < 4$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 + 3*x**2 + 12*x - 28",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x - 3)",
+   "f_double_q": -24,
+   "f_expanded": "x**3 - 9*x**2 + 24*x - 20",
+   "f_prime": "3*x**2 - 18*x + 24",
+   "h": "-6*x**2 + 36*x - 48",
+   "hi": 4,
+   "k": 2,
+   "lo": 2,
+   "p": 5,
+   "q": -1,
+   "x2": 4,
+   "x_star": "1 + sqrt(5)",
+   "y2": -4,
+   "y_intercept": -20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "3",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 6 x^{2} + 9 x - 4 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 4 + 2k = 6",
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 12 x + 9 = 3(x - 1)(x - 3)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 1\\ \\text{or}\\ x = 3",
+      "f(1) = 0,\\quad f(3) = -4",
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (3;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 2\\right)",
+      "f''(-1) = -18 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 4\\ (\\text{single}),\\ x = 1\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -4",
+      "\\text{turning points: } (1;\\ 0),\\ (3;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 24 x - 18",
+      "d(x) = h(x) - f(x) = - x^{3} + 15 x - 14",
+      "d'(x) = 15 - 3 x^{2} = 0\\ \\Rightarrow\\ x = \\sqrt{5}\\in (1;\\ 3)",
+      "d(\\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 6 x^{2} + 9 x - 4 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (3;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-1) = -18 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0),\\ (3;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(\\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 + 15*x - 14",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x - 2)",
+   "f_double_q": -18,
+   "f_expanded": "x**3 - 6*x**2 + 9*x - 4",
+   "f_prime": "3*x**2 - 12*x + 9",
+   "h": "-6*x**2 + 24*x - 18",
+   "hi": 3,
+   "k": 1,
+   "lo": 1,
+   "p": 4,
+   "q": -1,
+   "x2": 3,
+   "x_star": "sqrt(5)",
+   "y2": -4,
+   "y_intercept": -4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "0",
+   "4",
+   "concave_down",
+   "-18 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} + 4 \\\\ &= (x + 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ -1 + 2k = 3",
+      "\\Rightarrow\\ 2k = 4\\ \\Rightarrow\\ k = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 6 x = 3x(x - 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 2\\ \\text{or}\\ x = 0",
+      "f(2) = 0,\\quad f(0) = 4",
+      "\\text{turning points: } (2;\\ 0)\\ \\text{and}\\ (0;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 1\\right)",
+      "f''(-3) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = -1\\ (\\text{single}),\\ x = 2\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 4",
+      "\\text{turning points: } (2;\\ 0),\\ (0;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $0 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 12 x",
+      "d(x) = h(x) - f(x) = - x^{3} - 3 x^{2} + 12 x - 4",
+      "d'(x) = - 3 x^{2} - 6 x + 12 = 0\\ \\Rightarrow\\ x = -1 + \\sqrt{5}\\in (0;\\ 2)",
+      "d(-1 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} + 4 \\\\ &= (x + 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 2$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 4\\ \\Rightarrow\\ k = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (2;\\ 0)\\ \\text{and}\\ (0;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-3) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (2;\\ 0),\\ (0;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $0 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-1 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 3*x**2 + 12*x - 4",
+   "d_max": "-18 + 10*sqrt(5)",
+   "f_double": "6*(x - 1)",
+   "f_double_q": -24,
+   "f_expanded": "x**3 - 3*x**2 + 4",
+   "f_prime": "3*x**2 - 6*x",
+   "h": "-6*x**2 + 12*x",
+   "hi": 2,
+   "k": 2,
+   "lo": 0,
+   "p": -1,
+   "q": -3,
+   "x2": 0,
+   "x_star": "-1 + sqrt(5)",
+   "y2": 4,
+   "y_intercept": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "3",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 6 x^{2} + 9 x - 4 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 4 + 2k = 6",
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 12 x + 9 = 3(x - 1)(x - 3)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 1\\ \\text{or}\\ x = 3",
+      "f(1) = 0,\\quad f(3) = -4",
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (3;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 2\\right)",
+      "f''(-3) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 4\\ (\\text{single}),\\ x = 1\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -4",
+      "\\text{turning points: } (1;\\ 0),\\ (3;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 24 x - 18",
+      "d(x) = h(x) - f(x) = - x^{3} + 15 x - 14",
+      "d'(x) = 15 - 3 x^{2} = 0\\ \\Rightarrow\\ x = \\sqrt{5}\\in (1;\\ 3)",
+      "d(\\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 6 x^{2} + 9 x - 4 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (3;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-3) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0),\\ (3;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(\\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 + 15*x - 14",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x - 2)",
+   "f_double_q": -30,
+   "f_expanded": "x**3 - 6*x**2 + 9*x - 4",
+   "f_prime": "3*x**2 - 12*x + 9",
+   "h": "-6*x**2 + 24*x - 18",
+   "hi": 3,
+   "k": 1,
+   "lo": 1,
+   "p": 4,
+   "q": -3,
+   "x2": 3,
+   "x_star": "sqrt(5)",
+   "y2": -4,
+   "y_intercept": -4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-1",
+   "4",
+   "concave_down",
+   "-18 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x + 2 \\\\ &= (x + 2)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ -2 + 2k = 0",
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 3 = 3(x - 1)(x + 1)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 1\\ \\text{or}\\ x = -1",
+      "f(1) = 0,\\quad f(-1) = 4",
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (-1;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 x",
+      "f''(-5) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = -2\\ (\\text{single}),\\ x = 1\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 2",
+      "\\text{turning points: } (1;\\ 0),\\ (-1;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-1 < x < 1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = 6 - 6 x^{2}",
+      "d(x) = h(x) - f(x) = - x^{3} - 6 x^{2} + 3 x + 4",
+      "d'(x) = - 3 x^{2} - 12 x + 3 = 0\\ \\Rightarrow\\ x = -2 + \\sqrt{5}\\in (-1;\\ 1)",
+      "d(-2 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x + 2 \\\\ &= (x + 2)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (-1;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-5) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0),\\ (-1;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-1 < x < 1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-2 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 6*x**2 + 3*x + 4",
+   "d_max": "-18 + 10*sqrt(5)",
+   "f_double": "6*x",
+   "f_double_q": -30,
+   "f_expanded": "x**3 - 3*x + 2",
+   "f_prime": "3*x**2 - 3",
+   "h": "6 - 6*x**2",
+   "hi": 1,
+   "k": 1,
+   "lo": -1,
+   "p": -2,
+   "q": -5,
+   "x2": -1,
+   "x_star": "-2 + sqrt(5)",
+   "y2": 4,
+   "y_intercept": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "2",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} \\\\ &= (x - 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 3 + 2k = 3",
+      "\\Rightarrow\\ 2k = 0\\ \\Rightarrow\\ k = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 6 x = 3x(x - 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 0\\ \\text{or}\\ x = 2",
+      "f(0) = 0,\\quad f(2) = -4",
+      "\\text{turning points: } (0;\\ 0)\\ \\text{and}\\ (2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 1\\right)",
+      "f''(-4) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 3\\ (\\text{single}),\\ x = 0\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 0",
+      "\\text{turning points: } (0;\\ 0),\\ (2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $0 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 12 x",
+      "d(x) = h(x) - f(x) = - x^{3} - 3 x^{2} + 12 x",
+      "d'(x) = - 3 x^{2} - 6 x + 12 = 0\\ \\Rightarrow\\ x = -1 + \\sqrt{5}\\in (0;\\ 2)",
+      "d(-1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} \\\\ &= (x - 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 0\\ \\Rightarrow\\ k = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (0;\\ 0)\\ \\text{and}\\ (2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-4) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (0;\\ 0),\\ (2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $0 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 3*x**2 + 12*x",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x - 1)",
+   "f_double_q": -30,
+   "f_expanded": "x**3 - 3*x**2",
+   "f_prime": "3*x**2 - 6*x",
+   "h": "-6*x**2 + 12*x",
+   "hi": 2,
+   "k": 0,
+   "lo": 0,
+   "p": 3,
+   "q": -4,
+   "x2": 2,
+   "x_star": "-1 + sqrt(5)",
+   "y2": -4,
+   "y_intercept": 0
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "2",
+   "-108",
+   "concave_down",
+   "38 + 26*sqrt(13)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} - 24 x - 80 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 5 + 2k = -3",
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 6 x - 24 = 3(x + 4)(x - 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -4\\ \\text{or}\\ x = 2",
+      "f(-4) = 0,\\quad f(2) = -108",
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (2;\\ -108)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -7$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 1\\right)",
+      "f''(-7) = -36 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 5\\ (\\text{single}),\\ x = -4\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -80",
+      "\\text{turning points: } (-4;\\ 0),\\ (2;\\ -108)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 12 x + 48",
+      "d(x) = h(x) - f(x) = - x^{3} - 9 x^{2} + 12 x + 128",
+      "d'(x) = - 3 x^{2} - 18 x + 12 = 0\\ \\Rightarrow\\ x = -3 + \\sqrt{13}\\in (-4;\\ 2)",
+      "d(-3 + \\sqrt{13}) = 38 + 26 \\sqrt{13} \\approx 131{,}74"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} - 24 x - 80 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (2;\\ -108)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -7$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-7) = -36 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0),\\ (2;\\ -108)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-3 + \\sqrt{13}) = 38 + 26 \\sqrt{13} \\approx 131{,}74"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 9*x**2 + 12*x + 128",
+   "d_max": "38 + 26*sqrt(13)",
+   "f_double": "6*(x + 1)",
+   "f_double_q": -36,
+   "f_expanded": "x**3 + 3*x**2 - 24*x - 80",
+   "f_prime": "3*x**2 + 6*x - 24",
+   "h": "-6*x**2 - 12*x + 48",
+   "hi": 2,
+   "k": -4,
+   "lo": -4,
+   "p": 5,
+   "q": -7,
+   "x2": 2,
+   "x_star": "-3 + sqrt(13)",
+   "y2": -108,
+   "y_intercept": -80
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-3",
+   "4",
+   "concave_down",
+   "-18 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 6 x^{2} + 9 x + 4 \\\\ &= (x + 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ -4 + 2k = -6",
+      "\\Rightarrow\\ 2k = -2\\ \\Rightarrow\\ k = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 12 x + 9 = 3(x + 1)(x + 3)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -1\\ \\text{or}\\ x = -3",
+      "f(-1) = 0,\\quad f(-3) = 4",
+      "\\text{turning points: } (-1;\\ 0)\\ \\text{and}\\ (-3;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -7$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 2\\right)",
+      "f''(-7) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = -4\\ (\\text{single}),\\ x = -1\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 4",
+      "\\text{turning points: } (-1;\\ 0),\\ (-3;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-3 < x < -1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 24 x - 18",
+      "d(x) = h(x) - f(x) = - x^{3} - 12 x^{2} - 33 x - 22",
+      "d'(x) = - 3 x^{2} - 24 x - 33 = 0\\ \\Rightarrow\\ x = -4 + \\sqrt{5}\\in (-3;\\ -1)",
+      "d(-4 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 6 x^{2} + 9 x + 4 \\\\ &= (x + 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -2\\ \\Rightarrow\\ k = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-1;\\ 0)\\ \\text{and}\\ (-3;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -7$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-7) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-1;\\ 0),\\ (-3;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-3 < x < -1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-4 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 12*x**2 - 33*x - 22",
+   "d_max": "-18 + 10*sqrt(5)",
+   "f_double": "6*(x + 2)",
+   "f_double_q": -30,
+   "f_expanded": "x**3 + 6*x**2 + 9*x + 4",
+   "f_prime": "3*x**2 + 12*x + 9",
+   "h": "-6*x**2 - 24*x - 18",
+   "hi": -1,
+   "k": -1,
+   "lo": -3,
+   "p": -4,
+   "q": -7,
+   "x2": -3,
+   "x_star": "-4 + sqrt(5)",
+   "y2": 4,
+   "y_intercept": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "-2",
+   "4",
+   "concave_down",
+   "-18 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} \\\\ &= (x + 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ -3 + 2k = -3",
+      "\\Rightarrow\\ 2k = 0\\ \\Rightarrow\\ k = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 6 x = 3x(x + 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 0\\ \\text{or}\\ x = -2",
+      "f(0) = 0,\\quad f(-2) = 4",
+      "\\text{turning points: } (0;\\ 0)\\ \\text{and}\\ (-2;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 1\\right)",
+      "f''(-4) = -18 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = -3\\ (\\text{single}),\\ x = 0\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 0",
+      "\\text{turning points: } (0;\\ 0),\\ (-2;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-2 < x < 0$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 12 x",
+      "d(x) = h(x) - f(x) = - x^{3} - 9 x^{2} - 12 x",
+      "d'(x) = - 3 x^{2} - 18 x - 12 = 0\\ \\Rightarrow\\ x = -3 + \\sqrt{5}\\in (-2;\\ 0)",
+      "d(-3 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} \\\\ &= (x + 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 0\\ \\Rightarrow\\ k = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (0;\\ 0)\\ \\text{and}\\ (-2;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-4) = -18 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (0;\\ 0),\\ (-2;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-2 < x < 0$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-3 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 9*x**2 - 12*x",
+   "d_max": "-18 + 10*sqrt(5)",
+   "f_double": "6*(x + 1)",
+   "f_double_q": -18,
+   "f_expanded": "x**3 + 3*x**2",
+   "f_prime": "3*x**2 + 6*x",
+   "h": "-6*x**2 - 12*x",
+   "hi": 0,
+   "k": 0,
+   "lo": -2,
+   "p": -3,
+   "q": -4,
+   "x2": -2,
+   "x_star": "-3 + sqrt(5)",
+   "y2": 4,
+   "y_intercept": 0
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "0",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} - 4 \\\\ &= (x - 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -2$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 1 + 2k = -3",
+      "\\Rightarrow\\ 2k = -4\\ \\Rightarrow\\ k = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 6 x = 3x(x + 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -2\\ \\text{or}\\ x = 0",
+      "f(-2) = 0,\\quad f(0) = -4",
+      "\\text{turning points: } (-2;\\ 0)\\ \\text{and}\\ (0;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 1\\right)",
+      "f''(-3) = -12 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 1\\ (\\text{single}),\\ x = -2\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -4",
+      "\\text{turning points: } (-2;\\ 0),\\ (0;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-2 < x < 0$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 12 x",
+      "d(x) = h(x) - f(x) = - x^{3} - 9 x^{2} - 12 x + 4",
+      "d'(x) = - 3 x^{2} - 18 x - 12 = 0\\ \\Rightarrow\\ x = -3 + \\sqrt{5}\\in (-2;\\ 0)",
+      "d(-3 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} - 4 \\\\ &= (x - 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -2$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -4\\ \\Rightarrow\\ k = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-2;\\ 0)\\ \\text{and}\\ (0;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-3) = -12 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-2;\\ 0),\\ (0;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-2 < x < 0$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-3 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 9*x**2 - 12*x + 4",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x + 1)",
+   "f_double_q": -12,
+   "f_expanded": "x**3 + 3*x**2 - 4",
+   "f_prime": "3*x**2 + 6*x",
+   "h": "-6*x**2 - 12*x",
+   "hi": 0,
+   "k": -2,
+   "lo": -2,
+   "p": 1,
+   "q": -3,
+   "x2": 0,
+   "x_star": "-3 + sqrt(5)",
+   "y2": -4,
+   "y_intercept": -4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "-3",
+   "4",
+   "concave_down",
+   "-18 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 6 x^{2} + 9 x + 4 \\\\ &= (x + 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ -4 + 2k = -6",
+      "\\Rightarrow\\ 2k = -2\\ \\Rightarrow\\ k = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 12 x + 9 = 3(x + 1)(x + 3)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -1\\ \\text{or}\\ x = -3",
+      "f(-1) = 0,\\quad f(-3) = 4",
+      "\\text{turning points: } (-1;\\ 0)\\ \\text{and}\\ (-3;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 2\\right)",
+      "f''(-5) = -18 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = -4\\ (\\text{single}),\\ x = -1\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 4",
+      "\\text{turning points: } (-1;\\ 0),\\ (-3;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-3 < x < -1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 24 x - 18",
+      "d(x) = h(x) - f(x) = - x^{3} - 12 x^{2} - 33 x - 22",
+      "d'(x) = - 3 x^{2} - 24 x - 33 = 0\\ \\Rightarrow\\ x = -4 + \\sqrt{5}\\in (-3;\\ -1)",
+      "d(-4 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 6 x^{2} + 9 x + 4 \\\\ &= (x + 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -2\\ \\Rightarrow\\ k = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-1;\\ 0)\\ \\text{and}\\ (-3;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-5) = -18 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-1;\\ 0),\\ (-3;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-3 < x < -1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-4 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 12*x**2 - 33*x - 22",
+   "d_max": "-18 + 10*sqrt(5)",
+   "f_double": "6*(x + 2)",
+   "f_double_q": -18,
+   "f_expanded": "x**3 + 6*x**2 + 9*x + 4",
+   "f_prime": "3*x**2 + 12*x + 9",
+   "h": "-6*x**2 - 24*x - 18",
+   "hi": -1,
+   "k": -1,
+   "lo": -3,
+   "p": -4,
+   "q": -5,
+   "x2": -3,
+   "x_star": "-4 + sqrt(5)",
+   "y2": 4,
+   "y_intercept": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "2",
+   "4",
+   "concave_down",
+   "-18 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 9 x^{2} + 24 x - 16 \\\\ &= (x - 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 4$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 1 + 2k = 9",
+      "\\Rightarrow\\ 2k = 8\\ \\Rightarrow\\ k = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 18 x + 24 = 3(x - 4)(x - 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 4\\ \\text{or}\\ x = 2",
+      "f(4) = 0,\\quad f(2) = 4",
+      "\\text{turning points: } (4;\\ 0)\\ \\text{and}\\ (2;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 3\\right)",
+      "f''(-1) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 1\\ (\\text{single}),\\ x = 4\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -16",
+      "\\text{turning points: } (4;\\ 0),\\ (2;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $2 < x < 4$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 36 x - 48",
+      "d(x) = h(x) - f(x) = - x^{3} + 3 x^{2} + 12 x - 32",
+      "d'(x) = - 3 x^{2} + 6 x + 12 = 0\\ \\Rightarrow\\ x = 1 + \\sqrt{5}\\in (2;\\ 4)",
+      "d(1 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 9 x^{2} + 24 x - 16 \\\\ &= (x - 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 4$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 8\\ \\Rightarrow\\ k = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (4;\\ 0)\\ \\text{and}\\ (2;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -1$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-1) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (4;\\ 0),\\ (2;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $2 < x < 4$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(1 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 + 3*x**2 + 12*x - 32",
+   "d_max": "-18 + 10*sqrt(5)",
+   "f_double": "6*(x - 3)",
+   "f_double_q": -24,
+   "f_expanded": "x**3 - 9*x**2 + 24*x - 16",
+   "f_prime": "3*x**2 - 18*x + 24",
+   "h": "-6*x**2 + 36*x - 48",
+   "hi": 4,
+   "k": 4,
+   "lo": 2,
+   "p": 1,
+   "q": -1,
+   "x2": 2,
+   "x_star": "1 + sqrt(5)",
+   "y2": 4,
+   "y_intercept": -16
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "2",
+   "-32",
+   "concave_down",
+   "32*sqrt(2)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 12 x - 16 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -2$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 4 + 2k = 0",
+      "\\Rightarrow\\ 2k = -4\\ \\Rightarrow\\ k = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 12 = 3(x + 2)(x - 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -2\\ \\text{or}\\ x = 2",
+      "f(-2) = 0,\\quad f(2) = -32",
+      "\\text{turning points: } (-2;\\ 0)\\ \\text{and}\\ (2;\\ -32)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 x",
+      "f''(-4) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 4\\ (\\text{single}),\\ x = -2\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -16",
+      "\\text{turning points: } (-2;\\ 0),\\ (2;\\ -32)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-2 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = 24 - 6 x^{2}",
+      "d(x) = h(x) - f(x) = - x^{3} - 6 x^{2} + 12 x + 40",
+      "d'(x) = - 3 x^{2} - 12 x + 12 = 0\\ \\Rightarrow\\ x = -2 + 2 \\sqrt{2}\\in (-2;\\ 2)",
+      "d(-2 + 2 \\sqrt{2}) = 32 \\sqrt{2} \\approx 45{,}25"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 12 x - 16 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -2$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -4\\ \\Rightarrow\\ k = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-2;\\ 0)\\ \\text{and}\\ (2;\\ -32)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-4) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-2;\\ 0),\\ (2;\\ -32)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-2 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-2 + 2 \\sqrt{2}) = 32 \\sqrt{2} \\approx 45{,}25"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 6*x**2 + 12*x + 40",
+   "d_max": "32*sqrt(2)",
+   "f_double": "6*x",
+   "f_double_q": -24,
+   "f_expanded": "x**3 - 12*x - 16",
+   "f_prime": "3*x**2 - 12",
+   "h": "24 - 6*x**2",
+   "hi": 2,
+   "k": -2,
+   "lo": -2,
+   "p": 4,
+   "q": -4,
+   "x2": 2,
+   "x_star": "-2 + 2*sqrt(2)",
+   "y2": -32,
+   "y_intercept": -16
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "3",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 6 x^{2} + 9 x - 4 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 4 + 2k = 6",
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 12 x + 9 = 3(x - 1)(x - 3)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 1\\ \\text{or}\\ x = 3",
+      "f(1) = 0,\\quad f(3) = -4",
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (3;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 2\\right)",
+      "f''(-3) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 4\\ (\\text{single}),\\ x = 1\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -4",
+      "\\text{turning points: } (1;\\ 0),\\ (3;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 24 x - 18",
+      "d(x) = h(x) - f(x) = - x^{3} + 15 x - 14",
+      "d'(x) = 15 - 3 x^{2} = 0\\ \\Rightarrow\\ x = \\sqrt{5}\\in (1;\\ 3)",
+      "d(\\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 6 x^{2} + 9 x - 4 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (3;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-3) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0),\\ (3;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(\\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 + 15*x - 14",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x - 2)",
+   "f_double_q": -30,
+   "f_expanded": "x**3 - 6*x**2 + 9*x - 4",
+   "f_prime": "3*x**2 - 12*x + 9",
+   "h": "-6*x**2 + 24*x - 18",
+   "hi": 3,
+   "k": 1,
+   "lo": 1,
+   "p": 4,
+   "q": -3,
+   "x2": 3,
+   "x_star": "sqrt(5)",
+   "y2": -4,
+   "y_intercept": -4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "-1",
+   "4",
+   "concave_down",
+   "-18 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x + 2 \\\\ &= (x + 2)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ -2 + 2k = 0",
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 3 = 3(x - 1)(x + 1)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 1\\ \\text{or}\\ x = -1",
+      "f(1) = 0,\\quad f(-1) = 4",
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (-1;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 x",
+      "f''(-5) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = -2\\ (\\text{single}),\\ x = 1\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 2",
+      "\\text{turning points: } (1;\\ 0),\\ (-1;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-1 < x < 1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = 6 - 6 x^{2}",
+      "d(x) = h(x) - f(x) = - x^{3} - 6 x^{2} + 3 x + 4",
+      "d'(x) = - 3 x^{2} - 12 x + 3 = 0\\ \\Rightarrow\\ x = -2 + \\sqrt{5}\\in (-1;\\ 1)",
+      "d(-2 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x + 2 \\\\ &= (x + 2)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (-1;\\ 4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-5) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0),\\ (-1;\\ 4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-1 < x < 1$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-2 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 6*x**2 + 3*x + 4",
+   "d_max": "-18 + 10*sqrt(5)",
+   "f_double": "6*x",
+   "f_double_q": -30,
+   "f_expanded": "x**3 - 3*x + 2",
+   "f_prime": "3*x**2 - 3",
+   "h": "6 - 6*x**2",
+   "hi": 1,
+   "k": 1,
+   "lo": -1,
+   "p": -2,
+   "q": -5,
+   "x2": -1,
+   "x_star": "-2 + sqrt(5)",
+   "y2": 4,
+   "y_intercept": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "2",
+   "-32",
+   "concave_down",
+   "32*sqrt(2)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 12 x - 16 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -2$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 4 + 2k = 0",
+      "\\Rightarrow\\ 2k = -4\\ \\Rightarrow\\ k = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 12 = 3(x + 2)(x - 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -2\\ \\text{or}\\ x = 2",
+      "f(-2) = 0,\\quad f(2) = -32",
+      "\\text{turning points: } (-2;\\ 0)\\ \\text{and}\\ (2;\\ -32)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 x",
+      "f''(-3) = -18 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 4\\ (\\text{single}),\\ x = -2\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -16",
+      "\\text{turning points: } (-2;\\ 0),\\ (2;\\ -32)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-2 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = 24 - 6 x^{2}",
+      "d(x) = h(x) - f(x) = - x^{3} - 6 x^{2} + 12 x + 40",
+      "d'(x) = - 3 x^{2} - 12 x + 12 = 0\\ \\Rightarrow\\ x = -2 + 2 \\sqrt{2}\\in (-2;\\ 2)",
+      "d(-2 + 2 \\sqrt{2}) = 32 \\sqrt{2} \\approx 45{,}25"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 12 x - 16 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -2$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -4\\ \\Rightarrow\\ k = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-2;\\ 0)\\ \\text{and}\\ (2;\\ -32)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -3$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-3) = -18 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-2;\\ 0),\\ (2;\\ -32)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-2 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-2 + 2 \\sqrt{2}) = 32 \\sqrt{2} \\approx 45{,}25"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 6*x**2 + 12*x + 40",
+   "d_max": "32*sqrt(2)",
+   "f_double": "6*x",
+   "f_double_q": -18,
+   "f_expanded": "x**3 - 12*x - 16",
+   "f_prime": "3*x**2 - 12",
+   "h": "24 - 6*x**2",
+   "hi": 2,
+   "k": -2,
+   "lo": -2,
+   "p": 4,
+   "q": -3,
+   "x2": 2,
+   "x_star": "-2 + 2*sqrt(2)",
+   "y2": -32,
+   "y_intercept": -16
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "2",
+   "-108",
+   "concave_down",
+   "38 + 26*sqrt(13)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} - 24 x - 80 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 5 + 2k = -3",
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 6 x - 24 = 3(x + 4)(x - 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -4\\ \\text{or}\\ x = 2",
+      "f(-4) = 0,\\quad f(2) = -108",
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (2;\\ -108)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -8$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 1\\right)",
+      "f''(-8) = -42 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 5\\ (\\text{single}),\\ x = -4\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -80",
+      "\\text{turning points: } (-4;\\ 0),\\ (2;\\ -108)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 12 x + 48",
+      "d(x) = h(x) - f(x) = - x^{3} - 9 x^{2} + 12 x + 128",
+      "d'(x) = - 3 x^{2} - 18 x + 12 = 0\\ \\Rightarrow\\ x = -3 + \\sqrt{13}\\in (-4;\\ 2)",
+      "d(-3 + \\sqrt{13}) = 38 + 26 \\sqrt{13} \\approx 131{,}74"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 3 x^{2} - 24 x - 80 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (2;\\ -108)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -8$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-8) = -42 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0),\\ (2;\\ -108)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-3 + \\sqrt{13}) = 38 + 26 \\sqrt{13} \\approx 131{,}74"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 9*x**2 + 12*x + 128",
+   "d_max": "38 + 26*sqrt(13)",
+   "f_double": "6*(x + 1)",
+   "f_double_q": -42,
+   "f_expanded": "x**3 + 3*x**2 - 24*x - 80",
+   "f_prime": "3*x**2 + 6*x - 24",
+   "h": "-6*x**2 - 12*x + 48",
+   "hi": 2,
+   "k": -4,
+   "lo": -4,
+   "p": 5,
+   "q": -8,
+   "x2": 2,
+   "x_star": "-3 + sqrt(13)",
+   "y2": -108,
+   "y_intercept": -80
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "2",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} \\\\ &= (x - 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 3 + 2k = 3",
+      "\\Rightarrow\\ 2k = 0\\ \\Rightarrow\\ k = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 6 x = 3x(x - 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 0\\ \\text{or}\\ x = 2",
+      "f(0) = 0,\\quad f(2) = -4",
+      "\\text{turning points: } (0;\\ 0)\\ \\text{and}\\ (2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 1\\right)",
+      "f''(-4) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 3\\ (\\text{single}),\\ x = 0\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 0",
+      "\\text{turning points: } (0;\\ 0),\\ (2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $0 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 12 x",
+      "d(x) = h(x) - f(x) = - x^{3} - 3 x^{2} + 12 x",
+      "d'(x) = - 3 x^{2} - 6 x + 12 = 0\\ \\Rightarrow\\ x = -1 + \\sqrt{5}\\in (0;\\ 2)",
+      "d(-1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x^{2} \\\\ &= (x - 3)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 0\\ \\Rightarrow\\ k = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (0;\\ 0)\\ \\text{and}\\ (2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-4) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (0;\\ 0),\\ (2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $0 < x < 2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 3*x**2 + 12*x",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x - 1)",
+   "f_double_q": -30,
+   "f_expanded": "x**3 - 3*x**2",
+   "f_prime": "3*x**2 - 6*x",
+   "h": "-6*x**2 + 12*x",
+   "hi": 2,
+   "k": 0,
+   "lo": 0,
+   "p": 3,
+   "q": -4,
+   "x2": 2,
+   "x_star": "-1 + sqrt(5)",
+   "y2": -4,
+   "y_intercept": 0
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-2",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 9 x^{2} + 24 x + 16 \\\\ &= (x + 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ -1 + 2k = -9",
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 18 x + 24 = 3(x + 4)(x + 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -4\\ \\text{or}\\ x = -2",
+      "f(-4) = 0,\\quad f(-2) = -4",
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (-2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 3\\right)",
+      "f''(-5) = -12 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = -1\\ (\\text{single}),\\ x = -4\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 16",
+      "\\text{turning points: } (-4;\\ 0),\\ (-2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < -2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 36 x - 48",
+      "d(x) = h(x) - f(x) = - x^{3} - 15 x^{2} - 60 x - 64",
+      "d'(x) = - 3 x^{2} - 30 x - 60 = 0\\ \\Rightarrow\\ x = -5 + \\sqrt{5}\\in (-4;\\ -2)",
+      "d(-5 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 9 x^{2} + 24 x + 16 \\\\ &= (x + 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (-2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-5) = -12 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0),\\ (-2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < -2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-5 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 15*x**2 - 60*x - 64",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x + 3)",
+   "f_double_q": -12,
+   "f_expanded": "x**3 + 9*x**2 + 24*x + 16",
+   "f_prime": "3*x**2 + 18*x + 24",
+   "h": "-6*x**2 - 36*x - 48",
+   "hi": -2,
+   "k": -4,
+   "lo": -4,
+   "p": -1,
+   "q": -5,
+   "x2": -2,
+   "x_star": "-5 + sqrt(5)",
+   "y2": -4,
+   "y_intercept": 16
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-2",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 9 x^{2} + 24 x + 16 \\\\ &= (x + 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ -1 + 2k = -9",
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 18 x + 24 = 3(x + 4)(x + 2)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = -4\\ \\text{or}\\ x = -2",
+      "f(-4) = 0,\\quad f(-2) = -4",
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (-2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x + 3\\right)",
+      "f''(-5) = -12 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = -1\\ (\\text{single}),\\ x = -4\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = 16",
+      "\\text{turning points: } (-4;\\ 0),\\ (-2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < -2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} - 36 x - 48",
+      "d(x) = h(x) - f(x) = - x^{3} - 15 x^{2} - 60 x - 64",
+      "d'(x) = - 3 x^{2} - 30 x - 60 = 0\\ \\Rightarrow\\ x = -5 + \\sqrt{5}\\in (-4;\\ -2)",
+      "d(-5 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 9 x^{2} + 24 x + 16 \\\\ &= (x + 1)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = -4$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (-2;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -5$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-5) = -12 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (-4;\\ 0),\\ (-2;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < -2$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(-5 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 - 15*x**2 - 60*x - 64",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x + 3)",
+   "f_double_q": -12,
+   "f_expanded": "x**3 + 9*x**2 + 24*x + 16",
+   "f_prime": "3*x**2 + 18*x + 24",
+   "h": "-6*x**2 - 36*x - 48",
+   "hi": -2,
+   "k": -4,
+   "lo": -4,
+   "p": -1,
+   "q": -5,
+   "x2": -2,
+   "x_star": "-5 + sqrt(5)",
+   "y2": -4,
+   "y_intercept": 16
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "3",
+   "-4",
+   "concave_down",
+   "-14 + 10*sqrt(5)"
+  ],
+  "card": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 6 x^{2} + 9 x - 4 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "x^2\\text{-coefficient}:\\ 4 + 2k = 6",
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 12 x + 9 = 3(x - 1)(x - 3)",
+      "f'(x) = 0\\ \\Rightarrow\\ x = 1\\ \\text{or}\\ x = 3",
+      "f(1) = 0,\\quad f(3) = -4",
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (3;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -2$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(x) = 6 \\left(x - 2\\right)",
+      "f''(-2) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "x\\text{-intercepts: } x = 4\\ (\\text{single}),\\ x = 1\\ (\\text{double \u2014 touches the axis})",
+      "y\\text{-intercept: } f(0) = -4",
+      "\\text{turning points: } (1;\\ 0),\\ (3;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "h(x) = -2f'(x) = - 6 x^{2} + 24 x - 18",
+      "d(x) = h(x) - f(x) = - x^{3} + 15 x - 14",
+      "d'(x) = 15 - 3 x^{2} = 0\\ \\Rightarrow\\ x = \\sqrt{5}\\in (1;\\ 3)",
+      "d(\\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 6 x^{2} + 9 x - 4 \\\\ &= (x - 4)(x - k)^2\\end{aligned}",
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $k = 1$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (3;\\ -4)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Describe the concavity of $f$ at $x = -2$.",
+     "marks": 2,
+     "memo_steps": [
+      "f''(-2) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{turning points: } (1;\\ 0),\\ (3;\\ -4)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $1 < x < 3$, if $h(x) = -2f'(x)$.",
+     "marks": 6,
+     "memo_steps": [
+      "d(\\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "concavity_q": "concave_down",
+   "d": "-x**3 + 15*x - 14",
+   "d_max": "-14 + 10*sqrt(5)",
+   "f_double": "6*(x - 2)",
+   "f_double_q": -24,
+   "f_expanded": "x**3 - 6*x**2 + 9*x - 4",
+   "f_prime": "3*x**2 - 12*x + 9",
+   "h": "-6*x**2 + 24*x - 18",
+   "hi": 3,
+   "k": 1,
+   "lo": 1,
+   "p": 4,
+   "q": -2,
+   "x2": 3,
+   "x_star": "sqrt(5)",
+   "y2": -4,
+   "y_intercept": -4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "x2"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "y2"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "concavity_q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "d_max"
+   }
+  ]
+ }
+}

@@ -1,0 +1,4968 @@
+{
+ "0": {
+  "canonicals": [
+   "-90",
+   "Union({0}, Interval.Lopen(90, 180))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\ge 0 \\text{ where the graph is on or above the } x\\text{-axis}",
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = -\\sin x \\Rightarrow 2\\sin^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ,\\ 0^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Lopen(90, 180))",
+   "asym_half": "neg",
+   "g_sign": -1,
+   "meets": [
+    -45,
+    0
+   ],
+   "sign_half": "pos",
+   "sign_rel": "ge",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "90",
+   "Union({0}, Interval.Ropen(-180, -90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\ge 0 \\text{ where the graph is on or above the } x\\text{-axis}",
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = \\sin x \\Rightarrow 2\\cos^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Ropen(-180, -90))",
+   "asym_half": "pos",
+   "g_sign": 1,
+   "meets": [
+    45
+   ],
+   "sign_half": "neg",
+   "sign_rel": "ge",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "90",
+   "Union({-180}, Interval.Lopen(-90, 0))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = \\sin x \\Rightarrow 2\\sin^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 0^\\circ,\\ 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({-180}, Interval.Lopen(-90, 0))",
+   "asym_half": "pos",
+   "g_sign": -1,
+   "meets": [
+    0,
+    45
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "90",
+   "Union({0}, Interval.Ropen(-180, -90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = -\\sin x \\Rightarrow 2\\sin^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ,\\ 0^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Ropen(-180, -90))",
+   "asym_half": "pos",
+   "g_sign": -1,
+   "meets": [
+    -45,
+    0
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "90",
+   "Union({-180}, Interval.Lopen(-90, 0))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\ge 0 \\text{ where the graph is on or above the } x\\text{-axis}",
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = -\\sin x \\Rightarrow 2\\sin^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ,\\ 0^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({-180}, Interval.Lopen(-90, 0))",
+   "asym_half": "pos",
+   "g_sign": -1,
+   "meets": [
+    -45,
+    0
+   ],
+   "sign_half": "neg",
+   "sign_rel": "ge",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-90",
+   "Union({0}, Interval.Ropen(-180, -90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = -\\sin x \\Rightarrow 2\\sin^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ,\\ 0^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Ropen(-180, -90))",
+   "asym_half": "neg",
+   "g_sign": -1,
+   "meets": [
+    -45,
+    0
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "90",
+   "Union({180}, Interval.Ropen(0, 90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\ge 0 \\text{ where the graph is on or above the } x\\text{-axis}",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = \\sin x \\Rightarrow 2\\cos^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({180}, Interval.Ropen(0, 90))",
+   "asym_half": "pos",
+   "g_sign": 1,
+   "meets": [
+    45
+   ],
+   "sign_half": "pos",
+   "sign_rel": "ge",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-90",
+   "Union({-180}, Interval.Lopen(-90, 0))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = \\sin x \\Rightarrow 2\\cos^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({-180}, Interval.Lopen(-90, 0))",
+   "asym_half": "neg",
+   "g_sign": 1,
+   "meets": [
+    45
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "90",
+   "Union({0}, Interval.Lopen(90, 180))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\ge 0 \\text{ where the graph is on or above the } x\\text{-axis}",
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = -\\sin x \\Rightarrow 2\\sin^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ,\\ 0^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Lopen(90, 180))",
+   "asym_half": "pos",
+   "g_sign": -1,
+   "meets": [
+    -45,
+    0
+   ],
+   "sign_half": "pos",
+   "sign_rel": "ge",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "90",
+   "Union({180}, Interval.Ropen(0, 90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = -\\sin x \\Rightarrow 2\\sin^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ,\\ 0^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({180}, Interval.Ropen(0, 90))",
+   "asym_half": "pos",
+   "g_sign": -1,
+   "meets": [
+    -45,
+    0
+   ],
+   "sign_half": "pos",
+   "sign_rel": "le",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "90",
+   "Union({0}, Interval.Lopen(90, 180))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = \\sin x \\Rightarrow 2\\cos^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Lopen(90, 180))",
+   "asym_half": "pos",
+   "g_sign": 1,
+   "meets": [
+    45
+   ],
+   "sign_half": "pos",
+   "sign_rel": "le",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "-90",
+   "Union({180}, Interval.Ropen(0, 90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\ge 0 \\text{ where the graph is on or above the } x\\text{-axis}",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = \\sin x \\Rightarrow 2\\cos^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({180}, Interval.Ropen(0, 90))",
+   "asym_half": "neg",
+   "g_sign": 1,
+   "meets": [
+    45
+   ],
+   "sign_half": "pos",
+   "sign_rel": "ge",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-90",
+   "Union({0}, Interval.Lopen(90, 180))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = \\sin x \\Rightarrow 2\\cos^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Lopen(90, 180))",
+   "asym_half": "neg",
+   "g_sign": 1,
+   "meets": [
+    45
+   ],
+   "sign_half": "pos",
+   "sign_rel": "le",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-90",
+   "Union({0}, Interval.Lopen(90, 180))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = \\sin x \\Rightarrow 2\\sin^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 0^\\circ,\\ 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Lopen(90, 180))",
+   "asym_half": "neg",
+   "g_sign": -1,
+   "meets": [
+    0,
+    45
+   ],
+   "sign_half": "pos",
+   "sign_rel": "le",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "90",
+   "Union({180}, Interval.Ropen(0, 90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\ge 0 \\text{ where the graph is on or above the } x\\text{-axis}",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = \\sin x \\Rightarrow 2\\sin^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 0^\\circ,\\ 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({180}, Interval.Ropen(0, 90))",
+   "asym_half": "pos",
+   "g_sign": -1,
+   "meets": [
+    0,
+    45
+   ],
+   "sign_half": "pos",
+   "sign_rel": "ge",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "-90",
+   "Union({0}, Interval.Lopen(90, 180))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = \\sin x \\Rightarrow 2\\cos^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Lopen(90, 180))",
+   "asym_half": "neg",
+   "g_sign": 1,
+   "meets": [
+    45
+   ],
+   "sign_half": "pos",
+   "sign_rel": "le",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-90",
+   "Union({0}, Interval.Lopen(90, 180))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\ge 0 \\text{ where the graph is on or above the } x\\text{-axis}",
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "70470b8e0c71e2a3",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = -\\sin x \\Rightarrow 2\\cos^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "70470b8e0c71e2a3",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Lopen(90, 180))",
+   "asym_half": "neg",
+   "g_sign": 1,
+   "meets": [
+    -45
+   ],
+   "sign_half": "pos",
+   "sign_rel": "ge",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "-90",
+   "Union({0}, Interval.Ropen(-180, -90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "70470b8e0c71e2a3",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = -\\sin x \\Rightarrow 2\\cos^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "70470b8e0c71e2a3",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Ropen(-180, -90))",
+   "asym_half": "neg",
+   "g_sign": 1,
+   "meets": [
+    -45
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "-90",
+   "Union({0}, Interval.Lopen(90, 180))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\ge 0 \\text{ where the graph is on or above the } x\\text{-axis}",
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "70470b8e0c71e2a3",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = -\\sin x \\Rightarrow 2\\cos^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "70470b8e0c71e2a3",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Lopen(90, 180))",
+   "asym_half": "neg",
+   "g_sign": 1,
+   "meets": [
+    -45
+   ],
+   "sign_half": "pos",
+   "sign_rel": "ge",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "90",
+   "Union({-180}, Interval.Lopen(-90, 0))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = \\sin x \\Rightarrow 2\\cos^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({-180}, Interval.Lopen(-90, 0))",
+   "asym_half": "pos",
+   "g_sign": 1,
+   "meets": [
+    45
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "90",
+   "Union({0}, Interval.Ropen(-180, -90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = -\\sin x \\Rightarrow 2\\sin^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ,\\ 0^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Ropen(-180, -90))",
+   "asym_half": "pos",
+   "g_sign": -1,
+   "meets": [
+    -45,
+    0
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-90",
+   "Union({-180}, Interval.Lopen(-90, 0))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = \\sin x \\Rightarrow 2\\cos^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({-180}, Interval.Lopen(-90, 0))",
+   "asym_half": "neg",
+   "g_sign": 1,
+   "meets": [
+    45
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "90",
+   "Union({0}, Interval.Ropen(-180, -90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\ge 0 \\text{ where the graph is on or above the } x\\text{-axis}",
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = \\sin x \\Rightarrow 2\\sin^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 0^\\circ,\\ 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Ropen(-180, -90))",
+   "asym_half": "pos",
+   "g_sign": -1,
+   "meets": [
+    0,
+    45
+   ],
+   "sign_half": "neg",
+   "sign_rel": "ge",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "90",
+   "Union({0}, Interval.Lopen(90, 180))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = \\sin x \\Rightarrow 2\\cos^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = 0^\\circ \\text{ or } x \\in (90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "bbbb0f9a09b7011c",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Lopen(90, 180))",
+   "asym_half": "pos",
+   "g_sign": 1,
+   "meets": [
+    45
+   ],
+   "sign_half": "pos",
+   "sign_rel": "le",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-90",
+   "Union({180}, Interval.Ropen(0, 90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\ge 0 \\text{ where the graph is on or above the } x\\text{-axis}",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = \\sin x \\Rightarrow 2\\sin^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 0^\\circ,\\ 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\ge 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({180}, Interval.Ropen(0, 90))",
+   "asym_half": "neg",
+   "g_sign": -1,
+   "meets": [
+    0,
+    45
+   ],
+   "sign_half": "pos",
+   "sign_rel": "ge",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "-90",
+   "Union({180}, Interval.Ropen(0, 90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = 0^\\circ,\\ 180^\\circ; \\text{ asymptote at } x = 90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = -\\sin x \\Rightarrow 2\\sin^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ,\\ 0^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [-180^\\circ;\\ 0^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = -90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [0^\\circ;\\ 180^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\text{ or } x = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "-90",
+   "answer_period": "180",
+   "answer_sign": "Union({180}, Interval.Ropen(0, 90))",
+   "asym_half": "neg",
+   "g_sign": -1,
+   "meets": [
+    -45,
+    0
+   ],
+   "sign_half": "pos",
+   "sign_rel": "le",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "90",
+   "Union({-180}, Interval.Lopen(-90, 0))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = \\sin x \\Rightarrow 2\\sin^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 0^\\circ,\\ 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({-180}, Interval.Lopen(-90, 0))",
+   "asym_half": "pos",
+   "g_sign": -1,
+   "meets": [
+    0,
+    45
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "90",
+   "Union({0}, Interval.Ropen(-180, -90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-180^\\circ;\\ 2),\\ (0^\\circ;\\ 2),\\ (180^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-90^\\circ;\\ 0),\\ (90^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "70470b8e0c71e2a3",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\cos^3 x = -\\sin x \\Rightarrow 2\\cos^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\cos^2 x = 1 + \\cos 2x, \\text{ so } 1 + \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 + \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 + \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 2)"
+     ],
+     "memo_svg": "70470b8e0c71e2a3",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\cos^3 x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Ropen(-180, -90))",
+   "asym_half": "pos",
+   "g_sign": 1,
+   "meets": [
+    -45
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "90",
+   "Union({-180}, Interval.Lopen(-90, 0))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = \\sin x \\Rightarrow 2\\sin^2 x = \\frac{\\sin x}{\\cos x} = \\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = \\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = 0^\\circ,\\ 45^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c5d2a588e243ad93",
+   "instruction": "The graph of $f(x) = \\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x = -180^\\circ \\text{ or } x \\in (-90^\\circ;\\ 0^\\circ]"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "5e82f0527170c0b5",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x - \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = k \\cdot 180^\\circ \\text{ or } x = 45^\\circ + k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({-180}, Interval.Lopen(-90, 0))",
+   "asym_half": "pos",
+   "g_sign": -1,
+   "meets": [
+    0,
+    45
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "90",
+   "Union({0}, Interval.Ropen(-180, -90))",
+   "180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan x \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ + k \\cdot 180^\\circ",
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "f(x) = 0 \\text{ at } x = -180^\\circ,\\ 0^\\circ; \\text{ asymptote at } x = -90^\\circ",
+      "f(x) \\le 0 \\text{ where the graph is on or below the } x\\text{-axis}",
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{maxima } (-90^\\circ;\\ 2),\\ (90^\\circ;\\ 2)",
+      "\\text{minima on the } x\\text{-axis } (-180^\\circ;\\ 0),\\ (0^\\circ;\\ 0),\\ (180^\\circ;\\ 0)",
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "2\\sin^2 x \\cos x = -\\sin x \\Rightarrow 2\\sin^2 x = -\\frac{\\sin x}{\\cos x} = -\\tan x",
+      "2\\sin^2 x = 1 - \\cos 2x, \\text{ so } 1 - \\cos 2x = -\\tan x",
+      "f(x) = g(x) \\text{ where the graphs meet: } x = -45^\\circ,\\ 0^\\circ \\text{ (repeating every } 180^\\circ)",
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9459516a17dd9b0f",
+   "instruction": "The graph of $f(x) = -\\tan x$ is drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of the asymptote of $f$ for $x \\in [0^\\circ;\\ 180^\\circ]$.",
+     "marks": 1,
+     "memo_steps": [
+      "x = 90^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x$, $x \\in [-180^\\circ;\\ 0^\\circ]$, is $f(x) \\le 0$?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ) \\text{ or } x = 0^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Given $g(x) = 1 - \\cos 2x$. Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "3.1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "On the same set of axes, draw the graph of $g(x) = 1 - \\cos 2x$ for $x \\in [-180^\\circ;\\ 180^\\circ]$. Show the intercepts and the turning points.",
+     "marks": 3,
+     "memo_steps": [
+      "y\\text{-intercept } (0;\\ 0)"
+     ],
+     "memo_svg": "34a1f1eb735ce97f",
+     "suffix": "3.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use the graphs to determine the general solution of $2\\sin^2 x \\cos x + \\sin x = 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 180^\\circ \\text{ or } x = k \\cdot 180^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_asymptote": "90",
+   "answer_period": "180",
+   "answer_sign": "Union({0}, Interval.Ropen(-180, -90))",
+   "asym_half": "pos",
+   "g_sign": -1,
+   "meets": [
+    -45,
+    0
+   ],
+   "sign_half": "neg",
+   "sign_rel": "le",
+   "t": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_sign"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   }
+  ]
+ }
+}

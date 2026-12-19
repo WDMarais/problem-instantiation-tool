@@ -1,0 +1,2642 @@
+{
+ "0": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "700a60e837166e3f",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 8$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{8}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{8}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{8}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=8\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{8(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{8\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=8\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=8\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "700a60e837166e3f",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 8$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{8}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{8}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=8\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=8\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{8}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{8}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{8}{\\tan \\theta}"
+   ],
+   "dc_latex": "8\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{8(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{8\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=8\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=8\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 8,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ },
+ "1": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0430ae9e2aa7778d",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 4$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 4\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{4}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=4\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{4\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{4\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=4\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0430ae9e2aa7778d",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 4$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 4\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=4\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "4\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{4}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=4\\tan \\theta"
+   ],
+   "dc_latex": "4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{4\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{4\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=4\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 4,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "10": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b06054caa1e1aa97",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 11$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 11\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{11}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=11\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{11\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{11\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=11\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b06054caa1e1aa97",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 11$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 11\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=11\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "11\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{11}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=11\\tan \\theta"
+   ],
+   "dc_latex": "11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{11\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{11\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=11\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 11,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "11": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4e8f58147acb03d1",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 9$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{9}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{9}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{9}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{9(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{9\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=9\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4e8f58147acb03d1",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 9$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{9}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{9}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{9}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{9}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{9}{\\tan \\theta}"
+   ],
+   "dc_latex": "9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{9(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{9\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=9\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 9,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ },
+ "12": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4e8f58147acb03d1",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 9$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{9}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{9}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{9}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{9(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{9\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=9\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4e8f58147acb03d1",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 9$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{9}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{9}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{9}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{9}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{9}{\\tan \\theta}"
+   ],
+   "dc_latex": "9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{9(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{9\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=9\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 9,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ },
+ "13": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8a2b18e6c64b2962",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 6$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{6}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{6}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{6}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=6\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{6(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{6\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=6\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=6\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8a2b18e6c64b2962",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 6$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{6}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{6}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=6\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=6\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{6}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{6}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{6}{\\tan \\theta}"
+   ],
+   "dc_latex": "6\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{6(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{6\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=6\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=6\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 6,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ },
+ "14": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "15302bbfaf14775b",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 3$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 3\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{3}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=3\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{3\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{3\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=3\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "15302bbfaf14775b",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 3$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 3\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=3\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "3\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{3}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=3\\tan \\theta"
+   ],
+   "dc_latex": "3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{3\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{3\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=3\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 3,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "15": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4286e422279e49ab",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 5$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 5\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{5}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=5\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{5\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{5\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=5\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4286e422279e49ab",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 5$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 5\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=5\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "5\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{5}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=5\\tan \\theta"
+   ],
+   "dc_latex": "5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{5\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{5\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=5\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 5,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "16": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "87e7d24e8f181814",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 7$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{7}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{7}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{7}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=7\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{7(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{7\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=7\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=7\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "87e7d24e8f181814",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 7$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{7}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{7}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=7\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=7\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{7}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{7}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{7}{\\tan \\theta}"
+   ],
+   "dc_latex": "7\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{7(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{7\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=7\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=7\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 7,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ },
+ "17": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8ba843c348edfbef",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 10$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{10}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{10}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{10}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=10\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{10(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{10\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=10\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=10\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8ba843c348edfbef",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 10$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{10}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{10}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=10\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=10\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{10}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{10}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{10}{\\tan \\theta}"
+   ],
+   "dc_latex": "10\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{10(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{10\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=10\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=10\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 10,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ },
+ "18": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0430ae9e2aa7778d",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 4$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 4\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{4}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=4\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{4\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{4\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=4\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0430ae9e2aa7778d",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 4$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 4\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=4\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "4\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{4}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=4\\tan \\theta"
+   ],
+   "dc_latex": "4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{4\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{4\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=4\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 4,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "19": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b4a333868e8f2fa9",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 12$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 12\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{12}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=12\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{12\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{12\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=12\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b4a333868e8f2fa9",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 12$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 12\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=12\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "12\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{12}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=12\\tan \\theta"
+   ],
+   "dc_latex": "12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{12\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{12\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=12\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 12,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "2": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "14cf099320b10636",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 2$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 2\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{2}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=2\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=2\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{2\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{2\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=2\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=2\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "14cf099320b10636",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 2$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 2\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=2\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=2\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=2\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "2\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{2}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=2\\tan \\theta"
+   ],
+   "dc_latex": "2\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{2\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{2\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=2\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=2\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 2,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "20": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b4a333868e8f2fa9",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 12$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 12\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{12}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=12\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{12\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{12\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=12\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b4a333868e8f2fa9",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 12$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 12\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=12\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "12\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{12}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=12\\tan \\theta"
+   ],
+   "dc_latex": "12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{12\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{12\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=12\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=12\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 12,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "21": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "02282fb0c13e8857",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 4$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{4}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{4}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{4}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=4\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{4(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{4\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=4\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=4\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "02282fb0c13e8857",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 4$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{4}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{4}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=4\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=4\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{4}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{4}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{4}{\\tan \\theta}"
+   ],
+   "dc_latex": "4\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{4(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{4\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=4\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=4\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 4,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ },
+ "22": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0430ae9e2aa7778d",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 4$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 4\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{4}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=4\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{4\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{4\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=4\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0430ae9e2aa7778d",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 4$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 4\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=4\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "4\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{4}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=4\\tan \\theta"
+   ],
+   "dc_latex": "4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{4\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{4\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=4\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=4\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 4,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "23": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5e5d349f4c74b044",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 6$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 6\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{6}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=6\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=6\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{6\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{6\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=6\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=6\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5e5d349f4c74b044",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 6$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 6\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=6\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=6\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=6\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "6\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{6}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=6\\tan \\theta"
+   ],
+   "dc_latex": "6\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{6\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{6\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=6\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=6\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 6,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "24": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "893dcf37ebe76a7c",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 8$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 8\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{8}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=8\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{8\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{8\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=8\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "893dcf37ebe76a7c",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 8$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 8\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=8\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "8\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{8}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=8\\tan \\theta"
+   ],
+   "dc_latex": "8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{8\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{8\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=8\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 8,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "25": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "893dcf37ebe76a7c",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 8$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 8\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{8}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=8\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{8\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{8\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=8\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "893dcf37ebe76a7c",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 8$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 8\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=8\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "8\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{8}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=8\\tan \\theta"
+   ],
+   "dc_latex": "8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{8\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{8\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=8\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=8\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 8,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "26": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4286e422279e49ab",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 5$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 5\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{5}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=5\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{5\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{5\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=5\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4286e422279e49ab",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 5$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 5\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=5\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "5\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{5}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=5\\tan \\theta"
+   ],
+   "dc_latex": "5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{5\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{5\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=5\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 5,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "27": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "11b1605b790e86cc",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 12$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{12}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{12}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{12}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=12\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{12(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{12\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=12\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=12\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "11b1605b790e86cc",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 12$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{12}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{12}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=12\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=12\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{12}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{12}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{12}{\\tan \\theta}"
+   ],
+   "dc_latex": "12\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{12(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{12\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=12\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=12\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 12,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ },
+ "28": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "15302bbfaf14775b",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 3$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 3\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{3}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=3\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{3\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{3\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=3\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "15302bbfaf14775b",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 3$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 3\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=3\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "3\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{3}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=3\\tan \\theta"
+   ],
+   "dc_latex": "3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{3\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{3\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=3\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=3\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 3,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "29": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "723fd674f1d379f8",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 10$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 10\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{10}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=10\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=10\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{10\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{10\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=10\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=10\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "723fd674f1d379f8",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 10$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 10\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=10\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=10\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=10\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "10\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{10}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=10\\tan \\theta"
+   ],
+   "dc_latex": "10\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{10\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{10\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=10\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=10\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 10,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "3": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4286e422279e49ab",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 5$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 5\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{5}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=5\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{5\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{5\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=5\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4286e422279e49ab",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 5$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 5\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=5\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "5\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{5}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=5\\tan \\theta"
+   ],
+   "dc_latex": "5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{5\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{5\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=5\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=5\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 5,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "4": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "791e274e3fd587ef",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 5$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{5}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{5}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{5}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{5(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{5\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=5\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "791e274e3fd587ef",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 5$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{5}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{5}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{5}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{5}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{5}{\\tan \\theta}"
+   ],
+   "dc_latex": "5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{5(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{5\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=5\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 5,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ },
+ "5": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "bf5980920ab78834",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 11$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{11}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{11}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{11}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=11\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{11(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{11\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=11\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=11\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "bf5980920ab78834",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 11$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{11}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{11}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=11\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=11\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{11}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{11}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{11}{\\tan \\theta}"
+   ],
+   "dc_latex": "11\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{11(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{11\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=11\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=11\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 11,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ },
+ "6": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b06054caa1e1aa97",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 11$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 11\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{11}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=11\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{11\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{11\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=11\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b06054caa1e1aa97",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 11$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 11\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=11\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "11\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{11}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=11\\tan \\theta"
+   ],
+   "dc_latex": "11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{11\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{11\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=11\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=11\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 11,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "7": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d7e6fa05ee58d745",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 7$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 7\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{BC}{7}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=7\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=7\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{7\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+      "=\\frac{7\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+      "=7\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+      "=7\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d7e6fa05ee58d745",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 7$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $B\\hat{A}C = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = 7\\tan \\theta$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=7\\tan \\theta"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=7\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=7\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "top",
+   "bc_latex": "7\\tan \\theta",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{BC}{7}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=7\\tan \\theta"
+   ],
+   "dc_latex": "7\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{7\\tan \\theta\\,(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\alpha}",
+    "=\\frac{7\\sin \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\cos \\theta\\sin \\alpha}",
+    "=7\\sin \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\cos \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\cos \\theta\\sin \\alpha}\\right)",
+    "=7\\sin \\theta\\left(1+\\frac{\\tan \\theta}{\\tan \\alpha}\\right)"
+   ],
+   "h": 7,
+   "theta_at_latex": "B\\hat{A}C",
+   "variant": "fsr:top"
+  },
+  "verifier_steps": []
+ },
+ "8": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "791e274e3fd587ef",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 5$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{5}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{5}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{5}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{5(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{5\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=5\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "791e274e3fd587ef",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 5$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{5}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{5}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{5}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{5}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{5}{\\tan \\theta}"
+   ],
+   "dc_latex": "5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{5(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{5\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=5\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=5\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 5,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ },
+ "9": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4e8f58147acb03d1",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 9$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{9}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tan \\theta=\\frac{9}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+      "BC=\\frac{9}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+      "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+      "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{9(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+      "=\\frac{9\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+      "=9\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+      "=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4e8f58147acb03d1",
+   "instruction": "$AB$ is a vertical flagpole with $AB = 9$. The points $B$, $C$ and $D$ lie in the same horizontal plane. $A\\hat{C}B = B\\hat{C}D = \\theta$ and $B\\hat{D}C = \\alpha$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $BC = \\frac{9}{\\tan \\theta}$.",
+     "marks": 1,
+     "memo_steps": [
+      "BC=\\frac{9}{\\tan \\theta}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "DC=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+     "instruction": "Show that:",
+     "marks": 5,
+     "memo_steps": [
+      "=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "at": "elevation",
+   "bc_latex": "\\frac{9}{\\tan \\theta}",
+   "bc_steps": [
+    "\\tan \\theta=\\frac{9}{BC}\\quad(\\text{in }\\triangle ABC,\\ A\\hat{B}C=90^\\circ)",
+    "BC=\\frac{9}{\\tan \\theta}"
+   ],
+   "dc_latex": "9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)",
+   "dc_steps": [
+    "D\\hat{B}C=180^\\circ-(\\alpha+\\theta)\\quad(\\angle\\text{s of }\\triangle BCD)",
+    "\\frac{DC}{\\sin[180^\\circ-(\\alpha+\\theta)]}=\\frac{BC}{\\sin \\alpha}\\quad(\\text{sine rule})",
+    "DC=\\frac{BC\\,\\sin(\\alpha+\\theta)}{\\sin \\alpha}=\\frac{9(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\tan \\theta\\sin \\alpha}",
+    "=\\frac{9\\cos \\theta(\\sin \\alpha\\cos \\theta+\\cos \\alpha\\sin \\theta)}{\\sin \\theta\\sin \\alpha}",
+    "=9\\cos \\theta\\left(\\frac{\\sin \\alpha\\cos \\theta}{\\sin \\theta\\sin \\alpha}+\\frac{\\cos \\alpha\\sin \\theta}{\\sin \\theta\\sin \\alpha}\\right)",
+    "=9\\cos \\theta\\left(\\frac{1}{\\tan \\theta}+\\frac{1}{\\tan \\alpha}\\right)"
+   ],
+   "h": 9,
+   "theta_at_latex": "A\\hat{C}B",
+   "variant": "fsr:elevation"
+  },
+  "verifier_steps": []
+ }
+}

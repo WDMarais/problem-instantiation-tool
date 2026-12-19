@@ -1,0 +1,2957 @@
+{
+ "0": [
+  {
+   "auto_marks": null,
+   "display_math": "\\begin{array}{l}144,\\ 151,\\ 253,\\ 432,\\ 436, \\\\ 547,\\ 621,\\ 652,\\ 763,\\ 820, \\\\ 1041,\\ 1077,\\ 1112,\\ 1163,\\ 1197\\end{array}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "1",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the mean of the data.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10409}{15} = 693{,}93"
+   ],
+   "number": "1.1",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the standard deviation of the data.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 355{,}07"
+   ],
+   "number": "1.2",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (338{,}86;\\ 1049{,}0)",
+    "\\text{premiums in this interval} = 8"
+   ],
+   "number": "1.3",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R829,28. Calculate the value of $k$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{below R500 (5 values): } 1416\\times (1 + \\tfrac{10}{100}) = 1557{,}6",
+    "\\text{at/above R500 (10 values): sum } = 8993",
+    "\\frac{1557{,}6 + 8993\\left(1 + \\tfrac{k}{100}\\right)}{15} = 829{,}28",
+    "\\Rightarrow\\ k = 21"
+   ],
+   "number": "1.4",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 4 & 8 & 14 & 16 \\\\ \\hline y & 56 & 73 & 91 & 105\\end{array} \\\\[3ex] \\begin{array}{c|cccc}x & 17 & 18 & 19 & 20 \\\\ \\hline y & 110 & 106 & 116 & 114\\end{array}\\end{array}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A supermarket recorded, for each of 8 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "2",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Draw a scatter plot of the data on the grid provided.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{plot the } 8 \\text{ points } (x_i;\\ y_i) \\text{ from the table}"
+   ],
+   "number": "2.1",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+    "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 3{,}77,\\quad A = \\bar{y} - B\\bar{x} = 41{,}71",
+    "\\hat{y} = 41{,}71 + 3{,}77x"
+   ],
+   "number": "2.2",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the correlation coefficient of the data.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "r = 0{,}9892"
+   ],
+   "number": "2.3",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Use the regression line to predict $\\hat{y}$ when $x = 13$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\hat{y}(13) = 41{,}71 + 3{,}77(13) = 90{,}72"
+   ],
+   "number": "2.4",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Explain why the y-intercept of the regression line does NOT make sense in this context.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "\\text{at } x=0:\\ \\hat{y} = 41{,}71\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
+   ],
+   "number": "2.5",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "f9597410965af4be",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $x - y + 2 = 0$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "3",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of $R$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = 0:\\ x + 2 = 0 \\Rightarrow x = -2 \\Rightarrow R = (-2;0)"
+   ],
+   "number": "3.1",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "T = (0;2)",
+    "RT = \\sqrt{(-2)^2 + (2)^2} = \\sqrt{8} = 2 \\sqrt{2}"
+   ],
+   "number": "3.2",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If it is also given that $(RT)^2 = 4(SR)^2$, calculate the value of $m$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "(RT)^2 = 4(SR)^2:\\ 8 = 4(SR)^2 \\Rightarrow (SR)^2 = 2",
+    "(m - (-2))^2 + 1^2 = 2 \\Rightarrow (m - (-2))^2 = 1",
+    "m = -3 \\text{ or } m = -1;\\ S \\text{ left of } R \\Rightarrow m = -3"
+   ],
+   "number": "3.3",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "m_{ST} = \\frac{2 - 1}{0 - (-3)} = \\frac{1}{3}",
+    "m_{VR} = -\\frac{1}{m_{ST}} = -3",
+    "0 = (-3)(-2) + c \\Rightarrow y = -3x - 6"
+   ],
+   "number": "3.4",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{12}{5};\\frac{6}{5})$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "ST:\\ y = \\frac{1}{3}x + 2",
+    "\\frac{1}{3}x + 2 = -3x - 6 \\Rightarrow V = (- \\frac{12}{5};\\frac{6}{5})"
+   ],
+   "number": "3.5",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "R' = (2;0)",
+    "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{28}{5}"
+   ],
+   "number": "3.6",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "8c9431b9ef20fbb6",
+   "instruction": "$M$ is the centre of the circle $(x - 3)^2 + y^2 = 225$. $E(-9;9)$ and $T$ are points on the circle. $EC$ is a tangent to the circle at $E$ and cuts the $x$-axis at $D$. $MT$ is produced to meet the tangent at $C(-3;p)$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "4",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the size of $\\hat{CEM}$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "EC \\text{ tangent},\\ ME \\text{ radius} \\Rightarrow ME \\perp EC \\Rightarrow \\hat{CEM} = 90^\\circ"
+   ],
+   "number": "4.1",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the equation of the tangent $EC$ in the form $y = mx + c$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "m_{ME} = \\frac{9 - 0}{-9 - 3} = - \\frac{3}{4}\\Rightarrow m_{EC} = \\frac{4}{3}",
+    "9 = (\\frac{4}{3})(-9) + c \\Rightarrow c = 21",
+    "y = \\frac{4}{3}x + 21"
+   ],
+   "number": "4.2",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the length of $DM$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "y = 0:\\ \\frac{4}{3}x + 21 = 0 \\Rightarrow D = (- \\frac{63}{4};0)",
+    "DM = \\left|3 - (- \\frac{63}{4})\\right| = \\frac{75}{4}"
+   ],
+   "number": "4.3",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$C(-3;p)$ lies on the tangent. Show that $p = 17$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "p = (\\frac{4}{3})(-3) + 21 = 17"
+   ],
+   "number": "4.4",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of $S$ if $SEMC$ is a parallelogram and $x_S < 0$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\vec{S} = \\vec{E} - \\vec{M} + \\vec{C} = (-9 - 3 + (-3);\\ 9 - 0 + 17)",
+    "S = (-15;26)"
+   ],
+   "number": "4.5",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If the radius of the circle is increased by 3 units, determine whether $S$ lies inside or outside the new circle. Support your answer with the necessary calculations.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "r_{\\text{new}} = 15 + 3 = 18",
+    "MS = \\sqrt{(3 - (-15))^2 + (0 - (26))^2} = \\sqrt{1000} = 10 \\sqrt{10}",
+    "10 \\sqrt{10} > 18 \\Rightarrow S \\text{ lies } \\textbf{outside} \\text{ the new circle}"
+   ],
+   "number": "4.6",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If $ET$ is drawn, calculate the size of $\\hat{ETM}$.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "ME = MT = 15\\ (\\text{radii}) \\Rightarrow \\triangle EMT \\text{ isosceles}",
+    "\\cos\\hat{EMT} = \\frac{\\vec{ME}\\cdot\\vec{MC}}{|\\vec{ME}||\\vec{MC}|} = \\frac{225}{15\\sqrt{325}}",
+    "\\hat{ETM} = \\frac{180^\\circ - \\hat{EMT}}{2} \\approx 73{,}15^\\circ"
+   ],
+   "number": "4.7",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{24}{25}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "5.1",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "y^2 = 25^2 - 24^2 = 49\\ \\Rightarrow\\ \\sin\\theta = \\frac{7}{25}\\ (\\text{quadrant } 2)",
+    "\\sin^2\\theta = \\frac{49}{625}"
+   ],
+   "number": "5.1.1",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\sin(180^\\circ + \\theta) = -\\sin\\theta = - \\frac{7}{25}"
+   ],
+   "number": "5.1.2",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the value of $\\cos(\\theta - 30^\\circ)$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\cos(\\theta - 30^\\circ) = (- \\frac{24}{25})(\\frac{\\sqrt{3}}{2}) + (\\frac{7}{25})(\\frac{1}{2})",
+    "= \\frac{7}{50} - \\frac{12 \\sqrt{3}}{25}"
+   ],
+   "number": "5.1.3",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "\\dfrac{\\begin{aligned}&\\tan\\left(180^\\circ - x\\right) \\cdot \\sin\\left(90^\\circ - x\\right)\\\\ &\\qquad{}\\cdot \\tan\\left(-x\\right)\\end{aligned}}{\\tan\\left(180^\\circ + x\\right)}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Simplify to a single trigonometric ratio, without using a calculator:",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "\\dfrac{\\begin{aligned}&\\tan\\left(180^\\circ - x\\right) \\cdot \\sin\\left(90^\\circ - x\\right)\\\\ &\\qquad{}\\cdot \\tan\\left(-x\\right)\\end{aligned}}{\\tan\\left(180^\\circ + x\\right)} = \\dfrac{-\\tan x \\cdot \\cos x \\cdot -\\tan x}{\\tan x}",
+    "= \\sin x"
+   ],
+   "number": "5.2",
+   "problem_id": "trig_simplify_reduce",
+   "topic": "trig simplify \u2014 reduction/co-function expression to a single ratio",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "\\tan\\,240^\\circ \\cdot \\sin\\,330^\\circ",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Evaluate the following without using a calculator:",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\tan\\,240^\\circ \\cdot \\sin\\,330^\\circ = \\left(\\sqrt{3}\\right) \\cdot \\left(- \\frac{1}{2}\\right)",
+    "= - \\frac{\\sqrt{3}}{2}"
+   ],
+   "number": "5.3",
+   "problem_id": "trig_simplify_product",
+   "topic": "trig simplify \u2014 special-angle product to an exact value",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "(\\sin x+\\cos x)^2=1+2\\sin x\\cos x",
+   "generated": false,
+   "graph_svg": null,
+   "instruction": "Prove the following identity:",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{LHS}=\\sin^2 x+2\\sin x\\cos x+\\cos^2 x",
+    "=(\\sin^2 x+\\cos^2 x)+2\\sin x\\cos x=1+2\\sin x\\cos x=\\text{RHS}"
+   ],
+   "number": "6.1",
+   "problem_id": null,
+   "topic": "prove a trig identity (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "6.2",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "\\begin{aligned}&\\sin(A-B)+\\sin(A+B)\\\\&=2\\sin A\\cos B\\end{aligned}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Prove the following identity:",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)+(\\sin A\\cos B+\\cos A\\sin B)",
+    "=2\\sin A\\cos B=\\text{RHS}"
+   ],
+   "number": "6.2.1",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence simplify $\\sin 3x + \\sin 9x$ to a product.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "A=6x,\\quad B=3x",
+    "\\sin 3x + \\sin 9x=2\\sin 6x\\,\\cos 3x"
+   ],
+   "number": "6.2.2",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence solve for $x \\in [0^\\circ;\\ 45^\\circ]$: $\\sin 3x + \\sin 9x = \\cos 3x$",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "2\\sin 6x\\,\\cos 3x=\\cos 3x",
+    "\\cos 3x\\big(2\\sin 6x - 1\\big) = 0",
+    "\\cos 3x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+    "\\Rightarrow\\ x=5^\\circ,\\quad x=25^\\circ,\\quad x=30^\\circ"
+   ],
+   "number": "6.2.3",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "b8831b46e8605109",
+   "instruction": "The graphs of $f(x) = -4\\cos x - 2$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "7",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the range of $f$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "y \\in [-6;\\ 2]"
+   ],
+   "number": "7.1",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the period of $g$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+   ],
+   "number": "7.2",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "For which values of $x$ is $f$ increasing?",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+   ],
+   "number": "7.3",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "g\\cdot f' = 4\\,\\sin 3x\\,\\sin x < 0 \\Rightarrow \\sin 3x\\,\\sin x < 0",
+    "x \\in (-120^\\circ;\\ -60^\\circ)\\ \\cup\\ (60^\\circ;\\ 120^\\circ)"
+   ],
+   "number": "7.4.1",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "-4\\cos x - 2 \\le 0 \\Rightarrow \\cos x \\ge - \\frac{1}{2}",
+    "x \\in [-120^\\circ;\\ 120^\\circ]"
+   ],
+   "number": "7.4.2",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The graph of $g$ is shifted $30^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "h(x) = \\sin(3(x - 30^\\circ)) = \\sin(3x - 90^\\circ) = - \\cos{\\left(3 x \\right)}"
+   ],
+   "number": "7.5",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "29112975cb33d644",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 49$ m. $F\\hat{A}B = 46^\\circ$, $F\\hat{B}A = 65^\\circ$ and the angle of elevation of $T$ from $A$ is $50^\\circ$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "8",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the length of $AF$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\hat{F} = 180^\\circ - 46^\\circ - 65^\\circ = 69^\\circ",
+    "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+    "AF = \\frac{49\\sin 65^\\circ}{\\sin 69^\\circ} = 47{,}57\\text{ m}"
+   ],
+   "number": "8.1",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+    "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+   ],
+   "number": "8.2",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence calculate the height $TF$ of the tower.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "TF = AF\\tan 50^\\circ = 47{,}57\\tan 50^\\circ = 56{,}69\\text{ m}"
+   ],
+   "number": "8.3",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "0c416af45a81afa1",
+   "instruction": "$O$ is the centre of the circle through $E$, $F$, $G$ and $H$. $E\\hat{G}F = 49^\\circ$. In the figure $E\\hat{H}F = x$ and $E\\hat{O}F = y$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "9",
+   "problem_id": "circle_geometry_angle_chase",
+   "topic": "circle geometry \u2014 same-segment angle x = AD\u0302B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $x = E\\hat{H}F$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = E\\hat{H}F = E\\hat{G}F = 49^\\circ\\quad(\\angle\\text{s in the same segment})"
+   ],
+   "number": "9.1",
+   "problem_id": "circle_geometry_angle_chase",
+   "topic": "circle geometry \u2014 same-segment angle x = AD\u0302B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $y = E\\hat{O}F$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = E\\hat{O}F = 2 \\times E\\hat{G}F = 2 \\times 49^\\circ = 98^\\circ\\quad(\\angle\\text{ centre} = 2 \\angle\\text{ circ.})"
+   ],
+   "number": "9.2",
+   "problem_id": "circle_geometry_angle_chase",
+   "topic": "circle geometry \u2014 same-segment angle x = AD\u0302B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": false,
+   "graph_svg": "ff456b7103ff281f",
+   "instruction": "Prove the theorem which states that the opposite angles of a cyclic quadrilateral are supplementary.",
+   "is_stem": false,
+   "marks": 10,
+   "memo_steps": [
+    "Given: cyclic quadrilateral $ABCD$ with centre $O$.",
+    "$\\hat{O}_1=2\\hat{A}$ (angle at centre $=2\\times$ angle at circumference, on arc $BCD$).",
+    "$\\hat{O}_2=2\\hat{C}$ (on arc $BAD$), and $\\hat{O}_1+\\hat{O}_2=360^\\circ$ (angles about $O$).",
+    "So $2\\hat{A}+2\\hat{C}=360^\\circ$, giving $\\hat{A}+\\hat{C}=180^\\circ$."
+   ],
+   "number": "9.3",
+   "problem_id": null,
+   "topic": "prove a circle theorem (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "334234b2a4a1e89f",
+   "instruction": "$P$, $Q$ and $R$ are points on the circle with centre $O$. $SP$ is a tangent to the circle at $P$, and $S\\hat{P}Q = 43^\\circ$. In the figure $P\\hat{R}Q = x$ and $P\\hat{O}Q = y$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "10",
+   "problem_id": "tangent_chord_angle_chase",
+   "topic": "circle geometry \u2014 tangent-chord angle x = A\u0108B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $x = P\\hat{R}Q$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = P\\hat{R}Q = S\\hat{P}Q = 43^\\circ\\quad(\\text{tan-chord angle})"
+   ],
+   "number": "10.1",
+   "problem_id": "tangent_chord_angle_chase",
+   "topic": "circle geometry \u2014 tangent-chord angle x = A\u0108B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $y = P\\hat{O}Q$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = P\\hat{O}Q = 2 \\times P\\hat{R}Q = 2 \\times 43^\\circ = 86^\\circ\\quad(\\angle\\text{ centre} = 2 \\angle\\text{ circ.})"
+   ],
+   "number": "10.2",
+   "problem_id": "tangent_chord_angle_chase",
+   "topic": "circle geometry \u2014 tangent-chord angle x = A\u0108B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": false,
+   "graph_svg": "5759eca40f02504f",
+   "instruction": "Prove the theorem which states that angles subtended by a chord of a circle, on the same side of the chord, are equal.",
+   "is_stem": false,
+   "marks": 8,
+   "memo_steps": [
+    "Given: chord $AB$ subtends $A\\hat{C}B$ and $A\\hat{D}B$ at $C$ and $D$ in the same segment; $O$ the centre.",
+    "$A\\hat{O}B=2\\,A\\hat{C}B$ (angle at centre $=2\\times$ angle at circumference, on arc $AB$).",
+    "$A\\hat{O}B=2\\,A\\hat{D}B$ (same, on arc $AB$).",
+    "So $2\\,A\\hat{C}B=2\\,A\\hat{D}B$, giving $A\\hat{C}B=A\\hat{D}B$."
+   ],
+   "number": "10.3",
+   "problem_id": null,
+   "topic": "prove a circle theorem (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "9d76a35f65fbff81",
+   "instruction": "$D$, $E$, $F$ and $G$ are points on a circle. $EF$ is produced to $H$, and $G\\hat{D}E = 72^\\circ$. In the figure $E\\hat{F}G = x$ and $G\\hat{F}H = y$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "11",
+   "problem_id": "cyclic_quad_opposite_angles",
+   "topic": "circle geometry \u2014 cyclic quad: opposite angle x = B\u0108D, exterior y = D\u0108E",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $x = E\\hat{F}G$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = E\\hat{F}G = 180^\\circ - G\\hat{D}E = 180^\\circ - 72^\\circ = 108^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})"
+   ],
+   "number": "11.1",
+   "problem_id": "cyclic_quad_opposite_angles",
+   "topic": "circle geometry \u2014 cyclic quad: opposite angle x = B\u0108D, exterior y = D\u0108E",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $y = G\\hat{F}H$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = G\\hat{F}H = G\\hat{D}E = 72^\\circ\\quad(\\text{ext }\\angle\\text{ of cyclic quad})"
+   ],
+   "number": "11.2",
+   "problem_id": "cyclic_quad_opposite_angles",
+   "topic": "circle geometry \u2014 cyclic quad: opposite angle x = B\u0108D, exterior y = D\u0108E",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": false,
+   "graph_svg": "ee4d1ff7a62cc68b",
+   "instruction": "Prove the theorem which states that a line drawn parallel to one side of a triangle divides the other two sides in proportion.",
+   "is_stem": false,
+   "marks": 10,
+   "memo_steps": [
+    "Given: $\\triangle ABC$ with $DE\\parallel BC$, $D$ on $AB$ and $E$ on $AC$.",
+    "Construction: join $BE$ and $CD$.",
+    "$\\dfrac{\\text{area }\\triangle ADE}{\\text{area }\\triangle BDE}=\\dfrac{AD}{DB}$ and $\\dfrac{\\text{area }\\triangle ADE}{\\text{area }\\triangle CED}=\\dfrac{AE}{EC}$ (equal heights).",
+    "$\\triangle BDE$ and $\\triangle CED$ have equal areas (same base $DE$, $DE\\parallel BC$), so $\\dfrac{AD}{DB}=\\dfrac{AE}{EC}$."
+   ],
+   "number": "11.3",
+   "problem_id": null,
+   "topic": "prove a similarity theorem (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  }
+ ],
+ "1": [
+  {
+   "auto_marks": null,
+   "display_math": "\\begin{array}{l}196,\\ 225,\\ 258,\\ 285,\\ 310, \\\\ 425,\\ 497,\\ 582,\\ 611,\\ 869, \\\\ 889,\\ 1030,\\ 1048,\\ 1171,\\ 1240\\end{array}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "1",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the mean of the data.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9636}{15} = 642{,}4"
+   ],
+   "number": "1.1",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the standard deviation of the data.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 355{,}52"
+   ],
+   "number": "1.2",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (286{,}88;\\ 997{,}92)",
+    "\\text{premiums in this interval} = 7"
+   ],
+   "number": "1.3",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The company increased the premiums: those below R500 by 20%, and those equal to or above R500 by $k$%. The new mean premium was R760,96. Calculate the value of $k$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{below R500 (7 values): } 2196\\times (1 + \\tfrac{20}{100}) = 2635{,}2",
+    "\\text{at/above R500 (8 values): sum } = 7440",
+    "\\frac{2635{,}2 + 7440\\left(1 + \\tfrac{k}{100}\\right)}{15} = 760{,}96",
+    "\\Rightarrow\\ k = 18"
+   ],
+   "number": "1.4",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "\\begin{array}{l}\\begin{array}{c|cccc}x & 3 & 4 & 6 & 7 \\\\ \\hline y & 23 & 30 & 26 & 32\\end{array} \\\\[3ex] \\begin{array}{c|ccc}x & 8 & 11 & 14 \\\\ \\hline y & 43 & 42 & 51\\end{array}\\end{array}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A supermarket recorded, for each of 7 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "2",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Draw a scatter plot of the data on the grid provided.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{plot the } 7 \\text{ points } (x_i;\\ y_i) \\text{ from the table}"
+   ],
+   "number": "2.1",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+    "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 2{,}44,\\quad A = \\bar{y} - B\\bar{x} = 16{,}82",
+    "\\hat{y} = 16{,}82 + 2{,}44x"
+   ],
+   "number": "2.2",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the correlation coefficient of the data.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "r = 0{,}9225"
+   ],
+   "number": "2.3",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Use the regression line to predict $\\hat{y}$ when $x = 5$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\hat{y}(5) = 16{,}82 + 2{,}44(5) = 29{,}02"
+   ],
+   "number": "2.4",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Explain why the y-intercept of the regression line does NOT make sense in this context.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "\\text{at } x=0:\\ \\hat{y} = 16{,}82\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
+   ],
+   "number": "2.5",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "590cd7c3a5b16038",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $2x - y + 6 = 0$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "3",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of $R$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = 0:\\ 2x + 6 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+   ],
+   "number": "3.1",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "T = (0;6)",
+    "RT = \\sqrt{(-3)^2 + (6)^2} = \\sqrt{45} = 3 \\sqrt{5}"
+   ],
+   "number": "3.2",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If it is also given that $2(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "2(RT)^2 = 5(SR)^2:\\ 2(45) = 5(SR)^2 \\Rightarrow (SR)^2 = 18",
+    "(m - (-3))^2 + 3^2 = 18 \\Rightarrow (m - (-3))^2 = 9",
+    "m = -6 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -6"
+   ],
+   "number": "3.3",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "m_{ST} = \\frac{6 - 3}{0 - (-6)} = \\frac{1}{2}",
+    "m_{VR} = -\\frac{1}{m_{ST}} = -2",
+    "0 = (-2)(-3) + c \\Rightarrow y = -2x - 6"
+   ],
+   "number": "3.4",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{24}{5};\\frac{18}{5})$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "ST:\\ y = \\frac{1}{2}x + 6",
+    "\\frac{1}{2}x + 6 = -2x - 6 \\Rightarrow V = (- \\frac{24}{5};\\frac{18}{5})"
+   ],
+   "number": "3.5",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "R' = (3;0)",
+    "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{144}{5}"
+   ],
+   "number": "3.6",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "3fe018173e805314",
+   "instruction": "$M$ is the centre of the circle $(x + 2)^2 + y^2 = 100$. $E(-8;8)$ and $T$ are points on the circle. $EC$ is a tangent to the circle at $E$ and cuts the $x$-axis at $D$. $MT$ is produced to meet the tangent at $C(-12;p)$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "4",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the size of $\\hat{CEM}$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "EC \\text{ tangent},\\ ME \\text{ radius} \\Rightarrow ME \\perp EC \\Rightarrow \\hat{CEM} = 90^\\circ"
+   ],
+   "number": "4.1",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the equation of the tangent $EC$ in the form $y = mx + c$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "m_{ME} = \\frac{8 - 0}{-8 - (-2)} = - \\frac{4}{3}\\Rightarrow m_{EC} = \\frac{3}{4}",
+    "8 = (\\frac{3}{4})(-8) + c \\Rightarrow c = 14",
+    "y = \\frac{3}{4}x + 14"
+   ],
+   "number": "4.2",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the length of $DM$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "y = 0:\\ \\frac{3}{4}x + 14 = 0 \\Rightarrow D = (- \\frac{56}{3};0)",
+    "DM = \\left|-2 - (- \\frac{56}{3})\\right| = \\frac{50}{3}"
+   ],
+   "number": "4.3",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$C(-12;p)$ lies on the tangent. Show that $p = 5$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "p = (\\frac{3}{4})(-12) + 14 = 5"
+   ],
+   "number": "4.4",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of $S$ if $SEMC$ is a parallelogram and $x_S < 0$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\vec{S} = \\vec{E} - \\vec{M} + \\vec{C} = (-8 - (-2) + (-12);\\ 8 - 0 + 5)",
+    "S = (-18;13)"
+   ],
+   "number": "4.5",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If the radius of the circle is increased by 4 units, determine whether $S$ lies inside or outside the new circle. Support your answer with the necessary calculations.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "r_{\\text{new}} = 10 + 4 = 14",
+    "MS = \\sqrt{(-2 - (-18))^2 + (0 - (13))^2} = \\sqrt{425} = 5 \\sqrt{17}",
+    "5 \\sqrt{17} > 14 \\Rightarrow S \\text{ lies } \\textbf{outside} \\text{ the new circle}"
+   ],
+   "number": "4.6",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If $ET$ is drawn, calculate the size of $\\hat{ETM}$.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "ME = MT = 10\\ (\\text{radii}) \\Rightarrow \\triangle EMT \\text{ isosceles}",
+    "\\cos\\hat{EMT} = \\frac{\\vec{ME}\\cdot\\vec{MC}}{|\\vec{ME}||\\vec{MC}|} = \\frac{100}{10\\sqrt{125}}",
+    "\\hat{ETM} = \\frac{180^\\circ - \\hat{EMT}}{2} \\approx 76{,}72^\\circ"
+   ],
+   "number": "4.7",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{12}{13}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "5.1",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "y^2 = 13^2 - 12^2 = 25\\ \\Rightarrow\\ \\sin\\theta = \\frac{5}{13}\\ (\\text{quadrant } 2)",
+    "\\sin^2\\theta = \\frac{25}{169}"
+   ],
+   "number": "5.1.1",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the value of $\\sin(360^\\circ - \\theta)$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\sin(360^\\circ - \\theta) = -\\sin\\theta = - \\frac{5}{13}"
+   ],
+   "number": "5.1.2",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the value of $\\sin(\\theta + 30^\\circ)$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\sin(\\theta + 30^\\circ) = (\\frac{5}{13})(\\frac{\\sqrt{3}}{2}) + (- \\frac{12}{13})(\\frac{1}{2})",
+    "= - \\frac{6}{13} + \\frac{5 \\sqrt{3}}{26}"
+   ],
+   "number": "5.1.3",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "\\dfrac{\\cos\\left(360^\\circ - x\\right) \\cdot \\cos\\left(360^\\circ - x\\right)}{\\cos\\left(360^\\circ - x\\right) \\cdot \\cos\\left(180^\\circ + x\\right)}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Simplify to a single trigonometric ratio, without using a calculator:",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "\\dfrac{\\cos\\left(360^\\circ - x\\right) \\cdot \\cos\\left(360^\\circ - x\\right)}{\\cos\\left(360^\\circ - x\\right) \\cdot \\cos\\left(180^\\circ + x\\right)} = \\dfrac{\\cos x \\cdot \\cos x}{\\cos x \\cdot -\\cos x}",
+    "= -1"
+   ],
+   "number": "5.2",
+   "problem_id": "trig_simplify_reduce",
+   "topic": "trig simplify \u2014 reduction/co-function expression to a single ratio",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "\\tan\\,135^\\circ \\cdot \\sin\\,210^\\circ \\cdot \\tan\\,210^\\circ",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Evaluate the following without using a calculator:",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\tan\\,135^\\circ \\cdot \\sin\\,210^\\circ \\cdot \\tan\\,210^\\circ = \\left(-1\\right) \\cdot \\left(- \\frac{1}{2}\\right) \\cdot \\left(\\frac{\\sqrt{3}}{3}\\right)",
+    "= \\frac{\\sqrt{3}}{6}"
+   ],
+   "number": "5.3",
+   "problem_id": "trig_simplify_product",
+   "topic": "trig simplify \u2014 special-angle product to an exact value",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "(\\sin x+\\cos x)^2=1+2\\sin x\\cos x",
+   "generated": false,
+   "graph_svg": null,
+   "instruction": "Prove the following identity:",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{LHS}=\\sin^2 x+2\\sin x\\cos x+\\cos^2 x",
+    "=(\\sin^2 x+\\cos^2 x)+2\\sin x\\cos x=1+2\\sin x\\cos x=\\text{RHS}"
+   ],
+   "number": "6.1",
+   "problem_id": null,
+   "topic": "prove a trig identity (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "6.2",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "\\begin{aligned}&\\cos(A-B)+\\cos(A+B)\\\\&=2\\cos A\\cos B\\end{aligned}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Prove the following identity:",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{LHS}=(\\cos A\\cos B+\\sin A\\sin B)+(\\cos A\\cos B-\\sin A\\sin B)",
+    "=2\\cos A\\cos B=\\text{RHS}"
+   ],
+   "number": "6.2.1",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence simplify $\\cos 3x + \\cos 7x$ to a product.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "A=5x,\\quad B=2x",
+    "\\cos 3x + \\cos 7x=2\\cos 5x\\,\\cos 2x"
+   ],
+   "number": "6.2.2",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence solve for $x \\in [0^\\circ;\\ 60^\\circ]$: $\\cos 3x + \\cos 7x = \\cos 2x$",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "2\\cos 5x\\,\\cos 2x=\\cos 2x",
+    "\\cos 2x\\big(2\\cos 5x - 1\\big) = 0",
+    "\\cos 2x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+    "\\Rightarrow\\ x=12^\\circ,\\quad x=45^\\circ,\\quad x=60^\\circ"
+   ],
+   "number": "6.2.3",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "824fb45fa049edb6",
+   "instruction": "The graphs of $f(x) = 2\\cos x$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "7",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the range of $f$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "y \\in [-2;\\ 2]"
+   ],
+   "number": "7.1",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the period of $g$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+   ],
+   "number": "7.2",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "For which values of $x$ is $f$ increasing?",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+   ],
+   "number": "7.3",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "g\\cdot f' = -2\\,\\sin^2 x < 0 \\Rightarrow \\sin^2 x > 0",
+    "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+   ],
+   "number": "7.4.1",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "2\\cos x \\le 0 \\Rightarrow \\cos x \\le 0",
+    "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+   ],
+   "number": "7.4.2",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The graph of $g$ is shifted $270^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "h(x) = \\sin(x - 270^\\circ) = \\cos{\\left(x \\right)}"
+   ],
+   "number": "7.5",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "3712e2f565008043",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 32$ m. $F\\hat{A}B = 69^\\circ$, $F\\hat{B}A = 60^\\circ$ and the angle of elevation of $T$ from $A$ is $47^\\circ$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "8",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the length of $AF$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\hat{F} = 180^\\circ - 69^\\circ - 60^\\circ = 51^\\circ",
+    "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+    "AF = \\frac{32\\sin 60^\\circ}{\\sin 51^\\circ} = 35{,}66\\text{ m}"
+   ],
+   "number": "8.1",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+    "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+   ],
+   "number": "8.2",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence calculate the height $TF$ of the tower.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "TF = AF\\tan 47^\\circ = 35{,}66\\tan 47^\\circ = 38{,}24\\text{ m}"
+   ],
+   "number": "8.3",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "7b18a3dfcca0f353",
+   "instruction": "$O$ is the centre of the circle through $K$, $L$, $M$ and $N$. $K\\hat{M}L = 40^\\circ$. In the figure $K\\hat{N}L = x$ and $K\\hat{O}L = y$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "9",
+   "problem_id": "circle_geometry_angle_chase",
+   "topic": "circle geometry \u2014 same-segment angle x = AD\u0302B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $x = K\\hat{N}L$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = K\\hat{N}L = K\\hat{M}L = 40^\\circ\\quad(\\angle\\text{s in the same segment})"
+   ],
+   "number": "9.1",
+   "problem_id": "circle_geometry_angle_chase",
+   "topic": "circle geometry \u2014 same-segment angle x = AD\u0302B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $y = K\\hat{O}L$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = K\\hat{O}L = 2 \\times K\\hat{M}L = 2 \\times 40^\\circ = 80^\\circ\\quad(\\angle\\text{ centre} = 2 \\angle\\text{ circ.})"
+   ],
+   "number": "9.2",
+   "problem_id": "circle_geometry_angle_chase",
+   "topic": "circle geometry \u2014 same-segment angle x = AD\u0302B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": false,
+   "graph_svg": "8b47deaf924350e3",
+   "instruction": "Prove the theorem which states that two tangents drawn to a circle from a point outside the circle are equal in length.",
+   "is_stem": false,
+   "marks": 10,
+   "memo_steps": [
+    "Given: tangents $PA$ and $PB$ from an external point $P$, touching the circle (centre $O$) at $A$ and $B$.",
+    "Construction: join $OA$, $OB$ and $OP$.",
+    "$O\\hat{A}P=O\\hat{B}P=90^\\circ$ (tangent $\\perp$ radius), $OA=OB$ (radii), and $OP$ is common.",
+    "$\\triangle OAP\\equiv\\triangle OBP$ (RHS), so $PA=PB$."
+   ],
+   "number": "9.3",
+   "problem_id": null,
+   "topic": "prove a circle theorem (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "bcd599db64748fa1",
+   "instruction": "$R$, $S$ and $T$ are points on the circle with centre $O$. $UR$ is a tangent to the circle at $R$, and $U\\hat{R}S = 37^\\circ$. In the figure $R\\hat{T}S = x$ and $R\\hat{O}S = y$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "10",
+   "problem_id": "tangent_chord_angle_chase",
+   "topic": "circle geometry \u2014 tangent-chord angle x = A\u0108B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $x = R\\hat{T}S$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = R\\hat{T}S = U\\hat{R}S = 37^\\circ\\quad(\\text{tan-chord angle})"
+   ],
+   "number": "10.1",
+   "problem_id": "tangent_chord_angle_chase",
+   "topic": "circle geometry \u2014 tangent-chord angle x = A\u0108B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $y = R\\hat{O}S$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = R\\hat{O}S = 2 \\times R\\hat{T}S = 2 \\times 37^\\circ = 74^\\circ\\quad(\\angle\\text{ centre} = 2 \\angle\\text{ circ.})"
+   ],
+   "number": "10.2",
+   "problem_id": "tangent_chord_angle_chase",
+   "topic": "circle geometry \u2014 tangent-chord angle x = A\u0108B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": false,
+   "graph_svg": "771b202a7d7d12b1",
+   "instruction": "Prove the theorem which states that the angle between a tangent to a circle and a chord drawn from the point of contact equals the angle in the alternate segment.",
+   "is_stem": false,
+   "marks": 8,
+   "memo_steps": [
+    "Given: tangent $SAT$ at $A$, chord $AB$, and $C$ on the major arc.",
+    "Construction: draw diameter $AOD$ and join $BD$.",
+    "$D\\hat{A}T=90^\\circ$ (tangent $\\perp$ radius) and $A\\hat{B}D=90^\\circ$ (angle in semicircle).",
+    "$\\hat{D}=A\\hat{C}B$ (same segment, arc $AB$), so $B\\hat{A}T=90^\\circ-D\\hat{A}B=\\hat{D}=A\\hat{C}B$."
+   ],
+   "number": "10.3",
+   "problem_id": null,
+   "topic": "prove a circle theorem (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "689a272fe969e953",
+   "instruction": "$A$, $B$, $C$ and $D$ are points on a circle. $BC$ is produced to $E$, and $D\\hat{A}B = 56^\\circ$. In the figure $B\\hat{C}D = x$ and $D\\hat{C}E = y$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "11",
+   "problem_id": "cyclic_quad_opposite_angles",
+   "topic": "circle geometry \u2014 cyclic quad: opposite angle x = B\u0108D, exterior y = D\u0108E",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $x = B\\hat{C}D$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = B\\hat{C}D = 180^\\circ - D\\hat{A}B = 180^\\circ - 56^\\circ = 124^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})"
+   ],
+   "number": "11.1",
+   "problem_id": "cyclic_quad_opposite_angles",
+   "topic": "circle geometry \u2014 cyclic quad: opposite angle x = B\u0108D, exterior y = D\u0108E",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $y = D\\hat{C}E$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = D\\hat{C}E = D\\hat{A}B = 56^\\circ\\quad(\\text{ext }\\angle\\text{ of cyclic quad})"
+   ],
+   "number": "11.2",
+   "problem_id": "cyclic_quad_opposite_angles",
+   "topic": "circle geometry \u2014 cyclic quad: opposite angle x = B\u0108D, exterior y = D\u0108E",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": false,
+   "graph_svg": "ee4d1ff7a62cc68b",
+   "instruction": "Prove the theorem which states that a line drawn parallel to one side of a triangle divides the other two sides in proportion.",
+   "is_stem": false,
+   "marks": 10,
+   "memo_steps": [
+    "Given: $\\triangle ABC$ with $DE\\parallel BC$, $D$ on $AB$ and $E$ on $AC$.",
+    "Construction: join $BE$ and $CD$.",
+    "$\\dfrac{\\text{area }\\triangle ADE}{\\text{area }\\triangle BDE}=\\dfrac{AD}{DB}$ and $\\dfrac{\\text{area }\\triangle ADE}{\\text{area }\\triangle CED}=\\dfrac{AE}{EC}$ (equal heights).",
+    "$\\triangle BDE$ and $\\triangle CED$ have equal areas (same base $DE$, $DE\\parallel BC$), so $\\dfrac{AD}{DB}=\\dfrac{AE}{EC}$."
+   ],
+   "number": "11.3",
+   "problem_id": null,
+   "topic": "prove a similarity theorem (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  }
+ ],
+ "2": [
+  {
+   "auto_marks": null,
+   "display_math": "\\begin{array}{l}191,\\ 298,\\ 367,\\ 494,\\ 568, \\\\ 704,\\ 900,\\ 1007,\\ 1010,\\ 1027, \\\\ 1030,\\ 1038,\\ 1042,\\ 1064,\\ 1223\\end{array}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "1",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the mean of the data.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\bar{x} = \\frac{\\sum x}{n} = \\frac{11963}{15} = 797{,}53"
+   ],
+   "number": "1.1",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the standard deviation of the data.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 319{,}6"
+   ],
+   "number": "1.2",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (477{,}93;\\ 1117{,}13)",
+    "\\text{premiums in this interval} = 11"
+   ],
+   "number": "1.3",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R1006,44. Calculate the value of $k$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{below R500 (4 values): } 1350\\times (1 + \\tfrac{12}{100}) = 1512{,}0",
+    "\\text{at/above R500 (11 values): sum } = 10613",
+    "\\frac{1512{,}0 + 10613\\left(1 + \\tfrac{k}{100}\\right)}{15} = 1006{,}44",
+    "\\Rightarrow\\ k = 28"
+   ],
+   "number": "1.4",
+   "problem_id": "premium_increase_analysis",
+   "topic": "premium data \u2014 mean, standard deviation, within-one-\u03c3 count, weighted k%",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "\\begin{array}{l}\\begin{array}{c|ccccc}x & 1 & 2 & 4 & 7 & 11 \\\\ \\hline y & 34 & 49 & 55 & 75 & 94\\end{array} \\\\[3ex] \\begin{array}{c|ccccc}x & 15 & 16 & 18 & 19 & 20 \\\\ \\hline y & 107 & 114 & 129 & 128 & 129\\end{array}\\end{array}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A supermarket recorded, for each of 10 online orders, the number of items $x$ in the order and the time $y$ (in minutes) a packer took to prepare it for delivery. The data are shown below.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "2",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Draw a scatter plot of the data on the grid provided.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{plot the } 10 \\text{ points } (x_i;\\ y_i) \\text{ from the table}"
+   ],
+   "number": "2.1",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the equation of the least-squares regression line $\\hat{y} = A + Bx$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{enter the }(x;\\ y)\\text{ pairs in STAT mode and read off }A,B",
+    "B = \\frac{\\sum(x-\\bar{x})(y-\\bar{y})}{\\sum(x-\\bar{x})^2} = 4{,}89,\\quad A = \\bar{y} - B\\bar{x} = 36{,}19",
+    "\\hat{y} = 36{,}19 + 4{,}89x"
+   ],
+   "number": "2.2",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the correlation coefficient of the data.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "r = 0{,}9934"
+   ],
+   "number": "2.3",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Use the regression line to predict $\\hat{y}$ when $x = 14$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\hat{y}(14) = 36{,}19 + 4{,}89(14) = 104{,}65"
+   ],
+   "number": "2.4",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Explain why the y-intercept of the regression line does NOT make sense in this context.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "\\text{at } x=0:\\ \\hat{y} = 36{,}19\\ \\text{min for } 0 \\text{ items \u2014 not meaningful}"
+   ],
+   "number": "2.5",
+   "problem_id": "regression_line",
+   "topic": "regression \u2014 scatter, least-squares line, correlation, predict, reason",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "590cd7c3a5b16038",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $2x - y + 6 = 0$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "3",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of $R$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = 0:\\ 2x + 6 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+   ],
+   "number": "3.1",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "T = (0;6)",
+    "RT = \\sqrt{(-3)^2 + (6)^2} = \\sqrt{45} = 3 \\sqrt{5}"
+   ],
+   "number": "3.2",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If it is also given that $2(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "2(RT)^2 = 5(SR)^2:\\ 2(45) = 5(SR)^2 \\Rightarrow (SR)^2 = 18",
+    "(m - (-3))^2 + 3^2 = 18 \\Rightarrow (m - (-3))^2 = 9",
+    "m = -6 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -6"
+   ],
+   "number": "3.3",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "m_{ST} = \\frac{6 - 3}{0 - (-6)} = \\frac{1}{2}",
+    "m_{VR} = -\\frac{1}{m_{ST}} = -2",
+    "0 = (-2)(-3) + c \\Rightarrow y = -2x - 6"
+   ],
+   "number": "3.4",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{24}{5};\\frac{18}{5})$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "ST:\\ y = \\frac{1}{2}x + 6",
+    "\\frac{1}{2}x + 6 = -2x - 6 \\Rightarrow V = (- \\frac{24}{5};\\frac{18}{5})"
+   ],
+   "number": "3.5",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "R' = (3;0)",
+    "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{144}{5}"
+   ],
+   "number": "3.6",
+   "problem_id": "analytic_geometry_srt",
+   "topic": "triangle SRT \u2014 intercepts, length, ratio for m, \u22a5 foot, reflected area",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "c34b8cb1b7d6f546",
+   "instruction": "$M$ is the centre of the circle $x^2 + y^2 = 225$. $E(-9;-12)$ and $T$ are points on the circle. $EC$ is a tangent to the circle at $E$ and cuts the $x$-axis at $D$. $MT$ is produced to meet the tangent at $C(-1;p)$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "4",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the size of $\\hat{CEM}$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "EC \\text{ tangent},\\ ME \\text{ radius} \\Rightarrow ME \\perp EC \\Rightarrow \\hat{CEM} = 90^\\circ"
+   ],
+   "number": "4.1",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the equation of the tangent $EC$ in the form $y = mx + c$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "m_{ME} = \\frac{-12 - 0}{-9 - 0} = \\frac{4}{3}\\Rightarrow m_{EC} = - \\frac{3}{4}",
+    "-12 = (- \\frac{3}{4})(-9) + c \\Rightarrow c = - \\frac{75}{4}",
+    "y = - \\frac{3}{4}x - \\frac{75}{4}"
+   ],
+   "number": "4.2",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the length of $DM$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "y = 0:\\ - \\frac{3}{4}x - \\frac{75}{4} = 0 \\Rightarrow D = (-25;0)",
+    "DM = \\left|0 - (-25)\\right| = 25"
+   ],
+   "number": "4.3",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$C(-1;p)$ lies on the tangent. Show that $p = -18$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "p = (- \\frac{3}{4})(-1) - \\frac{75}{4} = -18"
+   ],
+   "number": "4.4",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of $S$ if $SEMC$ is a parallelogram and $x_S < 0$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\vec{S} = \\vec{E} - \\vec{M} + \\vec{C} = (-9 - 0 + (-1);\\ -12 - 0 + (-18))",
+    "S = (-10;-30)"
+   ],
+   "number": "4.5",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If the radius of the circle is increased by 7 units, determine whether $S$ lies inside or outside the new circle. Support your answer with the necessary calculations.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "r_{\\text{new}} = 15 + 7 = 22",
+    "MS = \\sqrt{(0 - (-10))^2 + (0 - (-30))^2} = \\sqrt{1000} = 10 \\sqrt{10}",
+    "10 \\sqrt{10} > 22 \\Rightarrow S \\text{ lies } \\textbf{outside} \\text{ the new circle}"
+   ],
+   "number": "4.6",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If $ET$ is drawn, calculate the size of $\\hat{ETM}$.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "ME = MT = 15\\ (\\text{radii}) \\Rightarrow \\triangle EMT \\text{ isosceles}",
+    "\\cos\\hat{EMT} = \\frac{\\vec{ME}\\cdot\\vec{MC}}{|\\vec{ME}||\\vec{MC}|} = \\frac{225}{15\\sqrt{325}}",
+    "\\hat{ETM} = \\frac{180^\\circ - \\hat{EMT}}{2} \\approx 73{,}15^\\circ"
+   ],
+   "number": "4.7",
+   "problem_id": "circle_tangent_chain",
+   "topic": "circle & tangent \u2014 angle, tangent eqn, DM, p, parallelogram, region, \u00caTM",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{7}{25}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "5.1",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "y^2 = 25^2 - 7^2 = 576\\ \\Rightarrow\\ \\sin\\theta = - \\frac{24}{25}\\ (\\text{quadrant } 4)",
+    "\\sin^2\\theta = \\frac{576}{625}"
+   ],
+   "number": "5.1.1",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\tan(360^\\circ - \\theta) = -\\tan\\theta = \\frac{24}{7}"
+   ],
+   "number": "5.1.2",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the value of $\\sin(\\theta + 120^\\circ)$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\sin(\\theta + 120^\\circ) = (- \\frac{24}{25})(- \\frac{1}{2}) + (\\frac{7}{25})(\\frac{\\sqrt{3}}{2})",
+    "= \\frac{7 \\sqrt{3}}{50} + \\frac{12}{25}"
+   ],
+   "number": "5.1.3",
+   "problem_id": "trig_given_ratio",
+   "topic": "special ratios \u2014 sin\u00b2\u03b8, a reduction ratio, a compound-angle value",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "\\dfrac{\\tan\\left(360^\\circ - x\\right) \\cdot \\sin\\left(-x\\right)}{\\tan\\left(180^\\circ + x\\right)}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Simplify to a single trigonometric ratio, without using a calculator:",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "\\dfrac{\\tan\\left(360^\\circ - x\\right) \\cdot \\sin\\left(-x\\right)}{\\tan\\left(180^\\circ + x\\right)} = \\dfrac{-\\tan x \\cdot -\\sin x}{\\tan x}",
+    "= \\sin x"
+   ],
+   "number": "5.2",
+   "problem_id": "trig_simplify_reduce",
+   "topic": "trig simplify \u2014 reduction/co-function expression to a single ratio",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "\\tan\\,120^\\circ \\cdot \\cos\\,120^\\circ",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Evaluate the following without using a calculator:",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\tan\\,120^\\circ \\cdot \\cos\\,120^\\circ = \\left(- \\sqrt{3}\\right) \\cdot \\left(- \\frac{1}{2}\\right)",
+    "= \\frac{\\sqrt{3}}{2}"
+   ],
+   "number": "5.3",
+   "problem_id": "trig_simplify_product",
+   "topic": "trig simplify \u2014 special-angle product to an exact value",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "\\dfrac{1}{\\cos^2 x}-\\tan^2 x=1",
+   "generated": false,
+   "graph_svg": null,
+   "instruction": "Prove the following identity:",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{LHS}=\\dfrac{1}{\\cos^2 x}-\\dfrac{\\sin^2 x}{\\cos^2 x}=\\dfrac{1-\\sin^2 x}{\\cos^2 x}",
+    "=\\dfrac{\\cos^2 x}{\\cos^2 x}=1=\\text{RHS}"
+   ],
+   "number": "6.1",
+   "problem_id": null,
+   "topic": "prove a trig identity (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Consider the compound-angle expansions of $\\sin(A\\pm B)$ and $\\cos(A\\pm B)$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "6.2",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "\\begin{aligned}&\\sin(A-B)-\\sin(A+B)\\\\&=-2\\cos A\\sin B\\end{aligned}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Prove the following identity:",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{LHS}=(\\sin A\\cos B-\\cos A\\sin B)-(\\sin A\\cos B+\\cos A\\sin B)",
+    "=-2\\cos A\\sin B=\\text{RHS}"
+   ],
+   "number": "6.2.1",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence simplify $\\sin 8x - \\sin 16x$ to a product.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "A=12x,\\quad B=4x",
+    "\\sin 8x - \\sin 16x=-2\\cos 12x\\,\\sin 4x"
+   ],
+   "number": "6.2.2",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence solve for $x \\in [0^\\circ;\\ 30^\\circ]$: $\\sin 8x - \\sin 16x = \\sin 4x$",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "-2\\cos 12x\\,\\sin 4x=\\sin 4x",
+    "\\sin 4x\\big(-2\\cos 12x - 1\\big) = 0",
+    "\\sin 4x=0\\quad\\text{or}\\quad\\text{the bracket}=0",
+    "\\Rightarrow\\ x=0^\\circ,\\quad x=10^\\circ,\\quad x=20^\\circ"
+   ],
+   "number": "6.2.3",
+   "problem_id": "trig_sum_to_product",
+   "topic": "prove a sum-to-product identity, hence simplify, hence solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "3021972f5fbb0bae",
+   "instruction": "The graphs of $f(x) = 4\\cos x - 2$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "7",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the range of $f$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "y \\in [-6;\\ 2]"
+   ],
+   "number": "7.1",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the period of $g$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+   ],
+   "number": "7.2",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "For which values of $x$ is $f$ increasing?",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+   ],
+   "number": "7.3",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "g\\cdot f' = -4\\,\\sin 3x\\,\\sin x < 0 \\Rightarrow \\sin 3x\\,\\sin x > 0",
+    "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+   ],
+   "number": "7.4.1",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "4\\cos x - 2 \\le 0 \\Rightarrow \\cos x \\le \\frac{1}{2}",
+    "x \\in [-180^\\circ;\\ -60^\\circ]\\ \\cup\\ [60^\\circ;\\ 180^\\circ]"
+   ],
+   "number": "7.4.2",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "h(x) = \\sin(3(x - 90^\\circ)) = \\sin(3x - 270^\\circ) = \\cos{\\left(3 x \\right)}"
+   ],
+   "number": "7.5",
+   "problem_id": "trig_graph_analysis",
+   "topic": "trig graphs \u2014 range, period, increasing, sign intervals, a right shift",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "2a6394da7864c0ae",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 67$ m. $F\\hat{A}B = 42^\\circ$, $F\\hat{B}A = 46^\\circ$ and the angle of elevation of $T$ from $A$ is $25^\\circ$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "8",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the length of $AF$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\hat{F} = 180^\\circ - 42^\\circ - 46^\\circ = 92^\\circ",
+    "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+    "AF = \\frac{67\\sin 46^\\circ}{\\sin 92^\\circ} = 48{,}23\\text{ m}"
+   ],
+   "number": "8.1",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+    "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+   ],
+   "number": "8.2",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Hence calculate the height $TF$ of the tower.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "TF = AF\\tan 25^\\circ = 48{,}23\\tan 25^\\circ = 22{,}49\\text{ m}"
+   ],
+   "number": "8.3",
+   "problem_id": "trig_3d_tower",
+   "topic": "3-D trig \u2014 AF by sine rule, show TF = AF\u00b7tan \u03b8, the tower height TF",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "9f4a5f8ddc0b4b76",
+   "instruction": "$O$ is the centre of the circle through $E$, $F$, $G$ and $H$. $E\\hat{G}F = 24^\\circ$. In the figure $E\\hat{H}F = x$ and $E\\hat{O}F = y$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "9",
+   "problem_id": "circle_geometry_angle_chase",
+   "topic": "circle geometry \u2014 same-segment angle x = AD\u0302B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $x = E\\hat{H}F$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = E\\hat{H}F = E\\hat{G}F = 24^\\circ\\quad(\\angle\\text{s in the same segment})"
+   ],
+   "number": "9.1",
+   "problem_id": "circle_geometry_angle_chase",
+   "topic": "circle geometry \u2014 same-segment angle x = AD\u0302B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $y = E\\hat{O}F$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = E\\hat{O}F = 2 \\times E\\hat{G}F = 2 \\times 24^\\circ = 48^\\circ\\quad(\\angle\\text{ centre} = 2 \\angle\\text{ circ.})"
+   ],
+   "number": "9.2",
+   "problem_id": "circle_geometry_angle_chase",
+   "topic": "circle geometry \u2014 same-segment angle x = AD\u0302B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": false,
+   "graph_svg": "8b47deaf924350e3",
+   "instruction": "Prove the theorem which states that two tangents drawn to a circle from a point outside the circle are equal in length.",
+   "is_stem": false,
+   "marks": 10,
+   "memo_steps": [
+    "Given: tangents $PA$ and $PB$ from an external point $P$, touching the circle (centre $O$) at $A$ and $B$.",
+    "Construction: join $OA$, $OB$ and $OP$.",
+    "$O\\hat{A}P=O\\hat{B}P=90^\\circ$ (tangent $\\perp$ radius), $OA=OB$ (radii), and $OP$ is common.",
+    "$\\triangle OAP\\equiv\\triangle OBP$ (RHS), so $PA=PB$."
+   ],
+   "number": "9.3",
+   "problem_id": null,
+   "topic": "prove a circle theorem (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "317f58b3483f1158",
+   "instruction": "$D$, $E$ and $F$ are points on the circle with centre $O$. $GD$ is a tangent to the circle at $D$, and $G\\hat{D}E = 36^\\circ$. In the figure $D\\hat{F}E = x$ and $D\\hat{O}E = y$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "10",
+   "problem_id": "tangent_chord_angle_chase",
+   "topic": "circle geometry \u2014 tangent-chord angle x = A\u0108B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $x = D\\hat{F}E$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = D\\hat{F}E = G\\hat{D}E = 36^\\circ\\quad(\\text{tan-chord angle})"
+   ],
+   "number": "10.1",
+   "problem_id": "tangent_chord_angle_chase",
+   "topic": "circle geometry \u2014 tangent-chord angle x = A\u0108B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $y = D\\hat{O}E$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = D\\hat{O}E = 2 \\times D\\hat{F}E = 2 \\times 36^\\circ = 72^\\circ\\quad(\\angle\\text{ centre} = 2 \\angle\\text{ circ.})"
+   ],
+   "number": "10.2",
+   "problem_id": "tangent_chord_angle_chase",
+   "topic": "circle geometry \u2014 tangent-chord angle x = A\u0108B, central angle y = A\u00d4B",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": false,
+   "graph_svg": "48808aa2b7277334",
+   "instruction": "Prove the theorem which states that the angle subtended by a diameter at the circumference of a circle is a right angle.",
+   "is_stem": false,
+   "marks": 8,
+   "memo_steps": [
+    "Given: $AB$ a diameter of the circle (centre $O$), and $C$ a point on the circle.",
+    "Construction: join $OC$.",
+    "$OA=OC=OB$ (radii), so $\\triangle OAC$ and $\\triangle OBC$ are isosceles: $\\hat{A}=\\hat{C}_1$ and $\\hat{B}=\\hat{C}_2$.",
+    "$A\\hat{C}B=\\hat{C}_1+\\hat{C}_2=\\hat{A}+\\hat{B}$, and $\\hat{A}+\\hat{B}+A\\hat{C}B=180^\\circ$ in $\\triangle ABC$, so $2\\,A\\hat{C}B=180^\\circ$ and $A\\hat{C}B=90^\\circ$."
+   ],
+   "number": "10.3",
+   "problem_id": null,
+   "topic": "prove a circle theorem (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": "55796f9a8e531d28",
+   "instruction": "$A$, $B$, $C$ and $D$ are points on a circle. $BC$ is produced to $E$, and $D\\hat{A}B = 57^\\circ$. In the figure $B\\hat{C}D = x$ and $D\\hat{C}E = y$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "11",
+   "problem_id": "cyclic_quad_opposite_angles",
+   "topic": "circle geometry \u2014 cyclic quad: opposite angle x = B\u0108D, exterior y = D\u0108E",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $x = B\\hat{C}D$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = B\\hat{C}D = 180^\\circ - D\\hat{A}B = 180^\\circ - 57^\\circ = 123^\\circ\\quad(\\text{opp }\\angle\\text{s of cyclic quad})"
+   ],
+   "number": "11.1",
+   "problem_id": "cyclic_quad_opposite_angles",
+   "topic": "circle geometry \u2014 cyclic quad: opposite angle x = B\u0108D, exterior y = D\u0108E",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate, giving a reason, the size of $y = D\\hat{C}E$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "y = D\\hat{C}E = D\\hat{A}B = 57^\\circ\\quad(\\text{ext }\\angle\\text{ of cyclic quad})"
+   ],
+   "number": "11.2",
+   "problem_id": "cyclic_quad_opposite_angles",
+   "topic": "circle geometry \u2014 cyclic quad: opposite angle x = B\u0108D, exterior y = D\u0108E",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "",
+   "generated": false,
+   "graph_svg": "a36247c9886d2936",
+   "instruction": "Prove the theorem which states that if two triangles are equiangular, their corresponding sides are in proportion.",
+   "is_stem": false,
+   "marks": 10,
+   "memo_steps": [
+    "Given: $\\triangle ABC$ and $\\triangle DEF$ with $\\hat{A}=\\hat{D}$, $\\hat{B}=\\hat{E}$, $\\hat{C}=\\hat{F}$.",
+    "Construction: mark $P$ on $AB$ and $Q$ on $AC$ with $AP=DE$, $AQ=DF$; join $PQ$.",
+    "$\\triangle APQ\\equiv\\triangle DEF$ (SAS), so $A\\hat{P}Q=\\hat{E}=\\hat{B}$, giving $PQ\\parallel BC$.",
+    "Then $\\dfrac{AB}{AP}=\\dfrac{AC}{AQ}$ (line parallel to a side), so $\\dfrac{AB}{DE}=\\dfrac{AC}{DF}=\\dfrac{BC}{EF}$."
+   ],
+   "number": "11.3",
+   "problem_id": null,
+   "topic": "prove a similarity theorem (hand-marked \u2014 outside the variable set)",
+   "warnings": []
+  }
+ ]
+}

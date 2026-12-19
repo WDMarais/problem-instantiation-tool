@@ -1,0 +1,2672 @@
+{
+ "0": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 17*x/pi",
+   "68/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 68 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{34x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 68, \\text{ so } h = 34 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(34 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(34 - x) = \\dfrac{34x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{68x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 68x - 3x^{2} = 0",
+      "x(68 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{68}{3} = 22{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 68 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{34x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(34 - x) = \\dfrac{34x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{68}{3} = 22{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 17*x/pi",
+   "perimeter": 68,
+   "s": 34,
+   "volume": "-x**3/(4*pi) + 17*x**2/(2*pi)",
+   "x_max": "68/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 9*x/pi",
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 36 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{18x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 36, \\text{ so } h = 18 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(18 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(18 - x) = \\dfrac{18x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{36x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 36x - 3x^{2} = 0",
+      "x(36 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 36 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{18x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(18 - x) = \\dfrac{18x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 9*x/pi",
+   "perimeter": 36,
+   "s": 18,
+   "volume": "-x**3/(4*pi) + 9*x**2/(2*pi)",
+   "x_max": "12"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 23*x/pi",
+   "92/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 92 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{46x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 92, \\text{ so } h = 46 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(46 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(46 - x) = \\dfrac{46x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{92x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 92x - 3x^{2} = 0",
+      "x(92 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{92}{3} = 30{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 92 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{46x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(46 - x) = \\dfrac{46x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{92}{3} = 30{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 23*x/pi",
+   "perimeter": 92,
+   "s": 46,
+   "volume": "-x**3/(4*pi) + 23*x**2/(2*pi)",
+   "x_max": "92/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 19*x/pi",
+   "76/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 76 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{38x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 76, \\text{ so } h = 38 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(38 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(38 - x) = \\dfrac{38x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{76x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 76x - 3x^{2} = 0",
+      "x(76 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{76}{3} = 25{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 76 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{38x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(38 - x) = \\dfrac{38x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{76}{3} = 25{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 19*x/pi",
+   "perimeter": 76,
+   "s": 38,
+   "volume": "-x**3/(4*pi) + 19*x**2/(2*pi)",
+   "x_max": "76/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 20*x/pi",
+   "80/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 80 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{40x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 80, \\text{ so } h = 40 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(40 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(40 - x) = \\dfrac{40x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{80x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 80x - 3x^{2} = 0",
+      "x(80 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{80}{3} = 26{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 80 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{40x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(40 - x) = \\dfrac{40x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{80}{3} = 26{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 20*x/pi",
+   "perimeter": 80,
+   "s": 40,
+   "volume": "-x**3/(4*pi) + 10*x**2/pi",
+   "x_max": "80/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 13*x/pi",
+   "52/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 52 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{26x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 52, \\text{ so } h = 26 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(26 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(26 - x) = \\dfrac{26x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{52x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 52x - 3x^{2} = 0",
+      "x(52 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{52}{3} = 17{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 52 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{26x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(26 - x) = \\dfrac{26x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{52}{3} = 17{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 13*x/pi",
+   "perimeter": 52,
+   "s": 26,
+   "volume": "-x**3/(4*pi) + 13*x**2/(2*pi)",
+   "x_max": "52/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 8*x/pi",
+   "32/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 32 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{16x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 32, \\text{ so } h = 16 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(16 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(16 - x) = \\dfrac{16x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{32x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 32x - 3x^{2} = 0",
+      "x(32 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{32}{3} = 10{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 32 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{16x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(16 - x) = \\dfrac{16x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{32}{3} = 10{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 8*x/pi",
+   "perimeter": 32,
+   "s": 16,
+   "volume": "-x**3/(4*pi) + 4*x**2/pi",
+   "x_max": "32/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 23*x/(2*pi)",
+   "46/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 46 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{23x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 46, \\text{ so } h = 23 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(23 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(23 - x) = \\dfrac{23x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{46x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 46x - 3x^{2} = 0",
+      "x(46 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{46}{3} = 15{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 46 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{23x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(23 - x) = \\dfrac{23x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{46}{3} = 15{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 23*x/(2*pi)",
+   "perimeter": 46,
+   "s": 23,
+   "volume": "-x**3/(4*pi) + 23*x**2/(4*pi)",
+   "x_max": "46/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 33*x/(2*pi)",
+   "22"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 66 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{33x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 66, \\text{ so } h = 33 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(33 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(33 - x) = \\dfrac{33x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{66x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 66x - 3x^{2} = 0",
+      "x(66 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = 22"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 66 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{33x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(33 - x) = \\dfrac{33x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = 22"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 33*x/(2*pi)",
+   "perimeter": 66,
+   "s": 33,
+   "volume": "-x**3/(4*pi) + 33*x**2/(4*pi)",
+   "x_max": "22"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 43*x/(2*pi)",
+   "86/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 86 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{43x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 86, \\text{ so } h = 43 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(43 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(43 - x) = \\dfrac{43x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{86x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 86x - 3x^{2} = 0",
+      "x(86 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{86}{3} = 28{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 86 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{43x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(43 - x) = \\dfrac{43x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{86}{3} = 28{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 43*x/(2*pi)",
+   "perimeter": 86,
+   "s": 43,
+   "volume": "-x**3/(4*pi) + 43*x**2/(4*pi)",
+   "x_max": "86/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 21*x/(2*pi)",
+   "14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 42 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{21x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 42, \\text{ so } h = 21 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(21 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(21 - x) = \\dfrac{21x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{42x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 42x - 3x^{2} = 0",
+      "x(42 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = 14"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 42 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{21x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(21 - x) = \\dfrac{21x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = 14"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 21*x/(2*pi)",
+   "perimeter": 42,
+   "s": 21,
+   "volume": "-x**3/(4*pi) + 21*x**2/(4*pi)",
+   "x_max": "14"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 53*x/(2*pi)",
+   "106/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 106 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{53x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 106, \\text{ so } h = 53 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(53 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(53 - x) = \\dfrac{53x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{106x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 106x - 3x^{2} = 0",
+      "x(106 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{106}{3} = 35{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 106 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{53x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(53 - x) = \\dfrac{53x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{106}{3} = 35{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 53*x/(2*pi)",
+   "perimeter": 106,
+   "s": 53,
+   "volume": "-x**3/(4*pi) + 53*x**2/(4*pi)",
+   "x_max": "106/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 13*x/(2*pi)",
+   "26/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 26 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{13x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 26, \\text{ so } h = 13 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(13 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(13 - x) = \\dfrac{13x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{26x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 26x - 3x^{2} = 0",
+      "x(26 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{26}{3} = 8{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 26 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{13x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(13 - x) = \\dfrac{13x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{26}{3} = 8{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 13*x/(2*pi)",
+   "perimeter": 26,
+   "s": 13,
+   "volume": "-x**3/(4*pi) + 13*x**2/(4*pi)",
+   "x_max": "26/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 28*x/pi",
+   "112/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 112 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{56x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 112, \\text{ so } h = 56 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(56 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(56 - x) = \\dfrac{56x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{112x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 112x - 3x^{2} = 0",
+      "x(112 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{112}{3} = 37{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 112 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{56x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(56 - x) = \\dfrac{56x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{112}{3} = 37{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 28*x/pi",
+   "perimeter": 112,
+   "s": 56,
+   "volume": "-x**3/(4*pi) + 14*x**2/pi",
+   "x_max": "112/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 10*x/pi",
+   "40/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 40 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{20x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 40, \\text{ so } h = 20 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(20 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(20 - x) = \\dfrac{20x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{40x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 40x - 3x^{2} = 0",
+      "x(40 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{40}{3} = 13{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 40 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{20x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(20 - x) = \\dfrac{20x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{40}{3} = 13{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 10*x/pi",
+   "perimeter": 40,
+   "s": 20,
+   "volume": "-x**3/(4*pi) + 5*x**2/pi",
+   "x_max": "40/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 9*x/pi",
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 36 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{18x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 36, \\text{ so } h = 18 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(18 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(18 - x) = \\dfrac{18x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{36x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 36x - 3x^{2} = 0",
+      "x(36 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 36 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{18x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(18 - x) = \\dfrac{18x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 9*x/pi",
+   "perimeter": 36,
+   "s": 18,
+   "volume": "-x**3/(4*pi) + 9*x**2/(2*pi)",
+   "x_max": "12"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 59*x/(2*pi)",
+   "118/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 118 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{59x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 118, \\text{ so } h = 59 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(59 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(59 - x) = \\dfrac{59x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{118x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 118x - 3x^{2} = 0",
+      "x(118 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{118}{3} = 39{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 118 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{59x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(59 - x) = \\dfrac{59x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{118}{3} = 39{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 59*x/(2*pi)",
+   "perimeter": 118,
+   "s": 59,
+   "volume": "-x**3/(4*pi) + 59*x**2/(4*pi)",
+   "x_max": "118/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 55*x/(2*pi)",
+   "110/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 110 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{55x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 110, \\text{ so } h = 55 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(55 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(55 - x) = \\dfrac{55x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{110x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 110x - 3x^{2} = 0",
+      "x(110 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{110}{3} = 36{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 110 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{55x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(55 - x) = \\dfrac{55x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{110}{3} = 36{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 55*x/(2*pi)",
+   "perimeter": 110,
+   "s": 55,
+   "volume": "-x**3/(4*pi) + 55*x**2/(4*pi)",
+   "x_max": "110/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 17*x/pi",
+   "68/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 68 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{34x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 68, \\text{ so } h = 34 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(34 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(34 - x) = \\dfrac{34x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{68x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 68x - 3x^{2} = 0",
+      "x(68 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{68}{3} = 22{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 68 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{34x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(34 - x) = \\dfrac{34x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{68}{3} = 22{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 17*x/pi",
+   "perimeter": 68,
+   "s": 34,
+   "volume": "-x**3/(4*pi) + 17*x**2/(2*pi)",
+   "x_max": "68/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 57*x/(2*pi)",
+   "38"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 114 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{57x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 114, \\text{ so } h = 57 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(57 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(57 - x) = \\dfrac{57x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{114x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 114x - 3x^{2} = 0",
+      "x(114 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = 38"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 114 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{57x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(57 - x) = \\dfrac{57x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = 38"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 57*x/(2*pi)",
+   "perimeter": 114,
+   "s": 57,
+   "volume": "-x**3/(4*pi) + 57*x**2/(4*pi)",
+   "x_max": "38"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 51*x/(2*pi)",
+   "34"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 102 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{51x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 102, \\text{ so } h = 51 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(51 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(51 - x) = \\dfrac{51x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{102x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 102x - 3x^{2} = 0",
+      "x(102 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = 34"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 102 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{51x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(51 - x) = \\dfrac{51x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = 34"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 51*x/(2*pi)",
+   "perimeter": 102,
+   "s": 51,
+   "volume": "-x**3/(4*pi) + 51*x**2/(4*pi)",
+   "x_max": "34"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 17*x/(2*pi)",
+   "34/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 34 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{17x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 34, \\text{ so } h = 17 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(17 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(17 - x) = \\dfrac{17x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{34x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 34x - 3x^{2} = 0",
+      "x(34 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{34}{3} = 11{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 34 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{17x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(17 - x) = \\dfrac{17x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{34}{3} = 11{,}33"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 17*x/(2*pi)",
+   "perimeter": 34,
+   "s": 17,
+   "volume": "-x**3/(4*pi) + 17*x**2/(4*pi)",
+   "x_max": "34/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 45*x/(2*pi)",
+   "30"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 90 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{45x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 90, \\text{ so } h = 45 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(45 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(45 - x) = \\dfrac{45x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{90x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 90x - 3x^{2} = 0",
+      "x(90 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = 30"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 90 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{45x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(45 - x) = \\dfrac{45x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = 30"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 45*x/(2*pi)",
+   "perimeter": 90,
+   "s": 45,
+   "volume": "-x**3/(4*pi) + 45*x**2/(4*pi)",
+   "x_max": "30"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 25*x/(2*pi)",
+   "50/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 50 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{25x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 50, \\text{ so } h = 25 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(25 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(25 - x) = \\dfrac{25x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{50x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 50x - 3x^{2} = 0",
+      "x(50 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{50}{3} = 16{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 50 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{25x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(25 - x) = \\dfrac{25x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{50}{3} = 16{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 25*x/(2*pi)",
+   "perimeter": 50,
+   "s": 25,
+   "volume": "-x**3/(4*pi) + 25*x**2/(4*pi)",
+   "x_max": "50/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 25*x/(2*pi)",
+   "50/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 50 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{25x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 50, \\text{ so } h = 25 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(25 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(25 - x) = \\dfrac{25x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{50x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 50x - 3x^{2} = 0",
+      "x(50 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{50}{3} = 16{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 50 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{25x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(25 - x) = \\dfrac{25x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{50}{3} = 16{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 25*x/(2*pi)",
+   "perimeter": 50,
+   "s": 25,
+   "volume": "-x**3/(4*pi) + 25*x**2/(4*pi)",
+   "x_max": "50/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 49*x/(2*pi)",
+   "98/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 98 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{49x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 98, \\text{ so } h = 49 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(49 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(49 - x) = \\dfrac{49x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{98x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 98x - 3x^{2} = 0",
+      "x(98 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = \\dfrac{98}{3} = 32{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 98 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{49x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(49 - x) = \\dfrac{49x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = \\dfrac{98}{3} = 32{,}67"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 49*x/(2*pi)",
+   "perimeter": 98,
+   "s": 49,
+   "volume": "-x**3/(4*pi) + 49*x**2/(4*pi)",
+   "x_max": "98/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 30*x/pi",
+   "40"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 120 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{60x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 120, \\text{ so } h = 60 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(60 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(60 - x) = \\dfrac{60x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{120x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 120x - 3x^{2} = 0",
+      "x(120 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = 40"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 120 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{60x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(60 - x) = \\dfrac{60x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = 40"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 30*x/pi",
+   "perimeter": 120,
+   "s": 60,
+   "volume": "-x**3/(4*pi) + 15*x**2/pi",
+   "x_max": "40"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 15*x/pi",
+   "20"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 60 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{30x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 60, \\text{ so } h = 30 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(30 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(30 - x) = \\dfrac{30x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{60x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 60x - 3x^{2} = 0",
+      "x(60 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = 20"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 60 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{30x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(30 - x) = \\dfrac{30x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = 20"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 15*x/pi",
+   "perimeter": 60,
+   "s": 30,
+   "volume": "-x**3/(4*pi) + 15*x**2/(2*pi)",
+   "x_max": "20"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 12*x/pi",
+   "16"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 48 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{24x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 48, \\text{ so } h = 24 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(24 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(24 - x) = \\dfrac{24x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{48x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 48x - 3x^{2} = 0",
+      "x(48 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = 16"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 48 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{24x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(24 - x) = \\dfrac{24x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = 16"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 12*x/pi",
+   "perimeter": 48,
+   "s": 24,
+   "volume": "-x**3/(4*pi) + 6*x**2/pi",
+   "x_max": "16"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "-3*x**2/(4*pi) + 39*x/(2*pi)",
+   "26"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 78 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{39x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 2h = 78, \\text{ so } h = 39 - x",
+      "2\\pi r = x, \\text{ so } r = \\dfrac{x}{2\\pi}",
+      "V = \\pi r^{2} h = \\pi\\left(\\dfrac{x}{2\\pi}\\right)^{2}(39 - x)",
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(39 - x) = \\dfrac{39x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "V'(x) = \\dfrac{78x}{4\\pi} - \\dfrac{3x^{2}}{4\\pi}",
+      "V'(x) = 0: \\quad 78x - 3x^{2} = 0",
+      "x(78 - 3x) = 0",
+      "x \\neq 0, \\text{ so } x = 26"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A rectangular metal sheet measures $x$ by $h$ units, with $x > h$, and has a perimeter of 78 units. The two sides of length $h$ are joined, rolling the sheet into a cylinder of height $h$ units that is open at the top and the bottom.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the volume of the cylinder is $V = \\dfrac{39x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}$.",
+     "marks": 3,
+     "memo_steps": [
+      "V = \\dfrac{\\pi x^{2}}{4\\pi^{2}}(39 - x) = \\dfrac{39x^{2}}{4\\pi} - \\dfrac{x^{3}}{4\\pi}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the value of $x$ that gives the cylinder its greatest volume.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\neq 0, \\text{ so } x = 26"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "derivative": "-3*x**2/(4*pi) + 39*x/(2*pi)",
+   "perimeter": 78,
+   "s": 39,
+   "volume": "-x**3/(4*pi) + 39*x**2/(4*pi)",
+   "x_max": "26"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "derivative"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_max"
+   }
+  ]
+ }
+}

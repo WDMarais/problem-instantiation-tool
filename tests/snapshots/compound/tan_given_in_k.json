@@ -1,0 +1,3722 @@
+{
+ "0": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 52^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 38^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 52^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 38^\\circ = \\cos(90^\\circ - 52^\\circ) = \\sin 52^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 26^\\circ\\cos 26^\\circ}{-2 + 4\\sin^2 26^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 26^\\circ\\cos 26^\\circ = \\sin(2 \\times 26^\\circ) = \\sin 52^\\circ",
+      "-2 + 4\\sin^2 26^\\circ = -2(1 - 2\\sin^2 26^\\circ) = -2\\cos 52^\\circ",
+      "\\dfrac{2\\sin 26^\\circ\\cos 26^\\circ}{-2 + 4\\sin^2 26^\\circ} = \\frac{\\sin 52^\\circ}{-2\\cos 52^\\circ} = \\frac{\\tan 52^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 14^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 52^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 14^\\circ = \\sin(52^\\circ - 38^\\circ)",
+      "= \\sin 52^\\circ\\cos 38^\\circ - \\cos 52^\\circ\\sin 38^\\circ",
+      "= \\sin^2 52^\\circ - \\cos^2 52^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 52^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 38^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 26^\\circ\\cos 26^\\circ}{-2 + 4\\sin^2 26^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 14^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 38,
+   "cof_fn": "cos",
+   "comp_angle": 14,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 0,
+   "half": 26,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 52
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 18^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 72^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 18^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 72^\\circ = \\sin(90^\\circ - 18^\\circ) = \\cos 18^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 9^\\circ\\cos 9^\\circ}{4\\cos^2 9^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 9^\\circ\\cos 9^\\circ = \\sin(2 \\times 9^\\circ) = \\sin 18^\\circ",
+      "4\\cos^2 9^\\circ - 2 = 2(2\\cos^2 9^\\circ - 1) = 2\\cos 18^\\circ",
+      "\\dfrac{2\\sin 9^\\circ\\cos 9^\\circ}{4\\cos^2 9^\\circ - 2} = \\frac{\\sin 18^\\circ}{2\\cos 18^\\circ} = \\frac{\\tan 18^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 54^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 18^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 54^\\circ = \\sin(72^\\circ - 18^\\circ)",
+      "= \\sin 72^\\circ\\cos 18^\\circ - \\cos 72^\\circ\\sin 18^\\circ",
+      "= \\cos^2 18^\\circ - \\sin^2 18^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 18^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 72^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 9^\\circ\\cos 9^\\circ}{4\\cos^2 9^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 54^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 72,
+   "cof_fn": "sin",
+   "comp_angle": 54,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 2,
+   "half": 9,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 18
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 78^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 12^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 78^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 12^\\circ = \\sin(90^\\circ - 78^\\circ) = \\cos 78^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 39^\\circ\\cos 39^\\circ}{2 - 4\\cos^2 39^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 39^\\circ\\cos 39^\\circ = \\sin(2 \\times 39^\\circ) = \\sin 78^\\circ",
+      "2 - 4\\cos^2 39^\\circ = -2(2\\cos^2 39^\\circ - 1) = -2\\cos 78^\\circ",
+      "\\dfrac{2\\sin 39^\\circ\\cos 39^\\circ}{2 - 4\\cos^2 39^\\circ} = \\frac{\\sin 78^\\circ}{-2\\cos 78^\\circ} = \\frac{\\tan 78^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 66^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 78^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 66^\\circ = \\sin(78^\\circ - 12^\\circ)",
+      "= \\sin 78^\\circ\\cos 12^\\circ - \\cos 78^\\circ\\sin 12^\\circ",
+      "= \\sin^2 78^\\circ - \\cos^2 78^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 78^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 12^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 39^\\circ\\cos 39^\\circ}{2 - 4\\cos^2 39^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 66^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 12,
+   "cof_fn": "sin",
+   "comp_angle": 66,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 3,
+   "half": 39,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 78
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 62^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 28^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 62^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 28^\\circ = \\cos(90^\\circ - 62^\\circ) = \\sin 62^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 31^\\circ\\cos 31^\\circ}{2 - 4\\cos^2 31^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 31^\\circ\\cos 31^\\circ = \\sin(2 \\times 31^\\circ) = \\sin 62^\\circ",
+      "2 - 4\\cos^2 31^\\circ = -2(2\\cos^2 31^\\circ - 1) = -2\\cos 62^\\circ",
+      "\\dfrac{2\\sin 31^\\circ\\cos 31^\\circ}{2 - 4\\cos^2 31^\\circ} = \\frac{\\sin 62^\\circ}{-2\\cos 62^\\circ} = \\frac{\\tan 62^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 34^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 62^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 34^\\circ = \\sin(62^\\circ - 28^\\circ)",
+      "= \\sin 62^\\circ\\cos 28^\\circ - \\cos 62^\\circ\\sin 28^\\circ",
+      "= \\sin^2 62^\\circ - \\cos^2 62^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 62^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 28^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 31^\\circ\\cos 31^\\circ}{2 - 4\\cos^2 31^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 34^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 28,
+   "cof_fn": "cos",
+   "comp_angle": 34,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 3,
+   "half": 31,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 62
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 66^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 24^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 66^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 24^\\circ = \\cos(90^\\circ - 66^\\circ) = \\sin 66^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 33^\\circ\\cos 33^\\circ}{4\\cos^2 33^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 33^\\circ\\cos 33^\\circ = \\sin(2 \\times 33^\\circ) = \\sin 66^\\circ",
+      "4\\cos^2 33^\\circ - 2 = 2(2\\cos^2 33^\\circ - 1) = 2\\cos 66^\\circ",
+      "\\dfrac{2\\sin 33^\\circ\\cos 33^\\circ}{4\\cos^2 33^\\circ - 2} = \\frac{\\sin 66^\\circ}{2\\cos 66^\\circ} = \\frac{\\tan 66^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 42^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 66^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 42^\\circ = \\sin(66^\\circ - 24^\\circ)",
+      "= \\sin 66^\\circ\\cos 24^\\circ - \\cos 66^\\circ\\sin 24^\\circ",
+      "= \\sin^2 66^\\circ - \\cos^2 66^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 66^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 24^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 33^\\circ\\cos 33^\\circ}{4\\cos^2 33^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 42^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 24,
+   "cof_fn": "cos",
+   "comp_angle": 42,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 2,
+   "half": 33,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 66
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 36^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 54^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 36^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 54^\\circ = \\cos(90^\\circ - 36^\\circ) = \\sin 36^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 18^\\circ\\cos 18^\\circ}{2 - 4\\sin^2 18^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 18^\\circ\\cos 18^\\circ = \\sin(2 \\times 18^\\circ) = \\sin 36^\\circ",
+      "2 - 4\\sin^2 18^\\circ = 2(1 - 2\\sin^2 18^\\circ) = 2\\cos 36^\\circ",
+      "\\dfrac{2\\sin 18^\\circ\\cos 18^\\circ}{2 - 4\\sin^2 18^\\circ} = \\frac{\\sin 36^\\circ}{2\\cos 36^\\circ} = \\frac{\\tan 36^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 18^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 36^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 18^\\circ = \\sin(54^\\circ - 36^\\circ)",
+      "= \\sin 54^\\circ\\cos 36^\\circ - \\cos 54^\\circ\\sin 36^\\circ",
+      "= \\cos^2 36^\\circ - \\sin^2 36^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 36^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 54^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 18^\\circ\\cos 18^\\circ}{2 - 4\\sin^2 18^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 18^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 54,
+   "cof_fn": "cos",
+   "comp_angle": 18,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 1,
+   "half": 18,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 36
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 14^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 76^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 14^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 76^\\circ = \\sin(90^\\circ - 14^\\circ) = \\cos 14^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 7^\\circ\\cos 7^\\circ}{4\\cos^2 7^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 7^\\circ\\cos 7^\\circ = \\sin(2 \\times 7^\\circ) = \\sin 14^\\circ",
+      "4\\cos^2 7^\\circ - 2 = 2(2\\cos^2 7^\\circ - 1) = 2\\cos 14^\\circ",
+      "\\dfrac{2\\sin 7^\\circ\\cos 7^\\circ}{4\\cos^2 7^\\circ - 2} = \\frac{\\sin 14^\\circ}{2\\cos 14^\\circ} = \\frac{\\tan 14^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 62^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 14^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 62^\\circ = \\sin(76^\\circ - 14^\\circ)",
+      "= \\sin 76^\\circ\\cos 14^\\circ - \\cos 76^\\circ\\sin 14^\\circ",
+      "= \\cos^2 14^\\circ - \\sin^2 14^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 14^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 76^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 7^\\circ\\cos 7^\\circ}{4\\cos^2 7^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 62^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 76,
+   "cof_fn": "sin",
+   "comp_angle": 62,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 2,
+   "half": 7,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 14
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 28^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 62^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 28^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 62^\\circ = \\sin(90^\\circ - 28^\\circ) = \\cos 28^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 14^\\circ\\cos 14^\\circ}{-2 + 4\\sin^2 14^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 14^\\circ\\cos 14^\\circ = \\sin(2 \\times 14^\\circ) = \\sin 28^\\circ",
+      "-2 + 4\\sin^2 14^\\circ = -2(1 - 2\\sin^2 14^\\circ) = -2\\cos 28^\\circ",
+      "\\dfrac{2\\sin 14^\\circ\\cos 14^\\circ}{-2 + 4\\sin^2 14^\\circ} = \\frac{\\sin 28^\\circ}{-2\\cos 28^\\circ} = \\frac{\\tan 28^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 34^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 28^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 34^\\circ = \\sin(62^\\circ - 28^\\circ)",
+      "= \\sin 62^\\circ\\cos 28^\\circ - \\cos 62^\\circ\\sin 28^\\circ",
+      "= \\cos^2 28^\\circ - \\sin^2 28^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 28^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 62^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 14^\\circ\\cos 14^\\circ}{-2 + 4\\sin^2 14^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 34^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 62,
+   "cof_fn": "sin",
+   "comp_angle": 34,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 0,
+   "half": 14,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 28
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 50^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 40^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 50^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 40^\\circ = \\cos(90^\\circ - 50^\\circ) = \\sin 50^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 25^\\circ\\cos 25^\\circ}{2 - 4\\cos^2 25^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 25^\\circ\\cos 25^\\circ = \\sin(2 \\times 25^\\circ) = \\sin 50^\\circ",
+      "2 - 4\\cos^2 25^\\circ = -2(2\\cos^2 25^\\circ - 1) = -2\\cos 50^\\circ",
+      "\\dfrac{2\\sin 25^\\circ\\cos 25^\\circ}{2 - 4\\cos^2 25^\\circ} = \\frac{\\sin 50^\\circ}{-2\\cos 50^\\circ} = \\frac{\\tan 50^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 10^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 50^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 10^\\circ = \\sin(50^\\circ - 40^\\circ)",
+      "= \\sin 50^\\circ\\cos 40^\\circ - \\cos 50^\\circ\\sin 40^\\circ",
+      "= \\sin^2 50^\\circ - \\cos^2 50^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 50^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 40^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 25^\\circ\\cos 25^\\circ}{2 - 4\\cos^2 25^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 10^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 40,
+   "cof_fn": "cos",
+   "comp_angle": 10,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 3,
+   "half": 25,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 50
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 72^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 18^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 72^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 18^\\circ = \\cos(90^\\circ - 72^\\circ) = \\sin 72^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 36^\\circ\\cos 36^\\circ}{4\\cos^2 36^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 36^\\circ\\cos 36^\\circ = \\sin(2 \\times 36^\\circ) = \\sin 72^\\circ",
+      "4\\cos^2 36^\\circ - 2 = 2(2\\cos^2 36^\\circ - 1) = 2\\cos 72^\\circ",
+      "\\dfrac{2\\sin 36^\\circ\\cos 36^\\circ}{4\\cos^2 36^\\circ - 2} = \\frac{\\sin 72^\\circ}{2\\cos 72^\\circ} = \\frac{\\tan 72^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 54^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 72^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 54^\\circ = \\sin(72^\\circ - 18^\\circ)",
+      "= \\sin 72^\\circ\\cos 18^\\circ - \\cos 72^\\circ\\sin 18^\\circ",
+      "= \\sin^2 72^\\circ - \\cos^2 72^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 72^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 18^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 36^\\circ\\cos 36^\\circ}{4\\cos^2 36^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 54^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 18,
+   "cof_fn": "cos",
+   "comp_angle": 54,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 2,
+   "half": 36,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 72
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 24^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 66^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 24^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 66^\\circ = \\sin(90^\\circ - 24^\\circ) = \\cos 24^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 12^\\circ\\cos 12^\\circ}{2 - 4\\cos^2 12^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 12^\\circ\\cos 12^\\circ = \\sin(2 \\times 12^\\circ) = \\sin 24^\\circ",
+      "2 - 4\\cos^2 12^\\circ = -2(2\\cos^2 12^\\circ - 1) = -2\\cos 24^\\circ",
+      "\\dfrac{2\\sin 12^\\circ\\cos 12^\\circ}{2 - 4\\cos^2 12^\\circ} = \\frac{\\sin 24^\\circ}{-2\\cos 24^\\circ} = \\frac{\\tan 24^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 42^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 24^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 42^\\circ = \\sin(66^\\circ - 24^\\circ)",
+      "= \\sin 66^\\circ\\cos 24^\\circ - \\cos 66^\\circ\\sin 24^\\circ",
+      "= \\cos^2 24^\\circ - \\sin^2 24^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 24^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 66^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 12^\\circ\\cos 12^\\circ}{2 - 4\\cos^2 12^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 42^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 66,
+   "cof_fn": "sin",
+   "comp_angle": 42,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 3,
+   "half": 12,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 24
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 6^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 84^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 6^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 84^\\circ = \\sin(90^\\circ - 6^\\circ) = \\cos 6^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 3^\\circ\\cos 3^\\circ}{2 - 4\\sin^2 3^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 3^\\circ\\cos 3^\\circ = \\sin(2 \\times 3^\\circ) = \\sin 6^\\circ",
+      "2 - 4\\sin^2 3^\\circ = 2(1 - 2\\sin^2 3^\\circ) = 2\\cos 6^\\circ",
+      "\\dfrac{2\\sin 3^\\circ\\cos 3^\\circ}{2 - 4\\sin^2 3^\\circ} = \\frac{\\sin 6^\\circ}{2\\cos 6^\\circ} = \\frac{\\tan 6^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 78^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 6^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 78^\\circ = \\sin(84^\\circ - 6^\\circ)",
+      "= \\sin 84^\\circ\\cos 6^\\circ - \\cos 84^\\circ\\sin 6^\\circ",
+      "= \\cos^2 6^\\circ - \\sin^2 6^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 6^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 84^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 3^\\circ\\cos 3^\\circ}{2 - 4\\sin^2 3^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 78^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 84,
+   "cof_fn": "sin",
+   "comp_angle": 78,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 1,
+   "half": 3,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 8^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 82^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 8^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 82^\\circ = \\sin(90^\\circ - 8^\\circ) = \\cos 8^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 4^\\circ\\cos 4^\\circ}{-2 + 4\\sin^2 4^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 4^\\circ\\cos 4^\\circ = \\sin(2 \\times 4^\\circ) = \\sin 8^\\circ",
+      "-2 + 4\\sin^2 4^\\circ = -2(1 - 2\\sin^2 4^\\circ) = -2\\cos 8^\\circ",
+      "\\dfrac{2\\sin 4^\\circ\\cos 4^\\circ}{-2 + 4\\sin^2 4^\\circ} = \\frac{\\sin 8^\\circ}{-2\\cos 8^\\circ} = \\frac{\\tan 8^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 74^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 8^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 74^\\circ = \\sin(82^\\circ - 8^\\circ)",
+      "= \\sin 82^\\circ\\cos 8^\\circ - \\cos 82^\\circ\\sin 8^\\circ",
+      "= \\cos^2 8^\\circ - \\sin^2 8^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 8^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 82^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 4^\\circ\\cos 4^\\circ}{-2 + 4\\sin^2 4^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 74^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 82,
+   "cof_fn": "sin",
+   "comp_angle": 74,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 0,
+   "half": 4,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 20^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 70^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 20^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 70^\\circ = \\cos(90^\\circ - 20^\\circ) = \\sin 20^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 10^\\circ\\cos 10^\\circ}{-2 + 4\\sin^2 10^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 10^\\circ\\cos 10^\\circ = \\sin(2 \\times 10^\\circ) = \\sin 20^\\circ",
+      "-2 + 4\\sin^2 10^\\circ = -2(1 - 2\\sin^2 10^\\circ) = -2\\cos 20^\\circ",
+      "\\dfrac{2\\sin 10^\\circ\\cos 10^\\circ}{-2 + 4\\sin^2 10^\\circ} = \\frac{\\sin 20^\\circ}{-2\\cos 20^\\circ} = \\frac{\\tan 20^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 50^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 20^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 50^\\circ = \\sin(70^\\circ - 20^\\circ)",
+      "= \\sin 70^\\circ\\cos 20^\\circ - \\cos 70^\\circ\\sin 20^\\circ",
+      "= \\cos^2 20^\\circ - \\sin^2 20^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 20^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 70^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 10^\\circ\\cos 10^\\circ}{-2 + 4\\sin^2 10^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 50^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 70,
+   "cof_fn": "cos",
+   "comp_angle": 50,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 0,
+   "half": 10,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 22^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 68^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 22^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 68^\\circ = \\cos(90^\\circ - 22^\\circ) = \\sin 22^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 11^\\circ\\cos 11^\\circ}{2 - 4\\cos^2 11^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 11^\\circ\\cos 11^\\circ = \\sin(2 \\times 11^\\circ) = \\sin 22^\\circ",
+      "2 - 4\\cos^2 11^\\circ = -2(2\\cos^2 11^\\circ - 1) = -2\\cos 22^\\circ",
+      "\\dfrac{2\\sin 11^\\circ\\cos 11^\\circ}{2 - 4\\cos^2 11^\\circ} = \\frac{\\sin 22^\\circ}{-2\\cos 22^\\circ} = \\frac{\\tan 22^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 46^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 22^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 46^\\circ = \\sin(68^\\circ - 22^\\circ)",
+      "= \\sin 68^\\circ\\cos 22^\\circ - \\cos 68^\\circ\\sin 22^\\circ",
+      "= \\cos^2 22^\\circ - \\sin^2 22^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 22^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 68^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 11^\\circ\\cos 11^\\circ}{2 - 4\\cos^2 11^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 46^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 68,
+   "cof_fn": "cos",
+   "comp_angle": 46,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 3,
+   "half": 11,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 22
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 18^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 72^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 18^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 72^\\circ = \\sin(90^\\circ - 18^\\circ) = \\cos 18^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 9^\\circ\\cos 9^\\circ}{-2 + 4\\sin^2 9^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 9^\\circ\\cos 9^\\circ = \\sin(2 \\times 9^\\circ) = \\sin 18^\\circ",
+      "-2 + 4\\sin^2 9^\\circ = -2(1 - 2\\sin^2 9^\\circ) = -2\\cos 18^\\circ",
+      "\\dfrac{2\\sin 9^\\circ\\cos 9^\\circ}{-2 + 4\\sin^2 9^\\circ} = \\frac{\\sin 18^\\circ}{-2\\cos 18^\\circ} = \\frac{\\tan 18^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 54^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 18^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 54^\\circ = \\sin(72^\\circ - 18^\\circ)",
+      "= \\sin 72^\\circ\\cos 18^\\circ - \\cos 72^\\circ\\sin 18^\\circ",
+      "= \\cos^2 18^\\circ - \\sin^2 18^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 18^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 72^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 9^\\circ\\cos 9^\\circ}{-2 + 4\\sin^2 9^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 54^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 72,
+   "cof_fn": "sin",
+   "comp_angle": 54,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 0,
+   "half": 9,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 18
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 40^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 50^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 40^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 50^\\circ = \\sin(90^\\circ - 40^\\circ) = \\cos 40^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 20^\\circ\\cos 20^\\circ}{-2 + 4\\sin^2 20^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 20^\\circ\\cos 20^\\circ = \\sin(2 \\times 20^\\circ) = \\sin 40^\\circ",
+      "-2 + 4\\sin^2 20^\\circ = -2(1 - 2\\sin^2 20^\\circ) = -2\\cos 40^\\circ",
+      "\\dfrac{2\\sin 20^\\circ\\cos 20^\\circ}{-2 + 4\\sin^2 20^\\circ} = \\frac{\\sin 40^\\circ}{-2\\cos 40^\\circ} = \\frac{\\tan 40^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 10^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 40^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 10^\\circ = \\sin(50^\\circ - 40^\\circ)",
+      "= \\sin 50^\\circ\\cos 40^\\circ - \\cos 50^\\circ\\sin 40^\\circ",
+      "= \\cos^2 40^\\circ - \\sin^2 40^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 40^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 50^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 20^\\circ\\cos 20^\\circ}{-2 + 4\\sin^2 20^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 10^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 50,
+   "cof_fn": "sin",
+   "comp_angle": 10,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 0,
+   "half": 20,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 40
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 52^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 38^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 52^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 38^\\circ = \\sin(90^\\circ - 52^\\circ) = \\cos 52^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 26^\\circ\\cos 26^\\circ}{2 - 4\\sin^2 26^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 26^\\circ\\cos 26^\\circ = \\sin(2 \\times 26^\\circ) = \\sin 52^\\circ",
+      "2 - 4\\sin^2 26^\\circ = 2(1 - 2\\sin^2 26^\\circ) = 2\\cos 52^\\circ",
+      "\\dfrac{2\\sin 26^\\circ\\cos 26^\\circ}{2 - 4\\sin^2 26^\\circ} = \\frac{\\sin 52^\\circ}{2\\cos 52^\\circ} = \\frac{\\tan 52^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 14^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 52^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 14^\\circ = \\sin(52^\\circ - 38^\\circ)",
+      "= \\sin 52^\\circ\\cos 38^\\circ - \\cos 52^\\circ\\sin 38^\\circ",
+      "= \\sin^2 52^\\circ - \\cos^2 52^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 52^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 38^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 26^\\circ\\cos 26^\\circ}{2 - 4\\sin^2 26^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 14^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 38,
+   "cof_fn": "sin",
+   "comp_angle": 14,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 1,
+   "half": 26,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 52
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 52^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 38^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 52^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 38^\\circ = \\sin(90^\\circ - 52^\\circ) = \\cos 52^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 26^\\circ\\cos 26^\\circ}{2 - 4\\sin^2 26^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 26^\\circ\\cos 26^\\circ = \\sin(2 \\times 26^\\circ) = \\sin 52^\\circ",
+      "2 - 4\\sin^2 26^\\circ = 2(1 - 2\\sin^2 26^\\circ) = 2\\cos 52^\\circ",
+      "\\dfrac{2\\sin 26^\\circ\\cos 26^\\circ}{2 - 4\\sin^2 26^\\circ} = \\frac{\\sin 52^\\circ}{2\\cos 52^\\circ} = \\frac{\\tan 52^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 14^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 52^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 14^\\circ = \\sin(52^\\circ - 38^\\circ)",
+      "= \\sin 52^\\circ\\cos 38^\\circ - \\cos 52^\\circ\\sin 38^\\circ",
+      "= \\sin^2 52^\\circ - \\cos^2 52^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 52^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 38^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 26^\\circ\\cos 26^\\circ}{2 - 4\\sin^2 26^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 14^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 38,
+   "cof_fn": "sin",
+   "comp_angle": 14,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 1,
+   "half": 26,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 52
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 26^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 64^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 26^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 64^\\circ = \\sin(90^\\circ - 26^\\circ) = \\cos 26^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 13^\\circ\\cos 13^\\circ}{2 - 4\\cos^2 13^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 13^\\circ\\cos 13^\\circ = \\sin(2 \\times 13^\\circ) = \\sin 26^\\circ",
+      "2 - 4\\cos^2 13^\\circ = -2(2\\cos^2 13^\\circ - 1) = -2\\cos 26^\\circ",
+      "\\dfrac{2\\sin 13^\\circ\\cos 13^\\circ}{2 - 4\\cos^2 13^\\circ} = \\frac{\\sin 26^\\circ}{-2\\cos 26^\\circ} = \\frac{\\tan 26^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 38^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 26^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 38^\\circ = \\sin(64^\\circ - 26^\\circ)",
+      "= \\sin 64^\\circ\\cos 26^\\circ - \\cos 64^\\circ\\sin 26^\\circ",
+      "= \\cos^2 26^\\circ - \\sin^2 26^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 26^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 64^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 13^\\circ\\cos 13^\\circ}{2 - 4\\cos^2 13^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 38^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 64,
+   "cof_fn": "sin",
+   "comp_angle": 38,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 3,
+   "half": 13,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 26
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 88^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 2^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 88^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 2^\\circ = \\cos(90^\\circ - 88^\\circ) = \\sin 88^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 44^\\circ\\cos 44^\\circ}{4\\cos^2 44^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 44^\\circ\\cos 44^\\circ = \\sin(2 \\times 44^\\circ) = \\sin 88^\\circ",
+      "4\\cos^2 44^\\circ - 2 = 2(2\\cos^2 44^\\circ - 1) = 2\\cos 88^\\circ",
+      "\\dfrac{2\\sin 44^\\circ\\cos 44^\\circ}{4\\cos^2 44^\\circ - 2} = \\frac{\\sin 88^\\circ}{2\\cos 88^\\circ} = \\frac{\\tan 88^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 86^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 88^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 86^\\circ = \\sin(88^\\circ - 2^\\circ)",
+      "= \\sin 88^\\circ\\cos 2^\\circ - \\cos 88^\\circ\\sin 2^\\circ",
+      "= \\sin^2 88^\\circ - \\cos^2 88^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 88^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 2^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 44^\\circ\\cos 44^\\circ}{4\\cos^2 44^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 86^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 2,
+   "cof_fn": "cos",
+   "comp_angle": 86,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 2,
+   "half": 44,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 88
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 16^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 74^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 16^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 74^\\circ = \\sin(90^\\circ - 16^\\circ) = \\cos 16^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 8^\\circ\\cos 8^\\circ}{2 - 4\\sin^2 8^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 8^\\circ\\cos 8^\\circ = \\sin(2 \\times 8^\\circ) = \\sin 16^\\circ",
+      "2 - 4\\sin^2 8^\\circ = 2(1 - 2\\sin^2 8^\\circ) = 2\\cos 16^\\circ",
+      "\\dfrac{2\\sin 8^\\circ\\cos 8^\\circ}{2 - 4\\sin^2 8^\\circ} = \\frac{\\sin 16^\\circ}{2\\cos 16^\\circ} = \\frac{\\tan 16^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 58^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 16^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 58^\\circ = \\sin(74^\\circ - 16^\\circ)",
+      "= \\sin 74^\\circ\\cos 16^\\circ - \\cos 74^\\circ\\sin 16^\\circ",
+      "= \\cos^2 16^\\circ - \\sin^2 16^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 16^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 74^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 8^\\circ\\cos 8^\\circ}{2 - 4\\sin^2 8^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 58^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 74,
+   "cof_fn": "sin",
+   "comp_angle": 58,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 1,
+   "half": 8,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 16
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 76^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 14^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 76^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 14^\\circ = \\sin(90^\\circ - 76^\\circ) = \\cos 76^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 38^\\circ\\cos 38^\\circ}{4\\cos^2 38^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 38^\\circ\\cos 38^\\circ = \\sin(2 \\times 38^\\circ) = \\sin 76^\\circ",
+      "4\\cos^2 38^\\circ - 2 = 2(2\\cos^2 38^\\circ - 1) = 2\\cos 76^\\circ",
+      "\\dfrac{2\\sin 38^\\circ\\cos 38^\\circ}{4\\cos^2 38^\\circ - 2} = \\frac{\\sin 76^\\circ}{2\\cos 76^\\circ} = \\frac{\\tan 76^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 62^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 76^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 62^\\circ = \\sin(76^\\circ - 14^\\circ)",
+      "= \\sin 76^\\circ\\cos 14^\\circ - \\cos 76^\\circ\\sin 14^\\circ",
+      "= \\sin^2 76^\\circ - \\cos^2 76^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 76^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 14^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 38^\\circ\\cos 38^\\circ}{4\\cos^2 38^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 62^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 14,
+   "cof_fn": "sin",
+   "comp_angle": 62,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 2,
+   "half": 38,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 76
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 34^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 56^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 34^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 56^\\circ = \\sin(90^\\circ - 34^\\circ) = \\cos 34^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 17^\\circ\\cos 17^\\circ}{4\\cos^2 17^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 17^\\circ\\cos 17^\\circ = \\sin(2 \\times 17^\\circ) = \\sin 34^\\circ",
+      "4\\cos^2 17^\\circ - 2 = 2(2\\cos^2 17^\\circ - 1) = 2\\cos 34^\\circ",
+      "\\dfrac{2\\sin 17^\\circ\\cos 17^\\circ}{4\\cos^2 17^\\circ - 2} = \\frac{\\sin 34^\\circ}{2\\cos 34^\\circ} = \\frac{\\tan 34^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 22^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 34^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 22^\\circ = \\sin(56^\\circ - 34^\\circ)",
+      "= \\sin 56^\\circ\\cos 34^\\circ - \\cos 56^\\circ\\sin 34^\\circ",
+      "= \\cos^2 34^\\circ - \\sin^2 34^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 34^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 56^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 17^\\circ\\cos 17^\\circ}{4\\cos^2 17^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 22^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 56,
+   "cof_fn": "sin",
+   "comp_angle": 22,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 2,
+   "half": 17,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 34
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 34^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 56^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 34^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 56^\\circ = \\cos(90^\\circ - 34^\\circ) = \\sin 34^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 17^\\circ\\cos 17^\\circ}{-2 + 4\\sin^2 17^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 17^\\circ\\cos 17^\\circ = \\sin(2 \\times 17^\\circ) = \\sin 34^\\circ",
+      "-2 + 4\\sin^2 17^\\circ = -2(1 - 2\\sin^2 17^\\circ) = -2\\cos 34^\\circ",
+      "\\dfrac{2\\sin 17^\\circ\\cos 17^\\circ}{-2 + 4\\sin^2 17^\\circ} = \\frac{\\sin 34^\\circ}{-2\\cos 34^\\circ} = \\frac{\\tan 34^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 22^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 34^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 22^\\circ = \\sin(56^\\circ - 34^\\circ)",
+      "= \\sin 56^\\circ\\cos 34^\\circ - \\cos 56^\\circ\\sin 34^\\circ",
+      "= \\cos^2 34^\\circ - \\sin^2 34^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 34^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 56^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 17^\\circ\\cos 17^\\circ}{-2 + 4\\sin^2 17^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 22^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 56,
+   "cof_fn": "cos",
+   "comp_angle": 22,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 0,
+   "half": 17,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 34
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 84^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 6^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 84^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 6^\\circ = \\cos(90^\\circ - 84^\\circ) = \\sin 84^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 42^\\circ\\cos 42^\\circ}{4\\cos^2 42^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 42^\\circ\\cos 42^\\circ = \\sin(2 \\times 42^\\circ) = \\sin 84^\\circ",
+      "4\\cos^2 42^\\circ - 2 = 2(2\\cos^2 42^\\circ - 1) = 2\\cos 84^\\circ",
+      "\\dfrac{2\\sin 42^\\circ\\cos 42^\\circ}{4\\cos^2 42^\\circ - 2} = \\frac{\\sin 84^\\circ}{2\\cos 84^\\circ} = \\frac{\\tan 84^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 78^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 84^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 78^\\circ = \\sin(84^\\circ - 6^\\circ)",
+      "= \\sin 84^\\circ\\cos 6^\\circ - \\cos 84^\\circ\\sin 6^\\circ",
+      "= \\sin^2 84^\\circ - \\cos^2 84^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 84^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 6^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 42^\\circ\\cos 42^\\circ}{4\\cos^2 42^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 78^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 6,
+   "cof_fn": "cos",
+   "comp_angle": 78,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 2,
+   "half": 42,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 84
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 78^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 12^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 78^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 12^\\circ = \\sin(90^\\circ - 78^\\circ) = \\cos 78^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 39^\\circ\\cos 39^\\circ}{2 - 4\\cos^2 39^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 39^\\circ\\cos 39^\\circ = \\sin(2 \\times 39^\\circ) = \\sin 78^\\circ",
+      "2 - 4\\cos^2 39^\\circ = -2(2\\cos^2 39^\\circ - 1) = -2\\cos 78^\\circ",
+      "\\dfrac{2\\sin 39^\\circ\\cos 39^\\circ}{2 - 4\\cos^2 39^\\circ} = \\frac{\\sin 78^\\circ}{-2\\cos 78^\\circ} = \\frac{\\tan 78^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 66^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 78^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 66^\\circ = \\sin(78^\\circ - 12^\\circ)",
+      "= \\sin 78^\\circ\\cos 12^\\circ - \\cos 78^\\circ\\sin 12^\\circ",
+      "= \\sin^2 78^\\circ - \\cos^2 78^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 78^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 12^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 39^\\circ\\cos 39^\\circ}{2 - 4\\cos^2 39^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 66^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 12,
+   "cof_fn": "sin",
+   "comp_angle": 66,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 3,
+   "half": 39,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 78
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "1/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 44^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 46^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 44^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 46^\\circ = \\sin(90^\\circ - 44^\\circ) = \\cos 44^\\circ",
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 22^\\circ\\cos 22^\\circ}{2 - 4\\cos^2 22^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 22^\\circ\\cos 22^\\circ = \\sin(2 \\times 22^\\circ) = \\sin 44^\\circ",
+      "2 - 4\\cos^2 22^\\circ = -2(2\\cos^2 22^\\circ - 1) = -2\\cos 44^\\circ",
+      "\\dfrac{2\\sin 22^\\circ\\cos 22^\\circ}{2 - 4\\cos^2 22^\\circ} = \\frac{\\sin 44^\\circ}{-2\\cos 44^\\circ} = \\frac{\\tan 44^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 2^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 44^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 2^\\circ = \\sin(46^\\circ - 44^\\circ)",
+      "= \\sin 46^\\circ\\cos 44^\\circ - \\cos 46^\\circ\\sin 44^\\circ",
+      "= \\cos^2 44^\\circ - \\sin^2 44^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 44^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\sin 46^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{1}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 22^\\circ\\cos 22^\\circ}{2 - 4\\cos^2 22^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 2^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "1/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 46,
+   "cof_fn": "sin",
+   "comp_angle": 2,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 3,
+   "half": 22,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 44
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "-k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 32^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 58^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 32^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 58^\\circ = \\cos(90^\\circ - 32^\\circ) = \\sin 32^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 16^\\circ\\cos 16^\\circ}{2 - 4\\cos^2 16^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 16^\\circ\\cos 16^\\circ = \\sin(2 \\times 16^\\circ) = \\sin 32^\\circ",
+      "2 - 4\\cos^2 16^\\circ = -2(2\\cos^2 16^\\circ - 1) = -2\\cos 32^\\circ",
+      "\\dfrac{2\\sin 16^\\circ\\cos 16^\\circ}{2 - 4\\cos^2 16^\\circ} = \\frac{\\sin 32^\\circ}{-2\\cos 32^\\circ} = \\frac{\\tan 32^\\circ}{-2}",
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 26^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 32^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 26^\\circ = \\sin(58^\\circ - 32^\\circ)",
+      "= \\sin 58^\\circ\\cos 32^\\circ - \\cos 58^\\circ\\sin 32^\\circ",
+      "= \\cos^2 32^\\circ - \\sin^2 32^\\circ",
+      "= \\frac{1}{k^{2} + 1} - \\frac{k^{2}}{k^{2} + 1}",
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 32^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 58^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 16^\\circ\\cos 16^\\circ}{2 - 4\\cos^2 16^\\circ}$",
+     "marks": 5,
+     "memo_steps": [
+      "= - \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 26^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1 - k^{2}}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(1 - k**2)/(k**2 + 1)",
+   "ans_quot": "-k/2",
+   "cof_angle": 58,
+   "cof_fn": "cos",
+   "comp_angle": 26,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 3,
+   "half": 16,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": -2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 32
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "k/sqrt(k**2 + 1)",
+   "k/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 64^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 26^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan 64^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\cos 26^\\circ = \\cos(90^\\circ - 64^\\circ) = \\sin 64^\\circ",
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 32^\\circ\\cos 32^\\circ}{4\\cos^2 32^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "2\\sin 32^\\circ\\cos 32^\\circ = \\sin(2 \\times 32^\\circ) = \\sin 64^\\circ",
+      "4\\cos^2 32^\\circ - 2 = 2(2\\cos^2 32^\\circ - 1) = 2\\cos 64^\\circ",
+      "\\dfrac{2\\sin 32^\\circ\\cos 32^\\circ}{4\\cos^2 32^\\circ - 2} = \\frac{\\sin 64^\\circ}{2\\cos 64^\\circ} = \\frac{\\tan 64^\\circ}{2}",
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 38^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\tan 64^\\circ = \\frac{k}{1}:\\ \\text{opposite } k,\\ \\text{adjacent } 1",
+      "\\text{hypotenuse} = \\sqrt{k^2 + 1^2} = \\sqrt{k^{2} + 1}",
+      "\\sin 38^\\circ = \\sin(64^\\circ - 26^\\circ)",
+      "= \\sin 64^\\circ\\cos 26^\\circ - \\cos 64^\\circ\\sin 26^\\circ",
+      "= \\sin^2 64^\\circ - \\cos^2 64^\\circ",
+      "= \\frac{k^{2}}{k^{2} + 1} - \\frac{1}{k^{2} + 1}",
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "It is given that $\\tan 64^\\circ = k$. Without using a calculator, write each of the following in terms of $k$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\cos 26^\\circ$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\frac{k}{\\sqrt{k^{2} + 1}}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "$\\dfrac{2\\sin 32^\\circ\\cos 32^\\circ}{4\\cos^2 32^\\circ - 2}$",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{k}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$\\sin 38^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{k^{2} - 1}{k^{2} + 1}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ans_cof": "k/sqrt(k**2 + 1)",
+   "ans_comp": "(k**2 - 1)/(k**2 + 1)",
+   "ans_quot": "k/2",
+   "cof_angle": 26,
+   "cof_fn": "cos",
+   "comp_angle": 38,
+   "cos": "1/sqrt(k**2 + 1)",
+   "den_form": 2,
+   "half": 32,
+   "hyp": "sqrt(k**2 + 1)",
+   "k": "k",
+   "multiple": 2,
+   "sin": "k/sqrt(k**2 + 1)",
+   "theta": 64
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_cof"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ans_quot"
+   }
+  ]
+ }
+}

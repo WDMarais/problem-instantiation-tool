@@ -1,0 +1,3872 @@
+{
+ "0": {
+  "canonicals": [
+   "1227912.73",
+   "17.21472957508221",
+   "22",
+   "0.21472957508220958",
+   "16647.92",
+   "16814.4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0180\u00a0000 is granted at the end of January 2021 at 12% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R78\u00a0000 at the end of June 2021, and then pays R78\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,180\\,000\\left(1 + \\frac{0{,}12}{12}\\right)^{4} = \\text{R}\\,1\\,227\\,912{,}73",
+      "\\text{R}\\,1\\,227\\,912{,}73 = \\dfrac{\\text{R}\\,78\\,000\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,227\\,912{,}73 \\times \\frac{0{,}12}{12}}{\\text{R}\\,78\\,000}\\right)}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 17{,}21",
+      "\\text{17 full payments and a smaller one: } 4 + 18 = 22 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 17 = 0{,}2147\\ldots",
+      "\\text{Owed after 17 payments} = \\dfrac{\\text{R}\\,78\\,000\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-0{,}2147\\ldots}\\right]}{\\frac{0{,}12}{12}} = \\text{R}\\,16\\,647{,}92",
+      "\\text{Final payment} = \\text{R}\\,16\\,647{,}92 \\times \\left(1 + \\frac{0{,}12}{12}\\right) = \\text{R}\\,16\\,814{,}40"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0180\u00a0000 is granted at the end of January 2021 at 12% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R78\u00a0000 at the end of June 2021, and then pays R78\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{17 full payments and a smaller one: } 4 + 18 = 22 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,16\\,647{,}92 \\times \\left(1 + \\frac{0{,}12}{12}\\right) = \\text{R}\\,16\\,814{,}40"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 16814.4,
+   "full": 17,
+   "grown": 1227912.73,
+   "left": 16647.92,
+   "loan": 1180000,
+   "missed": 4,
+   "months": 22,
+   "n": 17.21472957508221,
+   "part": 0.21472957508220958,
+   "payment": 78000,
+   "payments": 18,
+   "rate": 12,
+   "start_month": 1,
+   "start_year": 2021
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "544725.0",
+   "16.062372088850285",
+   "18",
+   "0.06237208885028522",
+   "2266.06",
+   "2285.89"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R540\u00a0000 is granted at the end of May 2019 at 10,5% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R36\u00a0500 at the end of July 2019, and then pays R36\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,540\\,000\\left(1 + \\frac{0{,}105}{12}\\right)^{1} = \\text{R}\\,544\\,725{,}00",
+      "\\text{R}\\,544\\,725{,}00 = \\dfrac{\\text{R}\\,36\\,500\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-n}\\right]}{\\frac{0{,}105}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,544\\,725{,}00 \\times \\frac{0{,}105}{12}}{\\text{R}\\,36\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}105}{12}\\right)} = 16{,}06",
+      "\\text{16 full payments and a smaller one: } 1 + 17 = 18 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 16 = 0{,}0623\\ldots",
+      "\\text{Owed after 16 payments} = \\dfrac{\\text{R}\\,36\\,500\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-0{,}0623\\ldots}\\right]}{\\frac{0{,}105}{12}} = \\text{R}\\,2\\,266{,}06",
+      "\\text{Final payment} = \\text{R}\\,2\\,266{,}06 \\times \\left(1 + \\frac{0{,}105}{12}\\right) = \\text{R}\\,2\\,285{,}89"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R540\u00a0000 is granted at the end of May 2019 at 10,5% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R36\u00a0500 at the end of July 2019, and then pays R36\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{16 full payments and a smaller one: } 1 + 17 = 18 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,2\\,266{,}06 \\times \\left(1 + \\frac{0{,}105}{12}\\right) = \\text{R}\\,2\\,285{,}89"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 2285.89,
+   "full": 16,
+   "grown": 544725.0,
+   "left": 2266.06,
+   "loan": 540000,
+   "missed": 1,
+   "months": 18,
+   "n": 16.062372088850285,
+   "part": 0.06237208885028522,
+   "payment": 36500,
+   "payments": 17,
+   "rate": 10.5,
+   "start_month": 5,
+   "start_year": 2019
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "1696259.95",
+   "185.89136348166315",
+   "190",
+   "0.8913634816631486",
+   "12858.91",
+   "12928.56"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0660\u00a0000 is granted at the end of August 2023 at 6,5% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R14\u00a0500 at the end of January 2024, and then pays R14\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,660\\,000\\left(1 + \\frac{0{,}065}{12}\\right)^{4} = \\text{R}\\,1\\,696\\,259{,}95",
+      "\\text{R}\\,1\\,696\\,259{,}95 = \\dfrac{\\text{R}\\,14\\,500\\left[1 - \\left(1 + \\frac{0{,}065}{12}\\right)^{-n}\\right]}{\\frac{0{,}065}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,696\\,259{,}95 \\times \\frac{0{,}065}{12}}{\\text{R}\\,14\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}065}{12}\\right)} = 185{,}89",
+      "\\text{185 full payments and a smaller one: } 4 + 186 = 190 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 185 = 0{,}8913\\ldots",
+      "\\text{Owed after 185 payments} = \\dfrac{\\text{R}\\,14\\,500\\left[1 - \\left(1 + \\frac{0{,}065}{12}\\right)^{-0{,}8913\\ldots}\\right]}{\\frac{0{,}065}{12}} = \\text{R}\\,12\\,858{,}91",
+      "\\text{Final payment} = \\text{R}\\,12\\,858{,}91 \\times \\left(1 + \\frac{0{,}065}{12}\\right) = \\text{R}\\,12\\,928{,}56"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0660\u00a0000 is granted at the end of August 2023 at 6,5% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R14\u00a0500 at the end of January 2024, and then pays R14\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{185 full payments and a smaller one: } 4 + 186 = 190 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,12\\,858{,}91 \\times \\left(1 + \\frac{0{,}065}{12}\\right) = \\text{R}\\,12\\,928{,}56"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 12928.56,
+   "full": 185,
+   "grown": 1696259.95,
+   "left": 12858.91,
+   "loan": 1660000,
+   "missed": 4,
+   "months": 190,
+   "n": 185.89136348166315,
+   "part": 0.8913634816631486,
+   "payment": 14500,
+   "payments": 186,
+   "rate": 6.5,
+   "start_month": 8,
+   "start_year": 2023
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "1395565.63",
+   "12.123894200605294",
+   "17",
+   "0.1238942006052941",
+   "14983.07",
+   "15107.93"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0350\u00a0000 is granted at the end of August 2023 at 10% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R121\u00a0500 at the end of January 2024, and then pays R121\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,350\\,000\\left(1 + \\frac{0{,}1}{12}\\right)^{4} = \\text{R}\\,1\\,395\\,565{,}63",
+      "\\text{R}\\,1\\,395\\,565{,}63 = \\dfrac{\\text{R}\\,121\\,500\\left[1 - \\left(1 + \\frac{0{,}1}{12}\\right)^{-n}\\right]}{\\frac{0{,}1}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,395\\,565{,}63 \\times \\frac{0{,}1}{12}}{\\text{R}\\,121\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}1}{12}\\right)} = 12{,}12",
+      "\\text{12 full payments and a smaller one: } 4 + 13 = 17 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 12 = 0{,}1238\\ldots",
+      "\\text{Owed after 12 payments} = \\dfrac{\\text{R}\\,121\\,500\\left[1 - \\left(1 + \\frac{0{,}1}{12}\\right)^{-0{,}1238\\ldots}\\right]}{\\frac{0{,}1}{12}} = \\text{R}\\,14\\,983{,}07",
+      "\\text{Final payment} = \\text{R}\\,14\\,983{,}07 \\times \\left(1 + \\frac{0{,}1}{12}\\right) = \\text{R}\\,15\\,107{,}93"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0350\u00a0000 is granted at the end of August 2023 at 10% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R121\u00a0500 at the end of January 2024, and then pays R121\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{12 full payments and a smaller one: } 4 + 13 = 17 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,14\\,983{,}07 \\times \\left(1 + \\frac{0{,}1}{12}\\right) = \\text{R}\\,15\\,107{,}93"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 15107.93,
+   "full": 12,
+   "grown": 1395565.63,
+   "left": 14983.07,
+   "loan": 1350000,
+   "missed": 4,
+   "months": 17,
+   "n": 12.123894200605294,
+   "part": 0.1238942006052941,
+   "payment": 121500,
+   "payments": 13,
+   "rate": 10,
+   "start_month": 8,
+   "start_year": 2023
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "1467348.4",
+   "29.18153933783232",
+   "36",
+   "0.18153933783231935",
+   "10035.94",
+   "10102.85"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0410\u00a0000 is granted at the end of September 2024 at 8% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R55\u00a0500 at the end of April 2025, and then pays R55\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,410\\,000\\left(1 + \\frac{0{,}08}{12}\\right)^{6} = \\text{R}\\,1\\,467\\,348{,}40",
+      "\\text{R}\\,1\\,467\\,348{,}40 = \\dfrac{\\text{R}\\,55\\,500\\left[1 - \\left(1 + \\frac{0{,}08}{12}\\right)^{-n}\\right]}{\\frac{0{,}08}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,467\\,348{,}40 \\times \\frac{0{,}08}{12}}{\\text{R}\\,55\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}08}{12}\\right)} = 29{,}18",
+      "\\text{29 full payments and a smaller one: } 6 + 30 = 36 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 29 = 0{,}1815\\ldots",
+      "\\text{Owed after 29 payments} = \\dfrac{\\text{R}\\,55\\,500\\left[1 - \\left(1 + \\frac{0{,}08}{12}\\right)^{-0{,}1815\\ldots}\\right]}{\\frac{0{,}08}{12}} = \\text{R}\\,10\\,035{,}94",
+      "\\text{Final payment} = \\text{R}\\,10\\,035{,}94 \\times \\left(1 + \\frac{0{,}08}{12}\\right) = \\text{R}\\,10\\,102{,}85"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0410\u00a0000 is granted at the end of September 2024 at 8% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R55\u00a0500 at the end of April 2025, and then pays R55\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{29 full payments and a smaller one: } 6 + 30 = 36 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,10\\,035{,}94 \\times \\left(1 + \\frac{0{,}08}{12}\\right) = \\text{R}\\,10\\,102{,}85"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 10102.85,
+   "full": 29,
+   "grown": 1467348.4,
+   "left": 10035.94,
+   "loan": 1410000,
+   "missed": 6,
+   "months": 36,
+   "n": 29.18153933783232,
+   "part": 0.18153933783231935,
+   "payment": 55500,
+   "payments": 30,
+   "rate": 8,
+   "start_month": 9,
+   "start_year": 2024
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "894978.46",
+   "32.76193730853438",
+   "39",
+   "0.7619373085343781",
+   "23103.43",
+   "23257.46"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R860\u00a0000 is granted at the end of November 2025 at 8% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R30\u00a0500 at the end of June 2026, and then pays R30\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,860\\,000\\left(1 + \\frac{0{,}08}{12}\\right)^{6} = \\text{R}\\,894\\,978{,}46",
+      "\\text{R}\\,894\\,978{,}46 = \\dfrac{\\text{R}\\,30\\,500\\left[1 - \\left(1 + \\frac{0{,}08}{12}\\right)^{-n}\\right]}{\\frac{0{,}08}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,894\\,978{,}46 \\times \\frac{0{,}08}{12}}{\\text{R}\\,30\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}08}{12}\\right)} = 32{,}76",
+      "\\text{32 full payments and a smaller one: } 6 + 33 = 39 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 32 = 0{,}7619\\ldots",
+      "\\text{Owed after 32 payments} = \\dfrac{\\text{R}\\,30\\,500\\left[1 - \\left(1 + \\frac{0{,}08}{12}\\right)^{-0{,}7619\\ldots}\\right]}{\\frac{0{,}08}{12}} = \\text{R}\\,23\\,103{,}43",
+      "\\text{Final payment} = \\text{R}\\,23\\,103{,}43 \\times \\left(1 + \\frac{0{,}08}{12}\\right) = \\text{R}\\,23\\,257{,}46"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R860\u00a0000 is granted at the end of November 2025 at 8% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R30\u00a0500 at the end of June 2026, and then pays R30\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{32 full payments and a smaller one: } 6 + 33 = 39 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,23\\,103{,}43 \\times \\left(1 + \\frac{0{,}08}{12}\\right) = \\text{R}\\,23\\,257{,}46"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 23257.46,
+   "full": 32,
+   "grown": 894978.46,
+   "left": 23103.43,
+   "loan": 860000,
+   "missed": 6,
+   "months": 39,
+   "n": 32.76193730853438,
+   "part": 0.7619373085343781,
+   "payment": 30500,
+   "payments": 33,
+   "rate": 8,
+   "start_month": 11,
+   "start_year": 2025
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "495221.1",
+   "27.25732321488697",
+   "34",
+   "0.25732321488696996",
+   "5246.3",
+   "5292.2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R470\u00a0000 is granted at the end of November 2023 at 10,5% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R20\u00a0500 at the end of June 2024, and then pays R20\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,470\\,000\\left(1 + \\frac{0{,}105}{12}\\right)^{6} = \\text{R}\\,495\\,221{,}10",
+      "\\text{R}\\,495\\,221{,}10 = \\dfrac{\\text{R}\\,20\\,500\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-n}\\right]}{\\frac{0{,}105}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,495\\,221{,}10 \\times \\frac{0{,}105}{12}}{\\text{R}\\,20\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}105}{12}\\right)} = 27{,}26",
+      "\\text{27 full payments and a smaller one: } 6 + 28 = 34 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 27 = 0{,}2573\\ldots",
+      "\\text{Owed after 27 payments} = \\dfrac{\\text{R}\\,20\\,500\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-0{,}2573\\ldots}\\right]}{\\frac{0{,}105}{12}} = \\text{R}\\,5\\,246{,}30",
+      "\\text{Final payment} = \\text{R}\\,5\\,246{,}30 \\times \\left(1 + \\frac{0{,}105}{12}\\right) = \\text{R}\\,5\\,292{,}20"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R470\u00a0000 is granted at the end of November 2023 at 10,5% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R20\u00a0500 at the end of June 2024, and then pays R20\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{27 full payments and a smaller one: } 6 + 28 = 34 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,5\\,246{,}30 \\times \\left(1 + \\frac{0{,}105}{12}\\right) = \\text{R}\\,5\\,292{,}20"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 5292.2,
+   "full": 27,
+   "grown": 495221.1,
+   "left": 5246.3,
+   "loan": 470000,
+   "missed": 6,
+   "months": 34,
+   "n": 27.25732321488697,
+   "part": 0.25732321488696996,
+   "payment": 20500,
+   "payments": 28,
+   "rate": 10.5,
+   "start_month": 11,
+   "start_year": 2023
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "749986.18",
+   "58.46783112970463",
+   "64",
+   "0.4678311297046278",
+   "6989.69",
+   "7027.55"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R730\u00a0000 is granted at the end of December 2019 at 6,5% p.a. compounded monthly. The borrower misses the first 5 monthly payments, makes the first repayment of R15\u00a0000 at the end of June 2020, and then pays R15\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,730\\,000\\left(1 + \\frac{0{,}065}{12}\\right)^{5} = \\text{R}\\,749\\,986{,}18",
+      "\\text{R}\\,749\\,986{,}18 = \\dfrac{\\text{R}\\,15\\,000\\left[1 - \\left(1 + \\frac{0{,}065}{12}\\right)^{-n}\\right]}{\\frac{0{,}065}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,749\\,986{,}18 \\times \\frac{0{,}065}{12}}{\\text{R}\\,15\\,000}\\right)}{\\log\\left(1 + \\frac{0{,}065}{12}\\right)} = 58{,}47",
+      "\\text{58 full payments and a smaller one: } 5 + 59 = 64 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 58 = 0{,}4678\\ldots",
+      "\\text{Owed after 58 payments} = \\dfrac{\\text{R}\\,15\\,000\\left[1 - \\left(1 + \\frac{0{,}065}{12}\\right)^{-0{,}4678\\ldots}\\right]}{\\frac{0{,}065}{12}} = \\text{R}\\,6\\,989{,}69",
+      "\\text{Final payment} = \\text{R}\\,6\\,989{,}69 \\times \\left(1 + \\frac{0{,}065}{12}\\right) = \\text{R}\\,7\\,027{,}55"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R730\u00a0000 is granted at the end of December 2019 at 6,5% p.a. compounded monthly. The borrower misses the first 5 monthly payments, makes the first repayment of R15\u00a0000 at the end of June 2020, and then pays R15\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{58 full payments and a smaller one: } 5 + 59 = 64 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,6\\,989{,}69 \\times \\left(1 + \\frac{0{,}065}{12}\\right) = \\text{R}\\,7\\,027{,}55"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 7027.55,
+   "full": 58,
+   "grown": 749986.18,
+   "left": 6989.69,
+   "loan": 730000,
+   "missed": 5,
+   "months": 64,
+   "n": 58.46783112970463,
+   "part": 0.4678311297046278,
+   "payment": 15000,
+   "payments": 59,
+   "rate": 6.5,
+   "start_month": 12,
+   "start_year": 2019
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "1155890.06",
+   "33.91080818771752",
+   "38",
+   "0.9108081877175209",
+   "35254.9",
+   "35534.0"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0120\u00a0000 is granted at the end of May 2022 at 9,5% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R39\u00a0000 at the end of October 2022, and then pays R39\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,120\\,000\\left(1 + \\frac{0{,}095}{12}\\right)^{4} = \\text{R}\\,1\\,155\\,890{,}06",
+      "\\text{R}\\,1\\,155\\,890{,}06 = \\dfrac{\\text{R}\\,39\\,000\\left[1 - \\left(1 + \\frac{0{,}095}{12}\\right)^{-n}\\right]}{\\frac{0{,}095}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,155\\,890{,}06 \\times \\frac{0{,}095}{12}}{\\text{R}\\,39\\,000}\\right)}{\\log\\left(1 + \\frac{0{,}095}{12}\\right)} = 33{,}91",
+      "\\text{33 full payments and a smaller one: } 4 + 34 = 38 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 33 = 0{,}9108\\ldots",
+      "\\text{Owed after 33 payments} = \\dfrac{\\text{R}\\,39\\,000\\left[1 - \\left(1 + \\frac{0{,}095}{12}\\right)^{-0{,}9108\\ldots}\\right]}{\\frac{0{,}095}{12}} = \\text{R}\\,35\\,254{,}90",
+      "\\text{Final payment} = \\text{R}\\,35\\,254{,}90 \\times \\left(1 + \\frac{0{,}095}{12}\\right) = \\text{R}\\,35\\,534{,}00"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0120\u00a0000 is granted at the end of May 2022 at 9,5% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R39\u00a0000 at the end of October 2022, and then pays R39\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{33 full payments and a smaller one: } 4 + 34 = 38 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,35\\,254{,}90 \\times \\left(1 + \\frac{0{,}095}{12}\\right) = \\text{R}\\,35\\,534{,}00"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 35534.0,
+   "full": 33,
+   "grown": 1155890.06,
+   "left": 35254.9,
+   "loan": 1120000,
+   "missed": 4,
+   "months": 38,
+   "n": 33.91080818771752,
+   "part": 0.9108081877175209,
+   "payment": 39000,
+   "payments": 34,
+   "rate": 9.5,
+   "start_month": 5,
+   "start_year": 2022
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "1564683.83",
+   "54.65774880950646",
+   "58",
+   "0.6577488095064581",
+   "22879.04",
+   "23050.63"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0530\u00a0000 is granted at the end of June 2021 at 9% p.a. compounded monthly. The borrower misses the first 3 monthly payments, makes the first repayment of R35\u00a0000 at the end of October 2021, and then pays R35\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,530\\,000\\left(1 + \\frac{0{,}09}{12}\\right)^{3} = \\text{R}\\,1\\,564\\,683{,}83",
+      "\\text{R}\\,1\\,564\\,683{,}83 = \\dfrac{\\text{R}\\,35\\,000\\left[1 - \\left(1 + \\frac{0{,}09}{12}\\right)^{-n}\\right]}{\\frac{0{,}09}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,564\\,683{,}83 \\times \\frac{0{,}09}{12}}{\\text{R}\\,35\\,000}\\right)}{\\log\\left(1 + \\frac{0{,}09}{12}\\right)} = 54{,}66",
+      "\\text{54 full payments and a smaller one: } 3 + 55 = 58 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 54 = 0{,}6577\\ldots",
+      "\\text{Owed after 54 payments} = \\dfrac{\\text{R}\\,35\\,000\\left[1 - \\left(1 + \\frac{0{,}09}{12}\\right)^{-0{,}6577\\ldots}\\right]}{\\frac{0{,}09}{12}} = \\text{R}\\,22\\,879{,}04",
+      "\\text{Final payment} = \\text{R}\\,22\\,879{,}04 \\times \\left(1 + \\frac{0{,}09}{12}\\right) = \\text{R}\\,23\\,050{,}63"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0530\u00a0000 is granted at the end of June 2021 at 9% p.a. compounded monthly. The borrower misses the first 3 monthly payments, makes the first repayment of R35\u00a0000 at the end of October 2021, and then pays R35\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{54 full payments and a smaller one: } 3 + 55 = 58 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,22\\,879{,}04 \\times \\left(1 + \\frac{0{,}09}{12}\\right) = \\text{R}\\,23\\,050{,}63"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 23050.63,
+   "full": 54,
+   "grown": 1564683.83,
+   "left": 22879.04,
+   "loan": 1530000,
+   "missed": 3,
+   "months": 58,
+   "n": 54.65774880950646,
+   "part": 0.6577488095064581,
+   "payment": 35000,
+   "payments": 55,
+   "rate": 9,
+   "start_month": 6,
+   "start_year": 2021
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "682760.31",
+   "39.13813614210036",
+   "46",
+   "0.13813614210035752",
+   "2685.0",
+   "2700.22"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R660\u00a0000 is granted at the end of August 2021 at 6,8% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R19\u00a0500 at the end of March 2022, and then pays R19\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,660\\,000\\left(1 + \\frac{0{,}068}{12}\\right)^{6} = \\text{R}\\,682\\,760{,}31",
+      "\\text{R}\\,682\\,760{,}31 = \\dfrac{\\text{R}\\,19\\,500\\left[1 - \\left(1 + \\frac{0{,}068}{12}\\right)^{-n}\\right]}{\\frac{0{,}068}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,682\\,760{,}31 \\times \\frac{0{,}068}{12}}{\\text{R}\\,19\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}068}{12}\\right)} = 39{,}14",
+      "\\text{39 full payments and a smaller one: } 6 + 40 = 46 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 39 = 0{,}1381\\ldots",
+      "\\text{Owed after 39 payments} = \\dfrac{\\text{R}\\,19\\,500\\left[1 - \\left(1 + \\frac{0{,}068}{12}\\right)^{-0{,}1381\\ldots}\\right]}{\\frac{0{,}068}{12}} = \\text{R}\\,2\\,685{,}00",
+      "\\text{Final payment} = \\text{R}\\,2\\,685{,}00 \\times \\left(1 + \\frac{0{,}068}{12}\\right) = \\text{R}\\,2\\,700{,}22"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R660\u00a0000 is granted at the end of August 2021 at 6,8% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R19\u00a0500 at the end of March 2022, and then pays R19\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{39 full payments and a smaller one: } 6 + 40 = 46 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,2\\,685{,}00 \\times \\left(1 + \\frac{0{,}068}{12}\\right) = \\text{R}\\,2\\,700{,}22"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 2700.22,
+   "full": 39,
+   "grown": 682760.31,
+   "left": 2685.0,
+   "loan": 660000,
+   "missed": 6,
+   "months": 46,
+   "n": 39.13813614210036,
+   "part": 0.13813614210035752,
+   "payment": 19500,
+   "payments": 40,
+   "rate": 6.8,
+   "start_month": 8,
+   "start_year": 2021
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "1241821.1",
+   "53.08579636721393",
+   "59",
+   "0.08579636721393058",
+   "2393.37",
+   "2409.83"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0200\u00a0000 is granted at the end of May 2023 at 8,25% p.a. compounded monthly. The borrower misses the first 5 monthly payments, makes the first repayment of R28\u00a0000 at the end of November 2023, and then pays R28\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,200\\,000\\left(1 + \\frac{0{,}0825}{12}\\right)^{5} = \\text{R}\\,1\\,241\\,821{,}10",
+      "\\text{R}\\,1\\,241\\,821{,}10 = \\dfrac{\\text{R}\\,28\\,000\\left[1 - \\left(1 + \\frac{0{,}0825}{12}\\right)^{-n}\\right]}{\\frac{0{,}0825}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,241\\,821{,}10 \\times \\frac{0{,}0825}{12}}{\\text{R}\\,28\\,000}\\right)}{\\log\\left(1 + \\frac{0{,}0825}{12}\\right)} = 53{,}09",
+      "\\text{53 full payments and a smaller one: } 5 + 54 = 59 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 53 = 0{,}0857\\ldots",
+      "\\text{Owed after 53 payments} = \\dfrac{\\text{R}\\,28\\,000\\left[1 - \\left(1 + \\frac{0{,}0825}{12}\\right)^{-0{,}0857\\ldots}\\right]}{\\frac{0{,}0825}{12}} = \\text{R}\\,2\\,393{,}37",
+      "\\text{Final payment} = \\text{R}\\,2\\,393{,}37 \\times \\left(1 + \\frac{0{,}0825}{12}\\right) = \\text{R}\\,2\\,409{,}83"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0200\u00a0000 is granted at the end of May 2023 at 8,25% p.a. compounded monthly. The borrower misses the first 5 monthly payments, makes the first repayment of R28\u00a0000 at the end of November 2023, and then pays R28\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{53 full payments and a smaller one: } 5 + 54 = 59 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,2\\,393{,}37 \\times \\left(1 + \\frac{0{,}0825}{12}\\right) = \\text{R}\\,2\\,409{,}83"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 2409.83,
+   "full": 53,
+   "grown": 1241821.1,
+   "left": 2393.37,
+   "loan": 1200000,
+   "missed": 5,
+   "months": 59,
+   "n": 53.08579636721393,
+   "part": 0.08579636721393058,
+   "payment": 28000,
+   "payments": 54,
+   "rate": 8.25,
+   "start_month": 5,
+   "start_year": 2023
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "341926.67",
+   "52.891157046141515",
+   "54",
+   "0.8911570461415153",
+   "6648.06",
+   "6685.73"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R340\u00a0000 is granted at the end of June 2025 at 6,8% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R7\u00a0500 at the end of August 2025, and then pays R7\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,340\\,000\\left(1 + \\frac{0{,}068}{12}\\right)^{1} = \\text{R}\\,341\\,926{,}67",
+      "\\text{R}\\,341\\,926{,}67 = \\dfrac{\\text{R}\\,7\\,500\\left[1 - \\left(1 + \\frac{0{,}068}{12}\\right)^{-n}\\right]}{\\frac{0{,}068}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,341\\,926{,}67 \\times \\frac{0{,}068}{12}}{\\text{R}\\,7\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}068}{12}\\right)} = 52{,}89",
+      "\\text{52 full payments and a smaller one: } 1 + 53 = 54 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 52 = 0{,}8911\\ldots",
+      "\\text{Owed after 52 payments} = \\dfrac{\\text{R}\\,7\\,500\\left[1 - \\left(1 + \\frac{0{,}068}{12}\\right)^{-0{,}8911\\ldots}\\right]}{\\frac{0{,}068}{12}} = \\text{R}\\,6\\,648{,}06",
+      "\\text{Final payment} = \\text{R}\\,6\\,648{,}06 \\times \\left(1 + \\frac{0{,}068}{12}\\right) = \\text{R}\\,6\\,685{,}73"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R340\u00a0000 is granted at the end of June 2025 at 6,8% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R7\u00a0500 at the end of August 2025, and then pays R7\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{52 full payments and a smaller one: } 1 + 53 = 54 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,6\\,648{,}06 \\times \\left(1 + \\frac{0{,}068}{12}\\right) = \\text{R}\\,6\\,685{,}73"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 6685.73,
+   "full": 52,
+   "grown": 341926.67,
+   "left": 6648.06,
+   "loan": 340000,
+   "missed": 1,
+   "months": 54,
+   "n": 52.891157046141515,
+   "part": 0.8911570461415153,
+   "payment": 7500,
+   "payments": 53,
+   "rate": 6.8,
+   "start_month": 6,
+   "start_year": 2025
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "1989195.0",
+   "56.922499256979016",
+   "59",
+   "0.922499256979016",
+   "42030.99",
+   "42451.3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0950\u00a0000 is granted at the end of May 2024 at 12% p.a. compounded monthly. The borrower misses the first 2 monthly payments, makes the first repayment of R46\u00a0000 at the end of August 2024, and then pays R46\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,950\\,000\\left(1 + \\frac{0{,}12}{12}\\right)^{2} = \\text{R}\\,1\\,989\\,195{,}00",
+      "\\text{R}\\,1\\,989\\,195{,}00 = \\dfrac{\\text{R}\\,46\\,000\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,989\\,195{,}00 \\times \\frac{0{,}12}{12}}{\\text{R}\\,46\\,000}\\right)}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 56{,}92",
+      "\\text{56 full payments and a smaller one: } 2 + 57 = 59 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 56 = 0{,}9224\\ldots",
+      "\\text{Owed after 56 payments} = \\dfrac{\\text{R}\\,46\\,000\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-0{,}9224\\ldots}\\right]}{\\frac{0{,}12}{12}} = \\text{R}\\,42\\,030{,}99",
+      "\\text{Final payment} = \\text{R}\\,42\\,030{,}99 \\times \\left(1 + \\frac{0{,}12}{12}\\right) = \\text{R}\\,42\\,451{,}30"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0950\u00a0000 is granted at the end of May 2024 at 12% p.a. compounded monthly. The borrower misses the first 2 monthly payments, makes the first repayment of R46\u00a0000 at the end of August 2024, and then pays R46\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{56 full payments and a smaller one: } 2 + 57 = 59 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,42\\,030{,}99 \\times \\left(1 + \\frac{0{,}12}{12}\\right) = \\text{R}\\,42\\,451{,}30"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 42451.3,
+   "full": 56,
+   "grown": 1989195.0,
+   "left": 42030.99,
+   "loan": 1950000,
+   "missed": 2,
+   "months": 59,
+   "n": 56.922499256979016,
+   "part": 0.922499256979016,
+   "payment": 46000,
+   "payments": 57,
+   "rate": 12,
+   "start_month": 5,
+   "start_year": 2024
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "1455834.2",
+   "20.75803145412199",
+   "25",
+   "0.7580314541219906",
+   "56541.81",
+   "56895.19"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0420\u00a0000 is granted at the end of September 2020 at 7,5% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R75\u00a0000 at the end of February 2021, and then pays R75\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,420\\,000\\left(1 + \\frac{0{,}075}{12}\\right)^{4} = \\text{R}\\,1\\,455\\,834{,}20",
+      "\\text{R}\\,1\\,455\\,834{,}20 = \\dfrac{\\text{R}\\,75\\,000\\left[1 - \\left(1 + \\frac{0{,}075}{12}\\right)^{-n}\\right]}{\\frac{0{,}075}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,455\\,834{,}20 \\times \\frac{0{,}075}{12}}{\\text{R}\\,75\\,000}\\right)}{\\log\\left(1 + \\frac{0{,}075}{12}\\right)} = 20{,}76",
+      "\\text{20 full payments and a smaller one: } 4 + 21 = 25 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 20 = 0{,}7580\\ldots",
+      "\\text{Owed after 20 payments} = \\dfrac{\\text{R}\\,75\\,000\\left[1 - \\left(1 + \\frac{0{,}075}{12}\\right)^{-0{,}7580\\ldots}\\right]}{\\frac{0{,}075}{12}} = \\text{R}\\,56\\,541{,}81",
+      "\\text{Final payment} = \\text{R}\\,56\\,541{,}81 \\times \\left(1 + \\frac{0{,}075}{12}\\right) = \\text{R}\\,56\\,895{,}19"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0420\u00a0000 is granted at the end of September 2020 at 7,5% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R75\u00a0000 at the end of February 2021, and then pays R75\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{20 full payments and a smaller one: } 4 + 21 = 25 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,56\\,541{,}81 \\times \\left(1 + \\frac{0{,}075}{12}\\right) = \\text{R}\\,56\\,895{,}19"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 56895.19,
+   "full": 20,
+   "grown": 1455834.2,
+   "left": 56541.81,
+   "loan": 1420000,
+   "missed": 4,
+   "months": 25,
+   "n": 20.75803145412199,
+   "part": 0.7580314541219906,
+   "payment": 75000,
+   "payments": 21,
+   "rate": 7.5,
+   "start_month": 9,
+   "start_year": 2020
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "553437.5",
+   "40.529526843194",
+   "42",
+   "0.5295268431939988",
+   "8168.64",
+   "8219.69"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R550\u00a0000 is granted at the end of October 2022 at 7,5% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R15\u00a0500 at the end of December 2022, and then pays R15\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,550\\,000\\left(1 + \\frac{0{,}075}{12}\\right)^{1} = \\text{R}\\,553\\,437{,}50",
+      "\\text{R}\\,553\\,437{,}50 = \\dfrac{\\text{R}\\,15\\,500\\left[1 - \\left(1 + \\frac{0{,}075}{12}\\right)^{-n}\\right]}{\\frac{0{,}075}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,553\\,437{,}50 \\times \\frac{0{,}075}{12}}{\\text{R}\\,15\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}075}{12}\\right)} = 40{,}53",
+      "\\text{40 full payments and a smaller one: } 1 + 41 = 42 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 40 = 0{,}5295\\ldots",
+      "\\text{Owed after 40 payments} = \\dfrac{\\text{R}\\,15\\,500\\left[1 - \\left(1 + \\frac{0{,}075}{12}\\right)^{-0{,}5295\\ldots}\\right]}{\\frac{0{,}075}{12}} = \\text{R}\\,8\\,168{,}64",
+      "\\text{Final payment} = \\text{R}\\,8\\,168{,}64 \\times \\left(1 + \\frac{0{,}075}{12}\\right) = \\text{R}\\,8\\,219{,}69"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R550\u00a0000 is granted at the end of October 2022 at 7,5% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R15\u00a0500 at the end of December 2022, and then pays R15\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{40 full payments and a smaller one: } 1 + 41 = 42 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,8\\,168{,}64 \\times \\left(1 + \\frac{0{,}075}{12}\\right) = \\text{R}\\,8\\,219{,}69"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 8219.69,
+   "full": 40,
+   "grown": 553437.5,
+   "left": 8168.64,
+   "loan": 550000,
+   "missed": 1,
+   "months": 42,
+   "n": 40.529526843194,
+   "part": 0.5295268431939988,
+   "payment": 15500,
+   "payments": 41,
+   "rate": 7.5,
+   "start_month": 10,
+   "start_year": 2022
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "945326.67",
+   "16.40705069574657",
+   "18",
+   "0.4070506957465696",
+   "24528.83",
+   "24667.83"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R940\u00a0000 is granted at the end of October 2021 at 6,8% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R60\u00a0500 at the end of December 2021, and then pays R60\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,940\\,000\\left(1 + \\frac{0{,}068}{12}\\right)^{1} = \\text{R}\\,945\\,326{,}67",
+      "\\text{R}\\,945\\,326{,}67 = \\dfrac{\\text{R}\\,60\\,500\\left[1 - \\left(1 + \\frac{0{,}068}{12}\\right)^{-n}\\right]}{\\frac{0{,}068}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,945\\,326{,}67 \\times \\frac{0{,}068}{12}}{\\text{R}\\,60\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}068}{12}\\right)} = 16{,}41",
+      "\\text{16 full payments and a smaller one: } 1 + 17 = 18 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 16 = 0{,}4070\\ldots",
+      "\\text{Owed after 16 payments} = \\dfrac{\\text{R}\\,60\\,500\\left[1 - \\left(1 + \\frac{0{,}068}{12}\\right)^{-0{,}4070\\ldots}\\right]}{\\frac{0{,}068}{12}} = \\text{R}\\,24\\,528{,}83",
+      "\\text{Final payment} = \\text{R}\\,24\\,528{,}83 \\times \\left(1 + \\frac{0{,}068}{12}\\right) = \\text{R}\\,24\\,667{,}83"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R940\u00a0000 is granted at the end of October 2021 at 6,8% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R60\u00a0500 at the end of December 2021, and then pays R60\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{16 full payments and a smaller one: } 1 + 17 = 18 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,24\\,528{,}83 \\times \\left(1 + \\frac{0{,}068}{12}\\right) = \\text{R}\\,24\\,667{,}83"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 24667.83,
+   "full": 16,
+   "grown": 945326.67,
+   "left": 24528.83,
+   "loan": 940000,
+   "missed": 1,
+   "months": 18,
+   "n": 16.40705069574657,
+   "part": 0.4070506957465696,
+   "payment": 60500,
+   "payments": 17,
+   "rate": 6.8,
+   "start_month": 10,
+   "start_year": 2021
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "1200740.34",
+   "40.279891878706195",
+   "43",
+   "0.27989187870619503",
+   "9880.89",
+   "9967.35"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0180\u00a0000 is granted at the end of April 2020 at 10,5% p.a. compounded monthly. The borrower misses the first 2 monthly payments, makes the first repayment of R35\u00a0500 at the end of July 2020, and then pays R35\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,180\\,000\\left(1 + \\frac{0{,}105}{12}\\right)^{2} = \\text{R}\\,1\\,200\\,740{,}34",
+      "\\text{R}\\,1\\,200\\,740{,}34 = \\dfrac{\\text{R}\\,35\\,500\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-n}\\right]}{\\frac{0{,}105}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,200\\,740{,}34 \\times \\frac{0{,}105}{12}}{\\text{R}\\,35\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}105}{12}\\right)} = 40{,}28",
+      "\\text{40 full payments and a smaller one: } 2 + 41 = 43 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 40 = 0{,}2798\\ldots",
+      "\\text{Owed after 40 payments} = \\dfrac{\\text{R}\\,35\\,500\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-0{,}2798\\ldots}\\right]}{\\frac{0{,}105}{12}} = \\text{R}\\,9\\,880{,}89",
+      "\\text{Final payment} = \\text{R}\\,9\\,880{,}89 \\times \\left(1 + \\frac{0{,}105}{12}\\right) = \\text{R}\\,9\\,967{,}35"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0180\u00a0000 is granted at the end of April 2020 at 10,5% p.a. compounded monthly. The borrower misses the first 2 monthly payments, makes the first repayment of R35\u00a0500 at the end of July 2020, and then pays R35\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{40 full payments and a smaller one: } 2 + 41 = 43 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,9\\,880{,}89 \\times \\left(1 + \\frac{0{,}105}{12}\\right) = \\text{R}\\,9\\,967{,}35"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 9967.35,
+   "full": 40,
+   "grown": 1200740.34,
+   "left": 9880.89,
+   "loan": 1180000,
+   "missed": 2,
+   "months": 43,
+   "n": 40.279891878706195,
+   "part": 0.27989187870619503,
+   "payment": 35500,
+   "payments": 41,
+   "rate": 10.5,
+   "start_month": 4,
+   "start_year": 2020
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "1171600.0",
+   "25.940543090089413",
+   "27",
+   "0.9405430900894132",
+   "47972.55",
+   "48452.28"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0160\u00a0000 is granted at the end of April 2025 at 12% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R51\u00a0500 at the end of June 2025, and then pays R51\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,160\\,000\\left(1 + \\frac{0{,}12}{12}\\right)^{1} = \\text{R}\\,1\\,171\\,600{,}00",
+      "\\text{R}\\,1\\,171\\,600{,}00 = \\dfrac{\\text{R}\\,51\\,500\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-n}\\right]}{\\frac{0{,}12}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,171\\,600{,}00 \\times \\frac{0{,}12}{12}}{\\text{R}\\,51\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}12}{12}\\right)} = 25{,}94",
+      "\\text{25 full payments and a smaller one: } 1 + 26 = 27 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 25 = 0{,}9405\\ldots",
+      "\\text{Owed after 25 payments} = \\dfrac{\\text{R}\\,51\\,500\\left[1 - \\left(1 + \\frac{0{,}12}{12}\\right)^{-0{,}9405\\ldots}\\right]}{\\frac{0{,}12}{12}} = \\text{R}\\,47\\,972{,}55",
+      "\\text{Final payment} = \\text{R}\\,47\\,972{,}55 \\times \\left(1 + \\frac{0{,}12}{12}\\right) = \\text{R}\\,48\\,452{,}28"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0160\u00a0000 is granted at the end of April 2025 at 12% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R51\u00a0500 at the end of June 2025, and then pays R51\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{25 full payments and a smaller one: } 1 + 26 = 27 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,47\\,972{,}55 \\times \\left(1 + \\frac{0{,}12}{12}\\right) = \\text{R}\\,48\\,452{,}28"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 48452.28,
+   "full": 25,
+   "grown": 1171600.0,
+   "left": 47972.55,
+   "loan": 1160000,
+   "missed": 1,
+   "months": 27,
+   "n": 25.940543090089413,
+   "part": 0.9405430900894132,
+   "payment": 51500,
+   "payments": 26,
+   "rate": 12,
+   "start_month": 4,
+   "start_year": 2025
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "723076.33",
+   "19.070322905053203",
+   "22",
+   "0.07032290505320304",
+   "2904.17",
+   "2930.8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R710\u00a0000 is granted at the end of July 2023 at 11% p.a. compounded monthly. The borrower misses the first 2 monthly payments, makes the first repayment of R41\u00a0500 at the end of October 2023, and then pays R41\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,710\\,000\\left(1 + \\frac{0{,}11}{12}\\right)^{2} = \\text{R}\\,723\\,076{,}33",
+      "\\text{R}\\,723\\,076{,}33 = \\dfrac{\\text{R}\\,41\\,500\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-n}\\right]}{\\frac{0{,}11}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,723\\,076{,}33 \\times \\frac{0{,}11}{12}}{\\text{R}\\,41\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}11}{12}\\right)} = 19{,}07",
+      "\\text{19 full payments and a smaller one: } 2 + 20 = 22 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 19 = 0{,}0703\\ldots",
+      "\\text{Owed after 19 payments} = \\dfrac{\\text{R}\\,41\\,500\\left[1 - \\left(1 + \\frac{0{,}11}{12}\\right)^{-0{,}0703\\ldots}\\right]}{\\frac{0{,}11}{12}} = \\text{R}\\,2\\,904{,}17",
+      "\\text{Final payment} = \\text{R}\\,2\\,904{,}17 \\times \\left(1 + \\frac{0{,}11}{12}\\right) = \\text{R}\\,2\\,930{,}80"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R710\u00a0000 is granted at the end of July 2023 at 11% p.a. compounded monthly. The borrower misses the first 2 monthly payments, makes the first repayment of R41\u00a0500 at the end of October 2023, and then pays R41\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{19 full payments and a smaller one: } 2 + 20 = 22 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,2\\,904{,}17 \\times \\left(1 + \\frac{0{,}11}{12}\\right) = \\text{R}\\,2\\,930{,}80"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 2930.8,
+   "full": 19,
+   "grown": 723076.33,
+   "left": 2904.17,
+   "loan": 710000,
+   "missed": 2,
+   "months": 22,
+   "n": 19.070322905053203,
+   "part": 0.07032290505320304,
+   "payment": 41500,
+   "payments": 20,
+   "rate": 11,
+   "start_month": 7,
+   "start_year": 2023
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "1950117.16",
+   "33.50072050453056",
+   "40",
+   "0.5007205045305625",
+   "33101.41",
+   "33363.46"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0860\u00a0000 is granted at the end of May 2021 at 9,5% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R66\u00a0500 at the end of December 2021, and then pays R66\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,860\\,000\\left(1 + \\frac{0{,}095}{12}\\right)^{6} = \\text{R}\\,1\\,950\\,117{,}16",
+      "\\text{R}\\,1\\,950\\,117{,}16 = \\dfrac{\\text{R}\\,66\\,500\\left[1 - \\left(1 + \\frac{0{,}095}{12}\\right)^{-n}\\right]}{\\frac{0{,}095}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,950\\,117{,}16 \\times \\frac{0{,}095}{12}}{\\text{R}\\,66\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}095}{12}\\right)} = 33{,}50",
+      "\\text{33 full payments and a smaller one: } 6 + 34 = 40 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 33 = 0{,}5007\\ldots",
+      "\\text{Owed after 33 payments} = \\dfrac{\\text{R}\\,66\\,500\\left[1 - \\left(1 + \\frac{0{,}095}{12}\\right)^{-0{,}5007\\ldots}\\right]}{\\frac{0{,}095}{12}} = \\text{R}\\,33\\,101{,}41",
+      "\\text{Final payment} = \\text{R}\\,33\\,101{,}41 \\times \\left(1 + \\frac{0{,}095}{12}\\right) = \\text{R}\\,33\\,363{,}46"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0860\u00a0000 is granted at the end of May 2021 at 9,5% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R66\u00a0500 at the end of December 2021, and then pays R66\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{33 full payments and a smaller one: } 6 + 34 = 40 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,33\\,101{,}41 \\times \\left(1 + \\frac{0{,}095}{12}\\right) = \\text{R}\\,33\\,363{,}46"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 33363.46,
+   "full": 33,
+   "grown": 1950117.16,
+   "left": 33101.41,
+   "loan": 1860000,
+   "missed": 6,
+   "months": 40,
+   "n": 33.50072050453056,
+   "part": 0.5007205045305625,
+   "payment": 66500,
+   "payments": 34,
+   "rate": 9.5,
+   "start_month": 5,
+   "start_year": 2021
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "489446.02",
+   "36.535654144113366",
+   "39",
+   "0.5356541441133658",
+   "8506.56",
+   "8589.85"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R480\u00a0000 is granted at the end of September 2023 at 11,75% p.a. compounded monthly. The borrower misses the first 2 monthly payments, makes the first repayment of R16\u00a0000 at the end of December 2023, and then pays R16\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,480\\,000\\left(1 + \\frac{0{,}1175}{12}\\right)^{2} = \\text{R}\\,489\\,446{,}02",
+      "\\text{R}\\,489\\,446{,}02 = \\dfrac{\\text{R}\\,16\\,000\\left[1 - \\left(1 + \\frac{0{,}1175}{12}\\right)^{-n}\\right]}{\\frac{0{,}1175}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,489\\,446{,}02 \\times \\frac{0{,}1175}{12}}{\\text{R}\\,16\\,000}\\right)}{\\log\\left(1 + \\frac{0{,}1175}{12}\\right)} = 36{,}54",
+      "\\text{36 full payments and a smaller one: } 2 + 37 = 39 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 36 = 0{,}5356\\ldots",
+      "\\text{Owed after 36 payments} = \\dfrac{\\text{R}\\,16\\,000\\left[1 - \\left(1 + \\frac{0{,}1175}{12}\\right)^{-0{,}5356\\ldots}\\right]}{\\frac{0{,}1175}{12}} = \\text{R}\\,8\\,506{,}56",
+      "\\text{Final payment} = \\text{R}\\,8\\,506{,}56 \\times \\left(1 + \\frac{0{,}1175}{12}\\right) = \\text{R}\\,8\\,589{,}85"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R480\u00a0000 is granted at the end of September 2023 at 11,75% p.a. compounded monthly. The borrower misses the first 2 monthly payments, makes the first repayment of R16\u00a0000 at the end of December 2023, and then pays R16\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{36 full payments and a smaller one: } 2 + 37 = 39 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,8\\,506{,}56 \\times \\left(1 + \\frac{0{,}1175}{12}\\right) = \\text{R}\\,8\\,589{,}85"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 8589.85,
+   "full": 36,
+   "grown": 489446.02,
+   "left": 8506.56,
+   "loan": 480000,
+   "missed": 2,
+   "months": 39,
+   "n": 36.535654144113366,
+   "part": 0.5356541441133658,
+   "payment": 16000,
+   "payments": 37,
+   "rate": 11.75,
+   "start_month": 9,
+   "start_year": 2023
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "1627354.42",
+   "20.450541210132908",
+   "24",
+   "0.4505412101329078",
+   "37914.99",
+   "38129.84"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0600\u00a0000 is granted at the end of October 2025 at 6,8% p.a. compounded monthly. The borrower misses the first 3 monthly payments, makes the first repayment of R84\u00a0500 at the end of February 2026, and then pays R84\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,600\\,000\\left(1 + \\frac{0{,}068}{12}\\right)^{3} = \\text{R}\\,1\\,627\\,354{,}42",
+      "\\text{R}\\,1\\,627\\,354{,}42 = \\dfrac{\\text{R}\\,84\\,500\\left[1 - \\left(1 + \\frac{0{,}068}{12}\\right)^{-n}\\right]}{\\frac{0{,}068}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,627\\,354{,}42 \\times \\frac{0{,}068}{12}}{\\text{R}\\,84\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}068}{12}\\right)} = 20{,}45",
+      "\\text{20 full payments and a smaller one: } 3 + 21 = 24 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 20 = 0{,}4505\\ldots",
+      "\\text{Owed after 20 payments} = \\dfrac{\\text{R}\\,84\\,500\\left[1 - \\left(1 + \\frac{0{,}068}{12}\\right)^{-0{,}4505\\ldots}\\right]}{\\frac{0{,}068}{12}} = \\text{R}\\,37\\,914{,}99",
+      "\\text{Final payment} = \\text{R}\\,37\\,914{,}99 \\times \\left(1 + \\frac{0{,}068}{12}\\right) = \\text{R}\\,38\\,129{,}84"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0600\u00a0000 is granted at the end of October 2025 at 6,8% p.a. compounded monthly. The borrower misses the first 3 monthly payments, makes the first repayment of R84\u00a0500 at the end of February 2026, and then pays R84\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{20 full payments and a smaller one: } 3 + 21 = 24 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,37\\,914{,}99 \\times \\left(1 + \\frac{0{,}068}{12}\\right) = \\text{R}\\,38\\,129{,}84"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 38129.84,
+   "full": 20,
+   "grown": 1627354.42,
+   "left": 37914.99,
+   "loan": 1600000,
+   "missed": 3,
+   "months": 24,
+   "n": 20.450541210132908,
+   "part": 0.4505412101329078,
+   "payment": 84500,
+   "payments": 21,
+   "rate": 6.8,
+   "start_month": 10,
+   "start_year": 2025
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "1815750.0",
+   "14.148815516185717",
+   "16",
+   "0.1488155161857172",
+   "20285.89",
+   "20463.4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0800\u00a0000 is granted at the end of October 2019 at 10,5% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R137\u00a0000 at the end of December 2019, and then pays R137\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,800\\,000\\left(1 + \\frac{0{,}105}{12}\\right)^{1} = \\text{R}\\,1\\,815\\,750{,}00",
+      "\\text{R}\\,1\\,815\\,750{,}00 = \\dfrac{\\text{R}\\,137\\,000\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-n}\\right]}{\\frac{0{,}105}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,815\\,750{,}00 \\times \\frac{0{,}105}{12}}{\\text{R}\\,137\\,000}\\right)}{\\log\\left(1 + \\frac{0{,}105}{12}\\right)} = 14{,}15",
+      "\\text{14 full payments and a smaller one: } 1 + 15 = 16 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 14 = 0{,}1488\\ldots",
+      "\\text{Owed after 14 payments} = \\dfrac{\\text{R}\\,137\\,000\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-0{,}1488\\ldots}\\right]}{\\frac{0{,}105}{12}} = \\text{R}\\,20\\,285{,}89",
+      "\\text{Final payment} = \\text{R}\\,20\\,285{,}89 \\times \\left(1 + \\frac{0{,}105}{12}\\right) = \\text{R}\\,20\\,463{,}40"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0800\u00a0000 is granted at the end of October 2019 at 10,5% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R137\u00a0000 at the end of December 2019, and then pays R137\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{14 full payments and a smaller one: } 1 + 15 = 16 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,20\\,285{,}89 \\times \\left(1 + \\frac{0{,}105}{12}\\right) = \\text{R}\\,20\\,463{,}40"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 20463.4,
+   "full": 14,
+   "grown": 1815750.0,
+   "left": 20285.89,
+   "loan": 1800000,
+   "missed": 1,
+   "months": 16,
+   "n": 14.148815516185717,
+   "part": 0.1488155161857172,
+   "payment": 137000,
+   "payments": 15,
+   "rate": 10.5,
+   "start_month": 10,
+   "start_year": 2019
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "805333.33",
+   "12.57059053994006",
+   "14",
+   "0.5705905399400599",
+   "38030.56",
+   "38284.1"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R800\u00a0000 is granted at the end of December 2022 at 8% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R67\u00a0000 at the end of February 2023, and then pays R67\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,800\\,000\\left(1 + \\frac{0{,}08}{12}\\right)^{1} = \\text{R}\\,805\\,333{,}33",
+      "\\text{R}\\,805\\,333{,}33 = \\dfrac{\\text{R}\\,67\\,000\\left[1 - \\left(1 + \\frac{0{,}08}{12}\\right)^{-n}\\right]}{\\frac{0{,}08}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,805\\,333{,}33 \\times \\frac{0{,}08}{12}}{\\text{R}\\,67\\,000}\\right)}{\\log\\left(1 + \\frac{0{,}08}{12}\\right)} = 12{,}57",
+      "\\text{12 full payments and a smaller one: } 1 + 13 = 14 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 12 = 0{,}5705\\ldots",
+      "\\text{Owed after 12 payments} = \\dfrac{\\text{R}\\,67\\,000\\left[1 - \\left(1 + \\frac{0{,}08}{12}\\right)^{-0{,}5705\\ldots}\\right]}{\\frac{0{,}08}{12}} = \\text{R}\\,38\\,030{,}56",
+      "\\text{Final payment} = \\text{R}\\,38\\,030{,}56 \\times \\left(1 + \\frac{0{,}08}{12}\\right) = \\text{R}\\,38\\,284{,}10"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R800\u00a0000 is granted at the end of December 2022 at 8% p.a. compounded monthly. The borrower misses the first payment, makes the first repayment of R67\u00a0000 at the end of February 2023, and then pays R67\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{12 full payments and a smaller one: } 1 + 13 = 14 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,38\\,030{,}56 \\times \\left(1 + \\frac{0{,}08}{12}\\right) = \\text{R}\\,38\\,284{,}10"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 38284.1,
+   "full": 12,
+   "grown": 805333.33,
+   "left": 38030.56,
+   "loan": 800000,
+   "missed": 1,
+   "months": 14,
+   "n": 12.57059053994006,
+   "part": 0.5705905399400599,
+   "payment": 67000,
+   "payments": 13,
+   "rate": 8,
+   "start_month": 12,
+   "start_year": 2022
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "1862803.99",
+   "13.05163757676079",
+   "20",
+   "0.05163757676078973",
+   "7692.88",
+   "7744.16"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0790\u00a0000 is granted at the end of June 2025 at 8% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R149\u00a0500 at the end of January 2026, and then pays R149\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,790\\,000\\left(1 + \\frac{0{,}08}{12}\\right)^{6} = \\text{R}\\,1\\,862\\,803{,}99",
+      "\\text{R}\\,1\\,862\\,803{,}99 = \\dfrac{\\text{R}\\,149\\,500\\left[1 - \\left(1 + \\frac{0{,}08}{12}\\right)^{-n}\\right]}{\\frac{0{,}08}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,862\\,803{,}99 \\times \\frac{0{,}08}{12}}{\\text{R}\\,149\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}08}{12}\\right)} = 13{,}05",
+      "\\text{13 full payments and a smaller one: } 6 + 14 = 20 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 13 = 0{,}0516\\ldots",
+      "\\text{Owed after 13 payments} = \\dfrac{\\text{R}\\,149\\,500\\left[1 - \\left(1 + \\frac{0{,}08}{12}\\right)^{-0{,}0516\\ldots}\\right]}{\\frac{0{,}08}{12}} = \\text{R}\\,7\\,692{,}88",
+      "\\text{Final payment} = \\text{R}\\,7\\,692{,}88 \\times \\left(1 + \\frac{0{,}08}{12}\\right) = \\text{R}\\,7\\,744{,}16"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0790\u00a0000 is granted at the end of June 2025 at 8% p.a. compounded monthly. The borrower misses the first 6 monthly payments, makes the first repayment of R149\u00a0500 at the end of January 2026, and then pays R149\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{13 full payments and a smaller one: } 6 + 14 = 20 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,7\\,692{,}88 \\times \\left(1 + \\frac{0{,}08}{12}\\right) = \\text{R}\\,7\\,744{,}16"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 7744.16,
+   "full": 13,
+   "grown": 1862803.99,
+   "left": 7692.88,
+   "loan": 1790000,
+   "missed": 6,
+   "months": 20,
+   "n": 13.05163757676079,
+   "part": 0.05163757676078973,
+   "payment": 149500,
+   "payments": 14,
+   "rate": 8,
+   "start_month": 6,
+   "start_year": 2025
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "1697947.7",
+   "320.66664366762984",
+   "325",
+   "0.6666436676298417",
+   "7630.38",
+   "7673.62"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0660\u00a0000 is granted at the end of May 2019 at 6,8% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R11\u00a0500 at the end of October 2019, and then pays R11\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,660\\,000\\left(1 + \\frac{0{,}068}{12}\\right)^{4} = \\text{R}\\,1\\,697\\,947{,}70",
+      "\\text{R}\\,1\\,697\\,947{,}70 = \\dfrac{\\text{R}\\,11\\,500\\left[1 - \\left(1 + \\frac{0{,}068}{12}\\right)^{-n}\\right]}{\\frac{0{,}068}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,697\\,947{,}70 \\times \\frac{0{,}068}{12}}{\\text{R}\\,11\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}068}{12}\\right)} = 320{,}67",
+      "\\text{320 full payments and a smaller one: } 4 + 321 = 325 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 320 = 0{,}6666\\ldots",
+      "\\text{Owed after 320 payments} = \\dfrac{\\text{R}\\,11\\,500\\left[1 - \\left(1 + \\frac{0{,}068}{12}\\right)^{-0{,}6666\\ldots}\\right]}{\\frac{0{,}068}{12}} = \\text{R}\\,7\\,630{,}38",
+      "\\text{Final payment} = \\text{R}\\,7\\,630{,}38 \\times \\left(1 + \\frac{0{,}068}{12}\\right) = \\text{R}\\,7\\,673{,}62"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0660\u00a0000 is granted at the end of May 2019 at 6,8% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R11\u00a0500 at the end of October 2019, and then pays R11\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{320 full payments and a smaller one: } 4 + 321 = 325 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,7\\,630{,}38 \\times \\left(1 + \\frac{0{,}068}{12}\\right) = \\text{R}\\,7\\,673{,}62"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 7673.62,
+   "full": 320,
+   "grown": 1697947.7,
+   "left": 7630.38,
+   "loan": 1660000,
+   "missed": 4,
+   "months": 325,
+   "n": 320.66664366762984,
+   "part": 0.6666436676298417,
+   "payment": 11500,
+   "payments": 321,
+   "rate": 6.8,
+   "start_month": 5,
+   "start_year": 2019
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "1044009.06",
+   "82.36209966294655",
+   "87",
+   "0.36209966294654805",
+   "5770.68",
+   "5804.35"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0020\u00a0000 is granted at the end of November 2019 at 7% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R16\u00a0000 at the end of April 2020, and then pays R16\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,020\\,000\\left(1 + \\frac{0{,}07}{12}\\right)^{4} = \\text{R}\\,1\\,044\\,009{,}06",
+      "\\text{R}\\,1\\,044\\,009{,}06 = \\dfrac{\\text{R}\\,16\\,000\\left[1 - \\left(1 + \\frac{0{,}07}{12}\\right)^{-n}\\right]}{\\frac{0{,}07}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,044\\,009{,}06 \\times \\frac{0{,}07}{12}}{\\text{R}\\,16\\,000}\\right)}{\\log\\left(1 + \\frac{0{,}07}{12}\\right)} = 82{,}36",
+      "\\text{82 full payments and a smaller one: } 4 + 83 = 87 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 82 = 0{,}3620\\ldots",
+      "\\text{Owed after 82 payments} = \\dfrac{\\text{R}\\,16\\,000\\left[1 - \\left(1 + \\frac{0{,}07}{12}\\right)^{-0{,}3620\\ldots}\\right]}{\\frac{0{,}07}{12}} = \\text{R}\\,5\\,770{,}68",
+      "\\text{Final payment} = \\text{R}\\,5\\,770{,}68 \\times \\left(1 + \\frac{0{,}07}{12}\\right) = \\text{R}\\,5\\,804{,}35"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0020\u00a0000 is granted at the end of November 2019 at 7% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R16\u00a0000 at the end of April 2020, and then pays R16\u00a0000 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{82 full payments and a smaller one: } 4 + 83 = 87 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,5\\,770{,}68 \\times \\left(1 + \\frac{0{,}07}{12}\\right) = \\text{R}\\,5\\,804{,}35"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 5804.35,
+   "full": 82,
+   "grown": 1044009.06,
+   "left": 5770.68,
+   "loan": 1020000,
+   "missed": 4,
+   "months": 87,
+   "n": 82.36209966294655,
+   "part": 0.36209966294654805,
+   "payment": 16000,
+   "payments": 83,
+   "rate": 7,
+   "start_month": 11,
+   "start_year": 2019
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "801672.22",
+   "16.5205838524452",
+   "21",
+   "0.5205838524451991",
+   "26670.74",
+   "26854.1"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R780\u00a0000 is granted at the end of March 2020 at 8,25% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R51\u00a0500 at the end of August 2020, and then pays R51\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,780\\,000\\left(1 + \\frac{0{,}0825}{12}\\right)^{4} = \\text{R}\\,801\\,672{,}22",
+      "\\text{R}\\,801\\,672{,}22 = \\dfrac{\\text{R}\\,51\\,500\\left[1 - \\left(1 + \\frac{0{,}0825}{12}\\right)^{-n}\\right]}{\\frac{0{,}0825}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,801\\,672{,}22 \\times \\frac{0{,}0825}{12}}{\\text{R}\\,51\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}0825}{12}\\right)} = 16{,}52",
+      "\\text{16 full payments and a smaller one: } 4 + 17 = 21 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 16 = 0{,}5205\\ldots",
+      "\\text{Owed after 16 payments} = \\dfrac{\\text{R}\\,51\\,500\\left[1 - \\left(1 + \\frac{0{,}0825}{12}\\right)^{-0{,}5205\\ldots}\\right]}{\\frac{0{,}0825}{12}} = \\text{R}\\,26\\,670{,}74",
+      "\\text{Final payment} = \\text{R}\\,26\\,670{,}74 \\times \\left(1 + \\frac{0{,}0825}{12}\\right) = \\text{R}\\,26\\,854{,}10"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R780\u00a0000 is granted at the end of March 2020 at 8,25% p.a. compounded monthly. The borrower misses the first 4 monthly payments, makes the first repayment of R51\u00a0500 at the end of August 2020, and then pays R51\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{16 full payments and a smaller one: } 4 + 17 = 21 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,26\\,670{,}74 \\times \\left(1 + \\frac{0{,}0825}{12}\\right) = \\text{R}\\,26\\,854{,}10"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 26854.1,
+   "full": 16,
+   "grown": 801672.22,
+   "left": 26670.74,
+   "loan": 780000,
+   "missed": 4,
+   "months": 21,
+   "n": 16.5205838524452,
+   "part": 0.5205838524451991,
+   "payment": 51500,
+   "payments": 17,
+   "rate": 8.25,
+   "start_month": 3,
+   "start_year": 2020
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "1416542.89",
+   "47.622296058797446",
+   "51",
+   "0.6222960587974455",
+   "22553.82",
+   "22751.16"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0380\u00a0000 is granted at the end of May 2020 at 10,5% p.a. compounded monthly. The borrower misses the first 3 monthly payments, makes the first repayment of R36\u00a0500 at the end of September 2020, and then pays R36\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "A = \\text{R}\\,1\\,380\\,000\\left(1 + \\frac{0{,}105}{12}\\right)^{3} = \\text{R}\\,1\\,416\\,542{,}89",
+      "\\text{R}\\,1\\,416\\,542{,}89 = \\dfrac{\\text{R}\\,36\\,500\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-n}\\right]}{\\frac{0{,}105}{12}}",
+      "n = -\\dfrac{\\log\\left(1 - \\dfrac{\\text{R}\\,1\\,416\\,542{,}89 \\times \\frac{0{,}105}{12}}{\\text{R}\\,36\\,500}\\right)}{\\log\\left(1 + \\frac{0{,}105}{12}\\right)} = 47{,}62",
+      "\\text{47 full payments and a smaller one: } 3 + 48 = 51 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "n - 47 = 0{,}6222\\ldots",
+      "\\text{Owed after 47 payments} = \\dfrac{\\text{R}\\,36\\,500\\left[1 - \\left(1 + \\frac{0{,}105}{12}\\right)^{-0{,}6222\\ldots}\\right]}{\\frac{0{,}105}{12}} = \\text{R}\\,22\\,553{,}82",
+      "\\text{Final payment} = \\text{R}\\,22\\,553{,}82 \\times \\left(1 + \\frac{0{,}105}{12}\\right) = \\text{R}\\,22\\,751{,}16"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A loan of R1\u00a0380\u00a0000 is granted at the end of May 2020 at 10,5% p.a. compounded monthly. The borrower misses the first 3 monthly payments, makes the first repayment of R36\u00a0500 at the end of September 2020, and then pays R36\u00a0500 at the end of every month until the loan is settled.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How many months after the loan is granted will the final payment be made?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{47 full payments and a smaller one: } 3 + 48 = 51 \\text{ months}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the amount of the final payment.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Final payment} = \\text{R}\\,22\\,553{,}82 \\times \\left(1 + \\frac{0{,}105}{12}\\right) = \\text{R}\\,22\\,751{,}16"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "final": 22751.16,
+   "full": 47,
+   "grown": 1416542.89,
+   "left": 22553.82,
+   "loan": 1380000,
+   "missed": 3,
+   "months": 51,
+   "n": 47.622296058797446,
+   "part": 0.6222960587974455,
+   "payment": 36500,
+   "payments": 48,
+   "rate": 10.5,
+   "start_month": 5,
+   "start_year": 2020
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "grown",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "months"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "part",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "left",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "final",
+    "rel_tol": 0.0001,
+    "tolerance": 0.01
+   }
+  ]
+ }
+}

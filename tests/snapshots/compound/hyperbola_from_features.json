@@ -1,0 +1,5012 @@
+{
+ "0": {
+  "canonicals": [
+   "-1",
+   "-2",
+   "3",
+   "Interval.Lopen(1, 5/2)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x - 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -5)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (1;\\ q)\\text{, which lies on } y = x - 3",
+      "q = 1 - 3 = -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-1} - 2 = -5",
+      "a = (-1)\\left(-5 + 2\\right) = 3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{3}{x - 1} - 2",
+      "f(x) = 0:\\quad \\dfrac{3}{x - 1} = 2 \\;\\Rightarrow\\; x = \\frac{5}{2}",
+      "\\therefore\\; 1 < x \\le \\frac{5}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-3}{(x - 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 1 \\text{ and } y = -2:\\quad h(x) = \\dfrac{-3}{x - 1} - 2",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x - 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -5)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = 1 - 3 = -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-1)\\left(-5 + 2\\right) = 3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; 1 < x \\le \\frac{5}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "ask": "ge",
+   "c_x": "5/2",
+   "excluded_x": 1,
+   "line": "rising",
+   "line_const": -3,
+   "p": -1,
+   "q": -2,
+   "solution_set": "Interval.Lopen(1, 5/2)",
+   "variant": "hff:3:-1:-2:rising",
+   "y_intercept": -5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "4",
+   "-4",
+   "4",
+   "Interval.Lopen(-4, -3)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -4$. The line $y = -x - 8$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -4 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-4;\\ q)\\text{, which lies on } y = -x - 8",
+      "q = -(-4) - 8 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{4} - 4 = -3",
+      "a = 4\\left(-3 + 4\\right) = 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{4}{x + 4} - 4",
+      "f(x) = 0:\\quad \\dfrac{4}{x + 4} = 4 \\;\\Rightarrow\\; x = -3",
+      "\\therefore\\; -4 < x \\le -3"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-4}{(x + 4)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -4 \\text{ and } y = -4:\\quad h(x) = \\dfrac{-4}{x + 4} - 4",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -4$. The line $y = -x - 8$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -4 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(-4) - 8 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 4\\left(-3 + 4\\right) = 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -4 < x \\le -3"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "ask": "ge",
+   "c_x": "-3",
+   "excluded_x": -4,
+   "line": "falling",
+   "line_const": -8,
+   "p": 4,
+   "q": -4,
+   "solution_set": "Interval.Lopen(-4, -3)",
+   "variant": "hff:4:4:-4:falling",
+   "y_intercept": -3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-2",
+   "-4",
+   "-10",
+   "Interval.Ropen(-1/2, 2)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 2$. The line $y = -x - 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 2 \\;\\Rightarrow\\; p = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (2;\\ q)\\text{, which lies on } y = -x - 2",
+      "q = -(2) - 2 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-2} - 4 = 1",
+      "a = (-2)\\left(1 + 4\\right) = -10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-10}{x - 2} - 4",
+      "f(x) = 0:\\quad \\dfrac{-10}{x - 2} = 4 \\;\\Rightarrow\\; x = - \\frac{1}{2}",
+      "\\therefore\\; - \\frac{1}{2} \\le x < 2"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{10}{(x - 2)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 2 \\text{ and } y = -4:\\quad h(x) = \\dfrac{10}{x - 2} - 4",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 2$. The line $y = -x - 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 2 \\;\\Rightarrow\\; p = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(2) - 2 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-2)\\left(1 + 4\\right) = -10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; - \\frac{1}{2} \\le x < 2"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -10,
+   "ask": "ge",
+   "c_x": "-1/2",
+   "excluded_x": 2,
+   "line": "falling",
+   "line_const": -2,
+   "p": -2,
+   "q": -4,
+   "solution_set": "Interval.Ropen(-1/2, 2)",
+   "variant": "hff:-10:-2:-4:falling",
+   "y_intercept": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "-1",
+   "-1",
+   "-8",
+   "Interval.Ropen(-7, 1)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x - 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 7)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (1;\\ q)\\text{, which lies on } y = x - 2",
+      "q = 1 - 2 = -1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-1} - 1 = 7",
+      "a = (-1)\\left(7 + 1\\right) = -8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-8}{x - 1} - 1",
+      "f(x) = 0:\\quad \\dfrac{-8}{x - 1} = 1 \\;\\Rightarrow\\; x = -7",
+      "\\therefore\\; -7 \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{8}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 1 \\text{ and } y = -1:\\quad h(x) = \\dfrac{8}{x - 1} - 1",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x - 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 7)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = 1 - 2 = -1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-1)\\left(7 + 1\\right) = -8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -7 \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -8,
+   "ask": "ge",
+   "c_x": "-7",
+   "excluded_x": 1,
+   "line": "rising",
+   "line_const": -2,
+   "p": -1,
+   "q": -1,
+   "solution_set": "Interval.Ropen(-7, 1)",
+   "variant": "hff:-8:-1:-1:rising",
+   "y_intercept": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "2",
+   "-2",
+   "2",
+   "Interval.Lopen(-2, -1)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -2$. The line $y = x$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -2 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-2;\\ q)\\text{, which lies on } y = x",
+      "q = -2 + 0 = -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{2} - 2 = -1",
+      "a = 2\\left(-1 + 2\\right) = 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{2}{x + 2} - 2",
+      "f(x) = 0:\\quad \\dfrac{2}{x + 2} = 2 \\;\\Rightarrow\\; x = -1",
+      "\\therefore\\; -2 < x \\le -1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-2}{(x + 2)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -2 \\text{ and } y = -2:\\quad h(x) = \\dfrac{-2}{x + 2} - 2",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -2$. The line $y = x$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -2 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -2 + 0 = -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 2\\left(-1 + 2\\right) = 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -2 < x \\le -1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "ask": "ge",
+   "c_x": "-1",
+   "excluded_x": -2,
+   "line": "rising",
+   "line_const": 0,
+   "p": 2,
+   "q": -2,
+   "solution_set": "Interval.Lopen(-2, -1)",
+   "variant": "hff:2:2:-2:rising",
+   "y_intercept": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-1",
+   "1",
+   "12",
+   "Interval.Ropen(-11, 1)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = -x + 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -11)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (1;\\ q)\\text{, which lies on } y = -x + 2",
+      "q = -(1) + 2 = 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-1} + 1 = -11",
+      "a = (-1)\\left(-11 - 1\\right) = 12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{12}{x - 1} + 1",
+      "f(x) = 0:\\quad \\dfrac{12}{x - 1} = -1 \\;\\Rightarrow\\; x = -11",
+      "\\therefore\\; -11 \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-12}{(x - 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 1 \\text{ and } y = 1:\\quad h(x) = \\dfrac{-12}{x - 1} + 1",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = -x + 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -11)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(1) + 2 = 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-1)\\left(-11 - 1\\right) = 12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -11 \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 12,
+   "ask": "le",
+   "c_x": "-11",
+   "excluded_x": 1,
+   "line": "falling",
+   "line_const": 2,
+   "p": -1,
+   "q": 1,
+   "solution_set": "Interval.Ropen(-11, 1)",
+   "variant": "hff:12:-1:1:falling",
+   "y_intercept": -11
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "-1",
+   "1",
+   "-12",
+   "Interval.Lopen(1, 13)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = -x + 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 13)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (1;\\ q)\\text{, which lies on } y = -x + 2",
+      "q = -(1) + 2 = 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-1} + 1 = 13",
+      "a = (-1)\\left(13 - 1\\right) = -12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-12}{x - 1} + 1",
+      "f(x) = 0:\\quad \\dfrac{-12}{x - 1} = -1 \\;\\Rightarrow\\; x = 13",
+      "\\therefore\\; 1 < x \\le 13"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{12}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 1 \\text{ and } y = 1:\\quad h(x) = \\dfrac{12}{x - 1} + 1",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = -x + 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 13)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(1) + 2 = 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-1)\\left(13 - 1\\right) = -12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; 1 < x \\le 13"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -12,
+   "ask": "le",
+   "c_x": "13",
+   "excluded_x": 1,
+   "line": "falling",
+   "line_const": 2,
+   "p": -1,
+   "q": 1,
+   "solution_set": "Interval.Lopen(1, 13)",
+   "variant": "hff:-12:-1:1:falling",
+   "y_intercept": 13
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-1",
+   "-4",
+   "11",
+   "Interval.Lopen(1, 15/4)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x - 5$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -15)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (1;\\ q)\\text{, which lies on } y = x - 5",
+      "q = 1 - 5 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-1} - 4 = -15",
+      "a = (-1)\\left(-15 + 4\\right) = 11"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{11}{x - 1} - 4",
+      "f(x) = 0:\\quad \\dfrac{11}{x - 1} = 4 \\;\\Rightarrow\\; x = \\frac{15}{4}",
+      "\\therefore\\; 1 < x \\le \\frac{15}{4}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-11}{(x - 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 1 \\text{ and } y = -4:\\quad h(x) = \\dfrac{-11}{x - 1} - 4",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x - 5$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -15)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = 1 - 5 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-1)\\left(-15 + 4\\right) = 11"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; 1 < x \\le \\frac{15}{4}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 11,
+   "ask": "ge",
+   "c_x": "15/4",
+   "excluded_x": 1,
+   "line": "rising",
+   "line_const": -5,
+   "p": -1,
+   "q": -4,
+   "solution_set": "Interval.Lopen(1, 15/4)",
+   "variant": "hff:11:-1:-4:rising",
+   "y_intercept": -15
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "4",
+   "1",
+   "8",
+   "Interval.Ropen(-12, -4)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -4$. The line $y = x + 5$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -4 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-4;\\ q)\\text{, which lies on } y = x + 5",
+      "q = -4 + 5 = 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{4} + 1 = 3",
+      "a = 4\\left(3 - 1\\right) = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{8}{x + 4} + 1",
+      "f(x) = 0:\\quad \\dfrac{8}{x + 4} = -1 \\;\\Rightarrow\\; x = -12",
+      "\\therefore\\; -12 \\le x < -4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-8}{(x + 4)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -4 \\text{ and } y = 1:\\quad h(x) = \\dfrac{-8}{x + 4} + 1",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -4$. The line $y = x + 5$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -4 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -4 + 5 = 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 4\\left(3 - 1\\right) = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -12 \\le x < -4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 8,
+   "ask": "le",
+   "c_x": "-12",
+   "excluded_x": -4,
+   "line": "rising",
+   "line_const": 5,
+   "p": 4,
+   "q": 1,
+   "solution_set": "Interval.Ropen(-12, -4)",
+   "variant": "hff:8:4:1:rising",
+   "y_intercept": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "1",
+   "2",
+   "-3",
+   "Interval.Lopen(-1, 1/2)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -1$. The line $y = x + 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -1 \\;\\Rightarrow\\; p = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-1;\\ q)\\text{, which lies on } y = x + 3",
+      "q = -1 + 3 = 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{1} + 2 = -1",
+      "a = 1\\left(-1 - 2\\right) = -3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-3}{x + 1} + 2",
+      "f(x) = 0:\\quad \\dfrac{-3}{x + 1} = -2 \\;\\Rightarrow\\; x = \\frac{1}{2}",
+      "\\therefore\\; -1 < x \\le \\frac{1}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{3}{(x + 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -1 \\text{ and } y = 2:\\quad h(x) = \\dfrac{3}{x + 1} + 2",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -1$. The line $y = x + 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -1 \\;\\Rightarrow\\; p = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -1 + 3 = 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 1\\left(-1 - 2\\right) = -3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -1 < x \\le \\frac{1}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "ask": "le",
+   "c_x": "1/2",
+   "excluded_x": -1,
+   "line": "rising",
+   "line_const": 3,
+   "p": 1,
+   "q": 2,
+   "solution_set": "Interval.Lopen(-1, 1/2)",
+   "variant": "hff:-3:1:2:rising",
+   "y_intercept": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-1",
+   "1",
+   "-11",
+   "Interval.Lopen(1, 12)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 12)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (1;\\ q)\\text{, which lies on } y = x",
+      "q = 1 + 0 = 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-1} + 1 = 12",
+      "a = (-1)\\left(12 - 1\\right) = -11"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-11}{x - 1} + 1",
+      "f(x) = 0:\\quad \\dfrac{-11}{x - 1} = -1 \\;\\Rightarrow\\; x = 12",
+      "\\therefore\\; 1 < x \\le 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{11}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 1 \\text{ and } y = 1:\\quad h(x) = \\dfrac{11}{x - 1} + 1",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 12)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = 1 + 0 = 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-1)\\left(12 - 1\\right) = -11"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; 1 < x \\le 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -11,
+   "ask": "le",
+   "c_x": "12",
+   "excluded_x": 1,
+   "line": "rising",
+   "line_const": 0,
+   "p": -1,
+   "q": 1,
+   "solution_set": "Interval.Lopen(1, 12)",
+   "variant": "hff:-11:-1:1:rising",
+   "y_intercept": 12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "1",
+   "3",
+   "-2",
+   "Interval.Lopen(-1, -1/3)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -1$. The line $y = -x + 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -1 \\;\\Rightarrow\\; p = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-1;\\ q)\\text{, which lies on } y = -x + 2",
+      "q = -(-1) + 2 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{1} + 3 = 1",
+      "a = 1\\left(1 - 3\\right) = -2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-2}{x + 1} + 3",
+      "f(x) = 0:\\quad \\dfrac{-2}{x + 1} = -3 \\;\\Rightarrow\\; x = - \\frac{1}{3}",
+      "\\therefore\\; -1 < x \\le - \\frac{1}{3}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{2}{(x + 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -1 \\text{ and } y = 3:\\quad h(x) = \\dfrac{2}{x + 1} + 3",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -1$. The line $y = -x + 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -1 \\;\\Rightarrow\\; p = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(-1) + 2 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 1\\left(1 - 3\\right) = -2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -1 < x \\le - \\frac{1}{3}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "ask": "le",
+   "c_x": "-1/3",
+   "excluded_x": -1,
+   "line": "falling",
+   "line_const": 2,
+   "p": 1,
+   "q": 3,
+   "solution_set": "Interval.Lopen(-1, -1/3)",
+   "variant": "hff:-2:1:3:falling",
+   "y_intercept": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-1",
+   "-4",
+   "-7",
+   "Interval.Ropen(-3/4, 1)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x - 5$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (1;\\ q)\\text{, which lies on } y = x - 5",
+      "q = 1 - 5 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-1} - 4 = 3",
+      "a = (-1)\\left(3 + 4\\right) = -7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-7}{x - 1} - 4",
+      "f(x) = 0:\\quad \\dfrac{-7}{x - 1} = 4 \\;\\Rightarrow\\; x = - \\frac{3}{4}",
+      "\\therefore\\; - \\frac{3}{4} \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{7}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 1 \\text{ and } y = -4:\\quad h(x) = \\dfrac{7}{x - 1} - 4",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x - 5$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = 1 - 5 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-1)\\left(3 + 4\\right) = -7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; - \\frac{3}{4} \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -7,
+   "ask": "ge",
+   "c_x": "-3/4",
+   "excluded_x": 1,
+   "line": "rising",
+   "line_const": -5,
+   "p": -1,
+   "q": -4,
+   "solution_set": "Interval.Ropen(-3/4, 1)",
+   "variant": "hff:-7:-1:-4:rising",
+   "y_intercept": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-1",
+   "2",
+   "-9",
+   "Interval.Lopen(1, 11/2)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = -x + 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 11)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (1;\\ q)\\text{, which lies on } y = -x + 3",
+      "q = -(1) + 3 = 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-1} + 2 = 11",
+      "a = (-1)\\left(11 - 2\\right) = -9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-9}{x - 1} + 2",
+      "f(x) = 0:\\quad \\dfrac{-9}{x - 1} = -2 \\;\\Rightarrow\\; x = \\frac{11}{2}",
+      "\\therefore\\; 1 < x \\le \\frac{11}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{9}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 1 \\text{ and } y = 2:\\quad h(x) = \\dfrac{9}{x - 1} + 2",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = -x + 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 11)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(1) + 3 = 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-1)\\left(11 - 2\\right) = -9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; 1 < x \\le \\frac{11}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -9,
+   "ask": "le",
+   "c_x": "11/2",
+   "excluded_x": 1,
+   "line": "falling",
+   "line_const": 3,
+   "p": -1,
+   "q": 2,
+   "solution_set": "Interval.Lopen(1, 11/2)",
+   "variant": "hff:-9:-1:2:falling",
+   "y_intercept": 11
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "3",
+   "1",
+   "12",
+   "Interval.Ropen(-15, -3)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -3$. The line $y = x + 4$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 5)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -3 \\;\\Rightarrow\\; p = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-3;\\ q)\\text{, which lies on } y = x + 4",
+      "q = -3 + 4 = 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{3} + 1 = 5",
+      "a = 3\\left(5 - 1\\right) = 12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{12}{x + 3} + 1",
+      "f(x) = 0:\\quad \\dfrac{12}{x + 3} = -1 \\;\\Rightarrow\\; x = -15",
+      "\\therefore\\; -15 \\le x < -3"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-12}{(x + 3)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -3 \\text{ and } y = 1:\\quad h(x) = \\dfrac{-12}{x + 3} + 1",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -3$. The line $y = x + 4$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 5)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -3 \\;\\Rightarrow\\; p = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -3 + 4 = 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 3\\left(5 - 1\\right) = 12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -15 \\le x < -3"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 12,
+   "ask": "le",
+   "c_x": "-15",
+   "excluded_x": -3,
+   "line": "rising",
+   "line_const": 4,
+   "p": 3,
+   "q": 1,
+   "solution_set": "Interval.Ropen(-15, -3)",
+   "variant": "hff:12:3:1:rising",
+   "y_intercept": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "-3",
+   "4",
+   "3",
+   "Interval.Ropen(9/4, 3)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 3$. The line $y = x + 1$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 3 \\;\\Rightarrow\\; p = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (3;\\ q)\\text{, which lies on } y = x + 1",
+      "q = 3 + 1 = 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-3} + 4 = 3",
+      "a = (-3)\\left(3 - 4\\right) = 3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{3}{x - 3} + 4",
+      "f(x) = 0:\\quad \\dfrac{3}{x - 3} = -4 \\;\\Rightarrow\\; x = \\frac{9}{4}",
+      "\\therefore\\; \\frac{9}{4} \\le x < 3"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-3}{(x - 3)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 3 \\text{ and } y = 4:\\quad h(x) = \\dfrac{-3}{x - 3} + 4",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 3$. The line $y = x + 1$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 3 \\;\\Rightarrow\\; p = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = 3 + 1 = 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-3)\\left(3 - 4\\right) = 3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; \\frac{9}{4} \\le x < 3"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "ask": "le",
+   "c_x": "9/4",
+   "excluded_x": 3,
+   "line": "rising",
+   "line_const": 1,
+   "p": -3,
+   "q": 4,
+   "solution_set": "Interval.Ropen(9/4, 3)",
+   "variant": "hff:3:-3:4:rising",
+   "y_intercept": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "1",
+   "3",
+   "1",
+   "Interval.Ropen(-4/3, -1)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -1$. The line $y = -x + 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -1 \\;\\Rightarrow\\; p = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-1;\\ q)\\text{, which lies on } y = -x + 2",
+      "q = -(-1) + 2 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{1} + 3 = 4",
+      "a = 1\\left(4 - 3\\right) = 1"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{1}{x + 1} + 3",
+      "f(x) = 0:\\quad \\dfrac{1}{x + 1} = -3 \\;\\Rightarrow\\; x = - \\frac{4}{3}",
+      "\\therefore\\; - \\frac{4}{3} \\le x < -1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-1}{(x + 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -1 \\text{ and } y = 3:\\quad h(x) = \\dfrac{-1}{x + 1} + 3",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -1$. The line $y = -x + 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -1 \\;\\Rightarrow\\; p = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(-1) + 2 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 1\\left(4 - 3\\right) = 1"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; - \\frac{4}{3} \\le x < -1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 1,
+   "ask": "le",
+   "c_x": "-4/3",
+   "excluded_x": -1,
+   "line": "falling",
+   "line_const": 2,
+   "p": 1,
+   "q": 3,
+   "solution_set": "Interval.Ropen(-4/3, -1)",
+   "variant": "hff:1:1:3:falling",
+   "y_intercept": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "1",
+   "-4",
+   "3",
+   "Interval.Lopen(-1, -1/4)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -1$. The line $y = -x - 5$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -1 \\;\\Rightarrow\\; p = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-1;\\ q)\\text{, which lies on } y = -x - 5",
+      "q = -(-1) - 5 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{1} - 4 = -1",
+      "a = 1\\left(-1 + 4\\right) = 3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{3}{x + 1} - 4",
+      "f(x) = 0:\\quad \\dfrac{3}{x + 1} = 4 \\;\\Rightarrow\\; x = - \\frac{1}{4}",
+      "\\therefore\\; -1 < x \\le - \\frac{1}{4}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-3}{(x + 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -1 \\text{ and } y = -4:\\quad h(x) = \\dfrac{-3}{x + 1} - 4",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -1$. The line $y = -x - 5$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -1 \\;\\Rightarrow\\; p = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(-1) - 5 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 1\\left(-1 + 4\\right) = 3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -1 < x \\le - \\frac{1}{4}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "ask": "ge",
+   "c_x": "-1/4",
+   "excluded_x": -1,
+   "line": "falling",
+   "line_const": -5,
+   "p": 1,
+   "q": -4,
+   "solution_set": "Interval.Lopen(-1, -1/4)",
+   "variant": "hff:3:1:-4:falling",
+   "y_intercept": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "-4",
+   "-1",
+   "12",
+   "Interval.Lopen(4, 16)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 4$. The line $y = -x + 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 4 \\;\\Rightarrow\\; p = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (4;\\ q)\\text{, which lies on } y = -x + 3",
+      "q = -(4) + 3 = -1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-4} - 1 = -4",
+      "a = (-4)\\left(-4 + 1\\right) = 12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{12}{x - 4} - 1",
+      "f(x) = 0:\\quad \\dfrac{12}{x - 4} = 1 \\;\\Rightarrow\\; x = 16",
+      "\\therefore\\; 4 < x \\le 16"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-12}{(x - 4)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 4 \\text{ and } y = -1:\\quad h(x) = \\dfrac{-12}{x - 4} - 1",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 4$. The line $y = -x + 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 4 \\;\\Rightarrow\\; p = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(4) + 3 = -1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-4)\\left(-4 + 1\\right) = 12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; 4 < x \\le 16"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 12,
+   "ask": "ge",
+   "c_x": "16",
+   "excluded_x": 4,
+   "line": "falling",
+   "line_const": 3,
+   "p": -4,
+   "q": -1,
+   "solution_set": "Interval.Lopen(4, 16)",
+   "variant": "hff:12:-4:-1:falling",
+   "y_intercept": -4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "4",
+   "3",
+   "-4",
+   "Interval.Lopen(-4, -8/3)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -4$. The line $y = x + 7$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -4 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-4;\\ q)\\text{, which lies on } y = x + 7",
+      "q = -4 + 7 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{4} + 3 = 2",
+      "a = 4\\left(2 - 3\\right) = -4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-4}{x + 4} + 3",
+      "f(x) = 0:\\quad \\dfrac{-4}{x + 4} = -3 \\;\\Rightarrow\\; x = - \\frac{8}{3}",
+      "\\therefore\\; -4 < x \\le - \\frac{8}{3}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{4}{(x + 4)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -4 \\text{ and } y = 3:\\quad h(x) = \\dfrac{4}{x + 4} + 3",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -4$. The line $y = x + 7$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -4 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -4 + 7 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 4\\left(2 - 3\\right) = -4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -4 < x \\le - \\frac{8}{3}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 8 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -4,
+   "ask": "le",
+   "c_x": "-8/3",
+   "excluded_x": -4,
+   "line": "rising",
+   "line_const": 7,
+   "p": 4,
+   "q": 3,
+   "solution_set": "Interval.Lopen(-4, -8/3)",
+   "variant": "hff:-4:4:3:rising",
+   "y_intercept": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "-1",
+   "4",
+   "10",
+   "Interval.Ropen(-3/2, 1)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x + 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -6)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (1;\\ q)\\text{, which lies on } y = x + 3",
+      "q = 1 + 3 = 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-1} + 4 = -6",
+      "a = (-1)\\left(-6 - 4\\right) = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{10}{x - 1} + 4",
+      "f(x) = 0:\\quad \\dfrac{10}{x - 1} = -4 \\;\\Rightarrow\\; x = - \\frac{3}{2}",
+      "\\therefore\\; - \\frac{3}{2} \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-10}{(x - 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 1 \\text{ and } y = 4:\\quad h(x) = \\dfrac{-10}{x - 1} + 4",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x + 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -6)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = 1 + 3 = 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-1)\\left(-6 - 4\\right) = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; - \\frac{3}{2} \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 10,
+   "ask": "le",
+   "c_x": "-3/2",
+   "excluded_x": 1,
+   "line": "rising",
+   "line_const": 3,
+   "p": -1,
+   "q": 4,
+   "solution_set": "Interval.Ropen(-3/2, 1)",
+   "variant": "hff:10:-1:4:rising",
+   "y_intercept": -6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-2",
+   "-2",
+   "10",
+   "Interval.Lopen(2, 7)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 2$. The line $y = x - 4$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -7)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 2 \\;\\Rightarrow\\; p = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (2;\\ q)\\text{, which lies on } y = x - 4",
+      "q = 2 - 4 = -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-2} - 2 = -7",
+      "a = (-2)\\left(-7 + 2\\right) = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{10}{x - 2} - 2",
+      "f(x) = 0:\\quad \\dfrac{10}{x - 2} = 2 \\;\\Rightarrow\\; x = 7",
+      "\\therefore\\; 2 < x \\le 7"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-10}{(x - 2)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 2 \\text{ and } y = -2:\\quad h(x) = \\dfrac{-10}{x - 2} - 2",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 2$. The line $y = x - 4$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -7)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 2 \\;\\Rightarrow\\; p = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = 2 - 4 = -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-2)\\left(-7 + 2\\right) = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; 2 < x \\le 7"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 10,
+   "ask": "ge",
+   "c_x": "7",
+   "excluded_x": 2,
+   "line": "rising",
+   "line_const": -4,
+   "p": -2,
+   "q": -2,
+   "solution_set": "Interval.Lopen(2, 7)",
+   "variant": "hff:10:-2:-2:rising",
+   "y_intercept": -7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "2",
+   "3",
+   "4",
+   "Interval.Ropen(-10/3, -2)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -2$. The line $y = x + 5$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 5)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -2 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-2;\\ q)\\text{, which lies on } y = x + 5",
+      "q = -2 + 5 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{2} + 3 = 5",
+      "a = 2\\left(5 - 3\\right) = 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{4}{x + 2} + 3",
+      "f(x) = 0:\\quad \\dfrac{4}{x + 2} = -3 \\;\\Rightarrow\\; x = - \\frac{10}{3}",
+      "\\therefore\\; - \\frac{10}{3} \\le x < -2"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-4}{(x + 2)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -2 \\text{ and } y = 3:\\quad h(x) = \\dfrac{-4}{x + 2} + 3",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -2$. The line $y = x + 5$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 5)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -2 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -2 + 5 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 2\\left(5 - 3\\right) = 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; - \\frac{10}{3} \\le x < -2"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "ask": "le",
+   "c_x": "-10/3",
+   "excluded_x": -2,
+   "line": "rising",
+   "line_const": 5,
+   "p": 2,
+   "q": 3,
+   "solution_set": "Interval.Ropen(-10/3, -2)",
+   "variant": "hff:4:2:3:rising",
+   "y_intercept": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "-1",
+   "-1",
+   "-11",
+   "Interval.Ropen(-10, 1)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = -x$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 10)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (1;\\ q)\\text{, which lies on } y = -x",
+      "q = -(1) + 0 = -1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-1} - 1 = 10",
+      "a = (-1)\\left(10 + 1\\right) = -11"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-11}{x - 1} - 1",
+      "f(x) = 0:\\quad \\dfrac{-11}{x - 1} = 1 \\;\\Rightarrow\\; x = -10",
+      "\\therefore\\; -10 \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{11}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 1 \\text{ and } y = -1:\\quad h(x) = \\dfrac{11}{x - 1} - 1",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = -x$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 10)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(1) + 0 = -1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-1)\\left(10 + 1\\right) = -11"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -10 \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 2 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -11,
+   "ask": "ge",
+   "c_x": "-10",
+   "excluded_x": 1,
+   "line": "falling",
+   "line_const": 0,
+   "p": -1,
+   "q": -1,
+   "solution_set": "Interval.Ropen(-10, 1)",
+   "variant": "hff:-11:-1:-1:falling",
+   "y_intercept": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-3",
+   "3",
+   "-12",
+   "Interval.Lopen(3, 7)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 3$. The line $y = x$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 7)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 3 \\;\\Rightarrow\\; p = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (3;\\ q)\\text{, which lies on } y = x",
+      "q = 3 + 0 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-3} + 3 = 7",
+      "a = (-3)\\left(7 - 3\\right) = -12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-12}{x - 3} + 3",
+      "f(x) = 0:\\quad \\dfrac{-12}{x - 3} = -3 \\;\\Rightarrow\\; x = 7",
+      "\\therefore\\; 3 < x \\le 7"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{12}{(x - 3)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 3 \\text{ and } y = 3:\\quad h(x) = \\dfrac{12}{x - 3} + 3",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 3$. The line $y = x$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 7)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 3 \\;\\Rightarrow\\; p = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = 3 + 0 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-3)\\left(7 - 3\\right) = -12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; 3 < x \\le 7"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -12,
+   "ask": "le",
+   "c_x": "7",
+   "excluded_x": 3,
+   "line": "rising",
+   "line_const": 0,
+   "p": -3,
+   "q": 3,
+   "solution_set": "Interval.Lopen(3, 7)",
+   "variant": "hff:-12:-3:3:rising",
+   "y_intercept": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "2",
+   "-4",
+   "6",
+   "Interval.Lopen(-2, -1/2)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -2$. The line $y = x - 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -2 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-2;\\ q)\\text{, which lies on } y = x - 2",
+      "q = -2 - 2 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{2} - 4 = -1",
+      "a = 2\\left(-1 + 4\\right) = 6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{6}{x + 2} - 4",
+      "f(x) = 0:\\quad \\dfrac{6}{x + 2} = 4 \\;\\Rightarrow\\; x = - \\frac{1}{2}",
+      "\\therefore\\; -2 < x \\le - \\frac{1}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-6}{(x + 2)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -2 \\text{ and } y = -4:\\quad h(x) = \\dfrac{-6}{x + 2} - 4",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -2$. The line $y = x - 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -2 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -2 - 2 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 2\\left(-1 + 4\\right) = 6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -2 < x \\le - \\frac{1}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "ask": "ge",
+   "c_x": "-1/2",
+   "excluded_x": -2,
+   "line": "rising",
+   "line_const": -2,
+   "p": 2,
+   "q": -4,
+   "solution_set": "Interval.Lopen(-2, -1/2)",
+   "variant": "hff:6:2:-4:rising",
+   "y_intercept": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "1",
+   "-3",
+   "2",
+   "Interval.Lopen(-1, -1/3)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -1$. The line $y = -x - 4$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -1 \\;\\Rightarrow\\; p = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (-1;\\ q)\\text{, which lies on } y = -x - 4",
+      "q = -(-1) - 4 = -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{1} - 3 = -1",
+      "a = 1\\left(-1 + 3\\right) = 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{2}{x + 1} - 3",
+      "f(x) = 0:\\quad \\dfrac{2}{x + 1} = 3 \\;\\Rightarrow\\; x = - \\frac{1}{3}",
+      "\\therefore\\; -1 < x \\le - \\frac{1}{3}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-2}{(x + 1)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = -1 \\text{ and } y = -3:\\quad h(x) = \\dfrac{-2}{x + 1} - 3",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = -1$. The line $y = -x - 4$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = -1 \\;\\Rightarrow\\; p = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(-1) - 4 = -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 1\\left(-1 + 3\\right) = 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -1 < x \\le - \\frac{1}{3}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = -1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units left} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "ask": "ge",
+   "c_x": "-1/3",
+   "excluded_x": -1,
+   "line": "falling",
+   "line_const": -4,
+   "p": 1,
+   "q": -3,
+   "solution_set": "Interval.Lopen(-1, -1/3)",
+   "variant": "hff:2:1:-3:falling",
+   "y_intercept": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-3",
+   "3",
+   "-6",
+   "Interval.Lopen(3, 5)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 3$. The line $y = x$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 5)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 3 \\;\\Rightarrow\\; p = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (3;\\ q)\\text{, which lies on } y = x",
+      "q = 3 + 0 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-3} + 3 = 5",
+      "a = (-3)\\left(5 - 3\\right) = -6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-6}{x - 3} + 3",
+      "f(x) = 0:\\quad \\dfrac{-6}{x - 3} = -3 \\;\\Rightarrow\\; x = 5",
+      "\\therefore\\; 3 < x \\le 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{6}{(x - 3)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 3 \\text{ and } y = 3:\\quad h(x) = \\dfrac{6}{x - 3} + 3",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 3$. The line $y = x$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 5)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 3 \\;\\Rightarrow\\; p = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = 3 + 0 = 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-3)\\left(5 - 3\\right) = -6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; 3 < x \\le 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = 3 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 6 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 6 units up}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -6,
+   "ask": "le",
+   "c_x": "5",
+   "excluded_x": 3,
+   "line": "rising",
+   "line_const": 0,
+   "p": -3,
+   "q": 3,
+   "solution_set": "Interval.Lopen(3, 5)",
+   "variant": "hff:-6:-3:3:rising",
+   "y_intercept": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-1",
+   "-2",
+   "-8",
+   "Interval.Ropen(-3, 1)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x - 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 6)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (1;\\ q)\\text{, which lies on } y = x - 3",
+      "q = 1 - 3 = -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-1} - 2 = 6",
+      "a = (-1)\\left(6 + 2\\right) = -8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{-8}{x - 1} - 2",
+      "f(x) = 0:\\quad \\dfrac{-8}{x - 1} = 2 \\;\\Rightarrow\\; x = -3",
+      "\\therefore\\; -3 \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{8}{(x - 1)^2} > 0 \\text{, so } h'(x) < 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 1 \\text{ and } y = -2:\\quad h(x) = \\dfrac{8}{x - 1} - 2",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 1$. The line $y = x - 3$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ 6)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 1 \\;\\Rightarrow\\; p = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = 1 - 3 = -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-1)\\left(6 + 2\\right) = -8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; -3 \\le x < 1"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is negative for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 1 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -2 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 2 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 4 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -8,
+   "ask": "ge",
+   "c_x": "-3",
+   "excluded_x": 1,
+   "line": "rising",
+   "line_const": -3,
+   "p": -1,
+   "q": -2,
+   "solution_set": "Interval.Ropen(-3, 1)",
+   "variant": "hff:-8:-1:-2:rising",
+   "y_intercept": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "-2",
+   "-4",
+   "4",
+   "Interval.Lopen(2, 3)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 2$. The line $y = -x - 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -6)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 2 \\;\\Rightarrow\\; p = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the asymptotes meet at } (2;\\ q)\\text{, which lies on } y = -x - 2",
+      "q = -(2) - 2 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{a}{-2} - 4 = -6",
+      "a = (-2)\\left(-6 + 4\\right) = 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = \\dfrac{4}{x - 2} - 4",
+      "f(x) = 0:\\quad \\dfrac{4}{x - 2} = 4 \\;\\Rightarrow\\; x = 3",
+      "\\therefore\\; 2 < x \\le 3"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "f'(x) = \\dfrac{-4}{(x - 2)^2} < 0 \\text{, so } h'(x) > 0 \\text{ turns } f \\text{ the other way}",
+      "\\text{keep the asymptotes } x = 2 \\text{ and } y = -4:\\quad h(x) = \\dfrac{-4}{x - 2} - 4",
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The function $f(x) = \\dfrac{a}{x + p} + q$ is defined for all real $x$ except $x = 2$. The line $y = -x - 2$ is an axis of symmetry of $f$, and the graph of $f$ cuts the $y$-axis at $(0;\\ -6)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the value of $p$.",
+     "marks": 1,
+     "memo_steps": [
+      "x + p = 0 \\text{ at } x = 2 \\;\\Rightarrow\\; p = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $q$.",
+     "marks": 2,
+     "memo_steps": [
+      "q = -(2) - 2 = -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = (-2)\\left(-6 + 4\\right) = 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore\\; 2 < x \\le 3"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $f$ is transformed to the graph of $h$. The domain and range of $h$ are those of $f$, and $h'(x)$ is positive for every $x$ in its domain. Describe one transformation of $f$ that gives $h$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{any one of:}\\quad\\begin{array}{l}\\text{reflect } f \\text{ in the line } x = 2 \\\\ \\text{or } \\text{reflect } f \\text{ in the line } y = -4 \\\\ \\text{or } \\text{reflect } f \\text{ in the } y\\text{-axis, then translate it 4 units right} \\\\ \\text{or } \\text{reflect } f \\text{ in the } x\\text{-axis, then translate it 8 units down}\\end{array}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "ask": "ge",
+   "c_x": "3",
+   "excluded_x": 2,
+   "line": "falling",
+   "line_const": -2,
+   "p": -2,
+   "q": -4,
+   "solution_set": "Interval.Lopen(2, 3)",
+   "variant": "hff:4:-2:-4:falling",
+   "y_intercept": -6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "solution_set"
+   }
+  ]
+ }
+}

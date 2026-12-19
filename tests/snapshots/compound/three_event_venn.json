@@ -1,0 +1,4022 @@
+{
+ "0": {
+  "canonicals": [
+   "45",
+   "0",
+   "7",
+   "1",
+   "8",
+   "18",
+   "18"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 90 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{7}{90}$</li><li>8 people take part in B and C.</li><li>2 people take part in A and B but not C.</li><li>18 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{7}{90} \\times 90 = 7",
+      "n(A \\text{ and } B) = 2 + 7 = 9",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{9}{90} = \\dfrac{n(A)}{90} \\times \\dfrac{18}{90}",
+      "n(A) = 45"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 7",
+      "\\text{only B and C: } 8 - 7 = 1",
+      "\\text{only B: } 18 - 2 - 7 - 1 = 8",
+      "\\text{only A: } 45 - 2 - 7 - 0 = 36",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{90 - 54}{2} = 18"
+     ],
+     "memo_svg": "36550123d107742f",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 90 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{7}{90}$</li><li>8 people take part in B and C.</li><li>2 people take part in A and B but not C.</li><li>18 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 45"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{90 - 54}{2} = 18"
+     ],
+     "memo_svg": "36550123d107742f",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 36,
+   "ab_only": 2,
+   "abc": 7,
+   "ac_only": 0,
+   "b_only": 8,
+   "bc_only": 1,
+   "c_only": 18,
+   "n_a": 45,
+   "n_ab": 9,
+   "n_b": 18,
+   "n_bc": 8,
+   "n_total": 90,
+   "none": 18,
+   "p_abc": "7/90"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "31",
+   "0",
+   "3",
+   "9",
+   "10",
+   "6",
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 62 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{3}{62}$</li><li>12 people take part in B and C.</li><li>16 people take part in A and B but not C.</li><li>38 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{3}{62} \\times 62 = 3",
+      "n(A \\text{ and } B) = 16 + 3 = 19",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{19}{62} = \\dfrac{n(A)}{62} \\times \\dfrac{38}{62}",
+      "n(A) = 31"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 3",
+      "\\text{only B and C: } 12 - 3 = 9",
+      "\\text{only B: } 38 - 16 - 3 - 9 = 10",
+      "\\text{only A: } 31 - 16 - 3 - 0 = 12",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{62 - 50}{2} = 6"
+     ],
+     "memo_svg": "13e0289711c660ff",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 62 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{3}{62}$</li><li>12 people take part in B and C.</li><li>16 people take part in A and B but not C.</li><li>38 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 31"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{62 - 50}{2} = 6"
+     ],
+     "memo_svg": "13e0289711c660ff",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 12,
+   "ab_only": 16,
+   "abc": 3,
+   "ac_only": 0,
+   "b_only": 10,
+   "bc_only": 9,
+   "c_only": 6,
+   "n_a": 31,
+   "n_ab": 19,
+   "n_b": 38,
+   "n_bc": 12,
+   "n_total": 62,
+   "none": 6,
+   "p_abc": "3/62"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "36",
+   "0",
+   "14",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 40 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{7}{20}$</li><li>15 people take part in B and C.</li><li>4 people take part in A and B but not C.</li><li>20 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{7}{20} \\times 40 = 14",
+      "n(A \\text{ and } B) = 4 + 14 = 18",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{18}{40} = \\dfrac{n(A)}{40} \\times \\dfrac{20}{40}",
+      "n(A) = 36"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 14",
+      "\\text{only B and C: } 15 - 14 = 1",
+      "\\text{only B: } 20 - 4 - 14 - 1 = 1",
+      "\\text{only A: } 36 - 4 - 14 - 0 = 18",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{40 - 38}{2} = 1"
+     ],
+     "memo_svg": "3caf1369922cd4d5",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 40 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{7}{20}$</li><li>15 people take part in B and C.</li><li>4 people take part in A and B but not C.</li><li>20 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 36"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{40 - 38}{2} = 1"
+     ],
+     "memo_svg": "3caf1369922cd4d5",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 18,
+   "ab_only": 4,
+   "abc": 14,
+   "ac_only": 0,
+   "b_only": 1,
+   "bc_only": 1,
+   "c_only": 1,
+   "n_a": 36,
+   "n_ab": 18,
+   "n_b": 20,
+   "n_bc": 15,
+   "n_total": 40,
+   "none": 1,
+   "p_abc": "7/20"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "12",
+   "0",
+   "1",
+   "8",
+   "6",
+   "35",
+   "35"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 96 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{96}$</li><li>9 people take part in B and C.</li><li>1 person takes part in A and B but not C.</li><li>16 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{1}{96} \\times 96 = 1",
+      "n(A \\text{ and } B) = 1 + 1 = 2",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{2}{96} = \\dfrac{n(A)}{96} \\times \\dfrac{16}{96}",
+      "n(A) = 12"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 1",
+      "\\text{only B and C: } 9 - 1 = 8",
+      "\\text{only B: } 16 - 1 - 1 - 8 = 6",
+      "\\text{only A: } 12 - 1 - 1 - 0 = 10",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{96 - 26}{2} = 35"
+     ],
+     "memo_svg": "036f3ae768233355",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 96 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{96}$</li><li>9 people take part in B and C.</li><li>1 person takes part in A and B but not C.</li><li>16 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 12"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{96 - 26}{2} = 35"
+     ],
+     "memo_svg": "036f3ae768233355",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 10,
+   "ab_only": 1,
+   "abc": 1,
+   "ac_only": 0,
+   "b_only": 6,
+   "bc_only": 8,
+   "c_only": 35,
+   "n_a": 12,
+   "n_ab": 2,
+   "n_b": 16,
+   "n_bc": 9,
+   "n_total": 96,
+   "none": 35,
+   "p_abc": "1/96"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "14",
+   "0",
+   "5",
+   "68",
+   "10",
+   "3",
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 98 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{5}{98}$</li><li>73 people take part in B and C.</li><li>8 people take part in A and B but not C.</li><li>91 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{5}{98} \\times 98 = 5",
+      "n(A \\text{ and } B) = 8 + 5 = 13",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{13}{98} = \\dfrac{n(A)}{98} \\times \\dfrac{91}{98}",
+      "n(A) = 14"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 5",
+      "\\text{only B and C: } 73 - 5 = 68",
+      "\\text{only B: } 91 - 8 - 5 - 68 = 10",
+      "\\text{only A: } 14 - 8 - 5 - 0 = 1",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{98 - 92}{2} = 3"
+     ],
+     "memo_svg": "272adec991c69647",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 98 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{5}{98}$</li><li>73 people take part in B and C.</li><li>8 people take part in A and B but not C.</li><li>91 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 14"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{98 - 92}{2} = 3"
+     ],
+     "memo_svg": "272adec991c69647",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 1,
+   "ab_only": 8,
+   "abc": 5,
+   "ac_only": 0,
+   "b_only": 10,
+   "bc_only": 68,
+   "c_only": 3,
+   "n_a": 14,
+   "n_ab": 13,
+   "n_b": 91,
+   "n_bc": 73,
+   "n_total": 98,
+   "none": 3,
+   "p_abc": "5/98"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "56",
+   "0",
+   "19",
+   "11",
+   "4",
+   "3",
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 77 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{19}{77}$</li><li>30 people take part in B and C.</li><li>21 people take part in A and B but not C.</li><li>55 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{19}{77} \\times 77 = 19",
+      "n(A \\text{ and } B) = 21 + 19 = 40",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{40}{77} = \\dfrac{n(A)}{77} \\times \\dfrac{55}{77}",
+      "n(A) = 56"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 19",
+      "\\text{only B and C: } 30 - 19 = 11",
+      "\\text{only B: } 55 - 21 - 19 - 11 = 4",
+      "\\text{only A: } 56 - 21 - 19 - 0 = 16",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{77 - 71}{2} = 3"
+     ],
+     "memo_svg": "bde4a8dbf511553c",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 77 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{19}{77}$</li><li>30 people take part in B and C.</li><li>21 people take part in A and B but not C.</li><li>55 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 56"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{77 - 71}{2} = 3"
+     ],
+     "memo_svg": "bde4a8dbf511553c",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 16,
+   "ab_only": 21,
+   "abc": 19,
+   "ac_only": 0,
+   "b_only": 4,
+   "bc_only": 11,
+   "c_only": 3,
+   "n_a": 56,
+   "n_ab": 40,
+   "n_b": 55,
+   "n_bc": 30,
+   "n_total": 77,
+   "none": 3,
+   "p_abc": "19/77"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "44",
+   "0",
+   "20",
+   "5",
+   "1",
+   "3",
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 56 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{5}{14}$</li><li>25 people take part in B and C.</li><li>2 people take part in A and B but not C.</li><li>28 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{5}{14} \\times 56 = 20",
+      "n(A \\text{ and } B) = 2 + 20 = 22",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{22}{56} = \\dfrac{n(A)}{56} \\times \\dfrac{28}{56}",
+      "n(A) = 44"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 20",
+      "\\text{only B and C: } 25 - 20 = 5",
+      "\\text{only B: } 28 - 2 - 20 - 5 = 1",
+      "\\text{only A: } 44 - 2 - 20 - 0 = 22",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{56 - 50}{2} = 3"
+     ],
+     "memo_svg": "61169a0704a87718",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 56 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{5}{14}$</li><li>25 people take part in B and C.</li><li>2 people take part in A and B but not C.</li><li>28 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 44"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{56 - 50}{2} = 3"
+     ],
+     "memo_svg": "61169a0704a87718",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 22,
+   "ab_only": 2,
+   "abc": 20,
+   "ac_only": 0,
+   "b_only": 1,
+   "bc_only": 5,
+   "c_only": 3,
+   "n_a": 44,
+   "n_ab": 22,
+   "n_b": 28,
+   "n_bc": 25,
+   "n_total": 56,
+   "none": 3,
+   "p_abc": "5/14"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "20",
+   "0",
+   "1",
+   "17",
+   "9",
+   "13",
+   "13"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 72 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{72}$</li><li>18 people take part in B and C.</li><li>9 people take part in A and B but not C.</li><li>36 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{1}{72} \\times 72 = 1",
+      "n(A \\text{ and } B) = 9 + 1 = 10",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{10}{72} = \\dfrac{n(A)}{72} \\times \\dfrac{36}{72}",
+      "n(A) = 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 1",
+      "\\text{only B and C: } 18 - 1 = 17",
+      "\\text{only B: } 36 - 9 - 1 - 17 = 9",
+      "\\text{only A: } 20 - 9 - 1 - 0 = 10",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{72 - 46}{2} = 13"
+     ],
+     "memo_svg": "e0d3f69bef1b9817",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 72 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{72}$</li><li>18 people take part in B and C.</li><li>9 people take part in A and B but not C.</li><li>36 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{72 - 46}{2} = 13"
+     ],
+     "memo_svg": "e0d3f69bef1b9817",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 10,
+   "ab_only": 9,
+   "abc": 1,
+   "ac_only": 0,
+   "b_only": 9,
+   "bc_only": 17,
+   "c_only": 13,
+   "n_a": 20,
+   "n_ab": 10,
+   "n_b": 36,
+   "n_bc": 18,
+   "n_total": 72,
+   "none": 13,
+   "p_abc": "1/72"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "32",
+   "0",
+   "4",
+   "8",
+   "6",
+   "21",
+   "21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 88 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{22}$</li><li>12 people take part in B and C.</li><li>4 people take part in A and B but not C.</li><li>22 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{1}{22} \\times 88 = 4",
+      "n(A \\text{ and } B) = 4 + 4 = 8",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{8}{88} = \\dfrac{n(A)}{88} \\times \\dfrac{22}{88}",
+      "n(A) = 32"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 4",
+      "\\text{only B and C: } 12 - 4 = 8",
+      "\\text{only B: } 22 - 4 - 4 - 8 = 6",
+      "\\text{only A: } 32 - 4 - 4 - 0 = 24",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{88 - 46}{2} = 21"
+     ],
+     "memo_svg": "09a7694e866ee6b0",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 88 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{22}$</li><li>12 people take part in B and C.</li><li>4 people take part in A and B but not C.</li><li>22 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 32"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{88 - 46}{2} = 21"
+     ],
+     "memo_svg": "09a7694e866ee6b0",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 24,
+   "ab_only": 4,
+   "abc": 4,
+   "ac_only": 0,
+   "b_only": 6,
+   "bc_only": 8,
+   "c_only": 21,
+   "n_a": 32,
+   "n_ab": 8,
+   "n_b": 22,
+   "n_bc": 12,
+   "n_total": 88,
+   "none": 21,
+   "p_abc": "1/22"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "60",
+   "0",
+   "27",
+   "10",
+   "16",
+   "7",
+   "7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 100 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{27}{100}$</li><li>37 people take part in B and C.</li><li>12 people take part in A and B but not C.</li><li>65 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{27}{100} \\times 100 = 27",
+      "n(A \\text{ and } B) = 12 + 27 = 39",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{39}{100} = \\dfrac{n(A)}{100} \\times \\dfrac{65}{100}",
+      "n(A) = 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 27",
+      "\\text{only B and C: } 37 - 27 = 10",
+      "\\text{only B: } 65 - 12 - 27 - 10 = 16",
+      "\\text{only A: } 60 - 12 - 27 - 0 = 21",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{100 - 86}{2} = 7"
+     ],
+     "memo_svg": "07fbb5db4a6f0f34",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 100 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{27}{100}$</li><li>37 people take part in B and C.</li><li>12 people take part in A and B but not C.</li><li>65 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{100 - 86}{2} = 7"
+     ],
+     "memo_svg": "07fbb5db4a6f0f34",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 21,
+   "ab_only": 12,
+   "abc": 27,
+   "ac_only": 0,
+   "b_only": 16,
+   "bc_only": 10,
+   "c_only": 7,
+   "n_a": 60,
+   "n_ab": 39,
+   "n_b": 65,
+   "n_bc": 37,
+   "n_total": 100,
+   "none": 7,
+   "p_abc": "27/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "51",
+   "0",
+   "2",
+   "4",
+   "1",
+   "6",
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 68 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{34}$</li><li>6 people take part in B and C.</li><li>13 people take part in A and B but not C.</li><li>20 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{1}{34} \\times 68 = 2",
+      "n(A \\text{ and } B) = 13 + 2 = 15",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{15}{68} = \\dfrac{n(A)}{68} \\times \\dfrac{20}{68}",
+      "n(A) = 51"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 2",
+      "\\text{only B and C: } 6 - 2 = 4",
+      "\\text{only B: } 20 - 13 - 2 - 4 = 1",
+      "\\text{only A: } 51 - 13 - 2 - 0 = 36",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{68 - 56}{2} = 6"
+     ],
+     "memo_svg": "999fac4882767496",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 68 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{34}$</li><li>6 people take part in B and C.</li><li>13 people take part in A and B but not C.</li><li>20 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 51"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{68 - 56}{2} = 6"
+     ],
+     "memo_svg": "999fac4882767496",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 36,
+   "ab_only": 13,
+   "abc": 2,
+   "ac_only": 0,
+   "b_only": 1,
+   "bc_only": 4,
+   "c_only": 6,
+   "n_a": 51,
+   "n_ab": 15,
+   "n_b": 20,
+   "n_bc": 6,
+   "n_total": 68,
+   "none": 6,
+   "p_abc": "1/34"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "28",
+   "0",
+   "17",
+   "2",
+   "10",
+   "2",
+   "2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 44 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{17}{44}$</li><li>19 people take part in B and C.</li><li>4 people take part in A and B but not C.</li><li>33 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{17}{44} \\times 44 = 17",
+      "n(A \\text{ and } B) = 4 + 17 = 21",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{21}{44} = \\dfrac{n(A)}{44} \\times \\dfrac{33}{44}",
+      "n(A) = 28"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 17",
+      "\\text{only B and C: } 19 - 17 = 2",
+      "\\text{only B: } 33 - 4 - 17 - 2 = 10",
+      "\\text{only A: } 28 - 4 - 17 - 0 = 7",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{44 - 40}{2} = 2"
+     ],
+     "memo_svg": "32dc384f7dd80385",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 44 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{17}{44}$</li><li>19 people take part in B and C.</li><li>4 people take part in A and B but not C.</li><li>33 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 28"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{44 - 40}{2} = 2"
+     ],
+     "memo_svg": "32dc384f7dd80385",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 7,
+   "ab_only": 4,
+   "abc": 17,
+   "ac_only": 0,
+   "b_only": 10,
+   "bc_only": 2,
+   "c_only": 2,
+   "n_a": 28,
+   "n_ab": 21,
+   "n_b": 33,
+   "n_bc": 19,
+   "n_total": 44,
+   "none": 2,
+   "p_abc": "17/44"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "15",
+   "0",
+   "1",
+   "2",
+   "9",
+   "11",
+   "11"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 48 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{48}$</li><li>3 people take part in B and C.</li><li>4 people take part in A and B but not C.</li><li>16 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{1}{48} \\times 48 = 1",
+      "n(A \\text{ and } B) = 4 + 1 = 5",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{5}{48} = \\dfrac{n(A)}{48} \\times \\dfrac{16}{48}",
+      "n(A) = 15"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 1",
+      "\\text{only B and C: } 3 - 1 = 2",
+      "\\text{only B: } 16 - 4 - 1 - 2 = 9",
+      "\\text{only A: } 15 - 4 - 1 - 0 = 10",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{48 - 26}{2} = 11"
+     ],
+     "memo_svg": "0df4a3e682fd2eb6",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 48 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{48}$</li><li>3 people take part in B and C.</li><li>4 people take part in A and B but not C.</li><li>16 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 15"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{48 - 26}{2} = 11"
+     ],
+     "memo_svg": "0df4a3e682fd2eb6",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 10,
+   "ab_only": 4,
+   "abc": 1,
+   "ac_only": 0,
+   "b_only": 9,
+   "bc_only": 2,
+   "c_only": 11,
+   "n_a": 15,
+   "n_ab": 5,
+   "n_b": 16,
+   "n_bc": 3,
+   "n_total": 48,
+   "none": 11,
+   "p_abc": "1/48"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "32",
+   "0",
+   "5",
+   "11",
+   "1",
+   "10",
+   "10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 64 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{5}{64}$</li><li>16 people take part in B and C.</li><li>7 people take part in A and B but not C.</li><li>24 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{5}{64} \\times 64 = 5",
+      "n(A \\text{ and } B) = 7 + 5 = 12",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{12}{64} = \\dfrac{n(A)}{64} \\times \\dfrac{24}{64}",
+      "n(A) = 32"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 5",
+      "\\text{only B and C: } 16 - 5 = 11",
+      "\\text{only B: } 24 - 7 - 5 - 11 = 1",
+      "\\text{only A: } 32 - 7 - 5 - 0 = 20",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{64 - 44}{2} = 10"
+     ],
+     "memo_svg": "c0e1f71f3e30db76",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 64 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{5}{64}$</li><li>16 people take part in B and C.</li><li>7 people take part in A and B but not C.</li><li>24 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 32"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{64 - 44}{2} = 10"
+     ],
+     "memo_svg": "c0e1f71f3e30db76",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 20,
+   "ab_only": 7,
+   "abc": 5,
+   "ac_only": 0,
+   "b_only": 1,
+   "bc_only": 11,
+   "c_only": 10,
+   "n_a": 32,
+   "n_ab": 12,
+   "n_b": 24,
+   "n_bc": 16,
+   "n_total": 64,
+   "none": 10,
+   "p_abc": "5/64"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "18",
+   "0",
+   "7",
+   "27",
+   "13",
+   "4",
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 66 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{7}{66}$</li><li>34 people take part in B and C.</li><li>8 people take part in A and B but not C.</li><li>55 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{7}{66} \\times 66 = 7",
+      "n(A \\text{ and } B) = 8 + 7 = 15",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{15}{66} = \\dfrac{n(A)}{66} \\times \\dfrac{55}{66}",
+      "n(A) = 18"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 7",
+      "\\text{only B and C: } 34 - 7 = 27",
+      "\\text{only B: } 55 - 8 - 7 - 27 = 13",
+      "\\text{only A: } 18 - 8 - 7 - 0 = 3",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{66 - 58}{2} = 4"
+     ],
+     "memo_svg": "8cc96ac3f259bb81",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 66 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{7}{66}$</li><li>34 people take part in B and C.</li><li>8 people take part in A and B but not C.</li><li>55 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 18"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{66 - 58}{2} = 4"
+     ],
+     "memo_svg": "8cc96ac3f259bb81",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 3,
+   "ab_only": 8,
+   "abc": 7,
+   "ac_only": 0,
+   "b_only": 13,
+   "bc_only": 27,
+   "c_only": 4,
+   "n_a": 18,
+   "n_ab": 15,
+   "n_b": 55,
+   "n_bc": 34,
+   "n_total": 66,
+   "none": 4,
+   "p_abc": "7/66"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "21",
+   "0",
+   "4",
+   "1",
+   "27",
+   "7",
+   "7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 63 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{4}{63}$</li><li>5 people take part in B and C.</li><li>10 people take part in A and B but not C.</li><li>42 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{4}{63} \\times 63 = 4",
+      "n(A \\text{ and } B) = 10 + 4 = 14",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{14}{63} = \\dfrac{n(A)}{63} \\times \\dfrac{42}{63}",
+      "n(A) = 21"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 4",
+      "\\text{only B and C: } 5 - 4 = 1",
+      "\\text{only B: } 42 - 10 - 4 - 1 = 27",
+      "\\text{only A: } 21 - 10 - 4 - 0 = 7",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{63 - 49}{2} = 7"
+     ],
+     "memo_svg": "6ff4122c12550154",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 63 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{4}{63}$</li><li>5 people take part in B and C.</li><li>10 people take part in A and B but not C.</li><li>42 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 21"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{63 - 49}{2} = 7"
+     ],
+     "memo_svg": "6ff4122c12550154",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 7,
+   "ab_only": 10,
+   "abc": 4,
+   "ac_only": 0,
+   "b_only": 27,
+   "bc_only": 1,
+   "c_only": 7,
+   "n_a": 21,
+   "n_ab": 14,
+   "n_b": 42,
+   "n_bc": 5,
+   "n_total": 63,
+   "none": 7,
+   "p_abc": "4/63"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "64",
+   "0",
+   "29",
+   "7",
+   "1",
+   "4",
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 80 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{29}{80}$</li><li>36 people take part in B and C.</li><li>3 people take part in A and B but not C.</li><li>40 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{29}{80} \\times 80 = 29",
+      "n(A \\text{ and } B) = 3 + 29 = 32",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{32}{80} = \\dfrac{n(A)}{80} \\times \\dfrac{40}{80}",
+      "n(A) = 64"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 29",
+      "\\text{only B and C: } 36 - 29 = 7",
+      "\\text{only B: } 40 - 3 - 29 - 7 = 1",
+      "\\text{only A: } 64 - 3 - 29 - 0 = 32",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{80 - 72}{2} = 4"
+     ],
+     "memo_svg": "35b16e67875b9351",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 80 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{29}{80}$</li><li>36 people take part in B and C.</li><li>3 people take part in A and B but not C.</li><li>40 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 64"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{80 - 72}{2} = 4"
+     ],
+     "memo_svg": "35b16e67875b9351",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 32,
+   "ab_only": 3,
+   "abc": 29,
+   "ac_only": 0,
+   "b_only": 1,
+   "bc_only": 7,
+   "c_only": 4,
+   "n_a": 64,
+   "n_ab": 32,
+   "n_b": 40,
+   "n_bc": 36,
+   "n_total": 80,
+   "none": 4,
+   "p_abc": "29/80"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "36",
+   "0",
+   "14",
+   "19",
+   "5",
+   "15",
+   "15"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 90 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{7}{45}$</li><li>33 people take part in B and C.</li><li>2 people take part in A and B but not C.</li><li>40 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{7}{45} \\times 90 = 14",
+      "n(A \\text{ and } B) = 2 + 14 = 16",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{16}{90} = \\dfrac{n(A)}{90} \\times \\dfrac{40}{90}",
+      "n(A) = 36"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 14",
+      "\\text{only B and C: } 33 - 14 = 19",
+      "\\text{only B: } 40 - 2 - 14 - 19 = 5",
+      "\\text{only A: } 36 - 2 - 14 - 0 = 20",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{90 - 60}{2} = 15"
+     ],
+     "memo_svg": "a711a0a15eedb034",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 90 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{7}{45}$</li><li>33 people take part in B and C.</li><li>2 people take part in A and B but not C.</li><li>40 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 36"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{90 - 60}{2} = 15"
+     ],
+     "memo_svg": "a711a0a15eedb034",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 20,
+   "ab_only": 2,
+   "abc": 14,
+   "ac_only": 0,
+   "b_only": 5,
+   "bc_only": 19,
+   "c_only": 15,
+   "n_a": 36,
+   "n_ab": 16,
+   "n_b": 40,
+   "n_bc": 33,
+   "n_total": 90,
+   "none": 15,
+   "p_abc": "7/45"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "20",
+   "0",
+   "1",
+   "14",
+   "28",
+   "14",
+   "14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 90 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{90}$</li><li>15 people take part in B and C.</li><li>11 people take part in A and B but not C.</li><li>54 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{1}{90} \\times 90 = 1",
+      "n(A \\text{ and } B) = 11 + 1 = 12",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{12}{90} = \\dfrac{n(A)}{90} \\times \\dfrac{54}{90}",
+      "n(A) = 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 1",
+      "\\text{only B and C: } 15 - 1 = 14",
+      "\\text{only B: } 54 - 11 - 1 - 14 = 28",
+      "\\text{only A: } 20 - 11 - 1 - 0 = 8",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{90 - 62}{2} = 14"
+     ],
+     "memo_svg": "6dbff0849887b665",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 90 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{90}$</li><li>15 people take part in B and C.</li><li>11 people take part in A and B but not C.</li><li>54 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{90 - 62}{2} = 14"
+     ],
+     "memo_svg": "6dbff0849887b665",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 8,
+   "ab_only": 11,
+   "abc": 1,
+   "ac_only": 0,
+   "b_only": 28,
+   "bc_only": 14,
+   "c_only": 14,
+   "n_a": 20,
+   "n_ab": 12,
+   "n_b": 54,
+   "n_bc": 15,
+   "n_total": 90,
+   "none": 14,
+   "p_abc": "1/90"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "50",
+   "0",
+   "14",
+   "7",
+   "7",
+   "3",
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 70 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{5}$</li><li>21 people take part in B and C.</li><li>21 people take part in A and B but not C.</li><li>49 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{1}{5} \\times 70 = 14",
+      "n(A \\text{ and } B) = 21 + 14 = 35",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{35}{70} = \\dfrac{n(A)}{70} \\times \\dfrac{49}{70}",
+      "n(A) = 50"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 14",
+      "\\text{only B and C: } 21 - 14 = 7",
+      "\\text{only B: } 49 - 21 - 14 - 7 = 7",
+      "\\text{only A: } 50 - 21 - 14 - 0 = 15",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{70 - 64}{2} = 3"
+     ],
+     "memo_svg": "a16e80292a879006",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 70 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{1}{5}$</li><li>21 people take part in B and C.</li><li>21 people take part in A and B but not C.</li><li>49 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 50"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{70 - 64}{2} = 3"
+     ],
+     "memo_svg": "a16e80292a879006",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 15,
+   "ab_only": 21,
+   "abc": 14,
+   "ac_only": 0,
+   "b_only": 7,
+   "bc_only": 7,
+   "c_only": 3,
+   "n_a": 50,
+   "n_ab": 35,
+   "n_b": 49,
+   "n_bc": 21,
+   "n_total": 70,
+   "none": 3,
+   "p_abc": "1/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "49",
+   "0",
+   "23",
+   "9",
+   "16",
+   "12",
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 98 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{23}{98}$</li><li>32 people take part in B and C.</li><li>2 people take part in A and B but not C.</li><li>50 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{23}{98} \\times 98 = 23",
+      "n(A \\text{ and } B) = 2 + 23 = 25",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{25}{98} = \\dfrac{n(A)}{98} \\times \\dfrac{50}{98}",
+      "n(A) = 49"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 23",
+      "\\text{only B and C: } 32 - 23 = 9",
+      "\\text{only B: } 50 - 2 - 23 - 9 = 16",
+      "\\text{only A: } 49 - 2 - 23 - 0 = 24",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{98 - 74}{2} = 12"
+     ],
+     "memo_svg": "940ac7bb3a5009db",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 98 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{23}{98}$</li><li>32 people take part in B and C.</li><li>2 people take part in A and B but not C.</li><li>50 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 49"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{98 - 74}{2} = 12"
+     ],
+     "memo_svg": "940ac7bb3a5009db",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 24,
+   "ab_only": 2,
+   "abc": 23,
+   "ac_only": 0,
+   "b_only": 16,
+   "bc_only": 9,
+   "c_only": 12,
+   "n_a": 49,
+   "n_ab": 25,
+   "n_b": 50,
+   "n_bc": 32,
+   "n_total": 98,
+   "none": 12,
+   "p_abc": "23/98"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "39",
+   "0",
+   "24",
+   "3",
+   "9",
+   "3",
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 57 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{8}{19}$</li><li>27 people take part in B and C.</li><li>2 people take part in A and B but not C.</li><li>38 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{8}{19} \\times 57 = 24",
+      "n(A \\text{ and } B) = 2 + 24 = 26",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{26}{57} = \\dfrac{n(A)}{57} \\times \\dfrac{38}{57}",
+      "n(A) = 39"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 24",
+      "\\text{only B and C: } 27 - 24 = 3",
+      "\\text{only B: } 38 - 2 - 24 - 3 = 9",
+      "\\text{only A: } 39 - 2 - 24 - 0 = 13",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{57 - 51}{2} = 3"
+     ],
+     "memo_svg": "05607b06cb2c9940",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 57 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{8}{19}$</li><li>27 people take part in B and C.</li><li>2 people take part in A and B but not C.</li><li>38 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 39"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{57 - 51}{2} = 3"
+     ],
+     "memo_svg": "05607b06cb2c9940",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 13,
+   "ab_only": 2,
+   "abc": 24,
+   "ac_only": 0,
+   "b_only": 9,
+   "bc_only": 3,
+   "c_only": 3,
+   "n_a": 39,
+   "n_ab": 26,
+   "n_b": 38,
+   "n_bc": 27,
+   "n_total": 57,
+   "none": 3,
+   "p_abc": "8/19"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "33",
+   "0",
+   "12",
+   "10",
+   "2",
+   "3",
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 51 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{4}{17}$</li><li>22 people take part in B and C.</li><li>10 people take part in A and B but not C.</li><li>34 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{4}{17} \\times 51 = 12",
+      "n(A \\text{ and } B) = 10 + 12 = 22",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{22}{51} = \\dfrac{n(A)}{51} \\times \\dfrac{34}{51}",
+      "n(A) = 33"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 12",
+      "\\text{only B and C: } 22 - 12 = 10",
+      "\\text{only B: } 34 - 10 - 12 - 10 = 2",
+      "\\text{only A: } 33 - 10 - 12 - 0 = 11",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{51 - 45}{2} = 3"
+     ],
+     "memo_svg": "eac2456025a94c73",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 51 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{4}{17}$</li><li>22 people take part in B and C.</li><li>10 people take part in A and B but not C.</li><li>34 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 33"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{51 - 45}{2} = 3"
+     ],
+     "memo_svg": "eac2456025a94c73",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 11,
+   "ab_only": 10,
+   "abc": 12,
+   "ac_only": 0,
+   "b_only": 2,
+   "bc_only": 10,
+   "c_only": 3,
+   "n_a": 33,
+   "n_ab": 22,
+   "n_b": 34,
+   "n_bc": 22,
+   "n_total": 51,
+   "none": 3,
+   "p_abc": "4/17"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "50",
+   "0",
+   "19",
+   "9",
+   "6",
+   "5",
+   "5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 75 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{19}{75}$</li><li>28 people take part in B and C.</li><li>11 people take part in A and B but not C.</li><li>45 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{19}{75} \\times 75 = 19",
+      "n(A \\text{ and } B) = 11 + 19 = 30",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{30}{75} = \\dfrac{n(A)}{75} \\times \\dfrac{45}{75}",
+      "n(A) = 50"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 19",
+      "\\text{only B and C: } 28 - 19 = 9",
+      "\\text{only B: } 45 - 11 - 19 - 9 = 6",
+      "\\text{only A: } 50 - 11 - 19 - 0 = 20",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{75 - 65}{2} = 5"
+     ],
+     "memo_svg": "c6b1ba30c7407970",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 75 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{19}{75}$</li><li>28 people take part in B and C.</li><li>11 people take part in A and B but not C.</li><li>45 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 50"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{75 - 65}{2} = 5"
+     ],
+     "memo_svg": "c6b1ba30c7407970",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 20,
+   "ab_only": 11,
+   "abc": 19,
+   "ac_only": 0,
+   "b_only": 6,
+   "bc_only": 9,
+   "c_only": 5,
+   "n_a": 50,
+   "n_ab": 30,
+   "n_b": 45,
+   "n_bc": 28,
+   "n_total": 75,
+   "none": 5,
+   "p_abc": "19/75"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "45",
+   "0",
+   "10",
+   "2",
+   "10",
+   "9",
+   "9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 75 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{2}{15}$</li><li>12 people take part in B and C.</li><li>8 people take part in A and B but not C.</li><li>30 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{2}{15} \\times 75 = 10",
+      "n(A \\text{ and } B) = 8 + 10 = 18",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{18}{75} = \\dfrac{n(A)}{75} \\times \\dfrac{30}{75}",
+      "n(A) = 45"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 10",
+      "\\text{only B and C: } 12 - 10 = 2",
+      "\\text{only B: } 30 - 8 - 10 - 2 = 10",
+      "\\text{only A: } 45 - 8 - 10 - 0 = 27",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{75 - 57}{2} = 9"
+     ],
+     "memo_svg": "a79d34b2214954f6",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 75 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{2}{15}$</li><li>12 people take part in B and C.</li><li>8 people take part in A and B but not C.</li><li>30 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 45"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{75 - 57}{2} = 9"
+     ],
+     "memo_svg": "a79d34b2214954f6",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 27,
+   "ab_only": 8,
+   "abc": 10,
+   "ac_only": 0,
+   "b_only": 10,
+   "bc_only": 2,
+   "c_only": 9,
+   "n_a": 45,
+   "n_ab": 18,
+   "n_b": 30,
+   "n_bc": 12,
+   "n_total": 75,
+   "none": 9,
+   "p_abc": "2/15"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "35",
+   "0",
+   "12",
+   "23",
+   "1",
+   "9",
+   "9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 77 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{12}{77}$</li><li>35 people take part in B and C.</li><li>8 people take part in A and B but not C.</li><li>44 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{12}{77} \\times 77 = 12",
+      "n(A \\text{ and } B) = 8 + 12 = 20",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{20}{77} = \\dfrac{n(A)}{77} \\times \\dfrac{44}{77}",
+      "n(A) = 35"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 12",
+      "\\text{only B and C: } 35 - 12 = 23",
+      "\\text{only B: } 44 - 8 - 12 - 23 = 1",
+      "\\text{only A: } 35 - 8 - 12 - 0 = 15",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{77 - 59}{2} = 9"
+     ],
+     "memo_svg": "2e5c43b1264255bb",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 77 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{12}{77}$</li><li>35 people take part in B and C.</li><li>8 people take part in A and B but not C.</li><li>44 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 35"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{77 - 59}{2} = 9"
+     ],
+     "memo_svg": "2e5c43b1264255bb",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 15,
+   "ab_only": 8,
+   "abc": 12,
+   "ac_only": 0,
+   "b_only": 1,
+   "bc_only": 23,
+   "c_only": 9,
+   "n_a": 35,
+   "n_ab": 20,
+   "n_b": 44,
+   "n_bc": 35,
+   "n_total": 77,
+   "none": 9,
+   "p_abc": "12/77"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "26",
+   "0",
+   "8",
+   "13",
+   "3",
+   "5",
+   "5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 52 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{2}{13}$</li><li>21 people take part in B and C.</li><li>8 people take part in A and B but not C.</li><li>32 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{2}{13} \\times 52 = 8",
+      "n(A \\text{ and } B) = 8 + 8 = 16",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{16}{52} = \\dfrac{n(A)}{52} \\times \\dfrac{32}{52}",
+      "n(A) = 26"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 8",
+      "\\text{only B and C: } 21 - 8 = 13",
+      "\\text{only B: } 32 - 8 - 8 - 13 = 3",
+      "\\text{only A: } 26 - 8 - 8 - 0 = 10",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{52 - 42}{2} = 5"
+     ],
+     "memo_svg": "491adc2f0f8415d6",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 52 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{2}{13}$</li><li>21 people take part in B and C.</li><li>8 people take part in A and B but not C.</li><li>32 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 26"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{52 - 42}{2} = 5"
+     ],
+     "memo_svg": "491adc2f0f8415d6",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 10,
+   "ab_only": 8,
+   "abc": 8,
+   "ac_only": 0,
+   "b_only": 3,
+   "bc_only": 13,
+   "c_only": 5,
+   "n_a": 26,
+   "n_ab": 16,
+   "n_b": 32,
+   "n_bc": 21,
+   "n_total": 52,
+   "none": 5,
+   "p_abc": "2/13"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "54",
+   "0",
+   "5",
+   "7",
+   "3",
+   "10",
+   "10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 84 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{5}{84}$</li><li>12 people take part in B and C.</li><li>13 people take part in A and B but not C.</li><li>28 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{5}{84} \\times 84 = 5",
+      "n(A \\text{ and } B) = 13 + 5 = 18",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{18}{84} = \\dfrac{n(A)}{84} \\times \\dfrac{28}{84}",
+      "n(A) = 54"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 5",
+      "\\text{only B and C: } 12 - 5 = 7",
+      "\\text{only B: } 28 - 13 - 5 - 7 = 3",
+      "\\text{only A: } 54 - 13 - 5 - 0 = 36",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{84 - 64}{2} = 10"
+     ],
+     "memo_svg": "3b9aeeb7683e8b10",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 84 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{5}{84}$</li><li>12 people take part in B and C.</li><li>13 people take part in A and B but not C.</li><li>28 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 54"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{84 - 64}{2} = 10"
+     ],
+     "memo_svg": "3b9aeeb7683e8b10",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 36,
+   "ab_only": 13,
+   "abc": 5,
+   "ac_only": 0,
+   "b_only": 3,
+   "bc_only": 7,
+   "c_only": 10,
+   "n_a": 54,
+   "n_ab": 18,
+   "n_b": 28,
+   "n_bc": 12,
+   "n_total": 84,
+   "none": 10,
+   "p_abc": "5/84"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "5",
+   "0",
+   "2",
+   "25",
+   "17",
+   "14",
+   "14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 75 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{2}{75}$</li><li>27 people take part in B and C.</li><li>1 person takes part in A and B but not C.</li><li>45 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{2}{75} \\times 75 = 2",
+      "n(A \\text{ and } B) = 1 + 2 = 3",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{3}{75} = \\dfrac{n(A)}{75} \\times \\dfrac{45}{75}",
+      "n(A) = 5"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 2",
+      "\\text{only B and C: } 27 - 2 = 25",
+      "\\text{only B: } 45 - 1 - 2 - 25 = 17",
+      "\\text{only A: } 5 - 1 - 2 - 0 = 2",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{75 - 47}{2} = 14"
+     ],
+     "memo_svg": "ecae6d25fdc3fead",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 75 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{2}{75}$</li><li>27 people take part in B and C.</li><li>1 person takes part in A and B but not C.</li><li>45 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 5"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{75 - 47}{2} = 14"
+     ],
+     "memo_svg": "ecae6d25fdc3fead",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 2,
+   "ab_only": 1,
+   "abc": 2,
+   "ac_only": 0,
+   "b_only": 17,
+   "bc_only": 25,
+   "c_only": 14,
+   "n_a": 5,
+   "n_ab": 3,
+   "n_b": 45,
+   "n_bc": 27,
+   "n_total": 75,
+   "none": 14,
+   "p_abc": "2/75"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "48",
+   "0",
+   "20",
+   "12",
+   "12",
+   "12",
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 96 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{5}{24}$</li><li>32 people take part in B and C.</li><li>4 people take part in A and B but not C.</li><li>48 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A \\text{ and } B \\text{ and } C) = \\dfrac{5}{24} \\times 96 = 20",
+      "n(A \\text{ and } B) = 4 + 20 = 24",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\dfrac{24}{96} = \\dfrac{n(A)}{96} \\times \\dfrac{48}{96}",
+      "n(A) = 48"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only A and C: } 0",
+      "\\text{A, B and C: } 20",
+      "\\text{only B and C: } 32 - 20 = 12",
+      "\\text{only B: } 48 - 4 - 20 - 12 = 12",
+      "\\text{only A: } 48 - 4 - 20 - 0 = 24",
+      "P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{none}) \\Rightarrow \\text{only C} = \\text{none}",
+      "\\text{only C} = \\text{none} = \\dfrac{96 - 72}{2} = 12"
+     ],
+     "memo_svg": "38387c6b20692b70",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "75eed047c79affb3",
+   "instruction": "A survey asked 96 people which of three activities, A, B and C, they take part in. It found:<ul class=\"clues\"><li>At least one person takes part in none of the three.</li><li>$P(A \\text{ and } B \\text{ and } C) = \\frac{5}{24}$</li><li>32 people take part in B and C.</li><li>4 people take part in A and B but not C.</li><li>48 people take part in B.</li><li>Nobody takes part in A and C but not B.</li><li>Taking part in A is independent of taking part in B.</li><li>$P(\\text{not } (A \\text{ or } B)) = 2\\,P(\\text{not } (A \\text{ or } B \\text{ or } C))$</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many people take part in A.",
+     "marks": 3,
+     "memo_steps": [
+      "n(A) = 48"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 6,
+     "display_math": "",
+     "instruction": "Complete the Venn diagram with the number of people in each region.",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{only C} = \\text{none} = \\dfrac{96 - 72}{2} = 12"
+     ],
+     "memo_svg": "38387c6b20692b70",
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 24,
+   "ab_only": 4,
+   "abc": 20,
+   "ac_only": 0,
+   "b_only": 12,
+   "bc_only": 12,
+   "c_only": 12,
+   "n_a": 48,
+   "n_ab": 24,
+   "n_b": 48,
+   "n_bc": 32,
+   "n_total": 96,
+   "none": 12,
+   "p_abc": "5/24"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_a"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "ac_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "bc_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "b_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "c_only"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "none"
+   }
+  ]
+ }
+}

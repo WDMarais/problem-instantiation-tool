@@ -1,0 +1,2559 @@
+{
+ "0": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 6^\\circ - \\cos x\\sin 6^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin x\\cos 6^\\circ - \\cos x\\sin 6^\\circ = \\sin(x - 6^\\circ)",
+      "\\sin(x - 6^\\circ) = \\sin(2x)",
+      "x - 6^\\circ = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad x - 6^\\circ = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-x - 6^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -6^\\circ + k \\cdot 360^\\circ",
+      "3x - 186^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 62^\\circ + k \\cdot 120^\\circ",
+      "x = -6^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 62^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 6^\\circ - \\cos x\\sin 6^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = -6^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 62^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "a_first": false,
+   "base1": "-6",
+   "base2": "62",
+   "case1": "-x - 6",
+   "case2": "3*x - 186",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "sin",
+   "u": "x - 6",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "1": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 27^\\circ\\cos x - \\cos 27^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 27^\\circ\\cos x - \\cos 27^\\circ\\sin x = \\sin(27^\\circ - x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(27^\\circ - x) = \\sin(90^\\circ - 2x)",
+      "27^\\circ - x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 27^\\circ - x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "x - 63^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 63^\\circ + k \\cdot 360^\\circ",
+      "-3x - 63^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -21^\\circ + k \\cdot 120^\\circ",
+      "x = 63^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -21^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 27^\\circ\\cos x - \\cos 27^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 63^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -21^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 27,
+   "a_first": true,
+   "base1": "63",
+   "base2": "-21",
+   "case1": "x - 63",
+   "case2": "-3*x - 63",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "cos",
+   "u": "27 - x",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "10": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A + B) = \\cos\\left(90^\\circ - (A + B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - B\\right)",
+      "= \\cos(90^\\circ - A)\\cos B + \\sin(90^\\circ - A)\\sin B",
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 42^\\circ\\cos x + \\cos 42^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 42^\\circ\\cos x + \\cos 42^\\circ\\sin x = \\sin(42^\\circ + x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(42^\\circ + x) = \\sin(90^\\circ - 2x)",
+      "42^\\circ + x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 42^\\circ + x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "3x - 48^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 16^\\circ + k \\cdot 120^\\circ",
+      "-x - 48^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -48^\\circ + k \\cdot 360^\\circ",
+      "x = 16^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -48^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 42^\\circ\\cos x + \\cos 42^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 16^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -48^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 42,
+   "a_first": true,
+   "base1": "16",
+   "base2": "-48",
+   "case1": "3*x - 48",
+   "case2": "-x - 48",
+   "op": 1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "cos",
+   "u": "x + 42",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "11": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 45^\\circ - \\cos x\\sin 45^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin x\\cos 45^\\circ - \\cos x\\sin 45^\\circ = \\sin(x - 45^\\circ)",
+      "\\sin(x - 45^\\circ) = \\sin(2x)",
+      "x - 45^\\circ = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad x - 45^\\circ = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-x - 45^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -45^\\circ + k \\cdot 360^\\circ",
+      "3x - 225^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 75^\\circ + k \\cdot 120^\\circ",
+      "x = -45^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 75^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 45^\\circ - \\cos x\\sin 45^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = -45^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 75^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 45,
+   "a_first": false,
+   "base1": "-45",
+   "base2": "75",
+   "case1": "-x - 45",
+   "case2": "3*x - 225",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "sin",
+   "u": "x - 45",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "12": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 66^\\circ - \\cos x\\sin 66^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin x\\cos 66^\\circ - \\cos x\\sin 66^\\circ = \\sin(x - 66^\\circ)",
+      "\\sin(x - 66^\\circ) = \\sin(2x)",
+      "x - 66^\\circ = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad x - 66^\\circ = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-x - 66^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -66^\\circ + k \\cdot 360^\\circ",
+      "3x - 246^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 82^\\circ + k \\cdot 120^\\circ",
+      "x = -66^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 82^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 66^\\circ - \\cos x\\sin 66^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = -66^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 82^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 66,
+   "a_first": false,
+   "base1": "-66",
+   "base2": "82",
+   "case1": "-x - 66",
+   "case2": "3*x - 246",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "sin",
+   "u": "x - 66",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "13": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 66^\\circ - \\cos x\\sin 66^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin x\\cos 66^\\circ - \\cos x\\sin 66^\\circ = \\sin(x - 66^\\circ)",
+      "\\sin(x - 66^\\circ) = \\sin(2x)",
+      "x - 66^\\circ = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad x - 66^\\circ = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-x - 66^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -66^\\circ + k \\cdot 360^\\circ",
+      "3x - 246^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 82^\\circ + k \\cdot 120^\\circ",
+      "x = -66^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 82^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 66^\\circ - \\cos x\\sin 66^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = -66^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 82^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 66,
+   "a_first": false,
+   "base1": "-66",
+   "base2": "82",
+   "case1": "-x - 66",
+   "case2": "3*x - 246",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "sin",
+   "u": "x - 66",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "14": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 27^\\circ\\cos x - \\cos 27^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 27^\\circ\\cos x - \\cos 27^\\circ\\sin x = \\sin(27^\\circ - x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(27^\\circ - x) = \\sin(90^\\circ - 2x)",
+      "27^\\circ - x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 27^\\circ - x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "x - 63^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 63^\\circ + k \\cdot 360^\\circ",
+      "-3x - 63^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -21^\\circ + k \\cdot 120^\\circ",
+      "x = 63^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -21^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 27^\\circ\\cos x - \\cos 27^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 63^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -21^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 27,
+   "a_first": true,
+   "base1": "63",
+   "base2": "-21",
+   "case1": "x - 63",
+   "case2": "-3*x - 63",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "cos",
+   "u": "27 - x",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "15": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 51^\\circ\\cos x - \\cos 51^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 51^\\circ\\cos x - \\cos 51^\\circ\\sin x = \\sin(51^\\circ - x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(51^\\circ - x) = \\sin(90^\\circ - 2x)",
+      "51^\\circ - x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 51^\\circ - x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "x - 39^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 39^\\circ + k \\cdot 360^\\circ",
+      "-3x - 39^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -13^\\circ + k \\cdot 120^\\circ",
+      "x = 39^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -13^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 51^\\circ\\cos x - \\cos 51^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 39^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -13^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 51,
+   "a_first": true,
+   "base1": "39",
+   "base2": "-13",
+   "case1": "x - 39",
+   "case2": "-3*x - 39",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "cos",
+   "u": "51 - x",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "16": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 48^\\circ - \\cos x\\sin 48^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin x\\cos 48^\\circ - \\cos x\\sin 48^\\circ = \\sin(x - 48^\\circ)",
+      "\\sin(x - 48^\\circ) = \\sin(2x)",
+      "x - 48^\\circ = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad x - 48^\\circ = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-x - 48^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -48^\\circ + k \\cdot 360^\\circ",
+      "3x - 228^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 76^\\circ + k \\cdot 120^\\circ",
+      "x = -48^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 76^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 48^\\circ - \\cos x\\sin 48^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = -48^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 76^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 48,
+   "a_first": false,
+   "base1": "-48",
+   "base2": "76",
+   "case1": "-x - 48",
+   "case2": "3*x - 228",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "sin",
+   "u": "x - 48",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "17": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A + B) = \\cos\\left(90^\\circ - (A + B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - B\\right)",
+      "= \\cos(90^\\circ - A)\\cos B + \\sin(90^\\circ - A)\\sin B",
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 78^\\circ\\cos x + \\cos 78^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 78^\\circ\\cos x + \\cos 78^\\circ\\sin x = \\sin(78^\\circ + x)",
+      "\\sin(78^\\circ + x) = \\sin(2x)",
+      "78^\\circ + x = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 78^\\circ + x = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-x + 78^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 78^\\circ + k \\cdot 360^\\circ",
+      "3x - 102^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 34^\\circ + k \\cdot 120^\\circ",
+      "x = 78^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 34^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 78^\\circ\\cos x + \\cos 78^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 78^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 34^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 78,
+   "a_first": true,
+   "base1": "78",
+   "base2": "34",
+   "case1": "78 - x",
+   "case2": "3*x - 102",
+   "op": 1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "sin",
+   "u": "x + 78",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "18": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 66^\\circ\\cos x - \\cos 66^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 66^\\circ\\cos x - \\cos 66^\\circ\\sin x = \\sin(66^\\circ - x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(66^\\circ - x) = \\sin(90^\\circ - 2x)",
+      "66^\\circ - x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 66^\\circ - x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "x - 24^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 24^\\circ + k \\cdot 360^\\circ",
+      "-3x - 24^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -8^\\circ + k \\cdot 120^\\circ",
+      "x = 24^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -8^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 66^\\circ\\cos x - \\cos 66^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 24^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -8^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 66,
+   "a_first": true,
+   "base1": "24",
+   "base2": "-8",
+   "case1": "x - 24",
+   "case2": "-3*x - 24",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "cos",
+   "u": "66 - x",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "19": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A + B) = \\cos\\left(90^\\circ - (A + B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - B\\right)",
+      "= \\cos(90^\\circ - A)\\cos B + \\sin(90^\\circ - A)\\sin B",
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 78^\\circ\\cos x + \\cos 78^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 78^\\circ\\cos x + \\cos 78^\\circ\\sin x = \\sin(78^\\circ + x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(78^\\circ + x) = \\sin(90^\\circ - 2x)",
+      "78^\\circ + x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 78^\\circ + x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "3x - 12^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 4^\\circ + k \\cdot 120^\\circ",
+      "-x - 12^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -12^\\circ + k \\cdot 360^\\circ",
+      "x = 4^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -12^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 78^\\circ\\cos x + \\cos 78^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 4^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -12^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 78,
+   "a_first": true,
+   "base1": "4",
+   "base2": "-12",
+   "case1": "3*x - 12",
+   "case2": "-x - 12",
+   "op": 1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "cos",
+   "u": "x + 78",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "2": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 9^\\circ\\cos x - \\cos 9^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 9^\\circ\\cos x - \\cos 9^\\circ\\sin x = \\sin(9^\\circ - x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(9^\\circ - x) = \\sin(90^\\circ - 2x)",
+      "9^\\circ - x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 9^\\circ - x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "x - 81^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 81^\\circ + k \\cdot 360^\\circ",
+      "-3x - 81^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -27^\\circ + k \\cdot 120^\\circ",
+      "x = 81^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -27^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 9^\\circ\\cos x - \\cos 9^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 81^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -27^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 9,
+   "a_first": true,
+   "base1": "81",
+   "base2": "-27",
+   "case1": "x - 81",
+   "case2": "-3*x - 81",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "cos",
+   "u": "9 - x",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "20": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A + B) = \\cos\\left(90^\\circ - (A + B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - B\\right)",
+      "= \\cos(90^\\circ - A)\\cos B + \\sin(90^\\circ - A)\\sin B",
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 27^\\circ\\cos x + \\cos 27^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 27^\\circ\\cos x + \\cos 27^\\circ\\sin x = \\sin(27^\\circ + x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(27^\\circ + x) = \\sin(90^\\circ - 2x)",
+      "27^\\circ + x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 27^\\circ + x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "3x - 63^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 21^\\circ + k \\cdot 120^\\circ",
+      "-x - 63^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -63^\\circ + k \\cdot 360^\\circ",
+      "x = 21^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -63^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 27^\\circ\\cos x + \\cos 27^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 21^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -63^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 27,
+   "a_first": true,
+   "base1": "21",
+   "base2": "-63",
+   "case1": "3*x - 63",
+   "case2": "-x - 63",
+   "op": 1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "cos",
+   "u": "x + 27",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "21": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 69^\\circ\\cos x - \\cos 69^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 69^\\circ\\cos x - \\cos 69^\\circ\\sin x = \\sin(69^\\circ - x)",
+      "\\sin(69^\\circ - x) = \\sin(2x)",
+      "69^\\circ - x = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 69^\\circ - x = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-3x + 69^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 23^\\circ + k \\cdot 120^\\circ",
+      "x - 111^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 111^\\circ + k \\cdot 360^\\circ",
+      "x = 23^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = 111^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 69^\\circ\\cos x - \\cos 69^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 23^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = 111^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 69,
+   "a_first": true,
+   "base1": "23",
+   "base2": "111",
+   "case1": "69 - 3*x",
+   "case2": "x - 111",
+   "op": -1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "sin",
+   "u": "69 - x",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "22": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 3^\\circ\\cos x - \\cos 3^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 3^\\circ\\cos x - \\cos 3^\\circ\\sin x = \\sin(3^\\circ - x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(3^\\circ - x) = \\sin(90^\\circ - 2x)",
+      "3^\\circ - x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 3^\\circ - x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "x - 87^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 87^\\circ + k \\cdot 360^\\circ",
+      "-3x - 87^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -29^\\circ + k \\cdot 120^\\circ",
+      "x = 87^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -29^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 3^\\circ\\cos x - \\cos 3^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 87^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -29^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "a_first": true,
+   "base1": "87",
+   "base2": "-29",
+   "case1": "x - 87",
+   "case2": "-3*x - 87",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "cos",
+   "u": "3 - x",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "23": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 3^\\circ - \\cos x\\sin 3^\\circ = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin x\\cos 3^\\circ - \\cos x\\sin 3^\\circ = \\sin(x - 3^\\circ)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(x - 3^\\circ) = \\sin(90^\\circ - 2x)",
+      "x - 3^\\circ = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad x - 3^\\circ = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "3x - 93^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 31^\\circ + k \\cdot 120^\\circ",
+      "-x - 93^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -93^\\circ + k \\cdot 360^\\circ",
+      "x = 31^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -93^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 3^\\circ - \\cos x\\sin 3^\\circ = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 31^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -93^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "a_first": false,
+   "base1": "31",
+   "base2": "-93",
+   "case1": "3*x - 93",
+   "case2": "-x - 93",
+   "op": -1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "cos",
+   "u": "x - 3",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "24": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A + B) = \\cos\\left(90^\\circ - (A + B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - B\\right)",
+      "= \\cos(90^\\circ - A)\\cos B + \\sin(90^\\circ - A)\\sin B",
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 81^\\circ\\cos x + \\cos 81^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 81^\\circ\\cos x + \\cos 81^\\circ\\sin x = \\sin(81^\\circ + x)",
+      "\\sin(81^\\circ + x) = \\sin(2x)",
+      "81^\\circ + x = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 81^\\circ + x = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-x + 81^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 81^\\circ + k \\cdot 360^\\circ",
+      "3x - 99^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 33^\\circ + k \\cdot 120^\\circ",
+      "x = 81^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 33^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 81^\\circ\\cos x + \\cos 81^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 81^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 33^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 81,
+   "a_first": true,
+   "base1": "81",
+   "base2": "33",
+   "case1": "81 - x",
+   "case2": "3*x - 99",
+   "op": 1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "sin",
+   "u": "x + 81",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "25": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 21^\\circ - \\cos x\\sin 21^\\circ = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin x\\cos 21^\\circ - \\cos x\\sin 21^\\circ = \\sin(x - 21^\\circ)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(x - 21^\\circ) = \\sin(90^\\circ - 2x)",
+      "x - 21^\\circ = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad x - 21^\\circ = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "3x - 111^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 37^\\circ + k \\cdot 120^\\circ",
+      "-x - 111^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -111^\\circ + k \\cdot 360^\\circ",
+      "x = 37^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -111^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 21^\\circ - \\cos x\\sin 21^\\circ = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 37^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -111^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 21,
+   "a_first": false,
+   "base1": "37",
+   "base2": "-111",
+   "case1": "3*x - 111",
+   "case2": "-x - 111",
+   "op": -1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "cos",
+   "u": "x - 21",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "26": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A + B) = \\cos\\left(90^\\circ - (A + B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - B\\right)",
+      "= \\cos(90^\\circ - A)\\cos B + \\sin(90^\\circ - A)\\sin B",
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 66^\\circ\\cos x + \\cos 66^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 66^\\circ\\cos x + \\cos 66^\\circ\\sin x = \\sin(66^\\circ + x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(66^\\circ + x) = \\sin(90^\\circ - 2x)",
+      "66^\\circ + x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 66^\\circ + x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "3x - 24^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 8^\\circ + k \\cdot 120^\\circ",
+      "-x - 24^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -24^\\circ + k \\cdot 360^\\circ",
+      "x = 8^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -24^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 66^\\circ\\cos x + \\cos 66^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 8^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -24^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 66,
+   "a_first": true,
+   "base1": "8",
+   "base2": "-24",
+   "case1": "3*x - 24",
+   "case2": "-x - 24",
+   "op": 1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "cos",
+   "u": "x + 66",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "27": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A + B) = \\cos\\left(90^\\circ - (A + B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - B\\right)",
+      "= \\cos(90^\\circ - A)\\cos B + \\sin(90^\\circ - A)\\sin B",
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 69^\\circ\\cos x + \\cos 69^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 69^\\circ\\cos x + \\cos 69^\\circ\\sin x = \\sin(69^\\circ + x)",
+      "\\sin(69^\\circ + x) = \\sin(2x)",
+      "69^\\circ + x = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 69^\\circ + x = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-x + 69^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 69^\\circ + k \\cdot 360^\\circ",
+      "3x - 111^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 37^\\circ + k \\cdot 120^\\circ",
+      "x = 69^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 37^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 69^\\circ\\cos x + \\cos 69^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 69^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 37^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 69,
+   "a_first": true,
+   "base1": "69",
+   "base2": "37",
+   "case1": "69 - x",
+   "case2": "3*x - 111",
+   "op": 1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "sin",
+   "u": "x + 69",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "28": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 54^\\circ\\cos x - \\cos 54^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 54^\\circ\\cos x - \\cos 54^\\circ\\sin x = \\sin(54^\\circ - x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(54^\\circ - x) = \\sin(90^\\circ - 2x)",
+      "54^\\circ - x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 54^\\circ - x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "x - 36^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 36^\\circ + k \\cdot 360^\\circ",
+      "-3x - 36^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -12^\\circ + k \\cdot 120^\\circ",
+      "x = 36^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -12^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 54^\\circ\\cos x - \\cos 54^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 36^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -12^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 54,
+   "a_first": true,
+   "base1": "36",
+   "base2": "-12",
+   "case1": "x - 36",
+   "case2": "-3*x - 36",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "cos",
+   "u": "54 - x",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "29": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A + B) = \\cos\\left(90^\\circ - (A + B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - B\\right)",
+      "= \\cos(90^\\circ - A)\\cos B + \\sin(90^\\circ - A)\\sin B",
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 36^\\circ\\cos x + \\cos 36^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 36^\\circ\\cos x + \\cos 36^\\circ\\sin x = \\sin(36^\\circ + x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(36^\\circ + x) = \\sin(90^\\circ - 2x)",
+      "36^\\circ + x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 36^\\circ + x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "3x - 54^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 18^\\circ + k \\cdot 120^\\circ",
+      "-x - 54^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -54^\\circ + k \\cdot 360^\\circ",
+      "x = 18^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -54^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 36^\\circ\\cos x + \\cos 36^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 18^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -54^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 36,
+   "a_first": true,
+   "base1": "18",
+   "base2": "-54",
+   "case1": "3*x - 54",
+   "case2": "-x - 54",
+   "op": 1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "cos",
+   "u": "x + 36",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "3": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 36^\\circ\\cos x - \\cos 36^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 36^\\circ\\cos x - \\cos 36^\\circ\\sin x = \\sin(36^\\circ - x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(36^\\circ - x) = \\sin(90^\\circ - 2x)",
+      "36^\\circ - x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 36^\\circ - x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "x - 54^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 54^\\circ + k \\cdot 360^\\circ",
+      "-3x - 54^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -18^\\circ + k \\cdot 120^\\circ",
+      "x = 54^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -18^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 36^\\circ\\cos x - \\cos 36^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 54^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = -18^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 36,
+   "a_first": true,
+   "base1": "54",
+   "base2": "-18",
+   "case1": "x - 54",
+   "case2": "-3*x - 54",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "cos",
+   "u": "36 - x",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "4": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 12^\\circ\\cos x - \\cos 12^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 12^\\circ\\cos x - \\cos 12^\\circ\\sin x = \\sin(12^\\circ - x)",
+      "\\sin(12^\\circ - x) = \\sin(2x)",
+      "12^\\circ - x = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 12^\\circ - x = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-3x + 12^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 4^\\circ + k \\cdot 120^\\circ",
+      "x - 168^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 168^\\circ + k \\cdot 360^\\circ",
+      "x = 4^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = 168^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 12^\\circ\\cos x - \\cos 12^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 4^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = 168^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 12,
+   "a_first": true,
+   "base1": "4",
+   "base2": "168",
+   "case1": "12 - 3*x",
+   "case2": "x - 168",
+   "op": -1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "sin",
+   "u": "12 - x",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "5": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A + B) = \\cos\\left(90^\\circ - (A + B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - B\\right)",
+      "= \\cos(90^\\circ - A)\\cos B + \\sin(90^\\circ - A)\\sin B",
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 72^\\circ\\cos x + \\cos 72^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 72^\\circ\\cos x + \\cos 72^\\circ\\sin x = \\sin(72^\\circ + x)",
+      "\\sin(72^\\circ + x) = \\sin(2x)",
+      "72^\\circ + x = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 72^\\circ + x = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-x + 72^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 72^\\circ + k \\cdot 360^\\circ",
+      "3x - 108^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 36^\\circ + k \\cdot 120^\\circ",
+      "x = 72^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 36^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 72^\\circ\\cos x + \\cos 72^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 72^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 36^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 72,
+   "a_first": true,
+   "base1": "72",
+   "base2": "36",
+   "case1": "72 - x",
+   "case2": "3*x - 108",
+   "op": 1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "sin",
+   "u": "x + 72",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "6": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A + B) = \\cos\\left(90^\\circ - (A + B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - B\\right)",
+      "= \\cos(90^\\circ - A)\\cos B + \\sin(90^\\circ - A)\\sin B",
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 48^\\circ\\cos x + \\cos 48^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 48^\\circ\\cos x + \\cos 48^\\circ\\sin x = \\sin(48^\\circ + x)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(48^\\circ + x) = \\sin(90^\\circ - 2x)",
+      "48^\\circ + x = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 48^\\circ + x = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "3x - 42^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 14^\\circ + k \\cdot 120^\\circ",
+      "-x - 42^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -42^\\circ + k \\cdot 360^\\circ",
+      "x = 14^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -42^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B + \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 48^\\circ\\cos x + \\cos 48^\\circ\\sin x = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 14^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -42^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 48,
+   "a_first": true,
+   "base1": "14",
+   "base2": "-42",
+   "case1": "3*x - 42",
+   "case2": "-x - 42",
+   "op": 1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "cos",
+   "u": "x + 48",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "7": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 39^\\circ - \\cos x\\sin 39^\\circ = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin x\\cos 39^\\circ - \\cos x\\sin 39^\\circ = \\sin(x - 39^\\circ)",
+      "\\cos 2x = \\sin(90^\\circ - 2x)",
+      "\\sin(x - 39^\\circ) = \\sin(90^\\circ - 2x)",
+      "x - 39^\\circ = 90^\\circ - 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad x - 39^\\circ = 180^\\circ - (90^\\circ - 2x) + k \\cdot 360^\\circ",
+      "3x - 129^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 43^\\circ + k \\cdot 120^\\circ",
+      "-x - 129^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -129^\\circ + k \\cdot 360^\\circ",
+      "x = 43^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -129^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 39^\\circ - \\cos x\\sin 39^\\circ = \\cos 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 43^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = -129^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 39,
+   "a_first": false,
+   "base1": "43",
+   "base2": "-129",
+   "case1": "3*x - 129",
+   "case2": "-x - 129",
+   "op": -1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "cos",
+   "u": "x - 39",
+   "v": "90 - 2*x"
+  },
+  "verifier_steps": []
+ },
+ "8": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 39^\\circ\\cos x - \\cos 39^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 39^\\circ\\cos x - \\cos 39^\\circ\\sin x = \\sin(39^\\circ - x)",
+      "\\sin(39^\\circ - x) = \\sin(2x)",
+      "39^\\circ - x = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad 39^\\circ - x = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-3x + 39^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 13^\\circ + k \\cdot 120^\\circ",
+      "x - 141^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 141^\\circ + k \\cdot 360^\\circ",
+      "x = 13^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = 141^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin 39^\\circ\\cos x - \\cos 39^\\circ\\sin x = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = 13^\\circ + k \\cdot 120^\\circ \\quad \\text{or} \\quad x = 141^\\circ + k \\cdot 360^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 39,
+   "a_first": true,
+   "base1": "13",
+   "base2": "141",
+   "case1": "39 - 3*x",
+   "case2": "x - 141",
+   "op": -1,
+   "period1": "120",
+   "period2": "360",
+   "rhs": "sin",
+   "u": "39 - x",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ },
+ "9": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin(A - B) = \\cos\\left(90^\\circ - (A - B)\\right)",
+      "= \\cos\\left((90^\\circ - A) - (-B)\\right)",
+      "= \\cos(90^\\circ - A)\\cos(-B) + \\sin(90^\\circ - A)\\sin(-B)",
+      "= \\sin A\\cos B + \\cos A(-\\sin B)",
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 27^\\circ - \\cos x\\sin 27^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin x\\cos 27^\\circ - \\cos x\\sin 27^\\circ = \\sin(x - 27^\\circ)",
+      "\\sin(x - 27^\\circ) = \\sin(2x)",
+      "x - 27^\\circ = 2x + k \\cdot 360^\\circ \\quad \\text{or} \\quad x - 27^\\circ = 180^\\circ - (2x) + k \\cdot 360^\\circ",
+      "-x - 27^\\circ = k \\cdot 360^\\circ, \\text{ so } x = -27^\\circ + k \\cdot 360^\\circ",
+      "3x - 207^\\circ = k \\cdot 360^\\circ, \\text{ so } x = 69^\\circ + k \\cdot 120^\\circ",
+      "x = -27^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 69^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Use this identity to deduce that $\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B$.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\sin A\\cos B - \\cos A\\sin B"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, or otherwise, find the general solution of $\\sin x\\cos 27^\\circ - \\cos x\\sin 27^\\circ = \\sin 2x$.",
+     "marks": 5,
+     "memo_steps": [
+      "x = -27^\\circ + k \\cdot 360^\\circ \\quad \\text{or} \\quad x = 69^\\circ + k \\cdot 120^\\circ,\\ k \\in \\mathbb{Z}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 27,
+   "a_first": false,
+   "base1": "-27",
+   "base2": "69",
+   "case1": "-x - 27",
+   "case2": "3*x - 207",
+   "op": -1,
+   "period1": "360",
+   "period2": "120",
+   "rhs": "sin",
+   "u": "x - 27",
+   "v": "2*x"
+  },
+  "verifier_steps": []
+ }
+}

@@ -1,0 +1,3422 @@
+{
+ "0": {
+  "canonicals": [
+   "4",
+   "96",
+   "8",
+   "-2*t**3 + 24*t**2",
+   "512"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 48 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 48 - 12 t = 0",
+      "t = 4 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(4) = 96 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 48 t = 0",
+      "- 6 t \\left(t - 8\\right) = 0",
+      "t = 0 \\ \\text{(rejected) or } t = 8 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 48,\\quad c = 0",
+      "a = -2,\\quad b = 24",
+      "s(t) = - 2 t^{3} + 24 t^{2}",
+      "s(8) = 512 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 48 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(4) = 96 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(8) = 512 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 8,
+   "distance": "512",
+   "distance_fn": "-2*t**3 + 24*t**2",
+   "m": 2,
+   "max_speed": "96",
+   "r": 0,
+   "speed": "-6*t**2 + 48*t",
+   "t_max": "4",
+   "t_stop": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "1",
+   "12",
+   "3",
+   "-t**3 + 3*t**2 + 9*t",
+   "27"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 9",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 6 - 6 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 12 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 6 t + 9 = 0",
+      "- 3 \\left(t - 3\\right) \\left(t + 1\\right) = 0",
+      "t = -1 \\ \\text{(rejected) or } t = 3 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 6,\\quad c = 9",
+      "a = -1,\\quad b = 3",
+      "s(t) = - t^{3} + 3 t^{2} + 9 t",
+      "s(3) = 27 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 9",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 12 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(3) = 27 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 3,
+   "distance": "27",
+   "distance_fn": "-t**3 + 3*t**2 + 9*t",
+   "m": 1,
+   "max_speed": "12",
+   "r": 1,
+   "speed": "-3*t**2 + 6*t + 9",
+   "t_max": "1",
+   "t_stop": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "1",
+   "147",
+   "8",
+   "-t**3 + 3*t**2 + 144*t",
+   "832"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 144",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 6 - 6 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 147 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 6 t + 144 = 0",
+      "- 3 \\left(t - 8\\right) \\left(t + 6\\right) = 0",
+      "t = -6 \\ \\text{(rejected) or } t = 8 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 6,\\quad c = 144",
+      "a = -1,\\quad b = 3",
+      "s(t) = - t^{3} + 3 t^{2} + 144 t",
+      "s(8) = 832 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 144",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 147 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(8) = 832 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 8,
+   "distance": "832",
+   "distance_fn": "-t**3 + 3*t**2 + 144*t",
+   "m": 1,
+   "max_speed": "147",
+   "r": 6,
+   "speed": "-3*t**2 + 6*t + 144",
+   "t_max": "1",
+   "t_stop": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "2",
+   "384",
+   "10",
+   "-2*t**3 + 12*t**2 + 360*t",
+   "2800"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 24 t + 360",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 24 - 12 t = 0",
+      "t = 2 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(2) = 384 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 24 t + 360 = 0",
+      "- 6 \\left(t - 10\\right) \\left(t + 6\\right) = 0",
+      "t = -6 \\ \\text{(rejected) or } t = 10 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 24,\\quad c = 360",
+      "a = -2,\\quad b = 12",
+      "s(t) = - 2 t^{3} + 12 t^{2} + 360 t",
+      "s(10) = 2800 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 24 t + 360",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(2) = 384 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(10) = 2800 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 10,
+   "distance": "2800",
+   "distance_fn": "-2*t**3 + 12*t**2 + 360*t",
+   "m": 2,
+   "max_speed": "384",
+   "r": 6,
+   "speed": "-6*t**2 + 24*t + 360",
+   "t_max": "2",
+   "t_stop": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "1",
+   "150",
+   "6",
+   "-2*t**3 + 6*t**2 + 144*t",
+   "648"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 144",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 12 - 12 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 150 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 12 t + 144 = 0",
+      "- 6 \\left(t - 6\\right) \\left(t + 4\\right) = 0",
+      "t = -4 \\ \\text{(rejected) or } t = 6 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 12,\\quad c = 144",
+      "a = -2,\\quad b = 6",
+      "s(t) = - 2 t^{3} + 6 t^{2} + 144 t",
+      "s(6) = 648 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 144",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 150 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(6) = 648 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 6,
+   "distance": "648",
+   "distance_fn": "-2*t**3 + 6*t**2 + 144*t",
+   "m": 2,
+   "max_speed": "150",
+   "r": 4,
+   "speed": "-6*t**2 + 12*t + 144",
+   "t_max": "1",
+   "t_stop": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "1",
+   "150",
+   "6",
+   "-2*t**3 + 6*t**2 + 144*t",
+   "648"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 144",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 12 - 12 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 150 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 12 t + 144 = 0",
+      "- 6 \\left(t - 6\\right) \\left(t + 4\\right) = 0",
+      "t = -4 \\ \\text{(rejected) or } t = 6 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 12,\\quad c = 144",
+      "a = -2,\\quad b = 6",
+      "s(t) = - 2 t^{3} + 6 t^{2} + 144 t",
+      "s(6) = 648 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 144",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 150 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(6) = 648 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 6,
+   "distance": "648",
+   "distance_fn": "-2*t**3 + 6*t**2 + 144*t",
+   "m": 2,
+   "max_speed": "150",
+   "r": 4,
+   "speed": "-6*t**2 + 12*t + 144",
+   "t_max": "1",
+   "t_stop": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "4",
+   "108",
+   "10",
+   "-t**3 + 12*t**2 + 60*t",
+   "800"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 24 t + 60",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 24 - 6 t = 0",
+      "t = 4 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(4) = 108 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 24 t + 60 = 0",
+      "- 3 \\left(t - 10\\right) \\left(t + 2\\right) = 0",
+      "t = -2 \\ \\text{(rejected) or } t = 10 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 24,\\quad c = 60",
+      "a = -1,\\quad b = 12",
+      "s(t) = - t^{3} + 12 t^{2} + 60 t",
+      "s(10) = 800 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 24 t + 60",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(4) = 108 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(10) = 800 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 10,
+   "distance": "800",
+   "distance_fn": "-t**3 + 12*t**2 + 60*t",
+   "m": 1,
+   "max_speed": "108",
+   "r": 2,
+   "speed": "-3*t**2 + 24*t + 60",
+   "t_max": "4",
+   "t_stop": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "1",
+   "3",
+   "2",
+   "-t**3 + 3*t**2",
+   "4"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 6 - 6 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 3 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 6 t = 0",
+      "- 3 t \\left(t - 2\\right) = 0",
+      "t = 0 \\ \\text{(rejected) or } t = 2 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 6,\\quad c = 0",
+      "a = -1,\\quad b = 3",
+      "s(t) = - t^{3} + 3 t^{2}",
+      "s(2) = 4 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 3 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(2) = 4 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 2,
+   "distance": "4",
+   "distance_fn": "-t**3 + 3*t**2",
+   "m": 1,
+   "max_speed": "3",
+   "r": 0,
+   "speed": "-3*t**2 + 6*t",
+   "t_max": "1",
+   "t_stop": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "1",
+   "384",
+   "9",
+   "-2*t**3 + 6*t**2 + 378*t",
+   "2430"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 378",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 12 - 12 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 384 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 12 t + 378 = 0",
+      "- 6 \\left(t - 9\\right) \\left(t + 7\\right) = 0",
+      "t = -7 \\ \\text{(rejected) or } t = 9 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 12,\\quad c = 378",
+      "a = -2,\\quad b = 6",
+      "s(t) = - 2 t^{3} + 6 t^{2} + 378 t",
+      "s(9) = 2430 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 378",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 384 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(9) = 2430 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 9,
+   "distance": "2430",
+   "distance_fn": "-2*t**3 + 6*t**2 + 378*t",
+   "m": 2,
+   "max_speed": "384",
+   "r": 7,
+   "speed": "-6*t**2 + 12*t + 378",
+   "t_max": "1",
+   "t_stop": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "2",
+   "96",
+   "6",
+   "-2*t**3 + 12*t**2 + 72*t",
+   "432"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 24 t + 72",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 24 - 12 t = 0",
+      "t = 2 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(2) = 96 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 24 t + 72 = 0",
+      "- 6 \\left(t - 6\\right) \\left(t + 2\\right) = 0",
+      "t = -2 \\ \\text{(rejected) or } t = 6 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 24,\\quad c = 72",
+      "a = -2,\\quad b = 12",
+      "s(t) = - 2 t^{3} + 12 t^{2} + 72 t",
+      "s(6) = 432 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 24 t + 72",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(2) = 96 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(6) = 432 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 6,
+   "distance": "432",
+   "distance_fn": "-2*t**3 + 12*t**2 + 72*t",
+   "m": 2,
+   "max_speed": "96",
+   "r": 2,
+   "speed": "-6*t**2 + 24*t + 72",
+   "t_max": "2",
+   "t_stop": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "1",
+   "12",
+   "3",
+   "-t**3 + 3*t**2 + 9*t",
+   "27"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 9",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 6 - 6 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 12 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 6 t + 9 = 0",
+      "- 3 \\left(t - 3\\right) \\left(t + 1\\right) = 0",
+      "t = -1 \\ \\text{(rejected) or } t = 3 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 6,\\quad c = 9",
+      "a = -1,\\quad b = 3",
+      "s(t) = - t^{3} + 3 t^{2} + 9 t",
+      "s(3) = 27 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 9",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 12 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(3) = 27 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 3,
+   "distance": "27",
+   "distance_fn": "-t**3 + 3*t**2 + 9*t",
+   "m": 1,
+   "max_speed": "12",
+   "r": 1,
+   "speed": "-3*t**2 + 6*t + 9",
+   "t_max": "1",
+   "t_stop": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "5",
+   "75",
+   "10",
+   "-t**3 + 15*t**2",
+   "500"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 30 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 30 - 6 t = 0",
+      "t = 5 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(5) = 75 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 30 t = 0",
+      "- 3 t \\left(t - 10\\right) = 0",
+      "t = 0 \\ \\text{(rejected) or } t = 10 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 30,\\quad c = 0",
+      "a = -1,\\quad b = 15",
+      "s(t) = - t^{3} + 15 t^{2}",
+      "s(10) = 500 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 30 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(5) = 75 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(10) = 500 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 10,
+   "distance": "500",
+   "distance_fn": "-t**3 + 15*t**2",
+   "m": 1,
+   "max_speed": "75",
+   "r": 0,
+   "speed": "-3*t**2 + 30*t",
+   "t_max": "5",
+   "t_stop": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "1",
+   "12",
+   "3",
+   "-t**3 + 3*t**2 + 9*t",
+   "27"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 9",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 6 - 6 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 12 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 6 t + 9 = 0",
+      "- 3 \\left(t - 3\\right) \\left(t + 1\\right) = 0",
+      "t = -1 \\ \\text{(rejected) or } t = 3 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 6,\\quad c = 9",
+      "a = -1,\\quad b = 3",
+      "s(t) = - t^{3} + 3 t^{2} + 9 t",
+      "s(3) = 27 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 9",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 12 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(3) = 27 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 3,
+   "distance": "27",
+   "distance_fn": "-t**3 + 3*t**2 + 9*t",
+   "m": 1,
+   "max_speed": "12",
+   "r": 1,
+   "speed": "-3*t**2 + 6*t + 9",
+   "t_max": "1",
+   "t_stop": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "1",
+   "75",
+   "6",
+   "-t**3 + 3*t**2 + 72*t",
+   "324"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 72",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 6 - 6 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 75 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 6 t + 72 = 0",
+      "- 3 \\left(t - 6\\right) \\left(t + 4\\right) = 0",
+      "t = -4 \\ \\text{(rejected) or } t = 6 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 6,\\quad c = 72",
+      "a = -1,\\quad b = 3",
+      "s(t) = - t^{3} + 3 t^{2} + 72 t",
+      "s(6) = 324 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 72",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 75 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(6) = 324 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 6,
+   "distance": "324",
+   "distance_fn": "-t**3 + 3*t**2 + 72*t",
+   "m": 1,
+   "max_speed": "75",
+   "r": 4,
+   "speed": "-3*t**2 + 6*t + 72",
+   "t_max": "1",
+   "t_stop": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "1",
+   "147",
+   "8",
+   "-t**3 + 3*t**2 + 144*t",
+   "832"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 144",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 6 - 6 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 147 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 6 t + 144 = 0",
+      "- 3 \\left(t - 8\\right) \\left(t + 6\\right) = 0",
+      "t = -6 \\ \\text{(rejected) or } t = 8 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 6,\\quad c = 144",
+      "a = -1,\\quad b = 3",
+      "s(t) = - t^{3} + 3 t^{2} + 144 t",
+      "s(8) = 832 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 144",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 147 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(8) = 832 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 8,
+   "distance": "832",
+   "distance_fn": "-t**3 + 3*t**2 + 144*t",
+   "m": 1,
+   "max_speed": "147",
+   "r": 6,
+   "speed": "-3*t**2 + 6*t + 144",
+   "t_max": "1",
+   "t_stop": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "2",
+   "27",
+   "5",
+   "-t**3 + 6*t**2 + 15*t",
+   "100"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 12 t + 15",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 12 - 6 t = 0",
+      "t = 2 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(2) = 27 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 12 t + 15 = 0",
+      "- 3 \\left(t - 5\\right) \\left(t + 1\\right) = 0",
+      "t = -1 \\ \\text{(rejected) or } t = 5 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 12,\\quad c = 15",
+      "a = -1,\\quad b = 6",
+      "s(t) = - t^{3} + 6 t^{2} + 15 t",
+      "s(5) = 100 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 12 t + 15",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(2) = 27 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(5) = 100 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 5,
+   "distance": "100",
+   "distance_fn": "-t**3 + 6*t**2 + 15*t",
+   "m": 1,
+   "max_speed": "27",
+   "r": 1,
+   "speed": "-3*t**2 + 12*t + 15",
+   "t_max": "2",
+   "t_stop": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "1",
+   "24",
+   "3",
+   "-2*t**3 + 6*t**2 + 18*t",
+   "54"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 18",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 12 - 12 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 24 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 12 t + 18 = 0",
+      "- 6 \\left(t - 3\\right) \\left(t + 1\\right) = 0",
+      "t = -1 \\ \\text{(rejected) or } t = 3 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 12,\\quad c = 18",
+      "a = -2,\\quad b = 6",
+      "s(t) = - 2 t^{3} + 6 t^{2} + 18 t",
+      "s(3) = 54 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 18",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 24 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(3) = 54 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 3,
+   "distance": "54",
+   "distance_fn": "-2*t**3 + 6*t**2 + 18*t",
+   "m": 2,
+   "max_speed": "24",
+   "r": 1,
+   "speed": "-6*t**2 + 12*t + 18",
+   "t_max": "1",
+   "t_stop": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "2",
+   "24",
+   "4",
+   "-2*t**3 + 12*t**2",
+   "64"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 24 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 24 - 12 t = 0",
+      "t = 2 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(2) = 24 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 24 t = 0",
+      "- 6 t \\left(t - 4\\right) = 0",
+      "t = 0 \\ \\text{(rejected) or } t = 4 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 24,\\quad c = 0",
+      "a = -2,\\quad b = 12",
+      "s(t) = - 2 t^{3} + 12 t^{2}",
+      "s(4) = 64 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 24 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(2) = 24 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(4) = 64 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 4,
+   "distance": "64",
+   "distance_fn": "-2*t**3 + 12*t**2",
+   "m": 2,
+   "max_speed": "24",
+   "r": 0,
+   "speed": "-6*t**2 + 24*t",
+   "t_max": "2",
+   "t_stop": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "1",
+   "6",
+   "2",
+   "-2*t**3 + 6*t**2",
+   "8"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 12 - 12 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 6 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 12 t = 0",
+      "- 6 t \\left(t - 2\\right) = 0",
+      "t = 0 \\ \\text{(rejected) or } t = 2 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 12,\\quad c = 0",
+      "a = -2,\\quad b = 6",
+      "s(t) = - 2 t^{3} + 6 t^{2}",
+      "s(2) = 8 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 6 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(2) = 8 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 2,
+   "distance": "8",
+   "distance_fn": "-2*t**3 + 6*t**2",
+   "m": 2,
+   "max_speed": "6",
+   "r": 0,
+   "speed": "-6*t**2 + 12*t",
+   "t_max": "1",
+   "t_stop": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "1",
+   "48",
+   "5",
+   "-t**3 + 3*t**2 + 45*t",
+   "175"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 45",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 6 - 6 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 48 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 6 t + 45 = 0",
+      "- 3 \\left(t - 5\\right) \\left(t + 3\\right) = 0",
+      "t = -3 \\ \\text{(rejected) or } t = 5 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 6,\\quad c = 45",
+      "a = -1,\\quad b = 3",
+      "s(t) = - t^{3} + 3 t^{2} + 45 t",
+      "s(5) = 175 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 45",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 48 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(5) = 175 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 5,
+   "distance": "175",
+   "distance_fn": "-t**3 + 3*t**2 + 45*t",
+   "m": 1,
+   "max_speed": "48",
+   "r": 3,
+   "speed": "-3*t**2 + 6*t + 45",
+   "t_max": "1",
+   "t_stop": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "2",
+   "96",
+   "6",
+   "-2*t**3 + 12*t**2 + 72*t",
+   "432"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 24 t + 72",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 24 - 12 t = 0",
+      "t = 2 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(2) = 96 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 24 t + 72 = 0",
+      "- 6 \\left(t - 6\\right) \\left(t + 2\\right) = 0",
+      "t = -2 \\ \\text{(rejected) or } t = 6 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 24,\\quad c = 72",
+      "a = -2,\\quad b = 12",
+      "s(t) = - 2 t^{3} + 12 t^{2} + 72 t",
+      "s(6) = 432 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 24 t + 72",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(2) = 96 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(6) = 432 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 6,
+   "distance": "432",
+   "distance_fn": "-2*t**3 + 12*t**2 + 72*t",
+   "m": 2,
+   "max_speed": "96",
+   "r": 2,
+   "speed": "-6*t**2 + 24*t + 72",
+   "t_max": "2",
+   "t_stop": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "2",
+   "12",
+   "4",
+   "-t**3 + 6*t**2",
+   "32"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 12 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 12 - 6 t = 0",
+      "t = 2 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(2) = 12 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 12 t = 0",
+      "- 3 t \\left(t - 4\\right) = 0",
+      "t = 0 \\ \\text{(rejected) or } t = 4 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 12,\\quad c = 0",
+      "a = -1,\\quad b = 6",
+      "s(t) = - t^{3} + 6 t^{2}",
+      "s(4) = 32 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 12 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(2) = 12 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(4) = 32 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 4,
+   "distance": "32",
+   "distance_fn": "-t**3 + 6*t**2",
+   "m": 1,
+   "max_speed": "12",
+   "r": 0,
+   "speed": "-3*t**2 + 12*t",
+   "t_max": "2",
+   "t_stop": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "1",
+   "108",
+   "7",
+   "-t**3 + 3*t**2 + 105*t",
+   "539"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 105",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 6 - 6 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 108 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 6 t + 105 = 0",
+      "- 3 \\left(t - 7\\right) \\left(t + 5\\right) = 0",
+      "t = -5 \\ \\text{(rejected) or } t = 7 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 6,\\quad c = 105",
+      "a = -1,\\quad b = 3",
+      "s(t) = - t^{3} + 3 t^{2} + 105 t",
+      "s(7) = 539 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 6 t + 105",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 108 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(7) = 539 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 7,
+   "distance": "539",
+   "distance_fn": "-t**3 + 3*t**2 + 105*t",
+   "m": 1,
+   "max_speed": "108",
+   "r": 5,
+   "speed": "-3*t**2 + 6*t + 105",
+   "t_max": "1",
+   "t_stop": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "4",
+   "108",
+   "10",
+   "-t**3 + 12*t**2 + 60*t",
+   "800"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 24 t + 60",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 24 - 6 t = 0",
+      "t = 4 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(4) = 108 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 24 t + 60 = 0",
+      "- 3 \\left(t - 10\\right) \\left(t + 2\\right) = 0",
+      "t = -2 \\ \\text{(rejected) or } t = 10 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 24,\\quad c = 60",
+      "a = -1,\\quad b = 12",
+      "s(t) = - t^{3} + 12 t^{2} + 60 t",
+      "s(10) = 800 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 24 t + 60",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(4) = 108 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(10) = 800 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 10,
+   "distance": "800",
+   "distance_fn": "-t**3 + 12*t**2 + 60*t",
+   "m": 1,
+   "max_speed": "108",
+   "r": 2,
+   "speed": "-3*t**2 + 24*t + 60",
+   "t_max": "4",
+   "t_stop": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "3",
+   "27",
+   "6",
+   "-t**3 + 9*t**2",
+   "108"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 18 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 18 - 6 t = 0",
+      "t = 3 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(3) = 27 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 18 t = 0",
+      "- 3 t \\left(t - 6\\right) = 0",
+      "t = 0 \\ \\text{(rejected) or } t = 6 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 18,\\quad c = 0",
+      "a = -1,\\quad b = 9",
+      "s(t) = - t^{3} + 9 t^{2}",
+      "s(6) = 108 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 18 t",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(3) = 27 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(6) = 108 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 6,
+   "distance": "108",
+   "distance_fn": "-t**3 + 9*t**2",
+   "m": 1,
+   "max_speed": "27",
+   "r": 0,
+   "speed": "-3*t**2 + 18*t",
+   "t_max": "3",
+   "t_stop": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "1",
+   "216",
+   "7",
+   "-2*t**3 + 6*t**2 + 210*t",
+   "1078"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 210",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 12 - 12 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 216 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 12 t + 210 = 0",
+      "- 6 \\left(t - 7\\right) \\left(t + 5\\right) = 0",
+      "t = -5 \\ \\text{(rejected) or } t = 7 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 12,\\quad c = 210",
+      "a = -2,\\quad b = 6",
+      "s(t) = - 2 t^{3} + 6 t^{2} + 210 t",
+      "s(7) = 1078 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 210",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 216 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(7) = 1078 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 7,
+   "distance": "1078",
+   "distance_fn": "-2*t**3 + 6*t**2 + 210*t",
+   "m": 2,
+   "max_speed": "216",
+   "r": 5,
+   "speed": "-6*t**2 + 12*t + 210",
+   "t_max": "1",
+   "t_stop": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "2",
+   "147",
+   "9",
+   "-t**3 + 6*t**2 + 135*t",
+   "972"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 12 t + 135",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 12 - 6 t = 0",
+      "t = 2 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(2) = 147 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 12 t + 135 = 0",
+      "- 3 \\left(t - 9\\right) \\left(t + 5\\right) = 0",
+      "t = -5 \\ \\text{(rejected) or } t = 9 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 12,\\quad c = 135",
+      "a = -1,\\quad b = 6",
+      "s(t) = - t^{3} + 6 t^{2} + 135 t",
+      "s(9) = 972 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 12 t + 135",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(2) = 147 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(9) = 972 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 9,
+   "distance": "972",
+   "distance_fn": "-t**3 + 6*t**2 + 135*t",
+   "m": 1,
+   "max_speed": "147",
+   "r": 5,
+   "speed": "-3*t**2 + 12*t + 135",
+   "t_max": "2",
+   "t_stop": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "1",
+   "54",
+   "4",
+   "-2*t**3 + 6*t**2 + 48*t",
+   "160"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 48",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 12 - 12 t = 0",
+      "t = 1 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(1) = 54 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 12 t + 48 = 0",
+      "- 6 \\left(t - 4\\right) \\left(t + 2\\right) = 0",
+      "t = -2 \\ \\text{(rejected) or } t = 4 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 12,\\quad c = 48",
+      "a = -2,\\quad b = 6",
+      "s(t) = - 2 t^{3} + 6 t^{2} + 48 t",
+      "s(4) = 160 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 12 t + 48",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(1) = 54 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(4) = 160 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 4,
+   "distance": "160",
+   "distance_fn": "-2*t**3 + 6*t**2 + 48*t",
+   "m": 2,
+   "max_speed": "54",
+   "r": 2,
+   "speed": "-6*t**2 + 12*t + 48",
+   "t_max": "1",
+   "t_stop": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "2",
+   "75",
+   "7",
+   "-t**3 + 6*t**2 + 63*t",
+   "392"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 3 t^{2} + 12 t + 63",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 12 - 6 t = 0",
+      "t = 2 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(2) = 75 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 3 t^{2} + 12 t + 63 = 0",
+      "- 3 \\left(t - 7\\right) \\left(t + 3\\right) = 0",
+      "t = -3 \\ \\text{(rejected) or } t = 7 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -3,\\quad 2b = 12,\\quad c = 63",
+      "a = -1,\\quad b = 6",
+      "s(t) = - t^{3} + 6 t^{2} + 63 t",
+      "s(7) = 392 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 3 t^{2} + 12 t + 63",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(2) = 75 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(7) = 392 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 7,
+   "distance": "392",
+   "distance_fn": "-t**3 + 6*t**2 + 63*t",
+   "m": 1,
+   "max_speed": "75",
+   "r": 3,
+   "speed": "-3*t**2 + 12*t + 63",
+   "t_max": "2",
+   "t_stop": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "2",
+   "150",
+   "7",
+   "-2*t**3 + 12*t**2 + 126*t",
+   "784"
+  ],
+  "card": {
+   "display_math": "s'(t) = - 6 t^{2} + 24 t + 126",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s''(t) = 24 - 12 t = 0",
+      "t = 2 \\ \\text{s} \\quad (s' \\text{ is a parabola opening down})",
+      "s'(2) = 150 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s'(t) = - 6 t^{2} + 24 t + 126 = 0",
+      "- 6 \\left(t - 7\\right) \\left(t + 3\\right) = 0",
+      "t = -3 \\ \\text{(rejected) or } t = 7 \\ \\text{s}",
+      "s(t) = at^3 + bt^2 + ct \\;\\Rightarrow\\; s'(t) = 3at^2 + 2bt + c",
+      "3a = -6,\\quad 2b = 24,\\quad c = 126",
+      "a = -2,\\quad b = 12",
+      "s(t) = - 2 t^{3} + 12 t^{2} + 126 t",
+      "s(7) = 784 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "s'(t) = - 6 t^{2} + 24 t + 126",
+   "graph_svg": null,
+   "instruction": "A particle moves along a straight line, in one direction, from a point $O$ until it stops. Its speed, in m/s, $t$ seconds after it leaves $O$ is given by the function below, where $s(t)$ is its distance from $O$ in metres.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the greatest speed of the particle?",
+     "marks": 3,
+     "memo_steps": [
+      "s'(2) = 150 \\ \\text{m/s}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "How far from $O$ is the particle when it stops?",
+     "marks": 5,
+     "memo_steps": [
+      "s(7) = 784 \\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T": 7,
+   "distance": "784",
+   "distance_fn": "-2*t**3 + 12*t**2 + 126*t",
+   "m": 2,
+   "max_speed": "150",
+   "r": 3,
+   "speed": "-6*t**2 + 24*t + 126",
+   "t_max": "2",
+   "t_stop": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_max"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "max_speed"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "t_stop"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "distance_fn"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "distance"
+   }
+  ]
+ }
+}

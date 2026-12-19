@@ -1,0 +1,4502 @@
+{
+ "0": {
+  "canonicals": [
+   "13/4",
+   "169*pi",
+   "1/4",
+   "14767389*pi/65536",
+   "13/4096",
+   "1/4096",
+   "13"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 13 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{13}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{3} = 13\\left(\\frac{1}{2}\\right)^{2} = \\frac{13}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 9 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 169 \\pi;\\ \\frac{169 \\pi}{4};\\ \\frac{169 \\pi}{16};\\ \\ldots",
+      "a = 169 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{9} = \\frac{169 \\pi\\left(\\left(\\frac{1}{4}\\right)^{9} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{14767389 \\pi}{65536} \\approx 707{,}90\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{13}{2048}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{13}{2048} = \\frac{13}{4096}",
+      "13\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{13}{4096}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{4096} = \\left(\\frac{1}{2}\\right)^{12}",
+      "n - 1 = 12 \\Rightarrow n = 13\\text{: circle 13}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 13 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{3} = 13\\left(\\frac{1}{2}\\right)^{2} = \\frac{13}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 9 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{14767389 \\pi}{65536} \\approx 707{,}90\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{13}{2048}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 12 \\Rightarrow n = 13\\text{: circle 13}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "13/2048",
+   "N": 9,
+   "R": 13,
+   "S_N": "14767389*pi/65536",
+   "area_1": "169*pi",
+   "area_2": "169*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 13,
+   "k": 3,
+   "power": "1/4096",
+   "r_2": "13/2",
+   "r_k": "13/4",
+   "r_target": "13/4096",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "5/8",
+   "25*pi",
+   "1/4",
+   "34125*pi/1024",
+   "5/128",
+   "1/128",
+   "8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 5 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{5}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 5\\left(\\frac{1}{2}\\right)^{3} = \\frac{5}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 6 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 25 \\pi;\\ \\frac{25 \\pi}{4};\\ \\frac{25 \\pi}{16};\\ \\ldots",
+      "a = 25 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{6} = \\frac{25 \\pi\\left(\\left(\\frac{1}{4}\\right)^{6} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{34125 \\pi}{1024} \\approx 104{,}69\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{5}{64}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{5}{64} = \\frac{5}{128}",
+      "5\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{5}{128}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{128} = \\left(\\frac{1}{2}\\right)^{7}",
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 5 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 5\\left(\\frac{1}{2}\\right)^{3} = \\frac{5}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 6 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{34125 \\pi}{1024} \\approx 104{,}69\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{5}{64}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "5/64",
+   "N": 6,
+   "R": 5,
+   "S_N": "34125*pi/1024",
+   "area_1": "25*pi",
+   "area_2": "25*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 8,
+   "k": 4,
+   "power": "1/128",
+   "r_2": "5/2",
+   "r_k": "5/8",
+   "r_target": "5/128",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "19/8",
+   "361*pi",
+   "1/4",
+   "2018858205*pi/4194304",
+   "19/64",
+   "1/64",
+   "7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 19 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{19}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 19\\left(\\frac{1}{2}\\right)^{3} = \\frac{19}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 12 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 361 \\pi;\\ \\frac{361 \\pi}{4};\\ \\frac{361 \\pi}{16};\\ \\ldots",
+      "a = 361 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{12} = \\frac{361 \\pi\\left(\\left(\\frac{1}{4}\\right)^{12} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{2018858205 \\pi}{4194304} \\approx 1512{,}15\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{19}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{19}{32} = \\frac{19}{64}",
+      "19\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{19}{64}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{64} = \\left(\\frac{1}{2}\\right)^{6}",
+      "n - 1 = 6 \\Rightarrow n = 7\\text{: circle 7}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 19 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 19\\left(\\frac{1}{2}\\right)^{3} = \\frac{19}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 12 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{2018858205 \\pi}{4194304} \\approx 1512{,}15\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{19}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 6 \\Rightarrow n = 7\\text{: circle 7}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "19/32",
+   "N": 12,
+   "R": 19,
+   "S_N": "2018858205*pi/4194304",
+   "area_1": "361*pi",
+   "area_2": "361*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 7,
+   "k": 4,
+   "power": "1/64",
+   "r_2": "19/2",
+   "r_k": "19/8",
+   "r_target": "19/64",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "15/8",
+   "225*pi",
+   "1/4",
+   "5033164725*pi/16777216",
+   "15/8192",
+   "1/8192",
+   "14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 15 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{15}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 15\\left(\\frac{1}{2}\\right)^{3} = \\frac{15}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 13 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 225 \\pi;\\ \\frac{225 \\pi}{4};\\ \\frac{225 \\pi}{16};\\ \\ldots",
+      "a = 225 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{13} = \\frac{225 \\pi\\left(\\left(\\frac{1}{4}\\right)^{13} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{5033164725 \\pi}{16777216} \\approx 942{,}48\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{15}{4096}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{15}{4096} = \\frac{15}{8192}",
+      "15\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{15}{8192}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{8192} = \\left(\\frac{1}{2}\\right)^{13}",
+      "n - 1 = 13 \\Rightarrow n = 14\\text{: circle 14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 15 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 15\\left(\\frac{1}{2}\\right)^{3} = \\frac{15}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 13 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{5033164725 \\pi}{16777216} \\approx 942{,}48\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{15}{4096}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 13 \\Rightarrow n = 14\\text{: circle 14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "15/4096",
+   "N": 13,
+   "R": 15,
+   "S_N": "5033164725*pi/16777216",
+   "area_1": "225*pi",
+   "area_2": "225*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 14,
+   "k": 4,
+   "power": "1/8192",
+   "r_2": "15/2",
+   "r_k": "15/8",
+   "r_target": "15/8192",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "1",
+   "256*pi",
+   "1/4",
+   "22369621*pi/65536",
+   "1/64",
+   "1/1024",
+   "11"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 16 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{16}{2} = 8 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{5} = 16\\left(\\frac{1}{2}\\right)^{4} = 1\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 13 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 256 \\pi;\\ 64 \\pi;\\ 16 \\pi;\\ \\ldots",
+      "a = 256 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{13} = \\frac{256 \\pi\\left(\\left(\\frac{1}{4}\\right)^{13} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{22369621 \\pi}{65536} \\approx 1072{,}33\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{1}{32} = \\frac{1}{64}",
+      "16\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{64}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{1024} = \\left(\\frac{1}{2}\\right)^{10}",
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 16 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{5} = 16\\left(\\frac{1}{2}\\right)^{4} = 1\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 13 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{22369621 \\pi}{65536} \\approx 1072{,}33\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "1/32",
+   "N": 13,
+   "R": 16,
+   "S_N": "22369621*pi/65536",
+   "area_1": "256*pi",
+   "area_2": "64*pi",
+   "area_ratio": "1/4",
+   "circle_n": 11,
+   "k": 5,
+   "power": "1/1024",
+   "r_2": 8,
+   "r_k": 1,
+   "r_target": "1/64",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "9/16",
+   "81*pi",
+   "1/4",
+   "28991029221*pi/268435456",
+   "9/1024",
+   "1/1024",
+   "11"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 9 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{9}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{5} = 9\\left(\\frac{1}{2}\\right)^{4} = \\frac{9}{16}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 15 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 81 \\pi;\\ \\frac{81 \\pi}{4};\\ \\frac{81 \\pi}{16};\\ \\ldots",
+      "a = 81 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{15} = \\frac{81 \\pi\\left(\\left(\\frac{1}{4}\\right)^{15} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{28991029221 \\pi}{268435456} \\approx 339{,}29\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{9}{512}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{9}{512} = \\frac{9}{1024}",
+      "9\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{9}{1024}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{1024} = \\left(\\frac{1}{2}\\right)^{10}",
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 9 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{5} = 9\\left(\\frac{1}{2}\\right)^{4} = \\frac{9}{16}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 15 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{28991029221 \\pi}{268435456} \\approx 339{,}29\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{9}{512}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "9/512",
+   "N": 15,
+   "R": 9,
+   "S_N": "28991029221*pi/268435456",
+   "area_1": "81*pi",
+   "area_2": "81*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 11,
+   "k": 5,
+   "power": "1/1024",
+   "r_2": "9/2",
+   "r_k": "9/16",
+   "r_target": "9/1024",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "1/2",
+   "16*pi",
+   "1/4",
+   "87381*pi/4096",
+   "1/128",
+   "1/512",
+   "10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 4 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{4}{2} = 2 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 4\\left(\\frac{1}{2}\\right)^{3} = \\frac{1}{2}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 9 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 16 \\pi;\\ 4 \\pi;\\ \\pi;\\ \\ldots",
+      "a = 16 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{9} = \\frac{16 \\pi\\left(\\left(\\frac{1}{4}\\right)^{9} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{87381 \\pi}{4096} \\approx 67{,}02\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{64}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{1}{64} = \\frac{1}{128}",
+      "4\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{128}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{512} = \\left(\\frac{1}{2}\\right)^{9}",
+      "n - 1 = 9 \\Rightarrow n = 10\\text{: circle 10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 4 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 4\\left(\\frac{1}{2}\\right)^{3} = \\frac{1}{2}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 9 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{87381 \\pi}{4096} \\approx 67{,}02\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{64}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 9 \\Rightarrow n = 10\\text{: circle 10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "1/64",
+   "N": 9,
+   "R": 4,
+   "S_N": "87381*pi/4096",
+   "area_1": "16*pi",
+   "area_2": "4*pi",
+   "area_ratio": "1/4",
+   "circle_n": 10,
+   "k": 4,
+   "power": "1/512",
+   "r_2": 2,
+   "r_k": "1/2",
+   "r_target": "1/128",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "7/16",
+   "49*pi",
+   "1/4",
+   "16709*pi/256",
+   "7/64",
+   "1/64",
+   "7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 7 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{7}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{5} = 7\\left(\\frac{1}{2}\\right)^{4} = \\frac{7}{16}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 5 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 49 \\pi;\\ \\frac{49 \\pi}{4};\\ \\frac{49 \\pi}{16};\\ \\ldots",
+      "a = 49 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{5} = \\frac{49 \\pi\\left(\\left(\\frac{1}{4}\\right)^{5} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{16709 \\pi}{256} \\approx 205{,}05\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{7}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{7}{32} = \\frac{7}{64}",
+      "7\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{7}{64}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{64} = \\left(\\frac{1}{2}\\right)^{6}",
+      "n - 1 = 6 \\Rightarrow n = 7\\text{: circle 7}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 7 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{5} = 7\\left(\\frac{1}{2}\\right)^{4} = \\frac{7}{16}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 5 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{16709 \\pi}{256} \\approx 205{,}05\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{7}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 6 \\Rightarrow n = 7\\text{: circle 7}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "7/32",
+   "N": 5,
+   "R": 7,
+   "S_N": "16709*pi/256",
+   "area_1": "49*pi",
+   "area_2": "49*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 7,
+   "k": 5,
+   "power": "1/64",
+   "r_2": "7/2",
+   "r_k": "7/16",
+   "r_target": "7/64",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "3/2",
+   "144*pi",
+   "1/4",
+   "786429*pi/4096",
+   "3/2048",
+   "1/8192",
+   "14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 12 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{12}{2} = 6 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 12\\left(\\frac{1}{2}\\right)^{3} = \\frac{3}{2}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 9 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 144 \\pi;\\ 36 \\pi;\\ 9 \\pi;\\ \\ldots",
+      "a = 144 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{9} = \\frac{144 \\pi\\left(\\left(\\frac{1}{4}\\right)^{9} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{786429 \\pi}{4096} \\approx 603{,}18\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{3}{1024}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{3}{1024} = \\frac{3}{2048}",
+      "12\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{3}{2048}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{8192} = \\left(\\frac{1}{2}\\right)^{13}",
+      "n - 1 = 13 \\Rightarrow n = 14\\text{: circle 14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 12 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 12\\left(\\frac{1}{2}\\right)^{3} = \\frac{3}{2}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 9 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{786429 \\pi}{4096} \\approx 603{,}18\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{3}{1024}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 13 \\Rightarrow n = 14\\text{: circle 14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "3/1024",
+   "N": 9,
+   "R": 12,
+   "S_N": "786429*pi/4096",
+   "area_1": "144*pi",
+   "area_2": "36*pi",
+   "area_ratio": "1/4",
+   "circle_n": 14,
+   "k": 4,
+   "power": "1/8192",
+   "r_2": 6,
+   "r_k": "3/2",
+   "r_target": "3/2048",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "17/8",
+   "289*pi",
+   "1/4",
+   "101012725*pi/262144",
+   "17/4096",
+   "1/4096",
+   "13"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 17 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{17}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 17\\left(\\frac{1}{2}\\right)^{3} = \\frac{17}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 10 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 289 \\pi;\\ \\frac{289 \\pi}{4};\\ \\frac{289 \\pi}{16};\\ \\ldots",
+      "a = 289 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{10} = \\frac{289 \\pi\\left(\\left(\\frac{1}{4}\\right)^{10} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{101012725 \\pi}{262144} \\approx 1210{,}56\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{17}{2048}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{17}{2048} = \\frac{17}{4096}",
+      "17\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{17}{4096}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{4096} = \\left(\\frac{1}{2}\\right)^{12}",
+      "n - 1 = 12 \\Rightarrow n = 13\\text{: circle 13}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 17 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 17\\left(\\frac{1}{2}\\right)^{3} = \\frac{17}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 10 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{101012725 \\pi}{262144} \\approx 1210{,}56\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{17}{2048}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 12 \\Rightarrow n = 13\\text{: circle 13}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "17/2048",
+   "N": 10,
+   "R": 17,
+   "S_N": "101012725*pi/262144",
+   "area_1": "289*pi",
+   "area_2": "289*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 13,
+   "k": 4,
+   "power": "1/4096",
+   "r_2": "17/2",
+   "r_k": "17/8",
+   "r_target": "17/4096",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "3/8",
+   "36*pi",
+   "1/4",
+   "50331645*pi/1048576",
+   "3/64",
+   "1/128",
+   "8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 6 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{6}{2} = 3 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{5} = 6\\left(\\frac{1}{2}\\right)^{4} = \\frac{3}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 12 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 36 \\pi;\\ 9 \\pi;\\ \\frac{9 \\pi}{4};\\ \\ldots",
+      "a = 36 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{12} = \\frac{36 \\pi\\left(\\left(\\frac{1}{4}\\right)^{12} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{50331645 \\pi}{1048576} \\approx 150{,}80\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{3}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{3}{32} = \\frac{3}{64}",
+      "6\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{3}{64}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{128} = \\left(\\frac{1}{2}\\right)^{7}",
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 6 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{5} = 6\\left(\\frac{1}{2}\\right)^{4} = \\frac{3}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 12 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{50331645 \\pi}{1048576} \\approx 150{,}80\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{3}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "3/32",
+   "N": 12,
+   "R": 6,
+   "S_N": "50331645*pi/1048576",
+   "area_1": "36*pi",
+   "area_2": "9*pi",
+   "area_ratio": "1/4",
+   "circle_n": 8,
+   "k": 5,
+   "power": "1/128",
+   "r_2": 3,
+   "r_k": "3/8",
+   "r_target": "3/64",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "1/8",
+   "4*pi",
+   "1/4",
+   "21845*pi/4096",
+   "1/64",
+   "1/128",
+   "8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 2 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{2}{2} = 1 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{5} = 2\\left(\\frac{1}{2}\\right)^{4} = \\frac{1}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 8 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 4 \\pi;\\ \\pi;\\ \\frac{\\pi}{4};\\ \\ldots",
+      "a = 4 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{8} = \\frac{4 \\pi\\left(\\left(\\frac{1}{4}\\right)^{8} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{21845 \\pi}{4096} \\approx 16{,}75\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{1}{32} = \\frac{1}{64}",
+      "2\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{64}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{128} = \\left(\\frac{1}{2}\\right)^{7}",
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 2 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{5} = 2\\left(\\frac{1}{2}\\right)^{4} = \\frac{1}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 8 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{21845 \\pi}{4096} \\approx 16{,}75\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "1/32",
+   "N": 8,
+   "R": 2,
+   "S_N": "21845*pi/4096",
+   "area_1": "4*pi",
+   "area_2": "pi",
+   "area_ratio": "1/4",
+   "circle_n": 8,
+   "k": 5,
+   "power": "1/128",
+   "r_2": 1,
+   "r_k": "1/8",
+   "r_target": "1/64",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "1/2",
+   "4*pi",
+   "1/4",
+   "349525*pi/65536",
+   "1/64",
+   "1/128",
+   "8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 2 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{2}{2} = 1 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{3} = 2\\left(\\frac{1}{2}\\right)^{2} = \\frac{1}{2}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 10 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 4 \\pi;\\ \\pi;\\ \\frac{\\pi}{4};\\ \\ldots",
+      "a = 4 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{10} = \\frac{4 \\pi\\left(\\left(\\frac{1}{4}\\right)^{10} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{349525 \\pi}{65536} \\approx 16{,}76\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{1}{32} = \\frac{1}{64}",
+      "2\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{64}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{128} = \\left(\\frac{1}{2}\\right)^{7}",
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 2 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{3} = 2\\left(\\frac{1}{2}\\right)^{2} = \\frac{1}{2}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 10 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{349525 \\pi}{65536} \\approx 16{,}76\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "1/32",
+   "N": 10,
+   "R": 2,
+   "S_N": "349525*pi/65536",
+   "area_1": "4*pi",
+   "area_2": "pi",
+   "area_ratio": "1/4",
+   "circle_n": 8,
+   "k": 3,
+   "power": "1/128",
+   "r_2": 1,
+   "r_k": "1/2",
+   "r_target": "1/64",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "5/16",
+   "25*pi",
+   "1/4",
+   "8947848525*pi/268435456",
+   "5/1024",
+   "1/1024",
+   "11"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 5 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{5}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{5} = 5\\left(\\frac{1}{2}\\right)^{4} = \\frac{5}{16}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 15 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 25 \\pi;\\ \\frac{25 \\pi}{4};\\ \\frac{25 \\pi}{16};\\ \\ldots",
+      "a = 25 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{15} = \\frac{25 \\pi\\left(\\left(\\frac{1}{4}\\right)^{15} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{8947848525 \\pi}{268435456} \\approx 104{,}72\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{5}{512}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{5}{512} = \\frac{5}{1024}",
+      "5\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{5}{1024}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{1024} = \\left(\\frac{1}{2}\\right)^{10}",
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 5 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{5} = 5\\left(\\frac{1}{2}\\right)^{4} = \\frac{5}{16}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 15 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{8947848525 \\pi}{268435456} \\approx 104{,}72\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{5}{512}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "5/512",
+   "N": 15,
+   "R": 5,
+   "S_N": "8947848525*pi/268435456",
+   "area_1": "25*pi",
+   "area_2": "25*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 11,
+   "k": 5,
+   "power": "1/1024",
+   "r_2": "5/2",
+   "r_k": "5/16",
+   "r_target": "5/1024",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "3/8",
+   "36*pi",
+   "1/4",
+   "12582909*pi/262144",
+   "3/2048",
+   "1/4096",
+   "13"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 6 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{6}{2} = 3 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{5} = 6\\left(\\frac{1}{2}\\right)^{4} = \\frac{3}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 11 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 36 \\pi;\\ 9 \\pi;\\ \\frac{9 \\pi}{4};\\ \\ldots",
+      "a = 36 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{11} = \\frac{36 \\pi\\left(\\left(\\frac{1}{4}\\right)^{11} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{12582909 \\pi}{262144} \\approx 150{,}80\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{3}{1024}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{3}{1024} = \\frac{3}{2048}",
+      "6\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{3}{2048}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{4096} = \\left(\\frac{1}{2}\\right)^{12}",
+      "n - 1 = 12 \\Rightarrow n = 13\\text{: circle 13}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 6 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{5} = 6\\left(\\frac{1}{2}\\right)^{4} = \\frac{3}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 11 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{12582909 \\pi}{262144} \\approx 150{,}80\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{3}{1024}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 12 \\Rightarrow n = 13\\text{: circle 13}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "3/1024",
+   "N": 11,
+   "R": 6,
+   "S_N": "12582909*pi/262144",
+   "area_1": "36*pi",
+   "area_2": "9*pi",
+   "area_ratio": "1/4",
+   "circle_n": 13,
+   "k": 5,
+   "power": "1/4096",
+   "r_2": 3,
+   "r_k": "3/8",
+   "r_target": "3/2048",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "5/4",
+   "25*pi",
+   "1/4",
+   "2236962125*pi/67108864",
+   "5/512",
+   "1/512",
+   "10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 5 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{5}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{3} = 5\\left(\\frac{1}{2}\\right)^{2} = \\frac{5}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 25 \\pi;\\ \\frac{25 \\pi}{4};\\ \\frac{25 \\pi}{16};\\ \\ldots",
+      "a = 25 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{14} = \\frac{25 \\pi\\left(\\left(\\frac{1}{4}\\right)^{14} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{2236962125 \\pi}{67108864} \\approx 104{,}72\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{5}{256}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{5}{256} = \\frac{5}{512}",
+      "5\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{5}{512}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{512} = \\left(\\frac{1}{2}\\right)^{9}",
+      "n - 1 = 9 \\Rightarrow n = 10\\text{: circle 10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 5 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{3} = 5\\left(\\frac{1}{2}\\right)^{2} = \\frac{5}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{2236962125 \\pi}{67108864} \\approx 104{,}72\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{5}{256}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 9 \\Rightarrow n = 10\\text{: circle 10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "5/256",
+   "N": 14,
+   "R": 5,
+   "S_N": "2236962125*pi/67108864",
+   "area_1": "25*pi",
+   "area_2": "25*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 10,
+   "k": 3,
+   "power": "1/512",
+   "r_2": "5/2",
+   "r_k": "5/4",
+   "r_target": "5/512",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "5/2",
+   "100*pi",
+   "1/4",
+   "2236962125*pi/16777216",
+   "5/64",
+   "1/128",
+   "8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 10 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{10}{2} = 5 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{3} = 10\\left(\\frac{1}{2}\\right)^{2} = \\frac{5}{2}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 100 \\pi;\\ 25 \\pi;\\ \\frac{25 \\pi}{4};\\ \\ldots",
+      "a = 100 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{14} = \\frac{100 \\pi\\left(\\left(\\frac{1}{4}\\right)^{14} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{2236962125 \\pi}{16777216} \\approx 418{,}88\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{5}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{5}{32} = \\frac{5}{64}",
+      "10\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{5}{64}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{128} = \\left(\\frac{1}{2}\\right)^{7}",
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 10 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{3} = 10\\left(\\frac{1}{2}\\right)^{2} = \\frac{5}{2}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{2236962125 \\pi}{16777216} \\approx 418{,}88\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{5}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "5/32",
+   "N": 14,
+   "R": 10,
+   "S_N": "2236962125*pi/16777216",
+   "area_1": "100*pi",
+   "area_2": "25*pi",
+   "area_ratio": "1/4",
+   "circle_n": 8,
+   "k": 3,
+   "power": "1/128",
+   "r_2": 5,
+   "r_k": "5/2",
+   "r_target": "5/64",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "13/4",
+   "169*pi",
+   "1/4",
+   "922909*pi/4096",
+   "13/256",
+   "1/256",
+   "9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 13 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{13}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{3} = 13\\left(\\frac{1}{2}\\right)^{2} = \\frac{13}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 7 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 169 \\pi;\\ \\frac{169 \\pi}{4};\\ \\frac{169 \\pi}{16};\\ \\ldots",
+      "a = 169 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{7} = \\frac{169 \\pi\\left(\\left(\\frac{1}{4}\\right)^{7} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{922909 \\pi}{4096} \\approx 707{,}86\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{13}{128}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{13}{128} = \\frac{13}{256}",
+      "13\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{13}{256}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{256} = \\left(\\frac{1}{2}\\right)^{8}",
+      "n - 1 = 8 \\Rightarrow n = 9\\text{: circle 9}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 13 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{3} = 13\\left(\\frac{1}{2}\\right)^{2} = \\frac{13}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 7 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{922909 \\pi}{4096} \\approx 707{,}86\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{13}{128}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 8 \\Rightarrow n = 9\\text{: circle 9}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "13/128",
+   "N": 7,
+   "R": 13,
+   "S_N": "922909*pi/4096",
+   "area_1": "169*pi",
+   "area_2": "169*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 9,
+   "k": 3,
+   "power": "1/256",
+   "r_2": "13/2",
+   "r_k": "13/4",
+   "r_target": "13/256",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "13/4",
+   "169*pi",
+   "1/4",
+   "14767389*pi/65536",
+   "13/64",
+   "1/64",
+   "7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 13 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{13}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{3} = 13\\left(\\frac{1}{2}\\right)^{2} = \\frac{13}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 9 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 169 \\pi;\\ \\frac{169 \\pi}{4};\\ \\frac{169 \\pi}{16};\\ \\ldots",
+      "a = 169 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{9} = \\frac{169 \\pi\\left(\\left(\\frac{1}{4}\\right)^{9} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{14767389 \\pi}{65536} \\approx 707{,}90\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{13}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{13}{32} = \\frac{13}{64}",
+      "13\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{13}{64}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{64} = \\left(\\frac{1}{2}\\right)^{6}",
+      "n - 1 = 6 \\Rightarrow n = 7\\text{: circle 7}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 13 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{3} = 13\\left(\\frac{1}{2}\\right)^{2} = \\frac{13}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 9 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{14767389 \\pi}{65536} \\approx 707{,}90\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{13}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 6 \\Rightarrow n = 7\\text{: circle 7}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "13/32",
+   "N": 9,
+   "R": 13,
+   "S_N": "14767389*pi/65536",
+   "area_1": "169*pi",
+   "area_2": "169*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 7,
+   "k": 3,
+   "power": "1/64",
+   "r_2": "13/2",
+   "r_k": "13/4",
+   "r_target": "13/64",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "7/8",
+   "49*pi",
+   "1/4",
+   "4384445765*pi/67108864",
+   "7/512",
+   "1/512",
+   "10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 7 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{7}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 7\\left(\\frac{1}{2}\\right)^{3} = \\frac{7}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 49 \\pi;\\ \\frac{49 \\pi}{4};\\ \\frac{49 \\pi}{16};\\ \\ldots",
+      "a = 49 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{14} = \\frac{49 \\pi\\left(\\left(\\frac{1}{4}\\right)^{14} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{4384445765 \\pi}{67108864} \\approx 205{,}25\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{7}{256}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{7}{256} = \\frac{7}{512}",
+      "7\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{7}{512}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{512} = \\left(\\frac{1}{2}\\right)^{9}",
+      "n - 1 = 9 \\Rightarrow n = 10\\text{: circle 10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 7 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 7\\left(\\frac{1}{2}\\right)^{3} = \\frac{7}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{4384445765 \\pi}{67108864} \\approx 205{,}25\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{7}{256}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 9 \\Rightarrow n = 10\\text{: circle 10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "7/256",
+   "N": 14,
+   "R": 7,
+   "S_N": "4384445765*pi/67108864",
+   "area_1": "49*pi",
+   "area_2": "49*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 10,
+   "k": 4,
+   "power": "1/512",
+   "r_2": "7/2",
+   "r_k": "7/8",
+   "r_target": "7/512",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "2",
+   "256*pi",
+   "1/4",
+   "21845*pi/64",
+   "1/64",
+   "1/1024",
+   "11"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 16 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{16}{2} = 8 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 16\\left(\\frac{1}{2}\\right)^{3} = 2\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 8 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 256 \\pi;\\ 64 \\pi;\\ 16 \\pi;\\ \\ldots",
+      "a = 256 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{8} = \\frac{256 \\pi\\left(\\left(\\frac{1}{4}\\right)^{8} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{21845 \\pi}{64} \\approx 1072{,}31\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{1}{32} = \\frac{1}{64}",
+      "16\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{64}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{1024} = \\left(\\frac{1}{2}\\right)^{10}",
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 16 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 16\\left(\\frac{1}{2}\\right)^{3} = 2\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 8 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{21845 \\pi}{64} \\approx 1072{,}31\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "1/32",
+   "N": 8,
+   "R": 16,
+   "S_N": "21845*pi/64",
+   "area_1": "256*pi",
+   "area_2": "64*pi",
+   "area_ratio": "1/4",
+   "circle_n": 11,
+   "k": 4,
+   "power": "1/1024",
+   "r_2": 8,
+   "r_k": 2,
+   "r_target": "1/64",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "1/4",
+   "16*pi",
+   "1/4",
+   "89478485*pi/4194304",
+   "1/64",
+   "1/256",
+   "9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 4 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{4}{2} = 2 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{5} = 4\\left(\\frac{1}{2}\\right)^{4} = \\frac{1}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 16 \\pi;\\ 4 \\pi;\\ \\pi;\\ \\ldots",
+      "a = 16 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{14} = \\frac{16 \\pi\\left(\\left(\\frac{1}{4}\\right)^{14} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{89478485 \\pi}{4194304} \\approx 67{,}02\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{1}{32} = \\frac{1}{64}",
+      "4\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{64}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{256} = \\left(\\frac{1}{2}\\right)^{8}",
+      "n - 1 = 8 \\Rightarrow n = 9\\text{: circle 9}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 4 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{5} = 4\\left(\\frac{1}{2}\\right)^{4} = \\frac{1}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{89478485 \\pi}{4194304} \\approx 67{,}02\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 8 \\Rightarrow n = 9\\text{: circle 9}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "1/32",
+   "N": 14,
+   "R": 4,
+   "S_N": "89478485*pi/4194304",
+   "area_1": "16*pi",
+   "area_2": "4*pi",
+   "area_ratio": "1/4",
+   "circle_n": 9,
+   "k": 5,
+   "power": "1/256",
+   "r_2": 2,
+   "r_k": "1/4",
+   "r_target": "1/64",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "9/4",
+   "324*pi",
+   "1/4",
+   "7247757285*pi/16777216",
+   "9/64",
+   "1/128",
+   "8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 18 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{18}{2} = 9 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 18\\left(\\frac{1}{2}\\right)^{3} = \\frac{9}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 324 \\pi;\\ 81 \\pi;\\ \\frac{81 \\pi}{4};\\ \\ldots",
+      "a = 324 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{14} = \\frac{324 \\pi\\left(\\left(\\frac{1}{4}\\right)^{14} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{7247757285 \\pi}{16777216} \\approx 1357{,}17\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{9}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{9}{32} = \\frac{9}{64}",
+      "18\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{9}{64}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{128} = \\left(\\frac{1}{2}\\right)^{7}",
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 18 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 18\\left(\\frac{1}{2}\\right)^{3} = \\frac{9}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{7247757285 \\pi}{16777216} \\approx 1357{,}17\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{9}{32}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "9/32",
+   "N": 14,
+   "R": 18,
+   "S_N": "7247757285*pi/16777216",
+   "area_1": "324*pi",
+   "area_2": "81*pi",
+   "area_ratio": "1/4",
+   "circle_n": 8,
+   "k": 4,
+   "power": "1/128",
+   "r_2": 9,
+   "r_k": "9/4",
+   "r_target": "9/64",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "1",
+   "64*pi",
+   "1/4",
+   "89478485*pi/1048576",
+   "1/32",
+   "1/256",
+   "9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 8 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{8}{2} = 4 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 8\\left(\\frac{1}{2}\\right)^{3} = 1\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 64 \\pi;\\ 16 \\pi;\\ 4 \\pi;\\ \\ldots",
+      "a = 64 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{14} = \\frac{64 \\pi\\left(\\left(\\frac{1}{4}\\right)^{14} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{89478485 \\pi}{1048576} \\approx 268{,}08\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{16}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{1}{16} = \\frac{1}{32}",
+      "8\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{32}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{256} = \\left(\\frac{1}{2}\\right)^{8}",
+      "n - 1 = 8 \\Rightarrow n = 9\\text{: circle 9}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 8 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 8\\left(\\frac{1}{2}\\right)^{3} = 1\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 14 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{89478485 \\pi}{1048576} \\approx 268{,}08\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{16}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 8 \\Rightarrow n = 9\\text{: circle 9}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "1/16",
+   "N": 14,
+   "R": 8,
+   "S_N": "89478485*pi/1048576",
+   "area_1": "64*pi",
+   "area_2": "16*pi",
+   "area_ratio": "1/4",
+   "circle_n": 9,
+   "k": 4,
+   "power": "1/256",
+   "r_2": 4,
+   "r_k": 1,
+   "r_target": "1/32",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "2",
+   "64*pi",
+   "1/4",
+   "1398101*pi/16384",
+   "1/128",
+   "1/1024",
+   "11"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 8 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{8}{2} = 4 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{3} = 8\\left(\\frac{1}{2}\\right)^{2} = 2\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 11 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 64 \\pi;\\ 16 \\pi;\\ 4 \\pi;\\ \\ldots",
+      "a = 64 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{11} = \\frac{64 \\pi\\left(\\left(\\frac{1}{4}\\right)^{11} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{1398101 \\pi}{16384} \\approx 268{,}08\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{64}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{1}{64} = \\frac{1}{128}",
+      "8\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{128}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{1024} = \\left(\\frac{1}{2}\\right)^{10}",
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 8 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 3?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{3} = 8\\left(\\frac{1}{2}\\right)^{2} = 2\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 11 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1398101 \\pi}{16384} \\approx 268{,}08\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{64}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "1/64",
+   "N": 11,
+   "R": 8,
+   "S_N": "1398101*pi/16384",
+   "area_1": "64*pi",
+   "area_2": "16*pi",
+   "area_ratio": "1/4",
+   "circle_n": 11,
+   "k": 3,
+   "power": "1/1024",
+   "r_2": 4,
+   "r_k": 2,
+   "r_target": "1/128",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "5/4",
+   "400*pi",
+   "1/4",
+   "8738125*pi/16384",
+   "5/256",
+   "1/1024",
+   "11"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 20 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{20}{2} = 10 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{5} = 20\\left(\\frac{1}{2}\\right)^{4} = \\frac{5}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 10 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 400 \\pi;\\ 100 \\pi;\\ 25 \\pi;\\ \\ldots",
+      "a = 400 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{10} = \\frac{400 \\pi\\left(\\left(\\frac{1}{4}\\right)^{10} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{8738125 \\pi}{16384} \\approx 1675{,}51\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{5}{128}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{5}{128} = \\frac{5}{256}",
+      "20\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{5}{256}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{1024} = \\left(\\frac{1}{2}\\right)^{10}",
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 20 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 5?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{5} = 20\\left(\\frac{1}{2}\\right)^{4} = \\frac{5}{4}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 10 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{8738125 \\pi}{16384} \\approx 1675{,}51\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{5}{128}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 10 \\Rightarrow n = 11\\text{: circle 11}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "5/128",
+   "N": 10,
+   "R": 20,
+   "S_N": "8738125*pi/16384",
+   "area_1": "400*pi",
+   "area_2": "100*pi",
+   "area_ratio": "1/4",
+   "circle_n": 11,
+   "k": 5,
+   "power": "1/1024",
+   "r_2": 10,
+   "r_k": "5/4",
+   "r_target": "5/256",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "19/8",
+   "361*pi",
+   "1/4",
+   "31544541*pi/65536",
+   "19/128",
+   "1/128",
+   "8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 19 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{19}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 19\\left(\\frac{1}{2}\\right)^{3} = \\frac{19}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 9 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 361 \\pi;\\ \\frac{361 \\pi}{4};\\ \\frac{361 \\pi}{16};\\ \\ldots",
+      "a = 361 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{9} = \\frac{361 \\pi\\left(\\left(\\frac{1}{4}\\right)^{9} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{31544541 \\pi}{65536} \\approx 1512{,}15\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{19}{64}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{19}{64} = \\frac{19}{128}",
+      "19\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{19}{128}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{128} = \\left(\\frac{1}{2}\\right)^{7}",
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 19 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 19\\left(\\frac{1}{2}\\right)^{3} = \\frac{19}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 9 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{31544541 \\pi}{65536} \\approx 1512{,}15\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{19}{64}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 7 \\Rightarrow n = 8\\text{: circle 8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "19/64",
+   "N": 9,
+   "R": 19,
+   "S_N": "31544541*pi/65536",
+   "area_1": "361*pi",
+   "area_2": "361*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 8,
+   "k": 4,
+   "power": "1/128",
+   "r_2": "19/2",
+   "r_k": "19/8",
+   "r_target": "19/128",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "11/8",
+   "121*pi",
+   "1/4",
+   "43307586861*pi/268435456",
+   "11/256",
+   "1/256",
+   "9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 11 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{11}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 11\\left(\\frac{1}{2}\\right)^{3} = \\frac{11}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 15 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 121 \\pi;\\ \\frac{121 \\pi}{4};\\ \\frac{121 \\pi}{16};\\ \\ldots",
+      "a = 121 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{15} = \\frac{121 \\pi\\left(\\left(\\frac{1}{4}\\right)^{15} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{43307586861 \\pi}{268435456} \\approx 506{,}84\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{11}{128}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{11}{128} = \\frac{11}{256}",
+      "11\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{11}{256}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{256} = \\left(\\frac{1}{2}\\right)^{8}",
+      "n - 1 = 8 \\Rightarrow n = 9\\text{: circle 9}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 11 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 11\\left(\\frac{1}{2}\\right)^{3} = \\frac{11}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 15 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{43307586861 \\pi}{268435456} \\approx 506{,}84\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{11}{128}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 8 \\Rightarrow n = 9\\text{: circle 9}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "11/128",
+   "N": 15,
+   "R": 11,
+   "S_N": "43307586861*pi/268435456",
+   "area_1": "121*pi",
+   "area_2": "121*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 9,
+   "k": 4,
+   "power": "1/256",
+   "r_2": "11/2",
+   "r_k": "11/8",
+   "r_target": "11/256",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "1",
+   "64*pi",
+   "1/4",
+   "5461*pi/64",
+   "1/256",
+   "1/2048",
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 8 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{8}{2} = 4 \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 8\\left(\\frac{1}{2}\\right)^{3} = 1\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 7 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 64 \\pi;\\ 16 \\pi;\\ 4 \\pi;\\ \\ldots",
+      "a = 64 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{7} = \\frac{64 \\pi\\left(\\left(\\frac{1}{4}\\right)^{7} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{5461 \\pi}{64} \\approx 268{,}07\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{128}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{1}{128} = \\frac{1}{256}",
+      "8\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{256}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{2048} = \\left(\\frac{1}{2}\\right)^{11}",
+      "n - 1 = 11 \\Rightarrow n = 12\\text{: circle 12}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 8 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 8\\left(\\frac{1}{2}\\right)^{3} = 1\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 7 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{5461 \\pi}{64} \\approx 268{,}07\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{1}{128}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 11 \\Rightarrow n = 12\\text{: circle 12}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "1/128",
+   "N": 7,
+   "R": 8,
+   "S_N": "5461*pi/64",
+   "area_1": "64*pi",
+   "area_2": "16*pi",
+   "area_ratio": "1/4",
+   "circle_n": 12,
+   "k": 4,
+   "power": "1/2048",
+   "r_2": 4,
+   "r_k": 1,
+   "r_target": "1/256",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "15/8",
+   "225*pi",
+   "1/4",
+   "1228725*pi/4096",
+   "15/2048",
+   "1/2048",
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 15 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_2 = \\frac{15}{2} \\text{ (its diameter is circle 1's radius)}",
+      "r = \\frac{1}{2}",
+      "r_{4} = 15\\left(\\frac{1}{2}\\right)^{3} = \\frac{15}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 7 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{areas: } 225 \\pi;\\ \\frac{225 \\pi}{4};\\ \\frac{225 \\pi}{16};\\ \\ldots",
+      "a = 225 \\pi,\\ r = \\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4} \\text{ (each radius is half the last)}",
+      "S_{7} = \\frac{225 \\pi\\left(\\left(\\frac{1}{4}\\right)^{7} - 1\\right)}{\\frac{1}{4} - 1}",
+      "= \\frac{1228725 \\pi}{4096} \\approx 942{,}42\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{15}{1024}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "r = \\frac{1}{2} \\times \\frac{15}{1024} = \\frac{15}{2048}",
+      "15\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{15}{2048}",
+      "\\left(\\frac{1}{2}\\right)^{n - 1} = \\frac{1}{2048} = \\left(\\frac{1}{2}\\right)^{11}",
+      "n - 1 = 11 \\Rightarrow n = 12\\text{: circle 12}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Circle 1 has a radius of 15 cm. Circle 2 is drawn inside it, passing through its centre and touching it internally. Circle 3 is drawn the same way inside circle 2, and so on.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "What is the radius of circle 4?",
+     "marks": 2,
+     "memo_steps": [
+      "r_{4} = 15\\left(\\frac{1}{2}\\right)^{3} = \\frac{15}{8}\\text{ cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the total area of the first 7 circles.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{1228725 \\pi}{4096} \\approx 942{,}42\\text{ cm}^2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Which circle's diameter is $\\frac{15}{1024}$ cm?",
+     "marks": 4,
+     "memo_steps": [
+      "n - 1 = 11 \\Rightarrow n = 12\\text{: circle 12}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "D": "15/1024",
+   "N": 7,
+   "R": 15,
+   "S_N": "1228725*pi/4096",
+   "area_1": "225*pi",
+   "area_2": "225*pi/4",
+   "area_ratio": "1/4",
+   "circle_n": 12,
+   "k": 4,
+   "power": "1/2048",
+   "r_2": "15/2",
+   "r_k": "15/8",
+   "r_target": "15/2048",
+   "ratio": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "r_k"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_1"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area_ratio"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "S_N"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r_target"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "power"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "circle_n"
+   }
+  ]
+ }
+}

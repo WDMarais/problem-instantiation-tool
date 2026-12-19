@@ -1,0 +1,3872 @@
+{
+ "0": {
+  "canonicals": [
+   "81/1681",
+   "-9/40",
+   "-20*sqrt(3)/41 - 9/82"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{40}{41}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 41^2 - 40^2 = 81\\ \\Rightarrow\\ \\sin\\theta = - \\frac{9}{41}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{81}{1681}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = - \\frac{9}{40}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 60^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta + 60^\\circ) = (- \\frac{9}{41})(\\frac{1}{2}) + (- \\frac{40}{41})(\\frac{\\sqrt{3}}{2})",
+      "= - \\frac{20 \\sqrt{3}}{41} - \\frac{9}{82}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{40}{41}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{81}{1681}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = - \\frac{9}{40}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 60^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{20 \\sqrt{3}}{41} - \\frac{9}{82}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 40,
+   "answer_compound": "-20*sqrt(3)/41 - 9/82",
+   "answer_reduction": "-9/40",
+   "answer_sin2": "81/1681",
+   "compound_a_deg": 60,
+   "compound_expand_latex": "(- \\frac{9}{41})(\\frac{1}{2}) + (- \\frac{40}{41})(\\frac{\\sqrt{3}}{2})",
+   "compound_latex": "\\sin(\\theta + 60^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": 1,
+   "cos_t": "-40/41",
+   "hyp": 41,
+   "opp": 9,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\tan(360^\\circ - \\theta)",
+   "reduction_lhs": [
+    "tan",
+    360,
+    -1
+   ],
+   "reduction_mid_latex": "-\\tan\\theta",
+   "sin_t": "-9/41",
+   "tan_t": "9/40"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "64/289",
+   "15/17",
+   "-15/34 + 4*sqrt(3)/17"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{15}{17}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 17^2 - 15^2 = 64\\ \\Rightarrow\\ \\sin\\theta = \\frac{8}{17}\\ (\\text{quadrant } 2)",
+      "\\sin^2\\theta = \\frac{64}{289}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(180^\\circ - \\theta) = -\\cos\\theta = \\frac{15}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 30^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta + 30^\\circ) = (\\frac{8}{17})(\\frac{\\sqrt{3}}{2}) + (- \\frac{15}{17})(\\frac{1}{2})",
+      "= - \\frac{15}{34} + \\frac{4 \\sqrt{3}}{17}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{15}{17}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{64}{289}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(180^\\circ - \\theta) = -\\cos\\theta = \\frac{15}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 30^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{15}{34} + \\frac{4 \\sqrt{3}}{17}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 15,
+   "answer_compound": "-15/34 + 4*sqrt(3)/17",
+   "answer_reduction": "15/17",
+   "answer_sin2": "64/289",
+   "compound_a_deg": 30,
+   "compound_expand_latex": "(\\frac{8}{17})(\\frac{\\sqrt{3}}{2}) + (- \\frac{15}{17})(\\frac{1}{2})",
+   "compound_latex": "\\sin(\\theta + 30^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": 1,
+   "cos_t": "-15/17",
+   "hyp": 17,
+   "opp": 8,
+   "quadrant": 2,
+   "range_latex": "90^\\circ < \\theta < 180^\\circ",
+   "reduction_latex": "\\cos(180^\\circ - \\theta)",
+   "reduction_lhs": [
+    "cos",
+    180,
+    -1
+   ],
+   "reduction_mid_latex": "-\\cos\\theta",
+   "sin_t": "8/17",
+   "tan_t": "-8/15"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "16/25",
+   "4/3",
+   "-sqrt(2)/10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{3}{5}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 5^2 - 3^2 = 16\\ \\Rightarrow\\ \\sin\\theta = - \\frac{4}{5}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{16}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = \\frac{4}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta + 45^\\circ) = (- \\frac{4}{5})(\\frac{\\sqrt{2}}{2}) + (\\frac{3}{5})(\\frac{\\sqrt{2}}{2})",
+      "= - \\frac{\\sqrt{2}}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{3}{5}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{16}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = \\frac{4}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{\\sqrt{2}}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 3,
+   "answer_compound": "-sqrt(2)/10",
+   "answer_reduction": "4/3",
+   "answer_sin2": "16/25",
+   "compound_a_deg": 45,
+   "compound_expand_latex": "(- \\frac{4}{5})(\\frac{\\sqrt{2}}{2}) + (\\frac{3}{5})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\sin(\\theta + 45^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": 1,
+   "cos_t": "3/5",
+   "hyp": 5,
+   "opp": 4,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\tan(360^\\circ - \\theta)",
+   "reduction_lhs": [
+    "tan",
+    360,
+    -1
+   ],
+   "reduction_mid_latex": "-\\tan\\theta",
+   "sin_t": "-4/5",
+   "tan_t": "-4/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "121/3721",
+   "11/61",
+   "49*sqrt(2)/122"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{60}{61}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 61^2 - 60^2 = 121\\ \\Rightarrow\\ \\sin\\theta = - \\frac{11}{61}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{121}{3721}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(360^\\circ - \\theta) = -\\sin\\theta = \\frac{11}{61}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 135^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta - 135^\\circ) = (- \\frac{60}{61})(- \\frac{\\sqrt{2}}{2}) + (- \\frac{11}{61})(\\frac{\\sqrt{2}}{2})",
+      "= \\frac{49 \\sqrt{2}}{122}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{60}{61}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{121}{3721}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(360^\\circ - \\theta) = -\\sin\\theta = \\frac{11}{61}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 135^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{49 \\sqrt{2}}{122}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 60,
+   "answer_compound": "49*sqrt(2)/122",
+   "answer_reduction": "11/61",
+   "answer_sin2": "121/3721",
+   "compound_a_deg": 135,
+   "compound_expand_latex": "(- \\frac{60}{61})(- \\frac{\\sqrt{2}}{2}) + (- \\frac{11}{61})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\cos(\\theta - 135^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": -1,
+   "cos_t": "-60/61",
+   "hyp": 61,
+   "opp": 11,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\sin(360^\\circ - \\theta)",
+   "reduction_lhs": [
+    "sin",
+    360,
+    -1
+   ],
+   "reduction_mid_latex": "-\\sin\\theta",
+   "sin_t": "-11/61",
+   "tan_t": "11/60"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "3600/3721",
+   "11/61",
+   "11/122 + 30*sqrt(3)/61"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{11}{61}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 61^2 - 11^2 = 3600\\ \\Rightarrow\\ \\sin\\theta = - \\frac{60}{61}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{3600}{3721}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(-\\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(-\\theta) = \\cos\\theta = \\frac{11}{61}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 60^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta + 60^\\circ) = (\\frac{11}{61})(\\frac{1}{2}) - (- \\frac{60}{61})(\\frac{\\sqrt{3}}{2})",
+      "= \\frac{11}{122} + \\frac{30 \\sqrt{3}}{61}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{11}{61}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{3600}{3721}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(-\\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(-\\theta) = \\cos\\theta = \\frac{11}{61}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 60^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{11}{122} + \\frac{30 \\sqrt{3}}{61}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 11,
+   "answer_compound": "11/122 + 30*sqrt(3)/61",
+   "answer_reduction": "11/61",
+   "answer_sin2": "3600/3721",
+   "compound_a_deg": 60,
+   "compound_expand_latex": "(\\frac{11}{61})(\\frac{1}{2}) - (- \\frac{60}{61})(\\frac{\\sqrt{3}}{2})",
+   "compound_latex": "\\cos(\\theta + 60^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": 1,
+   "cos_t": "11/61",
+   "hyp": 61,
+   "opp": 60,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\cos(-\\theta)",
+   "reduction_lhs": [
+    "cos",
+    0,
+    -1
+   ],
+   "reduction_mid_latex": "\\cos\\theta",
+   "sin_t": "-60/61",
+   "tan_t": "-60/11"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "441/841",
+   "21/29",
+   "-10*sqrt(3)/29 - 21/58"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{20}{29}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 29^2 - 20^2 = 441\\ \\Rightarrow\\ \\sin\\theta = - \\frac{21}{29}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{441}{841}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = \\frac{21}{29}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 150^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta - 150^\\circ) = (\\frac{20}{29})(- \\frac{\\sqrt{3}}{2}) + (- \\frac{21}{29})(\\frac{1}{2})",
+      "= - \\frac{10 \\sqrt{3}}{29} - \\frac{21}{58}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{20}{29}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{441}{841}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = \\frac{21}{29}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 150^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{10 \\sqrt{3}}{29} - \\frac{21}{58}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 20,
+   "answer_compound": "-10*sqrt(3)/29 - 21/58",
+   "answer_reduction": "21/29",
+   "answer_sin2": "441/841",
+   "compound_a_deg": 150,
+   "compound_expand_latex": "(\\frac{20}{29})(- \\frac{\\sqrt{3}}{2}) + (- \\frac{21}{29})(\\frac{1}{2})",
+   "compound_latex": "\\cos(\\theta - 150^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": -1,
+   "cos_t": "20/29",
+   "hyp": 29,
+   "opp": 21,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\sin(180^\\circ + \\theta)",
+   "reduction_lhs": [
+    "sin",
+    180,
+    1
+   ],
+   "reduction_mid_latex": "-\\sin\\theta",
+   "sin_t": "-21/29",
+   "tan_t": "-21/20"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "25/169",
+   "5/12",
+   "7*sqrt(2)/26"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{12}{13}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 13^2 - 12^2 = 25\\ \\Rightarrow\\ \\sin\\theta = - \\frac{5}{13}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{25}{169}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(180^\\circ - \\theta) = -\\tan\\theta = \\frac{5}{12}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta + 45^\\circ) = (- \\frac{5}{13})(\\frac{\\sqrt{2}}{2}) + (\\frac{12}{13})(\\frac{\\sqrt{2}}{2})",
+      "= \\frac{7 \\sqrt{2}}{26}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{12}{13}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{25}{169}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(180^\\circ - \\theta) = -\\tan\\theta = \\frac{5}{12}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{7 \\sqrt{2}}{26}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 12,
+   "answer_compound": "7*sqrt(2)/26",
+   "answer_reduction": "5/12",
+   "answer_sin2": "25/169",
+   "compound_a_deg": 45,
+   "compound_expand_latex": "(- \\frac{5}{13})(\\frac{\\sqrt{2}}{2}) + (\\frac{12}{13})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\sin(\\theta + 45^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": 1,
+   "cos_t": "12/13",
+   "hyp": 13,
+   "opp": 5,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\tan(180^\\circ - \\theta)",
+   "reduction_lhs": [
+    "tan",
+    180,
+    -1
+   ],
+   "reduction_mid_latex": "-\\tan\\theta",
+   "sin_t": "-5/13",
+   "tan_t": "-5/12"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "576/625",
+   "24/7",
+   "-17*sqrt(2)/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{7}{25}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 25^2 - 7^2 = 576\\ \\Rightarrow\\ \\sin\\theta = - \\frac{24}{25}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{576}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = \\frac{24}{7}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta - 45^\\circ) = (\\frac{7}{25})(\\frac{\\sqrt{2}}{2}) + (- \\frac{24}{25})(\\frac{\\sqrt{2}}{2})",
+      "= - \\frac{17 \\sqrt{2}}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{7}{25}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{576}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = \\frac{24}{7}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{17 \\sqrt{2}}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 7,
+   "answer_compound": "-17*sqrt(2)/50",
+   "answer_reduction": "24/7",
+   "answer_sin2": "576/625",
+   "compound_a_deg": 45,
+   "compound_expand_latex": "(\\frac{7}{25})(\\frac{\\sqrt{2}}{2}) + (- \\frac{24}{25})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\cos(\\theta - 45^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": -1,
+   "cos_t": "7/25",
+   "hyp": 25,
+   "opp": 24,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\tan(360^\\circ - \\theta)",
+   "reduction_lhs": [
+    "tan",
+    360,
+    -1
+   ],
+   "reduction_mid_latex": "-\\tan\\theta",
+   "sin_t": "-24/25",
+   "tan_t": "-24/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "1225/1369",
+   "35/37",
+   "-23*sqrt(2)/74"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{12}{37}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 37^2 - 12^2 = 1225\\ \\Rightarrow\\ \\sin\\theta = - \\frac{35}{37}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{1225}{1369}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(360^\\circ - \\theta) = -\\sin\\theta = \\frac{35}{37}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta - 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta - 45^\\circ) = (- \\frac{35}{37})(\\frac{\\sqrt{2}}{2}) - (- \\frac{12}{37})(\\frac{\\sqrt{2}}{2})",
+      "= - \\frac{23 \\sqrt{2}}{74}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{12}{37}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{1225}{1369}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(360^\\circ - \\theta) = -\\sin\\theta = \\frac{35}{37}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta - 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{23 \\sqrt{2}}{74}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 12,
+   "answer_compound": "-23*sqrt(2)/74",
+   "answer_reduction": "35/37",
+   "answer_sin2": "1225/1369",
+   "compound_a_deg": 45,
+   "compound_expand_latex": "(- \\frac{35}{37})(\\frac{\\sqrt{2}}{2}) - (- \\frac{12}{37})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\sin(\\theta - 45^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": -1,
+   "cos_t": "-12/37",
+   "hyp": 37,
+   "opp": 35,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\sin(360^\\circ - \\theta)",
+   "reduction_lhs": [
+    "sin",
+    360,
+    -1
+   ],
+   "reduction_mid_latex": "-\\sin\\theta",
+   "sin_t": "-35/37",
+   "tan_t": "35/12"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "81/1681",
+   "40/41",
+   "31*sqrt(2)/82"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{40}{41}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 41^2 - 40^2 = 81\\ \\Rightarrow\\ \\sin\\theta = - \\frac{9}{41}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{81}{1681}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(180^\\circ - \\theta) = -\\cos\\theta = \\frac{40}{41}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta - 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta - 45^\\circ) = (- \\frac{9}{41})(\\frac{\\sqrt{2}}{2}) - (- \\frac{40}{41})(\\frac{\\sqrt{2}}{2})",
+      "= \\frac{31 \\sqrt{2}}{82}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{40}{41}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{81}{1681}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(180^\\circ - \\theta) = -\\cos\\theta = \\frac{40}{41}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta - 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{31 \\sqrt{2}}{82}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 40,
+   "answer_compound": "31*sqrt(2)/82",
+   "answer_reduction": "40/41",
+   "answer_sin2": "81/1681",
+   "compound_a_deg": 45,
+   "compound_expand_latex": "(- \\frac{9}{41})(\\frac{\\sqrt{2}}{2}) - (- \\frac{40}{41})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\sin(\\theta - 45^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": -1,
+   "cos_t": "-40/41",
+   "hyp": 41,
+   "opp": 9,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\cos(180^\\circ - \\theta)",
+   "reduction_lhs": [
+    "cos",
+    180,
+    -1
+   ],
+   "reduction_mid_latex": "-\\cos\\theta",
+   "sin_t": "-9/41",
+   "tan_t": "9/40"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "225/289",
+   "8/17",
+   "7*sqrt(2)/34"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{8}{17}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 17^2 - 8^2 = 225\\ \\Rightarrow\\ \\sin\\theta = - \\frac{15}{17}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{225}{289}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(180^\\circ - \\theta) = -\\cos\\theta = \\frac{8}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta + 45^\\circ) = (- \\frac{8}{17})(\\frac{\\sqrt{2}}{2}) - (- \\frac{15}{17})(\\frac{\\sqrt{2}}{2})",
+      "= \\frac{7 \\sqrt{2}}{34}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{8}{17}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{225}{289}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(180^\\circ - \\theta) = -\\cos\\theta = \\frac{8}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{7 \\sqrt{2}}{34}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 8,
+   "answer_compound": "7*sqrt(2)/34",
+   "answer_reduction": "8/17",
+   "answer_sin2": "225/289",
+   "compound_a_deg": 45,
+   "compound_expand_latex": "(- \\frac{8}{17})(\\frac{\\sqrt{2}}{2}) - (- \\frac{15}{17})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\cos(\\theta + 45^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": 1,
+   "cos_t": "-8/17",
+   "hyp": 17,
+   "opp": 15,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\cos(180^\\circ - \\theta)",
+   "reduction_lhs": [
+    "cos",
+    180,
+    -1
+   ],
+   "reduction_mid_latex": "-\\cos\\theta",
+   "sin_t": "-15/17",
+   "tan_t": "15/8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "9/25",
+   "3/4",
+   "-sqrt(2)/10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{4}{5}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 5^2 - 4^2 = 9\\ \\Rightarrow\\ \\sin\\theta = - \\frac{3}{5}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{9}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = \\frac{3}{4}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 135^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta + 135^\\circ) = (\\frac{4}{5})(- \\frac{\\sqrt{2}}{2}) - (- \\frac{3}{5})(\\frac{\\sqrt{2}}{2})",
+      "= - \\frac{\\sqrt{2}}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{4}{5}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{9}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = \\frac{3}{4}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 135^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{\\sqrt{2}}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 4,
+   "answer_compound": "-sqrt(2)/10",
+   "answer_reduction": "3/4",
+   "answer_sin2": "9/25",
+   "compound_a_deg": 135,
+   "compound_expand_latex": "(\\frac{4}{5})(- \\frac{\\sqrt{2}}{2}) - (- \\frac{3}{5})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\cos(\\theta + 135^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": 1,
+   "cos_t": "4/5",
+   "hyp": 5,
+   "opp": 3,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\tan(360^\\circ - \\theta)",
+   "reduction_lhs": [
+    "tan",
+    360,
+    -1
+   ],
+   "reduction_mid_latex": "-\\tan\\theta",
+   "sin_t": "-3/5",
+   "tan_t": "-3/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "16/25",
+   "4/5",
+   "-3/10 + 2*sqrt(3)/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{3}{5}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 5^2 - 3^2 = 16\\ \\Rightarrow\\ \\sin\\theta = - \\frac{4}{5}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{16}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = \\frac{4}{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 150^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta + 150^\\circ) = (- \\frac{4}{5})(- \\frac{\\sqrt{3}}{2}) + (- \\frac{3}{5})(\\frac{1}{2})",
+      "= - \\frac{3}{10} + \\frac{2 \\sqrt{3}}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{3}{5}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{16}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = \\frac{4}{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 150^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{3}{10} + \\frac{2 \\sqrt{3}}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 3,
+   "answer_compound": "-3/10 + 2*sqrt(3)/5",
+   "answer_reduction": "4/5",
+   "answer_sin2": "16/25",
+   "compound_a_deg": 150,
+   "compound_expand_latex": "(- \\frac{4}{5})(- \\frac{\\sqrt{3}}{2}) + (- \\frac{3}{5})(\\frac{1}{2})",
+   "compound_latex": "\\sin(\\theta + 150^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": 1,
+   "cos_t": "-3/5",
+   "hyp": 5,
+   "opp": 4,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\sin(180^\\circ + \\theta)",
+   "reduction_lhs": [
+    "sin",
+    180,
+    1
+   ],
+   "reduction_mid_latex": "-\\sin\\theta",
+   "sin_t": "-4/5",
+   "tan_t": "4/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "225/289",
+   "15/8",
+   "4/17 - 15*sqrt(3)/34"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{8}{17}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 17^2 - 8^2 = 225\\ \\Rightarrow\\ \\sin\\theta = - \\frac{15}{17}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{225}{289}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = \\frac{15}{8}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 60^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta - 60^\\circ) = (\\frac{8}{17})(\\frac{1}{2}) + (- \\frac{15}{17})(\\frac{\\sqrt{3}}{2})",
+      "= \\frac{4}{17} - \\frac{15 \\sqrt{3}}{34}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{8}{17}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{225}{289}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = \\frac{15}{8}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 60^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{4}{17} - \\frac{15 \\sqrt{3}}{34}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 8,
+   "answer_compound": "4/17 - 15*sqrt(3)/34",
+   "answer_reduction": "15/8",
+   "answer_sin2": "225/289",
+   "compound_a_deg": 60,
+   "compound_expand_latex": "(\\frac{8}{17})(\\frac{1}{2}) + (- \\frac{15}{17})(\\frac{\\sqrt{3}}{2})",
+   "compound_latex": "\\cos(\\theta - 60^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": -1,
+   "cos_t": "8/17",
+   "hyp": 17,
+   "opp": 15,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\tan(360^\\circ - \\theta)",
+   "reduction_lhs": [
+    "tan",
+    360,
+    -1
+   ],
+   "reduction_mid_latex": "-\\tan\\theta",
+   "sin_t": "-15/17",
+   "tan_t": "-15/8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "225/289",
+   "-8/17",
+   "-15/34 + 4*sqrt(3)/17"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{8}{17}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 17^2 - 8^2 = 225\\ \\Rightarrow\\ \\sin\\theta = - \\frac{15}{17}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{225}{289}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(-\\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(-\\theta) = \\cos\\theta = - \\frac{8}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta - 60^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta - 60^\\circ) = (- \\frac{15}{17})(\\frac{1}{2}) - (- \\frac{8}{17})(\\frac{\\sqrt{3}}{2})",
+      "= - \\frac{15}{34} + \\frac{4 \\sqrt{3}}{17}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{8}{17}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{225}{289}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(-\\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(-\\theta) = \\cos\\theta = - \\frac{8}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta - 60^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{15}{34} + \\frac{4 \\sqrt{3}}{17}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 8,
+   "answer_compound": "-15/34 + 4*sqrt(3)/17",
+   "answer_reduction": "-8/17",
+   "answer_sin2": "225/289",
+   "compound_a_deg": 60,
+   "compound_expand_latex": "(- \\frac{15}{17})(\\frac{1}{2}) - (- \\frac{8}{17})(\\frac{\\sqrt{3}}{2})",
+   "compound_latex": "\\sin(\\theta - 60^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": -1,
+   "cos_t": "-8/17",
+   "hyp": 17,
+   "opp": 15,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\cos(-\\theta)",
+   "reduction_lhs": [
+    "cos",
+    0,
+    -1
+   ],
+   "reduction_mid_latex": "\\cos\\theta",
+   "sin_t": "-15/17",
+   "tan_t": "15/8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "225/289",
+   "15/17",
+   "23*sqrt(2)/34"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{8}{17}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 17^2 - 8^2 = 225\\ \\Rightarrow\\ \\sin\\theta = - \\frac{15}{17}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{225}{289}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(360^\\circ - \\theta) = -\\sin\\theta = \\frac{15}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta + 45^\\circ) = (\\frac{8}{17})(\\frac{\\sqrt{2}}{2}) - (- \\frac{15}{17})(\\frac{\\sqrt{2}}{2})",
+      "= \\frac{23 \\sqrt{2}}{34}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{8}{17}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{225}{289}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(360^\\circ - \\theta) = -\\sin\\theta = \\frac{15}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{23 \\sqrt{2}}{34}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 8,
+   "answer_compound": "23*sqrt(2)/34",
+   "answer_reduction": "15/17",
+   "answer_sin2": "225/289",
+   "compound_a_deg": 45,
+   "compound_expand_latex": "(\\frac{8}{17})(\\frac{\\sqrt{2}}{2}) - (- \\frac{15}{17})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\cos(\\theta + 45^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": 1,
+   "cos_t": "8/17",
+   "hyp": 17,
+   "opp": 15,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\sin(360^\\circ - \\theta)",
+   "reduction_lhs": [
+    "sin",
+    360,
+    -1
+   ],
+   "reduction_mid_latex": "-\\sin\\theta",
+   "sin_t": "-15/17",
+   "tan_t": "-15/8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "400/841",
+   "20/21",
+   "-41*sqrt(2)/58"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{21}{29}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 29^2 - 21^2 = 400\\ \\Rightarrow\\ \\sin\\theta = \\frac{20}{29}\\ (\\text{quadrant } 2)",
+      "\\sin^2\\theta = \\frac{400}{841}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = \\frac{20}{21}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 135^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta + 135^\\circ) = (\\frac{20}{29})(- \\frac{\\sqrt{2}}{2}) + (- \\frac{21}{29})(\\frac{\\sqrt{2}}{2})",
+      "= - \\frac{41 \\sqrt{2}}{58}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{21}{29}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{400}{841}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = \\frac{20}{21}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 135^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{41 \\sqrt{2}}{58}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 21,
+   "answer_compound": "-41*sqrt(2)/58",
+   "answer_reduction": "20/21",
+   "answer_sin2": "400/841",
+   "compound_a_deg": 135,
+   "compound_expand_latex": "(\\frac{20}{29})(- \\frac{\\sqrt{2}}{2}) + (- \\frac{21}{29})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\sin(\\theta + 135^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": 1,
+   "cos_t": "-21/29",
+   "hyp": 29,
+   "opp": 20,
+   "quadrant": 2,
+   "range_latex": "90^\\circ < \\theta < 180^\\circ",
+   "reduction_latex": "\\tan(360^\\circ - \\theta)",
+   "reduction_lhs": [
+    "tan",
+    360,
+    -1
+   ],
+   "reduction_mid_latex": "-\\tan\\theta",
+   "sin_t": "20/29",
+   "tan_t": "-20/21"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "81/1681",
+   "-9/41",
+   "-31*sqrt(2)/82"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{40}{41}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 41^2 - 40^2 = 81\\ \\Rightarrow\\ \\sin\\theta = \\frac{9}{41}\\ (\\text{quadrant } 2)",
+      "\\sin^2\\theta = \\frac{81}{1681}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = - \\frac{9}{41}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta - 45^\\circ) = (- \\frac{40}{41})(\\frac{\\sqrt{2}}{2}) + (\\frac{9}{41})(\\frac{\\sqrt{2}}{2})",
+      "= - \\frac{31 \\sqrt{2}}{82}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{40}{41}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{81}{1681}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = - \\frac{9}{41}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{31 \\sqrt{2}}{82}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 40,
+   "answer_compound": "-31*sqrt(2)/82",
+   "answer_reduction": "-9/41",
+   "answer_sin2": "81/1681",
+   "compound_a_deg": 45,
+   "compound_expand_latex": "(- \\frac{40}{41})(\\frac{\\sqrt{2}}{2}) + (\\frac{9}{41})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\cos(\\theta - 45^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": -1,
+   "cos_t": "-40/41",
+   "hyp": 41,
+   "opp": 9,
+   "quadrant": 2,
+   "range_latex": "90^\\circ < \\theta < 180^\\circ",
+   "reduction_latex": "\\sin(180^\\circ + \\theta)",
+   "reduction_lhs": [
+    "sin",
+    180,
+    1
+   ],
+   "reduction_mid_latex": "-\\sin\\theta",
+   "sin_t": "9/41",
+   "tan_t": "-9/40"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "81/1681",
+   "-9/41",
+   "9/82 + 20*sqrt(3)/41"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{40}{41}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 41^2 - 40^2 = 81\\ \\Rightarrow\\ \\sin\\theta = \\frac{9}{41}\\ (\\text{quadrant } 2)",
+      "\\sin^2\\theta = \\frac{81}{1681}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = - \\frac{9}{41}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta - 60^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta - 60^\\circ) = (\\frac{9}{41})(\\frac{1}{2}) - (- \\frac{40}{41})(\\frac{\\sqrt{3}}{2})",
+      "= \\frac{9}{82} + \\frac{20 \\sqrt{3}}{41}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{40}{41}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{81}{1681}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = - \\frac{9}{41}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta - 60^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{9}{82} + \\frac{20 \\sqrt{3}}{41}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 40,
+   "answer_compound": "9/82 + 20*sqrt(3)/41",
+   "answer_reduction": "-9/41",
+   "answer_sin2": "81/1681",
+   "compound_a_deg": 60,
+   "compound_expand_latex": "(\\frac{9}{41})(\\frac{1}{2}) - (- \\frac{40}{41})(\\frac{\\sqrt{3}}{2})",
+   "compound_latex": "\\sin(\\theta - 60^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": -1,
+   "cos_t": "-40/41",
+   "hyp": 41,
+   "opp": 9,
+   "quadrant": 2,
+   "range_latex": "90^\\circ < \\theta < 180^\\circ",
+   "reduction_latex": "\\sin(180^\\circ + \\theta)",
+   "reduction_lhs": [
+    "sin",
+    180,
+    1
+   ],
+   "reduction_mid_latex": "-\\sin\\theta",
+   "sin_t": "9/41",
+   "tan_t": "-9/40"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "49/625",
+   "-7/24",
+   "17*sqrt(2)/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{24}{25}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 25^2 - 24^2 = 49\\ \\Rightarrow\\ \\sin\\theta = - \\frac{7}{25}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{49}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(180^\\circ - \\theta) = -\\tan\\theta = - \\frac{7}{24}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 135^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta - 135^\\circ) = (- \\frac{24}{25})(- \\frac{\\sqrt{2}}{2}) + (- \\frac{7}{25})(\\frac{\\sqrt{2}}{2})",
+      "= \\frac{17 \\sqrt{2}}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{24}{25}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{49}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(180^\\circ - \\theta) = -\\tan\\theta = - \\frac{7}{24}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 135^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{17 \\sqrt{2}}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 24,
+   "answer_compound": "17*sqrt(2)/50",
+   "answer_reduction": "-7/24",
+   "answer_sin2": "49/625",
+   "compound_a_deg": 135,
+   "compound_expand_latex": "(- \\frac{24}{25})(- \\frac{\\sqrt{2}}{2}) + (- \\frac{7}{25})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\cos(\\theta - 135^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": -1,
+   "cos_t": "-24/25",
+   "hyp": 25,
+   "opp": 7,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\tan(180^\\circ - \\theta)",
+   "reduction_lhs": [
+    "tan",
+    180,
+    -1
+   ],
+   "reduction_mid_latex": "-\\tan\\theta",
+   "sin_t": "-7/25",
+   "tan_t": "7/24"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "121/3721",
+   "11/61",
+   "11/122 - 30*sqrt(3)/61"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{60}{61}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 61^2 - 60^2 = 121\\ \\Rightarrow\\ \\sin\\theta = - \\frac{11}{61}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{121}{3721}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = \\frac{11}{61}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 30^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta + 30^\\circ) = (- \\frac{60}{61})(\\frac{\\sqrt{3}}{2}) - (- \\frac{11}{61})(\\frac{1}{2})",
+      "= \\frac{11}{122} - \\frac{30 \\sqrt{3}}{61}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{60}{61}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{121}{3721}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = \\frac{11}{61}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 30^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{11}{122} - \\frac{30 \\sqrt{3}}{61}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 60,
+   "answer_compound": "11/122 - 30*sqrt(3)/61",
+   "answer_reduction": "11/61",
+   "answer_sin2": "121/3721",
+   "compound_a_deg": 30,
+   "compound_expand_latex": "(- \\frac{60}{61})(\\frac{\\sqrt{3}}{2}) - (- \\frac{11}{61})(\\frac{1}{2})",
+   "compound_latex": "\\cos(\\theta + 30^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": 1,
+   "cos_t": "-60/61",
+   "hyp": 61,
+   "opp": 11,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\sin(180^\\circ + \\theta)",
+   "reduction_lhs": [
+    "sin",
+    180,
+    1
+   ],
+   "reduction_mid_latex": "-\\sin\\theta",
+   "sin_t": "-11/61",
+   "tan_t": "11/60"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "25/169",
+   "5/12",
+   "-6*sqrt(3)/13 - 5/26"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{12}{13}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 13^2 - 12^2 = 25\\ \\Rightarrow\\ \\sin\\theta = - \\frac{5}{13}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{25}{169}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(180^\\circ - \\theta) = -\\tan\\theta = \\frac{5}{12}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 150^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta - 150^\\circ) = (\\frac{12}{13})(- \\frac{\\sqrt{3}}{2}) + (- \\frac{5}{13})(\\frac{1}{2})",
+      "= - \\frac{6 \\sqrt{3}}{13} - \\frac{5}{26}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{12}{13}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{25}{169}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(180^\\circ - \\theta) = -\\tan\\theta = \\frac{5}{12}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 150^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{6 \\sqrt{3}}{13} - \\frac{5}{26}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 12,
+   "answer_compound": "-6*sqrt(3)/13 - 5/26",
+   "answer_reduction": "5/12",
+   "answer_sin2": "25/169",
+   "compound_a_deg": 150,
+   "compound_expand_latex": "(\\frac{12}{13})(- \\frac{\\sqrt{3}}{2}) + (- \\frac{5}{13})(\\frac{1}{2})",
+   "compound_latex": "\\cos(\\theta - 150^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": -1,
+   "cos_t": "12/13",
+   "hyp": 13,
+   "opp": 5,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\tan(180^\\circ - \\theta)",
+   "reduction_lhs": [
+    "tan",
+    180,
+    -1
+   ],
+   "reduction_mid_latex": "-\\tan\\theta",
+   "sin_t": "-5/13",
+   "tan_t": "-5/12"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "144/169",
+   "-5/13",
+   "5/26 - 6*sqrt(3)/13"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{5}{13}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 13^2 - 5^2 = 144\\ \\Rightarrow\\ \\sin\\theta = - \\frac{12}{13}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{144}{169}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(180^\\circ - \\theta) = -\\cos\\theta = - \\frac{5}{13}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 30^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta + 30^\\circ) = (- \\frac{12}{13})(\\frac{\\sqrt{3}}{2}) + (\\frac{5}{13})(\\frac{1}{2})",
+      "= \\frac{5}{26} - \\frac{6 \\sqrt{3}}{13}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{5}{13}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{144}{169}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(180^\\circ - \\theta) = -\\cos\\theta = - \\frac{5}{13}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta + 30^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{5}{26} - \\frac{6 \\sqrt{3}}{13}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 5,
+   "answer_compound": "5/26 - 6*sqrt(3)/13",
+   "answer_reduction": "-5/13",
+   "answer_sin2": "144/169",
+   "compound_a_deg": 30,
+   "compound_expand_latex": "(- \\frac{12}{13})(\\frac{\\sqrt{3}}{2}) + (\\frac{5}{13})(\\frac{1}{2})",
+   "compound_latex": "\\sin(\\theta + 30^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": 1,
+   "cos_t": "5/13",
+   "hyp": 13,
+   "opp": 12,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\cos(180^\\circ - \\theta)",
+   "reduction_lhs": [
+    "cos",
+    180,
+    -1
+   ],
+   "reduction_mid_latex": "-\\cos\\theta",
+   "sin_t": "-12/13",
+   "tan_t": "-12/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "49/625",
+   "24/25",
+   "17*sqrt(2)/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{24}{25}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 25^2 - 24^2 = 49\\ \\Rightarrow\\ \\sin\\theta = \\frac{7}{25}\\ (\\text{quadrant } 2)",
+      "\\sin^2\\theta = \\frac{49}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(180^\\circ - \\theta) = -\\cos\\theta = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta - 135^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(\\theta - 135^\\circ) = (\\frac{7}{25})(- \\frac{\\sqrt{2}}{2}) - (- \\frac{24}{25})(\\frac{\\sqrt{2}}{2})",
+      "= \\frac{17 \\sqrt{2}}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{24}{25}$ where $90^\\circ < \\theta < 180^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{49}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(180^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(180^\\circ - \\theta) = -\\cos\\theta = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(\\theta - 135^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{17 \\sqrt{2}}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 24,
+   "answer_compound": "17*sqrt(2)/50",
+   "answer_reduction": "24/25",
+   "answer_sin2": "49/625",
+   "compound_a_deg": 135,
+   "compound_expand_latex": "(\\frac{7}{25})(- \\frac{\\sqrt{2}}{2}) - (- \\frac{24}{25})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\sin(\\theta - 135^\\circ)",
+   "compound_outer": "sin",
+   "compound_sign": -1,
+   "cos_t": "-24/25",
+   "hyp": 25,
+   "opp": 7,
+   "quadrant": 2,
+   "range_latex": "90^\\circ < \\theta < 180^\\circ",
+   "reduction_latex": "\\cos(180^\\circ - \\theta)",
+   "reduction_lhs": [
+    "cos",
+    180,
+    -1
+   ],
+   "reduction_mid_latex": "-\\cos\\theta",
+   "sin_t": "7/25",
+   "tan_t": "-7/24"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "576/625",
+   "24/25",
+   "-12*sqrt(3)/25 - 7/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{7}{25}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 25^2 - 7^2 = 576\\ \\Rightarrow\\ \\sin\\theta = - \\frac{24}{25}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{576}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(360^\\circ - \\theta) = -\\sin\\theta = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 120^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta - 120^\\circ) = (\\frac{7}{25})(- \\frac{1}{2}) + (- \\frac{24}{25})(\\frac{\\sqrt{3}}{2})",
+      "= - \\frac{12 \\sqrt{3}}{25} - \\frac{7}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{7}{25}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{576}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(360^\\circ - \\theta) = -\\sin\\theta = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 120^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{12 \\sqrt{3}}{25} - \\frac{7}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 7,
+   "answer_compound": "-12*sqrt(3)/25 - 7/50",
+   "answer_reduction": "24/25",
+   "answer_sin2": "576/625",
+   "compound_a_deg": 120,
+   "compound_expand_latex": "(\\frac{7}{25})(- \\frac{1}{2}) + (- \\frac{24}{25})(\\frac{\\sqrt{3}}{2})",
+   "compound_latex": "\\cos(\\theta - 120^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": -1,
+   "cos_t": "7/25",
+   "hyp": 25,
+   "opp": 24,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\sin(360^\\circ - \\theta)",
+   "reduction_lhs": [
+    "sin",
+    360,
+    -1
+   ],
+   "reduction_mid_latex": "-\\sin\\theta",
+   "sin_t": "-24/25",
+   "tan_t": "-24/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "400/841",
+   "21/29",
+   "10/29 - 21*sqrt(3)/58"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{21}{29}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 29^2 - 21^2 = 400\\ \\Rightarrow\\ \\sin\\theta = - \\frac{20}{29}\\ (\\text{quadrant } 4)",
+      "\\sin^2\\theta = \\frac{400}{841}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(-\\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(-\\theta) = \\cos\\theta = \\frac{21}{29}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 150^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta + 150^\\circ) = (\\frac{21}{29})(- \\frac{\\sqrt{3}}{2}) - (- \\frac{20}{29})(\\frac{1}{2})",
+      "= \\frac{10}{29} - \\frac{21 \\sqrt{3}}{58}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = \\frac{21}{29}$ where $270^\\circ < \\theta < 360^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{400}{841}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(-\\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(-\\theta) = \\cos\\theta = \\frac{21}{29}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 150^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{10}{29} - \\frac{21 \\sqrt{3}}{58}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 21,
+   "answer_compound": "10/29 - 21*sqrt(3)/58",
+   "answer_reduction": "21/29",
+   "answer_sin2": "400/841",
+   "compound_a_deg": 150,
+   "compound_expand_latex": "(\\frac{21}{29})(- \\frac{\\sqrt{3}}{2}) - (- \\frac{20}{29})(\\frac{1}{2})",
+   "compound_latex": "\\cos(\\theta + 150^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": 1,
+   "cos_t": "21/29",
+   "hyp": 29,
+   "opp": 20,
+   "quadrant": 4,
+   "range_latex": "270^\\circ < \\theta < 360^\\circ",
+   "reduction_latex": "\\cos(-\\theta)",
+   "reduction_lhs": [
+    "cos",
+    0,
+    -1
+   ],
+   "reduction_mid_latex": "\\cos\\theta",
+   "sin_t": "-20/29",
+   "tan_t": "-20/21"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "144/169",
+   "-12/5",
+   "6/13 - 5*sqrt(3)/26"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{5}{13}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 13^2 - 5^2 = 144\\ \\Rightarrow\\ \\sin\\theta = - \\frac{12}{13}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{144}{169}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = - \\frac{12}{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 30^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta + 30^\\circ) = (- \\frac{5}{13})(\\frac{\\sqrt{3}}{2}) - (- \\frac{12}{13})(\\frac{1}{2})",
+      "= \\frac{6}{13} - \\frac{5 \\sqrt{3}}{26}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{5}{13}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{144}{169}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\tan(360^\\circ - \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(360^\\circ - \\theta) = -\\tan\\theta = - \\frac{12}{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 30^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= \\frac{6}{13} - \\frac{5 \\sqrt{3}}{26}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 5,
+   "answer_compound": "6/13 - 5*sqrt(3)/26",
+   "answer_reduction": "-12/5",
+   "answer_sin2": "144/169",
+   "compound_a_deg": 30,
+   "compound_expand_latex": "(- \\frac{5}{13})(\\frac{\\sqrt{3}}{2}) - (- \\frac{12}{13})(\\frac{1}{2})",
+   "compound_latex": "\\cos(\\theta + 30^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": 1,
+   "cos_t": "-5/13",
+   "hyp": 13,
+   "opp": 12,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\tan(360^\\circ - \\theta)",
+   "reduction_lhs": [
+    "tan",
+    360,
+    -1
+   ],
+   "reduction_mid_latex": "-\\tan\\theta",
+   "sin_t": "-12/13",
+   "tan_t": "12/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "144/1369",
+   "-35/37",
+   "-35*sqrt(3)/74 - 6/37"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{35}{37}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 37^2 - 35^2 = 144\\ \\Rightarrow\\ \\sin\\theta = - \\frac{12}{37}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{144}{1369}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(-\\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(-\\theta) = \\cos\\theta = - \\frac{35}{37}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 30^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta - 30^\\circ) = (- \\frac{35}{37})(\\frac{\\sqrt{3}}{2}) + (- \\frac{12}{37})(\\frac{1}{2})",
+      "= - \\frac{35 \\sqrt{3}}{74} - \\frac{6}{37}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{35}{37}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{144}{1369}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(-\\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos(-\\theta) = \\cos\\theta = - \\frac{35}{37}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 30^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{35 \\sqrt{3}}{74} - \\frac{6}{37}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 35,
+   "answer_compound": "-35*sqrt(3)/74 - 6/37",
+   "answer_reduction": "-35/37",
+   "answer_sin2": "144/1369",
+   "compound_a_deg": 30,
+   "compound_expand_latex": "(- \\frac{35}{37})(\\frac{\\sqrt{3}}{2}) + (- \\frac{12}{37})(\\frac{1}{2})",
+   "compound_latex": "\\cos(\\theta - 30^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": -1,
+   "cos_t": "-35/37",
+   "hyp": 37,
+   "opp": 12,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\cos(-\\theta)",
+   "reduction_lhs": [
+    "cos",
+    0,
+    -1
+   ],
+   "reduction_mid_latex": "\\cos\\theta",
+   "sin_t": "-12/37",
+   "tan_t": "12/35"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "576/625",
+   "24/25",
+   "-31*sqrt(2)/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{7}{25}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 25^2 - 7^2 = 576\\ \\Rightarrow\\ \\sin\\theta = - \\frac{24}{25}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{576}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta - 45^\\circ) = (- \\frac{7}{25})(\\frac{\\sqrt{2}}{2}) + (- \\frac{24}{25})(\\frac{\\sqrt{2}}{2})",
+      "= - \\frac{31 \\sqrt{2}}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{7}{25}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{576}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta - 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{31 \\sqrt{2}}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 7,
+   "answer_compound": "-31*sqrt(2)/50",
+   "answer_reduction": "24/25",
+   "answer_sin2": "576/625",
+   "compound_a_deg": 45,
+   "compound_expand_latex": "(- \\frac{7}{25})(\\frac{\\sqrt{2}}{2}) + (- \\frac{24}{25})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\cos(\\theta - 45^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": -1,
+   "cos_t": "-7/25",
+   "hyp": 25,
+   "opp": 24,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\sin(180^\\circ + \\theta)",
+   "reduction_lhs": [
+    "sin",
+    180,
+    1
+   ],
+   "reduction_mid_latex": "-\\sin\\theta",
+   "sin_t": "-24/25",
+   "tan_t": "24/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "121/3721",
+   "11/61",
+   "-49*sqrt(2)/122"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{60}{61}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "y^2 = 61^2 - 60^2 = 121\\ \\Rightarrow\\ \\sin\\theta = - \\frac{11}{61}\\ (\\text{quadrant } 3)",
+      "\\sin^2\\theta = \\frac{121}{3721}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = \\frac{11}{61}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(\\theta + 45^\\circ) = (- \\frac{60}{61})(\\frac{\\sqrt{2}}{2}) - (- \\frac{11}{61})(\\frac{\\sqrt{2}}{2})",
+      "= - \\frac{49 \\sqrt{2}}{122}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $\\cos\\theta = - \\frac{60}{61}$ where $180^\\circ < \\theta < 270^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine, without using a calculator, the value of $\\sin^2\\theta$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin^2\\theta = \\frac{121}{3721}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\sin(180^\\circ + \\theta)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin(180^\\circ + \\theta) = -\\sin\\theta = \\frac{11}{61}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value of $\\cos(\\theta + 45^\\circ)$.",
+     "marks": 4,
+     "memo_steps": [
+      "= - \\frac{49 \\sqrt{2}}{122}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "adj": 60,
+   "answer_compound": "-49*sqrt(2)/122",
+   "answer_reduction": "11/61",
+   "answer_sin2": "121/3721",
+   "compound_a_deg": 45,
+   "compound_expand_latex": "(- \\frac{60}{61})(\\frac{\\sqrt{2}}{2}) - (- \\frac{11}{61})(\\frac{\\sqrt{2}}{2})",
+   "compound_latex": "\\cos(\\theta + 45^\\circ)",
+   "compound_outer": "cos",
+   "compound_sign": 1,
+   "cos_t": "-60/61",
+   "hyp": 61,
+   "opp": 11,
+   "quadrant": 3,
+   "range_latex": "180^\\circ < \\theta < 270^\\circ",
+   "reduction_latex": "\\sin(180^\\circ + \\theta)",
+   "reduction_lhs": [
+    "sin",
+    180,
+    1
+   ],
+   "reduction_mid_latex": "-\\sin\\theta",
+   "sin_t": "-11/61",
+   "tan_t": "11/60"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_sin2"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduction"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_compound"
+   }
+  ]
+ }
+}

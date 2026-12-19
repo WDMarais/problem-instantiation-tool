@@ -1,0 +1,5042 @@
+{
+ "0": {
+  "canonicals": [
+   "10387/15",
+   "307.9976",
+   "7",
+   "24"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}271,\\ 314,\\ 322,\\ 326,\\ 420, \\\\ 538,\\ 633,\\ 755,\\ 767,\\ 796, \\\\ 844,\\ 1009,\\ 1086,\\ 1096,\\ 1210\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10387}{15} = 692{,}47"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 308{,}0"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (384{,}47;\\ 1000{,}47)",
+      "\\text{premiums in this interval} = 7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R852,05. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1653\\times (1 + \\tfrac{18}{100}) = 1950{,}54",
+      "\\text{at/above R500 (10 values): sum } = 8734",
+      "\\frac{1950{,}54 + 8734\\left(1 + \\tfrac{k}{100}\\right)}{15} = 852{,}05",
+      "\\Rightarrow\\ k = 24"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}271,\\ 314,\\ 322,\\ 326,\\ 420, \\\\ 538,\\ 633,\\ 755,\\ 767,\\ 796, \\\\ 844,\\ 1009,\\ 1086,\\ 1096,\\ 1210\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10387}{15} = 692{,}47"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 308{,}0"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R852,05. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 24"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    271,
+    314,
+    322,
+    326,
+    420,
+    538,
+    633,
+    755,
+    767,
+    796,
+    844,
+    1009,
+    1086,
+    1096,
+    1210
+   ],
+   "high_count": 10,
+   "high_sum": 8734,
+   "k": 24,
+   "low_count": 5,
+   "low_increased": 1950.54,
+   "low_pct": 18,
+   "low_sum": 1653,
+   "mean": "10387/15",
+   "n": 15,
+   "new_mean": "127807/150",
+   "new_mean_presented": 852.05,
+   "stddev": 307.9976,
+   "threshold": 500,
+   "within_1sd": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "3337/5",
+   "363.8342",
+   "8",
+   "24"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}124,\\ 178,\\ 249,\\ 312,\\ 361, \\\\ 395,\\ 549,\\ 642,\\ 897,\\ 918, \\\\ 1006,\\ 1040,\\ 1087,\\ 1119,\\ 1134\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10011}{15} = 667{,}4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 363{,}83"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (303{,}57;\\ 1031{,}23)",
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R821,1. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (6 values): } 1619\\times (1 + \\tfrac{18}{100}) = 1910{,}42",
+      "\\text{at/above R500 (9 values): sum } = 8392",
+      "\\frac{1910{,}42 + 8392\\left(1 + \\tfrac{k}{100}\\right)}{15} = 821{,}1",
+      "\\Rightarrow\\ k = 24"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}124,\\ 178,\\ 249,\\ 312,\\ 361, \\\\ 395,\\ 549,\\ 642,\\ 897,\\ 918, \\\\ 1006,\\ 1040,\\ 1087,\\ 1119,\\ 1134\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10011}{15} = 667{,}4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 363{,}83"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R821,1. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 24"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    124,
+    178,
+    249,
+    312,
+    361,
+    395,
+    549,
+    642,
+    897,
+    918,
+    1006,
+    1040,
+    1087,
+    1119,
+    1134
+   ],
+   "high_count": 9,
+   "high_sum": 8392,
+   "k": 24,
+   "low_count": 6,
+   "low_increased": 1910.42,
+   "low_pct": 18,
+   "low_sum": 1619,
+   "mean": "3337/5",
+   "n": 15,
+   "new_mean": "8211/10",
+   "new_mean_presented": 821.1,
+   "stddev": 363.8342,
+   "threshold": 500,
+   "within_1sd": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "3503/5",
+   "373.776",
+   "7",
+   "15"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}150,\\ 186,\\ 190,\\ 275,\\ 448, \\\\ 542,\\ 631,\\ 688,\\ 791,\\ 998, \\\\ 1067,\\ 1108,\\ 1123,\\ 1126,\\ 1186\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10509}{15} = 700{,}6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 373{,}78"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (326{,}82;\\ 1074{,}38)",
+      "\\text{premiums in this interval} = 7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R805,69. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1249\\times (1 + \\tfrac{15}{100}) = 1436{,}35",
+      "\\text{at/above R500 (10 values): sum } = 9260",
+      "\\frac{1436{,}35 + 9260\\left(1 + \\tfrac{k}{100}\\right)}{15} = 805{,}69",
+      "\\Rightarrow\\ k = 15"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}150,\\ 186,\\ 190,\\ 275,\\ 448, \\\\ 542,\\ 631,\\ 688,\\ 791,\\ 998, \\\\ 1067,\\ 1108,\\ 1123,\\ 1126,\\ 1186\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10509}{15} = 700{,}6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 373{,}78"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R805,69. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 15"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    150,
+    186,
+    190,
+    275,
+    448,
+    542,
+    631,
+    688,
+    791,
+    998,
+    1067,
+    1108,
+    1123,
+    1126,
+    1186
+   ],
+   "high_count": 10,
+   "high_sum": 9260,
+   "k": 15,
+   "low_count": 5,
+   "low_increased": 1436.35,
+   "low_pct": 15,
+   "low_sum": 1249,
+   "mean": "3503/5",
+   "n": 15,
+   "new_mean": "80569/100",
+   "new_mean_presented": 805.69,
+   "stddev": 373.776,
+   "threshold": 500,
+   "within_1sd": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "12118/15",
+   "335.0528",
+   "9",
+   "28"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}305,\\ 312,\\ 410,\\ 498,\\ 501, \\\\ 508,\\ 741,\\ 1034,\\ 1045,\\ 1046, \\\\ 1073,\\ 1094,\\ 1160,\\ 1168,\\ 1223\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{12118}{15} = 807{,}87"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 335{,}05"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (472{,}82;\\ 1142{,}92)",
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R1015,77. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (4 values): } 1525\\times (1 + \\tfrac{10}{100}) = 1677{,}5",
+      "\\text{at/above R500 (11 values): sum } = 10593",
+      "\\frac{1677{,}5 + 10593\\left(1 + \\tfrac{k}{100}\\right)}{15} = 1015{,}77",
+      "\\Rightarrow\\ k = 28"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}305,\\ 312,\\ 410,\\ 498,\\ 501, \\\\ 508,\\ 741,\\ 1034,\\ 1045,\\ 1046, \\\\ 1073,\\ 1094,\\ 1160,\\ 1168,\\ 1223\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{12118}{15} = 807{,}87"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 335{,}05"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R1015,77. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 28"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    305,
+    312,
+    410,
+    498,
+    501,
+    508,
+    741,
+    1034,
+    1045,
+    1046,
+    1073,
+    1094,
+    1160,
+    1168,
+    1223
+   ],
+   "high_count": 11,
+   "high_sum": 10593,
+   "k": 28,
+   "low_count": 4,
+   "low_increased": 1677.5,
+   "low_pct": 10,
+   "low_sum": 1525,
+   "mean": "12118/15",
+   "n": 15,
+   "new_mean": "761827/750",
+   "new_mean_presented": 1015.77,
+   "stddev": 335.0528,
+   "threshold": 500,
+   "within_1sd": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "2228/3",
+   "336.1132",
+   "10",
+   "20"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}123,\\ 142,\\ 412,\\ 417,\\ 586, \\\\ 670,\\ 681,\\ 836,\\ 887,\\ 901, \\\\ 1021,\\ 1062,\\ 1091,\\ 1108,\\ 1203\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{11140}{15} = 742{,}67"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 336{,}11"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (406{,}56;\\ 1078{,}78)",
+      "\\text{premiums in this interval} = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R887,55. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (4 values): } 1094\\times (1 + \\tfrac{15}{100}) = 1258{,}1",
+      "\\text{at/above R500 (11 values): sum } = 10046",
+      "\\frac{1258{,}1 + 10046\\left(1 + \\tfrac{k}{100}\\right)}{15} = 887{,}55",
+      "\\Rightarrow\\ k = 20"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}123,\\ 142,\\ 412,\\ 417,\\ 586, \\\\ 670,\\ 681,\\ 836,\\ 887,\\ 901, \\\\ 1021,\\ 1062,\\ 1091,\\ 1108,\\ 1203\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{11140}{15} = 742{,}67"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 336{,}11"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R887,55. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 20"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    123,
+    142,
+    412,
+    417,
+    586,
+    670,
+    681,
+    836,
+    887,
+    901,
+    1021,
+    1062,
+    1091,
+    1108,
+    1203
+   ],
+   "high_count": 11,
+   "high_sum": 10046,
+   "k": 20,
+   "low_count": 4,
+   "low_increased": 1258.1,
+   "low_pct": 15,
+   "low_sum": 1094,
+   "mean": "2228/3",
+   "n": 15,
+   "new_mean": "133133/150",
+   "new_mean_presented": 887.55,
+   "stddev": 336.1132,
+   "threshold": 500,
+   "within_1sd": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "2888/5",
+   "257.1518",
+   "11",
+   "15"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}181,\\ 265,\\ 378,\\ 386,\\ 421, \\\\ 500,\\ 503,\\ 558,\\ 581,\\ 592, \\\\ 650,\\ 715,\\ 723,\\ 1003,\\ 1208\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{8664}{15} = 577{,}6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 257{,}15"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (320{,}45;\\ 834{,}75)",
+      "\\text{premiums in this interval} = 11"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 20%, and those equal to or above R500 by $k$%. The new mean premium was R669,68. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1631\\times (1 + \\tfrac{20}{100}) = 1957{,}2",
+      "\\text{at/above R500 (10 values): sum } = 7033",
+      "\\frac{1957{,}2 + 7033\\left(1 + \\tfrac{k}{100}\\right)}{15} = 669{,}68",
+      "\\Rightarrow\\ k = 15"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}181,\\ 265,\\ 378,\\ 386,\\ 421, \\\\ 500,\\ 503,\\ 558,\\ 581,\\ 592, \\\\ 650,\\ 715,\\ 723,\\ 1003,\\ 1208\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{8664}{15} = 577{,}6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 257{,}15"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 11"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 20%, and those equal to or above R500 by $k$%. The new mean premium was R669,68. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 15"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    181,
+    265,
+    378,
+    386,
+    421,
+    500,
+    503,
+    558,
+    581,
+    592,
+    650,
+    715,
+    723,
+    1003,
+    1208
+   ],
+   "high_count": 10,
+   "high_sum": 7033,
+   "k": 15,
+   "low_count": 5,
+   "low_increased": 1957.2,
+   "low_pct": 20,
+   "low_sum": 1631,
+   "mean": "2888/5",
+   "n": 15,
+   "new_mean": "200903/300",
+   "new_mean_presented": 669.68,
+   "stddev": 257.1518,
+   "threshold": 500,
+   "within_1sd": 11
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "9332/15",
+   "325.4435",
+   "10",
+   "24"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}141,\\ 176,\\ 263,\\ 371,\\ 426, \\\\ 449,\\ 457,\\ 653,\\ 683,\\ 766, \\\\ 810,\\ 853,\\ 858,\\ 1177,\\ 1249\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9332}{15} = 622{,}13"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 325{,}44"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (296{,}69;\\ 947{,}57)",
+      "\\text{premiums in this interval} = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R750,14. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (7 values): } 2283\\times (1 + \\tfrac{10}{100}) = 2511{,}3",
+      "\\text{at/above R500 (8 values): sum } = 7049",
+      "\\frac{2511{,}3 + 7049\\left(1 + \\tfrac{k}{100}\\right)}{15} = 750{,}14",
+      "\\Rightarrow\\ k = 24"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}141,\\ 176,\\ 263,\\ 371,\\ 426, \\\\ 449,\\ 457,\\ 653,\\ 683,\\ 766, \\\\ 810,\\ 853,\\ 858,\\ 1177,\\ 1249\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9332}{15} = 622{,}13"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 325{,}44"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R750,14. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 24"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    141,
+    176,
+    263,
+    371,
+    426,
+    449,
+    457,
+    653,
+    683,
+    766,
+    810,
+    853,
+    858,
+    1177,
+    1249
+   ],
+   "high_count": 8,
+   "high_sum": 7049,
+   "k": 24,
+   "low_count": 7,
+   "low_increased": 2511.3,
+   "low_pct": 10,
+   "low_sum": 2283,
+   "mean": "9332/15",
+   "n": 15,
+   "new_mean": "562603/750",
+   "new_mean_presented": 750.14,
+   "stddev": 325.4435,
+   "threshold": 500,
+   "within_1sd": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "8506/15",
+   "322.5051",
+   "9",
+   "28"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}143,\\ 154,\\ 194,\\ 232,\\ 359, \\\\ 421,\\ 443,\\ 547,\\ 609,\\ 610, \\\\ 812,\\ 848,\\ 872,\\ 1075,\\ 1187\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{8506}{15} = 567{,}07"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 322{,}51"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (244{,}56;\\ 889{,}58)",
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R708,98. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (7 values): } 1946\\times (1 + \\tfrac{15}{100}) = 2237{,}9",
+      "\\text{at/above R500 (8 values): sum } = 6560",
+      "\\frac{2237{,}9 + 6560\\left(1 + \\tfrac{k}{100}\\right)}{15} = 708{,}98",
+      "\\Rightarrow\\ k = 28"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}143,\\ 154,\\ 194,\\ 232,\\ 359, \\\\ 421,\\ 443,\\ 547,\\ 609,\\ 610, \\\\ 812,\\ 848,\\ 872,\\ 1075,\\ 1187\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{8506}{15} = 567{,}07"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 322{,}51"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R708,98. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 28"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    143,
+    154,
+    194,
+    232,
+    359,
+    421,
+    443,
+    547,
+    609,
+    610,
+    812,
+    848,
+    872,
+    1075,
+    1187
+   ],
+   "high_count": 8,
+   "high_sum": 6560,
+   "k": 28,
+   "low_count": 7,
+   "low_increased": 2237.9,
+   "low_pct": 15,
+   "low_sum": 1946,
+   "mean": "8506/15",
+   "n": 15,
+   "new_mean": "35449/50",
+   "new_mean_presented": 708.98,
+   "stddev": 322.5051,
+   "threshold": 500,
+   "within_1sd": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "9163/15",
+   "286.1931",
+   "10",
+   "28"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}161,\\ 165,\\ 176,\\ 410,\\ 435, \\\\ 571,\\ 579,\\ 639,\\ 726,\\ 754, \\\\ 755,\\ 806,\\ 860,\\ 1055,\\ 1071\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9163}{15} = 610{,}87"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 286{,}19"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (324{,}68;\\ 897{,}06)",
+      "\\text{premiums in this interval} = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R770,24. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1347\\times (1 + \\tfrac{15}{100}) = 1549{,}05",
+      "\\text{at/above R500 (10 values): sum } = 7816",
+      "\\frac{1549{,}05 + 7816\\left(1 + \\tfrac{k}{100}\\right)}{15} = 770{,}24",
+      "\\Rightarrow\\ k = 28"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}161,\\ 165,\\ 176,\\ 410,\\ 435, \\\\ 571,\\ 579,\\ 639,\\ 726,\\ 754, \\\\ 755,\\ 806,\\ 860,\\ 1055,\\ 1071\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9163}{15} = 610{,}87"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 286{,}19"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R770,24. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 28"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    161,
+    165,
+    176,
+    410,
+    435,
+    571,
+    579,
+    639,
+    726,
+    754,
+    755,
+    806,
+    860,
+    1055,
+    1071
+   ],
+   "high_count": 10,
+   "high_sum": 7816,
+   "k": 28,
+   "low_count": 5,
+   "low_increased": 1549.05,
+   "low_pct": 15,
+   "low_sum": 1347,
+   "mean": "9163/15",
+   "n": 15,
+   "new_mean": "1155353/1500",
+   "new_mean_presented": 770.24,
+   "stddev": 286.1931,
+   "threshold": 500,
+   "within_1sd": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "3378/5",
+   "337.913",
+   "10",
+   "18"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}247,\\ 261,\\ 372,\\ 401,\\ 406, \\\\ 429,\\ 522,\\ 550,\\ 753,\\ 770, \\\\ 797,\\ 942,\\ 1211,\\ 1225,\\ 1248\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10134}{15} = 675{,}6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 337{,}91"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (337{,}69;\\ 1013{,}51)",
+      "\\text{premiums in this interval} = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R797,21. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (6 values): } 2116\\times (1 + \\tfrac{18}{100}) = 2496{,}88",
+      "\\text{at/above R500 (9 values): sum } = 8018",
+      "\\frac{2496{,}88 + 8018\\left(1 + \\tfrac{k}{100}\\right)}{15} = 797{,}21",
+      "\\Rightarrow\\ k = 18"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}247,\\ 261,\\ 372,\\ 401,\\ 406, \\\\ 429,\\ 522,\\ 550,\\ 753,\\ 770, \\\\ 797,\\ 942,\\ 1211,\\ 1225,\\ 1248\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10134}{15} = 675{,}6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 337{,}91"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R797,21. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 18"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    247,
+    261,
+    372,
+    401,
+    406,
+    429,
+    522,
+    550,
+    753,
+    770,
+    797,
+    942,
+    1211,
+    1225,
+    1248
+   ],
+   "high_count": 9,
+   "high_sum": 8018,
+   "k": 18,
+   "low_count": 6,
+   "low_increased": 2496.88,
+   "low_pct": 18,
+   "low_sum": 2116,
+   "mean": "3378/5",
+   "n": 15,
+   "new_mean": "99651/125",
+   "new_mean_presented": 797.21,
+   "stddev": 337.913,
+   "threshold": 500,
+   "within_1sd": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "770",
+   "326.2292",
+   "7",
+   "30"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}327,\\ 389,\\ 417,\\ 448,\\ 508, \\\\ 532,\\ 543,\\ 651,\\ 953,\\ 1014, \\\\ 1103,\\ 1135,\\ 1145,\\ 1171,\\ 1214\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{11550}{15} = 770{,}0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 326{,}23"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (443{,}77;\\ 1096{,}23)",
+      "\\text{premiums in this interval} = 7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R985,19. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (4 values): } 1581\\times (1 + \\tfrac{15}{100}) = 1818{,}15",
+      "\\text{at/above R500 (11 values): sum } = 9969",
+      "\\frac{1818{,}15 + 9969\\left(1 + \\tfrac{k}{100}\\right)}{15} = 985{,}19",
+      "\\Rightarrow\\ k = 30"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}327,\\ 389,\\ 417,\\ 448,\\ 508, \\\\ 532,\\ 543,\\ 651,\\ 953,\\ 1014, \\\\ 1103,\\ 1135,\\ 1145,\\ 1171,\\ 1214\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{11550}{15} = 770{,}0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 326{,}23"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R985,19. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 30"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    327,
+    389,
+    417,
+    448,
+    508,
+    532,
+    543,
+    651,
+    953,
+    1014,
+    1103,
+    1135,
+    1145,
+    1171,
+    1214
+   ],
+   "high_count": 11,
+   "high_sum": 9969,
+   "k": 30,
+   "low_count": 4,
+   "low_increased": 1818.15,
+   "low_pct": 15,
+   "low_sum": 1581,
+   "mean": "770",
+   "n": 15,
+   "new_mean": "98519/100",
+   "new_mean_presented": 985.19,
+   "stddev": 326.2292,
+   "threshold": 500,
+   "within_1sd": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "10949/15",
+   "308.8984",
+   "9",
+   "18"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}208,\\ 340,\\ 367,\\ 423,\\ 528, \\\\ 653,\\ 654,\\ 712,\\ 790,\\ 831, \\\\ 925,\\ 963,\\ 1167,\\ 1185,\\ 1203\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10949}{15} = 729{,}93"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 308{,}9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (421{,}03;\\ 1038{,}83)",
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R858,65. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (4 values): } 1338\\times (1 + \\tfrac{15}{100}) = 1538{,}7",
+      "\\text{at/above R500 (11 values): sum } = 9611",
+      "\\frac{1538{,}7 + 9611\\left(1 + \\tfrac{k}{100}\\right)}{15} = 858{,}65",
+      "\\Rightarrow\\ k = 18"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}208,\\ 340,\\ 367,\\ 423,\\ 528, \\\\ 653,\\ 654,\\ 712,\\ 790,\\ 831, \\\\ 925,\\ 963,\\ 1167,\\ 1185,\\ 1203\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10949}{15} = 729{,}93"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 308{,}9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 15%, and those equal to or above R500 by $k$%. The new mean premium was R858,65. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 18"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    208,
+    340,
+    367,
+    423,
+    528,
+    653,
+    654,
+    712,
+    790,
+    831,
+    925,
+    963,
+    1167,
+    1185,
+    1203
+   ],
+   "high_count": 11,
+   "high_sum": 9611,
+   "k": 18,
+   "low_count": 4,
+   "low_increased": 1538.7,
+   "low_pct": 15,
+   "low_sum": 1338,
+   "mean": "10949/15",
+   "n": 15,
+   "new_mean": "321992/375",
+   "new_mean_presented": 858.65,
+   "stddev": 308.8984,
+   "threshold": 500,
+   "within_1sd": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "9941/15",
+   "328.5772",
+   "8",
+   "24"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}193,\\ 235,\\ 293,\\ 307,\\ 444, \\\\ 466,\\ 554,\\ 635,\\ 751,\\ 859, \\\\ 881,\\ 925,\\ 1002,\\ 1162,\\ 1234\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9941}{15} = 662{,}73"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 328{,}58"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (334{,}15;\\ 991{,}31)",
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R814,04. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (6 values): } 1938\\times (1 + \\tfrac{18}{100}) = 2286{,}84",
+      "\\text{at/above R500 (9 values): sum } = 8003",
+      "\\frac{2286{,}84 + 8003\\left(1 + \\tfrac{k}{100}\\right)}{15} = 814{,}04",
+      "\\Rightarrow\\ k = 24"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}193,\\ 235,\\ 293,\\ 307,\\ 444, \\\\ 466,\\ 554,\\ 635,\\ 751,\\ 859, \\\\ 881,\\ 925,\\ 1002,\\ 1162,\\ 1234\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9941}{15} = 662{,}73"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 328{,}58"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R814,04. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 24"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    193,
+    235,
+    293,
+    307,
+    444,
+    466,
+    554,
+    635,
+    751,
+    859,
+    881,
+    925,
+    1002,
+    1162,
+    1234
+   ],
+   "high_count": 9,
+   "high_sum": 8003,
+   "k": 24,
+   "low_count": 6,
+   "low_increased": 2286.84,
+   "low_pct": 18,
+   "low_sum": 1938,
+   "mean": "9941/15",
+   "n": 15,
+   "new_mean": "305264/375",
+   "new_mean_presented": 814.04,
+   "stddev": 328.5772,
+   "threshold": 500,
+   "within_1sd": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "9601/15",
+   "305.3493",
+   "6",
+   "21"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}175,\\ 273,\\ 327,\\ 331,\\ 376, \\\\ 429,\\ 466,\\ 652,\\ 773,\\ 790, \\\\ 953,\\ 962,\\ 963,\\ 1040,\\ 1091\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9601}{15} = 640{,}07"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 305{,}35"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (334{,}72;\\ 945{,}42)",
+      "\\text{premiums in this interval} = 6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R760,22. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (7 values): } 2377\\times (1 + \\tfrac{12}{100}) = 2662{,}24",
+      "\\text{at/above R500 (8 values): sum } = 7224",
+      "\\frac{2662{,}24 + 7224\\left(1 + \\tfrac{k}{100}\\right)}{15} = 760{,}22",
+      "\\Rightarrow\\ k = 21"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}175,\\ 273,\\ 327,\\ 331,\\ 376, \\\\ 429,\\ 466,\\ 652,\\ 773,\\ 790, \\\\ 953,\\ 962,\\ 963,\\ 1040,\\ 1091\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9601}{15} = 640{,}07"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 305{,}35"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R760,22. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 21"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    175,
+    273,
+    327,
+    331,
+    376,
+    429,
+    466,
+    652,
+    773,
+    790,
+    953,
+    962,
+    963,
+    1040,
+    1091
+   ],
+   "high_count": 8,
+   "high_sum": 7224,
+   "k": 21,
+   "low_count": 7,
+   "low_increased": 2662.24,
+   "low_pct": 12,
+   "low_sum": 2377,
+   "mean": "9601/15",
+   "n": 15,
+   "new_mean": "285082/375",
+   "new_mean_presented": 760.22,
+   "stddev": 305.3493,
+   "threshold": 500,
+   "within_1sd": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "3546/5",
+   "344.4219",
+   "9",
+   "20"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}189,\\ 206,\\ 261,\\ 357,\\ 416, \\\\ 595,\\ 596,\\ 793,\\ 874,\\ 953, \\\\ 996,\\ 1014,\\ 1024,\\ 1138,\\ 1226\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10638}{15} = 709{,}2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 344{,}42"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (364{,}78;\\ 1053{,}62)",
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R841,51. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1429\\times (1 + \\tfrac{10}{100}) = 1571{,}9",
+      "\\text{at/above R500 (10 values): sum } = 9209",
+      "\\frac{1571{,}9 + 9209\\left(1 + \\tfrac{k}{100}\\right)}{15} = 841{,}51",
+      "\\Rightarrow\\ k = 20"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}189,\\ 206,\\ 261,\\ 357,\\ 416, \\\\ 595,\\ 596,\\ 793,\\ 874,\\ 953, \\\\ 996,\\ 1014,\\ 1024,\\ 1138,\\ 1226\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10638}{15} = 709{,}2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 344{,}42"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R841,51. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 20"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    189,
+    206,
+    261,
+    357,
+    416,
+    595,
+    596,
+    793,
+    874,
+    953,
+    996,
+    1014,
+    1024,
+    1138,
+    1226
+   ],
+   "high_count": 10,
+   "high_sum": 9209,
+   "k": 20,
+   "low_count": 5,
+   "low_increased": 1571.9,
+   "low_pct": 10,
+   "low_sum": 1429,
+   "mean": "3546/5",
+   "n": 15,
+   "new_mean": "126227/150",
+   "new_mean_presented": 841.51,
+   "stddev": 344.4219,
+   "threshold": 500,
+   "within_1sd": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "613",
+   "305.7986",
+   "9",
+   "15"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}168,\\ 221,\\ 283,\\ 366,\\ 407, \\\\ 486,\\ 497,\\ 594,\\ 616,\\ 671, \\\\ 774,\\ 827,\\ 1000,\\ 1035,\\ 1250\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9195}{15} = 613{,}0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 305{,}8"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (307{,}2;\\ 918{,}8)",
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R696,86. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (7 values): } 2428\\times (1 + \\tfrac{10}{100}) = 2670{,}8",
+      "\\text{at/above R500 (8 values): sum } = 6767",
+      "\\frac{2670{,}8 + 6767\\left(1 + \\tfrac{k}{100}\\right)}{15} = 696{,}86",
+      "\\Rightarrow\\ k = 15"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}168,\\ 221,\\ 283,\\ 366,\\ 407, \\\\ 486,\\ 497,\\ 594,\\ 616,\\ 671, \\\\ 774,\\ 827,\\ 1000,\\ 1035,\\ 1250\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9195}{15} = 613{,}0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 305{,}8"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R696,86. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 15"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    168,
+    221,
+    283,
+    366,
+    407,
+    486,
+    497,
+    594,
+    616,
+    671,
+    774,
+    827,
+    1000,
+    1035,
+    1250
+   ],
+   "high_count": 8,
+   "high_sum": 6767,
+   "k": 15,
+   "low_count": 7,
+   "low_increased": 2670.8,
+   "low_pct": 10,
+   "low_sum": 2428,
+   "mean": "613",
+   "n": 15,
+   "new_mean": "209057/300",
+   "new_mean_presented": 696.86,
+   "stddev": 305.7986,
+   "threshold": 500,
+   "within_1sd": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "10214/15",
+   "321.401",
+   "9",
+   "18"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}148,\\ 154,\\ 291,\\ 386,\\ 513, \\\\ 572,\\ 667,\\ 713,\\ 748,\\ 853, \\\\ 896,\\ 987,\\ 1030,\\ 1051,\\ 1205\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10214}{15} = 680{,}93"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 321{,}4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (359{,}53;\\ 1002{,}33)",
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R798,28. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (4 values): } 979\\times (1 + \\tfrac{10}{100}) = 1076{,}9",
+      "\\text{at/above R500 (11 values): sum } = 9235",
+      "\\frac{1076{,}9 + 9235\\left(1 + \\tfrac{k}{100}\\right)}{15} = 798{,}28",
+      "\\Rightarrow\\ k = 18"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}148,\\ 154,\\ 291,\\ 386,\\ 513, \\\\ 572,\\ 667,\\ 713,\\ 748,\\ 853, \\\\ 896,\\ 987,\\ 1030,\\ 1051,\\ 1205\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10214}{15} = 680{,}93"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 321{,}4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R798,28. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 18"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    148,
+    154,
+    291,
+    386,
+    513,
+    572,
+    667,
+    713,
+    748,
+    853,
+    896,
+    987,
+    1030,
+    1051,
+    1205
+   ],
+   "high_count": 11,
+   "high_sum": 9235,
+   "k": 18,
+   "low_count": 4,
+   "low_increased": 1076.9,
+   "low_pct": 10,
+   "low_sum": 979,
+   "mean": "10214/15",
+   "n": 15,
+   "new_mean": "19957/25",
+   "new_mean_presented": 798.28,
+   "stddev": 321.401,
+   "threshold": 500,
+   "within_1sd": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "2934/5",
+   "311.6026",
+   "9",
+   "30"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}146,\\ 177,\\ 307,\\ 356,\\ 429, \\\\ 462,\\ 466,\\ 493,\\ 517,\\ 567, \\\\ 700,\\ 904,\\ 1023,\\ 1077,\\ 1178\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{8802}{15} = 586{,}8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 311{,}6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (275{,}2;\\ 898{,}4)",
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R728,81. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (8 values): } 2836\\times (1 + \\tfrac{12}{100}) = 3176{,}32",
+      "\\text{at/above R500 (7 values): sum } = 5966",
+      "\\frac{3176{,}32 + 5966\\left(1 + \\tfrac{k}{100}\\right)}{15} = 728{,}81",
+      "\\Rightarrow\\ k = 30"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}146,\\ 177,\\ 307,\\ 356,\\ 429, \\\\ 462,\\ 466,\\ 493,\\ 517,\\ 567, \\\\ 700,\\ 904,\\ 1023,\\ 1077,\\ 1178\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{8802}{15} = 586{,}8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 311{,}6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R728,81. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 30"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    146,
+    177,
+    307,
+    356,
+    429,
+    462,
+    466,
+    493,
+    517,
+    567,
+    700,
+    904,
+    1023,
+    1077,
+    1178
+   ],
+   "high_count": 7,
+   "high_sum": 5966,
+   "k": 30,
+   "low_count": 8,
+   "low_increased": 3176.32,
+   "low_pct": 12,
+   "low_sum": 2836,
+   "mean": "2934/5",
+   "n": 15,
+   "new_mean": "91101/125",
+   "new_mean_presented": 728.81,
+   "stddev": 311.6026,
+   "threshold": 500,
+   "within_1sd": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "9356/15",
+   "318.8773",
+   "9",
+   "25"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}151,\\ 191,\\ 206,\\ 316,\\ 374, \\\\ 523,\\ 558,\\ 643,\\ 744,\\ 746, \\\\ 766,\\ 892,\\ 988,\\ 1089,\\ 1169\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9356}{15} = 623{,}73"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 318{,}88"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (304{,}85;\\ 942{,}61)",
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R768,94. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1238\\times (1 + \\tfrac{12}{100}) = 1386{,}56",
+      "\\text{at/above R500 (10 values): sum } = 8118",
+      "\\frac{1386{,}56 + 8118\\left(1 + \\tfrac{k}{100}\\right)}{15} = 768{,}94",
+      "\\Rightarrow\\ k = 25"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}151,\\ 191,\\ 206,\\ 316,\\ 374, \\\\ 523,\\ 558,\\ 643,\\ 744,\\ 746, \\\\ 766,\\ 892,\\ 988,\\ 1089,\\ 1169\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9356}{15} = 623{,}73"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 318{,}88"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R768,94. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 25"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    151,
+    191,
+    206,
+    316,
+    374,
+    523,
+    558,
+    643,
+    744,
+    746,
+    766,
+    892,
+    988,
+    1089,
+    1169
+   ],
+   "high_count": 10,
+   "high_sum": 8118,
+   "k": 25,
+   "low_count": 5,
+   "low_increased": 1386.56,
+   "low_pct": 12,
+   "low_sum": 1238,
+   "mean": "9356/15",
+   "n": 15,
+   "new_mean": "576703/750",
+   "new_mean_presented": 768.94,
+   "stddev": 318.8773,
+   "threshold": 500,
+   "within_1sd": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "10136/15",
+   "352.0213",
+   "9",
+   "20"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}178,\\ 205,\\ 236,\\ 381,\\ 471, \\\\ 533,\\ 535,\\ 540,\\ 616,\\ 957, \\\\ 999,\\ 1005,\\ 1097,\\ 1149,\\ 1234\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10136}{15} = 675{,}73"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 352{,}02"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (323{,}71;\\ 1027{,}75)",
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R803,03. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1471\\times (1 + \\tfrac{12}{100}) = 1647{,}52",
+      "\\text{at/above R500 (10 values): sum } = 8665",
+      "\\frac{1647{,}52 + 8665\\left(1 + \\tfrac{k}{100}\\right)}{15} = 803{,}03",
+      "\\Rightarrow\\ k = 20"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}178,\\ 205,\\ 236,\\ 381,\\ 471, \\\\ 533,\\ 535,\\ 540,\\ 616,\\ 957, \\\\ 999,\\ 1005,\\ 1097,\\ 1149,\\ 1234\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10136}{15} = 675{,}73"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 352{,}02"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R803,03. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 20"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    178,
+    205,
+    236,
+    381,
+    471,
+    533,
+    535,
+    540,
+    616,
+    957,
+    999,
+    1005,
+    1097,
+    1149,
+    1234
+   ],
+   "high_count": 10,
+   "high_sum": 8665,
+   "k": 20,
+   "low_count": 5,
+   "low_increased": 1647.52,
+   "low_pct": 12,
+   "low_sum": 1471,
+   "mean": "10136/15",
+   "n": 15,
+   "new_mean": "301138/375",
+   "new_mean_presented": 803.03,
+   "stddev": 352.0213,
+   "threshold": 500,
+   "within_1sd": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "10591/15",
+   "353.8848",
+   "8",
+   "18"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}144,\\ 227,\\ 266,\\ 281,\\ 401, \\\\ 585,\\ 638,\\ 811,\\ 836,\\ 975, \\\\ 990,\\ 1020,\\ 1099,\\ 1125,\\ 1193\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10591}{15} = 706{,}07"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 353{,}88"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (352{,}19;\\ 1059{,}95)",
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R827,88. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1319\\times (1 + \\tfrac{12}{100}) = 1477{,}28",
+      "\\text{at/above R500 (10 values): sum } = 9272",
+      "\\frac{1477{,}28 + 9272\\left(1 + \\tfrac{k}{100}\\right)}{15} = 827{,}88",
+      "\\Rightarrow\\ k = 18"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}144,\\ 227,\\ 266,\\ 281,\\ 401, \\\\ 585,\\ 638,\\ 811,\\ 836,\\ 975, \\\\ 990,\\ 1020,\\ 1099,\\ 1125,\\ 1193\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10591}{15} = 706{,}07"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 353{,}88"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R827,88. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 18"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    144,
+    227,
+    266,
+    281,
+    401,
+    585,
+    638,
+    811,
+    836,
+    975,
+    990,
+    1020,
+    1099,
+    1125,
+    1193
+   ],
+   "high_count": 10,
+   "high_sum": 9272,
+   "k": 18,
+   "low_count": 5,
+   "low_increased": 1477.28,
+   "low_pct": 12,
+   "low_sum": 1319,
+   "mean": "10591/15",
+   "n": 15,
+   "new_mean": "310456/375",
+   "new_mean_presented": 827.88,
+   "stddev": 353.8848,
+   "threshold": 500,
+   "within_1sd": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "3089/5",
+   "276.3274",
+   "11",
+   "15"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}351,\\ 387,\\ 388,\\ 391,\\ 415, \\\\ 453,\\ 484,\\ 504,\\ 551,\\ 556, \\\\ 583,\\ 922,\\ 975,\\ 1070,\\ 1237\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9267}{15} = 617{,}8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 276{,}33"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (341{,}47;\\ 894{,}13)",
+      "\\text{premiums in this interval} = 11"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R704,73. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (7 values): } 2869\\times (1 + \\tfrac{12}{100}) = 3213{,}28",
+      "\\text{at/above R500 (8 values): sum } = 6398",
+      "\\frac{3213{,}28 + 6398\\left(1 + \\tfrac{k}{100}\\right)}{15} = 704{,}73",
+      "\\Rightarrow\\ k = 15"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}351,\\ 387,\\ 388,\\ 391,\\ 415, \\\\ 453,\\ 484,\\ 504,\\ 551,\\ 556, \\\\ 583,\\ 922,\\ 975,\\ 1070,\\ 1237\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9267}{15} = 617{,}8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 276{,}33"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 11"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 12%, and those equal to or above R500 by $k$%. The new mean premium was R704,73. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 15"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    351,
+    387,
+    388,
+    391,
+    415,
+    453,
+    484,
+    504,
+    551,
+    556,
+    583,
+    922,
+    975,
+    1070,
+    1237
+   ],
+   "high_count": 8,
+   "high_sum": 6398,
+   "k": 15,
+   "low_count": 7,
+   "low_increased": 3213.28,
+   "low_pct": 12,
+   "low_sum": 2869,
+   "mean": "3089/5",
+   "n": 15,
+   "new_mean": "176183/250",
+   "new_mean_presented": 704.73,
+   "stddev": 276.3274,
+   "threshold": 500,
+   "within_1sd": 11
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "10357/15",
+   "350.3832",
+   "8",
+   "30"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}158,\\ 186,\\ 275,\\ 297,\\ 332, \\\\ 580,\\ 711,\\ 824,\\ 828,\\ 835, \\\\ 924,\\ 970,\\ 1030,\\ 1165,\\ 1242\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10357}{15} = 690{,}47"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 350{,}38"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (340{,}09;\\ 1040{,}85)",
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R880,97. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1248\\times (1 + \\tfrac{10}{100}) = 1372{,}8",
+      "\\text{at/above R500 (10 values): sum } = 9109",
+      "\\frac{1372{,}8 + 9109\\left(1 + \\tfrac{k}{100}\\right)}{15} = 880{,}97",
+      "\\Rightarrow\\ k = 30"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}158,\\ 186,\\ 275,\\ 297,\\ 332, \\\\ 580,\\ 711,\\ 824,\\ 828,\\ 835, \\\\ 924,\\ 970,\\ 1030,\\ 1165,\\ 1242\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10357}{15} = 690{,}47"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 350{,}38"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R880,97. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 30"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    158,
+    186,
+    275,
+    297,
+    332,
+    580,
+    711,
+    824,
+    828,
+    835,
+    924,
+    970,
+    1030,
+    1165,
+    1242
+   ],
+   "high_count": 10,
+   "high_sum": 9109,
+   "k": 30,
+   "low_count": 5,
+   "low_increased": 1372.8,
+   "low_pct": 10,
+   "low_sum": 1248,
+   "mean": "10357/15",
+   "n": 15,
+   "new_mean": "26429/30",
+   "new_mean_presented": 880.97,
+   "stddev": 350.3832,
+   "threshold": 500,
+   "within_1sd": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "9322/15",
+   "345.9348",
+   "8",
+   "28"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}151,\\ 183,\\ 207,\\ 251,\\ 428, \\\\ 430,\\ 446,\\ 594,\\ 671,\\ 736, \\\\ 918,\\ 933,\\ 1088,\\ 1095,\\ 1191\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9322}{15} = 621{,}47"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 345{,}93"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (275{,}54;\\ 967{,}4)",
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 20%, and those equal to or above R500 by $k$%. The new mean premium was R784,3. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (7 values): } 2096\\times (1 + \\tfrac{20}{100}) = 2515{,}2",
+      "\\text{at/above R500 (8 values): sum } = 7226",
+      "\\frac{2515{,}2 + 7226\\left(1 + \\tfrac{k}{100}\\right)}{15} = 784{,}3",
+      "\\Rightarrow\\ k = 28"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}151,\\ 183,\\ 207,\\ 251,\\ 428, \\\\ 430,\\ 446,\\ 594,\\ 671,\\ 736, \\\\ 918,\\ 933,\\ 1088,\\ 1095,\\ 1191\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9322}{15} = 621{,}47"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 345{,}93"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 20%, and those equal to or above R500 by $k$%. The new mean premium was R784,3. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 28"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    151,
+    183,
+    207,
+    251,
+    428,
+    430,
+    446,
+    594,
+    671,
+    736,
+    918,
+    933,
+    1088,
+    1095,
+    1191
+   ],
+   "high_count": 8,
+   "high_sum": 7226,
+   "k": 28,
+   "low_count": 7,
+   "low_increased": 2515.2,
+   "low_pct": 20,
+   "low_sum": 2096,
+   "mean": "9322/15",
+   "n": 15,
+   "new_mean": "294112/375",
+   "new_mean_presented": 784.3,
+   "stddev": 345.9348,
+   "threshold": 500,
+   "within_1sd": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "9761/15",
+   "351.8862",
+   "9",
+   "25"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}160,\\ 240,\\ 256,\\ 304,\\ 331, \\\\ 437,\\ 574,\\ 603,\\ 712,\\ 741, \\\\ 931,\\ 942,\\ 1100,\\ 1185,\\ 1245\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9761}{15} = 650{,}73"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 351{,}89"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (298{,}84;\\ 1002{,}62)",
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 20%, and those equal to or above R500 by $k$%. The new mean premium was R807,66. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (6 values): } 1728\\times (1 + \\tfrac{20}{100}) = 2073{,}6",
+      "\\text{at/above R500 (9 values): sum } = 8033",
+      "\\frac{2073{,}6 + 8033\\left(1 + \\tfrac{k}{100}\\right)}{15} = 807{,}66",
+      "\\Rightarrow\\ k = 25"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}160,\\ 240,\\ 256,\\ 304,\\ 331, \\\\ 437,\\ 574,\\ 603,\\ 712,\\ 741, \\\\ 931,\\ 942,\\ 1100,\\ 1185,\\ 1245\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9761}{15} = 650{,}73"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 351{,}89"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 20%, and those equal to or above R500 by $k$%. The new mean premium was R807,66. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 25"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    160,
+    240,
+    256,
+    304,
+    331,
+    437,
+    574,
+    603,
+    712,
+    741,
+    931,
+    942,
+    1100,
+    1185,
+    1245
+   ],
+   "high_count": 9,
+   "high_sum": 8033,
+   "k": 25,
+   "low_count": 6,
+   "low_increased": 2073.6,
+   "low_pct": 20,
+   "low_sum": 1728,
+   "mean": "9761/15",
+   "n": 15,
+   "new_mean": "242297/300",
+   "new_mean_presented": 807.66,
+   "stddev": 351.8862,
+   "threshold": 500,
+   "within_1sd": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "3549/5",
+   "342.0125",
+   "7",
+   "21"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}179,\\ 226,\\ 328,\\ 351,\\ 441, \\\\ 624,\\ 630,\\ 643,\\ 854,\\ 881, \\\\ 899,\\ 1073,\\ 1080,\\ 1205,\\ 1233\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10647}{15} = 709{,}8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 342{,}01"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (367{,}79;\\ 1051{,}81)",
+      "\\text{premiums in this interval} = 7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 20%, and those equal to or above R500 by $k$%. The new mean premium was R857,84. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1525\\times (1 + \\tfrac{20}{100}) = 1830{,}0",
+      "\\text{at/above R500 (10 values): sum } = 9122",
+      "\\frac{1830{,}0 + 9122\\left(1 + \\tfrac{k}{100}\\right)}{15} = 857{,}84",
+      "\\Rightarrow\\ k = 21"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}179,\\ 226,\\ 328,\\ 351,\\ 441, \\\\ 624,\\ 630,\\ 643,\\ 854,\\ 881, \\\\ 899,\\ 1073,\\ 1080,\\ 1205,\\ 1233\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10647}{15} = 709{,}8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 342{,}01"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 20%, and those equal to or above R500 by $k$%. The new mean premium was R857,84. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 21"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    179,
+    226,
+    328,
+    351,
+    441,
+    624,
+    630,
+    643,
+    854,
+    881,
+    899,
+    1073,
+    1080,
+    1205,
+    1233
+   ],
+   "high_count": 10,
+   "high_sum": 9122,
+   "k": 21,
+   "low_count": 5,
+   "low_increased": 1830.0,
+   "low_pct": 20,
+   "low_sum": 1525,
+   "mean": "3549/5",
+   "n": 15,
+   "new_mean": "643381/750",
+   "new_mean_presented": 857.84,
+   "stddev": 342.0125,
+   "threshold": 500,
+   "within_1sd": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "10204/15",
+   "368.3628",
+   "7",
+   "18"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}120,\\ 164,\\ 195,\\ 285,\\ 418, \\\\ 525,\\ 655,\\ 678,\\ 774,\\ 884, \\\\ 967,\\ 1083,\\ 1113,\\ 1121,\\ 1222\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10204}{15} = 680{,}27"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 368{,}36"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (311{,}91;\\ 1048{,}63)",
+      "\\text{premiums in this interval} = 7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 20%, and those equal to or above R500 by $k$%. The new mean premium was R804,29. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1182\\times (1 + \\tfrac{20}{100}) = 1418{,}4",
+      "\\text{at/above R500 (10 values): sum } = 9022",
+      "\\frac{1418{,}4 + 9022\\left(1 + \\tfrac{k}{100}\\right)}{15} = 804{,}29",
+      "\\Rightarrow\\ k = 18"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}120,\\ 164,\\ 195,\\ 285,\\ 418, \\\\ 525,\\ 655,\\ 678,\\ 774,\\ 884, \\\\ 967,\\ 1083,\\ 1113,\\ 1121,\\ 1222\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10204}{15} = 680{,}27"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 368{,}36"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 7"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 20%, and those equal to or above R500 by $k$%. The new mean premium was R804,29. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 18"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    120,
+    164,
+    195,
+    285,
+    418,
+    525,
+    655,
+    678,
+    774,
+    884,
+    967,
+    1083,
+    1113,
+    1121,
+    1222
+   ],
+   "high_count": 10,
+   "high_sum": 9022,
+   "k": 18,
+   "low_count": 5,
+   "low_increased": 1418.4,
+   "low_pct": 20,
+   "low_sum": 1182,
+   "mean": "10204/15",
+   "n": 15,
+   "new_mean": "301609/375",
+   "new_mean_presented": 804.29,
+   "stddev": 368.3628,
+   "threshold": 500,
+   "within_1sd": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "9454/15",
+   "361.2201",
+   "8",
+   "21"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}196,\\ 218,\\ 238,\\ 268,\\ 296, \\\\ 312,\\ 428,\\ 559,\\ 783,\\ 868, \\\\ 928,\\ 976,\\ 1008,\\ 1159,\\ 1217\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9454}{15} = 630{,}27"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 361{,}22"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (269{,}05;\\ 991{,}49)",
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R748,28. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (7 values): } 1956\\times (1 + \\tfrac{10}{100}) = 2151{,}6",
+      "\\text{at/above R500 (8 values): sum } = 7498",
+      "\\frac{2151{,}6 + 7498\\left(1 + \\tfrac{k}{100}\\right)}{15} = 748{,}28",
+      "\\Rightarrow\\ k = 21"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}196,\\ 218,\\ 238,\\ 268,\\ 296, \\\\ 312,\\ 428,\\ 559,\\ 783,\\ 868, \\\\ 928,\\ 976,\\ 1008,\\ 1159,\\ 1217\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9454}{15} = 630{,}27"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 361{,}22"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 10%, and those equal to or above R500 by $k$%. The new mean premium was R748,28. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 21"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    196,
+    218,
+    238,
+    268,
+    296,
+    312,
+    428,
+    559,
+    783,
+    868,
+    928,
+    976,
+    1008,
+    1159,
+    1217
+   ],
+   "high_count": 8,
+   "high_sum": 7498,
+   "k": 21,
+   "low_count": 7,
+   "low_increased": 2151.6,
+   "low_pct": 10,
+   "low_sum": 1956,
+   "mean": "9454/15",
+   "n": 15,
+   "new_mean": "561209/750",
+   "new_mean_presented": 748.28,
+   "stddev": 361.2201,
+   "threshold": 500,
+   "within_1sd": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "3259/5",
+   "321.1582",
+   "9",
+   "28"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}182,\\ 209,\\ 294,\\ 378,\\ 400, \\\\ 515,\\ 548,\\ 584,\\ 626,\\ 878, \\\\ 888,\\ 940,\\ 1060,\\ 1118,\\ 1157\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9777}{15} = 651{,}8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 321{,}16"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (330{,}64;\\ 972{,}96)",
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R824,55. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1463\\times (1 + \\tfrac{18}{100}) = 1726{,}34",
+      "\\text{at/above R500 (10 values): sum } = 8314",
+      "\\frac{1726{,}34 + 8314\\left(1 + \\tfrac{k}{100}\\right)}{15} = 824{,}55",
+      "\\Rightarrow\\ k = 28"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}182,\\ 209,\\ 294,\\ 378,\\ 400, \\\\ 515,\\ 548,\\ 584,\\ 626,\\ 878, \\\\ 888,\\ 940,\\ 1060,\\ 1118,\\ 1157\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{9777}{15} = 651{,}8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 321{,}16"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R824,55. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 28"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    182,
+    209,
+    294,
+    378,
+    400,
+    515,
+    548,
+    584,
+    626,
+    878,
+    888,
+    940,
+    1060,
+    1118,
+    1157
+   ],
+   "high_count": 10,
+   "high_sum": 8314,
+   "k": 28,
+   "low_count": 5,
+   "low_increased": 1726.34,
+   "low_pct": 18,
+   "low_sum": 1463,
+   "mean": "3259/5",
+   "n": 15,
+   "new_mean": "618413/750",
+   "new_mean_presented": 824.55,
+   "stddev": 321.1582,
+   "threshold": 500,
+   "within_1sd": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "2077/3",
+   "327.7539",
+   "8",
+   "20"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{l}133,\\ 203,\\ 285,\\ 403,\\ 466, \\\\ 501,\\ 667,\\ 804,\\ 812,\\ 884, \\\\ 896,\\ 1045,\\ 1068,\\ 1069,\\ 1149\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10385}{15} = 692{,}33"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 327{,}75"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (364{,}58;\\ 1020{,}08)",
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R828,81. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{below R500 (5 values): } 1490\\times (1 + \\tfrac{18}{100}) = 1758{,}2",
+      "\\text{at/above R500 (10 values): sum } = 8895",
+      "\\frac{1758{,}2 + 8895\\left(1 + \\tfrac{k}{100}\\right)}{15} = 828{,}81",
+      "\\Rightarrow\\ k = 20"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{l}133,\\ 203,\\ 285,\\ 403,\\ 466, \\\\ 501,\\ 667,\\ 804,\\ 812,\\ 884, \\\\ 896,\\ 1045,\\ 1068,\\ 1069,\\ 1149\\end{array}",
+   "graph_svg": null,
+   "instruction": "An insurance broker signed contracts with 15 people. The monthly premium (in rands) payable on each contract is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the mean of the data.",
+     "marks": 2,
+     "memo_steps": [
+      "\\bar{x} = \\frac{\\sum x}{n} = \\frac{10385}{15} = 692{,}33"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the standard deviation of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\sigma = \\sqrt{\\frac{\\sum (x - \\bar{x})^2}{n}} \\approx 327{,}75"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate how many of the premiums are within ONE standard deviation of the mean.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{premiums in this interval} = 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "The company increased the premiums: those below R500 by 18%, and those equal to or above R500 by $k$%. The new mean premium was R828,81. Calculate the value of $k$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\Rightarrow\\ k = 20"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "data": [
+    133,
+    203,
+    285,
+    403,
+    466,
+    501,
+    667,
+    804,
+    812,
+    884,
+    896,
+    1045,
+    1068,
+    1069,
+    1149
+   ],
+   "high_count": 10,
+   "high_sum": 8895,
+   "k": 20,
+   "low_count": 5,
+   "low_increased": 1758.2,
+   "low_pct": 18,
+   "low_sum": 1490,
+   "mean": "2077/3",
+   "n": 15,
+   "new_mean": "62161/75",
+   "new_mean_presented": 828.81,
+   "stddev": 327.7539,
+   "threshold": 500,
+   "within_1sd": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "mean",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "stddev",
+    "tolerance": 0.05
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "within_1sd"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "k",
+    "tolerance": 0.5
+   }
+  ]
+ }
+}

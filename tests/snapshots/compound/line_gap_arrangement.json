@@ -1,0 +1,2792 @@
+{
+ "0": {
+  "canonicals": [
+   "479001600",
+   "5/66"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 12 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{12 different runners in 12 places: } 12!",
+      "n(S) = 12! = 479\\,001\\,600"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 6 runners between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 6 between them fill } 8 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 5: 5 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 10 \\text{ fill the rest: } 10!",
+      "n(E) = 5 \\times 2 \\times 10! = 36\\,288\\,000",
+      "P(E) = \\dfrac{36\\,288\\,000}{12!} = \\dfrac{5}{66}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 12 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 12! = 479\\,001\\,600"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 6 runners between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{36\\,288\\,000}{12!} = \\dfrac{5}{66}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "36288000",
+   "k": 6,
+   "n": 12,
+   "noun": "runners",
+   "one": "runner",
+   "p_gap": "5/66",
+   "pair": "2 fastest runners",
+   "positions": 5,
+   "setting": "line up randomly side by side at the start",
+   "total": "479001600"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "5040",
+   "2/21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{7 different learners in 7 places: } 7!",
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 learners between the 2 youngest learners.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 4 between them fill } 6 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{place } 1 \\text{ or } 2: 2 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 5 \\text{ fill the rest: } 5!",
+      "n(E) = 2 \\times 2 \\times 5! = 480",
+      "P(E) = \\dfrac{480}{7!} = \\dfrac{2}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 learners between the 2 youngest learners.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{480}{7!} = \\dfrac{2}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "480",
+   "k": 4,
+   "n": 7,
+   "noun": "learners",
+   "one": "learner",
+   "p_gap": "2/21",
+   "pair": "2 youngest learners",
+   "positions": 2,
+   "setting": "stand randomly in a line, one behind the other",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "3628800",
+   "1/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 10 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{10 different runners in 10 places: } 10!",
+      "n(S) = 10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 fastest runners will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair side by side fill } 2 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 9: 9 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 8 \\text{ fill the rest: } 8!",
+      "n(E) = 9 \\times 2 \\times 8! = 725\\,760",
+      "P(E) = \\dfrac{725\\,760}{10!} = \\dfrac{1}{5}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 10 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 fastest runners will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{725\\,760}{10!} = \\dfrac{1}{5}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "725760",
+   "k": 0,
+   "n": 10,
+   "noun": "runners",
+   "one": "runner",
+   "p_gap": "1/5",
+   "pair": "2 fastest runners",
+   "positions": 9,
+   "setting": "line up randomly side by side at the start",
+   "total": "3628800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "362880",
+   "1/36"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 9 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{9 different runners in 9 places: } 9!",
+      "n(S) = 9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 7 runners between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 7 between them fill } 9 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{only place } 1: 1 \\text{ position}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 7 \\text{ fill the rest: } 7!",
+      "n(E) = 1 \\times 2 \\times 7! = 10\\,080",
+      "P(E) = \\dfrac{10\\,080}{9!} = \\dfrac{1}{36}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 9 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 7 runners between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{10\\,080}{9!} = \\dfrac{1}{36}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "10080",
+   "k": 7,
+   "n": 9,
+   "noun": "runners",
+   "one": "runner",
+   "p_gap": "1/36",
+   "pair": "2 fastest runners",
+   "positions": 1,
+   "setting": "line up randomly side by side at the start",
+   "total": "362880"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "362880",
+   "1/9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 9 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{9 different friends in 9 places: } 9!",
+      "n(S) = 9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 4 between them fill } 6 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 4: 4 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 7 \\text{ fill the rest: } 7!",
+      "n(E) = 4 \\times 2 \\times 7! = 40\\,320",
+      "P(E) = \\dfrac{40\\,320}{9!} = \\dfrac{1}{9}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 9 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{40\\,320}{9!} = \\dfrac{1}{9}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "40320",
+   "k": 4,
+   "n": 9,
+   "noun": "friends",
+   "one": "friend",
+   "p_gap": "1/9",
+   "pair": "2 oldest friends",
+   "positions": 4,
+   "setting": "sit randomly in a row of seats at a concert",
+   "total": "362880"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "40320",
+   "5/28"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 8 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{8 different players in 8 places: } 8!",
+      "n(S) = 8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 2 players between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 2 between them fill } 4 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 5: 5 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 6 \\text{ fill the rest: } 6!",
+      "n(E) = 5 \\times 2 \\times 6! = 7\\,200",
+      "P(E) = \\dfrac{7\\,200}{8!} = \\dfrac{5}{28}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 8 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 2 players between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{7\\,200}{8!} = \\dfrac{5}{28}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "7200",
+   "k": 2,
+   "n": 8,
+   "noun": "players",
+   "one": "player",
+   "p_gap": "5/28",
+   "pair": "2 captains",
+   "positions": 5,
+   "setting": "stand randomly in a row for a team photograph",
+   "total": "40320"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "720",
+   "1/15"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "6 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 6 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{6 different players in 6 places: } 6!",
+      "n(S) = 6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 4 between them fill } 6 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{only place } 1: 1 \\text{ position}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 4 \\text{ fill the rest: } 4!",
+      "n(E) = 1 \\times 2 \\times 4! = 48",
+      "P(E) = \\dfrac{48}{6!} = \\dfrac{1}{15}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "6 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 6 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{48}{6!} = \\dfrac{1}{15}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "48",
+   "k": 4,
+   "n": 6,
+   "noun": "players",
+   "one": "player",
+   "p_gap": "1/15",
+   "pair": "2 captains",
+   "positions": 1,
+   "setting": "stand randomly in a row for a team photograph",
+   "total": "720"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "5040",
+   "2/7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{7 different learners in 7 places: } 7!",
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 youngest learners will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair side by side fill } 2 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 6: 6 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 5 \\text{ fill the rest: } 5!",
+      "n(E) = 6 \\times 2 \\times 5! = 1\\,440",
+      "P(E) = \\dfrac{1\\,440}{7!} = \\dfrac{2}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 youngest learners will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{1\\,440}{7!} = \\dfrac{2}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "1440",
+   "k": 0,
+   "n": 7,
+   "noun": "learners",
+   "one": "learner",
+   "p_gap": "2/7",
+   "pair": "2 youngest learners",
+   "positions": 6,
+   "setting": "stand randomly in a line, one behind the other",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "40320",
+   "1/7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 8 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{8 different runners in 8 places: } 8!",
+      "n(S) = 8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 3 runners between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 3 between them fill } 5 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 4: 4 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 6 \\text{ fill the rest: } 6!",
+      "n(E) = 4 \\times 2 \\times 6! = 5\\,760",
+      "P(E) = \\dfrac{5\\,760}{8!} = \\dfrac{1}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 8 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 3 runners between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{5\\,760}{8!} = \\dfrac{1}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "5760",
+   "k": 3,
+   "n": 8,
+   "noun": "runners",
+   "one": "runner",
+   "p_gap": "1/7",
+   "pair": "2 fastest runners",
+   "positions": 4,
+   "setting": "line up randomly side by side at the start",
+   "total": "40320"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "3628800",
+   "1/15"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 10 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{10 different friends in 10 places: } 10!",
+      "n(S) = 10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 6 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 6 between them fill } 8 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 3: 3 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 8 \\text{ fill the rest: } 8!",
+      "n(E) = 3 \\times 2 \\times 8! = 241\\,920",
+      "P(E) = \\dfrac{241\\,920}{10!} = \\dfrac{1}{15}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 10 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 6 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{241\\,920}{10!} = \\dfrac{1}{15}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "241920",
+   "k": 6,
+   "n": 10,
+   "noun": "friends",
+   "one": "friend",
+   "p_gap": "1/15",
+   "pair": "2 oldest friends",
+   "positions": 3,
+   "setting": "sit randomly in a row of seats at a concert",
+   "total": "3628800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "5040",
+   "2/7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{7 different runners in 7 places: } 7!",
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 fastest runners will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair side by side fill } 2 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 6: 6 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 5 \\text{ fill the rest: } 5!",
+      "n(E) = 6 \\times 2 \\times 5! = 1\\,440",
+      "P(E) = \\dfrac{1\\,440}{7!} = \\dfrac{2}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 fastest runners will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{1\\,440}{7!} = \\dfrac{2}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "1440",
+   "k": 0,
+   "n": 7,
+   "noun": "runners",
+   "one": "runner",
+   "p_gap": "2/7",
+   "pair": "2 fastest runners",
+   "positions": 6,
+   "setting": "line up randomly side by side at the start",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "39916800",
+   "2/11"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 11 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{11 different learners in 11 places: } 11!",
+      "n(S) = 11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 youngest learners will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair side by side fill } 2 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 10: 10 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 9 \\text{ fill the rest: } 9!",
+      "n(E) = 10 \\times 2 \\times 9! = 7\\,257\\,600",
+      "P(E) = \\dfrac{7\\,257\\,600}{11!} = \\dfrac{2}{11}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 11 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 youngest learners will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{7\\,257\\,600}{11!} = \\dfrac{2}{11}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "7257600",
+   "k": 0,
+   "n": 11,
+   "noun": "learners",
+   "one": "learner",
+   "p_gap": "2/11",
+   "pair": "2 youngest learners",
+   "positions": 10,
+   "setting": "stand randomly in a line, one behind the other",
+   "total": "39916800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "479001600",
+   "1/6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 12 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{12 different learners in 12 places: } 12!",
+      "n(S) = 12! = 479\\,001\\,600"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 youngest learners will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair side by side fill } 2 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 11: 11 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 10 \\text{ fill the rest: } 10!",
+      "n(E) = 11 \\times 2 \\times 10! = 79\\,833\\,600",
+      "P(E) = \\dfrac{79\\,833\\,600}{12!} = \\dfrac{1}{6}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 12 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 12! = 479\\,001\\,600"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 youngest learners will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{79\\,833\\,600}{12!} = \\dfrac{1}{6}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "79833600",
+   "k": 0,
+   "n": 12,
+   "noun": "learners",
+   "one": "learner",
+   "p_gap": "1/6",
+   "pair": "2 youngest learners",
+   "positions": 11,
+   "setting": "stand randomly in a line, one behind the other",
+   "total": "479001600"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "39916800",
+   "8/55"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 11 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{11 different friends in 11 places: } 11!",
+      "n(S) = 11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 2 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 2 between them fill } 4 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 8: 8 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 9 \\text{ fill the rest: } 9!",
+      "n(E) = 8 \\times 2 \\times 9! = 5\\,806\\,080",
+      "P(E) = \\dfrac{5\\,806\\,080}{11!} = \\dfrac{8}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 11 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 2 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{5\\,806\\,080}{11!} = \\dfrac{8}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "5806080",
+   "k": 2,
+   "n": 11,
+   "noun": "friends",
+   "one": "friend",
+   "p_gap": "8/55",
+   "pair": "2 oldest friends",
+   "positions": 8,
+   "setting": "sit randomly in a row of seats at a concert",
+   "total": "39916800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "5040",
+   "1/7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{7 different runners in 7 places: } 7!",
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 3 runners between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 3 between them fill } 5 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 3: 3 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 5 \\text{ fill the rest: } 5!",
+      "n(E) = 3 \\times 2 \\times 5! = 720",
+      "P(E) = \\dfrac{720}{7!} = \\dfrac{1}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 3 runners between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{720}{7!} = \\dfrac{1}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "720",
+   "k": 3,
+   "n": 7,
+   "noun": "runners",
+   "one": "runner",
+   "p_gap": "1/7",
+   "pair": "2 fastest runners",
+   "positions": 3,
+   "setting": "line up randomly side by side at the start",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "5040",
+   "5/21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{7 different learners in 7 places: } 7!",
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 1 learner between the 2 youngest learners.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 1 between them fill } 3 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 5: 5 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 5 \\text{ fill the rest: } 5!",
+      "n(E) = 5 \\times 2 \\times 5! = 1\\,200",
+      "P(E) = \\dfrac{1\\,200}{7!} = \\dfrac{5}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 1 learner between the 2 youngest learners.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{1\\,200}{7!} = \\dfrac{5}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "1200",
+   "k": 1,
+   "n": 7,
+   "noun": "learners",
+   "one": "learner",
+   "p_gap": "5/21",
+   "pair": "2 youngest learners",
+   "positions": 5,
+   "setting": "stand randomly in a line, one behind the other",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "479001600",
+   "7/66"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 12 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{12 different learners in 12 places: } 12!",
+      "n(S) = 12! = 479\\,001\\,600"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 learners between the 2 youngest learners.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 4 between them fill } 6 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 7: 7 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 10 \\text{ fill the rest: } 10!",
+      "n(E) = 7 \\times 2 \\times 10! = 50\\,803\\,200",
+      "P(E) = \\dfrac{50\\,803\\,200}{12!} = \\dfrac{7}{66}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 12 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 12! = 479\\,001\\,600"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 learners between the 2 youngest learners.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{50\\,803\\,200}{12!} = \\dfrac{7}{66}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "50803200",
+   "k": 4,
+   "n": 12,
+   "noun": "learners",
+   "one": "learner",
+   "p_gap": "7/66",
+   "pair": "2 youngest learners",
+   "positions": 7,
+   "setting": "stand randomly in a line, one behind the other",
+   "total": "479001600"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "39916800",
+   "4/55"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 11 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{11 different players in 11 places: } 11!",
+      "n(S) = 11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 6 players between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 6 between them fill } 8 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 4: 4 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 9 \\text{ fill the rest: } 9!",
+      "n(E) = 4 \\times 2 \\times 9! = 2\\,903\\,040",
+      "P(E) = \\dfrac{2\\,903\\,040}{11!} = \\dfrac{4}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 11 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 6 players between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{2\\,903\\,040}{11!} = \\dfrac{4}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "2903040",
+   "k": 6,
+   "n": 11,
+   "noun": "players",
+   "one": "player",
+   "p_gap": "4/55",
+   "pair": "2 captains",
+   "positions": 4,
+   "setting": "stand randomly in a row for a team photograph",
+   "total": "39916800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "362880",
+   "2/9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 9 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{9 different players in 9 places: } 9!",
+      "n(S) = 9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 captains will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair side by side fill } 2 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 8: 8 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 7 \\text{ fill the rest: } 7!",
+      "n(E) = 8 \\times 2 \\times 7! = 80\\,640",
+      "P(E) = \\dfrac{80\\,640}{9!} = \\dfrac{2}{9}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 9 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the 2 captains will be next to each other.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{80\\,640}{9!} = \\dfrac{2}{9}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "80640",
+   "k": 0,
+   "n": 9,
+   "noun": "players",
+   "one": "player",
+   "p_gap": "2/9",
+   "pair": "2 captains",
+   "positions": 8,
+   "setting": "stand randomly in a row for a team photograph",
+   "total": "362880"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "39916800",
+   "7/55"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 11 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{11 different players in 11 places: } 11!",
+      "n(S) = 11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 3 players between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 3 between them fill } 5 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 7: 7 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 9 \\text{ fill the rest: } 9!",
+      "n(E) = 7 \\times 2 \\times 9! = 5\\,080\\,320",
+      "P(E) = \\dfrac{5\\,080\\,320}{11!} = \\dfrac{7}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 11 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 3 players between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{5\\,080\\,320}{11!} = \\dfrac{7}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "5080320",
+   "k": 3,
+   "n": 11,
+   "noun": "players",
+   "one": "player",
+   "p_gap": "7/55",
+   "pair": "2 captains",
+   "positions": 7,
+   "setting": "stand randomly in a row for a team photograph",
+   "total": "39916800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "39916800",
+   "3/55"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 11 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{11 different friends in 11 places: } 11!",
+      "n(S) = 11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 7 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 7 between them fill } 9 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 3: 3 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 9 \\text{ fill the rest: } 9!",
+      "n(E) = 3 \\times 2 \\times 9! = 2\\,177\\,280",
+      "P(E) = \\dfrac{2\\,177\\,280}{11!} = \\dfrac{3}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 11 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 7 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{2\\,177\\,280}{11!} = \\dfrac{3}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "2177280",
+   "k": 7,
+   "n": 11,
+   "noun": "friends",
+   "one": "friend",
+   "p_gap": "3/55",
+   "pair": "2 oldest friends",
+   "positions": 3,
+   "setting": "sit randomly in a row of seats at a concert",
+   "total": "39916800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "720",
+   "4/15"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "6 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 6 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{6 different players in 6 places: } 6!",
+      "n(S) = 6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 1 player between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 1 between them fill } 3 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 4: 4 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 4 \\text{ fill the rest: } 4!",
+      "n(E) = 4 \\times 2 \\times 4! = 192",
+      "P(E) = \\dfrac{192}{6!} = \\dfrac{4}{15}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "6 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 6 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 1 player between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{192}{6!} = \\dfrac{4}{15}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "192",
+   "k": 1,
+   "n": 6,
+   "noun": "players",
+   "one": "player",
+   "p_gap": "4/15",
+   "pair": "2 captains",
+   "positions": 4,
+   "setting": "stand randomly in a row for a team photograph",
+   "total": "720"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "3628800",
+   "8/45"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 10 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{10 different friends in 10 places: } 10!",
+      "n(S) = 10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 1 friend between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 1 between them fill } 3 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 8: 8 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 8 \\text{ fill the rest: } 8!",
+      "n(E) = 8 \\times 2 \\times 8! = 645\\,120",
+      "P(E) = \\dfrac{645\\,120}{10!} = \\dfrac{8}{45}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 10 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 1 friend between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{645\\,120}{10!} = \\dfrac{8}{45}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "645120",
+   "k": 1,
+   "n": 10,
+   "noun": "friends",
+   "one": "friend",
+   "p_gap": "8/45",
+   "pair": "2 oldest friends",
+   "positions": 8,
+   "setting": "sit randomly in a row of seats at a concert",
+   "total": "3628800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "5040",
+   "2/21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{7 different players in 7 places: } 7!",
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 4 between them fill } 6 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{place } 1 \\text{ or } 2: 2 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 5 \\text{ fill the rest: } 5!",
+      "n(E) = 2 \\times 2 \\times 5! = 480",
+      "P(E) = \\dfrac{480}{7!} = \\dfrac{2}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 players stand randomly in a row for a team photograph.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 players be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 players between the 2 captains.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{480}{7!} = \\dfrac{2}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "480",
+   "k": 4,
+   "n": 7,
+   "noun": "players",
+   "one": "player",
+   "p_gap": "2/21",
+   "pair": "2 captains",
+   "positions": 2,
+   "setting": "stand randomly in a row for a team photograph",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "5040",
+   "4/21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{7 different learners in 7 places: } 7!",
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 2 learners between the 2 youngest learners.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 2 between them fill } 4 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 4: 4 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 5 \\text{ fill the rest: } 5!",
+      "n(E) = 4 \\times 2 \\times 5! = 960",
+      "P(E) = \\dfrac{960}{7!} = \\dfrac{4}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 2 learners between the 2 youngest learners.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{960}{7!} = \\dfrac{4}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "960",
+   "k": 2,
+   "n": 7,
+   "noun": "learners",
+   "one": "learner",
+   "p_gap": "4/21",
+   "pair": "2 youngest learners",
+   "positions": 4,
+   "setting": "stand randomly in a line, one behind the other",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "3628800",
+   "1/9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 10 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{10 different friends in 10 places: } 10!",
+      "n(S) = 10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 4 between them fill } 6 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 5: 5 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 8 \\text{ fill the rest: } 8!",
+      "n(E) = 5 \\times 2 \\times 8! = 403\\,200",
+      "P(E) = \\dfrac{403\\,200}{10!} = \\dfrac{1}{9}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 10 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 4 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{403\\,200}{10!} = \\dfrac{1}{9}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "403200",
+   "k": 4,
+   "n": 10,
+   "noun": "friends",
+   "one": "friend",
+   "p_gap": "1/9",
+   "pair": "2 oldest friends",
+   "positions": 5,
+   "setting": "sit randomly in a row of seats at a concert",
+   "total": "3628800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "479001600",
+   "1/33"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 12 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{12 different learners in 12 places: } 12!",
+      "n(S) = 12! = 479\\,001\\,600"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 9 learners between the 2 youngest learners.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 9 between them fill } 11 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{place } 1 \\text{ or } 2: 2 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 10 \\text{ fill the rest: } 10!",
+      "n(E) = 2 \\times 2 \\times 10! = 14\\,515\\,200",
+      "P(E) = \\dfrac{14\\,515\\,200}{12!} = \\dfrac{1}{33}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 learners stand randomly in a line, one behind the other.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 12 learners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 12! = 479\\,001\\,600"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 9 learners between the 2 youngest learners.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{14\\,515\\,200}{12!} = \\dfrac{1}{33}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "14515200",
+   "k": 9,
+   "n": 12,
+   "noun": "learners",
+   "one": "learner",
+   "p_gap": "1/33",
+   "pair": "2 youngest learners",
+   "positions": 2,
+   "setting": "stand randomly in a line, one behind the other",
+   "total": "479001600"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "40320",
+   "3/14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 8 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{8 different runners in 8 places: } 8!",
+      "n(S) = 8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 1 runner between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 1 between them fill } 3 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 6: 6 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 6 \\text{ fill the rest: } 6!",
+      "n(E) = 6 \\times 2 \\times 6! = 8\\,640",
+      "P(E) = \\dfrac{8\\,640}{8!} = \\dfrac{3}{14}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 8 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 1 runner between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{8\\,640}{8!} = \\dfrac{3}{14}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "8640",
+   "k": 1,
+   "n": 8,
+   "noun": "runners",
+   "one": "runner",
+   "p_gap": "3/14",
+   "pair": "2 fastest runners",
+   "positions": 6,
+   "setting": "line up randomly side by side at the start",
+   "total": "40320"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "5040",
+   "4/21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{7 different runners in 7 places: } 7!",
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 2 runners between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 2 between them fill } 4 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 4: 4 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 5 \\text{ fill the rest: } 5!",
+      "n(E) = 4 \\times 2 \\times 5! = 960",
+      "P(E) = \\dfrac{960}{7!} = \\dfrac{4}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners line up randomly side by side at the start.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 7 runners be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 2 runners between the 2 fastest runners.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{960}{7!} = \\dfrac{4}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "960",
+   "k": 2,
+   "n": 7,
+   "noun": "runners",
+   "one": "runner",
+   "p_gap": "4/21",
+   "pair": "2 fastest runners",
+   "positions": 4,
+   "setting": "line up randomly side by side at the start",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "362880",
+   "1/12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 9 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{9 different friends in 9 places: } 9!",
+      "n(S) = 9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 5 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{the pair and the 5 between them fill } 7 \\text{ places}",
+      "\\text{the first of the pair stands in } \\text{places } 1 \\text{ to } 3: 3 \\text{ positions}",
+      "\\text{the pair can swap: } 2;\\ \\text{the other } 7 \\text{ fill the rest: } 7!",
+      "n(E) = 3 \\times 2 \\times 7! = 30\\,240",
+      "P(E) = \\dfrac{30\\,240}{9!} = \\dfrac{1}{12}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 friends sit randomly in a row of seats at a concert.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In how many different ways can the 9 friends be arranged?",
+     "marks": 1,
+     "memo_steps": [
+      "n(S) = 9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that there will be exactly 5 friends between the 2 oldest friends.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{30\\,240}{9!} = \\dfrac{1}{12}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "event": "30240",
+   "k": 5,
+   "n": 9,
+   "noun": "friends",
+   "one": "friend",
+   "p_gap": "1/12",
+   "pair": "2 oldest friends",
+   "positions": 3,
+   "setting": "sit randomly in a row of seats at a concert",
+   "total": "362880"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_gap"
+   }
+  ]
+ }
+}

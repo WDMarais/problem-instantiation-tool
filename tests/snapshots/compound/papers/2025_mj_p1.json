@@ -1,0 +1,2719 @@
+{
+ "0": [
+  {
+   "auto_marks": 3,
+   "display_math": "3x^2 + 21x + 36 = 0",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$ by factorising:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "3(x + 4)(x + 3) = 0",
+    "x + 4 = 0 \\;\\text{ or }\\; x + 3 = 0",
+    "x = -4 \\;\\text{ or }\\; x = -3"
+   ],
+   "number": "1.1.1",
+   "problem_id": "quadratic_factor",
+   "topic": "quadratic \u2014 factorise, then solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "5x^2 - 9x - 6 = 0",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$ (correct to two decimal places):",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} = \\dfrac{9 \\pm \\sqrt{201}}{10}",
+    "x = -0{,}52 \\text{ or } x = 2{,}32"
+   ],
+   "number": "1.1.2",
+   "problem_id": "quadratic_formula",
+   "topic": "quadratic \u2014 formula",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "5^{x + 2} + 5^{x} = 3250",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "5^{x + 2} + 5^{x} = 5^{x}\\left(5^{2} + 1\\right) = 3250",
+    "26 \\cdot 5^{x} = 3250 \\;\\Rightarrow\\; 5^{x} = 125",
+    "5^{x} = 5^{3} \\;\\Rightarrow\\; x = 3"
+   ],
+   "number": "1.1.3",
+   "problem_id": "exponential_common_base",
+   "topic": "exponential \u2014 common-base solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "- 2 x^{2} - 14 x - 24 \\ge 0",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "Factorise: $-2(x + 4)(x + 3) \\ge 0$.",
+    "Critical values: $x = -4$ or $x = -3$.",
+    "The parabola opens downwards, so the solution lies between the critical values $x = -4$ and $x = -3$.",
+    "$\\therefore\\; -4 \\le x \\le -3$"
+   ],
+   "number": "1.1.4",
+   "problem_id": "quadratic_inequality",
+   "topic": "quadratic inequality",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "\\sqrt{25 - 8 x} = 4 - x",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$ (reject any extraneous roots):",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{square both sides: } -8x + 25 = (-x + 4)^2",
+    "x^2  - 9 = 0",
+    "\\text{candidate roots: } x = -3 \\;\\text{ or }\\; x = 3",
+    "\\text{keep only where } -x + 4 \\ge 0",
+    "\\therefore x = -3 \\;\\text{ or }\\; x = 3"
+   ],
+   "number": "1.1.5",
+   "problem_id": "surd_equation",
+   "topic": "surd equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 4,
+   "display_math": "y = - x - 2 \\quad \\text{and} \\quad y = x^{2} + 5 x + 3",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve the system simultaneously:",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "\\text{equate: } x^2 + 5x + 3 = -x - 2",
+    "x^2 + 6x + 5 = 0",
+    "x = -5 \\;\\text{ or }\\; x = -1",
+    "\\text{substitute into } y = -x - 2:\\; (-5;\\ 3) \\;\\text{ and }\\; (-1;\\ -1)"
+   ],
+   "number": "1.2",
+   "problem_id": "nonlinear_simultaneous",
+   "topic": "nonlinear simultaneous",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "\\dfrac{2^{x+2} - 2^{x}}{2^{x+3}}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Simplify to a single rational number, without using a calculator (the answer is independent of the integer $x$):",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\dfrac{2^{x+2} - 2^{x}}{2^{x+3}} = \\dfrac{2^{x}\\left(2^{2} - 1\\right)}{2^{x}\\cdot 2^{3}}",
+    "= \\dfrac{4 - 1}{8} = \\frac{3}{8}"
+   ],
+   "number": "1.3",
+   "problem_id": "exponent_simplify_constant",
+   "topic": "exponent-algebra \u2014 simplify a same-base ratio to a constant",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "-14;\\ -9;\\ -4;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the general term $T_n$ of the arithmetic sequence:",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "a = -14, \\quad d = 5",
+    "T_n = a + (n-1)d",
+    "T_n = -14 + (n-1)(5)",
+    "T_n = 5 n - 19"
+   ],
+   "number": "2.1.1",
+   "problem_id": "arith_seq_nth_term_formula",
+   "topic": "arithmetic \u2014 nth-term formula",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "3;\\ -6;\\ -15;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Which term of the arithmetic sequence is equal to $-393$?",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "a = 3, \\quad d = -9",
+    "T_n = 3 + (n-1)(-9) = -393",
+    "n = 45"
+   ],
+   "number": "2.1.2",
+   "problem_id": "arith_seq_find_n",
+   "topic": "arithmetic \u2014 find n",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "5 + 10 + 15 + \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the sum of the first $20$ terms of the arithmetic series:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = 5, \\quad d = 5, \\quad n = 20",
+    "S_n = \\frac{n}{2}\\left[\\,2a + (n-1)d\\,\\right]",
+    "S_{20} = \\frac{20}{2}\\left[\\,2(5) + (20-1)(5)\\,\\right]",
+    "S_{20} = 1050"
+   ],
+   "number": "2.1.3",
+   "problem_id": "arith_series_sum",
+   "topic": "arithmetic \u2014 series sum",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "-4;\\ -12;\\ -36;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the general term $T_n$ of the geometric sequence:",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "a = -4, \\quad r = 3",
+    "T_n = a \\cdot r^{\\,n-1}",
+    "T_n = (-4)(3)^{\\,n-1}",
+    "T_n = - 4 \\cdot 3^{n - 1}"
+   ],
+   "number": "2.2.1",
+   "problem_id": "geo_seq_nth_term_formula",
+   "topic": "geometric \u2014 nth-term formula",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "128;\\ 64;\\ 32;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Which term of the geometric sequence is equal to $4$?",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = 128, \\quad r = \\frac{1}{2}",
+    "T_n = (128)\\left(\\frac{1}{2}\\right)^{\\,n-1} = 4",
+    "\\left(\\frac{1}{2}\\right)^{\\,n-1} = \\frac{1}{32} \\;\\Rightarrow\\; n = 6"
+   ],
+   "number": "2.2.2",
+   "problem_id": "geo_seq_find_n",
+   "topic": "geometric \u2014 find n",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "16 + 8 + 4 + \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the sum of the first $5$ terms of the geometric series:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = 16, \\quad r = \\frac{1}{2}, \\quad n = 5",
+    "S_n = \\frac{a\\left(r^{\\,n} - 1\\right)}{r - 1}",
+    "S_{5} = \\frac{(16)\\left(\\left(\\frac{1}{2}\\right)^{5} - 1\\right)}{\\frac{1}{2} - 1}",
+    "S_{5} = 31"
+   ],
+   "number": "2.2.3",
+   "problem_id": "geo_series_finite",
+   "topic": "geometric \u2014 finite series",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "-5 - \\frac{10}{3} - \\frac{20}{9} + \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate $S_\\infty$ of the convergent geometric series:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = -5, \\quad r = \\frac{2}{3}",
+    "|r| = \\frac{2}{3} < 1 \\;\\Rightarrow\\; S_\\infty \\text{ exists}",
+    "S_\\infty = \\frac{a}{1 - r}",
+    "S_\\infty = \\frac{-5}{1 - \\left(\\frac{2}{3}\\right)}",
+    "S_\\infty = -15"
+   ],
+   "number": "2.2.4",
+   "problem_id": "geo_series_infinite",
+   "topic": "geometric \u2014 infinite series",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "-2;\\ -7;\\ -14;\\ -23;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the general term $T_n$ of the quadratic sequence:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\Delta:\\ -5,\\ -7,\\ -9\\qquad \\Delta^2:\\ -2,\\ -2",
+    "2a = -2 \\;\\Rightarrow\\; a = -1",
+    "3a + b = -5 \\;\\Rightarrow\\; b = -2",
+    "a + b + c = -2 \\;\\Rightarrow\\; c = 1",
+    "T_n = - n^{2} - 2 n + 1"
+   ],
+   "number": "3.1",
+   "problem_id": "quad_seq_nth_term_formula",
+   "topic": "quadratic sequence \u2014 general term",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "4;\\ 14;\\ 30;\\ 52;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Two consecutive terms of the quadratic sequence differ by $100$. Calculate the value of the larger term.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "T_n = 3 n^{2} + n",
+    "T_{n+1} - T_n = 2an + (a+b) = 6n + 4",
+    "6n + 4 = 100 \\;\\Rightarrow\\; n = 16",
+    "\\text{larger term} = T_{17} = 884"
+   ],
+   "number": "3.2",
+   "problem_id": "quad_seq_consecutive_diff",
+   "topic": "quadratic sequence \u2014 consecutive-term difference",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "82;\\ 55;\\ 34;\\ 19;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The value of $m$ is added to each term of the quadratic sequence (general term $T_n = 3 n^{2} - 36 n + 115$). Determine the values of $m$ for which only the terms between $T_1$ and $T_{11}$ will be negative.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "T_2 = T_{10} = 55\\ \\text{(largest interior term)};\\ 55 + m < 0 \\;\\Rightarrow\\; m < -55",
+    "T_1 = T_{11} = 82\\ \\text{must stay} \\ge 0;\\ 82 + m \\ge 0 \\;\\Rightarrow\\; m \\ge -82",
+    "\\therefore\\ -82 \\le m < -55"
+   ],
+   "number": "3.3",
+   "problem_id": "quad_seq_shift_negative",
+   "topic": "quadratic sequence \u2014 shift-to-negative range",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "f(x) = \\dfrac{36}{x - 4} - 2",
+   "generated": true,
+   "graph_svg": "b79a0ff29e3bc5fa",
+   "instruction": "The graph of $f$ is drawn below. M is the intersection of the asymptotes; C and D are the $x$- and $y$-intercepts; A is the point on $f$ closest to M.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "4",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the coordinates of M.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{asymptotes } x = 4,\\ y = -2\\;\\Rightarrow\\; M = (4;\\ -2)"
+   ],
+   "number": "4.1",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of D, the $y$-intercept of $f$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = 0:\\quad f(0) = \\dfrac{36}{0 - 4} - 2 = -11",
+    "D = (0;\\ -11)"
+   ],
+   "number": "4.2",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If $y = x + t$ is an axis of symmetry of $f$, calculate the value of $t$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{through } M(4;\\ -2):\\quad -2 = 4 + t \\;\\Rightarrow\\; t = -6"
+   ],
+   "number": "4.3",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\dfrac{36}{x - 4} - 2 \\ge 0 \\;\\Rightarrow\\; x\\text{-intercept } C = 22",
+    "\\therefore\\; 4 < x \\le 22"
+   ],
+   "number": "4.4",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{minimise } D^2 = (x - 4)^2 + \\left(\\dfrac{36}{x - 4}\\right)^2",
+    "u^4 = 36^2 \\;\\Rightarrow\\; u = 6,\\quad A = (10;\\ 4)"
+   ],
+   "number": "4.5",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A single transformation maps $f$ to $h(x) = \\dfrac{-36}{x + 4} - 2$. If $A'$ is the image of A, calculate the length of $AA'$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "h(x) = f(-x):\\ \\text{reflection in the }y\\text{-axis}",
+    "A' = (-10;\\ 4) \\;\\Rightarrow\\; AA' = 2\\lvert 10 \\rvert = 20"
+   ],
+   "number": "4.6",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "generated": true,
+   "graph_svg": "723bece7fc913e32",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 3)$ is the turning point of $f$ and B$(3;\\ 0)$ is a point on $f$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "5",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Show that $f(x) = - 3 x^{2} + 12 x - 9$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{turning point } C(2;\\ 3)\\;\\Rightarrow\\; f(x) = a(x - 2)^2 + 3",
+    "\\text{sub } B(3;\\ 0):\\quad 0 = a(3 - 2)^2 + 3 \\;\\Rightarrow\\; a = -3",
+    "f(x) = -3(x - 2)^2 + 3 = - 3 x^{2} + 12 x - 9"
+   ],
+   "number": "5.1",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "h(x) = - 3 x^{2} + 12 x - 9 + k;\\quad \\text{maximum value } = 3 + k \\ (\\text{at } x = 2)",
+    "\\text{downward, no real roots} \\Rightarrow 3 + k < 0 \\;\\Rightarrow\\; k < -3"
+   ],
+   "number": "5.2",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 3$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{reflect in } y = 3:\\quad g'(x) = 2(3) - f(x) = 3 x^{2} - 12 x + 15",
+    "g'(x) = 3 x^{2} - 12 x + 15 > 0 \\text{ for all } x\\ (\\text{minimum } = 3 > 0)",
+    "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 2$.",
+    "Sketch: an always-increasing cubic with $g(0) < 0$."
+   ],
+   "number": "5.3",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "generated": true,
+   "graph_svg": "e152009b82e9240b",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(3;\\ 5)$ is their point of intersection, B$(0;\\ -2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "6",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the values of $p$ and $q$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "f(0) = 1 + q = -2 \\;\\Rightarrow\\; q = -3",
+    "f(3) = p^{3} - 3 = 5 \\;\\Rightarrow\\; p^{3} = 8 \\;\\Rightarrow\\; p = 2"
+   ],
+   "number": "6.1",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the range of $f$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -3: \\quad y > -3"
+   ],
+   "number": "6.2",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "g^{-1} \\text{ through } B(0;\\ -2) \\;\\Rightarrow\\; g \\text{ through } (-2;\\ 0)",
+    "m = \\dfrac{5 - 0}{3 - (-2)} = 1",
+    "0 = 1(-2) + c \\;\\Rightarrow\\; c = 2",
+    "g(x) = x + 2"
+   ],
+   "number": "6.3",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{swap } x \\leftrightarrow y \\text{ in } y = x + 2, \\text{ solve for } y",
+    "g^{-1}(x) = x - 2"
+   ],
+   "number": "6.4",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "An investment earns 16,5% p.a. compounded semi-annually. Calculate the annual effective interest rate (as a percentage, correct to two decimal places).",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "1 + i_{\\text{eff}} = \\left(1 + \\frac{i^{(m)}}{m}\\right)^{m}",
+    "i_{\\text{eff}} = \\left(1 + 0{,}0825\\right)^{2} - 1",
+    "i_{\\text{eff}} = 17{,}18\\%"
+   ],
+   "number": "7.1",
+   "problem_id": "finance_effective_rate",
+   "topic": "effective annual rate from a nominal rate",
+   "warnings": []
+  },
+  {
+   "auto_marks": 5,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A fund of R878\u00a0273,45 allows withdrawals of R20\u00a0000,00 at 6,8% p.a. compounded quarterly. How many full withdrawals are possible?",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "P = x\\cdot\\frac{1 - (1 + i)^{-n}}{i}, \\quad i = 0{,}017",
+    "n = \\frac{-\\ln\\left(1 - \\frac{P\\,i}{x}\\right)}{\\ln(1 + i)}",
+    "n \\approx 81{,}42 \\;\\Rightarrow\\; n = 81\\ \\text{payments (round down)}"
+   ],
+   "number": "7.2",
+   "problem_id": "finance_pv_annuity_n",
+   "topic": "present-value annuity \u2014 number of withdrawals",
+   "warnings": []
+  },
+  {
+   "auto_marks": 6,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "R10\u00a0000 is invested at 11% p.a. compounded monthly. After 1 year(s), monthly deposits of R300,00 begin and continue for 2 year(s), the last made on the valuation date. Calculate the total in the account immediately after the final deposit, 3 years after the initial investment.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "i = \\frac{11\\%}{12} = 0{,}009167",
+    "\\text{lump: } \\text{R}\\,10\\,000(1 + 0{,}009167)^{36} = \\text{R}\\,13\\,888{,}79",
+    "\\text{deposits: } \\text{R}\\,300{,}00\\cdot\\frac{(1 + 0{,}009167)^{24} - 1}{0{,}009167} = \\text{R}\\,8\\,012{,}57",
+    "\\text{total} = \\text{R}\\,13\\,888{,}79 + \\text{R}\\,8\\,012{,}57 = \\text{R}\\,21\\,901{,}36"
+   ],
+   "number": "7.3",
+   "problem_id": "finance_lump_plus_annuity",
+   "topic": "lump sum + deferred monthly annuity \u2014 total at valuation date",
+   "warnings": []
+  },
+  {
+   "auto_marks": 5,
+   "display_math": "f(x) = - 3 x^{2} + 4 x + 2",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine $f'(x)$ from first principles.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+    "f(x+h) = - 3 h^{2} - 6 h x + 4 h - 3 x^{2} + 4 x + 2",
+    "\\dfrac{f(x+h) - f(x)}{h} = - 3 h - 6 x + 4",
+    "f'(x) = \\lim_{h \\to 0}\\left(- 3 h - 6 x + 4\\right) = 4 - 6 x"
+   ],
+   "number": "8.1",
+   "problem_id": "derivative_first_principles",
+   "topic": "differentiate a quadratic from first principles",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "f(x) = - 3 x^{3} + 4 x^{2} - 4 x + 3",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine $\\dfrac{d}{dx}\\left[\\,f(x)\\,\\right]$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "f'(x) = - 9 x^{2} + 8 x - 4"
+   ],
+   "number": "8.2.1",
+   "problem_id": "derivative_polynomial",
+   "topic": "differentiate a plain polynomial (power rule)",
+   "warnings": []
+  },
+  {
+   "auto_marks": 4,
+   "display_math": "g(x) = - 2 \\sqrt{x} \\left(x + 1\\right)^{2}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine $g'(x)$. Multiply out and write each term as a power of $x$ first.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "g(x) = - 2 x^{\\frac{5}{2}} - 4 x^{\\frac{3}{2}} - 2 \\sqrt{x}",
+    "g'(x) = - 5 x^{\\frac{3}{2}} - 6 \\sqrt{x} - \\frac{1}{\\sqrt{x}}"
+   ],
+   "number": "8.2.2",
+   "problem_id": "derivative_surd_product",
+   "topic": "differentiate a surd \u00d7 squared-binomial product",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "y = 5 x + 13 \\\\ f(x) = - x^{2} + x + 9 \\\\ g(x) = ax^{2} + bx + 25",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The line below is a common tangent to $f$ and $g$ (it touches both at the same point). Calculate the values of $a$ and $b$.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "f'(x) = 1 - 2 x",
+    "f'(x) = 5 \\Rightarrow x = -2",
+    "\\text{touch point: }\\ y = f(-2) = 3",
+    "g'(-2) = 2a(-2) + b = 5",
+    "g(-2) = a(-2)^2 + b(-2) + 25 = 3",
+    "a = 3,\\quad b = 17"
+   ],
+   "number": "8.3",
+   "problem_id": "common_tangent_parabolas",
+   "topic": "common tangent to two parabolas \u2014 solve a and b",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 3 x + 2 \\\\ &= (x + 2)(x - k)^2\\end{aligned}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "9",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Show that $k = 1$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x^2\\text{-coefficient}:\\ -2 + 2k = 0",
+    "\\Rightarrow\\ 2k = 2\\ \\Rightarrow\\ k = 1"
+   ],
+   "number": "9.1",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of the turning points of $f$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "f'(x) = 3 x^{2} - 3 = 3(x - 1)(x + 1)",
+    "f'(x) = 0\\ \\Rightarrow\\ x = 1\\ \\text{or}\\ x = -1",
+    "f(1) = 0,\\quad f(-1) = 4",
+    "\\text{turning points: } (1;\\ 0)\\ \\text{and}\\ (-1;\\ 4)"
+   ],
+   "number": "9.2",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Describe the concavity of $f$ at $x = -5$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "f''(x) = 6 x",
+    "f''(-5) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+   ],
+   "number": "9.3",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "x\\text{-intercepts: } x = -2\\ (\\text{single}),\\ x = 1\\ (\\text{double \u2014 touches the axis})",
+    "y\\text{-intercept: } f(0) = 2",
+    "\\text{turning points: } (1;\\ 0),\\ (-1;\\ 4)"
+   ],
+   "number": "9.4",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-1 < x < 1$, if $h(x) = -2f'(x)$.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "h(x) = -2f'(x) = 6 - 6 x^{2}",
+    "d(x) = h(x) - f(x) = - x^{3} - 6 x^{2} + 3 x + 4",
+    "d'(x) = - 3 x^{2} - 12 x + 3 = 0\\ \\Rightarrow\\ x = -2 + \\sqrt{5}\\in (-1;\\ 1)",
+    "d(-2 + \\sqrt{5}) = -18 + 10 \\sqrt{5} \\approx 4{,}36"
+   ],
+   "number": "9.5",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "P(A) = 0{,}38,\\quad P(A \\text{ or } B) = 0{,}71",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$A$ and $B$ are mutually exclusive events. Given $P(A) = 0{,}38$ and $P(A \\text{ or } B) = 0{,}71$, calculate $P(B)$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{mutually exclusive: } P(A \\text{ or } B) = P(A) + P(B)",
+    "P(B) = P(A \\text{ or } B) - P(A) = 0{,}71 - 0{,}38",
+    "= 0{,}33"
+   ],
+   "number": "10.1",
+   "problem_id": "prob_mutually_exclusive",
+   "topic": "mutually exclusive events \u2014 find P(B) from the addition rule",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "\\begin{gathered}\\text{win: odd roll AND picture card}\\\\ 208\\ \\text{players} \\times \\text{R}\\,15\\end{gathered}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A fun-park game: a player rolls a fair six-sided die and draws one card from a standard deck of 52 (with 16 picture cards). A player WINS on an odd number AND a picture card. Each of the 208 players pays R15 to play one game in the hour. If the owner wants a 70% profit on the hour's takings, calculate the maximum amount payable to each winner.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "P(\\text{odd}) = \\tfrac{3}{6} = \\tfrac12,\\quad P(\\text{picture}) = \\tfrac{16}{52} = \\tfrac{4}{13}",
+    "P(\\text{win}) = \\tfrac12 \\times \\tfrac{4}{13} = \\frac{2}{13}",
+    "\\text{revenue} = 208 \\times \\text{R}\\,15 = \\text{R}\\,3\\,120",
+    "\\text{payout pool} = 30\\% \\times \\text{R}\\,3\\,120 = \\text{R}\\,936{,}00",
+    "\\text{expected winners} = 208 \\times \\frac{2}{13} = 32",
+    "\\text{max payout} = \\dfrac{\\text{R}\\,936{,}00}{32} = \\text{R}\\,29{,}25"
+   ],
+   "number": "10.2",
+   "problem_id": "game_expected_payout",
+   "topic": "fun-park game \u2014 max payout per winner (win probability \u00d7 profit target)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "\\{401,\\ 402,\\ \\dots,\\ 999\\}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $401$ up to $999$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "11",
+   "problem_id": "digit_count_exactly_one",
+   "topic": "three-digit numbers with exactly one given digit \u2014 count and complement",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{hundreds } H \\in \\{4, \\dots, 9\\};\\ \\text{count over } [400; 999]",
+    "H = 9,\\ T \\neq 9,\\ U \\neq 9:\\ 1 \\times 9 \\times 9 = 81",
+    "H \\neq 9,\\ T = 9,\\ U \\neq 9:\\ 5\\times 1\\times 9 = 45",
+    "H \\neq 9,\\ T \\neq 9,\\ U = 9:\\ 5\\times 9\\times 1 = 45",
+    "81 + 2\\times 45 = 171\\ (400 \\text{ is not counted, so none to drop})"
+   ],
+   "number": "11.1",
+   "problem_id": "digit_count_exactly_one",
+   "topic": "three-digit numbers with exactly one given digit \u2014 count and complement",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{numbers from } 401 \\text{ to } 999:\\ 999 - 401 + 1 = 599",
+    "P(\\text{not}) = \\frac{599 - 171}{599} = \\frac{428}{599} \\approx 0{,}71"
+   ],
+   "number": "11.2",
+   "problem_id": "digit_count_exactly_one",
+   "topic": "three-digit numbers with exactly one given digit \u2014 count and complement",
+   "warnings": []
+  }
+ ],
+ "1": [
+  {
+   "auto_marks": 3,
+   "display_math": "x^2 - 4x - 32 = 0",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$ by factorising:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "(x + 4)(x - 8) = 0",
+    "x + 4 = 0 \\;\\text{ or }\\; x - 8 = 0",
+    "x = -4 \\;\\text{ or }\\; x = 8"
+   ],
+   "number": "1.1.1",
+   "problem_id": "quadratic_factor",
+   "topic": "quadratic \u2014 factorise, then solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "2x^2 - 9x - 6 = 0",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$ (correct to two decimal places):",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} = \\dfrac{9 \\pm \\sqrt{129}}{4}",
+    "x = -0{,}59 \\text{ or } x = 5{,}09"
+   ],
+   "number": "1.1.2",
+   "problem_id": "quadratic_formula",
+   "topic": "quadratic \u2014 formula",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "3^{x + 1} + 3^{x} = 972",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "3^{x + 1} + 3^{x} = 3^{x}\\left(3^{1} + 1\\right) = 972",
+    "4 \\cdot 3^{x} = 972 \\;\\Rightarrow\\; 3^{x} = 243",
+    "3^{x} = 3^{5} \\;\\Rightarrow\\; x = 5"
+   ],
+   "number": "1.1.3",
+   "problem_id": "exponential_common_base",
+   "topic": "exponential \u2014 common-base solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "- x^{2} - 13 x - 40 < 0",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "Factorise: $-(x + 8)(x + 5) < 0$.",
+    "Critical values: $x = -8$ or $x = -5$.",
+    "The parabola opens downwards, so the solution lies outside the critical values $x = -8$ and $x = -5$.",
+    "$\\therefore\\; x < -8 \\;\\text{ or }\\; x > -5$"
+   ],
+   "number": "1.1.4",
+   "problem_id": "quadratic_inequality",
+   "topic": "quadratic inequality",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "\\sqrt{51 - 14 x} = 6 - x",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$ (reject any extraneous roots):",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{square both sides: } -14x + 51 = (-x + 6)^2",
+    "x^2 + 2x - 15 = 0",
+    "\\text{candidate roots: } x = -5 \\;\\text{ or }\\; x = 3",
+    "\\text{keep only where } -x + 6 \\ge 0",
+    "\\therefore x = -5 \\;\\text{ or }\\; x = 3"
+   ],
+   "number": "1.1.5",
+   "problem_id": "surd_equation",
+   "topic": "surd equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 4,
+   "display_math": "y = 2 x + 1 \\quad \\text{and} \\quad y = x^{2} + 1",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve the system simultaneously:",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "\\text{equate: } x^2  + 1 = 2x + 1",
+    "x^2 - 2x  = 0",
+    "x = 0 \\;\\text{ or }\\; x = 2",
+    "\\text{substitute into } y = 2x + 1:\\; (0;\\ 1) \\;\\text{ and }\\; (2;\\ 5)"
+   ],
+   "number": "1.2",
+   "problem_id": "nonlinear_simultaneous",
+   "topic": "nonlinear simultaneous",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "\\dfrac{5^{x+1} - 5^{x}}{5^{x+2}}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Simplify to a single rational number, without using a calculator (the answer is independent of the integer $x$):",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\dfrac{5^{x+1} - 5^{x}}{5^{x+2}} = \\dfrac{5^{x}\\left(5^{1} - 1\\right)}{5^{x}\\cdot 5^{2}}",
+    "= \\dfrac{5 - 1}{25} = \\frac{4}{25}"
+   ],
+   "number": "1.3",
+   "problem_id": "exponent_simplify_constant",
+   "topic": "exponent-algebra \u2014 simplify a same-base ratio to a constant",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "-6;\\ -3;\\ 0;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the general term $T_n$ of the arithmetic sequence:",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "a = -6, \\quad d = 3",
+    "T_n = a + (n-1)d",
+    "T_n = -6 + (n-1)(3)",
+    "T_n = 3 n - 9"
+   ],
+   "number": "2.1.1",
+   "problem_id": "arith_seq_nth_term_formula",
+   "topic": "arithmetic \u2014 nth-term formula",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "20;\\ 28;\\ 36;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Which term of the arithmetic sequence is equal to $196$?",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "a = 20, \\quad d = 8",
+    "T_n = 20 + (n-1)(8) = 196",
+    "n = 23"
+   ],
+   "number": "2.1.2",
+   "problem_id": "arith_seq_find_n",
+   "topic": "arithmetic \u2014 find n",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "7 + 4 + 1 + \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the sum of the first $25$ terms of the arithmetic series:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = 7, \\quad d = -3, \\quad n = 25",
+    "S_n = \\frac{n}{2}\\left[\\,2a + (n-1)d\\,\\right]",
+    "S_{25} = \\frac{25}{2}\\left[\\,2(7) + (25-1)(-3)\\,\\right]",
+    "S_{25} = -725"
+   ],
+   "number": "2.1.3",
+   "problem_id": "arith_series_sum",
+   "topic": "arithmetic \u2014 series sum",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "3;\\ 9;\\ 27;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the general term $T_n$ of the geometric sequence:",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "a = 3, \\quad r = 3",
+    "T_n = a \\cdot r^{\\,n-1}",
+    "T_n = (3)(3)^{\\,n-1}",
+    "T_n = 3 \\cdot 3^{n - 1}"
+   ],
+   "number": "2.2.1",
+   "problem_id": "geo_seq_nth_term_formula",
+   "topic": "geometric \u2014 nth-term formula",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "16;\\ 8;\\ 4;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Which term of the geometric sequence is equal to $1$?",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = 16, \\quad r = \\frac{1}{2}",
+    "T_n = (16)\\left(\\frac{1}{2}\\right)^{\\,n-1} = 1",
+    "\\left(\\frac{1}{2}\\right)^{\\,n-1} = \\frac{1}{16} \\;\\Rightarrow\\; n = 5"
+   ],
+   "number": "2.2.2",
+   "problem_id": "geo_seq_find_n",
+   "topic": "geometric \u2014 find n",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "18 + 6 + 2 + \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the sum of the first $5$ terms of the geometric series:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = 18, \\quad r = \\frac{1}{3}, \\quad n = 5",
+    "S_n = \\frac{a\\left(r^{\\,n} - 1\\right)}{r - 1}",
+    "S_{5} = \\frac{(18)\\left(\\left(\\frac{1}{3}\\right)^{5} - 1\\right)}{\\frac{1}{3} - 1}",
+    "S_{5} = \\frac{242}{9}"
+   ],
+   "number": "2.2.3",
+   "problem_id": "geo_series_finite",
+   "topic": "geometric \u2014 finite series",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "3 + \\frac{9}{4} + \\frac{27}{16} + \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate $S_\\infty$ of the convergent geometric series:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = 3, \\quad r = \\frac{3}{4}",
+    "|r| = \\frac{3}{4} < 1 \\;\\Rightarrow\\; S_\\infty \\text{ exists}",
+    "S_\\infty = \\frac{a}{1 - r}",
+    "S_\\infty = \\frac{3}{1 - \\left(\\frac{3}{4}\\right)}",
+    "S_\\infty = 12"
+   ],
+   "number": "2.2.4",
+   "problem_id": "geo_series_infinite",
+   "topic": "geometric \u2014 infinite series",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "-1;\\ 10;\\ 27;\\ 50;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the general term $T_n$ of the quadratic sequence:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\Delta:\\ 11,\\ 17,\\ 23\\qquad \\Delta^2:\\ 6,\\ 6",
+    "2a = 6 \\;\\Rightarrow\\; a = 3",
+    "3a + b = 11 \\;\\Rightarrow\\; b = 2",
+    "a + b + c = -1 \\;\\Rightarrow\\; c = -6",
+    "T_n = 3 n^{2} + 2 n - 6"
+   ],
+   "number": "3.1",
+   "problem_id": "quad_seq_nth_term_formula",
+   "topic": "quadratic sequence \u2014 general term",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "-7;\\ -9;\\ -9;\\ -7;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Two consecutive terms of the quadratic sequence differ by $26$. Calculate the value of the larger term.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "T_n = n^{2} - 5 n - 3",
+    "T_{n+1} - T_n = 2an + (a+b) = 2n - 4",
+    "2n - 4 = 26 \\;\\Rightarrow\\; n = 15",
+    "\\text{larger term} = T_{16} = 173"
+   ],
+   "number": "3.2",
+   "problem_id": "quad_seq_consecutive_diff",
+   "topic": "quadratic sequence \u2014 consecutive-term difference",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "60;\\ 42;\\ 28;\\ 18;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The value of $m$ is added to each term of the quadratic sequence (general term $T_n = 2 n^{2} - 24 n + 82$). Determine the values of $m$ for which only the terms between $T_1$ and $T_{11}$ will be negative.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "T_2 = T_{10} = 42\\ \\text{(largest interior term)};\\ 42 + m < 0 \\;\\Rightarrow\\; m < -42",
+    "T_1 = T_{11} = 60\\ \\text{must stay} \\ge 0;\\ 60 + m \\ge 0 \\;\\Rightarrow\\; m \\ge -60",
+    "\\therefore\\ -60 \\le m < -42"
+   ],
+   "number": "3.3",
+   "problem_id": "quad_seq_shift_negative",
+   "topic": "quadratic sequence \u2014 shift-to-negative range",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "f(x) = \\dfrac{36}{x + 2} + 18",
+   "generated": true,
+   "graph_svg": "0680af382d87f5dd",
+   "instruction": "The graph of $f$ is drawn below. M is the intersection of the asymptotes; C and D are the $x$- and $y$-intercepts; A is the point on $f$ closest to M.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "4",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the coordinates of M.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{asymptotes } x = -2,\\ y = 18\\;\\Rightarrow\\; M = (-2;\\ 18)"
+   ],
+   "number": "4.1",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of D, the $y$-intercept of $f$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = 0:\\quad f(0) = \\dfrac{36}{0 + 2} + 18 = 36",
+    "D = (0;\\ 36)"
+   ],
+   "number": "4.2",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If $y = x + t$ is an axis of symmetry of $f$, calculate the value of $t$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{through } M(-2;\\ 18):\\quad 18 = -2 + t \\;\\Rightarrow\\; t = 20"
+   ],
+   "number": "4.3",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\dfrac{36}{x + 2} + 18 \\le 0 \\;\\Rightarrow\\; x\\text{-intercept } C = -4",
+    "\\therefore\\; -4 \\le x < -2"
+   ],
+   "number": "4.4",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{minimise } D^2 = (x + 2)^2 + \\left(\\dfrac{36}{x + 2}\\right)^2",
+    "u^4 = 36^2 \\;\\Rightarrow\\; u = 6,\\quad A = (4;\\ 24)"
+   ],
+   "number": "4.5",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A single transformation maps $f$ to $h(x) = \\dfrac{-36}{x - 2} + 18$. If $A'$ is the image of A, calculate the length of $AA'$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "h(x) = f(-x):\\ \\text{reflection in the }y\\text{-axis}",
+    "A' = (-4;\\ 24) \\;\\Rightarrow\\; AA' = 2\\lvert 4 \\rvert = 8"
+   ],
+   "number": "4.6",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "generated": true,
+   "graph_svg": "14904a2cf1951c5a",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 4)$ is the turning point of $f$ and B$(-3;\\ 2)$ is a point on $f$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "5",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Show that $f(x) = - 2 x^{2} - 8 x - 4$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{turning point } C(-2;\\ 4)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 4",
+    "\\text{sub } B(-3;\\ 2):\\quad 2 = a(-3 + 2)^2 + 4 \\;\\Rightarrow\\; a = -2",
+    "f(x) = -2(x + 2)^2 + 4 = - 2 x^{2} - 8 x - 4"
+   ],
+   "number": "5.1",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "h(x) = - 2 x^{2} - 8 x - 4 + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = -2)",
+    "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+   ],
+   "number": "5.2",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = 2 x^{2} + 8 x + 12",
+    "g'(x) = 2 x^{2} + 8 x + 12 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+    "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+    "Sketch: an always-increasing cubic with $g(0) < 0$."
+   ],
+   "number": "5.3",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "generated": true,
+   "graph_svg": "1763b3275c3a30cd",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 13)$ is their point of intersection, B$(0;\\ 5)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "6",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the values of $p$ and $q$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "f(0) = 1 + q = 5 \\;\\Rightarrow\\; q = 4",
+    "f(2) = p^{2} + 4 = 13 \\;\\Rightarrow\\; p^{2} = 9 \\;\\Rightarrow\\; p = 3"
+   ],
+   "number": "6.1",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the range of $f$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 4: \\quad y > 4"
+   ],
+   "number": "6.2",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "g^{-1} \\text{ through } B(0;\\ 5) \\;\\Rightarrow\\; g \\text{ through } (5;\\ 0)",
+    "m = \\dfrac{13 - 0}{2 - (5)} = - \\frac{13}{3}",
+    "0 = - \\frac{13}{3}(5) + c \\;\\Rightarrow\\; c = \\frac{65}{3}",
+    "g(x) = \\frac{65}{3} - \\frac{13 x}{3}"
+   ],
+   "number": "6.3",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{65}{3} - \\frac{13 x}{3}, \\text{ solve for } y",
+    "g^{-1}(x) = 5 - \\frac{3 x}{13}"
+   ],
+   "number": "6.4",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "An investment earns 10,5% p.a. compounded monthly. Calculate the annual effective interest rate (as a percentage, correct to two decimal places).",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "1 + i_{\\text{eff}} = \\left(1 + \\frac{i^{(m)}}{m}\\right)^{m}",
+    "i_{\\text{eff}} = \\left(1 + 0{,}00875\\right)^{12} - 1",
+    "i_{\\text{eff}} = 11{,}02\\%"
+   ],
+   "number": "7.1",
+   "problem_id": "finance_effective_rate",
+   "topic": "effective annual rate from a nominal rate",
+   "warnings": []
+  },
+  {
+   "auto_marks": 5,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A loan of R124\u00a0125,10 is repaid by payments of R2\u00a0300,98 at 6,8% p.a. compounded monthly. How many payments clear the loan?",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "P = x\\cdot\\frac{1 - (1 + i)^{-n}}{i}, \\quad i = 0{,}005667",
+    "n = \\frac{-\\ln\\left(1 - \\frac{P\\,i}{x}\\right)}{\\ln(1 + i)}",
+    "n \\approx 64{,}56 \\;\\Rightarrow\\; n = 65\\ \\text{payments (round up)}"
+   ],
+   "number": "7.2",
+   "problem_id": "finance_pv_annuity_n",
+   "topic": "present-value annuity \u2014 number of withdrawals",
+   "warnings": []
+  },
+  {
+   "auto_marks": 6,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "R8\u00a0000 is invested at 9% p.a. compounded monthly. After 3 year(s), monthly deposits of R300,00 begin and continue for 1 year(s), the last made on the valuation date. Calculate the total in the account immediately after the final deposit, 4 years after the initial investment.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "i = \\frac{9\\%}{12} = 0{,}0075",
+    "\\text{lump: } \\text{R}\\,8\\,000(1 + 0{,}0075)^{48} = \\text{R}\\,11\\,451{,}24",
+    "\\text{deposits: } \\text{R}\\,300{,}00\\cdot\\frac{(1 + 0{,}0075)^{12} - 1}{0{,}0075} = \\text{R}\\,3\\,752{,}28",
+    "\\text{total} = \\text{R}\\,11\\,451{,}24 + \\text{R}\\,3\\,752{,}28 = \\text{R}\\,15\\,203{,}52"
+   ],
+   "number": "7.3",
+   "problem_id": "finance_lump_plus_annuity",
+   "topic": "lump sum + deferred monthly annuity \u2014 total at valuation date",
+   "warnings": []
+  },
+  {
+   "auto_marks": 5,
+   "display_math": "f(x) = - x^{2} - 2 x - 5",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine $f'(x)$ from first principles.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+    "f(x+h) = - h^{2} - 2 h x - 2 h - x^{2} - 2 x - 5",
+    "\\dfrac{f(x+h) - f(x)}{h} = - h - 2 x - 2",
+    "f'(x) = \\lim_{h \\to 0}\\left(- h - 2 x - 2\\right) = - 2 x - 2"
+   ],
+   "number": "8.1",
+   "problem_id": "derivative_first_principles",
+   "topic": "differentiate a quadratic from first principles",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "f(x) = - 3 x^{3} - 5 x^{2} - 2 x - 3",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine $\\dfrac{d}{dx}\\left[\\,f(x)\\,\\right]$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "f'(x) = - 9 x^{2} - 10 x - 2"
+   ],
+   "number": "8.2.1",
+   "problem_id": "derivative_polynomial",
+   "topic": "differentiate a plain polynomial (power rule)",
+   "warnings": []
+  },
+  {
+   "auto_marks": 4,
+   "display_math": "g(x) = - 5 \\sqrt{x} \\left(x + 3\\right)^{2}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine $g'(x)$. Multiply out and write each term as a power of $x$ first.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "g(x) = - 5 x^{\\frac{5}{2}} - 30 x^{\\frac{3}{2}} - 45 \\sqrt{x}",
+    "g'(x) = - \\frac{25 x^{\\frac{3}{2}}}{2} - 45 \\sqrt{x} - \\frac{45}{2 \\sqrt{x}}"
+   ],
+   "number": "8.2.2",
+   "problem_id": "derivative_surd_product",
+   "topic": "differentiate a surd \u00d7 squared-binomial product",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "y = 7 - 6 x \\\\ f(x) = x^{2} - 4 x + 8 \\\\ g(x) = ax^{2} + bx + 5",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The line below is a common tangent to $f$ and $g$ (it touches both at the same point). Calculate the values of $a$ and $b$.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "f'(x) = 2 x - 4",
+    "f'(x) = -6 \\Rightarrow x = -1",
+    "\\text{touch point: }\\ y = f(-1) = 13",
+    "g'(-1) = 2a(-1) + b = -6",
+    "g(-1) = a(-1)^2 + b(-1) + 5 = 13",
+    "a = -2,\\quad b = -10"
+   ],
+   "number": "8.3",
+   "problem_id": "common_tangent_parabolas",
+   "topic": "common tangent to two parabolas \u2014 solve a and b",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "\\begin{aligned} f(x) &= x^{3} + 9 x^{2} + 24 x + 16 \\\\ &= (x + 1)(x - k)^2\\end{aligned}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "9",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Show that $k = -4$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x^2\\text{-coefficient}:\\ -1 + 2k = -9",
+    "\\Rightarrow\\ 2k = -8\\ \\Rightarrow\\ k = -4"
+   ],
+   "number": "9.1",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of the turning points of $f$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "f'(x) = 3 x^{2} + 18 x + 24 = 3(x + 4)(x + 2)",
+    "f'(x) = 0\\ \\Rightarrow\\ x = -4\\ \\text{or}\\ x = -2",
+    "f(-4) = 0,\\quad f(-2) = -4",
+    "\\text{turning points: } (-4;\\ 0)\\ \\text{and}\\ (-2;\\ -4)"
+   ],
+   "number": "9.2",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Describe the concavity of $f$ at $x = -8$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "f''(x) = 6 \\left(x + 3\\right)",
+    "f''(-8) = -30 < 0\\ \\Rightarrow\\ \\text{concave down}"
+   ],
+   "number": "9.3",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "x\\text{-intercepts: } x = -1\\ (\\text{single}),\\ x = -4\\ (\\text{double \u2014 touches the axis})",
+    "y\\text{-intercept: } f(0) = 16",
+    "\\text{turning points: } (-4;\\ 0),\\ (-2;\\ -4)"
+   ],
+   "number": "9.4",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $-4 < x < -2$, if $h(x) = -2f'(x)$.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "h(x) = -2f'(x) = - 6 x^{2} - 36 x - 48",
+    "d(x) = h(x) - f(x) = - x^{3} - 15 x^{2} - 60 x - 64",
+    "d'(x) = - 3 x^{2} - 30 x - 60 = 0\\ \\Rightarrow\\ x = -5 + \\sqrt{5}\\in (-4;\\ -2)",
+    "d(-5 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+   ],
+   "number": "9.5",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "P(A) = 0{,}45,\\quad P(A \\text{ or } B) = 0{,}76",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$A$ and $B$ are mutually exclusive events. Given $P(A) = 0{,}45$ and $P(A \\text{ or } B) = 0{,}76$, calculate $P(B)$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{mutually exclusive: } P(A \\text{ or } B) = P(A) + P(B)",
+    "P(B) = P(A \\text{ or } B) - P(A) = 0{,}76 - 0{,}45",
+    "= 0{,}31"
+   ],
+   "number": "10.1",
+   "problem_id": "prob_mutually_exclusive",
+   "topic": "mutually exclusive events \u2014 find P(B) from the addition rule",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "\\begin{gathered}\\text{win: odd roll AND picture card}\\\\ 260\\ \\text{players} \\times \\text{R}\\,5\\end{gathered}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A fun-park game: a player rolls a fair six-sided die and draws one card from a standard deck of 52 (with 16 picture cards). A player WINS on an odd number AND a picture card. Each of the 260 players pays R5 to play one game in the hour. If the owner wants a 50% profit on the hour's takings, calculate the maximum amount payable to each winner.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "P(\\text{odd}) = \\tfrac{3}{6} = \\tfrac12,\\quad P(\\text{picture}) = \\tfrac{16}{52} = \\tfrac{4}{13}",
+    "P(\\text{win}) = \\tfrac12 \\times \\tfrac{4}{13} = \\frac{2}{13}",
+    "\\text{revenue} = 260 \\times \\text{R}\\,5 = \\text{R}\\,1\\,300",
+    "\\text{payout pool} = 50\\% \\times \\text{R}\\,1\\,300 = \\text{R}\\,650{,}00",
+    "\\text{expected winners} = 260 \\times \\frac{2}{13} = 40",
+    "\\text{max payout} = \\dfrac{\\text{R}\\,650{,}00}{40} = \\text{R}\\,16{,}25"
+   ],
+   "number": "10.2",
+   "problem_id": "game_expected_payout",
+   "topic": "fun-park game \u2014 max payout per winner (win probability \u00d7 profit target)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "\\{101,\\ 102,\\ \\dots,\\ 999\\}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $101$ up to $999$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "11",
+   "problem_id": "digit_count_exactly_one",
+   "topic": "three-digit numbers with exactly one given digit \u2014 count and complement",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "How many of these numbers have EXACTLY one digit equal to $9$?",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{hundreds } H \\in \\{1, \\dots, 9\\};\\ \\text{count over } [100; 999]",
+    "H = 9,\\ T \\neq 9,\\ U \\neq 9:\\ 1 \\times 9 \\times 9 = 81",
+    "H \\neq 9,\\ T = 9,\\ U \\neq 9:\\ 8\\times 1\\times 9 = 72",
+    "H \\neq 9,\\ T \\neq 9,\\ U = 9:\\ 8\\times 9\\times 1 = 72",
+    "81 + 2\\times 72 = 225\\ (100 \\text{ is not counted, so none to drop})"
+   ],
+   "number": "11.1",
+   "problem_id": "digit_count_exactly_one",
+   "topic": "three-digit numbers with exactly one given digit \u2014 count and complement",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{numbers from } 101 \\text{ to } 999:\\ 999 - 101 + 1 = 899",
+    "P(\\text{not}) = \\frac{899 - 225}{899} = \\frac{674}{899} \\approx 0{,}75"
+   ],
+   "number": "11.2",
+   "problem_id": "digit_count_exactly_one",
+   "topic": "three-digit numbers with exactly one given digit \u2014 count and complement",
+   "warnings": []
+  }
+ ],
+ "2": [
+  {
+   "auto_marks": 3,
+   "display_math": "2x^2 + 30x + 100 = 0",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$ by factorising:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "2(x + 10)(x + 5) = 0",
+    "x + 10 = 0 \\;\\text{ or }\\; x + 5 = 0",
+    "x = -10 \\;\\text{ or }\\; x = -5"
+   ],
+   "number": "1.1.1",
+   "problem_id": "quadratic_factor",
+   "topic": "quadratic \u2014 factorise, then solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "3x^2 + 3x - 12 = 0",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$ (correct to two decimal places):",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "x = \\dfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} = \\dfrac{-3 \\pm \\sqrt{153}}{6}",
+    "x = -2{,}56 \\text{ or } x = 1{,}56"
+   ],
+   "number": "1.1.2",
+   "problem_id": "quadratic_formula",
+   "topic": "quadratic \u2014 formula",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "2^{x + 3} + 2^{x} = 144",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "2^{x + 3} + 2^{x} = 2^{x}\\left(2^{3} + 1\\right) = 144",
+    "9 \\cdot 2^{x} = 144 \\;\\Rightarrow\\; 2^{x} = 16",
+    "2^{x} = 2^{4} \\;\\Rightarrow\\; x = 4"
+   ],
+   "number": "1.1.3",
+   "problem_id": "exponential_common_base",
+   "topic": "exponential \u2014 common-base solve",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "2 x^{2} + 14 x + 24 \\ge 0",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "Factorise: $2(x + 4)(x + 3) \\ge 0$.",
+    "Critical values: $x = -4$ or $x = -3$.",
+    "The parabola opens upwards, so the solution lies outside the critical values $x = -4$ and $x = -3$.",
+    "$\\therefore\\; x \\le -4 \\;\\text{ or }\\; x \\ge -3$"
+   ],
+   "number": "1.1.4",
+   "problem_id": "quadratic_inequality",
+   "topic": "quadratic inequality",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "\\sqrt{8 x + 24} = - x - 3",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve for $x$ (reject any extraneous roots):",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{square both sides: } 8x + 24 = (-x - 3)^2",
+    "x^2 - 2x - 15 = 0",
+    "\\text{candidate roots: } x = -3 \\;\\text{ or }\\; x = 5",
+    "\\text{keep only where } -x - 3 \\ge 0",
+    "\\therefore x = -3"
+   ],
+   "number": "1.1.5",
+   "problem_id": "surd_equation",
+   "topic": "surd equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 4,
+   "display_math": "y = 2 - x \\quad \\text{and} \\quad y = x^{2} - 2 x - 4",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Solve the system simultaneously:",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "\\text{equate: } x^2 - 2x - 4 = -x + 2",
+    "x^2 - x - 6 = 0",
+    "x = -2 \\;\\text{ or }\\; x = 3",
+    "\\text{substitute into } y = -x + 2:\\; (-2;\\ 4) \\;\\text{ and }\\; (3;\\ -1)"
+   ],
+   "number": "1.2",
+   "problem_id": "nonlinear_simultaneous",
+   "topic": "nonlinear simultaneous",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "\\dfrac{6^{x+1} - 6^{x}}{6^{x+2}}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Simplify to a single rational number, without using a calculator (the answer is independent of the integer $x$):",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\dfrac{6^{x+1} - 6^{x}}{6^{x+2}} = \\dfrac{6^{x}\\left(6^{1} - 1\\right)}{6^{x}\\cdot 6^{2}}",
+    "= \\dfrac{6 - 1}{36} = \\frac{5}{36}"
+   ],
+   "number": "1.3",
+   "problem_id": "exponent_simplify_constant",
+   "topic": "exponent-algebra \u2014 simplify a same-base ratio to a constant",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "-1;\\ 7;\\ 15;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the general term $T_n$ of the arithmetic sequence:",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "a = -1, \\quad d = 8",
+    "T_n = a + (n-1)d",
+    "T_n = -1 + (n-1)(8)",
+    "T_n = 8 n - 9"
+   ],
+   "number": "2.1.1",
+   "problem_id": "arith_seq_nth_term_formula",
+   "topic": "arithmetic \u2014 nth-term formula",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "5;\\ 15;\\ 25;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Which term of the arithmetic sequence is equal to $55$?",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "a = 5, \\quad d = 10",
+    "T_n = 5 + (n-1)(10) = 55",
+    "n = 6"
+   ],
+   "number": "2.1.2",
+   "problem_id": "arith_seq_find_n",
+   "topic": "arithmetic \u2014 find n",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "-7 - 11 - 15 + \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the sum of the first $8$ terms of the arithmetic series:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = -7, \\quad d = -4, \\quad n = 8",
+    "S_n = \\frac{n}{2}\\left[\\,2a + (n-1)d\\,\\right]",
+    "S_{8} = \\frac{8}{2}\\left[\\,2(-7) + (8-1)(-4)\\,\\right]",
+    "S_{8} = -168"
+   ],
+   "number": "2.1.3",
+   "problem_id": "arith_series_sum",
+   "topic": "arithmetic \u2014 series sum",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "-6;\\ 18;\\ -54;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the general term $T_n$ of the geometric sequence:",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "a = -6, \\quad r = -3",
+    "T_n = a \\cdot r^{\\,n-1}",
+    "T_n = (-6)(-3)^{\\,n-1}",
+    "T_n = - 6 \\left(-3\\right)^{n - 1}"
+   ],
+   "number": "2.2.1",
+   "problem_id": "geo_seq_nth_term_formula",
+   "topic": "geometric \u2014 nth-term formula",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "2;\\ 6;\\ 18;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Which term of the geometric sequence is equal to $4374$?",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = 2, \\quad r = 3",
+    "T_n = (2)\\left(3\\right)^{\\,n-1} = 4374",
+    "\\left(3\\right)^{\\,n-1} = 2187 \\;\\Rightarrow\\; n = 8"
+   ],
+   "number": "2.2.2",
+   "problem_id": "geo_seq_find_n",
+   "topic": "geometric \u2014 find n",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "6 + 12 + 24 + \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the sum of the first $5$ terms of the geometric series:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = 6, \\quad r = 2, \\quad n = 5",
+    "S_n = \\frac{a\\left(r^{\\,n} - 1\\right)}{r - 1}",
+    "S_{5} = \\frac{(6)\\left(\\left(2\\right)^{5} - 1\\right)}{2 - 1}",
+    "S_{5} = 186"
+   ],
+   "number": "2.2.3",
+   "problem_id": "geo_series_finite",
+   "topic": "geometric \u2014 finite series",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "3 + \\frac{3}{2} + \\frac{3}{4} + \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate $S_\\infty$ of the convergent geometric series:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "a = 3, \\quad r = \\frac{1}{2}",
+    "|r| = \\frac{1}{2} < 1 \\;\\Rightarrow\\; S_\\infty \\text{ exists}",
+    "S_\\infty = \\frac{a}{1 - r}",
+    "S_\\infty = \\frac{3}{1 - \\left(\\frac{1}{2}\\right)}",
+    "S_\\infty = 6"
+   ],
+   "number": "2.2.4",
+   "problem_id": "geo_series_infinite",
+   "topic": "geometric \u2014 infinite series",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "-3;\\ -14;\\ -29;\\ -48;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the general term $T_n$ of the quadratic sequence:",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\Delta:\\ -11,\\ -15,\\ -19\\qquad \\Delta^2:\\ -4,\\ -4",
+    "2a = -4 \\;\\Rightarrow\\; a = -2",
+    "3a + b = -11 \\;\\Rightarrow\\; b = -5",
+    "a + b + c = -3 \\;\\Rightarrow\\; c = 4",
+    "T_n = - 2 n^{2} - 5 n + 4"
+   ],
+   "number": "3.1",
+   "problem_id": "quad_seq_nth_term_formula",
+   "topic": "quadratic sequence \u2014 general term",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "3;\\ 14;\\ 31;\\ 54;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Two consecutive terms of the quadratic sequence differ by $71$. Calculate the value of the larger term.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "T_n = 3 n^{2} + 2 n - 2",
+    "T_{n+1} - T_n = 2an + (a+b) = 6n + 5",
+    "6n + 5 = 71 \\;\\Rightarrow\\; n = 11",
+    "\\text{larger term} = T_{12} = 454"
+   ],
+   "number": "3.2",
+   "problem_id": "quad_seq_consecutive_diff",
+   "topic": "quadratic sequence \u2014 consecutive-term difference",
+   "warnings": []
+  },
+  {
+   "auto_marks": 3,
+   "display_math": "17;\\ 8;\\ 5;\\ 8;\\ \\dots",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The value of $m$ is added to each term of the quadratic sequence (general term $T_n = 3 n^{2} - 18 n + 32$). Determine the values of $m$ for which only the terms between $T_1$ and $T_{5}$ will be negative.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "T_2 = T_{4} = 8\\ \\text{(largest interior term)};\\ 8 + m < 0 \\;\\Rightarrow\\; m < -8",
+    "T_1 = T_{5} = 17\\ \\text{must stay} \\ge 0;\\ 17 + m \\ge 0 \\;\\Rightarrow\\; m \\ge -17",
+    "\\therefore\\ -17 \\le m < -8"
+   ],
+   "number": "3.3",
+   "problem_id": "quad_seq_shift_negative",
+   "topic": "quadratic sequence \u2014 shift-to-negative range",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "f(x) = \\dfrac{9}{x - 2} - 1",
+   "generated": true,
+   "graph_svg": "1966e5373adc15f0",
+   "instruction": "The graph of $f$ is drawn below. M is the intersection of the asymptotes; C and D are the $x$- and $y$-intercepts; A is the point on $f$ closest to M.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "4",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the coordinates of M.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{asymptotes } x = 2,\\ y = -1\\;\\Rightarrow\\; M = (2;\\ -1)"
+   ],
+   "number": "4.1",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of D, the $y$-intercept of $f$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x = 0:\\quad f(0) = \\dfrac{9}{0 - 2} - 1 = - \\frac{11}{2}",
+    "D = (0;\\ - \\frac{11}{2})"
+   ],
+   "number": "4.2",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "If $y = x + t$ is an axis of symmetry of $f$, calculate the value of $t$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{through } M(2;\\ -1):\\quad -1 = 2 + t \\;\\Rightarrow\\; t = -3"
+   ],
+   "number": "4.3",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the values of $x$ for which $f(x) \\ge 0$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\dfrac{9}{x - 2} - 1 \\ge 0 \\;\\Rightarrow\\; x\\text{-intercept } C = 11",
+    "\\therefore\\; 2 < x \\le 11"
+   ],
+   "number": "4.4",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of A, the point on $f$ closest to M.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{minimise } D^2 = (x - 2)^2 + \\left(\\dfrac{9}{x - 2}\\right)^2",
+    "u^4 = 9^2 \\;\\Rightarrow\\; u = 3,\\quad A = (5;\\ 2)"
+   ],
+   "number": "4.5",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A single transformation maps $f$ to $h(x) = \\dfrac{-9}{x + 2} - 1$. If $A'$ is the image of A, calculate the length of $AA'$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "h(x) = f(-x):\\ \\text{reflection in the }y\\text{-axis}",
+    "A' = (-5;\\ 2) \\;\\Rightarrow\\; AA' = 2\\lvert 5 \\rvert = 10"
+   ],
+   "number": "4.6",
+   "problem_id": "hyperbola_properties",
+   "topic": "hyperbola \u2014 read coupled properties off the equation",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "generated": true,
+   "graph_svg": "f400f9f2eabcd485",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 4)$ is the turning point of $f$ and B$(-1;\\ 2)$ is a point on $f$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "5",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Show that $f(x) = - 2 x^{2} - 8 x - 4$.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{turning point } C(-2;\\ 4)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 4",
+    "\\text{sub } B(-1;\\ 2):\\quad 2 = a(-1 + 2)^2 + 4 \\;\\Rightarrow\\; a = -2",
+    "f(x) = -2(x + 2)^2 + 4 = - 2 x^{2} - 8 x - 4"
+   ],
+   "number": "5.1",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "h(x) = - 2 x^{2} - 8 x - 4 + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = -2)",
+    "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+   ],
+   "number": "5.2",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = 2 x^{2} + 8 x + 12",
+    "g'(x) = 2 x^{2} + 8 x + 12 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+    "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+    "Sketch: an always-increasing cubic with $g(0) < 0$."
+   ],
+   "number": "5.3",
+   "problem_id": "parabola_properties",
+   "topic": "parabola \u2014 determine the equation, then reflect and sketch",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "generated": true,
+   "graph_svg": "0e6f162dfdb1ec1a",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-3;\\ 10)$ is their point of intersection, B$(0;\\ 3)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "6",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the values of $p$ and $q$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "f(0) = 1 + q = 3 \\;\\Rightarrow\\; q = 2",
+    "f(-3) = p^{-3} + 2 = 10 \\;\\Rightarrow\\; p^{-3} = 8 \\;\\Rightarrow\\; p^{3} = \\frac{1}{8} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+   ],
+   "number": "6.1",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the range of $f$.",
+   "is_stem": false,
+   "marks": 1,
+   "memo_steps": [
+    "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 2: \\quad y > 2"
+   ],
+   "number": "6.2",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "g^{-1} \\text{ through } B(0;\\ 3) \\;\\Rightarrow\\; g \\text{ through } (3;\\ 0)",
+    "m = \\dfrac{10 - 0}{-3 - (3)} = - \\frac{5}{3}",
+    "0 = - \\frac{5}{3}(3) + c \\;\\Rightarrow\\; c = 5",
+    "g(x) = 5 - \\frac{5 x}{3}"
+   ],
+   "number": "6.3",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{swap } x \\leftrightarrow y \\text{ in } y = 5 - \\frac{5 x}{3}, \\text{ solve for } y",
+    "g^{-1}(x) = 3 - \\frac{3 x}{5}"
+   ],
+   "number": "6.4",
+   "problem_id": "exponential_inverse",
+   "topic": "exponential + line + inverse off one shared stem",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "An investment earns 13,5% p.a. compounded monthly. Calculate the annual effective interest rate (as a percentage, correct to two decimal places).",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "1 + i_{\\text{eff}} = \\left(1 + \\frac{i^{(m)}}{m}\\right)^{m}",
+    "i_{\\text{eff}} = \\left(1 + 0{,}01125\\right)^{12} - 1",
+    "i_{\\text{eff}} = 14{,}37\\%"
+   ],
+   "number": "7.1",
+   "problem_id": "finance_effective_rate",
+   "topic": "effective annual rate from a nominal rate",
+   "warnings": []
+  },
+  {
+   "auto_marks": 5,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A fund of R90\u00a0902,81 allows withdrawals of R2\u00a0300,98 at 13,5% p.a. compounded monthly. How many full withdrawals are possible?",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "P = x\\cdot\\frac{1 - (1 + i)^{-n}}{i}, \\quad i = 0{,}01125",
+    "n = \\frac{-\\ln\\left(1 - \\frac{P\\,i}{x}\\right)}{\\ln(1 + i)}",
+    "n \\approx 52{,}54 \\;\\Rightarrow\\; n = 52\\ \\text{payments (round down)}"
+   ],
+   "number": "7.2",
+   "problem_id": "finance_pv_annuity_n",
+   "topic": "present-value annuity \u2014 number of withdrawals",
+   "warnings": []
+  },
+  {
+   "auto_marks": 6,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "R10\u00a0000 is invested at 9,5% p.a. compounded monthly. After 3 year(s), monthly deposits of R300,00 begin and continue for 1 year(s), the last made on the valuation date. Calculate the total in the account immediately after the final deposit, 4 years after the initial investment.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "i = \\frac{9{,}5\\%}{12} = 0{,}007917",
+    "\\text{lump: } \\text{R}\\,10\\,000(1 + 0{,}007917)^{48} = \\text{R}\\,14\\,600{,}98",
+    "\\text{deposits: } \\text{R}\\,300{,}00\\cdot\\frac{(1 + 0{,}007917)^{12} - 1}{0{,}007917} = \\text{R}\\,3\\,760{,}96",
+    "\\text{total} = \\text{R}\\,14\\,600{,}98 + \\text{R}\\,3\\,760{,}96 = \\text{R}\\,18\\,361{,}94"
+   ],
+   "number": "7.3",
+   "problem_id": "finance_lump_plus_annuity",
+   "topic": "lump sum + deferred monthly annuity \u2014 total at valuation date",
+   "warnings": []
+  },
+  {
+   "auto_marks": 5,
+   "display_math": "f(x) = - x^{2} + 6 x + 6",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine $f'(x)$ from first principles.",
+   "is_stem": false,
+   "marks": 5,
+   "memo_steps": [
+    "f'(x) = \\lim_{h \\to 0} \\dfrac{f(x+h) - f(x)}{h}",
+    "f(x+h) = - h^{2} - 2 h x + 6 h - x^{2} + 6 x + 6",
+    "\\dfrac{f(x+h) - f(x)}{h} = - h - 2 x + 6",
+    "f'(x) = \\lim_{h \\to 0}\\left(- h - 2 x + 6\\right) = 6 - 2 x"
+   ],
+   "number": "8.1",
+   "problem_id": "derivative_first_principles",
+   "topic": "differentiate a quadratic from first principles",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "f(x) = - 2 x^{2} - 3 x - 5",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine $\\dfrac{d}{dx}\\left[\\,f(x)\\,\\right]$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "f'(x) = - 4 x - 3"
+   ],
+   "number": "8.2.1",
+   "problem_id": "derivative_polynomial",
+   "topic": "differentiate a plain polynomial (power rule)",
+   "warnings": []
+  },
+  {
+   "auto_marks": 4,
+   "display_math": "g(x) = - 4 \\sqrt{x} \\left(x + 1\\right)^{2}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Determine $g'(x)$. Multiply out and write each term as a power of $x$ first.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "g(x) = - 4 x^{\\frac{5}{2}} - 8 x^{\\frac{3}{2}} - 4 \\sqrt{x}",
+    "g'(x) = - 10 x^{\\frac{3}{2}} - 12 \\sqrt{x} - \\frac{2}{\\sqrt{x}}"
+   ],
+   "number": "8.2.2",
+   "problem_id": "derivative_surd_product",
+   "topic": "differentiate a surd \u00d7 squared-binomial product",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "y = 5 x + 16 \\\\ f(x) = - x^{2} - x + 7 \\\\ g(x) = ax^{2} + bx - 11",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "The line below is a common tangent to $f$ and $g$ (it touches both at the same point). Calculate the values of $a$ and $b$.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "f'(x) = - 2 x - 1",
+    "f'(x) = 5 \\Rightarrow x = -3",
+    "\\text{touch point: }\\ y = f(-3) = 1",
+    "g'(-3) = 2a(-3) + b = 5",
+    "g(-3) = a(-3)^2 + b(-3) - 11 = 1",
+    "a = -3,\\quad b = -13"
+   ],
+   "number": "8.3",
+   "problem_id": "common_tangent_parabolas",
+   "topic": "common tangent to two parabolas \u2014 solve a and b",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "\\begin{aligned} f(x) &= x^{3} - 9 x^{2} + 24 x - 20 \\\\ &= (x - 5)(x - k)^2\\end{aligned}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Given the cubic below, with $k$ a constant to be determined:",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "9",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Show that $k = 2$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "x^2\\text{-coefficient}:\\ 5 + 2k = 9",
+    "\\Rightarrow\\ 2k = 4\\ \\Rightarrow\\ k = 2"
+   ],
+   "number": "9.1",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the coordinates of the turning points of $f$.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "f'(x) = 3 x^{2} - 18 x + 24 = 3(x - 2)(x - 4)",
+    "f'(x) = 0\\ \\Rightarrow\\ x = 2\\ \\text{or}\\ x = 4",
+    "f(2) = 0,\\quad f(4) = -4",
+    "\\text{turning points: } (2;\\ 0)\\ \\text{and}\\ (4;\\ -4)"
+   ],
+   "number": "9.2",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Describe the concavity of $f$ at $x = -1$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "f''(x) = 6 \\left(x - 3\\right)",
+    "f''(-1) = -24 < 0\\ \\Rightarrow\\ \\text{concave down}"
+   ],
+   "number": "9.3",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 0,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Draw the graph of $f$. Label ALL turning points and intercepts with the axes.",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "x\\text{-intercepts: } x = 5\\ (\\text{single}),\\ x = 2\\ (\\text{double \u2014 touches the axis})",
+    "y\\text{-intercept: } f(0) = -20",
+    "\\text{turning points: } (2;\\ 0),\\ (4;\\ -4)"
+   ],
+   "number": "9.4",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the maximum vertical distance between $f$ and $h$ for $2 < x < 4$, if $h(x) = -2f'(x)$.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "h(x) = -2f'(x) = - 6 x^{2} + 36 x - 48",
+    "d(x) = h(x) - f(x) = - x^{3} + 3 x^{2} + 12 x - 28",
+    "d'(x) = - 3 x^{2} + 6 x + 12 = 0\\ \\Rightarrow\\ x = 1 + \\sqrt{5}\\in (2;\\ 4)",
+    "d(1 + \\sqrt{5}) = -14 + 10 \\sqrt{5} \\approx 8{,}36"
+   ],
+   "number": "9.5",
+   "problem_id": "cubic_shared_analysis",
+   "topic": "cubic with a repeated root \u2014 k, turning points, concavity, max gap",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "P(A) = 0{,}36,\\quad P(A \\text{ or } B) = 0{,}53",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "$A$ and $B$ are mutually exclusive events. Given $P(A) = 0{,}36$ and $P(A \\text{ or } B) = 0{,}53$, calculate $P(B)$.",
+   "is_stem": false,
+   "marks": 2,
+   "memo_steps": [
+    "\\text{mutually exclusive: } P(A \\text{ or } B) = P(A) + P(B)",
+    "P(B) = P(A \\text{ or } B) - P(A) = 0{,}53 - 0{,}36",
+    "= 0{,}17"
+   ],
+   "number": "10.1",
+   "problem_id": "prob_mutually_exclusive",
+   "topic": "mutually exclusive events \u2014 find P(B) from the addition rule",
+   "warnings": []
+  },
+  {
+   "auto_marks": 2,
+   "display_math": "\\begin{gathered}\\text{win: odd roll AND picture card}\\\\ 208\\ \\text{players} \\times \\text{R}\\,5\\end{gathered}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "A fun-park game: a player rolls a fair six-sided die and draws one card from a standard deck of 52 (with 16 picture cards). A player WINS on an odd number AND a picture card. Each of the 208 players pays R5 to play one game in the hour. If the owner wants a 50% profit on the hour's takings, calculate the maximum amount payable to each winner.",
+   "is_stem": false,
+   "marks": 6,
+   "memo_steps": [
+    "P(\\text{odd}) = \\tfrac{3}{6} = \\tfrac12,\\quad P(\\text{picture}) = \\tfrac{16}{52} = \\tfrac{4}{13}",
+    "P(\\text{win}) = \\tfrac12 \\times \\tfrac{4}{13} = \\frac{2}{13}",
+    "\\text{revenue} = 208 \\times \\text{R}\\,5 = \\text{R}\\,1\\,040",
+    "\\text{payout pool} = 50\\% \\times \\text{R}\\,1\\,040 = \\text{R}\\,520{,}00",
+    "\\text{expected winners} = 208 \\times \\frac{2}{13} = 32",
+    "\\text{max payout} = \\dfrac{\\text{R}\\,520{,}00}{32} = \\text{R}\\,16{,}25"
+   ],
+   "number": "10.2",
+   "problem_id": "game_expected_payout",
+   "topic": "fun-park game \u2014 max payout per winner (win probability \u00d7 profit target)",
+   "warnings": []
+  },
+  {
+   "auto_marks": null,
+   "display_math": "\\{801,\\ 802,\\ \\dots,\\ 999\\}",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Consider the three-digit numbers from $801$ up to $999$.",
+   "is_stem": true,
+   "marks": 0,
+   "memo_steps": [],
+   "number": "11",
+   "problem_id": "digit_count_exactly_one",
+   "topic": "three-digit numbers with exactly one given digit \u2014 count and complement",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "How many of these numbers have EXACTLY one digit equal to $3$?",
+   "is_stem": false,
+   "marks": 4,
+   "memo_steps": [
+    "\\text{hundreds } H \\in \\{8, \\dots, 9\\},\\ \\text{so } H \\neq 3;\\ \\text{count over } [800; 999]",
+    "H \\neq 3,\\ T = 3,\\ U \\neq 3:\\ 2\\times 1\\times 9 = 18",
+    "H \\neq 3,\\ T \\neq 3,\\ U = 3:\\ 2\\times 9\\times 1 = 18",
+    "2\\times 18 = 36\\ (800 \\text{ is not counted, so none to drop})"
+   ],
+   "number": "11.1",
+   "problem_id": "digit_count_exactly_one",
+   "topic": "three-digit numbers with exactly one given digit \u2014 count and complement",
+   "warnings": []
+  },
+  {
+   "auto_marks": 1,
+   "display_math": "",
+   "generated": true,
+   "graph_svg": null,
+   "instruction": "Calculate the probability that a number chosen from this range does NOT satisfy the condition in 11.1.",
+   "is_stem": false,
+   "marks": 3,
+   "memo_steps": [
+    "\\text{numbers from } 801 \\text{ to } 999:\\ 999 - 801 + 1 = 199",
+    "P(\\text{not}) = \\frac{199 - 36}{199} = \\frac{163}{199} \\approx 0{,}82"
+   ],
+   "number": "11.2",
+   "problem_id": "digit_count_exactly_one",
+   "topic": "three-digit numbers with exactly one given digit \u2014 count and complement",
+   "warnings": []
+  }
+ ]
+}

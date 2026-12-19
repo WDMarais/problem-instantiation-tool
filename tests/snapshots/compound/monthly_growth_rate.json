@@ -1,0 +1,2852 @@
+{
+ "0": {
+  "canonicals": [
+   "9/2",
+   "3156960738132771789338181050902641/687194767360000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R25\u00a0500 grows to R26\u00a0972,65 in 15 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,26\\,972{,}65 = \\text{R}\\,25\\,500\\left(1 + \\frac{r}{1200}\\right)^{15}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{15} = \\frac{\\text{R}\\,26\\,972{,}65}{\\text{R}\\,25\\,500} = 1{,}05775\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00375\\ldots",
+      "r = 1200 \\times 0{,}00375\\ldots = 4{,}50\\ldots",
+      "r = 4{,}5\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{4{,}5}{1200}\\right)^{12} = 1{,}04593\\ldots",
+      "i_{\\text{eff}} = 4{,}59\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R25\u00a0500 grows to R26\u00a0972,65 in 15 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 4{,}5\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 4{,}59\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "539453/20",
+   "effective": "3156960738132771789338181050902641/687194767360000000000000000000000",
+   "factor": "539453/510000",
+   "i": "-1 + 43444627512851292082604646405300000000000**(1/15)/510",
+   "months": 15,
+   "principal": 25500,
+   "rate": "9/2",
+   "rate_exact": "-1200 + 40*43444627512851292082604646405300000000000**(1/15)/17"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "74/5",
+   "84214130566709053769422727804648720903281/5314410000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R9\u00a0500 grows to R12\u00a0139,32 in 20 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,12\\,139{,}32 = \\text{R}\\,9\\,500\\left(1 + \\frac{r}{1200}\\right)^{20}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{20} = \\frac{\\text{R}\\,12\\,139{,}32}{\\text{R}\\,9\\,500} = 1{,}27782\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01233\\ldots",
+      "r = 1200 \\times 0{,}01233\\ldots = 14{,}80\\ldots",
+      "r = 14{,}8\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{14{,}8}{1200}\\right)^{12} = 1{,}15846\\ldots",
+      "i_{\\text{eff}} = 15{,}85\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R9\u00a0500 grows to R12\u00a0139,32 in 20 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 14{,}8\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 15{,}85\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "303483/25",
+   "effective": "84214130566709053769422727804648720903281/5314410000000000000000000000000000000000",
+   "factor": "303483/237500",
+   "i": "-1 + 19**(19/20)*2**(9/10)*303483**(1/20)*5**(3/4)/190",
+   "months": 20,
+   "principal": 9500,
+   "rate": "74/5",
+   "rate_exact": "-1200 + 120*19**(19/20)*2**(9/10)*303483**(1/20)*5**(3/4)/19"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "47/5",
+   "213667438837684246984932828703509194258394241/21767823360000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R37\u00a0500 grows to R38\u00a0388,17 in 3 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,38\\,388{,}17 = \\text{R}\\,37\\,500\\left(1 + \\frac{r}{1200}\\right)^{3}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{3} = \\frac{\\text{R}\\,38\\,388{,}17}{\\text{R}\\,37\\,500} = 1{,}02368\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00783\\ldots",
+      "r = 1200 \\times 0{,}00783\\ldots = 9{,}39\\ldots",
+      "r = 9{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{9{,}4}{1200}\\right)^{12} = 1{,}09815\\ldots",
+      "i_{\\text{eff}} = 9{,}82\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R37\u00a0500 grows to R38\u00a0388,17 in 3 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 9{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 9{,}82\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "3838817/100",
+   "effective": "213667438837684246984932828703509194258394241/21767823360000000000000000000000000000000000",
+   "factor": "3838817/3750000",
+   "i": "-1 + 30**(2/3)*3838817**(1/3)/1500",
+   "months": 3,
+   "principal": 37500,
+   "rate": "47/5",
+   "rate_exact": "-1200 + 4*30**(2/3)*3838817**(1/3)/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "149/10",
+   "1423086419879317903567581209282845007137894189201/89161004482560000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R29\u00a0500 grows to R37\u00a0294,81 in 19 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,37\\,294{,}81 = \\text{R}\\,29\\,500\\left(1 + \\frac{r}{1200}\\right)^{19}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{19} = \\frac{\\text{R}\\,37\\,294{,}81}{\\text{R}\\,29\\,500} = 1{,}26423\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01241\\ldots",
+      "r = 1200 \\times 0{,}01241\\ldots = 14{,}89\\ldots",
+      "r = 14{,}9\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{14{,}9}{1200}\\right)^{12} = 1{,}15960\\ldots",
+      "i_{\\text{eff}} = 15{,}96\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R29\u00a0500 grows to R37\u00a0294,81 in 19 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 14{,}9\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 15{,}96\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "3729481/100",
+   "effective": "1423086419879317903567581209282845007137894189201/89161004482560000000000000000000000000000000000",
+   "factor": "3729481/2950000",
+   "i": "-1 + 55977642499166277122435543336239937760200000000000000**(1/19)/590",
+   "months": 19,
+   "principal": 29500,
+   "rate": "149/10",
+   "rate_exact": "-1200 + 120*55977642499166277122435543336239937760200000000000000**(1/19)/59"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "62/5",
+   "69775978156009310077499142578390156465761/5314410000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R31\u00a0000 grows to R34\u00a0356,47 in 10 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,34\\,356{,}47 = \\text{R}\\,31\\,000\\left(1 + \\frac{r}{1200}\\right)^{10}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{10} = \\frac{\\text{R}\\,34\\,356{,}47}{\\text{R}\\,31\\,000} = 1{,}10827\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01033\\ldots",
+      "r = 1200 \\times 0{,}01033\\ldots = 12{,}40\\ldots",
+      "r = 12{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{12{,}4}{1200}\\right)^{12} = 1{,}13129\\ldots",
+      "i_{\\text{eff}} = 13{,}13\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R31\u00a0000 grows to R34\u00a0356,47 in 10 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 12{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 13{,}13\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "3435647/100",
+   "effective": "69775978156009310077499142578390156465761/5314410000000000000000000000000000000000",
+   "factor": "3435647/3100000",
+   "i": "-1 + sqrt(10)*31**(9/10)*3435647**(1/10)/310",
+   "months": 10,
+   "principal": 31000,
+   "rate": "62/5",
+   "rate_exact": "-1200 + 120*sqrt(10)*31**(9/10)*3435647**(1/10)/31"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "127/10",
+   "1200638202087695828638617942614213208383164878721/89161004482560000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R17\u00a0500 grows to R19\u00a0648,59 in 11 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,19\\,648{,}59 = \\text{R}\\,17\\,500\\left(1 + \\frac{r}{1200}\\right)^{11}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{11} = \\frac{\\text{R}\\,19\\,648{,}59}{\\text{R}\\,17\\,500} = 1{,}12277\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01058\\ldots",
+      "r = 1200 \\times 0{,}01058\\ldots = 12{,}69\\ldots",
+      "r = 12{,}7\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{12{,}7}{1200}\\right)^{12} = 1{,}13465\\ldots",
+      "i_{\\text{eff}} = 13{,}47\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R17\u00a0500 grows to R19\u00a0648,59 in 11 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 12{,}7\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 13{,}47\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "1964859/100",
+   "effective": "1200638202087695828638617942614213208383164878721/89161004482560000000000000000000000000000000000",
+   "factor": "1964859/1750000",
+   "i": "-1 + 222009614109956400000**(1/11)/70",
+   "months": 11,
+   "principal": 17500,
+   "rate": "127/10",
+   "rate_exact": "-1200 + 120*222009614109956400000**(1/11)/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "129/10",
+   "2296920928591013081972686907423022896512401/167772160000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R7\u00a0500 grows to R9\u00a0388,15 in 21 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,9\\,388{,}15 = \\text{R}\\,7\\,500\\left(1 + \\frac{r}{1200}\\right)^{21}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{21} = \\frac{\\text{R}\\,9\\,388{,}15}{\\text{R}\\,7\\,500} = 1{,}25175\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01075\\ldots",
+      "r = 1200 \\times 0{,}01075\\ldots = 12{,}90\\ldots",
+      "r = 12{,}9\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{12{,}9}{1200}\\right)^{12} = 1{,}13690\\ldots",
+      "i_{\\text{eff}} = 13{,}69\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R7\u00a0500 grows to R9\u00a0388,15 in 21 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 12{,}9\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 13{,}69\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "187763/20",
+   "effective": "2296920928591013081972686907423022896512401/167772160000000000000000000000000000000000",
+   "factor": "187763/150000",
+   "i": "-1 + 13093781989699260000000000000000**(1/21)/30",
+   "months": 21,
+   "principal": 7500,
+   "rate": "129/10",
+   "rate_exact": "-1200 + 40*13093781989699260000000000000000**(1/21)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "53/5",
+   "242285721926565710675678675684358218945138641/21767823360000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R14\u00a0000 grows to R14\u00a0248,43 in 2 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,14\\,248{,}43 = \\text{R}\\,14\\,000\\left(1 + \\frac{r}{1200}\\right)^{2}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{2} = \\frac{\\text{R}\\,14\\,248{,}43}{\\text{R}\\,14\\,000} = 1{,}01774\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00883\\ldots",
+      "r = 1200 \\times 0{,}00883\\ldots = 10{,}60\\ldots",
+      "r = 10{,}6\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{10{,}6}{1200}\\right)^{12} = 1{,}11130\\ldots",
+      "i_{\\text{eff}} = 11{,}13\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R14\u00a0000 grows to R14\u00a0248,43 in 2 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 10{,}6\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 11{,}13\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "1424843/100",
+   "effective": "242285721926565710675678675684358218945138641/21767823360000000000000000000000000000000000",
+   "factor": "203549/200000",
+   "i": "-1 + sqrt(1017745)/1000",
+   "months": 2,
+   "principal": 14000,
+   "rate": "53/5",
+   "rate_exact": "-1200 + 6*sqrt(1017745)/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "101/10",
+   "943404998851407711151702787664741398282583205201/89161004482560000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R24\u00a0000 grows to R27\u00a0675,25 in 17 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,27\\,675{,}25 = \\text{R}\\,24\\,000\\left(1 + \\frac{r}{1200}\\right)^{17}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{17} = \\frac{\\text{R}\\,27\\,675{,}25}{\\text{R}\\,24\\,000} = 1{,}15313\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00841\\ldots",
+      "r = 1200 \\times 0{,}00841\\ldots = 10{,}10\\ldots",
+      "r = 10{,}1\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{10{,}1}{1200}\\right)^{12} = 1{,}10580\\ldots",
+      "i_{\\text{eff}} = 10{,}58\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R24\u00a0000 grows to R27\u00a0675,25 in 17 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 10{,}1\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 10{,}58\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "110701/4",
+   "effective": "943404998851407711151702787664741398282583205201/89161004482560000000000000000000000000000000000",
+   "factor": "110701/96000",
+   "i": "-1 + 14891609566940625000000000**(1/17)/30",
+   "months": 17,
+   "principal": 24000,
+   "rate": "101/10",
+   "rate_exact": "-1200 + 40*14891609566940625000000000**(1/17)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "143/10",
+   "1361978285242053551252788930171763770586501572801/89161004482560000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R34\u00a0000 grows to R40\u00a0611,60 in 15 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,40\\,611{,}60 = \\text{R}\\,34\\,000\\left(1 + \\frac{r}{1200}\\right)^{15}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{15} = \\frac{\\text{R}\\,40\\,611{,}60}{\\text{R}\\,34\\,000} = 1{,}19445\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01191\\ldots",
+      "r = 1200 \\times 0{,}01191\\ldots = 14{,}29\\ldots",
+      "r = 14{,}3\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{14{,}3}{1200}\\right)^{12} = 1{,}15275\\ldots",
+      "i_{\\text{eff}} = 15{,}28\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R34\u00a0000 grows to R40\u00a0611,60 in 15 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 14{,}3\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 15{,}28\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "203058/5",
+   "effective": "1361978285242053551252788930171763770586501572801/89161004482560000000000000000000000000000000000",
+   "factor": "101529/85000",
+   "i": "-1 + 2**(4/5)*834728142224092623068408203125**(1/15)/170",
+   "months": 15,
+   "principal": 34000,
+   "rate": "143/10",
+   "rate_exact": "-1200 + 120*2**(4/5)*834728142224092623068408203125**(1/15)/17"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "62/5",
+   "69775978156009310077499142578390156465761/5314410000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R12\u00a0500 grows to R13\u00a0159,32 in 5 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,13\\,159{,}32 = \\text{R}\\,12\\,500\\left(1 + \\frac{r}{1200}\\right)^{5}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{5} = \\frac{\\text{R}\\,13\\,159{,}32}{\\text{R}\\,12\\,500} = 1{,}05274\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01033\\ldots",
+      "r = 1200 \\times 0{,}01033\\ldots = 12{,}40\\ldots",
+      "r = 12{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{12{,}4}{1200}\\right)^{12} = 1{,}13129\\ldots",
+      "i_{\\text{eff}} = 13{,}13\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R12\u00a0500 grows to R13\u00a0159,32 in 5 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 12{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 13{,}13\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "328983/25",
+   "effective": "69775978156009310077499142578390156465761/5314410000000000000000000000000000000000",
+   "factor": "328983/312500",
+   "i": "-1 + 10**(3/5)*328983**(1/5)/50",
+   "months": 5,
+   "principal": 12500,
+   "rate": "62/5",
+   "rate_exact": "-1200 + 24*10**(3/5)*328983**(1/5)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "14",
+   "325085091200535611013579150076801/21767823360000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R44\u00a0000 grows to R45\u00a0558,04 in 3 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,45\\,558{,}04 = \\text{R}\\,44\\,000\\left(1 + \\frac{r}{1200}\\right)^{3}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{3} = \\frac{\\text{R}\\,45\\,558{,}04}{\\text{R}\\,44\\,000} = 1{,}03541",
+      "1 + \\frac{r}{1200} = 1{,}01166\\ldots",
+      "r = 1200 \\times 0{,}01166\\ldots = 14{,}00\\ldots",
+      "r = 14{,}0\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{14{,}0}{1200}\\right)^{12} = 1{,}14934\\ldots",
+      "i_{\\text{eff}} = 14{,}93\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R44\u00a0000 grows to R45\u00a0558,04 in 3 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 14{,}0\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 14{,}93\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "1138951/25",
+   "effective": "325085091200535611013579150076801/21767823360000000000000000000000",
+   "factor": "103541/100000",
+   "i": "-1 + 1035410**(1/3)/100",
+   "months": 3,
+   "principal": 44000,
+   "rate": "14",
+   "rate_exact": "-1200 + 12*1035410**(1/3)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "5",
+   "1868450286128943065061084481/365203474360565760000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R4\u00a0500 grows to R4\u00a0575,47 in 4 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,4\\,575{,}47 = \\text{R}\\,4\\,500\\left(1 + \\frac{r}{1200}\\right)^{4}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{4} = \\frac{\\text{R}\\,4\\,575{,}47}{\\text{R}\\,4\\,500} = 1{,}01677\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00416\\ldots",
+      "r = 1200 \\times 0{,}00416\\ldots = 4{,}99\\ldots",
+      "r = 5{,}0\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{5{,}0}{1200}\\right)^{12} = 1{,}05116\\ldots",
+      "i_{\\text{eff}} = 5{,}12\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R4\u00a0500 grows to R4\u00a0575,47 in 4 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 5{,}0\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 5{,}12\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "457547/100",
+   "effective": "1868450286128943065061084481/365203474360565760000000000",
+   "factor": "457547/450000",
+   "i": "-1 + sqrt(3)*457547**(1/4)*5**(3/4)/150",
+   "months": 4,
+   "principal": 4500,
+   "rate": "5",
+   "rate_exact": "-1200 + 8*sqrt(3)*457547**(1/4)*5**(3/4)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "14",
+   "325085091200535611013579150076801/21767823360000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R47\u00a0000 grows to R61\u00a0370,41 in 23 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,61\\,370{,}41 = \\text{R}\\,47\\,000\\left(1 + \\frac{r}{1200}\\right)^{23}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{23} = \\frac{\\text{R}\\,61\\,370{,}41}{\\text{R}\\,47\\,000} = 1{,}30575\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01166\\ldots",
+      "r = 1200 \\times 0{,}01166\\ldots = 14{,}00\\ldots",
+      "r = 14{,}0\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{14{,}0}{1200}\\right)^{12} = 1{,}14934\\ldots",
+      "i_{\\text{eff}} = 14{,}93\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R47\u00a0000 grows to R61\u00a0370,41 in 23 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 14{,}0\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 14{,}93\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "6137041/100",
+   "effective": "325085091200535611013579150076801/21767823360000000000000000000000",
+   "factor": "6137041/4700000",
+   "i": "-1 + 2472159215084012303000000000**(2/23)*6137041**(1/23)/470",
+   "months": 23,
+   "principal": 47000,
+   "rate": "14",
+   "rate_exact": "-1200 + 120*2472159215084012303000000000**(2/23)*6137041**(1/23)/47"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "64/5",
+   "4200298215751736133733323580864/309339375235140323638916015625"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R11\u00a0500 grows to R13\u00a0483,95 in 15 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,13\\,483{,}95 = \\text{R}\\,11\\,500\\left(1 + \\frac{r}{1200}\\right)^{15}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{15} = \\frac{\\text{R}\\,13\\,483{,}95}{\\text{R}\\,11\\,500} = 1{,}17251\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01066\\ldots",
+      "r = 1200 \\times 0{,}01066\\ldots = 12{,}80\\ldots",
+      "r = 12{,}8\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{12{,}8}{1200}\\right)^{12} = 1{,}13578\\ldots",
+      "i_{\\text{eff}} = 13{,}58\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R11\u00a0500 grows to R13\u00a0483,95 in 15 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 12{,}8\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 13{,}58\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "269679/20",
+   "effective": "4200298215751736133733323580864/309339375235140323638916015625",
+   "factor": "269679/230000",
+   "i": "-1 + 312634450716528550974131100000000000**(1/15)/230",
+   "months": 15,
+   "principal": 11500,
+   "rate": "64/5",
+   "rate_exact": "-1200 + 120*312634450716528550974131100000000000**(1/15)/23"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "43/10",
+   "391039327255371367292491547512578123035828384401/89161004482560000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R9\u00a0500 grows to R9\u00a0810,80 in 9 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,9\\,810{,}80 = \\text{R}\\,9\\,500\\left(1 + \\frac{r}{1200}\\right)^{9}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{9} = \\frac{\\text{R}\\,9\\,810{,}80}{\\text{R}\\,9\\,500} = 1{,}03271\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00358\\ldots",
+      "r = 1200 \\times 0{,}00358\\ldots = 4{,}29\\ldots",
+      "r = 4{,}3\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{4{,}3}{1200}\\right)^{12} = 1{,}04385\\ldots",
+      "i_{\\text{eff}} = 4{,}39\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R9\u00a0500 grows to R9\u00a0810,80 in 9 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 4{,}3\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 4{,}39\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "49054/5",
+   "effective": "391039327255371367292491547512578123035828384401/89161004482560000000000000000000000000000000000",
+   "factor": "24527/23750",
+   "i": "-1 + 333244680565285600000**(1/9)/190",
+   "months": 9,
+   "principal": 9500,
+   "rate": "43/10",
+   "rate_exact": "-1200 + 120*333244680565285600000**(1/9)/19"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "21/5",
+   "175382557485524640866112889255419119201/40960000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R19\u00a0500 grows to R19\u00a0774,44 in 4 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,19\\,774{,}44 = \\text{R}\\,19\\,500\\left(1 + \\frac{r}{1200}\\right)^{4}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{4} = \\frac{\\text{R}\\,19\\,774{,}44}{\\text{R}\\,19\\,500} = 1{,}01407\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00350\\ldots",
+      "r = 1200 \\times 0{,}00350\\ldots = 4{,}20\\ldots",
+      "r = 4{,}2\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{4{,}2}{1200}\\right)^{12} = 1{,}04281\\ldots",
+      "i_{\\text{eff}} = 4{,}28\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R19\u00a0500 grows to R19\u00a0774,44 in 4 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 4{,}2\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 4{,}28\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "494361/25",
+   "effective": "175382557485524640866112889255419119201/40960000000000000000000000000000000000",
+   "factor": "164787/162500",
+   "i": "-1 + sqrt(14)*3363**(1/4)*65**(3/4)/650",
+   "months": 4,
+   "principal": 19500,
+   "rate": "21/5",
+   "rate_exact": "-1200 + 24*sqrt(14)*3363**(1/4)*65**(3/4)/13"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "147/10",
+   "2639390142259937837984360411683557048766401/167772160000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R46\u00a0500 grows to R55\u00a0141,93 in 14 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,55\\,141{,}93 = \\text{R}\\,46\\,500\\left(1 + \\frac{r}{1200}\\right)^{14}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{14} = \\frac{\\text{R}\\,55\\,141{,}93}{\\text{R}\\,46\\,500} = 1{,}18584\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01225\\ldots",
+      "r = 1200 \\times 0{,}01225\\ldots = 14{,}70\\ldots",
+      "r = 14{,}7\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{14{,}7}{1200}\\right)^{12} = 1{,}15731\\ldots",
+      "i_{\\text{eff}} = 15{,}73\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R46\u00a0500 grows to R55\u00a0141,93 in 14 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 14{,}7\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 15{,}73\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "5514193/100",
+   "effective": "2639390142259937837984360411683557048766401/167772160000000000000000000000000000000000",
+   "factor": "5514193/4650000",
+   "i": "-1 + 2**(5/7)*419266663915936908895747176766306640625**(1/14)/930",
+   "months": 14,
+   "principal": 46500,
+   "rate": "147/10",
+   "rate_exact": "-1200 + 40*2**(5/7)*419266663915936908895747176766306640625**(1/14)/31"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "67/10",
+   "616068974374438504217646221524065332358613096561/89161004482560000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R25\u00a0000 grows to R25\u00a0279,95 in 2 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,25\\,279{,}95 = \\text{R}\\,25\\,000\\left(1 + \\frac{r}{1200}\\right)^{2}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{2} = \\frac{\\text{R}\\,25\\,279{,}95}{\\text{R}\\,25\\,000} = 1{,}01119\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00558\\ldots",
+      "r = 1200 \\times 0{,}00558\\ldots = 6{,}70\\ldots",
+      "r = 6{,}7\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{6{,}7}{1200}\\right)^{12} = 1{,}06909\\ldots",
+      "i_{\\text{eff}} = 6{,}91\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R25\u00a0000 grows to R25\u00a0279,95 in 2 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 6{,}7\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 6{,}91\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "505599/20",
+   "effective": "616068974374438504217646221524065332358613096561/89161004482560000000000000000000000000000000000",
+   "factor": "505599/500000",
+   "i": "-1 + sqrt(1011198)/1000",
+   "months": 2,
+   "principal": 25000,
+   "rate": "67/10",
+   "rate_exact": "-1200 + 6*sqrt(1011198)/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "62/5",
+   "69775978156009310077499142578390156465761/5314410000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R48\u00a0500 grows to R52\u00a0657,37 in 8 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,52\\,657{,}37 = \\text{R}\\,48\\,500\\left(1 + \\frac{r}{1200}\\right)^{8}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{8} = \\frac{\\text{R}\\,52\\,657{,}37}{\\text{R}\\,48\\,500} = 1{,}08571\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01033\\ldots",
+      "r = 1200 \\times 0{,}01033\\ldots = 12{,}39\\ldots",
+      "r = 12{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{12{,}4}{1200}\\right)^{12} = 1{,}13129\\ldots",
+      "i_{\\text{eff}} = 13{,}13\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R48\u00a0500 grows to R52\u00a0657,37 in 8 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 12{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 13{,}13\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "5265737/100",
+   "effective": "69775978156009310077499142578390156465761/5314410000000000000000000000000000000000",
+   "factor": "5265737/4850000",
+   "i": "-1 + sqrt(2)*53182814514115664285125**(1/8)/970",
+   "months": 8,
+   "principal": 48500,
+   "rate": "62/5",
+   "rate_exact": "-1200 + 120*sqrt(2)*53182814514115664285125**(1/8)/97"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "129/10",
+   "2296920928591013081972686907423022896512401/167772160000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R42\u00a0500 grows to R50\u00a0972,12 in 17 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,50\\,972{,}12 = \\text{R}\\,42\\,500\\left(1 + \\frac{r}{1200}\\right)^{17}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{17} = \\frac{\\text{R}\\,50\\,972{,}12}{\\text{R}\\,42\\,500} = 1{,}19934\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01075\\ldots",
+      "r = 1200 \\times 0{,}01075\\ldots = 12{,}90\\ldots",
+      "r = 12{,}9\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{12{,}9}{1200}\\right)^{12} = 1{,}13690\\ldots",
+      "i_{\\text{eff}} = 13{,}69\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R42\u00a0500 grows to R50\u00a0972,12 in 17 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 12{,}9\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 13{,}69\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "1274303/25",
+   "effective": "2296920928591013081972686907423022896512401/167772160000000000000000000000000000000000",
+   "factor": "74959/62500",
+   "i": "-1 + 119934400000000000**(1/17)/10",
+   "months": 17,
+   "principal": 42500,
+   "rate": "129/10",
+   "rate_exact": "-1200 + 120*119934400000000000**(1/17)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "109/10",
+   "1021907742230312311340400566792401831548091823281/89161004482560000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R8\u00a0000 grows to R8\u00a0446,02 in 6 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,8\\,446{,}02 = \\text{R}\\,8\\,000\\left(1 + \\frac{r}{1200}\\right)^{6}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{6} = \\frac{\\text{R}\\,8\\,446{,}02}{\\text{R}\\,8\\,000} = 1{,}05575\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00908\\ldots",
+      "r = 1200 \\times 0{,}00908\\ldots = 10{,}89\\ldots",
+      "r = 10{,}9\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{10{,}9}{1200}\\right)^{12} = 1{,}11461\\ldots",
+      "i_{\\text{eff}} = 11{,}46\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R8\u00a0000 grows to R8\u00a0446,02 in 6 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 10{,}9\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 11{,}46\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "422301/50",
+   "effective": "1021907742230312311340400566792401831548091823281/89161004482560000000000000000000000000000000000",
+   "factor": "422301/400000",
+   "i": "-1 + 67568160**(1/6)/20",
+   "months": 6,
+   "principal": 8000,
+   "rate": "109/10",
+   "rate_exact": "-1200 + 60*67568160**(1/6)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "42/5",
+   "87310661915506784528955648196203201/10000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R36\u00a0000 grows to R37\u00a0018,63 in 4 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,37\\,018{,}63 = \\text{R}\\,36\\,000\\left(1 + \\frac{r}{1200}\\right)^{4}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{4} = \\frac{\\text{R}\\,37\\,018{,}63}{\\text{R}\\,36\\,000} = 1{,}02829\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00699\\ldots",
+      "r = 1200 \\times 0{,}00699\\ldots = 8{,}39\\ldots",
+      "r = 8{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{8{,}4}{1200}\\right)^{12} = 1{,}08731\\ldots",
+      "i_{\\text{eff}} = 8{,}73\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R36\u00a0000 grows to R37\u00a0018,63 in 4 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 8{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 8{,}73\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "3701863/100",
+   "effective": "87310661915506784528955648196203201/10000000000000000000000000000000000",
+   "factor": "3701863/3600000",
+   "i": "-1 + sqrt(3)*925465750**(1/4)/300",
+   "months": 4,
+   "principal": 36000,
+   "rate": "42/5",
+   "rate_exact": "-1200 + 4*sqrt(3)*925465750**(1/4)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "109/10",
+   "1021907742230312311340400566792401831548091823281/89161004482560000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R16\u00a0000 grows to R19\u00a0171,70 in 20 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,19\\,171{,}70 = \\text{R}\\,16\\,000\\left(1 + \\frac{r}{1200}\\right)^{20}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{20} = \\frac{\\text{R}\\,19\\,171{,}70}{\\text{R}\\,16\\,000} = 1{,}19823\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00908\\ldots",
+      "r = 1200 \\times 0{,}00908\\ldots = 10{,}89\\ldots",
+      "r = 10{,}9\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{10{,}9}{1200}\\right)^{12} = 1{,}11461\\ldots",
+      "i_{\\text{eff}} = 11{,}46\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R16\u00a0000 grows to R19\u00a0171,70 in 20 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 10{,}9\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 11{,}46\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "191717/10",
+   "effective": "1021907742230312311340400566792401831548091823281/89161004482560000000000000000000000000000000000",
+   "factor": "191717/160000",
+   "i": "-1 + 191717**(1/20)*5000**(1/5)/10",
+   "months": 20,
+   "principal": 16000,
+   "rate": "109/10",
+   "rate_exact": "-1200 + 120*191717**(1/20)*5000**(1/5)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "53/10",
+   "484203120903451389646759401759352971150012122641/89161004482560000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R16\u00a0000 grows to R16\u00a0794,73 in 11 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,16\\,794{,}73 = \\text{R}\\,16\\,000\\left(1 + \\frac{r}{1200}\\right)^{11}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{11} = \\frac{\\text{R}\\,16\\,794{,}73}{\\text{R}\\,16\\,000} = 1{,}04967\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00441\\ldots",
+      "r = 1200 \\times 0{,}00441\\ldots = 5{,}30\\ldots",
+      "r = 5{,}3\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{5{,}3}{1200}\\right)^{12} = 1{,}05430\\ldots",
+      "i_{\\text{eff}} = 5{,}43\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R16\u00a0000 grows to R16\u00a0794,73 in 11 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 5{,}3\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 5{,}43\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "1679473/100",
+   "effective": "484203120903451389646759401759352971150012122641/89161004482560000000000000000000000000000000000",
+   "factor": "1679473/1600000",
+   "i": "-1 + 1679473**(1/11)*250**(2/11)/10",
+   "months": 11,
+   "principal": 16000,
+   "rate": "53/10",
+   "rate_exact": "-1200 + 120*1679473**(1/11)*250**(2/11)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "67/5",
+   "310287265544742796266740545389248972911120561/21767823360000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R40\u00a0500 grows to R45\u00a0256,66 in 10 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,45\\,256{,}66 = \\text{R}\\,40\\,500\\left(1 + \\frac{r}{1200}\\right)^{10}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{10} = \\frac{\\text{R}\\,45\\,256{,}66}{\\text{R}\\,40\\,500} = 1{,}11744\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}01116\\ldots",
+      "r = 1200 \\times 0{,}01116\\ldots = 13{,}40\\ldots",
+      "r = 13{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{13{,}4}{1200}\\right)^{12} = 1{,}14254\\ldots",
+      "i_{\\text{eff}} = 14{,}25\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R40\u00a0500 grows to R45\u00a0256,66 in 10 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 13{,}4\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 14{,}25\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "2262833/50",
+   "effective": "310287265544742796266740545389248972911120561/21767823360000000000000000000000000000000000",
+   "factor": "2262833/2025000",
+   "i": "-1 + 2**(7/10)*2262833**(1/10)*3**(3/5)*sqrt(5)/30",
+   "months": 10,
+   "principal": 40500,
+   "rate": "67/5",
+   "rate_exact": "-1200 + 40*2**(7/10)*2262833**(1/10)*3**(3/5)*sqrt(5)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "51/5",
+   "437887905478397592959152852572156421761/40960000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R37\u00a0500 grows to R38\u00a0791,35 in 4 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,38\\,791{,}35 = \\text{R}\\,37\\,500\\left(1 + \\frac{r}{1200}\\right)^{4}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{4} = \\frac{\\text{R}\\,38\\,791{,}35}{\\text{R}\\,37\\,500} = 1{,}03443\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00850\\ldots",
+      "r = 1200 \\times 0{,}00850\\ldots = 10{,}20\\ldots",
+      "r = 10{,}2\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{10{,}2}{1200}\\right)^{12} = 1{,}10690\\ldots",
+      "i_{\\text{eff}} = 10{,}69\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R37\u00a0500 grows to R38\u00a0791,35 in 4 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 10{,}2\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 10{,}69\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "775827/20",
+   "effective": "437887905478397592959152852572156421761/40960000000000000000000000000000000000",
+   "factor": "258609/250000",
+   "i": "-1 + 258609**(1/4)*sqrt(5)/50",
+   "months": 4,
+   "principal": 37500,
+   "rate": "51/5",
+   "rate_exact": "-1200 + 24*258609**(1/4)*sqrt(5)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "9",
+   "1573818584515979779713048277041/167772160000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R21\u00a0500 grows to R22\u00a0485,82 in 6 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,22\\,485{,}82 = \\text{R}\\,21\\,500\\left(1 + \\frac{r}{1200}\\right)^{6}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{6} = \\frac{\\text{R}\\,22\\,485{,}82}{\\text{R}\\,21\\,500} = 1{,}04585\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00749\\ldots",
+      "r = 1200 \\times 0{,}00749\\ldots = 8{,}99\\ldots",
+      "r = 9{,}0\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{9{,}0}{1200}\\right)^{12} = 1{,}09380\\ldots",
+      "i_{\\text{eff}} = 9{,}38\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R21\u00a0500 grows to R22\u00a0485,82 in 6 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 9{,}0\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 9{,}38\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "1124291/50",
+   "effective": "1573818584515979779713048277041/167772160000000000000000000000",
+   "factor": "1124291/1075000",
+   "i": "-1 + sqrt(2)*826401346944565**(1/6)/430",
+   "months": 6,
+   "principal": 21500,
+   "rate": "9",
+   "rate_exact": "-1200 + 120*sqrt(2)*826401346944565**(1/6)/43"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "44/5",
+   "11889635659179939726465612806747874721/1297463378906250000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R15\u00a0500 grows to R17\u00a0044,46 in 13 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,17\\,044{,}46 = \\text{R}\\,15\\,500\\left(1 + \\frac{r}{1200}\\right)^{13}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{13} = \\frac{\\text{R}\\,17\\,044{,}46}{\\text{R}\\,15\\,500} = 1{,}09964\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00733\\ldots",
+      "r = 1200 \\times 0{,}00733\\ldots = 8{,}79\\ldots",
+      "r = 8{,}8\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{8{,}8}{1200}\\right)^{12} = 1{,}09163\\ldots",
+      "i_{\\text{eff}} = 9{,}16\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R15\u00a0500 grows to R17\u00a0044,46 in 13 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 8{,}8\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 9{,}16\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "852223/50",
+   "effective": "11889635659179939726465612806747874721/1297463378906250000000000000000000000",
+   "factor": "852223/775000",
+   "i": "-1 + 17750073620000**(2/13)*852223**(1/13)/310",
+   "months": 13,
+   "principal": 15500,
+   "rate": "44/5",
+   "rate_exact": "-1200 + 120*17750073620000**(2/13)*852223**(1/13)/31"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "87/10",
+   "1519249818902068356970512046804069341261041/167772160000000000000000000000000000000000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R30\u00a0500 grows to R35\u00a0496,26 in 21 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "A = P\\left(1 + \\frac{r}{1200}\\right)^{n}",
+      "\\text{R}\\,35\\,496{,}26 = \\text{R}\\,30\\,500\\left(1 + \\frac{r}{1200}\\right)^{21}",
+      "\\left(1 + \\frac{r}{1200}\\right)^{21} = \\frac{\\text{R}\\,35\\,496{,}26}{\\text{R}\\,30\\,500} = 1{,}16381\\ldots",
+      "1 + \\frac{r}{1200} = 1{,}00724\\ldots",
+      "r = 1200 \\times 0{,}00724\\ldots = 8{,}69\\ldots",
+      "r = 8{,}7\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{r}{1200}\\right)^{12}",
+      "1 + i_{\\text{eff}} = \\left(1 + \\frac{8{,}7}{1200}\\right)^{12} = 1{,}09055\\ldots",
+      "i_{\\text{eff}} = 9{,}06\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A deposit of R30\u00a0500 grows to R35\u00a0496,26 in 21 months. Interest is earned at $r\\%$ p.a., compounded monthly.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate $r$, correct to one decimal place.",
+     "marks": 3,
+     "memo_steps": [
+      "r = 8{,}7\\%"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use $r$, correct to one decimal place, to calculate the effective annual interest rate, correct to two decimal places.",
+     "marks": 2,
+     "memo_steps": [
+      "i_{\\text{eff}} = 9{,}06\\%"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "amount": "1774813/50",
+   "effective": "1519249818902068356970512046804069341261041/167772160000000000000000000000000000000000",
+   "factor": "1774813/1525000",
+   "i": "-1 + 1774813**(1/21)*2**(6/7)*527872688125**(4/21)/610",
+   "months": 21,
+   "principal": 30500,
+   "rate": "87/10",
+   "rate_exact": "-1200 + 120*1774813**(1/21)*2**(6/7)*527872688125**(4/21)/61"
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "rate",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "effective",
+    "tolerance": 0.01
+   }
+  ]
+ }
+}

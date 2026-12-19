@@ -1,0 +1,4279 @@
+{
+ "0": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "31b1f4b323a24ec5",
+   "instruction": "Two circles touch internally at $M$, where $RM$ is a tangent to both. The straight line $RNPS$ touches the smaller circle at $P$ and cuts the larger circle at $N$ and $S$. $MP$ produced meets the larger circle at $T$, and $MS$ cuts the smaller circle at $Q$. The chords $MN$, $PQ$ and $TS$ are drawn. Let $\\hat{P}_4 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{P}_1 = \\hat{P}_4 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "\\hat{Q}_1 = \\hat{P}_1 = y\\quad(\\text{tan-chord theorem})",
+      "R\\hat{M}T = \\hat{Q}_1 = y\\quad(\\text{tan-chord theorem})",
+      "M\\hat{S}T = R\\hat{M}T = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{MT}{MP} = \\frac{MS}{MQ}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Q}_1 = M\\hat{S}T = y\\quad(\\text{proved})",
+      "\\therefore QP \\parallel ST\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{MT}{MP} = \\frac{MS}{MQ}\\quad(\\text{prop theorem; }QP \\parallel ST)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MTS\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle MTS\\text{ and }\\triangle MNP:",
+      "\\hat{T} = \\hat{N}_2\\quad(\\angle\\text{s in the same segment})",
+      "M\\hat{S}T = \\hat{P}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{M}_3 = \\hat{M}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle MTS\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MQ \\cdot TS^2 = NP \\cdot SP \\cdot MS$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{TS}{NP} = \\frac{MS}{MP}\\quad(\\triangle MTS\\ |||\\ \\triangle MNP)",
+      "\\therefore TS = \\frac{NP \\cdot MS}{MP}",
+      "\\text{In }\\triangle MPQ\\text{ and }\\triangle STP:",
+      "\\hat{Q}_1 = \\hat{P}_4 = y\\quad(\\text{proved})",
+      "\\hat{M}_3 = \\hat{M}_2 = \\hat{S}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle MPQ\\ |||\\ \\triangle STP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{MP}{TS} = \\frac{MQ}{SP},\\ \\text{so }MP = \\frac{MQ \\cdot TS}{SP}",
+      "\\therefore TS = \\frac{NP \\cdot MS}{MQ \\cdot TS} \\cdot SP",
+      "\\therefore MQ \\cdot TS^2 = NP \\cdot SP \\cdot MS"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "31b1f4b323a24ec5",
+   "instruction": "Two circles touch internally at $M$, where $RM$ is a tangent to both. The straight line $RNPS$ touches the smaller circle at $P$ and cuts the larger circle at $N$ and $S$. $MP$ produced meets the larger circle at $T$, and $MS$ cuts the smaller circle at $Q$. The chords $MN$, $PQ$ and $TS$ are drawn. Let $\\hat{P}_4 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "M\\hat{S}T = R\\hat{M}T = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{MT}{MP} = \\frac{MS}{MQ}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{MT}{MP} = \\frac{MS}{MQ}\\quad(\\text{prop theorem; }QP \\parallel ST)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MTS\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle MTS\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MQ \\cdot TS^2 = NP \\cdot SP \\cdot MS$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore MQ \\cdot TS^2 = NP \\cdot SP \\cdot MS"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "C4",
+   "k": 0.6,
+   "labels": {
+    "A": "M",
+    "B": "N",
+    "C": "P",
+    "D": "Q",
+    "E": "R",
+    "F": "S",
+    "G": "T"
+   },
+   "letter": "y",
+   "phi": 157,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 128.9,
+    "scale": 0.984
+   },
+   "product_form": "quotient",
+   "square_form": "product",
+   "variant": "tct-C4"
+  },
+  "verifier_steps": []
+ },
+ "1": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4cacc8fc6bc4ae7e",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{S}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "T\\hat{P}V = \\hat{S}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{R}_1 = \\hat{S}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{R}_4 = \\hat{R}_1 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "P\\hat{U}V = T\\hat{P}V = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PV}{PR} = \\frac{PU}{PS}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = P\\hat{U}V = y\\quad(\\text{proved})",
+      "\\therefore SR \\parallel UV\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PVU\\text{ and }\\triangle PQR:",
+      "\\hat{V} = \\hat{Q}_2\\quad(\\angle\\text{s in the same segment})",
+      "P\\hat{U}V = \\hat{R}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{P}_3 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PS \\cdot VU^2 = QR \\cdot UR \\cdot PU$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{VU}{QR} = \\frac{PU}{PR}\\quad(\\triangle PVU\\ |||\\ \\triangle PQR)",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PR}",
+      "\\text{In }\\triangle PRS\\text{ and }\\triangle UVR:",
+      "\\hat{S}_1 = \\hat{R}_4 = y\\quad(\\text{proved})",
+      "\\hat{P}_3 = \\hat{P}_2 = \\hat{U}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle PRS\\ |||\\ \\triangle UVR\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{PR}{VU} = \\frac{PS}{UR},\\ \\text{so }PR = \\frac{PS \\cdot VU}{UR}",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PS \\cdot VU} \\cdot UR",
+      "\\therefore PS \\cdot VU^2 = QR \\cdot UR \\cdot PU"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4cacc8fc6bc4ae7e",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{S}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "P\\hat{U}V = T\\hat{P}V = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PV}{PR} = \\frac{PU}{PS}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PS \\cdot VU^2 = QR \\cdot UR \\cdot PU$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore PS \\cdot VU^2 = QR \\cdot UR \\cdot PU"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.5,
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V"
+   },
+   "letter": "y",
+   "phi": 121,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 33.8,
+    "scale": 0.854
+   },
+   "product_form": "quotient",
+   "square_form": "product",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "10": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2da06d57f054b71a",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{D}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "E\\hat{A}G = \\hat{D}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_1 = \\hat{D}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_4 = \\hat{C}_1 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{AG}{AC} = \\frac{AF}{AD}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = A\\hat{F}G = y\\quad(\\text{proved})",
+      "\\therefore DC \\parallel FG\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle AGF\\text{ and }\\triangle ABC:",
+      "\\hat{G} = \\hat{B}_2\\quad(\\angle\\text{s in the same segment})",
+      "A\\hat{F}G = \\hat{C}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{A}_3 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{GF}{BC} = \\frac{AF}{AC}\\quad(\\triangle AGF\\ |||\\ \\triangle ABC)",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AC}",
+      "\\text{In }\\triangle ACD\\text{ and }\\triangle FGC:",
+      "\\hat{D}_1 = \\hat{C}_4 = y\\quad(\\text{proved})",
+      "\\hat{A}_3 = \\hat{A}_2 = \\hat{F}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle ACD\\ |||\\ \\triangle FGC\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{AC}{GF} = \\frac{AD}{FC},\\ \\text{so }AC = \\frac{AD \\cdot GF}{FC}",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AD \\cdot GF} \\cdot FC",
+      "\\therefore GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2da06d57f054b71a",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{D}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{AG}{AC} = \\frac{AF}{AD}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.65,
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G"
+   },
+   "letter": "y",
+   "phi": 143,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 187.4,
+    "scale": 0.899
+   },
+   "product_form": "quotient",
+   "square_form": "quotient",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "11": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "723a95758bc5e40b",
+   "instruction": "Two circles touch internally at $M$, where $RM$ is a tangent to both. The straight line $RNPS$ touches the smaller circle at $P$ and cuts the larger circle at $N$ and $S$. $MP$ produced meets the larger circle at $T$, and $MS$ cuts the smaller circle at $Q$. The chords $MN$, $PQ$ and $TS$ are drawn. Let $R\\hat{M}T = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{Q}_1 = R\\hat{M}T = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_1 = \\hat{Q}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_4 = \\hat{P}_1 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "M\\hat{S}T = R\\hat{M}T = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MT \\cdot MQ = MP \\cdot MS$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Q}_1 = M\\hat{S}T = y\\quad(\\text{proved})",
+      "\\therefore QP \\parallel ST\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{MT}{MP} = \\frac{MS}{MQ}\\quad(\\text{prop theorem; }QP \\parallel ST)",
+      "\\therefore MT \\cdot MQ = MP \\cdot MS"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MTS\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle MTS\\text{ and }\\triangle MNP:",
+      "\\hat{T} = \\hat{N}_2\\quad(\\angle\\text{s in the same segment})",
+      "M\\hat{S}T = \\hat{P}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{M}_3 = \\hat{M}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle MTS\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{TS}{NP} = \\frac{MS}{MP}\\quad(\\triangle MTS\\ |||\\ \\triangle MNP)",
+      "\\therefore TS = \\frac{NP \\cdot MS}{MP}",
+      "\\text{In }\\triangle MPQ\\text{ and }\\triangle STP:",
+      "\\hat{Q}_1 = \\hat{P}_4 = y\\quad(\\text{proved})",
+      "\\hat{M}_3 = \\hat{M}_2 = \\hat{S}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle MPQ\\ |||\\ \\triangle STP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{MP}{TS} = \\frac{MQ}{SP},\\ \\text{so }MP = \\frac{MQ \\cdot TS}{SP}",
+      "\\therefore TS = \\frac{NP \\cdot MS}{MQ \\cdot TS} \\cdot SP",
+      "\\therefore TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "723a95758bc5e40b",
+   "instruction": "Two circles touch internally at $M$, where $RM$ is a tangent to both. The straight line $RNPS$ touches the smaller circle at $P$ and cuts the larger circle at $N$ and $S$. $MP$ produced meets the larger circle at $T$, and $MS$ cuts the smaller circle at $Q$. The chords $MN$, $PQ$ and $TS$ are drawn. Let $R\\hat{M}T = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "M\\hat{S}T = R\\hat{M}T = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MT \\cdot MQ = MP \\cdot MS$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore MT \\cdot MQ = MP \\cdot MS"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MTS\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle MTS\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "EAG",
+   "k": 0.6,
+   "labels": {
+    "A": "M",
+    "B": "N",
+    "C": "P",
+    "D": "Q",
+    "E": "R",
+    "F": "S",
+    "G": "T"
+   },
+   "letter": "y",
+   "phi": 139,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 109.2,
+    "scale": 0.864
+   },
+   "product_form": "product",
+   "square_form": "quotient",
+   "variant": "tct-EAG"
+  },
+  "verifier_steps": []
+ },
+ "12": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "42345d71948f442a",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{C}_4 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{C}_1 = \\hat{C}_4 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "\\hat{D}_1 = \\hat{C}_1 = y\\quad(\\text{tan-chord theorem})",
+      "E\\hat{A}G = \\hat{D}_1 = y\\quad(\\text{tan-chord theorem})",
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AG \\cdot AD = AC \\cdot AF$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = A\\hat{F}G = y\\quad(\\text{proved})",
+      "\\therefore DC \\parallel FG\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)",
+      "\\therefore AG \\cdot AD = AC \\cdot AF"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle AGF\\text{ and }\\triangle ABC:",
+      "\\hat{G} = \\hat{B}_2\\quad(\\angle\\text{s in the same segment})",
+      "A\\hat{F}G = \\hat{C}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{A}_3 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AD \\cdot GF^2 = BC \\cdot FC \\cdot AF$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{GF}{BC} = \\frac{AF}{AC}\\quad(\\triangle AGF\\ |||\\ \\triangle ABC)",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AC}",
+      "\\text{In }\\triangle ACD\\text{ and }\\triangle FGC:",
+      "\\hat{D}_1 = \\hat{C}_4 = y\\quad(\\text{proved})",
+      "\\hat{A}_3 = \\hat{A}_2 = \\hat{F}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle ACD\\ |||\\ \\triangle FGC\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{AC}{GF} = \\frac{AD}{FC},\\ \\text{so }AC = \\frac{AD \\cdot GF}{FC}",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AD \\cdot GF} \\cdot FC",
+      "\\therefore AD \\cdot GF^2 = BC \\cdot FC \\cdot AF"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "42345d71948f442a",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{C}_4 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AG \\cdot AD = AC \\cdot AF$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore AG \\cdot AD = AC \\cdot AF"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AD \\cdot GF^2 = BC \\cdot FC \\cdot AF$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore AD \\cdot GF^2 = BC \\cdot FC \\cdot AF"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "C4",
+   "k": 0.6,
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G"
+   },
+   "letter": "y",
+   "phi": 159,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 358.8,
+    "scale": 0.922
+   },
+   "product_form": "product",
+   "square_form": "product",
+   "variant": "tct-C4"
+  },
+  "verifier_steps": []
+ },
+ "13": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "21d81abc34800ec7",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{R}_4 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{R}_1 = \\hat{R}_4 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "\\hat{S}_1 = \\hat{R}_1 = x\\quad(\\text{tan-chord theorem})",
+      "T\\hat{P}V = \\hat{S}_1 = x\\quad(\\text{tan-chord theorem})",
+      "P\\hat{U}V = T\\hat{P}V = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PV \\cdot PS = PR \\cdot PU$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = P\\hat{U}V = x\\quad(\\text{proved})",
+      "\\therefore SR \\parallel UV\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)",
+      "\\therefore PV \\cdot PS = PR \\cdot PU"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PVU\\text{ and }\\triangle PQR:",
+      "\\hat{V} = \\hat{Q}_2\\quad(\\angle\\text{s in the same segment})",
+      "P\\hat{U}V = \\hat{R}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{P}_3 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{VU}{QR} = \\frac{PU}{PR}\\quad(\\triangle PVU\\ |||\\ \\triangle PQR)",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PR}",
+      "\\text{In }\\triangle PRS\\text{ and }\\triangle UVR:",
+      "\\hat{S}_1 = \\hat{R}_4 = x\\quad(\\text{proved})",
+      "\\hat{P}_3 = \\hat{P}_2 = \\hat{U}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle PRS\\ |||\\ \\triangle UVR\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{PR}{VU} = \\frac{PS}{UR},\\ \\text{so }PR = \\frac{PS \\cdot VU}{UR}",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PS \\cdot VU} \\cdot UR",
+      "\\therefore VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "21d81abc34800ec7",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{R}_4 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "P\\hat{U}V = T\\hat{P}V = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PV \\cdot PS = PR \\cdot PU$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore PV \\cdot PS = PR \\cdot PU"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "C4",
+   "k": 0.55,
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V"
+   },
+   "letter": "x",
+   "phi": 138,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 46.9,
+    "scale": 0.93
+   },
+   "product_form": "product",
+   "square_form": "quotient",
+   "variant": "tct-C4"
+  },
+  "verifier_steps": []
+ },
+ "14": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c26fd8633caf5992",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $\\hat{N}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "P\\hat{K}R = \\hat{N}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_1 = \\hat{N}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_4 = \\hat{M}_1 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "K\\hat{Q}R = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{KR}{KM} = \\frac{KQ}{KN}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{N}_1 = K\\hat{Q}R = x\\quad(\\text{proved})",
+      "\\therefore NM \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{KR}{KM} = \\frac{KQ}{KN}\\quad(\\text{prop theorem; }NM \\parallel QR)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle KRQ\\text{ and }\\triangle KLM:",
+      "\\hat{R} = \\hat{L}_2\\quad(\\angle\\text{s in the same segment})",
+      "K\\hat{Q}R = \\hat{M}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{K}_3 = \\hat{K}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{RQ}{LM} = \\frac{KQ}{KM}\\quad(\\triangle KRQ\\ |||\\ \\triangle KLM)",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KM}",
+      "\\text{In }\\triangle KMN\\text{ and }\\triangle QRM:",
+      "\\hat{N}_1 = \\hat{M}_4 = x\\quad(\\text{proved})",
+      "\\hat{K}_3 = \\hat{K}_2 = \\hat{Q}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle KMN\\ |||\\ \\triangle QRM\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{KM}{RQ} = \\frac{KN}{QM},\\ \\text{so }KM = \\frac{KN \\cdot RQ}{QM}",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KN \\cdot RQ} \\cdot QM",
+      "\\therefore KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c26fd8633caf5992",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $\\hat{N}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "K\\hat{Q}R = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{KR}{KM} = \\frac{KQ}{KN}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{KR}{KM} = \\frac{KQ}{KN}\\quad(\\text{prop theorem; }NM \\parallel QR)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.45,
+   "labels": {
+    "A": "K",
+    "B": "L",
+    "C": "M",
+    "D": "N",
+    "E": "P",
+    "F": "Q",
+    "G": "R"
+   },
+   "letter": "x",
+   "phi": 121,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 129.8,
+    "scale": 0.945
+   },
+   "product_form": "quotient",
+   "square_form": "product",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "15": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "170c8eebbd78347f",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $P\\hat{K}R = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{N}_1 = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_1 = \\hat{N}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_4 = \\hat{M}_1 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "K\\hat{Q}R = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KR \\cdot KN = KM \\cdot KQ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{N}_1 = K\\hat{Q}R = x\\quad(\\text{proved})",
+      "\\therefore NM \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{KR}{KM} = \\frac{KQ}{KN}\\quad(\\text{prop theorem; }NM \\parallel QR)",
+      "\\therefore KR \\cdot KN = KM \\cdot KQ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle KRQ\\text{ and }\\triangle KLM:",
+      "\\hat{R} = \\hat{L}_2\\quad(\\angle\\text{s in the same segment})",
+      "K\\hat{Q}R = \\hat{M}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{K}_3 = \\hat{K}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{RQ}{LM} = \\frac{KQ}{KM}\\quad(\\triangle KRQ\\ |||\\ \\triangle KLM)",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KM}",
+      "\\text{In }\\triangle KMN\\text{ and }\\triangle QRM:",
+      "\\hat{N}_1 = \\hat{M}_4 = x\\quad(\\text{proved})",
+      "\\hat{K}_3 = \\hat{K}_2 = \\hat{Q}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle KMN\\ |||\\ \\triangle QRM\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{KM}{RQ} = \\frac{KN}{QM},\\ \\text{so }KM = \\frac{KN \\cdot RQ}{QM}",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KN \\cdot RQ} \\cdot QM",
+      "\\therefore RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "170c8eebbd78347f",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $P\\hat{K}R = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "K\\hat{Q}R = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KR \\cdot KN = KM \\cdot KQ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore KR \\cdot KN = KM \\cdot KQ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "EAG",
+   "k": 0.5,
+   "labels": {
+    "A": "K",
+    "B": "L",
+    "C": "M",
+    "D": "N",
+    "E": "P",
+    "F": "Q",
+    "G": "R"
+   },
+   "letter": "x",
+   "phi": 131,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 86.3,
+    "scale": 0.901
+   },
+   "product_form": "product",
+   "square_form": "quotient",
+   "variant": "tct-EAG"
+  },
+  "verifier_steps": []
+ },
+ "16": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f1de37b965c7047b",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{S}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "T\\hat{P}V = \\hat{S}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{R}_1 = \\hat{S}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{R}_4 = \\hat{R}_1 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "P\\hat{U}V = T\\hat{P}V = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PV}{PR} = \\frac{PU}{PS}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = P\\hat{U}V = x\\quad(\\text{proved})",
+      "\\therefore SR \\parallel UV\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PVU\\text{ and }\\triangle PQR:",
+      "\\hat{V} = \\hat{Q}_2\\quad(\\angle\\text{s in the same segment})",
+      "P\\hat{U}V = \\hat{R}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{P}_3 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PS \\cdot VU^2 = QR \\cdot UR \\cdot PU$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{VU}{QR} = \\frac{PU}{PR}\\quad(\\triangle PVU\\ |||\\ \\triangle PQR)",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PR}",
+      "\\text{In }\\triangle PRS\\text{ and }\\triangle UVR:",
+      "\\hat{S}_1 = \\hat{R}_4 = x\\quad(\\text{proved})",
+      "\\hat{P}_3 = \\hat{P}_2 = \\hat{U}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle PRS\\ |||\\ \\triangle UVR\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{PR}{VU} = \\frac{PS}{UR},\\ \\text{so }PR = \\frac{PS \\cdot VU}{UR}",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PS \\cdot VU} \\cdot UR",
+      "\\therefore PS \\cdot VU^2 = QR \\cdot UR \\cdot PU"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f1de37b965c7047b",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{S}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "P\\hat{U}V = T\\hat{P}V = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PV}{PR} = \\frac{PU}{PS}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PS \\cdot VU^2 = QR \\cdot UR \\cdot PU$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore PS \\cdot VU^2 = QR \\cdot UR \\cdot PU"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.55,
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V"
+   },
+   "letter": "x",
+   "phi": 149,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 228.6,
+    "scale": 0.852
+   },
+   "product_form": "quotient",
+   "square_form": "product",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "17": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0808c2ed3a719a5a",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{D}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "E\\hat{A}G = \\hat{D}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_1 = \\hat{D}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_4 = \\hat{C}_1 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AG \\cdot AD = AC \\cdot AF$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = A\\hat{F}G = y\\quad(\\text{proved})",
+      "\\therefore DC \\parallel FG\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)",
+      "\\therefore AG \\cdot AD = AC \\cdot AF"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle AGF\\text{ and }\\triangle ABC:",
+      "\\hat{G} = \\hat{B}_2\\quad(\\angle\\text{s in the same segment})",
+      "A\\hat{F}G = \\hat{C}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{A}_3 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AD \\cdot GF^2 = BC \\cdot FC \\cdot AF$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{GF}{BC} = \\frac{AF}{AC}\\quad(\\triangle AGF\\ |||\\ \\triangle ABC)",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AC}",
+      "\\text{In }\\triangle ACD\\text{ and }\\triangle FGC:",
+      "\\hat{D}_1 = \\hat{C}_4 = y\\quad(\\text{proved})",
+      "\\hat{A}_3 = \\hat{A}_2 = \\hat{F}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle ACD\\ |||\\ \\triangle FGC\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{AC}{GF} = \\frac{AD}{FC},\\ \\text{so }AC = \\frac{AD \\cdot GF}{FC}",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AD \\cdot GF} \\cdot FC",
+      "\\therefore AD \\cdot GF^2 = BC \\cdot FC \\cdot AF"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0808c2ed3a719a5a",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{D}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AG \\cdot AD = AC \\cdot AF$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore AG \\cdot AD = AC \\cdot AF"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AD \\cdot GF^2 = BC \\cdot FC \\cdot AF$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore AD \\cdot GF^2 = BC \\cdot FC \\cdot AF"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.65,
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G"
+   },
+   "letter": "y",
+   "phi": 168,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 330.3,
+    "scale": 0.887
+   },
+   "product_form": "product",
+   "square_form": "product",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "18": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "32b0cac056008d13",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{R}_4 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{R}_1 = \\hat{R}_4 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "\\hat{S}_1 = \\hat{R}_1 = y\\quad(\\text{tan-chord theorem})",
+      "T\\hat{P}V = \\hat{S}_1 = y\\quad(\\text{tan-chord theorem})",
+      "P\\hat{U}V = T\\hat{P}V = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PV}{PR} = \\frac{PU}{PS}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = P\\hat{U}V = y\\quad(\\text{proved})",
+      "\\therefore SR \\parallel UV\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PVU\\text{ and }\\triangle PQR:",
+      "\\hat{V} = \\hat{Q}_2\\quad(\\angle\\text{s in the same segment})",
+      "P\\hat{U}V = \\hat{R}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{P}_3 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{VU}{QR} = \\frac{PU}{PR}\\quad(\\triangle PVU\\ |||\\ \\triangle PQR)",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PR}",
+      "\\text{In }\\triangle PRS\\text{ and }\\triangle UVR:",
+      "\\hat{S}_1 = \\hat{R}_4 = y\\quad(\\text{proved})",
+      "\\hat{P}_3 = \\hat{P}_2 = \\hat{U}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle PRS\\ |||\\ \\triangle UVR\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{PR}{VU} = \\frac{PS}{UR},\\ \\text{so }PR = \\frac{PS \\cdot VU}{UR}",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PS \\cdot VU} \\cdot UR",
+      "\\therefore VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "32b0cac056008d13",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{R}_4 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "P\\hat{U}V = T\\hat{P}V = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PV}{PR} = \\frac{PU}{PS}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "C4",
+   "k": 0.5,
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V"
+   },
+   "letter": "y",
+   "phi": 122,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 342.7,
+    "scale": 0.944
+   },
+   "product_form": "quotient",
+   "square_form": "quotient",
+   "variant": "tct-C4"
+  },
+  "verifier_steps": []
+ },
+ "19": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "7d4f8090082673c2",
+   "instruction": "Two circles touch internally at $H$, where $MH$ is a tangent to both. The straight line $MJKN$ touches the smaller circle at $K$ and cuts the larger circle at $J$ and $N$. $HK$ produced meets the larger circle at $P$, and $HN$ cuts the smaller circle at $L$. The chords $HJ$, $KL$ and $PN$ are drawn. Let $\\hat{L}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "M\\hat{H}P = \\hat{L}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{K}_1 = \\hat{L}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{K}_4 = \\hat{K}_1 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "H\\hat{N}P = M\\hat{H}P = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{HP}{HK} = \\frac{HN}{HL}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{L}_1 = H\\hat{N}P = y\\quad(\\text{proved})",
+      "\\therefore LK \\parallel NP\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{HP}{HK} = \\frac{HN}{HL}\\quad(\\text{prop theorem; }LK \\parallel NP)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle HPN\\ |||\\ \\triangle HJK$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle HPN\\text{ and }\\triangle HJK:",
+      "\\hat{P} = \\hat{J}_2\\quad(\\angle\\text{s in the same segment})",
+      "H\\hat{N}P = \\hat{K}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{H}_3 = \\hat{H}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle HPN\\ |||\\ \\triangle HJK\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PN^2 = \\frac{JK \\cdot NK \\cdot HN}{HL}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{PN}{JK} = \\frac{HN}{HK}\\quad(\\triangle HPN\\ |||\\ \\triangle HJK)",
+      "\\therefore PN = \\frac{JK \\cdot HN}{HK}",
+      "\\text{In }\\triangle HKL\\text{ and }\\triangle NPK:",
+      "\\hat{L}_1 = \\hat{K}_4 = y\\quad(\\text{proved})",
+      "\\hat{H}_3 = \\hat{H}_2 = \\hat{N}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle HKL\\ |||\\ \\triangle NPK\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{HK}{PN} = \\frac{HL}{NK},\\ \\text{so }HK = \\frac{HL \\cdot PN}{NK}",
+      "\\therefore PN = \\frac{JK \\cdot HN}{HL \\cdot PN} \\cdot NK",
+      "\\therefore PN^2 = \\frac{JK \\cdot NK \\cdot HN}{HL}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "7d4f8090082673c2",
+   "instruction": "Two circles touch internally at $H$, where $MH$ is a tangent to both. The straight line $MJKN$ touches the smaller circle at $K$ and cuts the larger circle at $J$ and $N$. $HK$ produced meets the larger circle at $P$, and $HN$ cuts the smaller circle at $L$. The chords $HJ$, $KL$ and $PN$ are drawn. Let $\\hat{L}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "H\\hat{N}P = M\\hat{H}P = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{HP}{HK} = \\frac{HN}{HL}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{HP}{HK} = \\frac{HN}{HL}\\quad(\\text{prop theorem; }LK \\parallel NP)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle HPN\\ |||\\ \\triangle HJK$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle HPN\\ |||\\ \\triangle HJK\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PN^2 = \\frac{JK \\cdot NK \\cdot HN}{HL}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore PN^2 = \\frac{JK \\cdot NK \\cdot HN}{HL}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.7,
+   "labels": {
+    "A": "H",
+    "B": "J",
+    "C": "K",
+    "D": "L",
+    "E": "M",
+    "F": "N",
+    "G": "P"
+   },
+   "letter": "y",
+   "phi": 142,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 94.0,
+    "scale": 0.889
+   },
+   "product_form": "quotient",
+   "square_form": "quotient",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "2": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2535ddeff1c96cb9",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $P\\hat{K}R = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{N}_1 = P\\hat{K}R = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_1 = \\hat{N}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_4 = \\hat{M}_1 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "K\\hat{Q}R = P\\hat{K}R = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KR \\cdot KN = KM \\cdot KQ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{N}_1 = K\\hat{Q}R = y\\quad(\\text{proved})",
+      "\\therefore NM \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{KR}{KM} = \\frac{KQ}{KN}\\quad(\\text{prop theorem; }NM \\parallel QR)",
+      "\\therefore KR \\cdot KN = KM \\cdot KQ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle KRQ\\text{ and }\\triangle KLM:",
+      "\\hat{R} = \\hat{L}_2\\quad(\\angle\\text{s in the same segment})",
+      "K\\hat{Q}R = \\hat{M}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{K}_3 = \\hat{K}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{RQ}{LM} = \\frac{KQ}{KM}\\quad(\\triangle KRQ\\ |||\\ \\triangle KLM)",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KM}",
+      "\\text{In }\\triangle KMN\\text{ and }\\triangle QRM:",
+      "\\hat{N}_1 = \\hat{M}_4 = y\\quad(\\text{proved})",
+      "\\hat{K}_3 = \\hat{K}_2 = \\hat{Q}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle KMN\\ |||\\ \\triangle QRM\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{KM}{RQ} = \\frac{KN}{QM},\\ \\text{so }KM = \\frac{KN \\cdot RQ}{QM}",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KN \\cdot RQ} \\cdot QM",
+      "\\therefore KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2535ddeff1c96cb9",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $P\\hat{K}R = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "K\\hat{Q}R = P\\hat{K}R = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KR \\cdot KN = KM \\cdot KQ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore KR \\cdot KN = KM \\cdot KQ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "EAG",
+   "k": 0.45,
+   "labels": {
+    "A": "K",
+    "B": "L",
+    "C": "M",
+    "D": "N",
+    "E": "P",
+    "F": "Q",
+    "G": "R"
+   },
+   "letter": "y",
+   "phi": 114,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 218.1,
+    "scale": 0.941
+   },
+   "product_form": "product",
+   "square_form": "product",
+   "variant": "tct-EAG"
+  },
+  "verifier_steps": []
+ },
+ "20": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0ef8bf3d52d06d21",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{D}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "E\\hat{A}G = \\hat{D}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_1 = \\hat{D}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_4 = \\hat{C}_1 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "A\\hat{F}G = E\\hat{A}G = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{AG}{AC} = \\frac{AF}{AD}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = A\\hat{F}G = x\\quad(\\text{proved})",
+      "\\therefore DC \\parallel FG\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle AGF\\text{ and }\\triangle ABC:",
+      "\\hat{G} = \\hat{B}_2\\quad(\\angle\\text{s in the same segment})",
+      "A\\hat{F}G = \\hat{C}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{A}_3 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{GF}{BC} = \\frac{AF}{AC}\\quad(\\triangle AGF\\ |||\\ \\triangle ABC)",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AC}",
+      "\\text{In }\\triangle ACD\\text{ and }\\triangle FGC:",
+      "\\hat{D}_1 = \\hat{C}_4 = x\\quad(\\text{proved})",
+      "\\hat{A}_3 = \\hat{A}_2 = \\hat{F}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle ACD\\ |||\\ \\triangle FGC\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{AC}{GF} = \\frac{AD}{FC},\\ \\text{so }AC = \\frac{AD \\cdot GF}{FC}",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AD \\cdot GF} \\cdot FC",
+      "\\therefore GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0ef8bf3d52d06d21",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{D}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "A\\hat{F}G = E\\hat{A}G = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{AG}{AC} = \\frac{AF}{AD}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.7,
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G"
+   },
+   "letter": "x",
+   "phi": 129,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 148.1,
+    "scale": 0.999
+   },
+   "product_form": "quotient",
+   "square_form": "quotient",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "21": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e2664f5e53409b79",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{D}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "E\\hat{A}G = \\hat{D}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_1 = \\hat{D}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_4 = \\hat{C}_1 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "A\\hat{F}G = E\\hat{A}G = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AG \\cdot AD = AC \\cdot AF$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = A\\hat{F}G = x\\quad(\\text{proved})",
+      "\\therefore DC \\parallel FG\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)",
+      "\\therefore AG \\cdot AD = AC \\cdot AF"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle AGF\\text{ and }\\triangle ABC:",
+      "\\hat{G} = \\hat{B}_2\\quad(\\angle\\text{s in the same segment})",
+      "A\\hat{F}G = \\hat{C}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{A}_3 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{GF}{BC} = \\frac{AF}{AC}\\quad(\\triangle AGF\\ |||\\ \\triangle ABC)",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AC}",
+      "\\text{In }\\triangle ACD\\text{ and }\\triangle FGC:",
+      "\\hat{D}_1 = \\hat{C}_4 = x\\quad(\\text{proved})",
+      "\\hat{A}_3 = \\hat{A}_2 = \\hat{F}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle ACD\\ |||\\ \\triangle FGC\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{AC}{GF} = \\frac{AD}{FC},\\ \\text{so }AC = \\frac{AD \\cdot GF}{FC}",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AD \\cdot GF} \\cdot FC",
+      "\\therefore GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e2664f5e53409b79",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{D}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "A\\hat{F}G = E\\hat{A}G = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AG \\cdot AD = AC \\cdot AF$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore AG \\cdot AD = AC \\cdot AF"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.5,
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G"
+   },
+   "letter": "x",
+   "phi": 146,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 133.6,
+    "scale": 0.938
+   },
+   "product_form": "product",
+   "square_form": "quotient",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "22": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b1e5151ac70f8661",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{R}_4 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{R}_1 = \\hat{R}_4 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "\\hat{S}_1 = \\hat{R}_1 = x\\quad(\\text{tan-chord theorem})",
+      "T\\hat{P}V = \\hat{S}_1 = x\\quad(\\text{tan-chord theorem})",
+      "P\\hat{U}V = T\\hat{P}V = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PV}{PR} = \\frac{PU}{PS}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = P\\hat{U}V = x\\quad(\\text{proved})",
+      "\\therefore SR \\parallel UV\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PVU\\text{ and }\\triangle PQR:",
+      "\\hat{V} = \\hat{Q}_2\\quad(\\angle\\text{s in the same segment})",
+      "P\\hat{U}V = \\hat{R}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{P}_3 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{VU}{QR} = \\frac{PU}{PR}\\quad(\\triangle PVU\\ |||\\ \\triangle PQR)",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PR}",
+      "\\text{In }\\triangle PRS\\text{ and }\\triangle UVR:",
+      "\\hat{S}_1 = \\hat{R}_4 = x\\quad(\\text{proved})",
+      "\\hat{P}_3 = \\hat{P}_2 = \\hat{U}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle PRS\\ |||\\ \\triangle UVR\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{PR}{VU} = \\frac{PS}{UR},\\ \\text{so }PR = \\frac{PS \\cdot VU}{UR}",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PS \\cdot VU} \\cdot UR",
+      "\\therefore VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b1e5151ac70f8661",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{R}_4 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "P\\hat{U}V = T\\hat{P}V = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PV}{PR} = \\frac{PU}{PS}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "C4",
+   "k": 0.5,
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V"
+   },
+   "letter": "x",
+   "phi": 138,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 96.9,
+    "scale": 0.857
+   },
+   "product_form": "quotient",
+   "square_form": "quotient",
+   "variant": "tct-C4"
+  },
+  "verifier_steps": []
+ },
+ "23": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "84a54beea30d4441",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{C}_4 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{C}_1 = \\hat{C}_4 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "\\hat{D}_1 = \\hat{C}_1 = x\\quad(\\text{tan-chord theorem})",
+      "E\\hat{A}G = \\hat{D}_1 = x\\quad(\\text{tan-chord theorem})",
+      "A\\hat{F}G = E\\hat{A}G = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{AG}{AC} = \\frac{AF}{AD}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = A\\hat{F}G = x\\quad(\\text{proved})",
+      "\\therefore DC \\parallel FG\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle AGF\\text{ and }\\triangle ABC:",
+      "\\hat{G} = \\hat{B}_2\\quad(\\angle\\text{s in the same segment})",
+      "A\\hat{F}G = \\hat{C}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{A}_3 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AD \\cdot GF^2 = BC \\cdot FC \\cdot AF$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{GF}{BC} = \\frac{AF}{AC}\\quad(\\triangle AGF\\ |||\\ \\triangle ABC)",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AC}",
+      "\\text{In }\\triangle ACD\\text{ and }\\triangle FGC:",
+      "\\hat{D}_1 = \\hat{C}_4 = x\\quad(\\text{proved})",
+      "\\hat{A}_3 = \\hat{A}_2 = \\hat{F}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle ACD\\ |||\\ \\triangle FGC\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{AC}{GF} = \\frac{AD}{FC},\\ \\text{so }AC = \\frac{AD \\cdot GF}{FC}",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AD \\cdot GF} \\cdot FC",
+      "\\therefore AD \\cdot GF^2 = BC \\cdot FC \\cdot AF"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "84a54beea30d4441",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{C}_4 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "A\\hat{F}G = E\\hat{A}G = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{AG}{AC} = \\frac{AF}{AD}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AD \\cdot GF^2 = BC \\cdot FC \\cdot AF$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore AD \\cdot GF^2 = BC \\cdot FC \\cdot AF"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "C4",
+   "k": 0.55,
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G"
+   },
+   "letter": "x",
+   "phi": 124,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 79.6,
+    "scale": 0.918
+   },
+   "product_form": "quotient",
+   "square_form": "product",
+   "variant": "tct-C4"
+  },
+  "verifier_steps": []
+ },
+ "24": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "902ed3435f24ae0a",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $E\\hat{A}G = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{D}_1 = E\\hat{A}G = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_1 = \\hat{D}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_4 = \\hat{C}_1 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "A\\hat{F}G = E\\hat{A}G = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AG \\cdot AD = AC \\cdot AF$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = A\\hat{F}G = x\\quad(\\text{proved})",
+      "\\therefore DC \\parallel FG\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)",
+      "\\therefore AG \\cdot AD = AC \\cdot AF"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle AGF\\text{ and }\\triangle ABC:",
+      "\\hat{G} = \\hat{B}_2\\quad(\\angle\\text{s in the same segment})",
+      "A\\hat{F}G = \\hat{C}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{A}_3 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{GF}{BC} = \\frac{AF}{AC}\\quad(\\triangle AGF\\ |||\\ \\triangle ABC)",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AC}",
+      "\\text{In }\\triangle ACD\\text{ and }\\triangle FGC:",
+      "\\hat{D}_1 = \\hat{C}_4 = x\\quad(\\text{proved})",
+      "\\hat{A}_3 = \\hat{A}_2 = \\hat{F}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle ACD\\ |||\\ \\triangle FGC\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{AC}{GF} = \\frac{AD}{FC},\\ \\text{so }AC = \\frac{AD \\cdot GF}{FC}",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AD \\cdot GF} \\cdot FC",
+      "\\therefore GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "902ed3435f24ae0a",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $E\\hat{A}G = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "A\\hat{F}G = E\\hat{A}G = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AG \\cdot AD = AC \\cdot AF$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore AG \\cdot AD = AC \\cdot AF"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "EAG",
+   "k": 0.7,
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G"
+   },
+   "letter": "x",
+   "phi": 137,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 254.1,
+    "scale": 1.0
+   },
+   "product_form": "product",
+   "square_form": "quotient",
+   "variant": "tct-EAG"
+  },
+  "verifier_steps": []
+ },
+ "25": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6c4068d22ebaa99d",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{D}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "E\\hat{A}G = \\hat{D}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_1 = \\hat{D}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_4 = \\hat{C}_1 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AG \\cdot AD = AC \\cdot AF$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = A\\hat{F}G = y\\quad(\\text{proved})",
+      "\\therefore DC \\parallel FG\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)",
+      "\\therefore AG \\cdot AD = AC \\cdot AF"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle AGF\\text{ and }\\triangle ABC:",
+      "\\hat{G} = \\hat{B}_2\\quad(\\angle\\text{s in the same segment})",
+      "A\\hat{F}G = \\hat{C}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{A}_3 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AD \\cdot GF^2 = BC \\cdot FC \\cdot AF$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{GF}{BC} = \\frac{AF}{AC}\\quad(\\triangle AGF\\ |||\\ \\triangle ABC)",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AC}",
+      "\\text{In }\\triangle ACD\\text{ and }\\triangle FGC:",
+      "\\hat{D}_1 = \\hat{C}_4 = y\\quad(\\text{proved})",
+      "\\hat{A}_3 = \\hat{A}_2 = \\hat{F}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle ACD\\ |||\\ \\triangle FGC\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{AC}{GF} = \\frac{AD}{FC},\\ \\text{so }AC = \\frac{AD \\cdot GF}{FC}",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AD \\cdot GF} \\cdot FC",
+      "\\therefore AD \\cdot GF^2 = BC \\cdot FC \\cdot AF"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6c4068d22ebaa99d",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{D}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AG \\cdot AD = AC \\cdot AF$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore AG \\cdot AD = AC \\cdot AF"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AD \\cdot GF^2 = BC \\cdot FC \\cdot AF$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore AD \\cdot GF^2 = BC \\cdot FC \\cdot AF"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.6,
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G"
+   },
+   "letter": "y",
+   "phi": 145,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 110.1,
+    "scale": 0.914
+   },
+   "product_form": "product",
+   "square_form": "product",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "26": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "7f828431a11534f3",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{R}_4 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{R}_1 = \\hat{R}_4 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "\\hat{S}_1 = \\hat{R}_1 = x\\quad(\\text{tan-chord theorem})",
+      "T\\hat{P}V = \\hat{S}_1 = x\\quad(\\text{tan-chord theorem})",
+      "P\\hat{U}V = T\\hat{P}V = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PV}{PR} = \\frac{PU}{PS}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = P\\hat{U}V = x\\quad(\\text{proved})",
+      "\\therefore SR \\parallel UV\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PVU\\text{ and }\\triangle PQR:",
+      "\\hat{V} = \\hat{Q}_2\\quad(\\angle\\text{s in the same segment})",
+      "P\\hat{U}V = \\hat{R}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{P}_3 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{VU}{QR} = \\frac{PU}{PR}\\quad(\\triangle PVU\\ |||\\ \\triangle PQR)",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PR}",
+      "\\text{In }\\triangle PRS\\text{ and }\\triangle UVR:",
+      "\\hat{S}_1 = \\hat{R}_4 = x\\quad(\\text{proved})",
+      "\\hat{P}_3 = \\hat{P}_2 = \\hat{U}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle PRS\\ |||\\ \\triangle UVR\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{PR}{VU} = \\frac{PS}{UR},\\ \\text{so }PR = \\frac{PS \\cdot VU}{UR}",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PS \\cdot VU} \\cdot UR",
+      "\\therefore VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "7f828431a11534f3",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{R}_4 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "P\\hat{U}V = T\\hat{P}V = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PV}{PR} = \\frac{PU}{PS}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "C4",
+   "k": 0.7,
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V"
+   },
+   "letter": "x",
+   "phi": 142,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 279.5,
+    "scale": 0.965
+   },
+   "product_form": "quotient",
+   "square_form": "quotient",
+   "variant": "tct-C4"
+  },
+  "verifier_steps": []
+ },
+ "27": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "22325110e0f6cadd",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $\\hat{N}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "P\\hat{K}R = \\hat{N}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_1 = \\hat{N}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_4 = \\hat{M}_1 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "K\\hat{Q}R = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KR \\cdot KN = KM \\cdot KQ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{N}_1 = K\\hat{Q}R = x\\quad(\\text{proved})",
+      "\\therefore NM \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{KR}{KM} = \\frac{KQ}{KN}\\quad(\\text{prop theorem; }NM \\parallel QR)",
+      "\\therefore KR \\cdot KN = KM \\cdot KQ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle KRQ\\text{ and }\\triangle KLM:",
+      "\\hat{R} = \\hat{L}_2\\quad(\\angle\\text{s in the same segment})",
+      "K\\hat{Q}R = \\hat{M}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{K}_3 = \\hat{K}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{RQ}{LM} = \\frac{KQ}{KM}\\quad(\\triangle KRQ\\ |||\\ \\triangle KLM)",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KM}",
+      "\\text{In }\\triangle KMN\\text{ and }\\triangle QRM:",
+      "\\hat{N}_1 = \\hat{M}_4 = x\\quad(\\text{proved})",
+      "\\hat{K}_3 = \\hat{K}_2 = \\hat{Q}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle KMN\\ |||\\ \\triangle QRM\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{KM}{RQ} = \\frac{KN}{QM},\\ \\text{so }KM = \\frac{KN \\cdot RQ}{QM}",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KN \\cdot RQ} \\cdot QM",
+      "\\therefore RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "22325110e0f6cadd",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $\\hat{N}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "K\\hat{Q}R = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KR \\cdot KN = KM \\cdot KQ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore KR \\cdot KN = KM \\cdot KQ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.7,
+   "labels": {
+    "A": "K",
+    "B": "L",
+    "C": "M",
+    "D": "N",
+    "E": "P",
+    "F": "Q",
+    "G": "R"
+   },
+   "letter": "x",
+   "phi": 161,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 296.7,
+    "scale": 0.9
+   },
+   "product_form": "product",
+   "square_form": "quotient",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "28": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f19cc632f61e2b58",
+   "instruction": "Two circles touch internally at $M$, where $RM$ is a tangent to both. The straight line $RNPS$ touches the smaller circle at $P$ and cuts the larger circle at $N$ and $S$. $MP$ produced meets the larger circle at $T$, and $MS$ cuts the smaller circle at $Q$. The chords $MN$, $PQ$ and $TS$ are drawn. Let $\\hat{P}_4 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{P}_1 = \\hat{P}_4 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "\\hat{Q}_1 = \\hat{P}_1 = x\\quad(\\text{tan-chord theorem})",
+      "R\\hat{M}T = \\hat{Q}_1 = x\\quad(\\text{tan-chord theorem})",
+      "M\\hat{S}T = R\\hat{M}T = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MT \\cdot MQ = MP \\cdot MS$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Q}_1 = M\\hat{S}T = x\\quad(\\text{proved})",
+      "\\therefore QP \\parallel ST\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{MT}{MP} = \\frac{MS}{MQ}\\quad(\\text{prop theorem; }QP \\parallel ST)",
+      "\\therefore MT \\cdot MQ = MP \\cdot MS"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MTS\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle MTS\\text{ and }\\triangle MNP:",
+      "\\hat{T} = \\hat{N}_2\\quad(\\angle\\text{s in the same segment})",
+      "M\\hat{S}T = \\hat{P}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{M}_3 = \\hat{M}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle MTS\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{TS}{NP} = \\frac{MS}{MP}\\quad(\\triangle MTS\\ |||\\ \\triangle MNP)",
+      "\\therefore TS = \\frac{NP \\cdot MS}{MP}",
+      "\\text{In }\\triangle MPQ\\text{ and }\\triangle STP:",
+      "\\hat{Q}_1 = \\hat{P}_4 = x\\quad(\\text{proved})",
+      "\\hat{M}_3 = \\hat{M}_2 = \\hat{S}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle MPQ\\ |||\\ \\triangle STP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{MP}{TS} = \\frac{MQ}{SP},\\ \\text{so }MP = \\frac{MQ \\cdot TS}{SP}",
+      "\\therefore TS = \\frac{NP \\cdot MS}{MQ \\cdot TS} \\cdot SP",
+      "\\therefore TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f19cc632f61e2b58",
+   "instruction": "Two circles touch internally at $M$, where $RM$ is a tangent to both. The straight line $RNPS$ touches the smaller circle at $P$ and cuts the larger circle at $N$ and $S$. $MP$ produced meets the larger circle at $T$, and $MS$ cuts the smaller circle at $Q$. The chords $MN$, $PQ$ and $TS$ are drawn. Let $\\hat{P}_4 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "M\\hat{S}T = R\\hat{M}T = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MT \\cdot MQ = MP \\cdot MS$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore MT \\cdot MQ = MP \\cdot MS"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MTS\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle MTS\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "C4",
+   "k": 0.45,
+   "labels": {
+    "A": "M",
+    "B": "N",
+    "C": "P",
+    "D": "Q",
+    "E": "R",
+    "F": "S",
+    "G": "T"
+   },
+   "letter": "x",
+   "phi": 124,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 274.9,
+    "scale": 0.882
+   },
+   "product_form": "product",
+   "square_form": "quotient",
+   "variant": "tct-C4"
+  },
+  "verifier_steps": []
+ },
+ "29": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d0185cb96ac942ef",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $E\\hat{A}G = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{D}_1 = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_1 = \\hat{D}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{C}_4 = \\hat{C}_1 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{AG}{AC} = \\frac{AF}{AD}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = A\\hat{F}G = y\\quad(\\text{proved})",
+      "\\therefore DC \\parallel FG\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle AGF\\text{ and }\\triangle ABC:",
+      "\\hat{G} = \\hat{B}_2\\quad(\\angle\\text{s in the same segment})",
+      "A\\hat{F}G = \\hat{C}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{A}_3 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AD \\cdot GF^2 = BC \\cdot FC \\cdot AF$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{GF}{BC} = \\frac{AF}{AC}\\quad(\\triangle AGF\\ |||\\ \\triangle ABC)",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AC}",
+      "\\text{In }\\triangle ACD\\text{ and }\\triangle FGC:",
+      "\\hat{D}_1 = \\hat{C}_4 = y\\quad(\\text{proved})",
+      "\\hat{A}_3 = \\hat{A}_2 = \\hat{F}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle ACD\\ |||\\ \\triangle FGC\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{AC}{GF} = \\frac{AD}{FC},\\ \\text{so }AC = \\frac{AD \\cdot GF}{FC}",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AD \\cdot GF} \\cdot FC",
+      "\\therefore AD \\cdot GF^2 = BC \\cdot FC \\cdot AF"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d0185cb96ac942ef",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $E\\hat{A}G = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{AG}{AC} = \\frac{AF}{AD}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $AD \\cdot GF^2 = BC \\cdot FC \\cdot AF$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore AD \\cdot GF^2 = BC \\cdot FC \\cdot AF"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "EAG",
+   "k": 0.65,
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G"
+   },
+   "letter": "y",
+   "phi": 164,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 350.6,
+    "scale": 0.866
+   },
+   "product_form": "quotient",
+   "square_form": "product",
+   "variant": "tct-EAG"
+  },
+  "verifier_steps": []
+ },
+ "3": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "593a6d4d1f49cfc2",
+   "instruction": "Two circles touch internally at $M$, where $RM$ is a tangent to both. The straight line $RNPS$ touches the smaller circle at $P$ and cuts the larger circle at $N$ and $S$. $MP$ produced meets the larger circle at $T$, and $MS$ cuts the smaller circle at $Q$. The chords $MN$, $PQ$ and $TS$ are drawn. Let $\\hat{Q}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "R\\hat{M}T = \\hat{Q}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_1 = \\hat{Q}_1 = y\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_4 = \\hat{P}_1 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "M\\hat{S}T = R\\hat{M}T = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MT \\cdot MQ = MP \\cdot MS$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Q}_1 = M\\hat{S}T = y\\quad(\\text{proved})",
+      "\\therefore QP \\parallel ST\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{MT}{MP} = \\frac{MS}{MQ}\\quad(\\text{prop theorem; }QP \\parallel ST)",
+      "\\therefore MT \\cdot MQ = MP \\cdot MS"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MTS\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle MTS\\text{ and }\\triangle MNP:",
+      "\\hat{T} = \\hat{N}_2\\quad(\\angle\\text{s in the same segment})",
+      "M\\hat{S}T = \\hat{P}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{M}_3 = \\hat{M}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle MTS\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{TS}{NP} = \\frac{MS}{MP}\\quad(\\triangle MTS\\ |||\\ \\triangle MNP)",
+      "\\therefore TS = \\frac{NP \\cdot MS}{MP}",
+      "\\text{In }\\triangle MPQ\\text{ and }\\triangle STP:",
+      "\\hat{Q}_1 = \\hat{P}_4 = y\\quad(\\text{proved})",
+      "\\hat{M}_3 = \\hat{M}_2 = \\hat{S}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle MPQ\\ |||\\ \\triangle STP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{MP}{TS} = \\frac{MQ}{SP},\\ \\text{so }MP = \\frac{MQ \\cdot TS}{SP}",
+      "\\therefore TS = \\frac{NP \\cdot MS}{MQ \\cdot TS} \\cdot SP",
+      "\\therefore TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "593a6d4d1f49cfc2",
+   "instruction": "Two circles touch internally at $M$, where $RM$ is a tangent to both. The straight line $RNPS$ touches the smaller circle at $P$ and cuts the larger circle at $N$ and $S$. $MP$ produced meets the larger circle at $T$, and $MS$ cuts the smaller circle at $Q$. The chords $MN$, $PQ$ and $TS$ are drawn. Let $\\hat{Q}_1 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "M\\hat{S}T = R\\hat{M}T = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MT \\cdot MQ = MP \\cdot MS$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore MT \\cdot MQ = MP \\cdot MS"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MTS\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle MTS\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore TS^2 = \\frac{NP \\cdot SP \\cdot MS}{MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.5,
+   "labels": {
+    "A": "M",
+    "B": "N",
+    "C": "P",
+    "D": "Q",
+    "E": "R",
+    "F": "S",
+    "G": "T"
+   },
+   "letter": "y",
+   "phi": 124,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 93.4,
+    "scale": 0.885
+   },
+   "product_form": "product",
+   "square_form": "quotient",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "4": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e69c0f28a0319b4b",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{C}_4 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{C}_1 = \\hat{C}_4 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "\\hat{D}_1 = \\hat{C}_1 = y\\quad(\\text{tan-chord theorem})",
+      "E\\hat{A}G = \\hat{D}_1 = y\\quad(\\text{tan-chord theorem})",
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{AG}{AC} = \\frac{AF}{AD}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = A\\hat{F}G = y\\quad(\\text{proved})",
+      "\\therefore DC \\parallel FG\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\therefore \\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle AGF\\text{ and }\\triangle ABC:",
+      "\\hat{G} = \\hat{B}_2\\quad(\\angle\\text{s in the same segment})",
+      "A\\hat{F}G = \\hat{C}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{A}_3 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{GF}{BC} = \\frac{AF}{AC}\\quad(\\triangle AGF\\ |||\\ \\triangle ABC)",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AC}",
+      "\\text{In }\\triangle ACD\\text{ and }\\triangle FGC:",
+      "\\hat{D}_1 = \\hat{C}_4 = y\\quad(\\text{proved})",
+      "\\hat{A}_3 = \\hat{A}_2 = \\hat{F}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle ACD\\ |||\\ \\triangle FGC\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{AC}{GF} = \\frac{AD}{FC},\\ \\text{so }AC = \\frac{AD \\cdot GF}{FC}",
+      "\\therefore GF = \\frac{BC \\cdot AF}{AD \\cdot GF} \\cdot FC",
+      "\\therefore GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e69c0f28a0319b4b",
+   "instruction": "Two circles touch internally at $A$, where $EA$ is a tangent to both. The straight line $EBCF$ touches the smaller circle at $C$ and cuts the larger circle at $B$ and $F$. $AC$ produced meets the larger circle at $G$, and $AF$ cuts the smaller circle at $D$. The chords $AB$, $CD$ and $GF$ are drawn. Let $\\hat{C}_4 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "A\\hat{F}G = E\\hat{A}G = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{AG}{AC} = \\frac{AF}{AD}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{AG}{AC} = \\frac{AF}{AD}\\quad(\\text{prop theorem; }DC \\parallel FG)"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle AGF\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle AGF\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore GF^2 = \\frac{BC \\cdot FC \\cdot AF}{AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "C4",
+   "k": 0.5,
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G"
+   },
+   "letter": "y",
+   "phi": 117,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 23.9,
+    "scale": 0.91
+   },
+   "product_form": "quotient",
+   "square_form": "quotient",
+   "variant": "tct-C4"
+  },
+  "verifier_steps": []
+ },
+ "5": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "efb9ad725d4f9821",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{R}_4 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{R}_1 = \\hat{R}_4 = y\\quad(\\text{vert opp }\\angle\\text{s})",
+      "\\hat{S}_1 = \\hat{R}_1 = y\\quad(\\text{tan-chord theorem})",
+      "T\\hat{P}V = \\hat{S}_1 = y\\quad(\\text{tan-chord theorem})",
+      "P\\hat{U}V = T\\hat{P}V = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PV \\cdot PS = PR \\cdot PU$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = P\\hat{U}V = y\\quad(\\text{proved})",
+      "\\therefore SR \\parallel UV\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)",
+      "\\therefore PV \\cdot PS = PR \\cdot PU"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PVU\\text{ and }\\triangle PQR:",
+      "\\hat{V} = \\hat{Q}_2\\quad(\\angle\\text{s in the same segment})",
+      "P\\hat{U}V = \\hat{R}_1 = y\\quad(\\text{proved})",
+      "\\therefore \\hat{P}_3 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PS \\cdot VU^2 = QR \\cdot UR \\cdot PU$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{VU}{QR} = \\frac{PU}{PR}\\quad(\\triangle PVU\\ |||\\ \\triangle PQR)",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PR}",
+      "\\text{In }\\triangle PRS\\text{ and }\\triangle UVR:",
+      "\\hat{S}_1 = \\hat{R}_4 = y\\quad(\\text{proved})",
+      "\\hat{P}_3 = \\hat{P}_2 = \\hat{U}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle PRS\\ |||\\ \\triangle UVR\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{PR}{VU} = \\frac{PS}{UR},\\ \\text{so }PR = \\frac{PS \\cdot VU}{UR}",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PS \\cdot VU} \\cdot UR",
+      "\\therefore PS \\cdot VU^2 = QR \\cdot UR \\cdot PU"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "efb9ad725d4f9821",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $\\hat{R}_4 = y$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $y$.",
+     "marks": 6,
+     "memo_steps": [
+      "P\\hat{U}V = T\\hat{P}V = y\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PV \\cdot PS = PR \\cdot PU$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore PV \\cdot PS = PR \\cdot PU"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PS \\cdot VU^2 = QR \\cdot UR \\cdot PU$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore PS \\cdot VU^2 = QR \\cdot UR \\cdot PU"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "C4",
+   "k": 0.65,
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V"
+   },
+   "letter": "y",
+   "phi": 156,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 233.6,
+    "scale": 0.985
+   },
+   "product_form": "product",
+   "square_form": "product",
+   "variant": "tct-C4"
+  },
+  "verifier_steps": []
+ },
+ "6": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4de608beaeaf109e",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $P\\hat{K}R = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{N}_1 = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_1 = \\hat{N}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_4 = \\hat{M}_1 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "K\\hat{Q}R = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KR \\cdot KN = KM \\cdot KQ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{N}_1 = K\\hat{Q}R = x\\quad(\\text{proved})",
+      "\\therefore NM \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{KR}{KM} = \\frac{KQ}{KN}\\quad(\\text{prop theorem; }NM \\parallel QR)",
+      "\\therefore KR \\cdot KN = KM \\cdot KQ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle KRQ\\text{ and }\\triangle KLM:",
+      "\\hat{R} = \\hat{L}_2\\quad(\\angle\\text{s in the same segment})",
+      "K\\hat{Q}R = \\hat{M}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{K}_3 = \\hat{K}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{RQ}{LM} = \\frac{KQ}{KM}\\quad(\\triangle KRQ\\ |||\\ \\triangle KLM)",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KM}",
+      "\\text{In }\\triangle KMN\\text{ and }\\triangle QRM:",
+      "\\hat{N}_1 = \\hat{M}_4 = x\\quad(\\text{proved})",
+      "\\hat{K}_3 = \\hat{K}_2 = \\hat{Q}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle KMN\\ |||\\ \\triangle QRM\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{KM}{RQ} = \\frac{KN}{QM},\\ \\text{so }KM = \\frac{KN \\cdot RQ}{QM}",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KN \\cdot RQ} \\cdot QM",
+      "\\therefore KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4de608beaeaf109e",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $P\\hat{K}R = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "K\\hat{Q}R = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KR \\cdot KN = KM \\cdot KQ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore KR \\cdot KN = KM \\cdot KQ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore KN \\cdot RQ^2 = LM \\cdot QM \\cdot KQ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "EAG",
+   "k": 0.65,
+   "labels": {
+    "A": "K",
+    "B": "L",
+    "C": "M",
+    "D": "N",
+    "E": "P",
+    "F": "Q",
+    "G": "R"
+   },
+   "letter": "x",
+   "phi": 157,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 115.0,
+    "scale": 0.853
+   },
+   "product_form": "product",
+   "square_form": "product",
+   "variant": "tct-EAG"
+  },
+  "verifier_steps": []
+ },
+ "7": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "120056f9fd5700a9",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $\\hat{N}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "P\\hat{K}R = \\hat{N}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_1 = \\hat{N}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_4 = \\hat{M}_1 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "K\\hat{Q}R = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KR \\cdot KN = KM \\cdot KQ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{N}_1 = K\\hat{Q}R = x\\quad(\\text{proved})",
+      "\\therefore NM \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{KR}{KM} = \\frac{KQ}{KN}\\quad(\\text{prop theorem; }NM \\parallel QR)",
+      "\\therefore KR \\cdot KN = KM \\cdot KQ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle KRQ\\text{ and }\\triangle KLM:",
+      "\\hat{R} = \\hat{L}_2\\quad(\\angle\\text{s in the same segment})",
+      "K\\hat{Q}R = \\hat{M}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{K}_3 = \\hat{K}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{RQ}{LM} = \\frac{KQ}{KM}\\quad(\\triangle KRQ\\ |||\\ \\triangle KLM)",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KM}",
+      "\\text{In }\\triangle KMN\\text{ and }\\triangle QRM:",
+      "\\hat{N}_1 = \\hat{M}_4 = x\\quad(\\text{proved})",
+      "\\hat{K}_3 = \\hat{K}_2 = \\hat{Q}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle KMN\\ |||\\ \\triangle QRM\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{KM}{RQ} = \\frac{KN}{QM},\\ \\text{so }KM = \\frac{KN \\cdot RQ}{QM}",
+      "\\therefore RQ = \\frac{LM \\cdot KQ}{KN \\cdot RQ} \\cdot QM",
+      "\\therefore RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "120056f9fd5700a9",
+   "instruction": "Two circles touch internally at $K$, where $PK$ is a tangent to both. The straight line $PLMQ$ touches the smaller circle at $M$ and cuts the larger circle at $L$ and $Q$. $KM$ produced meets the larger circle at $R$, and $KQ$ cuts the smaller circle at $N$. The chords $KL$, $MN$ and $RQ$ are drawn. Let $\\hat{N}_1 = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "K\\hat{Q}R = P\\hat{K}R = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $KR \\cdot KN = KM \\cdot KQ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore KR \\cdot KN = KM \\cdot KQ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KRQ\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle KRQ\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore RQ^2 = \\frac{LM \\cdot QM \\cdot KQ}{KN}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "D1",
+   "k": 0.55,
+   "labels": {
+    "A": "K",
+    "B": "L",
+    "C": "M",
+    "D": "N",
+    "E": "P",
+    "F": "Q",
+    "G": "R"
+   },
+   "letter": "x",
+   "phi": 129,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 209.8,
+    "scale": 0.986
+   },
+   "product_form": "product",
+   "square_form": "quotient",
+   "variant": "tct-D1"
+  },
+  "verifier_steps": []
+ },
+ "8": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "fdba021098d8ab80",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $T\\hat{P}V = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{S}_1 = T\\hat{P}V = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{R}_1 = \\hat{S}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{R}_4 = \\hat{R}_1 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "P\\hat{U}V = T\\hat{P}V = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PV \\cdot PS = PR \\cdot PU$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = P\\hat{U}V = x\\quad(\\text{proved})",
+      "\\therefore SR \\parallel UV\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PV}{PR} = \\frac{PU}{PS}\\quad(\\text{prop theorem; }SR \\parallel UV)",
+      "\\therefore PV \\cdot PS = PR \\cdot PU"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PVU\\text{ and }\\triangle PQR:",
+      "\\hat{V} = \\hat{Q}_2\\quad(\\angle\\text{s in the same segment})",
+      "P\\hat{U}V = \\hat{R}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{P}_3 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{VU}{QR} = \\frac{PU}{PR}\\quad(\\triangle PVU\\ |||\\ \\triangle PQR)",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PR}",
+      "\\text{In }\\triangle PRS\\text{ and }\\triangle UVR:",
+      "\\hat{S}_1 = \\hat{R}_4 = x\\quad(\\text{proved})",
+      "\\hat{P}_3 = \\hat{P}_2 = \\hat{U}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle PRS\\ |||\\ \\triangle UVR\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{PR}{VU} = \\frac{PS}{UR},\\ \\text{so }PR = \\frac{PS \\cdot VU}{UR}",
+      "\\therefore VU = \\frac{QR \\cdot PU}{PS \\cdot VU} \\cdot UR",
+      "\\therefore VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "fdba021098d8ab80",
+   "instruction": "Two circles touch internally at $P$, where $TP$ is a tangent to both. The straight line $TQRU$ touches the smaller circle at $R$ and cuts the larger circle at $Q$ and $U$. $PR$ produced meets the larger circle at $V$, and $PU$ cuts the smaller circle at $S$. The chords $PQ$, $RS$ and $VU$ are drawn. Let $T\\hat{P}V = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "P\\hat{U}V = T\\hat{P}V = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PV \\cdot PS = PR \\cdot PU$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore PV \\cdot PS = PR \\cdot PU"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PVU\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PVU\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore VU^2 = \\frac{QR \\cdot UR \\cdot PU}{PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "EAG",
+   "k": 0.5,
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V"
+   },
+   "letter": "x",
+   "phi": 123,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 292.1,
+    "scale": 0.926
+   },
+   "product_form": "product",
+   "square_form": "quotient",
+   "variant": "tct-EAG"
+  },
+  "verifier_steps": []
+ },
+ "9": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ff00486f02fd694c",
+   "instruction": "Two circles touch internally at $H$, where $MH$ is a tangent to both. The straight line $MJKN$ touches the smaller circle at $K$ and cuts the larger circle at $J$ and $N$. $HK$ produced meets the larger circle at $P$, and $HN$ cuts the smaller circle at $L$. The chords $HJ$, $KL$ and $PN$ are drawn. Let $M\\hat{H}P = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{L}_1 = M\\hat{H}P = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{K}_1 = \\hat{L}_1 = x\\quad(\\text{tan-chord theorem})",
+      "\\hat{K}_4 = \\hat{K}_1 = x\\quad(\\text{vert opp }\\angle\\text{s})",
+      "H\\hat{N}P = M\\hat{H}P = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $HP \\cdot HL = HK \\cdot HN$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{L}_1 = H\\hat{N}P = x\\quad(\\text{proved})",
+      "\\therefore LK \\parallel NP\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{HP}{HK} = \\frac{HN}{HL}\\quad(\\text{prop theorem; }LK \\parallel NP)",
+      "\\therefore HP \\cdot HL = HK \\cdot HN"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle HPN\\ |||\\ \\triangle HJK$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle HPN\\text{ and }\\triangle HJK:",
+      "\\hat{P} = \\hat{J}_2\\quad(\\angle\\text{s in the same segment})",
+      "H\\hat{N}P = \\hat{K}_1 = x\\quad(\\text{proved})",
+      "\\therefore \\hat{H}_3 = \\hat{H}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle HPN\\ |||\\ \\triangle HJK\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $HL \\cdot PN^2 = JK \\cdot NK \\cdot HN$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{PN}{JK} = \\frac{HN}{HK}\\quad(\\triangle HPN\\ |||\\ \\triangle HJK)",
+      "\\therefore PN = \\frac{JK \\cdot HN}{HK}",
+      "\\text{In }\\triangle HKL\\text{ and }\\triangle NPK:",
+      "\\hat{L}_1 = \\hat{K}_4 = x\\quad(\\text{proved})",
+      "\\hat{H}_3 = \\hat{H}_2 = \\hat{N}_2\\quad(\\text{proved; }\\angle\\text{s in the same segment})",
+      "\\therefore \\triangle HKL\\ |||\\ \\triangle NPK\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{HK}{PN} = \\frac{HL}{NK},\\ \\text{so }HK = \\frac{HL \\cdot PN}{NK}",
+      "\\therefore PN = \\frac{JK \\cdot HN}{HL \\cdot PN} \\cdot NK",
+      "\\therefore HL \\cdot PN^2 = JK \\cdot NK \\cdot HN"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ff00486f02fd694c",
+   "instruction": "Two circles touch internally at $H$, where $MH$ is a tangent to both. The straight line $MJKN$ touches the smaller circle at $K$ and cuts the larger circle at $J$ and $N$. $HK$ produced meets the larger circle at $P$, and $HN$ cuts the smaller circle at $L$. The chords $HJ$, $KL$ and $PN$ are drawn. Let $M\\hat{H}P = x$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Determine, with reasons, FOUR other angles equal to $x$.",
+     "marks": 6,
+     "memo_steps": [
+      "H\\hat{N}P = M\\hat{H}P = x\\quad(\\text{tan-chord theorem})"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $HP \\cdot HL = HK \\cdot HN$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore HP \\cdot HL = HK \\cdot HN"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle HPN\\ |||\\ \\triangle HJK$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle HPN\\ |||\\ \\triangle HJK\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $HL \\cdot PN^2 = JK \\cdot NK \\cdot HN$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore HL \\cdot PN^2 = JK \\cdot NK \\cdot HN"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "given": "EAG",
+   "k": 0.6,
+   "labels": {
+    "A": "H",
+    "B": "J",
+    "C": "K",
+    "D": "L",
+    "E": "M",
+    "F": "N",
+    "G": "P"
+   },
+   "letter": "x",
+   "phi": 159,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 166.9,
+    "scale": 0.941
+   },
+   "product_form": "product",
+   "square_form": "product",
+   "variant": "tct-EAG"
+  },
+  "verifier_steps": []
+ }
+}

@@ -1,0 +1,4322 @@
+{
+ "0": {
+  "canonicals": [
+   "18/17",
+   "180*atan(18/17)/pi",
+   "36 + 180*atan(18/17)/pi",
+   "325 - 204*cos(pi*(1/5 + atan(18/17)/pi))",
+   "sqrt(325 - 204*cos(pi*(1/5 + atan(18/17)/pi)))",
+   "6*sqrt(5/8 - sqrt(5)/8)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "da91ca1b8bb2a718",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 17$ cm, $BC = 18$ cm, $AD = 6$ cm and angle $DAC = 36^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{18}{17}",
+      "\\text{angle } BAC = 46{,}637\\ldots^\\circ = 46{,}6^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 36^\\circ + 46{,}637\\ldots^\\circ = 82{,}637\\ldots^\\circ = 82{,}6^\\circ",
+      "BD^2 = 17^2 + 6^2 - 2 \\times 17 \\times 6 \\cos 82{,}637\\ldots^\\circ = 298{,}85\\ldots",
+      "BD = 17{,}287\\ldots\\ \\text{cm} = 17{,}3\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 36^\\circ = \\frac{\\text{distance}}{6}",
+      "\\text{distance} = 6 \\sin 36^\\circ = 3{,}5267\\ldots\\ \\text{cm} = 3{,}53\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "da91ca1b8bb2a718",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 17$ cm, $BC = 18$ cm, $AD = 6$ cm and angle $DAC = 36^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 46{,}637\\ldots^\\circ = 46{,}6^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 17{,}287\\ldots\\ \\text{cm} = 17{,}3\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 6 \\sin 36^\\circ = 3{,}5267\\ldots\\ \\text{cm} = 3{,}53\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 17,
+   "ad": 6,
+   "bac": "180*atan(18/17)/pi",
+   "bad": "36 + 180*atan(18/17)/pi",
+   "bc": 18,
+   "bd": "sqrt(325 - 204*cos(pi*(1/5 + atan(18/17)/pi)))",
+   "bd2": "325 - 204*cos(pi*(1/5 + atan(18/17)/pi))",
+   "dac": 36,
+   "distance": "6*sqrt(5/8 - sqrt(5)/8)",
+   "tan_bac": "18/17"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "7/9",
+   "180*atan(7/9)/pi",
+   "27 + 180*atan(7/9)/pi",
+   "250 - 234*cos(pi*(3/20 + atan(7/9)/pi))",
+   "sqrt(250 - 234*cos(pi*(3/20 + atan(7/9)/pi)))",
+   "13*sqrt(2)*(1/4 - sqrt(5)/4)/2 + 13*sqrt(2)*sqrt(sqrt(5)/8 + 5/8)/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9fb85f07c0f52c44",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 9$ cm, $BC = 7$ cm, $AD = 13$ cm and angle $DAC = 27^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{7}{9}",
+      "\\text{angle } BAC = 37{,}875\\ldots^\\circ = 37{,}9^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 27^\\circ + 37{,}875\\ldots^\\circ = 64{,}875\\ldots^\\circ = 64{,}9^\\circ",
+      "BD^2 = 9^2 + 13^2 - 2 \\times 9 \\times 13 \\cos 64{,}875\\ldots^\\circ = 150{,}64\\ldots",
+      "BD = 12{,}274\\ldots\\ \\text{cm} = 12{,}3\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 27^\\circ = \\frac{\\text{distance}}{13}",
+      "\\text{distance} = 13 \\sin 27^\\circ = 5{,}9019\\ldots\\ \\text{cm} = 5{,}90\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9fb85f07c0f52c44",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 9$ cm, $BC = 7$ cm, $AD = 13$ cm and angle $DAC = 27^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 37{,}875\\ldots^\\circ = 37{,}9^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 12{,}274\\ldots\\ \\text{cm} = 12{,}3\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 13 \\sin 27^\\circ = 5{,}9019\\ldots\\ \\text{cm} = 5{,}90\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 9,
+   "ad": 13,
+   "bac": "180*atan(7/9)/pi",
+   "bad": "27 + 180*atan(7/9)/pi",
+   "bc": 7,
+   "bd": "sqrt(250 - 234*cos(pi*(3/20 + atan(7/9)/pi)))",
+   "bd2": "250 - 234*cos(pi*(3/20 + atan(7/9)/pi))",
+   "dac": 27,
+   "distance": "13*sqrt(2)*(1/4 - sqrt(5)/4)/2 + 13*sqrt(2)*sqrt(sqrt(5)/8 + 5/8)/2",
+   "tan_bac": "7/9"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "3",
+   "180*atan(3)/pi",
+   "56 + 180*atan(3)/pi",
+   "436 - 240*cos(pi*(14/45 + atan(3)/pi))",
+   "sqrt(436 - 240*cos(pi*(14/45 + atan(3)/pi)))",
+   "20*sin(14*pi/45)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "18ef135baf3efc66",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 6$ cm, $BC = 18$ cm, $AD = 20$ cm and angle $DAC = 56^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{18}{6}",
+      "\\text{angle } BAC = 71{,}565\\ldots^\\circ = 71{,}6^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 56^\\circ + 71{,}565\\ldots^\\circ = 127{,}565\\ldots^\\circ = 127{,}6^\\circ",
+      "BD^2 = 6^2 + 20^2 - 2 \\times 6 \\times 20 \\cos 127{,}565\\ldots^\\circ = 582{,}32\\ldots",
+      "BD = 24{,}131\\ldots\\ \\text{cm} = 24{,}1\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 56^\\circ = \\frac{\\text{distance}}{20}",
+      "\\text{distance} = 20 \\sin 56^\\circ = 16{,}581\\ldots\\ \\text{cm} = 16{,}6\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "18ef135baf3efc66",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 6$ cm, $BC = 18$ cm, $AD = 20$ cm and angle $DAC = 56^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 71{,}565\\ldots^\\circ = 71{,}6^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 24{,}131\\ldots\\ \\text{cm} = 24{,}1\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 20 \\sin 56^\\circ = 16{,}581\\ldots\\ \\text{cm} = 16{,}6\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 6,
+   "ad": 20,
+   "bac": "180*atan(3)/pi",
+   "bad": "56 + 180*atan(3)/pi",
+   "bc": 18,
+   "bd": "sqrt(436 - 240*cos(pi*(14/45 + atan(3)/pi)))",
+   "bd2": "436 - 240*cos(pi*(14/45 + atan(3)/pi))",
+   "dac": 56,
+   "distance": "20*sin(14*pi/45)",
+   "tan_bac": "3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "1",
+   "45",
+   "97",
+   "722*cos(83*pi/180) + 722",
+   "sqrt(722*cos(83*pi/180) + 722)",
+   "19*sin(13*pi/45)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "daddb5fb2d6915be",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 19$ cm, $BC = 19$ cm, $AD = 19$ cm and angle $DAC = 52^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{19}{19}",
+      "\\text{angle } BAC = 45^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 52^\\circ + 45^\\circ = 97^\\circ",
+      "BD^2 = 19^2 + 19^2 - 2 \\times 19 \\times 19 \\cos 97^\\circ = 809{,}99\\ldots",
+      "BD = 28{,}460\\ldots\\ \\text{cm} = 28{,}5\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 52^\\circ = \\frac{\\text{distance}}{19}",
+      "\\text{distance} = 19 \\sin 52^\\circ = 14{,}972\\ldots\\ \\text{cm} = 15{,}0\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "daddb5fb2d6915be",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 19$ cm, $BC = 19$ cm, $AD = 19$ cm and angle $DAC = 52^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 45^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 28{,}460\\ldots\\ \\text{cm} = 28{,}5\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 19 \\sin 52^\\circ = 14{,}972\\ldots\\ \\text{cm} = 15{,}0\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 19,
+   "ad": 19,
+   "bac": "45",
+   "bad": "97",
+   "bc": 19,
+   "bd": "sqrt(722*cos(83*pi/180) + 722)",
+   "bd2": "722*cos(83*pi/180) + 722",
+   "dac": 52,
+   "distance": "19*sin(13*pi/45)",
+   "tan_bac": "1"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "13/20",
+   "180*atan(13/20)/pi",
+   "29 + 180*atan(13/20)/pi",
+   "656 - 640*cos(pi*(29/180 + atan(13/20)/pi))",
+   "sqrt(656 - 640*cos(pi*(29/180 + atan(13/20)/pi)))",
+   "16*sin(29*pi/180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ddeca86bbe34d206",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 20$ cm, $BC = 13$ cm, $AD = 16$ cm and angle $DAC = 29^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{13}{20}",
+      "\\text{angle } BAC = 33{,}024\\ldots^\\circ = 33{,}0^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 29^\\circ + 33{,}024\\ldots^\\circ = 62{,}024\\ldots^\\circ = 62{,}0^\\circ",
+      "BD^2 = 20^2 + 16^2 - 2 \\times 20 \\times 16 \\cos 62{,}024\\ldots^\\circ = 355{,}77\\ldots",
+      "BD = 18{,}862\\ldots\\ \\text{cm} = 18{,}9\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 29^\\circ = \\frac{\\text{distance}}{16}",
+      "\\text{distance} = 16 \\sin 29^\\circ = 7{,}7570\\ldots\\ \\text{cm} = 7{,}76\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ddeca86bbe34d206",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 20$ cm, $BC = 13$ cm, $AD = 16$ cm and angle $DAC = 29^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 33{,}024\\ldots^\\circ = 33{,}0^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 18{,}862\\ldots\\ \\text{cm} = 18{,}9\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 16 \\sin 29^\\circ = 7{,}7570\\ldots\\ \\text{cm} = 7{,}76\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 20,
+   "ad": 16,
+   "bac": "180*atan(13/20)/pi",
+   "bad": "29 + 180*atan(13/20)/pi",
+   "bc": 13,
+   "bd": "sqrt(656 - 640*cos(pi*(29/180 + atan(13/20)/pi)))",
+   "bd2": "656 - 640*cos(pi*(29/180 + atan(13/20)/pi))",
+   "dac": 29,
+   "distance": "16*sin(29*pi/180)",
+   "tan_bac": "13/20"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "14/13",
+   "180*atan(14/13)/pi",
+   "180*atan(14/13)/pi + 61",
+   "269 - 260*cos(pi*(atan(14/13)/pi + 61/180))",
+   "sqrt(269 - 260*cos(pi*(atan(14/13)/pi + 61/180)))",
+   "10*sin(61*pi/180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ecf6445e2d542785",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 13$ cm, $BC = 14$ cm, $AD = 10$ cm and angle $DAC = 61^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{14}{13}",
+      "\\text{angle } BAC = 47{,}121\\ldots^\\circ = 47{,}1^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 61^\\circ + 47{,}121\\ldots^\\circ = 108{,}121\\ldots^\\circ = 108{,}1^\\circ",
+      "BD^2 = 13^2 + 10^2 - 2 \\times 13 \\times 10 \\cos 108{,}121\\ldots^\\circ = 349{,}87\\ldots",
+      "BD = 18{,}705\\ldots\\ \\text{cm} = 18{,}7\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 61^\\circ = \\frac{\\text{distance}}{10}",
+      "\\text{distance} = 10 \\sin 61^\\circ = 8{,}7462\\ldots\\ \\text{cm} = 8{,}75\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ecf6445e2d542785",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 13$ cm, $BC = 14$ cm, $AD = 10$ cm and angle $DAC = 61^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 47{,}121\\ldots^\\circ = 47{,}1^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 18{,}705\\ldots\\ \\text{cm} = 18{,}7\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 10 \\sin 61^\\circ = 8{,}7462\\ldots\\ \\text{cm} = 8{,}75\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 13,
+   "ad": 10,
+   "bac": "180*atan(14/13)/pi",
+   "bad": "180*atan(14/13)/pi + 61",
+   "bc": 14,
+   "bd": "sqrt(269 - 260*cos(pi*(atan(14/13)/pi + 61/180)))",
+   "bd2": "269 - 260*cos(pi*(atan(14/13)/pi + 61/180))",
+   "dac": 61,
+   "distance": "10*sin(61*pi/180)",
+   "tan_bac": "14/13"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "3/2",
+   "180*atan(3/2)/pi",
+   "180*atan(3/2)/pi + 67",
+   "233 - 208*cos(pi*(atan(3/2)/pi + 67/180))",
+   "sqrt(233 - 208*cos(pi*(atan(3/2)/pi + 67/180)))",
+   "13*sin(67*pi/180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c4d03b2ece61f2b1",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 8$ cm, $BC = 12$ cm, $AD = 13$ cm and angle $DAC = 67^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{12}{8}",
+      "\\text{angle } BAC = 56{,}310\\ldots^\\circ = 56{,}3^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 67^\\circ + 56{,}310\\ldots^\\circ = 123{,}310\\ldots^\\circ = 123{,}3^\\circ",
+      "BD^2 = 8^2 + 13^2 - 2 \\times 8 \\times 13 \\cos 123{,}310\\ldots^\\circ = 347{,}23\\ldots",
+      "BD = 18{,}634\\ldots\\ \\text{cm} = 18{,}6\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 67^\\circ = \\frac{\\text{distance}}{13}",
+      "\\text{distance} = 13 \\sin 67^\\circ = 11{,}967\\ldots\\ \\text{cm} = 12{,}0\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c4d03b2ece61f2b1",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 8$ cm, $BC = 12$ cm, $AD = 13$ cm and angle $DAC = 67^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 56{,}310\\ldots^\\circ = 56{,}3^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 18{,}634\\ldots\\ \\text{cm} = 18{,}6\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 13 \\sin 67^\\circ = 11{,}967\\ldots\\ \\text{cm} = 12{,}0\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 8,
+   "ad": 13,
+   "bac": "180*atan(3/2)/pi",
+   "bad": "180*atan(3/2)/pi + 67",
+   "bc": 12,
+   "bd": "sqrt(233 - 208*cos(pi*(atan(3/2)/pi + 67/180)))",
+   "bd2": "233 - 208*cos(pi*(atan(3/2)/pi + 67/180))",
+   "dac": 67,
+   "distance": "13*sin(67*pi/180)",
+   "tan_bac": "3/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "5/11",
+   "180*atan(5/11)/pi",
+   "180*atan(5/11)/pi + 30",
+   "157 - 132*cos(pi*(atan(5/11)/pi + 1/6))",
+   "sqrt(157 - 132*cos(pi*(atan(5/11)/pi + 1/6)))",
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "92d9c4b5a068f3cc",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 11$ cm, $BC = 5$ cm, $AD = 6$ cm and angle $DAC = 30^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{5}{11}",
+      "\\text{angle } BAC = 24{,}444\\ldots^\\circ = 24{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 30^\\circ + 24{,}444\\ldots^\\circ = 54{,}444\\ldots^\\circ = 54{,}4^\\circ",
+      "BD^2 = 11^2 + 6^2 - 2 \\times 11 \\times 6 \\cos 54{,}444\\ldots^\\circ = 80{,}242\\ldots",
+      "BD = 8{,}9578\\ldots\\ \\text{cm} = 8{,}96\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 30^\\circ = \\frac{\\text{distance}}{6}",
+      "\\text{distance} = 6 \\sin 30^\\circ = 3\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "92d9c4b5a068f3cc",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 11$ cm, $BC = 5$ cm, $AD = 6$ cm and angle $DAC = 30^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 24{,}444\\ldots^\\circ = 24{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 8{,}9578\\ldots\\ \\text{cm} = 8{,}96\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 6 \\sin 30^\\circ = 3\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 11,
+   "ad": 6,
+   "bac": "180*atan(5/11)/pi",
+   "bad": "180*atan(5/11)/pi + 30",
+   "bc": 5,
+   "bd": "sqrt(157 - 132*cos(pi*(atan(5/11)/pi + 1/6)))",
+   "bd2": "157 - 132*cos(pi*(atan(5/11)/pi + 1/6))",
+   "dac": 30,
+   "distance": "3",
+   "tan_bac": "5/11"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "5/4",
+   "180*atan(5/4)/pi",
+   "38 + 180*atan(5/4)/pi",
+   "656 - 640*cos(pi*(19/90 + atan(5/4)/pi))",
+   "sqrt(656 - 640*cos(pi*(19/90 + atan(5/4)/pi)))",
+   "20*sin(19*pi/90)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8d43ba5b43bba1af",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 16$ cm, $BC = 20$ cm, $AD = 20$ cm and angle $DAC = 38^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{20}{16}",
+      "\\text{angle } BAC = 51{,}340\\ldots^\\circ = 51{,}3^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 38^\\circ + 51{,}340\\ldots^\\circ = 89{,}340\\ldots^\\circ = 89{,}3^\\circ",
+      "BD^2 = 16^2 + 20^2 - 2 \\times 16 \\times 20 \\cos 89{,}340\\ldots^\\circ = 648{,}63\\ldots",
+      "BD = 25{,}468\\ldots\\ \\text{cm} = 25{,}5\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 38^\\circ = \\frac{\\text{distance}}{20}",
+      "\\text{distance} = 20 \\sin 38^\\circ = 12{,}313\\ldots\\ \\text{cm} = 12{,}3\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8d43ba5b43bba1af",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 16$ cm, $BC = 20$ cm, $AD = 20$ cm and angle $DAC = 38^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 51{,}340\\ldots^\\circ = 51{,}3^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 25{,}468\\ldots\\ \\text{cm} = 25{,}5\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 20 \\sin 38^\\circ = 12{,}313\\ldots\\ \\text{cm} = 12{,}3\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 16,
+   "ad": 20,
+   "bac": "180*atan(5/4)/pi",
+   "bad": "38 + 180*atan(5/4)/pi",
+   "bc": 20,
+   "bd": "sqrt(656 - 640*cos(pi*(19/90 + atan(5/4)/pi)))",
+   "bd2": "656 - 640*cos(pi*(19/90 + atan(5/4)/pi))",
+   "dac": 38,
+   "distance": "20*sin(19*pi/90)",
+   "tan_bac": "5/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "7/9",
+   "180*atan(7/9)/pi",
+   "180*atan(7/9)/pi + 38",
+   "580 - 576*cos(pi*(atan(7/9)/pi + 19/90))",
+   "sqrt(580 - 576*cos(pi*(atan(7/9)/pi + 19/90)))",
+   "16*sin(19*pi/90)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b8904b5ce4185e03",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 18$ cm, $BC = 14$ cm, $AD = 16$ cm and angle $DAC = 38^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{14}{18}",
+      "\\text{angle } BAC = 37{,}875\\ldots^\\circ = 37{,}9^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 38^\\circ + 37{,}875\\ldots^\\circ = 75{,}875\\ldots^\\circ = 75{,}9^\\circ",
+      "BD^2 = 18^2 + 16^2 - 2 \\times 18 \\times 16 \\cos 75{,}875\\ldots^\\circ = 439{,}43\\ldots",
+      "BD = 20{,}963\\ldots\\ \\text{cm} = 21{,}0\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 38^\\circ = \\frac{\\text{distance}}{16}",
+      "\\text{distance} = 16 \\sin 38^\\circ = 9{,}8506\\ldots\\ \\text{cm} = 9{,}85\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b8904b5ce4185e03",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 18$ cm, $BC = 14$ cm, $AD = 16$ cm and angle $DAC = 38^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 37{,}875\\ldots^\\circ = 37{,}9^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 20{,}963\\ldots\\ \\text{cm} = 21{,}0\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 16 \\sin 38^\\circ = 9{,}8506\\ldots\\ \\text{cm} = 9{,}85\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 18,
+   "ad": 16,
+   "bac": "180*atan(7/9)/pi",
+   "bad": "180*atan(7/9)/pi + 38",
+   "bc": 14,
+   "bd": "sqrt(580 - 576*cos(pi*(atan(7/9)/pi + 19/90)))",
+   "bd2": "580 - 576*cos(pi*(atan(7/9)/pi + 19/90))",
+   "dac": 38,
+   "distance": "16*sin(19*pi/90)",
+   "tan_bac": "7/9"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "4/5",
+   "180*atan(4/5)/pi",
+   "180*atan(4/5)/pi + 41",
+   "461 - 380*cos(pi*(atan(4/5)/pi + 41/180))",
+   "sqrt(461 - 380*cos(pi*(atan(4/5)/pi + 41/180)))",
+   "19*sin(41*pi/180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "892c9bb63c4208d5",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 10$ cm, $BC = 8$ cm, $AD = 19$ cm and angle $DAC = 41^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{8}{10}",
+      "\\text{angle } BAC = 38{,}660\\ldots^\\circ = 38{,}7^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 41^\\circ + 38{,}660\\ldots^\\circ = 79{,}660\\ldots^\\circ = 79{,}7^\\circ",
+      "BD^2 = 10^2 + 19^2 - 2 \\times 10 \\times 19 \\cos 79{,}660\\ldots^\\circ = 392{,}79\\ldots",
+      "BD = 19{,}819\\ldots\\ \\text{cm} = 19{,}8\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 41^\\circ = \\frac{\\text{distance}}{19}",
+      "\\text{distance} = 19 \\sin 41^\\circ = 12{,}465\\ldots\\ \\text{cm} = 12{,}5\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "892c9bb63c4208d5",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 10$ cm, $BC = 8$ cm, $AD = 19$ cm and angle $DAC = 41^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 38{,}660\\ldots^\\circ = 38{,}7^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 19{,}819\\ldots\\ \\text{cm} = 19{,}8\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 19 \\sin 41^\\circ = 12{,}465\\ldots\\ \\text{cm} = 12{,}5\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 10,
+   "ad": 19,
+   "bac": "180*atan(4/5)/pi",
+   "bad": "180*atan(4/5)/pi + 41",
+   "bc": 8,
+   "bd": "sqrt(461 - 380*cos(pi*(atan(4/5)/pi + 41/180)))",
+   "bd2": "461 - 380*cos(pi*(atan(4/5)/pi + 41/180))",
+   "dac": 41,
+   "distance": "19*sin(41*pi/180)",
+   "tan_bac": "4/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "4/3",
+   "180*atan(4/3)/pi",
+   "45 + 180*atan(4/3)/pi",
+   "157 - 132*cos(pi*(1/4 + atan(4/3)/pi))",
+   "sqrt(157 - 132*cos(pi*(1/4 + atan(4/3)/pi)))",
+   "11*sqrt(2)/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "70f60543a4309fc1",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 6$ cm, $BC = 8$ cm, $AD = 11$ cm and angle $DAC = 45^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{8}{6}",
+      "\\text{angle } BAC = 53{,}130\\ldots^\\circ = 53{,}1^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 45^\\circ + 53{,}130\\ldots^\\circ = 98{,}130\\ldots^\\circ = 98{,}1^\\circ",
+      "BD^2 = 6^2 + 11^2 - 2 \\times 6 \\times 11 \\cos 98{,}130\\ldots^\\circ = 175{,}67\\ldots",
+      "BD = 13{,}254\\ldots\\ \\text{cm} = 13{,}3\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 45^\\circ = \\frac{\\text{distance}}{11}",
+      "\\text{distance} = 11 \\sin 45^\\circ = 7{,}7782\\ldots\\ \\text{cm} = 7{,}78\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "70f60543a4309fc1",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 6$ cm, $BC = 8$ cm, $AD = 11$ cm and angle $DAC = 45^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 53{,}130\\ldots^\\circ = 53{,}1^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 13{,}254\\ldots\\ \\text{cm} = 13{,}3\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 11 \\sin 45^\\circ = 7{,}7782\\ldots\\ \\text{cm} = 7{,}78\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 6,
+   "ad": 11,
+   "bac": "180*atan(4/3)/pi",
+   "bad": "45 + 180*atan(4/3)/pi",
+   "bc": 8,
+   "bd": "sqrt(157 - 132*cos(pi*(1/4 + atan(4/3)/pi)))",
+   "bd2": "157 - 132*cos(pi*(1/4 + atan(4/3)/pi))",
+   "dac": 45,
+   "distance": "11*sqrt(2)/2",
+   "tan_bac": "4/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "7/6",
+   "180*atan(7/6)/pi",
+   "43 + 180*atan(7/6)/pi",
+   "85 - 84*cos(pi*(43/180 + atan(7/6)/pi))",
+   "sqrt(85 - 84*cos(pi*(43/180 + atan(7/6)/pi)))",
+   "7*sin(43*pi/180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b82d7c8ff95a45ab",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 6$ cm, $BC = 7$ cm, $AD = 7$ cm and angle $DAC = 43^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{7}{6}",
+      "\\text{angle } BAC = 49{,}399\\ldots^\\circ = 49{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 43^\\circ + 49{,}399\\ldots^\\circ = 92{,}399\\ldots^\\circ = 92{,}4^\\circ",
+      "BD^2 = 6^2 + 7^2 - 2 \\times 6 \\times 7 \\cos 92{,}399\\ldots^\\circ = 88{,}516\\ldots",
+      "BD = 9{,}4083\\ldots\\ \\text{cm} = 9{,}41\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 43^\\circ = \\frac{\\text{distance}}{7}",
+      "\\text{distance} = 7 \\sin 43^\\circ = 4{,}7740\\ldots\\ \\text{cm} = 4{,}77\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b82d7c8ff95a45ab",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 6$ cm, $BC = 7$ cm, $AD = 7$ cm and angle $DAC = 43^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 49{,}399\\ldots^\\circ = 49{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 9{,}4083\\ldots\\ \\text{cm} = 9{,}41\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 7 \\sin 43^\\circ = 4{,}7740\\ldots\\ \\text{cm} = 4{,}77\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 6,
+   "ad": 7,
+   "bac": "180*atan(7/6)/pi",
+   "bad": "43 + 180*atan(7/6)/pi",
+   "bc": 7,
+   "bd": "sqrt(85 - 84*cos(pi*(43/180 + atan(7/6)/pi)))",
+   "bd2": "85 - 84*cos(pi*(43/180 + atan(7/6)/pi))",
+   "dac": 43,
+   "distance": "7*sin(43*pi/180)",
+   "tan_bac": "7/6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "13/9",
+   "180*atan(13/9)/pi",
+   "180*atan(13/9)/pi + 75",
+   "145 - 144*cos(pi*(atan(13/9)/pi + 5/12))",
+   "sqrt(145 - 144*cos(pi*(atan(13/9)/pi + 5/12)))",
+   "2*sqrt(2) + 2*sqrt(6)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "39f9328fd687651a",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 9$ cm, $BC = 13$ cm, $AD = 8$ cm and angle $DAC = 75^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{13}{9}",
+      "\\text{angle } BAC = 55{,}305\\ldots^\\circ = 55{,}3^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 75^\\circ + 55{,}305\\ldots^\\circ = 130{,}305\\ldots^\\circ = 130{,}3^\\circ",
+      "BD^2 = 9^2 + 8^2 - 2 \\times 9 \\times 8 \\cos 130{,}305\\ldots^\\circ = 238{,}15\\ldots",
+      "BD = 15{,}432\\ldots\\ \\text{cm} = 15{,}4\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 75^\\circ = \\frac{\\text{distance}}{8}",
+      "\\text{distance} = 8 \\sin 75^\\circ = 7{,}7274\\ldots\\ \\text{cm} = 7{,}73\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "39f9328fd687651a",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 9$ cm, $BC = 13$ cm, $AD = 8$ cm and angle $DAC = 75^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 55{,}305\\ldots^\\circ = 55{,}3^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 15{,}432\\ldots\\ \\text{cm} = 15{,}4\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 8 \\sin 75^\\circ = 7{,}7274\\ldots\\ \\text{cm} = 7{,}73\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 9,
+   "ad": 8,
+   "bac": "180*atan(13/9)/pi",
+   "bad": "180*atan(13/9)/pi + 75",
+   "bc": 13,
+   "bd": "sqrt(145 - 144*cos(pi*(atan(13/9)/pi + 5/12)))",
+   "bd2": "145 - 144*cos(pi*(atan(13/9)/pi + 5/12))",
+   "dac": 75,
+   "distance": "2*sqrt(2) + 2*sqrt(6)",
+   "tan_bac": "13/9"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "9/5",
+   "180*atan(9/5)/pi",
+   "60 + 180*atan(9/5)/pi",
+   "424 - 360*cos(pi*(1/3 + atan(9/5)/pi))",
+   "sqrt(424 - 360*cos(pi*(1/3 + atan(9/5)/pi)))",
+   "9*sqrt(3)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2a14cafdc9a899f3",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 10$ cm, $BC = 18$ cm, $AD = 18$ cm and angle $DAC = 60^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{18}{10}",
+      "\\text{angle } BAC = 60{,}945\\ldots^\\circ = 60{,}9^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 60^\\circ + 60{,}945\\ldots^\\circ = 120{,}945\\ldots^\\circ = 120{,}9^\\circ",
+      "BD^2 = 10^2 + 18^2 - 2 \\times 10 \\times 18 \\cos 120{,}945\\ldots^\\circ = 609{,}12\\ldots",
+      "BD = 24{,}680\\ldots\\ \\text{cm} = 24{,}7\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 60^\\circ = \\frac{\\text{distance}}{18}",
+      "\\text{distance} = 18 \\sin 60^\\circ = 15{,}588\\ldots\\ \\text{cm} = 15{,}6\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2a14cafdc9a899f3",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 10$ cm, $BC = 18$ cm, $AD = 18$ cm and angle $DAC = 60^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 60{,}945\\ldots^\\circ = 60{,}9^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 24{,}680\\ldots\\ \\text{cm} = 24{,}7\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 18 \\sin 60^\\circ = 15{,}588\\ldots\\ \\text{cm} = 15{,}6\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 10,
+   "ad": 18,
+   "bac": "180*atan(9/5)/pi",
+   "bad": "60 + 180*atan(9/5)/pi",
+   "bc": 18,
+   "bd": "sqrt(424 - 360*cos(pi*(1/3 + atan(9/5)/pi)))",
+   "bd2": "424 - 360*cos(pi*(1/3 + atan(9/5)/pi))",
+   "dac": 60,
+   "distance": "9*sqrt(3)",
+   "tan_bac": "9/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "4/3",
+   "180*atan(4/3)/pi",
+   "180*atan(4/3)/pi + 59",
+   "106 - 90*cos(pi*(atan(4/3)/pi + 59/180))",
+   "sqrt(106 - 90*cos(pi*(atan(4/3)/pi + 59/180)))",
+   "5*sin(59*pi/180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "490ba323d16e230b",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 9$ cm, $BC = 12$ cm, $AD = 5$ cm and angle $DAC = 59^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{12}{9}",
+      "\\text{angle } BAC = 53{,}130\\ldots^\\circ = 53{,}1^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 59^\\circ + 53{,}130\\ldots^\\circ = 112{,}130\\ldots^\\circ = 112{,}1^\\circ",
+      "BD^2 = 9^2 + 5^2 - 2 \\times 9 \\times 5 \\cos 112{,}130\\ldots^\\circ = 139{,}90\\ldots",
+      "BD = 11{,}828\\ldots\\ \\text{cm} = 11{,}8\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 59^\\circ = \\frac{\\text{distance}}{5}",
+      "\\text{distance} = 5 \\sin 59^\\circ = 4{,}2858\\ldots\\ \\text{cm} = 4{,}29\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "490ba323d16e230b",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 9$ cm, $BC = 12$ cm, $AD = 5$ cm and angle $DAC = 59^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 53{,}130\\ldots^\\circ = 53{,}1^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 11{,}828\\ldots\\ \\text{cm} = 11{,}8\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 5 \\sin 59^\\circ = 4{,}2858\\ldots\\ \\text{cm} = 4{,}29\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 9,
+   "ad": 5,
+   "bac": "180*atan(4/3)/pi",
+   "bad": "180*atan(4/3)/pi + 59",
+   "bc": 12,
+   "bd": "sqrt(106 - 90*cos(pi*(atan(4/3)/pi + 59/180)))",
+   "bd2": "106 - 90*cos(pi*(atan(4/3)/pi + 59/180))",
+   "dac": 59,
+   "distance": "5*sin(59*pi/180)",
+   "tan_bac": "4/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "1/2",
+   "180*atan(1/2)/pi",
+   "180*atan(1/2)/pi + 57",
+   "221 - 140*cos(pi*(atan(1/2)/pi + 19/60))",
+   "sqrt(221 - 140*cos(pi*(atan(1/2)/pi + 19/60)))",
+   "5*(-sqrt(2)*(1/4 + sqrt(5)/4)/2 + sqrt(2)*sqrt(5/8 - sqrt(5)/8)/2)*(-sqrt(5/8 - sqrt(5)/8)/2 + sqrt(3)*(1/4 + sqrt(5)/4)/2) + 5*(sqrt(2)*sqrt(5/8 - sqrt(5)/8)/2 + sqrt(2)*(1/4 + sqrt(5)/4)/2)*(1/8 + sqrt(5)/8 + sqrt(3)*sqrt(5/8 - sqrt(5)/8)/2)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6f89dbb040419463",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 14$ cm, $BC = 7$ cm, $AD = 5$ cm and angle $DAC = 57^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{7}{14}",
+      "\\text{angle } BAC = 26{,}565\\ldots^\\circ = 26{,}6^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 57^\\circ + 26{,}565\\ldots^\\circ = 83{,}565\\ldots^\\circ = 83{,}6^\\circ",
+      "BD^2 = 14^2 + 5^2 - 2 \\times 14 \\times 5 \\cos 83{,}565\\ldots^\\circ = 205{,}31\\ldots",
+      "BD = 14{,}329\\ldots\\ \\text{cm} = 14{,}3\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 57^\\circ = \\frac{\\text{distance}}{5}",
+      "\\text{distance} = 5 \\sin 57^\\circ = 4{,}1934\\ldots\\ \\text{cm} = 4{,}19\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6f89dbb040419463",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 14$ cm, $BC = 7$ cm, $AD = 5$ cm and angle $DAC = 57^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 26{,}565\\ldots^\\circ = 26{,}6^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 14{,}329\\ldots\\ \\text{cm} = 14{,}3\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 5 \\sin 57^\\circ = 4{,}1934\\ldots\\ \\text{cm} = 4{,}19\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 14,
+   "ad": 5,
+   "bac": "180*atan(1/2)/pi",
+   "bad": "180*atan(1/2)/pi + 57",
+   "bc": 7,
+   "bd": "sqrt(221 - 140*cos(pi*(atan(1/2)/pi + 19/60)))",
+   "bd2": "221 - 140*cos(pi*(atan(1/2)/pi + 19/60))",
+   "dac": 57,
+   "distance": "5*(-sqrt(2)*(1/4 + sqrt(5)/4)/2 + sqrt(2)*sqrt(5/8 - sqrt(5)/8)/2)*(-sqrt(5/8 - sqrt(5)/8)/2 + sqrt(3)*(1/4 + sqrt(5)/4)/2) + 5*(sqrt(2)*sqrt(5/8 - sqrt(5)/8)/2 + sqrt(2)*(1/4 + sqrt(5)/4)/2)*(1/8 + sqrt(5)/8 + sqrt(3)*sqrt(5/8 - sqrt(5)/8)/2)",
+   "tan_bac": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "10/17",
+   "180*atan(10/17)/pi",
+   "30 + 180*atan(10/17)/pi",
+   "410 - 374*cos(pi*(1/6 + atan(10/17)/pi))",
+   "sqrt(410 - 374*cos(pi*(1/6 + atan(10/17)/pi)))",
+   "11/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "85e1349d9da6b48b",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 17$ cm, $BC = 10$ cm, $AD = 11$ cm and angle $DAC = 30^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{10}{17}",
+      "\\text{angle } BAC = 30{,}466\\ldots^\\circ = 30{,}5^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 30^\\circ + 30{,}466\\ldots^\\circ = 60{,}466\\ldots^\\circ = 60{,}5^\\circ",
+      "BD^2 = 17^2 + 11^2 - 2 \\times 17 \\times 11 \\cos 60{,}466\\ldots^\\circ = 225{,}64\\ldots",
+      "BD = 15{,}021\\ldots\\ \\text{cm} = 15{,}0\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 30^\\circ = \\frac{\\text{distance}}{11}",
+      "\\text{distance} = 11 \\sin 30^\\circ = 5{,}5\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "85e1349d9da6b48b",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 17$ cm, $BC = 10$ cm, $AD = 11$ cm and angle $DAC = 30^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 30{,}466\\ldots^\\circ = 30{,}5^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 15{,}021\\ldots\\ \\text{cm} = 15{,}0\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 11 \\sin 30^\\circ = 5{,}5\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 17,
+   "ad": 11,
+   "bac": "180*atan(10/17)/pi",
+   "bad": "30 + 180*atan(10/17)/pi",
+   "bc": 10,
+   "bd": "sqrt(410 - 374*cos(pi*(1/6 + atan(10/17)/pi)))",
+   "bd2": "410 - 374*cos(pi*(1/6 + atan(10/17)/pi))",
+   "dac": 30,
+   "distance": "11/2",
+   "tan_bac": "10/17"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "5/17",
+   "180*atan(5/17)/pi",
+   "180*atan(5/17)/pi + 79",
+   "410 - 374*cos(pi*(atan(5/17)/pi + 79/180))",
+   "sqrt(410 - 374*cos(pi*(atan(5/17)/pi + 79/180)))",
+   "11*sin(79*pi/180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0b2b3f6e2f379539",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 17$ cm, $BC = 5$ cm, $AD = 11$ cm and angle $DAC = 79^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{5}{17}",
+      "\\text{angle } BAC = 16{,}390\\ldots^\\circ = 16{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 79^\\circ + 16{,}390\\ldots^\\circ = 95{,}390\\ldots^\\circ = 95{,}4^\\circ",
+      "BD^2 = 17^2 + 11^2 - 2 \\times 17 \\times 11 \\cos 95{,}390\\ldots^\\circ = 445{,}13\\ldots",
+      "BD = 21{,}098\\ldots\\ \\text{cm} = 21{,}1\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 79^\\circ = \\frac{\\text{distance}}{11}",
+      "\\text{distance} = 11 \\sin 79^\\circ = 10{,}798\\ldots\\ \\text{cm} = 10{,}8\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0b2b3f6e2f379539",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 17$ cm, $BC = 5$ cm, $AD = 11$ cm and angle $DAC = 79^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 16{,}390\\ldots^\\circ = 16{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 21{,}098\\ldots\\ \\text{cm} = 21{,}1\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 11 \\sin 79^\\circ = 10{,}798\\ldots\\ \\text{cm} = 10{,}8\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 17,
+   "ad": 11,
+   "bac": "180*atan(5/17)/pi",
+   "bad": "180*atan(5/17)/pi + 79",
+   "bc": 5,
+   "bd": "sqrt(410 - 374*cos(pi*(atan(5/17)/pi + 79/180)))",
+   "bd2": "410 - 374*cos(pi*(atan(5/17)/pi + 79/180))",
+   "dac": 79,
+   "distance": "11*sin(79*pi/180)",
+   "tan_bac": "5/17"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "1",
+   "45",
+   "103",
+   "396*cos(77*pi/180) + 445",
+   "sqrt(396*cos(77*pi/180) + 445)",
+   "18*sin(29*pi/90)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9822f56f7e66b7c4",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 11$ cm, $BC = 11$ cm, $AD = 18$ cm and angle $DAC = 58^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{11}{11}",
+      "\\text{angle } BAC = 45^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 58^\\circ + 45^\\circ = 103^\\circ",
+      "BD^2 = 11^2 + 18^2 - 2 \\times 11 \\times 18 \\cos 103^\\circ = 534{,}08\\ldots",
+      "BD = 23{,}110\\ldots\\ \\text{cm} = 23{,}1\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 58^\\circ = \\frac{\\text{distance}}{18}",
+      "\\text{distance} = 18 \\sin 58^\\circ = 15{,}265\\ldots\\ \\text{cm} = 15{,}3\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9822f56f7e66b7c4",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 11$ cm, $BC = 11$ cm, $AD = 18$ cm and angle $DAC = 58^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 45^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 23{,}110\\ldots\\ \\text{cm} = 23{,}1\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 18 \\sin 58^\\circ = 15{,}265\\ldots\\ \\text{cm} = 15{,}3\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 11,
+   "ad": 18,
+   "bac": "45",
+   "bad": "103",
+   "bc": 11,
+   "bd": "sqrt(396*cos(77*pi/180) + 445)",
+   "bd2": "396*cos(77*pi/180) + 445",
+   "dac": 58,
+   "distance": "18*sin(29*pi/90)",
+   "tan_bac": "1"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "13/20",
+   "180*atan(13/20)/pi",
+   "32 + 180*atan(13/20)/pi",
+   "596 - 560*cos(pi*(8/45 + atan(13/20)/pi))",
+   "sqrt(596 - 560*cos(pi*(8/45 + atan(13/20)/pi)))",
+   "14*sin(8*pi/45)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8144f39a7c98e75c",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 20$ cm, $BC = 13$ cm, $AD = 14$ cm and angle $DAC = 32^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{13}{20}",
+      "\\text{angle } BAC = 33{,}024\\ldots^\\circ = 33{,}0^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 32^\\circ + 33{,}024\\ldots^\\circ = 65{,}024\\ldots^\\circ = 65{,}0^\\circ",
+      "BD^2 = 20^2 + 14^2 - 2 \\times 20 \\times 14 \\cos 65{,}024\\ldots^\\circ = 359{,}55\\ldots",
+      "BD = 18{,}962\\ldots\\ \\text{cm} = 19{,}0\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 32^\\circ = \\frac{\\text{distance}}{14}",
+      "\\text{distance} = 14 \\sin 32^\\circ = 7{,}4189\\ldots\\ \\text{cm} = 7{,}42\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8144f39a7c98e75c",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 20$ cm, $BC = 13$ cm, $AD = 14$ cm and angle $DAC = 32^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 33{,}024\\ldots^\\circ = 33{,}0^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 18{,}962\\ldots\\ \\text{cm} = 19{,}0\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 14 \\sin 32^\\circ = 7{,}4189\\ldots\\ \\text{cm} = 7{,}42\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 20,
+   "ad": 14,
+   "bac": "180*atan(13/20)/pi",
+   "bad": "32 + 180*atan(13/20)/pi",
+   "bc": 13,
+   "bd": "sqrt(596 - 560*cos(pi*(8/45 + atan(13/20)/pi)))",
+   "bd2": "596 - 560*cos(pi*(8/45 + atan(13/20)/pi))",
+   "dac": 32,
+   "distance": "14*sin(8*pi/45)",
+   "tan_bac": "13/20"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "9/8",
+   "180*atan(9/8)/pi",
+   "34 + 180*atan(9/8)/pi",
+   "164 - 160*cos(pi*(17/90 + atan(9/8)/pi))",
+   "sqrt(164 - 160*cos(pi*(17/90 + atan(9/8)/pi)))",
+   "10*sin(17*pi/90)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e4074081df4739c6",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 8$ cm, $BC = 9$ cm, $AD = 10$ cm and angle $DAC = 34^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{9}{8}",
+      "\\text{angle } BAC = 48{,}366\\ldots^\\circ = 48{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 34^\\circ + 48{,}366\\ldots^\\circ = 82{,}366\\ldots^\\circ = 82{,}4^\\circ",
+      "BD^2 = 8^2 + 10^2 - 2 \\times 8 \\times 10 \\cos 82{,}366\\ldots^\\circ = 142{,}75\\ldots",
+      "BD = 11{,}948\\ldots\\ \\text{cm} = 11{,}9\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 34^\\circ = \\frac{\\text{distance}}{10}",
+      "\\text{distance} = 10 \\sin 34^\\circ = 5{,}5919\\ldots\\ \\text{cm} = 5{,}59\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e4074081df4739c6",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 8$ cm, $BC = 9$ cm, $AD = 10$ cm and angle $DAC = 34^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 48{,}366\\ldots^\\circ = 48{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 11{,}948\\ldots\\ \\text{cm} = 11{,}9\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 10 \\sin 34^\\circ = 5{,}5919\\ldots\\ \\text{cm} = 5{,}59\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 8,
+   "ad": 10,
+   "bac": "180*atan(9/8)/pi",
+   "bad": "34 + 180*atan(9/8)/pi",
+   "bc": 9,
+   "bd": "sqrt(164 - 160*cos(pi*(17/90 + atan(9/8)/pi)))",
+   "bd2": "164 - 160*cos(pi*(17/90 + atan(9/8)/pi))",
+   "dac": 34,
+   "distance": "10*sin(17*pi/90)",
+   "tan_bac": "9/8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "16/7",
+   "180*atan(16/7)/pi",
+   "25 + 180*atan(16/7)/pi",
+   "245 - 196*cos(pi*(5/36 + atan(16/7)/pi))",
+   "sqrt(245 - 196*cos(pi*(5/36 + atan(16/7)/pi)))",
+   "14*sin(5*pi/36)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "542d90bfb909543f",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 7$ cm, $BC = 16$ cm, $AD = 14$ cm and angle $DAC = 25^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{16}{7}",
+      "\\text{angle } BAC = 66{,}371\\ldots^\\circ = 66{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 25^\\circ + 66{,}371\\ldots^\\circ = 91{,}371\\ldots^\\circ = 91{,}4^\\circ",
+      "BD^2 = 7^2 + 14^2 - 2 \\times 7 \\times 14 \\cos 91{,}371\\ldots^\\circ = 249{,}69\\ldots",
+      "BD = 15{,}802\\ldots\\ \\text{cm} = 15{,}8\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 25^\\circ = \\frac{\\text{distance}}{14}",
+      "\\text{distance} = 14 \\sin 25^\\circ = 5{,}9167\\ldots\\ \\text{cm} = 5{,}92\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "542d90bfb909543f",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 7$ cm, $BC = 16$ cm, $AD = 14$ cm and angle $DAC = 25^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 66{,}371\\ldots^\\circ = 66{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 15{,}802\\ldots\\ \\text{cm} = 15{,}8\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 14 \\sin 25^\\circ = 5{,}9167\\ldots\\ \\text{cm} = 5{,}92\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 7,
+   "ad": 14,
+   "bac": "180*atan(16/7)/pi",
+   "bad": "25 + 180*atan(16/7)/pi",
+   "bc": 16,
+   "bd": "sqrt(245 - 196*cos(pi*(5/36 + atan(16/7)/pi)))",
+   "bd2": "245 - 196*cos(pi*(5/36 + atan(16/7)/pi))",
+   "dac": 25,
+   "distance": "14*sin(5*pi/36)",
+   "tan_bac": "16/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "3/4",
+   "180*atan(3/4)/pi",
+   "180*atan(3/4)/pi + 78",
+   "400 - 384*cos(pi*(atan(3/4)/pi + 13/30))",
+   "sqrt(400 - 384*cos(pi*(atan(3/4)/pi + 13/30)))",
+   "-2 + 2*sqrt(5) + 8*sqrt(3)*sqrt(sqrt(5)/8 + 5/8)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a50ff0834bfbfdac",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 12$ cm, $BC = 9$ cm, $AD = 16$ cm and angle $DAC = 78^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{9}{12}",
+      "\\text{angle } BAC = 36{,}870\\ldots^\\circ = 36{,}9^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 78^\\circ + 36{,}870\\ldots^\\circ = 114{,}870\\ldots^\\circ = 114{,}9^\\circ",
+      "BD^2 = 12^2 + 16^2 - 2 \\times 12 \\times 16 \\cos 114{,}870\\ldots^\\circ = 561{,}49\\ldots",
+      "BD = 23{,}696\\ldots\\ \\text{cm} = 23{,}7\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 78^\\circ = \\frac{\\text{distance}}{16}",
+      "\\text{distance} = 16 \\sin 78^\\circ = 15{,}650\\ldots\\ \\text{cm} = 15{,}7\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a50ff0834bfbfdac",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 12$ cm, $BC = 9$ cm, $AD = 16$ cm and angle $DAC = 78^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 36{,}870\\ldots^\\circ = 36{,}9^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 23{,}696\\ldots\\ \\text{cm} = 23{,}7\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 16 \\sin 78^\\circ = 15{,}650\\ldots\\ \\text{cm} = 15{,}7\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 12,
+   "ad": 16,
+   "bac": "180*atan(3/4)/pi",
+   "bad": "180*atan(3/4)/pi + 78",
+   "bc": 9,
+   "bd": "sqrt(400 - 384*cos(pi*(atan(3/4)/pi + 13/30)))",
+   "bd2": "400 - 384*cos(pi*(atan(3/4)/pi + 13/30))",
+   "dac": 78,
+   "distance": "-2 + 2*sqrt(5) + 8*sqrt(3)*sqrt(sqrt(5)/8 + 5/8)",
+   "tan_bac": "3/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "7/6",
+   "180*atan(7/6)/pi",
+   "180*atan(7/6)/pi + 66",
+   "208 - 192*cos(pi*(atan(7/6)/pi + 11/30))",
+   "sqrt(208 - 192*cos(pi*(atan(7/6)/pi + 11/30)))",
+   "1 + sqrt(5) + 4*sqrt(3)*sqrt(5/8 - sqrt(5)/8)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3ed67398dedffa48",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 12$ cm, $BC = 14$ cm, $AD = 8$ cm and angle $DAC = 66^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{14}{12}",
+      "\\text{angle } BAC = 49{,}399\\ldots^\\circ = 49{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 66^\\circ + 49{,}399\\ldots^\\circ = 115{,}399\\ldots^\\circ = 115{,}4^\\circ",
+      "BD^2 = 12^2 + 8^2 - 2 \\times 12 \\times 8 \\cos 115{,}399\\ldots^\\circ = 290{,}35\\ldots",
+      "BD = 17{,}040\\ldots\\ \\text{cm} = 17{,}0\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 66^\\circ = \\frac{\\text{distance}}{8}",
+      "\\text{distance} = 8 \\sin 66^\\circ = 7{,}3084\\ldots\\ \\text{cm} = 7{,}31\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3ed67398dedffa48",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 12$ cm, $BC = 14$ cm, $AD = 8$ cm and angle $DAC = 66^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 49{,}399\\ldots^\\circ = 49{,}4^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 17{,}040\\ldots\\ \\text{cm} = 17{,}0\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 8 \\sin 66^\\circ = 7{,}3084\\ldots\\ \\text{cm} = 7{,}31\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 12,
+   "ad": 8,
+   "bac": "180*atan(7/6)/pi",
+   "bad": "180*atan(7/6)/pi + 66",
+   "bc": 14,
+   "bd": "sqrt(208 - 192*cos(pi*(atan(7/6)/pi + 11/30)))",
+   "bd2": "208 - 192*cos(pi*(atan(7/6)/pi + 11/30))",
+   "dac": 66,
+   "distance": "1 + sqrt(5) + 4*sqrt(3)*sqrt(5/8 - sqrt(5)/8)",
+   "tan_bac": "7/6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "16/13",
+   "180*atan(16/13)/pi",
+   "180*atan(16/13)/pi + 73",
+   "194 - 130*cos(pi*(atan(16/13)/pi + 73/180))",
+   "sqrt(194 - 130*cos(pi*(atan(16/13)/pi + 73/180)))",
+   "5*sin(73*pi/180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e3391d36d4ae3525",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 13$ cm, $BC = 16$ cm, $AD = 5$ cm and angle $DAC = 73^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{16}{13}",
+      "\\text{angle } BAC = 50{,}906\\ldots^\\circ = 50{,}9^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 73^\\circ + 50{,}906\\ldots^\\circ = 123{,}906\\ldots^\\circ = 123{,}9^\\circ",
+      "BD^2 = 13^2 + 5^2 - 2 \\times 13 \\times 5 \\cos 123{,}906\\ldots^\\circ = 266{,}52\\ldots",
+      "BD = 16{,}325\\ldots\\ \\text{cm} = 16{,}3\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 73^\\circ = \\frac{\\text{distance}}{5}",
+      "\\text{distance} = 5 \\sin 73^\\circ = 4{,}7815\\ldots\\ \\text{cm} = 4{,}78\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e3391d36d4ae3525",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 13$ cm, $BC = 16$ cm, $AD = 5$ cm and angle $DAC = 73^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 50{,}906\\ldots^\\circ = 50{,}9^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 16{,}325\\ldots\\ \\text{cm} = 16{,}3\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 5 \\sin 73^\\circ = 4{,}7815\\ldots\\ \\text{cm} = 4{,}78\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 13,
+   "ad": 5,
+   "bac": "180*atan(16/13)/pi",
+   "bad": "180*atan(16/13)/pi + 73",
+   "bc": 16,
+   "bd": "sqrt(194 - 130*cos(pi*(atan(16/13)/pi + 73/180)))",
+   "bd2": "194 - 130*cos(pi*(atan(16/13)/pi + 73/180))",
+   "dac": 73,
+   "distance": "5*sin(73*pi/180)",
+   "tan_bac": "16/13"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "20/7",
+   "180*atan(20/7)/pi",
+   "22 + 180*atan(20/7)/pi",
+   "218 - 182*cos(pi*(11/90 + atan(20/7)/pi))",
+   "sqrt(218 - 182*cos(pi*(11/90 + atan(20/7)/pi)))",
+   "13*sin(11*pi/90)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c9e4d3288c13c515",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 7$ cm, $BC = 20$ cm, $AD = 13$ cm and angle $DAC = 22^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{20}{7}",
+      "\\text{angle } BAC = 70{,}710\\ldots^\\circ = 70{,}7^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 22^\\circ + 70{,}710\\ldots^\\circ = 92{,}710\\ldots^\\circ = 92{,}7^\\circ",
+      "BD^2 = 7^2 + 13^2 - 2 \\times 7 \\times 13 \\cos 92{,}710\\ldots^\\circ = 226{,}60\\ldots",
+      "BD = 15{,}053\\ldots\\ \\text{cm} = 15{,}1\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 22^\\circ = \\frac{\\text{distance}}{13}",
+      "\\text{distance} = 13 \\sin 22^\\circ = 4{,}8699\\ldots\\ \\text{cm} = 4{,}87\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c9e4d3288c13c515",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 7$ cm, $BC = 20$ cm, $AD = 13$ cm and angle $DAC = 22^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 70{,}710\\ldots^\\circ = 70{,}7^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 15{,}053\\ldots\\ \\text{cm} = 15{,}1\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 13 \\sin 22^\\circ = 4{,}8699\\ldots\\ \\text{cm} = 4{,}87\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 7,
+   "ad": 13,
+   "bac": "180*atan(20/7)/pi",
+   "bad": "22 + 180*atan(20/7)/pi",
+   "bc": 20,
+   "bd": "sqrt(218 - 182*cos(pi*(11/90 + atan(20/7)/pi)))",
+   "bd2": "218 - 182*cos(pi*(11/90 + atan(20/7)/pi))",
+   "dac": 22,
+   "distance": "13*sin(11*pi/90)",
+   "tan_bac": "20/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "3/5",
+   "180*atan(3/5)/pi",
+   "180*atan(3/5)/pi + 61",
+   "514 - 510*cos(pi*(atan(3/5)/pi + 61/180))",
+   "sqrt(514 - 510*cos(pi*(atan(3/5)/pi + 61/180)))",
+   "17*sin(61*pi/180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "30eebc123f100b29",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 15$ cm, $BC = 9$ cm, $AD = 17$ cm and angle $DAC = 61^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{9}{15}",
+      "\\text{angle } BAC = 30{,}964\\ldots^\\circ = 31{,}0^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 61^\\circ + 30{,}964\\ldots^\\circ = 91{,}964\\ldots^\\circ = 92{,}0^\\circ",
+      "BD^2 = 15^2 + 17^2 - 2 \\times 15 \\times 17 \\cos 91{,}964\\ldots^\\circ = 531{,}48\\ldots",
+      "BD = 23{,}054\\ldots\\ \\text{cm} = 23{,}1\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 61^\\circ = \\frac{\\text{distance}}{17}",
+      "\\text{distance} = 17 \\sin 61^\\circ = 14{,}869\\ldots\\ \\text{cm} = 14{,}9\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "30eebc123f100b29",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 15$ cm, $BC = 9$ cm, $AD = 17$ cm and angle $DAC = 61^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 30{,}964\\ldots^\\circ = 31{,}0^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 23{,}054\\ldots\\ \\text{cm} = 23{,}1\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 17 \\sin 61^\\circ = 14{,}869\\ldots\\ \\text{cm} = 14{,}9\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 15,
+   "ad": 17,
+   "bac": "180*atan(3/5)/pi",
+   "bad": "180*atan(3/5)/pi + 61",
+   "bc": 9,
+   "bd": "sqrt(514 - 510*cos(pi*(atan(3/5)/pi + 61/180)))",
+   "bd2": "514 - 510*cos(pi*(atan(3/5)/pi + 61/180))",
+   "dac": 61,
+   "distance": "17*sin(61*pi/180)",
+   "tan_bac": "3/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "4/3",
+   "180*atan(4/3)/pi",
+   "28 + 180*atan(4/3)/pi",
+   "433 - 408*cos(pi*(7/45 + atan(4/3)/pi))",
+   "sqrt(433 - 408*cos(pi*(7/45 + atan(4/3)/pi)))",
+   "17*sin(7*pi/45)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1852ece4aaffad7b",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 12$ cm, $BC = 16$ cm, $AD = 17$ cm and angle $DAC = 28^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{16}{12}",
+      "\\text{angle } BAC = 53{,}130\\ldots^\\circ = 53{,}1^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 28^\\circ + 53{,}130\\ldots^\\circ = 81{,}130\\ldots^\\circ = 81{,}1^\\circ",
+      "BD^2 = 12^2 + 17^2 - 2 \\times 12 \\times 17 \\cos 81{,}130\\ldots^\\circ = 370{,}09\\ldots",
+      "BD = 19{,}238\\ldots\\ \\text{cm} = 19{,}2\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 28^\\circ = \\frac{\\text{distance}}{17}",
+      "\\text{distance} = 17 \\sin 28^\\circ = 7{,}9810\\ldots\\ \\text{cm} = 7{,}98\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1852ece4aaffad7b",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 12$ cm, $BC = 16$ cm, $AD = 17$ cm and angle $DAC = 28^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 53{,}130\\ldots^\\circ = 53{,}1^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 19{,}238\\ldots\\ \\text{cm} = 19{,}2\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 17 \\sin 28^\\circ = 7{,}9810\\ldots\\ \\text{cm} = 7{,}98\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 12,
+   "ad": 17,
+   "bac": "180*atan(4/3)/pi",
+   "bad": "28 + 180*atan(4/3)/pi",
+   "bc": 16,
+   "bd": "sqrt(433 - 408*cos(pi*(7/45 + atan(4/3)/pi)))",
+   "bd2": "433 - 408*cos(pi*(7/45 + atan(4/3)/pi))",
+   "dac": 28,
+   "distance": "17*sin(7*pi/45)",
+   "tan_bac": "4/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "16/19",
+   "180*atan(16/19)/pi",
+   "28 + 180*atan(16/19)/pi",
+   "530 - 494*cos(pi*(7/45 + atan(16/19)/pi))",
+   "sqrt(530 - 494*cos(pi*(7/45 + atan(16/19)/pi)))",
+   "13*sin(7*pi/45)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "564301d83a33ac93",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 19$ cm, $BC = 16$ cm, $AD = 13$ cm and angle $DAC = 28^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan(\\text{angle } BAC) = \\frac{BC}{AB} = \\frac{16}{19}",
+      "\\text{angle } BAC = 40{,}101\\ldots^\\circ = 40{,}1^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{angle } BAD = 28^\\circ + 40{,}101\\ldots^\\circ = 68{,}101\\ldots^\\circ = 68{,}1^\\circ",
+      "BD^2 = 19^2 + 13^2 - 2 \\times 19 \\times 13 \\cos 68{,}101\\ldots^\\circ = 345{,}75\\ldots",
+      "BD = 18{,}594\\ldots\\ \\text{cm} = 18{,}6\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{the shortest distance is along the perpendicular from } D\\text{ to } AC",
+      "\\sin 28^\\circ = \\frac{\\text{distance}}{13}",
+      "\\text{distance} = 13 \\sin 28^\\circ = 6{,}1031\\ldots\\ \\text{cm} = 6{,}10\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "564301d83a33ac93",
+   "instruction": "The diagram shows a quadrilateral $ABCD$ made of the triangles $ABC$ and $ACD$. Angle $ABC = 90^\\circ$, $AB = 19$ cm, $BC = 16$ cm, $AD = 13$ cm and angle $DAC = 28^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate angle $BAC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{angle } BAC = 40{,}101\\ldots^\\circ = 40{,}1^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Calculate $BD$.",
+     "marks": 4,
+     "memo_steps": [
+      "BD = 18{,}594\\ldots\\ \\text{cm} = 18{,}6\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the shortest distance from $D$ to $AC$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{distance} = 13 \\sin 28^\\circ = 6{,}1031\\ldots\\ \\text{cm} = 6{,}10\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": 19,
+   "ad": 13,
+   "bac": "180*atan(16/19)/pi",
+   "bad": "28 + 180*atan(16/19)/pi",
+   "bc": 16,
+   "bd": "sqrt(530 - 494*cos(pi*(7/45 + atan(16/19)/pi)))",
+   "bd2": "530 - 494*cos(pi*(7/45 + atan(16/19)/pi))",
+   "dac": 28,
+   "distance": "13*sin(7*pi/45)",
+   "tan_bac": "16/19"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tan_bac"
+   },
+   {
+    "dp": 1,
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bac"
+   },
+   {
+    "dp": 1,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bad"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "bd2",
+    "sf": 3
+   },
+   {
+    "implies_earlier": true,
+    "kind": "rounded_equality",
+    "marks_possible": 1,
+    "param_key": "bd",
+    "sf": 3
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 3,
+    "param_key": "distance",
+    "sf": 3
+   }
+  ]
+ }
+}

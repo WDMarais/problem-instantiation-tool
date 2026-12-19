@@ -1,0 +1,4802 @@
+{
+ "0": {
+  "canonicals": [
+   "4",
+   "2",
+   "Interval.open(2, oo)",
+   "-18",
+   "54 - 18*x",
+   "3 - x/18"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "bd11fa87f1590a84",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 18)$ is their point of intersection, B$(0;\\ 3)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 3 \\;\\Rightarrow\\; q = 2",
+      "f(2) = p^{2} + 2 = 18 \\;\\Rightarrow\\; p^{2} = 16 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 2: \\quad y > 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 3) \\;\\Rightarrow\\; g \\text{ through } (3;\\ 0)",
+      "m = \\dfrac{18 - 0}{2 - (3)} = -18",
+      "0 = -18(3) + c \\;\\Rightarrow\\; c = 54",
+      "g(x) = 54 - 18 x"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = 54 - 18 x, \\text{ solve for } y",
+      "g^{-1}(x) = 3 - \\frac{x}{18}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "bd11fa87f1590a84",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 18)$ is their point of intersection, B$(0;\\ 3)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(2) = p^{2} + 2 = 18 \\;\\Rightarrow\\; p^{2} = 16 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 2: \\quad y > 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = 54 - 18 x"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 3 - \\frac{x}{18}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 2,
+   "ay": 18,
+   "by": 3,
+   "g_expr": "54 - 18*x",
+   "g_intercept": "54",
+   "g_slope": "-18",
+   "ginv_expr": "3 - x/18",
+   "ginv_intercept": "3",
+   "ginv_slope": "-1/18",
+   "p": "4",
+   "p_val": "4",
+   "q": 2,
+   "range_set": "Interval.open(2, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "2",
+   "5",
+   "Interval.open(5, oo)",
+   "-13/3",
+   "26 - 13*x/3",
+   "6 - 3*x/13"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "d524185fd091f567",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(3;\\ 13)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 6 \\;\\Rightarrow\\; q = 5",
+      "f(3) = p^{3} + 5 = 13 \\;\\Rightarrow\\; p^{3} = 8 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 6) \\;\\Rightarrow\\; g \\text{ through } (6;\\ 0)",
+      "m = \\dfrac{13 - 0}{3 - (6)} = - \\frac{13}{3}",
+      "0 = - \\frac{13}{3}(6) + c \\;\\Rightarrow\\; c = 26",
+      "g(x) = 26 - \\frac{13 x}{3}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = 26 - \\frac{13 x}{3}, \\text{ solve for } y",
+      "g^{-1}(x) = 6 - \\frac{3 x}{13}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "d524185fd091f567",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(3;\\ 13)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(3) = p^{3} + 5 = 13 \\;\\Rightarrow\\; p^{3} = 8 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = 26 - \\frac{13 x}{3}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 6 - \\frac{3 x}{13}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 3,
+   "ay": 13,
+   "by": 6,
+   "g_expr": "26 - 13*x/3",
+   "g_intercept": "26",
+   "g_slope": "-13/3",
+   "ginv_expr": "6 - 3*x/13",
+   "ginv_intercept": "6",
+   "ginv_slope": "-3/13",
+   "p": "2",
+   "p_val": "2",
+   "q": 5,
+   "range_set": "Interval.open(5, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "2",
+   "3",
+   "Interval.open(3, oo)",
+   "-7/2",
+   "14 - 7*x/2",
+   "4 - 2*x/7"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "25f561160f0ca22f",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 7)$ is their point of intersection, B$(0;\\ 4)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 4 \\;\\Rightarrow\\; q = 3",
+      "f(2) = p^{2} + 3 = 7 \\;\\Rightarrow\\; p^{2} = 4 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 3: \\quad y > 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 4) \\;\\Rightarrow\\; g \\text{ through } (4;\\ 0)",
+      "m = \\dfrac{7 - 0}{2 - (4)} = - \\frac{7}{2}",
+      "0 = - \\frac{7}{2}(4) + c \\;\\Rightarrow\\; c = 14",
+      "g(x) = 14 - \\frac{7 x}{2}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = 14 - \\frac{7 x}{2}, \\text{ solve for } y",
+      "g^{-1}(x) = 4 - \\frac{2 x}{7}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "25f561160f0ca22f",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 7)$ is their point of intersection, B$(0;\\ 4)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(2) = p^{2} + 3 = 7 \\;\\Rightarrow\\; p^{2} = 4 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 3: \\quad y > 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = 14 - \\frac{7 x}{2}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 4 - \\frac{2 x}{7}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 2,
+   "ay": 7,
+   "by": 4,
+   "g_expr": "14 - 7*x/2",
+   "g_intercept": "14",
+   "g_slope": "-7/2",
+   "ginv_expr": "4 - 2*x/7",
+   "ginv_intercept": "4",
+   "ginv_slope": "-2/7",
+   "p": "2",
+   "p_val": "2",
+   "q": 3,
+   "range_set": "Interval.open(3, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "1/4",
+   "4",
+   "Interval.open(4, oo)",
+   "-20/7",
+   "100/7 - 20*x/7",
+   "5 - 7*x/20"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "61ac9bfb4a5c7b18",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 20)$ is their point of intersection, B$(0;\\ 5)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 5 \\;\\Rightarrow\\; q = 4",
+      "f(-2) = p^{-2} + 4 = 20 \\;\\Rightarrow\\; p^{-2} = 16 \\;\\Rightarrow\\; p^{2} = \\frac{1}{16} \\;\\Rightarrow\\; p = \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 4: \\quad y > 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 5) \\;\\Rightarrow\\; g \\text{ through } (5;\\ 0)",
+      "m = \\dfrac{20 - 0}{-2 - (5)} = - \\frac{20}{7}",
+      "0 = - \\frac{20}{7}(5) + c \\;\\Rightarrow\\; c = \\frac{100}{7}",
+      "g(x) = \\frac{100}{7} - \\frac{20 x}{7}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{100}{7} - \\frac{20 x}{7}, \\text{ solve for } y",
+      "g^{-1}(x) = 5 - \\frac{7 x}{20}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "61ac9bfb4a5c7b18",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 20)$ is their point of intersection, B$(0;\\ 5)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-2) = p^{-2} + 4 = 20 \\;\\Rightarrow\\; p^{-2} = 16 \\;\\Rightarrow\\; p^{2} = \\frac{1}{16} \\;\\Rightarrow\\; p = \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 4: \\quad y > 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{100}{7} - \\frac{20 x}{7}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 5 - \\frac{7 x}{20}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -2,
+   "ay": 20,
+   "by": 5,
+   "g_expr": "100/7 - 20*x/7",
+   "g_intercept": "100/7",
+   "g_slope": "-20/7",
+   "ginv_expr": "5 - 7*x/20",
+   "ginv_intercept": "5",
+   "ginv_slope": "-7/20",
+   "p": "1/4",
+   "p_val": "1/4",
+   "q": 4,
+   "range_set": "Interval.open(4, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "1/4",
+   "-2",
+   "Interval.open(-2, oo)",
+   "-14",
+   "-14*x - 14",
+   "-x/14 - 1"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "68cb98ef1f2511e3",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 14)$ is their point of intersection, B$(0;\\ -1)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -1 \\;\\Rightarrow\\; q = -2",
+      "f(-2) = p^{-2} - 2 = 14 \\;\\Rightarrow\\; p^{-2} = 16 \\;\\Rightarrow\\; p^{2} = \\frac{1}{16} \\;\\Rightarrow\\; p = \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -2: \\quad y > -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -1) \\;\\Rightarrow\\; g \\text{ through } (-1;\\ 0)",
+      "m = \\dfrac{14 - 0}{-2 - (-1)} = -14",
+      "0 = -14(-1) + c \\;\\Rightarrow\\; c = -14",
+      "g(x) = - 14 x - 14"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = - 14 x - 14, \\text{ solve for } y",
+      "g^{-1}(x) = - \\frac{x}{14} - 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "68cb98ef1f2511e3",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 14)$ is their point of intersection, B$(0;\\ -1)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-2) = p^{-2} - 2 = 14 \\;\\Rightarrow\\; p^{-2} = 16 \\;\\Rightarrow\\; p^{2} = \\frac{1}{16} \\;\\Rightarrow\\; p = \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -2: \\quad y > -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = - 14 x - 14"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = - \\frac{x}{14} - 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -2,
+   "ay": 14,
+   "by": -1,
+   "g_expr": "-14*x - 14",
+   "g_intercept": "-14",
+   "g_slope": "-14",
+   "ginv_expr": "-x/14 - 1",
+   "ginv_intercept": "-1",
+   "ginv_slope": "-1/14",
+   "p": "1/4",
+   "p_val": "1/4",
+   "q": -2,
+   "range_set": "Interval.open(-2, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "3",
+   "-3",
+   "Interval.open(-3, oo)",
+   "3/2",
+   "3*x/2 + 3",
+   "2*x/3 - 2"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "7b9cec334193a818",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 6)$ is their point of intersection, B$(0;\\ -2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -2 \\;\\Rightarrow\\; q = -3",
+      "f(2) = p^{2} - 3 = 6 \\;\\Rightarrow\\; p^{2} = 9 \\;\\Rightarrow\\; p = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -3: \\quad y > -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -2) \\;\\Rightarrow\\; g \\text{ through } (-2;\\ 0)",
+      "m = \\dfrac{6 - 0}{2 - (-2)} = \\frac{3}{2}",
+      "0 = \\frac{3}{2}(-2) + c \\;\\Rightarrow\\; c = 3",
+      "g(x) = \\frac{3 x}{2} + 3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{3 x}{2} + 3, \\text{ solve for } y",
+      "g^{-1}(x) = \\frac{2 x}{3} - 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "7b9cec334193a818",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 6)$ is their point of intersection, B$(0;\\ -2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(2) = p^{2} - 3 = 6 \\;\\Rightarrow\\; p^{2} = 9 \\;\\Rightarrow\\; p = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -3: \\quad y > -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{3 x}{2} + 3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = \\frac{2 x}{3} - 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 2,
+   "ay": 6,
+   "by": -2,
+   "g_expr": "3*x/2 + 3",
+   "g_intercept": "3",
+   "g_slope": "3/2",
+   "ginv_expr": "2*x/3 - 2",
+   "ginv_intercept": "-2",
+   "ginv_slope": "2/3",
+   "p": "3",
+   "p_val": "3",
+   "q": -3,
+   "range_set": "Interval.open(-3, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "1/2",
+   "5",
+   "Interval.open(5, oo)",
+   "-9/8",
+   "27/4 - 9*x/8",
+   "6 - 8*x/9"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "a5a672c7cedba160",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 9)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 6 \\;\\Rightarrow\\; q = 5",
+      "f(-2) = p^{-2} + 5 = 9 \\;\\Rightarrow\\; p^{-2} = 4 \\;\\Rightarrow\\; p^{2} = \\frac{1}{4} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 6) \\;\\Rightarrow\\; g \\text{ through } (6;\\ 0)",
+      "m = \\dfrac{9 - 0}{-2 - (6)} = - \\frac{9}{8}",
+      "0 = - \\frac{9}{8}(6) + c \\;\\Rightarrow\\; c = \\frac{27}{4}",
+      "g(x) = \\frac{27}{4} - \\frac{9 x}{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{27}{4} - \\frac{9 x}{8}, \\text{ solve for } y",
+      "g^{-1}(x) = 6 - \\frac{8 x}{9}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "a5a672c7cedba160",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 9)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-2) = p^{-2} + 5 = 9 \\;\\Rightarrow\\; p^{-2} = 4 \\;\\Rightarrow\\; p^{2} = \\frac{1}{4} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{27}{4} - \\frac{9 x}{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 6 - \\frac{8 x}{9}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -2,
+   "ay": 9,
+   "by": 6,
+   "g_expr": "27/4 - 9*x/8",
+   "g_intercept": "27/4",
+   "g_slope": "-9/8",
+   "ginv_expr": "6 - 8*x/9",
+   "ginv_intercept": "6",
+   "ginv_slope": "-8/9",
+   "p": "1/2",
+   "p_val": "1/2",
+   "q": 5,
+   "range_set": "Interval.open(5, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "1/2",
+   "-7",
+   "Interval.open(-7, oo)",
+   "1/3",
+   "x/3 + 2",
+   "3*x - 6"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "84ae75d00c53ba88",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-3;\\ 1)$ is their point of intersection, B$(0;\\ -6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -6 \\;\\Rightarrow\\; q = -7",
+      "f(-3) = p^{-3} - 7 = 1 \\;\\Rightarrow\\; p^{-3} = 8 \\;\\Rightarrow\\; p^{3} = \\frac{1}{8} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -7: \\quad y > -7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -6) \\;\\Rightarrow\\; g \\text{ through } (-6;\\ 0)",
+      "m = \\dfrac{1 - 0}{-3 - (-6)} = \\frac{1}{3}",
+      "0 = \\frac{1}{3}(-6) + c \\;\\Rightarrow\\; c = 2",
+      "g(x) = \\frac{x}{3} + 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{x}{3} + 2, \\text{ solve for } y",
+      "g^{-1}(x) = 3 x - 6"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "84ae75d00c53ba88",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-3;\\ 1)$ is their point of intersection, B$(0;\\ -6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-3) = p^{-3} - 7 = 1 \\;\\Rightarrow\\; p^{-3} = 8 \\;\\Rightarrow\\; p^{3} = \\frac{1}{8} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -7: \\quad y > -7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{x}{3} + 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 3 x - 6"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -3,
+   "ay": 1,
+   "by": -6,
+   "g_expr": "x/3 + 2",
+   "g_intercept": "2",
+   "g_slope": "1/3",
+   "ginv_expr": "3*x - 6",
+   "ginv_intercept": "-6",
+   "ginv_slope": "3",
+   "p": "1/2",
+   "p_val": "1/2",
+   "q": -7,
+   "range_set": "Interval.open(-7, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "1/3",
+   "3",
+   "Interval.open(3, oo)",
+   "-2",
+   "8 - 2*x",
+   "4 - x/2"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "a61b20c86dc83c7e",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 12)$ is their point of intersection, B$(0;\\ 4)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 4 \\;\\Rightarrow\\; q = 3",
+      "f(-2) = p^{-2} + 3 = 12 \\;\\Rightarrow\\; p^{-2} = 9 \\;\\Rightarrow\\; p^{2} = \\frac{1}{9} \\;\\Rightarrow\\; p = \\frac{1}{3}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 3: \\quad y > 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 4) \\;\\Rightarrow\\; g \\text{ through } (4;\\ 0)",
+      "m = \\dfrac{12 - 0}{-2 - (4)} = -2",
+      "0 = -2(4) + c \\;\\Rightarrow\\; c = 8",
+      "g(x) = 8 - 2 x"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = 8 - 2 x, \\text{ solve for } y",
+      "g^{-1}(x) = 4 - \\frac{x}{2}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "a61b20c86dc83c7e",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 12)$ is their point of intersection, B$(0;\\ 4)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-2) = p^{-2} + 3 = 12 \\;\\Rightarrow\\; p^{-2} = 9 \\;\\Rightarrow\\; p^{2} = \\frac{1}{9} \\;\\Rightarrow\\; p = \\frac{1}{3}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 3: \\quad y > 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = 8 - 2 x"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 4 - \\frac{x}{2}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -2,
+   "ay": 12,
+   "by": 4,
+   "g_expr": "8 - 2*x",
+   "g_intercept": "8",
+   "g_slope": "-2",
+   "ginv_expr": "4 - x/2",
+   "ginv_intercept": "4",
+   "ginv_slope": "-1/2",
+   "p": "1/3",
+   "p_val": "1/3",
+   "q": 3,
+   "range_set": "Interval.open(3, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "4",
+   "-3",
+   "Interval.open(-3, oo)",
+   "13/4",
+   "13*x/4 + 13/2",
+   "4*x/13 - 2"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "032458f119605708",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 13)$ is their point of intersection, B$(0;\\ -2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -2 \\;\\Rightarrow\\; q = -3",
+      "f(2) = p^{2} - 3 = 13 \\;\\Rightarrow\\; p^{2} = 16 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -3: \\quad y > -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -2) \\;\\Rightarrow\\; g \\text{ through } (-2;\\ 0)",
+      "m = \\dfrac{13 - 0}{2 - (-2)} = \\frac{13}{4}",
+      "0 = \\frac{13}{4}(-2) + c \\;\\Rightarrow\\; c = \\frac{13}{2}",
+      "g(x) = \\frac{13 x}{4} + \\frac{13}{2}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{13 x}{4} + \\frac{13}{2}, \\text{ solve for } y",
+      "g^{-1}(x) = \\frac{4 x}{13} - 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "032458f119605708",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 13)$ is their point of intersection, B$(0;\\ -2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(2) = p^{2} - 3 = 13 \\;\\Rightarrow\\; p^{2} = 16 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -3: \\quad y > -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{13 x}{4} + \\frac{13}{2}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = \\frac{4 x}{13} - 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 2,
+   "ay": 13,
+   "by": -2,
+   "g_expr": "13*x/4 + 13/2",
+   "g_intercept": "13/2",
+   "g_slope": "13/4",
+   "ginv_expr": "4*x/13 - 2",
+   "ginv_intercept": "-2",
+   "ginv_slope": "4/13",
+   "p": "4",
+   "p_val": "4",
+   "q": -3,
+   "range_set": "Interval.open(-3, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "2",
+   "-6",
+   "Interval.open(-6, oo)",
+   "1/4",
+   "x/4 + 5/4",
+   "4*x - 5"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "39583932b74ce6c0",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(3;\\ 2)$ is their point of intersection, B$(0;\\ -5)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -5 \\;\\Rightarrow\\; q = -6",
+      "f(3) = p^{3} - 6 = 2 \\;\\Rightarrow\\; p^{3} = 8 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -6: \\quad y > -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -5) \\;\\Rightarrow\\; g \\text{ through } (-5;\\ 0)",
+      "m = \\dfrac{2 - 0}{3 - (-5)} = \\frac{1}{4}",
+      "0 = \\frac{1}{4}(-5) + c \\;\\Rightarrow\\; c = \\frac{5}{4}",
+      "g(x) = \\frac{x}{4} + \\frac{5}{4}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{x}{4} + \\frac{5}{4}, \\text{ solve for } y",
+      "g^{-1}(x) = 4 x - 5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "39583932b74ce6c0",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(3;\\ 2)$ is their point of intersection, B$(0;\\ -5)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(3) = p^{3} - 6 = 2 \\;\\Rightarrow\\; p^{3} = 8 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -6: \\quad y > -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{x}{4} + \\frac{5}{4}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 4 x - 5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 3,
+   "ay": 2,
+   "by": -5,
+   "g_expr": "x/4 + 5/4",
+   "g_intercept": "5/4",
+   "g_slope": "1/4",
+   "ginv_expr": "4*x - 5",
+   "ginv_intercept": "-5",
+   "ginv_slope": "4",
+   "p": "2",
+   "p_val": "2",
+   "q": -6,
+   "range_set": "Interval.open(-6, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "2",
+   "5",
+   "Interval.open(5, oo)",
+   "-9/4",
+   "27/2 - 9*x/4",
+   "6 - 4*x/9"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "49b3eae7d46da43f",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 9)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 6 \\;\\Rightarrow\\; q = 5",
+      "f(2) = p^{2} + 5 = 9 \\;\\Rightarrow\\; p^{2} = 4 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 6) \\;\\Rightarrow\\; g \\text{ through } (6;\\ 0)",
+      "m = \\dfrac{9 - 0}{2 - (6)} = - \\frac{9}{4}",
+      "0 = - \\frac{9}{4}(6) + c \\;\\Rightarrow\\; c = \\frac{27}{2}",
+      "g(x) = \\frac{27}{2} - \\frac{9 x}{4}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{27}{2} - \\frac{9 x}{4}, \\text{ solve for } y",
+      "g^{-1}(x) = 6 - \\frac{4 x}{9}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "49b3eae7d46da43f",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 9)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(2) = p^{2} + 5 = 9 \\;\\Rightarrow\\; p^{2} = 4 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{27}{2} - \\frac{9 x}{4}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 6 - \\frac{4 x}{9}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 2,
+   "ay": 9,
+   "by": 6,
+   "g_expr": "27/2 - 9*x/4",
+   "g_intercept": "27/2",
+   "g_slope": "-9/4",
+   "ginv_expr": "6 - 4*x/9",
+   "ginv_intercept": "6",
+   "ginv_slope": "-4/9",
+   "p": "2",
+   "p_val": "2",
+   "q": 5,
+   "range_set": "Interval.open(5, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "2",
+   "-6",
+   "Interval.open(-6, oo)",
+   "-2/7",
+   "-2*x/7 - 10/7",
+   "-7*x/2 - 5"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "2c6dd95d1f7ac3ff",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ -2)$ is their point of intersection, B$(0;\\ -5)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -5 \\;\\Rightarrow\\; q = -6",
+      "f(2) = p^{2} - 6 = -2 \\;\\Rightarrow\\; p^{2} = 4 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -6: \\quad y > -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -5) \\;\\Rightarrow\\; g \\text{ through } (-5;\\ 0)",
+      "m = \\dfrac{-2 - 0}{2 - (-5)} = - \\frac{2}{7}",
+      "0 = - \\frac{2}{7}(-5) + c \\;\\Rightarrow\\; c = - \\frac{10}{7}",
+      "g(x) = - \\frac{2 x}{7} - \\frac{10}{7}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = - \\frac{2 x}{7} - \\frac{10}{7}, \\text{ solve for } y",
+      "g^{-1}(x) = - \\frac{7 x}{2} - 5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "2c6dd95d1f7ac3ff",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ -2)$ is their point of intersection, B$(0;\\ -5)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(2) = p^{2} - 6 = -2 \\;\\Rightarrow\\; p^{2} = 4 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -6: \\quad y > -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = - \\frac{2 x}{7} - \\frac{10}{7}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = - \\frac{7 x}{2} - 5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 2,
+   "ay": -2,
+   "by": -5,
+   "g_expr": "-2*x/7 - 10/7",
+   "g_intercept": "-10/7",
+   "g_slope": "-2/7",
+   "ginv_expr": "-7*x/2 - 5",
+   "ginv_intercept": "-5",
+   "ginv_slope": "-7/2",
+   "p": "2",
+   "p_val": "2",
+   "q": -6,
+   "range_set": "Interval.open(-6, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "2",
+   "-3",
+   "Interval.open(-3, oo)",
+   "1",
+   "x + 2",
+   "x - 2"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "e152009b82e9240b",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(3;\\ 5)$ is their point of intersection, B$(0;\\ -2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -2 \\;\\Rightarrow\\; q = -3",
+      "f(3) = p^{3} - 3 = 5 \\;\\Rightarrow\\; p^{3} = 8 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -3: \\quad y > -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -2) \\;\\Rightarrow\\; g \\text{ through } (-2;\\ 0)",
+      "m = \\dfrac{5 - 0}{3 - (-2)} = 1",
+      "0 = 1(-2) + c \\;\\Rightarrow\\; c = 2",
+      "g(x) = x + 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = x + 2, \\text{ solve for } y",
+      "g^{-1}(x) = x - 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "e152009b82e9240b",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(3;\\ 5)$ is their point of intersection, B$(0;\\ -2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(3) = p^{3} - 3 = 5 \\;\\Rightarrow\\; p^{3} = 8 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -3: \\quad y > -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = x + 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = x - 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 3,
+   "ay": 5,
+   "by": -2,
+   "g_expr": "x + 2",
+   "g_intercept": "2",
+   "g_slope": "1",
+   "ginv_expr": "x - 2",
+   "ginv_intercept": "-2",
+   "ginv_slope": "1",
+   "p": "2",
+   "p_val": "2",
+   "q": -3,
+   "range_set": "Interval.open(-3, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "2",
+   "1",
+   "Interval.open(1, oo)",
+   "9",
+   "9*x - 18",
+   "x/9 + 2"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "7c458437bec6ea03",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(3;\\ 9)$ is their point of intersection, B$(0;\\ 2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 2 \\;\\Rightarrow\\; q = 1",
+      "f(3) = p^{3} + 1 = 9 \\;\\Rightarrow\\; p^{3} = 8 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 1: \\quad y > 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 2) \\;\\Rightarrow\\; g \\text{ through } (2;\\ 0)",
+      "m = \\dfrac{9 - 0}{3 - (2)} = 9",
+      "0 = 9(2) + c \\;\\Rightarrow\\; c = -18",
+      "g(x) = 9 x - 18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = 9 x - 18, \\text{ solve for } y",
+      "g^{-1}(x) = \\frac{x}{9} + 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "7c458437bec6ea03",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(3;\\ 9)$ is their point of intersection, B$(0;\\ 2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(3) = p^{3} + 1 = 9 \\;\\Rightarrow\\; p^{3} = 8 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 1: \\quad y > 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = 9 x - 18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = \\frac{x}{9} + 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 3,
+   "ay": 9,
+   "by": 2,
+   "g_expr": "9*x - 18",
+   "g_intercept": "-18",
+   "g_slope": "9",
+   "ginv_expr": "x/9 + 2",
+   "ginv_intercept": "2",
+   "ginv_slope": "1/9",
+   "p": "2",
+   "p_val": "2",
+   "q": 1,
+   "range_set": "Interval.open(1, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "2",
+   "-4",
+   "Interval.open(-4, oo)",
+   "2/3",
+   "2*x/3 + 2",
+   "3*x/2 - 3"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "5b8f55cb06566223",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(3;\\ 4)$ is their point of intersection, B$(0;\\ -3)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -3 \\;\\Rightarrow\\; q = -4",
+      "f(3) = p^{3} - 4 = 4 \\;\\Rightarrow\\; p^{3} = 8 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -4: \\quad y > -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -3) \\;\\Rightarrow\\; g \\text{ through } (-3;\\ 0)",
+      "m = \\dfrac{4 - 0}{3 - (-3)} = \\frac{2}{3}",
+      "0 = \\frac{2}{3}(-3) + c \\;\\Rightarrow\\; c = 2",
+      "g(x) = \\frac{2 x}{3} + 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{2 x}{3} + 2, \\text{ solve for } y",
+      "g^{-1}(x) = \\frac{3 x}{2} - 3"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "5b8f55cb06566223",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(3;\\ 4)$ is their point of intersection, B$(0;\\ -3)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(3) = p^{3} - 4 = 4 \\;\\Rightarrow\\; p^{3} = 8 \\;\\Rightarrow\\; p = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -4: \\quad y > -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{2 x}{3} + 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = \\frac{3 x}{2} - 3"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 3,
+   "ay": 4,
+   "by": -3,
+   "g_expr": "2*x/3 + 2",
+   "g_intercept": "2",
+   "g_slope": "2/3",
+   "ginv_expr": "3*x/2 - 3",
+   "ginv_intercept": "-3",
+   "ginv_slope": "3/2",
+   "p": "2",
+   "p_val": "2",
+   "q": -4,
+   "range_set": "Interval.open(-4, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "3",
+   "-6",
+   "Interval.open(-6, oo)",
+   "3/7",
+   "3*x/7 + 15/7",
+   "7*x/3 - 5"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "5b48600afcbee3e7",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 3)$ is their point of intersection, B$(0;\\ -5)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -5 \\;\\Rightarrow\\; q = -6",
+      "f(2) = p^{2} - 6 = 3 \\;\\Rightarrow\\; p^{2} = 9 \\;\\Rightarrow\\; p = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -6: \\quad y > -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -5) \\;\\Rightarrow\\; g \\text{ through } (-5;\\ 0)",
+      "m = \\dfrac{3 - 0}{2 - (-5)} = \\frac{3}{7}",
+      "0 = \\frac{3}{7}(-5) + c \\;\\Rightarrow\\; c = \\frac{15}{7}",
+      "g(x) = \\frac{3 x}{7} + \\frac{15}{7}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{3 x}{7} + \\frac{15}{7}, \\text{ solve for } y",
+      "g^{-1}(x) = \\frac{7 x}{3} - 5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "5b48600afcbee3e7",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 3)$ is their point of intersection, B$(0;\\ -5)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(2) = p^{2} - 6 = 3 \\;\\Rightarrow\\; p^{2} = 9 \\;\\Rightarrow\\; p = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -6: \\quad y > -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{3 x}{7} + \\frac{15}{7}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = \\frac{7 x}{3} - 5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 2,
+   "ay": 3,
+   "by": -5,
+   "g_expr": "3*x/7 + 15/7",
+   "g_intercept": "15/7",
+   "g_slope": "3/7",
+   "ginv_expr": "7*x/3 - 5",
+   "ginv_intercept": "-5",
+   "ginv_slope": "7/3",
+   "p": "3",
+   "p_val": "3",
+   "q": -6,
+   "range_set": "Interval.open(-6, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "4",
+   "5",
+   "Interval.open(5, oo)",
+   "-21/4",
+   "63/2 - 21*x/4",
+   "6 - 4*x/21"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "d21c3cb1ac477951",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 21)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 6 \\;\\Rightarrow\\; q = 5",
+      "f(2) = p^{2} + 5 = 21 \\;\\Rightarrow\\; p^{2} = 16 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 6) \\;\\Rightarrow\\; g \\text{ through } (6;\\ 0)",
+      "m = \\dfrac{21 - 0}{2 - (6)} = - \\frac{21}{4}",
+      "0 = - \\frac{21}{4}(6) + c \\;\\Rightarrow\\; c = \\frac{63}{2}",
+      "g(x) = \\frac{63}{2} - \\frac{21 x}{4}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{63}{2} - \\frac{21 x}{4}, \\text{ solve for } y",
+      "g^{-1}(x) = 6 - \\frac{4 x}{21}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "d21c3cb1ac477951",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 21)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(2) = p^{2} + 5 = 21 \\;\\Rightarrow\\; p^{2} = 16 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{63}{2} - \\frac{21 x}{4}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 6 - \\frac{4 x}{21}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 2,
+   "ay": 21,
+   "by": 6,
+   "g_expr": "63/2 - 21*x/4",
+   "g_intercept": "63/2",
+   "g_slope": "-21/4",
+   "ginv_expr": "6 - 4*x/21",
+   "ginv_intercept": "6",
+   "ginv_slope": "-4/21",
+   "p": "4",
+   "p_val": "4",
+   "q": 5,
+   "range_set": "Interval.open(5, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "4",
+   "-7",
+   "Interval.open(-7, oo)",
+   "9/8",
+   "9*x/8 + 27/4",
+   "8*x/9 - 6"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "355aa9406e3c2f53",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 9)$ is their point of intersection, B$(0;\\ -6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -6 \\;\\Rightarrow\\; q = -7",
+      "f(2) = p^{2} - 7 = 9 \\;\\Rightarrow\\; p^{2} = 16 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -7: \\quad y > -7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -6) \\;\\Rightarrow\\; g \\text{ through } (-6;\\ 0)",
+      "m = \\dfrac{9 - 0}{2 - (-6)} = \\frac{9}{8}",
+      "0 = \\frac{9}{8}(-6) + c \\;\\Rightarrow\\; c = \\frac{27}{4}",
+      "g(x) = \\frac{9 x}{8} + \\frac{27}{4}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{9 x}{8} + \\frac{27}{4}, \\text{ solve for } y",
+      "g^{-1}(x) = \\frac{8 x}{9} - 6"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "355aa9406e3c2f53",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 9)$ is their point of intersection, B$(0;\\ -6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(2) = p^{2} - 7 = 9 \\;\\Rightarrow\\; p^{2} = 16 \\;\\Rightarrow\\; p = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -7: \\quad y > -7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{9 x}{8} + \\frac{27}{4}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = \\frac{8 x}{9} - 6"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 2,
+   "ay": 9,
+   "by": -6,
+   "g_expr": "9*x/8 + 27/4",
+   "g_intercept": "27/4",
+   "g_slope": "9/8",
+   "ginv_expr": "8*x/9 - 6",
+   "ginv_intercept": "-6",
+   "ginv_slope": "8/9",
+   "p": "4",
+   "p_val": "4",
+   "q": -7,
+   "range_set": "Interval.open(-7, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "1/2",
+   "-3",
+   "Interval.open(-3, oo)",
+   "-5",
+   "-5*x - 10",
+   "-x/5 - 2"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "a8fe6f1da90ae022",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-3;\\ 5)$ is their point of intersection, B$(0;\\ -2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -2 \\;\\Rightarrow\\; q = -3",
+      "f(-3) = p^{-3} - 3 = 5 \\;\\Rightarrow\\; p^{-3} = 8 \\;\\Rightarrow\\; p^{3} = \\frac{1}{8} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -3: \\quad y > -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -2) \\;\\Rightarrow\\; g \\text{ through } (-2;\\ 0)",
+      "m = \\dfrac{5 - 0}{-3 - (-2)} = -5",
+      "0 = -5(-2) + c \\;\\Rightarrow\\; c = -10",
+      "g(x) = - 5 x - 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = - 5 x - 10, \\text{ solve for } y",
+      "g^{-1}(x) = - \\frac{x}{5} - 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "a8fe6f1da90ae022",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-3;\\ 5)$ is their point of intersection, B$(0;\\ -2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-3) = p^{-3} - 3 = 5 \\;\\Rightarrow\\; p^{-3} = 8 \\;\\Rightarrow\\; p^{3} = \\frac{1}{8} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -3: \\quad y > -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = - 5 x - 10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = - \\frac{x}{5} - 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -3,
+   "ay": 5,
+   "by": -2,
+   "g_expr": "-5*x - 10",
+   "g_intercept": "-10",
+   "g_slope": "-5",
+   "ginv_expr": "-x/5 - 2",
+   "ginv_intercept": "-2",
+   "ginv_slope": "-1/5",
+   "p": "1/2",
+   "p_val": "1/2",
+   "q": -3,
+   "range_set": "Interval.open(-3, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "1/4",
+   "-2",
+   "Interval.open(-2, oo)",
+   "-14",
+   "-14*x - 14",
+   "-x/14 - 1"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "68cb98ef1f2511e3",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 14)$ is their point of intersection, B$(0;\\ -1)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -1 \\;\\Rightarrow\\; q = -2",
+      "f(-2) = p^{-2} - 2 = 14 \\;\\Rightarrow\\; p^{-2} = 16 \\;\\Rightarrow\\; p^{2} = \\frac{1}{16} \\;\\Rightarrow\\; p = \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -2: \\quad y > -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -1) \\;\\Rightarrow\\; g \\text{ through } (-1;\\ 0)",
+      "m = \\dfrac{14 - 0}{-2 - (-1)} = -14",
+      "0 = -14(-1) + c \\;\\Rightarrow\\; c = -14",
+      "g(x) = - 14 x - 14"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = - 14 x - 14, \\text{ solve for } y",
+      "g^{-1}(x) = - \\frac{x}{14} - 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "68cb98ef1f2511e3",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 14)$ is their point of intersection, B$(0;\\ -1)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-2) = p^{-2} - 2 = 14 \\;\\Rightarrow\\; p^{-2} = 16 \\;\\Rightarrow\\; p^{2} = \\frac{1}{16} \\;\\Rightarrow\\; p = \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -2: \\quad y > -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = - 14 x - 14"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = - \\frac{x}{14} - 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -2,
+   "ay": 14,
+   "by": -1,
+   "g_expr": "-14*x - 14",
+   "g_intercept": "-14",
+   "g_slope": "-14",
+   "ginv_expr": "-x/14 - 1",
+   "ginv_intercept": "-1",
+   "ginv_slope": "-1/14",
+   "p": "1/4",
+   "p_val": "1/4",
+   "q": -2,
+   "range_set": "Interval.open(-2, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "1/2",
+   "-5",
+   "Interval.open(-5, oo)",
+   "-1/2",
+   "-x/2 - 2",
+   "-2*x - 4"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "e1b9905b0486d0ed",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ -1)$ is their point of intersection, B$(0;\\ -4)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -4 \\;\\Rightarrow\\; q = -5",
+      "f(-2) = p^{-2} - 5 = -1 \\;\\Rightarrow\\; p^{-2} = 4 \\;\\Rightarrow\\; p^{2} = \\frac{1}{4} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -5: \\quad y > -5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -4) \\;\\Rightarrow\\; g \\text{ through } (-4;\\ 0)",
+      "m = \\dfrac{-1 - 0}{-2 - (-4)} = - \\frac{1}{2}",
+      "0 = - \\frac{1}{2}(-4) + c \\;\\Rightarrow\\; c = -2",
+      "g(x) = - \\frac{x}{2} - 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = - \\frac{x}{2} - 2, \\text{ solve for } y",
+      "g^{-1}(x) = - 2 x - 4"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "e1b9905b0486d0ed",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ -1)$ is their point of intersection, B$(0;\\ -4)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-2) = p^{-2} - 5 = -1 \\;\\Rightarrow\\; p^{-2} = 4 \\;\\Rightarrow\\; p^{2} = \\frac{1}{4} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -5: \\quad y > -5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = - \\frac{x}{2} - 2"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = - 2 x - 4"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -2,
+   "ay": -1,
+   "by": -4,
+   "g_expr": "-x/2 - 2",
+   "g_intercept": "-2",
+   "g_slope": "-1/2",
+   "ginv_expr": "-2*x - 4",
+   "ginv_intercept": "-4",
+   "ginv_slope": "-2",
+   "p": "1/2",
+   "p_val": "1/2",
+   "q": -5,
+   "range_set": "Interval.open(-5, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "1/2",
+   "2",
+   "Interval.open(2, oo)",
+   "-6/5",
+   "18/5 - 6*x/5",
+   "3 - 5*x/6"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "4a996f42a8584282",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 6)$ is their point of intersection, B$(0;\\ 3)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 3 \\;\\Rightarrow\\; q = 2",
+      "f(-2) = p^{-2} + 2 = 6 \\;\\Rightarrow\\; p^{-2} = 4 \\;\\Rightarrow\\; p^{2} = \\frac{1}{4} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 2: \\quad y > 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 3) \\;\\Rightarrow\\; g \\text{ through } (3;\\ 0)",
+      "m = \\dfrac{6 - 0}{-2 - (3)} = - \\frac{6}{5}",
+      "0 = - \\frac{6}{5}(3) + c \\;\\Rightarrow\\; c = \\frac{18}{5}",
+      "g(x) = \\frac{18}{5} - \\frac{6 x}{5}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{18}{5} - \\frac{6 x}{5}, \\text{ solve for } y",
+      "g^{-1}(x) = 3 - \\frac{5 x}{6}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "4a996f42a8584282",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 6)$ is their point of intersection, B$(0;\\ 3)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-2) = p^{-2} + 2 = 6 \\;\\Rightarrow\\; p^{-2} = 4 \\;\\Rightarrow\\; p^{2} = \\frac{1}{4} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 2: \\quad y > 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{18}{5} - \\frac{6 x}{5}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 3 - \\frac{5 x}{6}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -2,
+   "ay": 6,
+   "by": 3,
+   "g_expr": "18/5 - 6*x/5",
+   "g_intercept": "18/5",
+   "g_slope": "-6/5",
+   "ginv_expr": "3 - 5*x/6",
+   "ginv_intercept": "3",
+   "ginv_slope": "-5/6",
+   "p": "1/2",
+   "p_val": "1/2",
+   "q": 2,
+   "range_set": "Interval.open(2, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "1/2",
+   "5",
+   "Interval.open(5, oo)",
+   "-13/9",
+   "26/3 - 13*x/9",
+   "6 - 9*x/13"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "7805eaf2ad1b96b0",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-3;\\ 13)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 6 \\;\\Rightarrow\\; q = 5",
+      "f(-3) = p^{-3} + 5 = 13 \\;\\Rightarrow\\; p^{-3} = 8 \\;\\Rightarrow\\; p^{3} = \\frac{1}{8} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 6) \\;\\Rightarrow\\; g \\text{ through } (6;\\ 0)",
+      "m = \\dfrac{13 - 0}{-3 - (6)} = - \\frac{13}{9}",
+      "0 = - \\frac{13}{9}(6) + c \\;\\Rightarrow\\; c = \\frac{26}{3}",
+      "g(x) = \\frac{26}{3} - \\frac{13 x}{9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{26}{3} - \\frac{13 x}{9}, \\text{ solve for } y",
+      "g^{-1}(x) = 6 - \\frac{9 x}{13}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "7805eaf2ad1b96b0",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-3;\\ 13)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-3) = p^{-3} + 5 = 13 \\;\\Rightarrow\\; p^{-3} = 8 \\;\\Rightarrow\\; p^{3} = \\frac{1}{8} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{26}{3} - \\frac{13 x}{9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 6 - \\frac{9 x}{13}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -3,
+   "ay": 13,
+   "by": 6,
+   "g_expr": "26/3 - 13*x/9",
+   "g_intercept": "26/3",
+   "g_slope": "-13/9",
+   "ginv_expr": "6 - 9*x/13",
+   "ginv_intercept": "6",
+   "ginv_slope": "-9/13",
+   "p": "1/2",
+   "p_val": "1/2",
+   "q": 5,
+   "range_set": "Interval.open(5, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "1/2",
+   "-2",
+   "Interval.open(-2, oo)",
+   "-3",
+   "-3*x - 3",
+   "-x/3 - 1"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "790b28ffcae493a0",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-3;\\ 6)$ is their point of intersection, B$(0;\\ -1)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -1 \\;\\Rightarrow\\; q = -2",
+      "f(-3) = p^{-3} - 2 = 6 \\;\\Rightarrow\\; p^{-3} = 8 \\;\\Rightarrow\\; p^{3} = \\frac{1}{8} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -2: \\quad y > -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -1) \\;\\Rightarrow\\; g \\text{ through } (-1;\\ 0)",
+      "m = \\dfrac{6 - 0}{-3 - (-1)} = -3",
+      "0 = -3(-1) + c \\;\\Rightarrow\\; c = -3",
+      "g(x) = - 3 x - 3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = - 3 x - 3, \\text{ solve for } y",
+      "g^{-1}(x) = - \\frac{x}{3} - 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "790b28ffcae493a0",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-3;\\ 6)$ is their point of intersection, B$(0;\\ -1)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-3) = p^{-3} - 2 = 6 \\;\\Rightarrow\\; p^{-3} = 8 \\;\\Rightarrow\\; p^{3} = \\frac{1}{8} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -2: \\quad y > -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = - 3 x - 3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = - \\frac{x}{3} - 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -3,
+   "ay": 6,
+   "by": -1,
+   "g_expr": "-3*x - 3",
+   "g_intercept": "-3",
+   "g_slope": "-3",
+   "ginv_expr": "-x/3 - 1",
+   "ginv_intercept": "-1",
+   "ginv_slope": "-1/3",
+   "p": "1/2",
+   "p_val": "1/2",
+   "q": -2,
+   "range_set": "Interval.open(-2, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "3",
+   "-2",
+   "Interval.open(-2, oo)",
+   "7/3",
+   "7*x/3 + 7/3",
+   "3*x/7 - 1"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "1a6feb1b8495adc2",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 7)$ is their point of intersection, B$(0;\\ -1)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -1 \\;\\Rightarrow\\; q = -2",
+      "f(2) = p^{2} - 2 = 7 \\;\\Rightarrow\\; p^{2} = 9 \\;\\Rightarrow\\; p = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -2: \\quad y > -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -1) \\;\\Rightarrow\\; g \\text{ through } (-1;\\ 0)",
+      "m = \\dfrac{7 - 0}{2 - (-1)} = \\frac{7}{3}",
+      "0 = \\frac{7}{3}(-1) + c \\;\\Rightarrow\\; c = \\frac{7}{3}",
+      "g(x) = \\frac{7 x}{3} + \\frac{7}{3}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{7 x}{3} + \\frac{7}{3}, \\text{ solve for } y",
+      "g^{-1}(x) = \\frac{3 x}{7} - 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "1a6feb1b8495adc2",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(2;\\ 7)$ is their point of intersection, B$(0;\\ -1)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(2) = p^{2} - 2 = 7 \\;\\Rightarrow\\; p^{2} = 9 \\;\\Rightarrow\\; p = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "p > 1 \\Rightarrow f \\text{ increases from the asymptote } y = -2: \\quad y > -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{7 x}{3} + \\frac{7}{3}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = \\frac{3 x}{7} - 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": 2,
+   "ay": 7,
+   "by": -1,
+   "g_expr": "7*x/3 + 7/3",
+   "g_intercept": "7/3",
+   "g_slope": "7/3",
+   "ginv_expr": "3*x/7 - 1",
+   "ginv_intercept": "-1",
+   "ginv_slope": "3/7",
+   "p": "3",
+   "p_val": "3",
+   "q": -2,
+   "range_set": "Interval.open(-2, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "1/2",
+   "4",
+   "Interval.open(4, oo)",
+   "-8/7",
+   "40/7 - 8*x/7",
+   "5 - 7*x/8"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "1cab23656142c9b7",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 8)$ is their point of intersection, B$(0;\\ 5)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 5 \\;\\Rightarrow\\; q = 4",
+      "f(-2) = p^{-2} + 4 = 8 \\;\\Rightarrow\\; p^{-2} = 4 \\;\\Rightarrow\\; p^{2} = \\frac{1}{4} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 4: \\quad y > 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 5) \\;\\Rightarrow\\; g \\text{ through } (5;\\ 0)",
+      "m = \\dfrac{8 - 0}{-2 - (5)} = - \\frac{8}{7}",
+      "0 = - \\frac{8}{7}(5) + c \\;\\Rightarrow\\; c = \\frac{40}{7}",
+      "g(x) = \\frac{40}{7} - \\frac{8 x}{7}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{40}{7} - \\frac{8 x}{7}, \\text{ solve for } y",
+      "g^{-1}(x) = 5 - \\frac{7 x}{8}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "1cab23656142c9b7",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 8)$ is their point of intersection, B$(0;\\ 5)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-2) = p^{-2} + 4 = 8 \\;\\Rightarrow\\; p^{-2} = 4 \\;\\Rightarrow\\; p^{2} = \\frac{1}{4} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 4: \\quad y > 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{40}{7} - \\frac{8 x}{7}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 5 - \\frac{7 x}{8}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -2,
+   "ay": 8,
+   "by": 5,
+   "g_expr": "40/7 - 8*x/7",
+   "g_intercept": "40/7",
+   "g_slope": "-8/7",
+   "ginv_expr": "5 - 7*x/8",
+   "ginv_intercept": "5",
+   "ginv_slope": "-7/8",
+   "p": "1/2",
+   "p_val": "1/2",
+   "q": 4,
+   "range_set": "Interval.open(4, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "1/3",
+   "-5",
+   "Interval.open(-5, oo)",
+   "2",
+   "2*x + 8",
+   "x/2 - 4"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "4f1fbe3da6eca412",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 4)$ is their point of intersection, B$(0;\\ -4)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = -4 \\;\\Rightarrow\\; q = -5",
+      "f(-2) = p^{-2} - 5 = 4 \\;\\Rightarrow\\; p^{-2} = 9 \\;\\Rightarrow\\; p^{2} = \\frac{1}{9} \\;\\Rightarrow\\; p = \\frac{1}{3}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -5: \\quad y > -5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ -4) \\;\\Rightarrow\\; g \\text{ through } (-4;\\ 0)",
+      "m = \\dfrac{4 - 0}{-2 - (-4)} = 2",
+      "0 = 2(-4) + c \\;\\Rightarrow\\; c = 8",
+      "g(x) = 2 x + 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = 2 x + 8, \\text{ solve for } y",
+      "g^{-1}(x) = \\frac{x}{2} - 4"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "4f1fbe3da6eca412",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 4)$ is their point of intersection, B$(0;\\ -4)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-2) = p^{-2} - 5 = 4 \\;\\Rightarrow\\; p^{-2} = 9 \\;\\Rightarrow\\; p^{2} = \\frac{1}{9} \\;\\Rightarrow\\; p = \\frac{1}{3}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = -5: \\quad y > -5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = 2 x + 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = \\frac{x}{2} - 4"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -2,
+   "ay": 4,
+   "by": -4,
+   "g_expr": "2*x + 8",
+   "g_intercept": "8",
+   "g_slope": "2",
+   "ginv_expr": "x/2 - 4",
+   "ginv_intercept": "-4",
+   "ginv_slope": "1/2",
+   "p": "1/3",
+   "p_val": "1/3",
+   "q": -5,
+   "range_set": "Interval.open(-5, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "1/2",
+   "1",
+   "Interval.open(1, oo)",
+   "-9/5",
+   "18/5 - 9*x/5",
+   "2 - 5*x/9"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "7fe81fe51b3c2d85",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-3;\\ 9)$ is their point of intersection, B$(0;\\ 2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 2 \\;\\Rightarrow\\; q = 1",
+      "f(-3) = p^{-3} + 1 = 9 \\;\\Rightarrow\\; p^{-3} = 8 \\;\\Rightarrow\\; p^{3} = \\frac{1}{8} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 1: \\quad y > 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 2) \\;\\Rightarrow\\; g \\text{ through } (2;\\ 0)",
+      "m = \\dfrac{9 - 0}{-3 - (2)} = - \\frac{9}{5}",
+      "0 = - \\frac{9}{5}(2) + c \\;\\Rightarrow\\; c = \\frac{18}{5}",
+      "g(x) = \\frac{18}{5} - \\frac{9 x}{5}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{18}{5} - \\frac{9 x}{5}, \\text{ solve for } y",
+      "g^{-1}(x) = 2 - \\frac{5 x}{9}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "7fe81fe51b3c2d85",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-3;\\ 9)$ is their point of intersection, B$(0;\\ 2)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-3) = p^{-3} + 1 = 9 \\;\\Rightarrow\\; p^{-3} = 8 \\;\\Rightarrow\\; p^{3} = \\frac{1}{8} \\;\\Rightarrow\\; p = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 1: \\quad y > 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{18}{5} - \\frac{9 x}{5}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 2 - \\frac{5 x}{9}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -3,
+   "ay": 9,
+   "by": 2,
+   "g_expr": "18/5 - 9*x/5",
+   "g_intercept": "18/5",
+   "g_slope": "-9/5",
+   "ginv_expr": "2 - 5*x/9",
+   "ginv_intercept": "2",
+   "ginv_slope": "-5/9",
+   "p": "1/2",
+   "p_val": "1/2",
+   "q": 1,
+   "range_set": "Interval.open(1, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "1/4",
+   "5",
+   "Interval.open(5, oo)",
+   "-21/8",
+   "63/4 - 21*x/8",
+   "6 - 8*x/21"
+  ],
+  "card": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "ed8ee1876f496732",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 21)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(0) = 1 + q = 6 \\;\\Rightarrow\\; q = 5",
+      "f(-2) = p^{-2} + 5 = 21 \\;\\Rightarrow\\; p^{-2} = 16 \\;\\Rightarrow\\; p^{2} = \\frac{1}{16} \\;\\Rightarrow\\; p = \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g^{-1} \\text{ through } B(0;\\ 6) \\;\\Rightarrow\\; g \\text{ through } (6;\\ 0)",
+      "m = \\dfrac{21 - 0}{-2 - (6)} = - \\frac{21}{8}",
+      "0 = - \\frac{21}{8}(6) + c \\;\\Rightarrow\\; c = \\frac{63}{4}",
+      "g(x) = \\frac{63}{4} - \\frac{21 x}{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{swap } x \\leftrightarrow y \\text{ in } y = \\frac{63}{4} - \\frac{21 x}{8}, \\text{ solve for } y",
+      "g^{-1}(x) = 6 - \\frac{8 x}{21}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = p^x + q \\qquad g(x) = mx + c",
+   "graph_svg": "ed8ee1876f496732",
+   "instruction": "The graphs of $f(x) = p^x + q$ and $g(x) = mx + c$ are drawn below. A$(-2;\\ 21)$ is their point of intersection, B$(0;\\ 6)$ is the $y$-intercept of $f$, and E is the $x$-intercept of $g$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the values of $p$ and $q$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(-2) = p^{-2} + 5 = 21 \\;\\Rightarrow\\; p^{-2} = 16 \\;\\Rightarrow\\; p^{2} = \\frac{1}{16} \\;\\Rightarrow\\; p = \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "0 < p < 1 \\Rightarrow f \\text{ decreases towards the asymptote } y = 5: \\quad y > 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g^{-1}$, the inverse of $g$, also passes through B. Determine the equation of $g$ in the form $y = \\ldots$",
+     "marks": 4,
+     "memo_steps": [
+      "g(x) = \\frac{63}{4} - \\frac{21 x}{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "g^{-1}(x) = 6 - \\frac{8 x}{21}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ax": -2,
+   "ay": 21,
+   "by": 6,
+   "g_expr": "63/4 - 21*x/8",
+   "g_intercept": "63/4",
+   "g_slope": "-21/8",
+   "ginv_expr": "6 - 8*x/21",
+   "ginv_intercept": "6",
+   "ginv_slope": "-8/21",
+   "p": "1/4",
+   "p_val": "1/4",
+   "q": 5,
+   "range_set": "Interval.open(5, oo)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_val"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range_set"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_slope"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_expr"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ginv_expr"
+   }
+  ]
+ }
+}

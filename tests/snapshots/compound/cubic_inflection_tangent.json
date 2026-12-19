@@ -1,0 +1,6122 @@
+{
+ "0": {
+  "canonicals": [
+   "frozenset({2, -2})",
+   "frozenset({(2, 0), (-2, 32)})",
+   "Interval.open(0, 32)",
+   "0",
+   "16",
+   "-12",
+   "16 - 12*x",
+   "94.76"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 12 x + 16 = (x - 2)^2(x + 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 12 = 0",
+      "x^{2} - 4 = 0",
+      "(x + 2)(x - 2) = 0",
+      "x = -2 \\text{ or } x = 2",
+      "f(-2) = 32,\\quad f(2) = 0",
+      "(-2;\\ 32) \\text{ and } (2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ (x - 2)^2(x + 4) = 0",
+      "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -4",
+      "f(0) = 16",
+      "\\text{turning points: } (2;\\ 0) \\text{ and } (-2;\\ 32)",
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "c6bf65104989ff91",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 32"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 6 x = 0 \\;\\Rightarrow\\; x = 0",
+      "f(0) = 16:\\quad (0;\\ 16)",
+      "m = f'(0) = -12",
+      "16 = -12(0) + c \\;\\Rightarrow\\; c = 16",
+      "y = -12x + 16"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = -12\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
+      "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 12 x + 16 = (x - 2)^2(x + 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-2;\\ 32) \\text{ and } (2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "c6bf65104989ff91",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 32"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = -12x + 16"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 1,
+   "f_expanded": "x**3 - 12*x + 16",
+   "inclination": 94.76,
+   "inflection_x": 0,
+   "inflection_y": 16,
+   "k_set": "Interval.open(0, 32)",
+   "m": -12,
+   "r": 2,
+   "s": -4,
+   "stationary_x": "frozenset({2, -2})",
+   "tangent_rhs": "16 - 12*x",
+   "tp_coords": "frozenset({(2, 0), (-2, 32)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "frozenset({0, -2})",
+   "frozenset({(-2, 0), (0, 4)})",
+   "Interval.open(0, 4)",
+   "-1",
+   "2",
+   "3",
+   "3*x + 5",
+   "71.57"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} - 3 x^{2} + 4 = -(x + 2)^2(x - 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} - 6 x = 0",
+      "x^{2} + 2 x = 0",
+      "x(x + 2) = 0",
+      "x = -2 \\text{ or } x = 0",
+      "f(-2) = 0,\\quad f(0) = 4",
+      "(-2;\\ 0) \\text{ and } (0;\\ 4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x + 2)^2(x - 1) = 0",
+      "x = -2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 1",
+      "f(0) = 4",
+      "\\text{turning points: } (-2;\\ 0) \\text{ and } (0;\\ 4)\\text{, the second also the } y\\text{-intercept}",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "291e72acf760e289",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = - 6 x - 6 = 0 \\;\\Rightarrow\\; x = -1",
+      "f(-1) = 2:\\quad (-1;\\ 2)",
+      "m = f'(-1) = 3",
+      "2 = 3(-1) + c \\;\\Rightarrow\\; c = 5",
+      "y = 3x + 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 3",
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} - 3 x^{2} + 4 = -(x + 2)^2(x - 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-2;\\ 0) \\text{ and } (0;\\ 4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "291e72acf760e289",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 3x + 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 - 3*x**2 + 4",
+   "inclination": 71.57,
+   "inflection_x": -1,
+   "inflection_y": 2,
+   "k_set": "Interval.open(0, 4)",
+   "m": 3,
+   "r": -2,
+   "s": 1,
+   "stationary_x": "frozenset({0, -2})",
+   "tangent_rhs": "3*x + 5",
+   "tp_coords": "frozenset({(-2, 0), (0, 4)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "frozenset({1, -1})",
+   "frozenset({(-1, 0), (1, 8)})",
+   "Interval.open(0, 8)",
+   "0",
+   "4",
+   "6",
+   "6*x + 4",
+   "80.54"
+  ],
+  "card": {
+   "display_math": "f(x) = - 2 x^{3} + 6 x + 4 = -2(x + 1)^2(x - 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 6 - 6 x^{2} = 0",
+      "x^{2} - 1 = 0",
+      "(x + 1)(x - 1) = 0",
+      "x = -1 \\text{ or } x = 1",
+      "f(-1) = 0,\\quad f(1) = 8",
+      "(-1;\\ 0) \\text{ and } (1;\\ 8)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -2(x + 1)^2(x - 2) = 0",
+      "x = -1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 2",
+      "f(0) = 4",
+      "\\text{turning points: } (-1;\\ 0) \\text{ and } (1;\\ 8)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "459ff74f3c0ccd44",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = - 12 x = 0 \\;\\Rightarrow\\; x = 0",
+      "f(0) = 4:\\quad (0;\\ 4)",
+      "m = f'(0) = 6",
+      "4 = 6(0) + c \\;\\Rightarrow\\; c = 4",
+      "y = 6x + 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 6",
+      "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - 2 x^{3} + 6 x + 4 = -2(x + 1)^2(x - 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-1;\\ 0) \\text{ and } (1;\\ 8)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "459ff74f3c0ccd44",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 6x + 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "f_expanded": "-2*x**3 + 6*x + 4",
+   "inclination": 80.54,
+   "inflection_x": 0,
+   "inflection_y": 4,
+   "k_set": "Interval.open(0, 8)",
+   "m": 6,
+   "r": -1,
+   "s": 2,
+   "stationary_x": "frozenset({1, -1})",
+   "tangent_rhs": "6*x + 4",
+   "tp_coords": "frozenset({(-1, 0), (1, 8)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "frozenset({3, 5})",
+   "frozenset({(5, 0), (3, 4)})",
+   "Interval.open(0, 4)",
+   "4",
+   "2",
+   "-3",
+   "14 - 3*x",
+   "108.43"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 12 x^{2} + 45 x - 50 = (x - 5)^2(x - 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 24 x + 45 = 0",
+      "x^{2} - 8 x + 15 = 0",
+      "(x - 3)(x - 5) = 0",
+      "x = 3 \\text{ or } x = 5",
+      "f(3) = 4,\\quad f(5) = 0",
+      "(3;\\ 4) \\text{ and } (5;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ (x - 5)^2(x - 2) = 0",
+      "x = 5\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 2",
+      "f(0) = -50",
+      "\\text{turning points: } (5;\\ 0) \\text{ and } (3;\\ 4)",
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "a12519c43762743e",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 6 x - 24 = 0 \\;\\Rightarrow\\; x = 4",
+      "f(4) = 2:\\quad (4;\\ 2)",
+      "m = f'(4) = -3",
+      "2 = -3(4) + c \\;\\Rightarrow\\; c = 14",
+      "y = -3x + 14"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = -3\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
+      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 12 x^{2} + 45 x - 50 = (x - 5)^2(x - 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(3;\\ 4) \\text{ and } (5;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "a12519c43762743e",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = -3x + 14"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 1,
+   "f_expanded": "x**3 - 12*x**2 + 45*x - 50",
+   "inclination": 108.43,
+   "inflection_x": 4,
+   "inflection_y": 2,
+   "k_set": "Interval.open(0, 4)",
+   "m": -3,
+   "r": 5,
+   "s": 2,
+   "stationary_x": "frozenset({3, 5})",
+   "tangent_rhs": "14 - 3*x",
+   "tp_coords": "frozenset({(5, 0), (3, 4)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "frozenset({0, -2})",
+   "frozenset({(-2, 0), (0, -8)})",
+   "Interval.open(-8, 0)",
+   "-1",
+   "-4",
+   "-6",
+   "-6*x - 10",
+   "99.46"
+  ],
+  "card": {
+   "display_math": "f(x) = 2 x^{3} + 6 x^{2} - 8 = 2(x + 2)^2(x - 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 6 x^{2} + 12 x = 0",
+      "x^{2} + 2 x = 0",
+      "x(x + 2) = 0",
+      "x = -2 \\text{ or } x = 0",
+      "f(-2) = 0,\\quad f(0) = -8",
+      "(-2;\\ 0) \\text{ and } (0;\\ -8)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ 2(x + 2)^2(x - 1) = 0",
+      "x = -2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 1",
+      "f(0) = -8",
+      "\\text{turning points: } (-2;\\ 0) \\text{ and } (0;\\ -8)\\text{, the second also the } y\\text{-intercept}",
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "718f388db9fb29e5",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-8 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 12 x + 12 = 0 \\;\\Rightarrow\\; x = -1",
+      "f(-1) = -4:\\quad (-1;\\ -4)",
+      "m = f'(-1) = -6",
+      "-4 = -6(-1) + c \\;\\Rightarrow\\; c = -10",
+      "y = -6x - 10"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = -6\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
+      "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = 2 x^{3} + 6 x^{2} - 8 = 2(x + 2)^2(x - 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-2;\\ 0) \\text{ and } (0;\\ -8)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "718f388db9fb29e5",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-8 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = -6x - 10"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "f_expanded": "2*x**3 + 6*x**2 - 8",
+   "inclination": 99.46,
+   "inflection_x": -1,
+   "inflection_y": -4,
+   "k_set": "Interval.open(-8, 0)",
+   "m": -6,
+   "r": -2,
+   "s": 1,
+   "stationary_x": "frozenset({0, -2})",
+   "tangent_rhs": "-6*x - 10",
+   "tp_coords": "frozenset({(-2, 0), (0, -8)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "frozenset({3, 5})",
+   "frozenset({(3, -4), (5, 0)})",
+   "Interval.open(-4, 0)",
+   "4",
+   "-2",
+   "3",
+   "3*x - 14",
+   "71.57"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} + 12 x^{2} - 45 x + 50 = -(x - 5)^2(x - 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} + 24 x - 45 = 0",
+      "x^{2} - 8 x + 15 = 0",
+      "(x - 3)(x - 5) = 0",
+      "x = 3 \\text{ or } x = 5",
+      "f(3) = -4,\\quad f(5) = 0",
+      "(3;\\ -4) \\text{ and } (5;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x - 5)^2(x - 2) = 0",
+      "x = 5\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 2",
+      "f(0) = 50",
+      "\\text{turning points: } (5;\\ 0) \\text{ and } (3;\\ -4)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "cafdad7aa0b10a90",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 24 - 6 x = 0 \\;\\Rightarrow\\; x = 4",
+      "f(4) = -2:\\quad (4;\\ -2)",
+      "m = f'(4) = 3",
+      "-2 = 3(4) + c \\;\\Rightarrow\\; c = -14",
+      "y = 3x - 14"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 3",
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} + 12 x^{2} - 45 x + 50 = -(x - 5)^2(x - 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(3;\\ -4) \\text{ and } (5;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "cafdad7aa0b10a90",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 3x - 14"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 + 12*x**2 - 45*x + 50",
+   "inclination": 71.57,
+   "inflection_x": 4,
+   "inflection_y": -2,
+   "k_set": "Interval.open(-4, 0)",
+   "m": 3,
+   "r": 5,
+   "s": 2,
+   "stationary_x": "frozenset({3, 5})",
+   "tangent_rhs": "3*x - 14",
+   "tp_coords": "frozenset({(3, -4), (5, 0)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "frozenset({0, -4})",
+   "frozenset({(-4, 0), (0, 32)})",
+   "Interval.open(0, 32)",
+   "-2",
+   "16",
+   "12",
+   "12*x + 40",
+   "85.24"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} - 6 x^{2} + 32 = -(x + 4)^2(x - 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} - 12 x = 0",
+      "x^{2} + 4 x = 0",
+      "x(x + 4) = 0",
+      "x = -4 \\text{ or } x = 0",
+      "f(-4) = 0,\\quad f(0) = 32",
+      "(-4;\\ 0) \\text{ and } (0;\\ 32)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x + 4)^2(x - 2) = 0",
+      "x = -4\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 2",
+      "f(0) = 32",
+      "\\text{turning points: } (-4;\\ 0) \\text{ and } (0;\\ 32)\\text{, the second also the } y\\text{-intercept}",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "c45a8870846d084e",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 32"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = - 6 x - 12 = 0 \\;\\Rightarrow\\; x = -2",
+      "f(-2) = 16:\\quad (-2;\\ 16)",
+      "m = f'(-2) = 12",
+      "16 = 12(-2) + c \\;\\Rightarrow\\; c = 40",
+      "y = 12x + 40"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 12",
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} - 6 x^{2} + 32 = -(x + 4)^2(x - 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-4;\\ 0) \\text{ and } (0;\\ 32)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "c45a8870846d084e",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 32"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 12x + 40"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 - 6*x**2 + 32",
+   "inclination": 85.24,
+   "inflection_x": -2,
+   "inflection_y": 16,
+   "k_set": "Interval.open(0, 32)",
+   "m": 12,
+   "r": -4,
+   "s": 2,
+   "stationary_x": "frozenset({0, -4})",
+   "tangent_rhs": "12*x + 40",
+   "tp_coords": "frozenset({(-4, 0), (0, 32)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "frozenset({0, 2})",
+   "frozenset({(0, -4), (2, 0)})",
+   "Interval.open(-4, 0)",
+   "1",
+   "-2",
+   "3",
+   "3*x - 5",
+   "71.57"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} + 3 x^{2} - 4 = -(x - 2)^2(x + 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} + 6 x = 0",
+      "x^{2} - 2 x = 0",
+      "x(x - 2) = 0",
+      "x = 0 \\text{ or } x = 2",
+      "f(0) = -4,\\quad f(2) = 0",
+      "(0;\\ -4) \\text{ and } (2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x - 2)^2(x + 1) = 0",
+      "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -1",
+      "f(0) = -4",
+      "\\text{turning points: } (2;\\ 0) \\text{ and } (0;\\ -4)\\text{, the second also the } y\\text{-intercept}",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "83ddb41b75eea46c",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 6 - 6 x = 0 \\;\\Rightarrow\\; x = 1",
+      "f(1) = -2:\\quad (1;\\ -2)",
+      "m = f'(1) = 3",
+      "-2 = 3(1) + c \\;\\Rightarrow\\; c = -5",
+      "y = 3x - 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 3",
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} + 3 x^{2} - 4 = -(x - 2)^2(x + 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(0;\\ -4) \\text{ and } (2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "83ddb41b75eea46c",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 3x - 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 + 3*x**2 - 4",
+   "inclination": 71.57,
+   "inflection_x": 1,
+   "inflection_y": -2,
+   "k_set": "Interval.open(-4, 0)",
+   "m": 3,
+   "r": 2,
+   "s": -1,
+   "stationary_x": "frozenset({0, 2})",
+   "tangent_rhs": "3*x - 5",
+   "tp_coords": "frozenset({(0, -4), (2, 0)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "frozenset({1, -3})",
+   "frozenset({(1, 0), (-3, 32)})",
+   "Interval.open(0, 32)",
+   "-1",
+   "16",
+   "-12",
+   "4 - 12*x",
+   "94.76"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} + 3 x^{2} - 9 x + 5 = (x - 1)^2(x + 5)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 6 x - 9 = 0",
+      "x^{2} + 2 x - 3 = 0",
+      "(x + 3)(x - 1) = 0",
+      "x = -3 \\text{ or } x = 1",
+      "f(-3) = 32,\\quad f(1) = 0",
+      "(-3;\\ 32) \\text{ and } (1;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ (x - 1)^2(x + 5) = 0",
+      "x = 1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -5",
+      "f(0) = 5",
+      "\\text{turning points: } (1;\\ 0) \\text{ and } (-3;\\ 32)",
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "d8d8d87a7cb81e52",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 32"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 6 x + 6 = 0 \\;\\Rightarrow\\; x = -1",
+      "f(-1) = 16:\\quad (-1;\\ 16)",
+      "m = f'(-1) = -12",
+      "16 = -12(-1) + c \\;\\Rightarrow\\; c = 4",
+      "y = -12x + 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = -12\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
+      "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} + 3 x^{2} - 9 x + 5 = (x - 1)^2(x + 5)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-3;\\ 32) \\text{ and } (1;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "d8d8d87a7cb81e52",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 32"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = -12x + 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 1,
+   "f_expanded": "x**3 + 3*x**2 - 9*x + 5",
+   "inclination": 94.76,
+   "inflection_x": -1,
+   "inflection_y": 16,
+   "k_set": "Interval.open(0, 32)",
+   "m": -12,
+   "r": 1,
+   "s": -5,
+   "stationary_x": "frozenset({1, -3})",
+   "tangent_rhs": "4 - 12*x",
+   "tp_coords": "frozenset({(1, 0), (-3, 32)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "frozenset({2, 4})",
+   "frozenset({(2, 0), (4, -8)})",
+   "Interval.open(-8, 0)",
+   "3",
+   "-4",
+   "-6",
+   "14 - 6*x",
+   "99.46"
+  ],
+  "card": {
+   "display_math": "f(x) = 2 x^{3} - 18 x^{2} + 48 x - 40 = 2(x - 2)^2(x - 5)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 6 x^{2} - 36 x + 48 = 0",
+      "x^{2} - 6 x + 8 = 0",
+      "(x - 2)(x - 4) = 0",
+      "x = 2 \\text{ or } x = 4",
+      "f(2) = 0,\\quad f(4) = -8",
+      "(2;\\ 0) \\text{ and } (4;\\ -8)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ 2(x - 2)^2(x - 5) = 0",
+      "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 5",
+      "f(0) = -40",
+      "\\text{turning points: } (2;\\ 0) \\text{ and } (4;\\ -8)",
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "1d5ebd685302d743",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-8 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 12 x - 36 = 0 \\;\\Rightarrow\\; x = 3",
+      "f(3) = -4:\\quad (3;\\ -4)",
+      "m = f'(3) = -6",
+      "-4 = -6(3) + c \\;\\Rightarrow\\; c = 14",
+      "y = -6x + 14"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = -6\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
+      "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = 2 x^{3} - 18 x^{2} + 48 x - 40 = 2(x - 2)^2(x - 5)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(2;\\ 0) \\text{ and } (4;\\ -8)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "1d5ebd685302d743",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-8 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = -6x + 14"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "f_expanded": "2*x**3 - 18*x**2 + 48*x - 40",
+   "inclination": 99.46,
+   "inflection_x": 3,
+   "inflection_y": -4,
+   "k_set": "Interval.open(-8, 0)",
+   "m": -6,
+   "r": 2,
+   "s": 5,
+   "stationary_x": "frozenset({2, 4})",
+   "tangent_rhs": "14 - 6*x",
+   "tp_coords": "frozenset({(2, 0), (4, -8)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "frozenset({1, -1})",
+   "frozenset({(1, 0), (-1, -4)})",
+   "Interval.open(-4, 0)",
+   "0",
+   "-2",
+   "3",
+   "3*x - 2",
+   "71.57"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} + 3 x - 2 = -(x - 1)^2(x + 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 - 3 x^{2} = 0",
+      "x^{2} - 1 = 0",
+      "(x + 1)(x - 1) = 0",
+      "x = -1 \\text{ or } x = 1",
+      "f(-1) = -4,\\quad f(1) = 0",
+      "(-1;\\ -4) \\text{ and } (1;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x - 1)^2(x + 2) = 0",
+      "x = 1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -2",
+      "f(0) = -2",
+      "\\text{turning points: } (1;\\ 0) \\text{ and } (-1;\\ -4)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "12faadb829db67ec",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = - 6 x = 0 \\;\\Rightarrow\\; x = 0",
+      "f(0) = -2:\\quad (0;\\ -2)",
+      "m = f'(0) = 3",
+      "-2 = 3(0) + c \\;\\Rightarrow\\; c = -2",
+      "y = 3x - 2"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 3",
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} + 3 x - 2 = -(x - 1)^2(x + 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-1;\\ -4) \\text{ and } (1;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "12faadb829db67ec",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 3x - 2"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 + 3*x - 2",
+   "inclination": 71.57,
+   "inflection_x": 0,
+   "inflection_y": -2,
+   "k_set": "Interval.open(-4, 0)",
+   "m": 3,
+   "r": 1,
+   "s": -2,
+   "stationary_x": "frozenset({1, -1})",
+   "tangent_rhs": "3*x - 2",
+   "tp_coords": "frozenset({(1, 0), (-1, -4)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "frozenset({1, -1})",
+   "frozenset({(1, 0), (-1, -8)})",
+   "Interval.open(-8, 0)",
+   "0",
+   "-4",
+   "6",
+   "6*x - 4",
+   "80.54"
+  ],
+  "card": {
+   "display_math": "f(x) = - 2 x^{3} + 6 x - 4 = -2(x - 1)^2(x + 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 6 - 6 x^{2} = 0",
+      "x^{2} - 1 = 0",
+      "(x + 1)(x - 1) = 0",
+      "x = -1 \\text{ or } x = 1",
+      "f(-1) = -8,\\quad f(1) = 0",
+      "(-1;\\ -8) \\text{ and } (1;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -2(x - 1)^2(x + 2) = 0",
+      "x = 1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -2",
+      "f(0) = -4",
+      "\\text{turning points: } (1;\\ 0) \\text{ and } (-1;\\ -8)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "74dc6c6bee535e36",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-8 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = - 12 x = 0 \\;\\Rightarrow\\; x = 0",
+      "f(0) = -4:\\quad (0;\\ -4)",
+      "m = f'(0) = 6",
+      "-4 = 6(0) + c \\;\\Rightarrow\\; c = -4",
+      "y = 6x - 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 6",
+      "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - 2 x^{3} + 6 x - 4 = -2(x - 1)^2(x + 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-1;\\ -8) \\text{ and } (1;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "74dc6c6bee535e36",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-8 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 6x - 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "f_expanded": "-2*x**3 + 6*x - 4",
+   "inclination": 80.54,
+   "inflection_x": 0,
+   "inflection_y": -4,
+   "k_set": "Interval.open(-8, 0)",
+   "m": 6,
+   "r": 1,
+   "s": -2,
+   "stationary_x": "frozenset({1, -1})",
+   "tangent_rhs": "6*x - 4",
+   "tp_coords": "frozenset({(1, 0), (-1, -8)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "frozenset({0, 2})",
+   "frozenset({(0, -8), (2, 0)})",
+   "Interval.open(-8, 0)",
+   "1",
+   "-4",
+   "6",
+   "6*x - 10",
+   "80.54"
+  ],
+  "card": {
+   "display_math": "f(x) = - 2 x^{3} + 6 x^{2} - 8 = -2(x - 2)^2(x + 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 6 x^{2} + 12 x = 0",
+      "x^{2} - 2 x = 0",
+      "x(x - 2) = 0",
+      "x = 0 \\text{ or } x = 2",
+      "f(0) = -8,\\quad f(2) = 0",
+      "(0;\\ -8) \\text{ and } (2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -2(x - 2)^2(x + 1) = 0",
+      "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -1",
+      "f(0) = -8",
+      "\\text{turning points: } (2;\\ 0) \\text{ and } (0;\\ -8)\\text{, the second also the } y\\text{-intercept}",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "86151317da3c7de9",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-8 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 12 - 12 x = 0 \\;\\Rightarrow\\; x = 1",
+      "f(1) = -4:\\quad (1;\\ -4)",
+      "m = f'(1) = 6",
+      "-4 = 6(1) + c \\;\\Rightarrow\\; c = -10",
+      "y = 6x - 10"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 6",
+      "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - 2 x^{3} + 6 x^{2} - 8 = -2(x - 2)^2(x + 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(0;\\ -8) \\text{ and } (2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "86151317da3c7de9",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-8 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 6x - 10"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "f_expanded": "-2*x**3 + 6*x**2 - 8",
+   "inclination": 80.54,
+   "inflection_x": 1,
+   "inflection_y": -4,
+   "k_set": "Interval.open(-8, 0)",
+   "m": 6,
+   "r": 2,
+   "s": -1,
+   "stationary_x": "frozenset({0, 2})",
+   "tangent_rhs": "6*x - 10",
+   "tp_coords": "frozenset({(0, -8), (2, 0)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "frozenset({-3, -1})",
+   "frozenset({(-1, 0), (-3, -4)})",
+   "Interval.open(-4, 0)",
+   "-2",
+   "-2",
+   "3",
+   "3*x + 4",
+   "71.57"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} - 6 x^{2} - 9 x - 4 = -(x + 1)^2(x + 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} - 12 x - 9 = 0",
+      "x^{2} + 4 x + 3 = 0",
+      "(x + 3)(x + 1) = 0",
+      "x = -3 \\text{ or } x = -1",
+      "f(-3) = -4,\\quad f(-1) = 0",
+      "(-3;\\ -4) \\text{ and } (-1;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x + 1)^2(x + 4) = 0",
+      "x = -1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -4",
+      "f(0) = -4",
+      "\\text{turning points: } (-1;\\ 0) \\text{ and } (-3;\\ -4)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "76672b4f83ae591b",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = - 6 x - 12 = 0 \\;\\Rightarrow\\; x = -2",
+      "f(-2) = -2:\\quad (-2;\\ -2)",
+      "m = f'(-2) = 3",
+      "-2 = 3(-2) + c \\;\\Rightarrow\\; c = 4",
+      "y = 3x + 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 3",
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} - 6 x^{2} - 9 x - 4 = -(x + 1)^2(x + 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-3;\\ -4) \\text{ and } (-1;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "76672b4f83ae591b",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 3x + 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 - 6*x**2 - 9*x - 4",
+   "inclination": 71.57,
+   "inflection_x": -2,
+   "inflection_y": -2,
+   "k_set": "Interval.open(-4, 0)",
+   "m": 3,
+   "r": -1,
+   "s": -4,
+   "stationary_x": "frozenset({-3, -1})",
+   "tangent_rhs": "3*x + 4",
+   "tp_coords": "frozenset({(-1, 0), (-3, -4)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "frozenset({3, -1})",
+   "frozenset({(-1, 0), (3, 32)})",
+   "Interval.open(0, 32)",
+   "1",
+   "16",
+   "12",
+   "12*x + 4",
+   "85.24"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} + 3 x^{2} + 9 x + 5 = -(x + 1)^2(x - 5)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} + 6 x + 9 = 0",
+      "x^{2} - 2 x - 3 = 0",
+      "(x + 1)(x - 3) = 0",
+      "x = -1 \\text{ or } x = 3",
+      "f(-1) = 0,\\quad f(3) = 32",
+      "(-1;\\ 0) \\text{ and } (3;\\ 32)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x + 1)^2(x - 5) = 0",
+      "x = -1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 5",
+      "f(0) = 5",
+      "\\text{turning points: } (-1;\\ 0) \\text{ and } (3;\\ 32)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "54d5468ccf3225a5",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 32"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 6 - 6 x = 0 \\;\\Rightarrow\\; x = 1",
+      "f(1) = 16:\\quad (1;\\ 16)",
+      "m = f'(1) = 12",
+      "16 = 12(1) + c \\;\\Rightarrow\\; c = 4",
+      "y = 12x + 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 12",
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} + 3 x^{2} + 9 x + 5 = -(x + 1)^2(x - 5)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-1;\\ 0) \\text{ and } (3;\\ 32)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "54d5468ccf3225a5",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 32"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 12x + 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 + 3*x**2 + 9*x + 5",
+   "inclination": 85.24,
+   "inflection_x": 1,
+   "inflection_y": 16,
+   "k_set": "Interval.open(0, 32)",
+   "m": 12,
+   "r": -1,
+   "s": 5,
+   "stationary_x": "frozenset({3, -1})",
+   "tangent_rhs": "12*x + 4",
+   "tp_coords": "frozenset({(-1, 0), (3, 32)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "frozenset({0, -2})",
+   "frozenset({(-2, 0), (0, 4)})",
+   "Interval.open(0, 4)",
+   "-1",
+   "2",
+   "3",
+   "3*x + 5",
+   "71.57"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} - 3 x^{2} + 4 = -(x + 2)^2(x - 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} - 6 x = 0",
+      "x^{2} + 2 x = 0",
+      "x(x + 2) = 0",
+      "x = -2 \\text{ or } x = 0",
+      "f(-2) = 0,\\quad f(0) = 4",
+      "(-2;\\ 0) \\text{ and } (0;\\ 4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x + 2)^2(x - 1) = 0",
+      "x = -2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 1",
+      "f(0) = 4",
+      "\\text{turning points: } (-2;\\ 0) \\text{ and } (0;\\ 4)\\text{, the second also the } y\\text{-intercept}",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "291e72acf760e289",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = - 6 x - 6 = 0 \\;\\Rightarrow\\; x = -1",
+      "f(-1) = 2:\\quad (-1;\\ 2)",
+      "m = f'(-1) = 3",
+      "2 = 3(-1) + c \\;\\Rightarrow\\; c = 5",
+      "y = 3x + 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 3",
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} - 3 x^{2} + 4 = -(x + 2)^2(x - 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-2;\\ 0) \\text{ and } (0;\\ 4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "291e72acf760e289",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 3x + 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 - 3*x**2 + 4",
+   "inclination": 71.57,
+   "inflection_x": -1,
+   "inflection_y": 2,
+   "k_set": "Interval.open(0, 4)",
+   "m": 3,
+   "r": -2,
+   "s": 1,
+   "stationary_x": "frozenset({0, -2})",
+   "tangent_rhs": "3*x + 5",
+   "tp_coords": "frozenset({(-2, 0), (0, 4)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "frozenset({0, -4})",
+   "frozenset({(0, -32), (-4, 0)})",
+   "Interval.open(-32, 0)",
+   "-2",
+   "-16",
+   "-12",
+   "-12*x - 40",
+   "94.76"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} + 6 x^{2} - 32 = (x + 4)^2(x - 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 12 x = 0",
+      "x^{2} + 4 x = 0",
+      "x(x + 4) = 0",
+      "x = -4 \\text{ or } x = 0",
+      "f(-4) = 0,\\quad f(0) = -32",
+      "(-4;\\ 0) \\text{ and } (0;\\ -32)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ (x + 4)^2(x - 2) = 0",
+      "x = -4\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 2",
+      "f(0) = -32",
+      "\\text{turning points: } (-4;\\ 0) \\text{ and } (0;\\ -32)\\text{, the second also the } y\\text{-intercept}",
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "322365e645af1474",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-32 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 6 x + 12 = 0 \\;\\Rightarrow\\; x = -2",
+      "f(-2) = -16:\\quad (-2;\\ -16)",
+      "m = f'(-2) = -12",
+      "-16 = -12(-2) + c \\;\\Rightarrow\\; c = -40",
+      "y = -12x - 40"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = -12\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
+      "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} + 6 x^{2} - 32 = (x + 4)^2(x - 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-4;\\ 0) \\text{ and } (0;\\ -32)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "322365e645af1474",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-32 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = -12x - 40"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 1,
+   "f_expanded": "x**3 + 6*x**2 - 32",
+   "inclination": 94.76,
+   "inflection_x": -2,
+   "inflection_y": -16,
+   "k_set": "Interval.open(-32, 0)",
+   "m": -12,
+   "r": -4,
+   "s": 2,
+   "stationary_x": "frozenset({0, -4})",
+   "tangent_rhs": "-12*x - 40",
+   "tp_coords": "frozenset({(0, -32), (-4, 0)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "frozenset({2, -2})",
+   "frozenset({(2, 0), (-2, 32)})",
+   "Interval.open(0, 32)",
+   "0",
+   "16",
+   "-12",
+   "16 - 12*x",
+   "94.76"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 12 x + 16 = (x - 2)^2(x + 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 12 = 0",
+      "x^{2} - 4 = 0",
+      "(x + 2)(x - 2) = 0",
+      "x = -2 \\text{ or } x = 2",
+      "f(-2) = 32,\\quad f(2) = 0",
+      "(-2;\\ 32) \\text{ and } (2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ (x - 2)^2(x + 4) = 0",
+      "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -4",
+      "f(0) = 16",
+      "\\text{turning points: } (2;\\ 0) \\text{ and } (-2;\\ 32)",
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "c6bf65104989ff91",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 32"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 6 x = 0 \\;\\Rightarrow\\; x = 0",
+      "f(0) = 16:\\quad (0;\\ 16)",
+      "m = f'(0) = -12",
+      "16 = -12(0) + c \\;\\Rightarrow\\; c = 16",
+      "y = -12x + 16"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = -12\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
+      "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 12 x + 16 = (x - 2)^2(x + 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-2;\\ 32) \\text{ and } (2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "c6bf65104989ff91",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 32"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = -12x + 16"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = 180^\\circ + \\tan^{-1}(-12) = 180^\\circ - 85.24^\\circ = 94.76^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 1,
+   "f_expanded": "x**3 - 12*x + 16",
+   "inclination": 94.76,
+   "inflection_x": 0,
+   "inflection_y": 16,
+   "k_set": "Interval.open(0, 32)",
+   "m": -12,
+   "r": 2,
+   "s": -4,
+   "stationary_x": "frozenset({2, -2})",
+   "tangent_rhs": "16 - 12*x",
+   "tp_coords": "frozenset({(2, 0), (-2, 32)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "frozenset({1, 3})",
+   "frozenset({(1, 0), (3, -4)})",
+   "Interval.open(-4, 0)",
+   "2",
+   "-2",
+   "-3",
+   "4 - 3*x",
+   "108.43"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 6 x^{2} + 9 x - 4 = (x - 1)^2(x - 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 12 x + 9 = 0",
+      "x^{2} - 4 x + 3 = 0",
+      "(x - 1)(x - 3) = 0",
+      "x = 1 \\text{ or } x = 3",
+      "f(1) = 0,\\quad f(3) = -4",
+      "(1;\\ 0) \\text{ and } (3;\\ -4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ (x - 1)^2(x - 4) = 0",
+      "x = 1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 4",
+      "f(0) = -4",
+      "\\text{turning points: } (1;\\ 0) \\text{ and } (3;\\ -4)",
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "30aa23ca6913ead7",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 6 x - 12 = 0 \\;\\Rightarrow\\; x = 2",
+      "f(2) = -2:\\quad (2;\\ -2)",
+      "m = f'(2) = -3",
+      "-2 = -3(2) + c \\;\\Rightarrow\\; c = 4",
+      "y = -3x + 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = -3\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
+      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 6 x^{2} + 9 x - 4 = (x - 1)^2(x - 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(1;\\ 0) \\text{ and } (3;\\ -4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "30aa23ca6913ead7",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = -3x + 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 1,
+   "f_expanded": "x**3 - 6*x**2 + 9*x - 4",
+   "inclination": 108.43,
+   "inflection_x": 2,
+   "inflection_y": -2,
+   "k_set": "Interval.open(-4, 0)",
+   "m": -3,
+   "r": 1,
+   "s": 4,
+   "stationary_x": "frozenset({1, 3})",
+   "tangent_rhs": "4 - 3*x",
+   "tp_coords": "frozenset({(1, 0), (3, -4)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "frozenset({2, -2})",
+   "frozenset({(-2, -32), (2, 0)})",
+   "Interval.open(-32, 0)",
+   "0",
+   "-16",
+   "12",
+   "12*x - 16",
+   "85.24"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} + 12 x - 16 = -(x - 2)^2(x + 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 12 - 3 x^{2} = 0",
+      "x^{2} - 4 = 0",
+      "(x + 2)(x - 2) = 0",
+      "x = -2 \\text{ or } x = 2",
+      "f(-2) = -32,\\quad f(2) = 0",
+      "(-2;\\ -32) \\text{ and } (2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x - 2)^2(x + 4) = 0",
+      "x = 2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -4",
+      "f(0) = -16",
+      "\\text{turning points: } (2;\\ 0) \\text{ and } (-2;\\ -32)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "b92fb800ce80f02f",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-32 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = - 6 x = 0 \\;\\Rightarrow\\; x = 0",
+      "f(0) = -16:\\quad (0;\\ -16)",
+      "m = f'(0) = 12",
+      "-16 = 12(0) + c \\;\\Rightarrow\\; c = -16",
+      "y = 12x - 16"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 12",
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} + 12 x - 16 = -(x - 2)^2(x + 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-2;\\ -32) \\text{ and } (2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "b92fb800ce80f02f",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-32 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 12x - 16"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 + 12*x - 16",
+   "inclination": 85.24,
+   "inflection_x": 0,
+   "inflection_y": -16,
+   "k_set": "Interval.open(-32, 0)",
+   "m": 12,
+   "r": 2,
+   "s": -4,
+   "stationary_x": "frozenset({2, -2})",
+   "tangent_rhs": "12*x - 16",
+   "tp_coords": "frozenset({(-2, -32), (2, 0)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "frozenset({-3, -1})",
+   "frozenset({(-1, 0), (-3, 8)})",
+   "Interval.open(0, 8)",
+   "-2",
+   "4",
+   "-6",
+   "-6*x - 8",
+   "99.46"
+  ],
+  "card": {
+   "display_math": "f(x) = 2 x^{3} + 12 x^{2} + 18 x + 8 = 2(x + 1)^2(x + 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 6 x^{2} + 24 x + 18 = 0",
+      "x^{2} + 4 x + 3 = 0",
+      "(x + 3)(x + 1) = 0",
+      "x = -3 \\text{ or } x = -1",
+      "f(-3) = 8,\\quad f(-1) = 0",
+      "(-3;\\ 8) \\text{ and } (-1;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ 2(x + 1)^2(x + 4) = 0",
+      "x = -1\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -4",
+      "f(0) = 8",
+      "\\text{turning points: } (-1;\\ 0) \\text{ and } (-3;\\ 8)",
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "c82542e6dd4747a0",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 12 x + 24 = 0 \\;\\Rightarrow\\; x = -2",
+      "f(-2) = 4:\\quad (-2;\\ 4)",
+      "m = f'(-2) = -6",
+      "4 = -6(-2) + c \\;\\Rightarrow\\; c = -8",
+      "y = -6x - 8"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = -6\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
+      "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = 2 x^{3} + 12 x^{2} + 18 x + 8 = 2(x + 1)^2(x + 4)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-3;\\ 8) \\text{ and } (-1;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "c82542e6dd4747a0",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = -6x - 8"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "f_expanded": "2*x**3 + 12*x**2 + 18*x + 8",
+   "inclination": 99.46,
+   "inflection_x": -2,
+   "inflection_y": 4,
+   "k_set": "Interval.open(0, 8)",
+   "m": -6,
+   "r": -1,
+   "s": -4,
+   "stationary_x": "frozenset({-3, -1})",
+   "tangent_rhs": "-6*x - 8",
+   "tp_coords": "frozenset({(-1, 0), (-3, 8)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "frozenset({-5, -3})",
+   "frozenset({(-5, -4), (-3, 0)})",
+   "Interval.open(-4, 0)",
+   "-4",
+   "-2",
+   "3",
+   "3*x + 10",
+   "71.57"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} - 12 x^{2} - 45 x - 54 = -(x + 3)^2(x + 6)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} - 24 x - 45 = 0",
+      "x^{2} + 8 x + 15 = 0",
+      "(x + 5)(x + 3) = 0",
+      "x = -5 \\text{ or } x = -3",
+      "f(-5) = -4,\\quad f(-3) = 0",
+      "(-5;\\ -4) \\text{ and } (-3;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x + 3)^2(x + 6) = 0",
+      "x = -3\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -6",
+      "f(0) = -54",
+      "\\text{turning points: } (-3;\\ 0) \\text{ and } (-5;\\ -4)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "cff05cd64c6f5259",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = - 6 x - 24 = 0 \\;\\Rightarrow\\; x = -4",
+      "f(-4) = -2:\\quad (-4;\\ -2)",
+      "m = f'(-4) = 3",
+      "-2 = 3(-4) + c \\;\\Rightarrow\\; c = 10",
+      "y = 3x + 10"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 3",
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} - 12 x^{2} - 45 x - 54 = -(x + 3)^2(x + 6)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-5;\\ -4) \\text{ and } (-3;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "cff05cd64c6f5259",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 3x + 10"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 - 12*x**2 - 45*x - 54",
+   "inclination": 71.57,
+   "inflection_x": -4,
+   "inflection_y": -2,
+   "k_set": "Interval.open(-4, 0)",
+   "m": 3,
+   "r": -3,
+   "s": -6,
+   "stationary_x": "frozenset({-5, -3})",
+   "tangent_rhs": "3*x + 10",
+   "tp_coords": "frozenset({(-5, -4), (-3, 0)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "frozenset({2, 4})",
+   "frozenset({(2, -8), (4, 0)})",
+   "Interval.open(-8, 0)",
+   "3",
+   "-4",
+   "6",
+   "6*x - 22",
+   "80.54"
+  ],
+  "card": {
+   "display_math": "f(x) = - 2 x^{3} + 18 x^{2} - 48 x + 32 = -2(x - 4)^2(x - 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 6 x^{2} + 36 x - 48 = 0",
+      "x^{2} - 6 x + 8 = 0",
+      "(x - 2)(x - 4) = 0",
+      "x = 2 \\text{ or } x = 4",
+      "f(2) = -8,\\quad f(4) = 0",
+      "(2;\\ -8) \\text{ and } (4;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -2(x - 4)^2(x - 1) = 0",
+      "x = 4\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 1",
+      "f(0) = 32",
+      "\\text{turning points: } (4;\\ 0) \\text{ and } (2;\\ -8)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "7147cdbdf4801f58",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-8 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 36 - 12 x = 0 \\;\\Rightarrow\\; x = 3",
+      "f(3) = -4:\\quad (3;\\ -4)",
+      "m = f'(3) = 6",
+      "-4 = 6(3) + c \\;\\Rightarrow\\; c = -22",
+      "y = 6x - 22"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 6",
+      "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - 2 x^{3} + 18 x^{2} - 48 x + 32 = -2(x - 4)^2(x - 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(2;\\ -8) \\text{ and } (4;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "7147cdbdf4801f58",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-8 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 6x - 22"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(6) = 80.54^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "f_expanded": "-2*x**3 + 18*x**2 - 48*x + 32",
+   "inclination": 80.54,
+   "inflection_x": 3,
+   "inflection_y": -4,
+   "k_set": "Interval.open(-8, 0)",
+   "m": 6,
+   "r": 4,
+   "s": 1,
+   "stationary_x": "frozenset({2, 4})",
+   "tangent_rhs": "6*x - 22",
+   "tp_coords": "frozenset({(2, -8), (4, 0)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "frozenset({0, 4})",
+   "frozenset({(0, -32), (4, 0)})",
+   "Interval.open(-32, 0)",
+   "2",
+   "-16",
+   "12",
+   "12*x - 40",
+   "85.24"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} + 6 x^{2} - 32 = -(x - 4)^2(x + 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} + 12 x = 0",
+      "x^{2} - 4 x = 0",
+      "x(x - 4) = 0",
+      "x = 0 \\text{ or } x = 4",
+      "f(0) = -32,\\quad f(4) = 0",
+      "(0;\\ -32) \\text{ and } (4;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x - 4)^2(x + 2) = 0",
+      "x = 4\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -2",
+      "f(0) = -32",
+      "\\text{turning points: } (4;\\ 0) \\text{ and } (0;\\ -32)\\text{, the second also the } y\\text{-intercept}",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "83bcf8c7d305583f",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-32 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 12 - 6 x = 0 \\;\\Rightarrow\\; x = 2",
+      "f(2) = -16:\\quad (2;\\ -16)",
+      "m = f'(2) = 12",
+      "-16 = 12(2) + c \\;\\Rightarrow\\; c = -40",
+      "y = 12x - 40"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 12",
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} + 6 x^{2} - 32 = -(x - 4)^2(x + 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(0;\\ -32) \\text{ and } (4;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "83bcf8c7d305583f",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-32 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 12x - 40"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 + 6*x**2 - 32",
+   "inclination": 85.24,
+   "inflection_x": 2,
+   "inflection_y": -16,
+   "k_set": "Interval.open(-32, 0)",
+   "m": 12,
+   "r": 4,
+   "s": -2,
+   "stationary_x": "frozenset({0, 4})",
+   "tangent_rhs": "12*x - 40",
+   "tp_coords": "frozenset({(0, -32), (4, 0)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "frozenset({0, 4})",
+   "frozenset({(0, -32), (4, 0)})",
+   "Interval.open(-32, 0)",
+   "2",
+   "-16",
+   "12",
+   "12*x - 40",
+   "85.24"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} + 6 x^{2} - 32 = -(x - 4)^2(x + 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} + 12 x = 0",
+      "x^{2} - 4 x = 0",
+      "x(x - 4) = 0",
+      "x = 0 \\text{ or } x = 4",
+      "f(0) = -32,\\quad f(4) = 0",
+      "(0;\\ -32) \\text{ and } (4;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x - 4)^2(x + 2) = 0",
+      "x = 4\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -2",
+      "f(0) = -32",
+      "\\text{turning points: } (4;\\ 0) \\text{ and } (0;\\ -32)\\text{, the second also the } y\\text{-intercept}",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "83bcf8c7d305583f",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-32 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 12 - 6 x = 0 \\;\\Rightarrow\\; x = 2",
+      "f(2) = -16:\\quad (2;\\ -16)",
+      "m = f'(2) = 12",
+      "-16 = 12(2) + c \\;\\Rightarrow\\; c = -40",
+      "y = 12x - 40"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 12",
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} + 6 x^{2} - 32 = -(x - 4)^2(x + 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(0;\\ -32) \\text{ and } (4;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "83bcf8c7d305583f",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-32 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 12x - 40"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 + 6*x**2 - 32",
+   "inclination": 85.24,
+   "inflection_x": 2,
+   "inflection_y": -16,
+   "k_set": "Interval.open(-32, 0)",
+   "m": 12,
+   "r": 4,
+   "s": -2,
+   "stationary_x": "frozenset({0, 4})",
+   "tangent_rhs": "12*x - 40",
+   "tp_coords": "frozenset({(0, -32), (4, 0)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "frozenset({1, 5})",
+   "frozenset({(1, -32), (5, 0)})",
+   "Interval.open(-32, 0)",
+   "3",
+   "-16",
+   "12",
+   "12*x - 52",
+   "85.24"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} + 9 x^{2} - 15 x - 25 = -(x - 5)^2(x + 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} + 18 x - 15 = 0",
+      "x^{2} - 6 x + 5 = 0",
+      "(x - 1)(x - 5) = 0",
+      "x = 1 \\text{ or } x = 5",
+      "f(1) = -32,\\quad f(5) = 0",
+      "(1;\\ -32) \\text{ and } (5;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x - 5)^2(x + 1) = 0",
+      "x = 5\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -1",
+      "f(0) = -25",
+      "\\text{turning points: } (5;\\ 0) \\text{ and } (1;\\ -32)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "feaa3d6abfef4332",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-32 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 18 - 6 x = 0 \\;\\Rightarrow\\; x = 3",
+      "f(3) = -16:\\quad (3;\\ -16)",
+      "m = f'(3) = 12",
+      "-16 = 12(3) + c \\;\\Rightarrow\\; c = -52",
+      "y = 12x - 52"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 12",
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} + 9 x^{2} - 15 x - 25 = -(x - 5)^2(x + 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(1;\\ -32) \\text{ and } (5;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "feaa3d6abfef4332",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-32 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 12x - 52"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(12) = 85.24^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 + 9*x**2 - 15*x - 25",
+   "inclination": 85.24,
+   "inflection_x": 3,
+   "inflection_y": -16,
+   "k_set": "Interval.open(-32, 0)",
+   "m": 12,
+   "r": 5,
+   "s": -1,
+   "stationary_x": "frozenset({1, 5})",
+   "tangent_rhs": "12*x - 52",
+   "tp_coords": "frozenset({(1, -32), (5, 0)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "frozenset({-5, -3})",
+   "frozenset({(-5, 0), (-3, 4)})",
+   "Interval.open(0, 4)",
+   "-4",
+   "2",
+   "3",
+   "3*x + 14",
+   "71.57"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} - 12 x^{2} - 45 x - 50 = -(x + 5)^2(x + 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} - 24 x - 45 = 0",
+      "x^{2} + 8 x + 15 = 0",
+      "(x + 5)(x + 3) = 0",
+      "x = -5 \\text{ or } x = -3",
+      "f(-5) = 0,\\quad f(-3) = 4",
+      "(-5;\\ 0) \\text{ and } (-3;\\ 4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x + 5)^2(x + 2) = 0",
+      "x = -5\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -2",
+      "f(0) = -50",
+      "\\text{turning points: } (-5;\\ 0) \\text{ and } (-3;\\ 4)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "cc1893be7075e1ac",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = - 6 x - 24 = 0 \\;\\Rightarrow\\; x = -4",
+      "f(-4) = 2:\\quad (-4;\\ 2)",
+      "m = f'(-4) = 3",
+      "2 = 3(-4) + c \\;\\Rightarrow\\; c = 14",
+      "y = 3x + 14"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 3",
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} - 12 x^{2} - 45 x - 50 = -(x + 5)^2(x + 2)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-5;\\ 0) \\text{ and } (-3;\\ 4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "cc1893be7075e1ac",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 3x + 14"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 - 12*x**2 - 45*x - 50",
+   "inclination": 71.57,
+   "inflection_x": -4,
+   "inflection_y": 2,
+   "k_set": "Interval.open(0, 4)",
+   "m": 3,
+   "r": -5,
+   "s": -2,
+   "stationary_x": "frozenset({-5, -3})",
+   "tangent_rhs": "3*x + 14",
+   "tp_coords": "frozenset({(-5, 0), (-3, 4)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "frozenset({0, -2})",
+   "frozenset({(-2, 0), (0, -4)})",
+   "Interval.open(-4, 0)",
+   "-1",
+   "-2",
+   "-3",
+   "-3*x - 5",
+   "108.43"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} + 3 x^{2} - 4 = (x + 2)^2(x - 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} + 6 x = 0",
+      "x^{2} + 2 x = 0",
+      "x(x + 2) = 0",
+      "x = -2 \\text{ or } x = 0",
+      "f(-2) = 0,\\quad f(0) = -4",
+      "(-2;\\ 0) \\text{ and } (0;\\ -4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ (x + 2)^2(x - 1) = 0",
+      "x = -2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 1",
+      "f(0) = -4",
+      "\\text{turning points: } (-2;\\ 0) \\text{ and } (0;\\ -4)\\text{, the second also the } y\\text{-intercept}",
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "2f7e33ab1fcde4cb",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 6 x + 6 = 0 \\;\\Rightarrow\\; x = -1",
+      "f(-1) = -2:\\quad (-1;\\ -2)",
+      "m = f'(-1) = -3",
+      "-2 = -3(-1) + c \\;\\Rightarrow\\; c = -5",
+      "y = -3x - 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = -3\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
+      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} + 3 x^{2} - 4 = (x + 2)^2(x - 1)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-2;\\ 0) \\text{ and } (0;\\ -4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "2f7e33ab1fcde4cb",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "-4 < k < 0"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = -3x - 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = 180^\\circ + \\tan^{-1}(-3) = 180^\\circ - 71.57^\\circ = 108.43^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 1,
+   "f_expanded": "x**3 + 3*x**2 - 4",
+   "inclination": 108.43,
+   "inflection_x": -1,
+   "inflection_y": -2,
+   "k_set": "Interval.open(-4, 0)",
+   "m": -3,
+   "r": -2,
+   "s": 1,
+   "stationary_x": "frozenset({0, -2})",
+   "tangent_rhs": "-3*x - 5",
+   "tp_coords": "frozenset({(-2, 0), (0, -4)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "frozenset({3, 5})",
+   "frozenset({(5, 4), (3, 0)})",
+   "Interval.open(0, 4)",
+   "4",
+   "2",
+   "3",
+   "3*x - 10",
+   "71.57"
+  ],
+  "card": {
+   "display_math": "f(x) = - x^{3} + 12 x^{2} - 45 x + 54 = -(x - 3)^2(x - 6)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = - 3 x^{2} + 24 x - 45 = 0",
+      "x^{2} - 8 x + 15 = 0",
+      "(x - 3)(x - 5) = 0",
+      "x = 3 \\text{ or } x = 5",
+      "f(3) = 0,\\quad f(5) = 4",
+      "(3;\\ 0) \\text{ and } (5;\\ 4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ -(x - 3)^2(x - 6) = 0",
+      "x = 3\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = 6",
+      "f(0) = 54",
+      "\\text{turning points: } (3;\\ 0) \\text{ and } (5;\\ 4)",
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "ecf4a9a454f52265",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 24 - 6 x = 0 \\;\\Rightarrow\\; x = 4",
+      "f(4) = 2:\\quad (4;\\ 2)",
+      "m = f'(4) = 3",
+      "2 = 3(4) + c \\;\\Rightarrow\\; c = -10",
+      "y = 3x - 10"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = 3",
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = - x^{3} + 12 x^{2} - 45 x + 54 = -(x - 3)^2(x - 6)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(3;\\ 0) \\text{ and } (5;\\ 4)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a < 0:\\ f \\text{ falls to the right}"
+     ],
+     "memo_svg": "ecf4a9a454f52265",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = 3x - 10"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = \\tan^{-1}(3) = 71.57^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "f_expanded": "-x**3 + 12*x**2 - 45*x + 54",
+   "inclination": 71.57,
+   "inflection_x": 4,
+   "inflection_y": 2,
+   "k_set": "Interval.open(0, 4)",
+   "m": 3,
+   "r": 3,
+   "s": 6,
+   "stationary_x": "frozenset({3, 5})",
+   "tangent_rhs": "3*x - 10",
+   "tp_coords": "frozenset({(5, 4), (3, 0)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "frozenset({-4, -2})",
+   "frozenset({(-2, 0), (-4, 8)})",
+   "Interval.open(0, 8)",
+   "-3",
+   "4",
+   "-6",
+   "-6*x - 14",
+   "99.46"
+  ],
+  "card": {
+   "display_math": "f(x) = 2 x^{3} + 18 x^{2} + 48 x + 40 = 2(x + 2)^2(x + 5)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 6 x^{2} + 36 x + 48 = 0",
+      "x^{2} + 6 x + 8 = 0",
+      "(x + 4)(x + 2) = 0",
+      "x = -4 \\text{ or } x = -2",
+      "f(-4) = 8,\\quad f(-2) = 0",
+      "(-4;\\ 8) \\text{ and } (-2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = 0:\\ 2(x + 2)^2(x + 5) = 0",
+      "x = -2\\ (\\text{double \u2014 touches})\\ \\text{or}\\ x = -5",
+      "f(0) = 40",
+      "\\text{turning points: } (-2;\\ 0) \\text{ and } (-4;\\ 8)",
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "16b752be2d8dadce",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{three meets when the line } y = k \\text{ lies strictly between the turning points' } y\\text{-values}",
+      "0 < k < 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "f''(x) = 12 x + 36 = 0 \\;\\Rightarrow\\; x = -3",
+      "f(-3) = 4:\\quad (-3;\\ 4)",
+      "m = f'(-3) = -6",
+      "4 = -6(-3) + c \\;\\Rightarrow\\; c = -14",
+      "y = -6x - 14"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = m = -6\\quad(m<0 \\Rightarrow \\theta\\text{ obtuse})",
+      "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = 2 x^{3} + 18 x^{2} + 48 x + 40 = 2(x + 2)^2(x + 5)",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the coordinates of the turning points of $f$.",
+     "marks": 4,
+     "memo_steps": [
+      "(-4;\\ 8) \\text{ and } (-2;\\ 0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Sketch the graph of $f$, showing the coordinates of its turning points and of its intercepts with the axes.",
+     "marks": 4,
+     "memo_steps": [
+      "a > 0:\\ f \\text{ rises to the right}"
+     ],
+     "memo_svg": "16b752be2d8dadce",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $k$ for which $f(x) = k$ has three distinct real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "0 < k < 8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "Determine the equation of the tangent to $f$ at its point of inflection.",
+     "marks": 6,
+     "memo_steps": [
+      "y = -6x - 14"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the size of the angle $\\theta$ that this tangent makes with the positive $x$-axis.",
+     "marks": 2,
+     "memo_steps": [
+      "\\theta = 180^\\circ + \\tan^{-1}(-6) = 180^\\circ - 80.54^\\circ = 99.46^\\circ"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "f_expanded": "2*x**3 + 18*x**2 + 48*x + 40",
+   "inclination": 99.46,
+   "inflection_x": -3,
+   "inflection_y": 4,
+   "k_set": "Interval.open(0, 8)",
+   "m": -6,
+   "r": -2,
+   "s": -5,
+   "stationary_x": "frozenset({-4, -2})",
+   "tangent_rhs": "-6*x - 14",
+   "tp_coords": "frozenset({(-2, 0), (-4, 8)})"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "stationary_x"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 2,
+    "param_key": "tp_coords"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "k_set"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_x"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inflection_y"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "tangent_rhs"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "inclination",
+    "tolerance": 0.05
+   }
+  ]
+ }
+}

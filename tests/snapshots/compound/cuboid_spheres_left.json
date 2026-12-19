@@ -1,0 +1,2672 @@
+{
+ "0": {
+  "canonicals": [
+   "2",
+   "200 - 595508*pi/9375"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 200 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 10 cm by 10 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "10 \\times 10 \\times h = 200",
+      "h = \\frac{200}{10 \\times 10} = 2\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 320 spheres, each of radius 0,53 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 320 \\times \\tfrac{4}{3} \\pi \\times 0{,}53^3 = 199{,}56\\ldots",
+      "\\text{left over} = 200 - 199{,}56\\ldots = 0{,}44335\\ldots\\ \\text{cm}^3 = 0{,}443\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 200 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 10 cm by 10 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{200}{10 \\times 10} = 2\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 320 spheres, each of radius 0,53 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 200 - 199{,}56\\ldots = 0{,}44335\\ldots\\ \\text{cm}^3 = 0{,}443\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 320,
+   "height": "2",
+   "left": "200 - 595508*pi/9375",
+   "length": 10,
+   "radius": "53/100",
+   "spheres_volume": "595508*pi/9375",
+   "volume": 200,
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "3",
+   "234 - 140608*pi/9375"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 234 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 6 cm by 13 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "6 \\times 13 \\times h = 234",
+      "h = \\frac{234}{6 \\times 13} = 3\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 80 spheres, each of radius 0,52 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 80 \\times \\tfrac{4}{3} \\pi \\times 0{,}52^3 = 47{,}118\\ldots",
+      "\\text{left over} = 234 - 47{,}118\\ldots = 186{,}88\\ldots\\ \\text{cm}^3 = 187\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 234 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 6 cm by 13 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{234}{6 \\times 13} = 3\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 80 spheres, each of radius 0,52 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 234 - 47{,}118\\ldots = 186{,}88\\ldots\\ \\text{cm}^3 = 187\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 80,
+   "height": "3",
+   "left": "234 - 140608*pi/9375",
+   "length": 6,
+   "radius": "13/25",
+   "spheres_volume": "140608*pi/9375",
+   "volume": 234,
+   "width": 13
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "8",
+   "416 - 177147*pi/25000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 416 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 13 cm by 4 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "13 \\times 4 \\times h = 416",
+      "h = \\frac{416}{13 \\times 4} = 8\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 10 spheres, each of radius 0,81 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 10 \\times \\tfrac{4}{3} \\pi \\times 0{,}81^3 = 22{,}261\\ldots",
+      "\\text{left over} = 416 - 22{,}261\\ldots = 393{,}74\\ldots\\ \\text{cm}^3 = 394\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 416 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 13 cm by 4 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{416}{13 \\times 4} = 8\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 10 spheres, each of radius 0,81 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 416 - 22{,}261\\ldots = 393{,}74\\ldots\\ \\text{cm}^3 = 394\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 10,
+   "height": "8",
+   "left": "416 - 177147*pi/25000",
+   "length": 13,
+   "radius": "81/100",
+   "spheres_volume": "177147*pi/25000",
+   "volume": 416,
+   "width": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "9",
+   "1188 - 5021863*pi/25000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 1188 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 11 cm by 12 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "11 \\times 12 \\times h = 1188",
+      "h = \\frac{1188}{11 \\times 12} = 9\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 330 spheres, each of radius 0,77 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 330 \\times \\tfrac{4}{3} \\pi \\times 0{,}77^3 = 631{,}07\\ldots",
+      "\\text{left over} = 1188 - 631{,}07\\ldots = 556{,}93\\ldots\\ \\text{cm}^3 = 557\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 1188 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 11 cm by 12 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{1188}{11 \\times 12} = 9\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 330 spheres, each of radius 0,77 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 1188 - 631{,}07\\ldots = 556{,}93\\ldots\\ \\text{cm}^3 = 557\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 330,
+   "height": "9",
+   "left": "1188 - 5021863*pi/25000",
+   "length": 11,
+   "radius": "77/100",
+   "spheres_volume": "5021863*pi/25000",
+   "volume": 1188,
+   "width": 12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "12",
+   "1056 - 5048523*pi/25000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 1056 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 11 cm by 8 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "11 \\times 8 \\times h = 1056",
+      "h = \\frac{1056}{11 \\times 8} = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 230 spheres, each of radius 0,87 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 230 \\times \\tfrac{4}{3} \\pi \\times 0{,}87^3 = 634{,}42\\ldots",
+      "\\text{left over} = 1056 - 634{,}42\\ldots = 421{,}58\\ldots\\ \\text{cm}^3 = 422\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 1056 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 11 cm by 8 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{1056}{11 \\times 8} = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 230 spheres, each of radius 0,87 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 1056 - 634{,}42\\ldots = 421{,}58\\ldots\\ \\text{cm}^3 = 422\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 230,
+   "height": "12",
+   "left": "1056 - 5048523*pi/25000",
+   "length": 11,
+   "radius": "87/100",
+   "spheres_volume": "5048523*pi/25000",
+   "volume": 1056,
+   "width": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "12",
+   "768 - 13277669*pi/75000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 768 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 8 cm by 8 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "8 \\times 8 \\times h = 768",
+      "h = \\frac{768}{8 \\times 8} = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 1670 spheres, each of radius 0,43 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 1670 \\times \\tfrac{4}{3} \\pi \\times 0{,}43^3 = 556{,}17\\ldots",
+      "\\text{left over} = 768 - 556{,}17\\ldots = 211{,}83\\ldots\\ \\text{cm}^3 = 212\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 768 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 8 cm by 8 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{768}{8 \\times 8} = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 1670 spheres, each of radius 0,43 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 768 - 556{,}17\\ldots = 211{,}83\\ldots\\ \\text{cm}^3 = 212\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 1670,
+   "height": "12",
+   "left": "768 - 13277669*pi/75000",
+   "length": 8,
+   "radius": "43/100",
+   "spheres_volume": "13277669*pi/75000",
+   "volume": 768,
+   "width": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "12",
+   "780 - 219501*pi/3125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 780 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 5 cm by 13 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "5 \\times 13 \\times h = 780",
+      "h = \\frac{780}{5 \\times 13} = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 80 spheres, each of radius 0,87 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 80 \\times \\tfrac{4}{3} \\pi \\times 0{,}87^3 = 220{,}67\\ldots",
+      "\\text{left over} = 780 - 220{,}67\\ldots = 559{,}33\\ldots\\ \\text{cm}^3 = 559\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 780 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 5 cm by 13 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{780}{5 \\times 13} = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 80 spheres, each of radius 0,87 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 780 - 220{,}67\\ldots = 559{,}33\\ldots\\ \\text{cm}^3 = 559\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 80,
+   "height": "12",
+   "left": "780 - 219501*pi/3125",
+   "length": 5,
+   "radius": "87/100",
+   "spheres_volume": "219501*pi/3125",
+   "volume": 780,
+   "width": 13
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "10",
+   "280 - 46656*pi/3125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 280 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 7 cm by 4 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "7 \\times 4 \\times h = 280",
+      "h = \\frac{280}{7 \\times 4} = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 810 spheres, each of radius 0,24 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 810 \\times \\tfrac{4}{3} \\pi \\times 0{,}24^3 = 46{,}904\\ldots",
+      "\\text{left over} = 280 - 46{,}904\\ldots = 233{,}10\\ldots\\ \\text{cm}^3 = 233\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 280 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 7 cm by 4 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{280}{7 \\times 4} = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 810 spheres, each of radius 0,24 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 280 - 46{,}904\\ldots = 233{,}10\\ldots\\ \\text{cm}^3 = 233\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 810,
+   "height": "10",
+   "left": "280 - 46656*pi/3125",
+   "length": 7,
+   "radius": "6/25",
+   "spheres_volume": "46656*pi/3125",
+   "volume": 280,
+   "width": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "9",
+   "891 - 395136*pi/3125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 891 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 9 cm by 11 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "9 \\times 11 \\times h = 891",
+      "h = \\frac{891}{9 \\times 11} = 9\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 540 spheres, each of radius 0,56 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 540 \\times \\tfrac{4}{3} \\pi \\times 0{,}56^3 = 397{,}23\\ldots",
+      "\\text{left over} = 891 - 397{,}23\\ldots = 493{,}77\\ldots\\ \\text{cm}^3 = 494\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 891 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 9 cm by 11 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{891}{9 \\times 11} = 9\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 540 spheres, each of radius 0,56 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 891 - 397{,}23\\ldots = 493{,}77\\ldots\\ \\text{cm}^3 = 494\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 540,
+   "height": "9",
+   "left": "891 - 395136*pi/3125",
+   "length": 9,
+   "radius": "14/25",
+   "spheres_volume": "395136*pi/3125",
+   "volume": 891,
+   "width": 11
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "6",
+   "720 - 227601*pi/3125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 720 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 12 cm by 10 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "12 \\times 10 \\times h = 720",
+      "h = \\frac{720}{12 \\times 10} = 6\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 190 spheres, each of radius 0,66 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 190 \\times \\tfrac{4}{3} \\pi \\times 0{,}66^3 = 228{,}81\\ldots",
+      "\\text{left over} = 720 - 228{,}81\\ldots = 491{,}19\\ldots\\ \\text{cm}^3 = 491\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 720 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 12 cm by 10 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{720}{12 \\times 10} = 6\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 190 spheres, each of radius 0,66 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 720 - 228{,}81\\ldots = 491{,}19\\ldots\\ \\text{cm}^3 = 491\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 190,
+   "height": "6",
+   "left": "720 - 227601*pi/3125",
+   "length": 12,
+   "radius": "33/50",
+   "spheres_volume": "227601*pi/3125",
+   "volume": 720,
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "12",
+   "360 - 5021863*pi/75000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 360 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 6 cm by 5 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "6 \\times 5 \\times h = 360",
+      "h = \\frac{360}{6 \\times 5} = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 110 spheres, each of radius 0,77 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 110 \\times \\tfrac{4}{3} \\pi \\times 0{,}77^3 = 210{,}36\\ldots",
+      "\\text{left over} = 360 - 210{,}36\\ldots = 149{,}64\\ldots\\ \\text{cm}^3 = 150\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 360 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 6 cm by 5 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{360}{6 \\times 5} = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 110 spheres, each of radius 0,77 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 360 - 210{,}36\\ldots = 149{,}64\\ldots\\ \\text{cm}^3 = 150\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 110,
+   "height": "12",
+   "left": "360 - 5021863*pi/75000",
+   "length": 6,
+   "radius": "77/100",
+   "spheres_volume": "5021863*pi/75000",
+   "volume": 360,
+   "width": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "10",
+   "560 - 44933*pi/300"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 560 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 14 cm by 4 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "14 \\times 4 \\times h = 560",
+      "h = \\frac{560}{14 \\times 4} = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 2620 spheres, each of radius 0,35 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 2620 \\times \\tfrac{4}{3} \\pi \\times 0{,}35^3 = 470{,}54\\ldots",
+      "\\text{left over} = 560 - 470{,}54\\ldots = 89{,}463\\ldots\\ \\text{cm}^3 = 89{,}5\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 560 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 14 cm by 4 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{560}{14 \\times 4} = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 2620 spheres, each of radius 0,35 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 560 - 470{,}54\\ldots = 89{,}463\\ldots\\ \\text{cm}^3 = 89{,}5\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 2620,
+   "height": "10",
+   "left": "560 - 44933*pi/300",
+   "length": 14,
+   "radius": "7/20",
+   "spheres_volume": "44933*pi/300",
+   "volume": 560,
+   "width": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "3",
+   "60 - 23958*pi/3125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 60 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 4 cm by 5 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "4 \\times 5 \\times h = 60",
+      "h = \\frac{60}{4 \\times 5} = 3\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 20 spheres, each of radius 0,66 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 20 \\times \\tfrac{4}{3} \\pi \\times 0{,}66^3 = 24{,}085\\ldots",
+      "\\text{left over} = 60 - 24{,}085\\ldots = 35{,}915\\ldots\\ \\text{cm}^3 = 35{,}9\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 60 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 4 cm by 5 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{60}{4 \\times 5} = 3\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 20 spheres, each of radius 0,66 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 60 - 24{,}085\\ldots = 35{,}915\\ldots\\ \\text{cm}^3 = 35{,}9\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 20,
+   "height": "3",
+   "left": "60 - 23958*pi/3125",
+   "length": 4,
+   "radius": "33/50",
+   "spheres_volume": "23958*pi/3125",
+   "volume": 60,
+   "width": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "4",
+   "840 - 1935401*pi/37500"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 840 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 15 cm by 14 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "15 \\times 14 \\times h = 840",
+      "h = \\frac{840}{15 \\times 14} = 4\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 260 spheres, each of radius 0,53 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 260 \\times \\tfrac{4}{3} \\pi \\times 0{,}53^3 = 162{,}14\\ldots",
+      "\\text{left over} = 840 - 162{,}14\\ldots = 677{,}86\\ldots\\ \\text{cm}^3 = 678\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 840 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 15 cm by 14 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{840}{15 \\times 14} = 4\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 260 spheres, each of radius 0,53 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 840 - 162{,}14\\ldots = 677{,}86\\ldots\\ \\text{cm}^3 = 678\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 260,
+   "height": "4",
+   "left": "840 - 1935401*pi/37500",
+   "length": 15,
+   "radius": "53/100",
+   "spheres_volume": "1935401*pi/37500",
+   "volume": 840,
+   "width": 14
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "8",
+   "480 - 1361024*pi/9375"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 480 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 6 cm by 10 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "6 \\times 10 \\times h = 480",
+      "h = \\frac{480}{6 \\times 10} = 8\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 620 spheres, each of radius 0,56 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 620 \\times \\tfrac{4}{3} \\pi \\times 0{,}56^3 = 456{,}08\\ldots",
+      "\\text{left over} = 480 - 456{,}08\\ldots = 23{,}916\\ldots\\ \\text{cm}^3 = 23{,}9\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 480 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 6 cm by 10 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{480}{6 \\times 10} = 8\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 620 spheres, each of radius 0,56 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 480 - 456{,}08\\ldots = 23{,}916\\ldots\\ \\text{cm}^3 = 23{,}9\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 620,
+   "height": "8",
+   "left": "480 - 1361024*pi/9375",
+   "length": 6,
+   "radius": "14/25",
+   "spheres_volume": "1361024*pi/9375",
+   "volume": 480,
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "2",
+   "84 - 235298*pi/9375"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 84 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 6 cm by 7 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "6 \\times 7 \\times h = 84",
+      "h = \\frac{84}{6 \\times 7} = 2\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 20 spheres, each of radius 0,98 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 20 \\times \\tfrac{4}{3} \\pi \\times 0{,}98^3 = 78{,}849\\ldots",
+      "\\text{left over} = 84 - 78{,}849\\ldots = 5{,}1509\\ldots\\ \\text{cm}^3 = 5{,}15\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 84 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 6 cm by 7 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{84}{6 \\times 7} = 2\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 20 spheres, each of radius 0,98 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 84 - 78{,}849\\ldots = 5{,}1509\\ldots\\ \\text{cm}^3 = 5{,}15\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 20,
+   "height": "2",
+   "left": "84 - 235298*pi/9375",
+   "length": 6,
+   "radius": "49/50",
+   "spheres_volume": "235298*pi/9375",
+   "volume": 84,
+   "width": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "2",
+   "80 - 6859*pi/300"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 80 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 8 cm by 5 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "8 \\times 5 \\times h = 80",
+      "h = \\frac{80}{8 \\times 5} = 2\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 20 spheres, each of radius 0,95 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 20 \\times \\tfrac{4}{3} \\pi \\times 0{,}95^3 = 71{,}827\\ldots",
+      "\\text{left over} = 80 - 71{,}827\\ldots = 8{,}1727\\ldots\\ \\text{cm}^3 = 8{,}17\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 80 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 8 cm by 5 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{80}{8 \\times 5} = 2\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 20 spheres, each of radius 0,95 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 80 - 71{,}827\\ldots = 8{,}1727\\ldots\\ \\text{cm}^3 = 8{,}17\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 20,
+   "height": "2",
+   "left": "80 - 6859*pi/300",
+   "length": 8,
+   "radius": "19/20",
+   "spheres_volume": "6859*pi/300",
+   "volume": 80,
+   "width": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "11",
+   "1650 - 1113098*pi/9375"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 1650 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 15 cm by 10 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "15 \\times 10 \\times h = 1650",
+      "h = \\frac{1650}{15 \\times 10} = 11\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 1120 spheres, each of radius 0,43 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 1120 \\times \\tfrac{4}{3} \\pi \\times 0{,}43^3 = 373{,}00\\ldots",
+      "\\text{left over} = 1650 - 373{,}00\\ldots = 1277{,}0\\ldots\\ \\text{cm}^3 = 1280\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 1650 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 15 cm by 10 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{1650}{15 \\times 10} = 11\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 1120 spheres, each of radius 0,43 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 1650 - 373{,}00\\ldots = 1277{,}0\\ldots\\ \\text{cm}^3 = 1280\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 1120,
+   "height": "11",
+   "left": "1650 - 1113098*pi/9375",
+   "length": 15,
+   "radius": "43/100",
+   "spheres_volume": "1113098*pi/9375",
+   "volume": 1650,
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "5",
+   "200 - 1437653*pi/25000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 200 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 10 cm by 4 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "10 \\times 4 \\times h = 200",
+      "h = \\frac{200}{10 \\times 4} = 5\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 210 spheres, each of radius 0,59 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 210 \\times \\tfrac{4}{3} \\pi \\times 0{,}59^3 = 180{,}66\\ldots",
+      "\\text{left over} = 200 - 180{,}66\\ldots = 19{,}339\\ldots\\ \\text{cm}^3 = 19{,}3\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 200 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 10 cm by 4 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{200}{10 \\times 4} = 5\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 210 spheres, each of radius 0,59 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 200 - 180{,}66\\ldots = 19{,}339\\ldots\\ \\text{cm}^3 = 19{,}3\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 210,
+   "height": "5",
+   "left": "200 - 1437653*pi/25000",
+   "length": 10,
+   "radius": "59/100",
+   "spheres_volume": "1437653*pi/25000",
+   "volume": 200,
+   "width": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "12",
+   "1260 - 900358*pi/3125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 1260 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 15 cm by 7 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "15 \\times 7 \\times h = 1260",
+      "h = \\frac{1260}{15 \\times 7} = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 2220 spheres, each of radius 0,46 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 2220 \\times \\tfrac{4}{3} \\pi \\times 0{,}46^3 = 905{,}14\\ldots",
+      "\\text{left over} = 1260 - 905{,}14\\ldots = 354{,}86\\ldots\\ \\text{cm}^3 = 355\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 1260 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 15 cm by 7 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{1260}{15 \\times 7} = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 2220 spheres, each of radius 0,46 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 1260 - 905{,}14\\ldots = 354{,}86\\ldots\\ \\text{cm}^3 = 355\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 2220,
+   "height": "12",
+   "left": "1260 - 900358*pi/3125",
+   "length": 15,
+   "radius": "23/50",
+   "spheres_volume": "900358*pi/3125",
+   "volume": 1260,
+   "width": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "6",
+   "924 - 570752*pi/9375"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 924 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 14 cm by 11 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "14 \\times 11 \\times h = 924",
+      "h = \\frac{924}{14 \\times 11} = 6\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 260 spheres, each of radius 0,56 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 260 \\times \\tfrac{4}{3} \\pi \\times 0{,}56^3 = 191{,}26\\ldots",
+      "\\text{left over} = 924 - 191{,}26\\ldots = 732{,}74\\ldots\\ \\text{cm}^3 = 733\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 924 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 14 cm by 11 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{924}{14 \\times 11} = 6\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 260 spheres, each of radius 0,56 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 924 - 191{,}26\\ldots = 732{,}74\\ldots\\ \\text{cm}^3 = 733\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 260,
+   "height": "6",
+   "left": "924 - 570752*pi/9375",
+   "length": 14,
+   "radius": "14/25",
+   "spheres_volume": "570752*pi/9375",
+   "volume": 924,
+   "width": 11
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "4",
+   "300 - 704969*pi/7500"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 300 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 5 cm by 15 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "5 \\times 15 \\times h = 300",
+      "h = \\frac{300}{5 \\times 15} = 4\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 100 spheres, each of radius 0,89 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 100 \\times \\tfrac{4}{3} \\pi \\times 0{,}89^3 = 295{,}30\\ldots",
+      "\\text{left over} = 300 - 295{,}30\\ldots = 4{,}7033\\ldots\\ \\text{cm}^3 = 4{,}70\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 300 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 5 cm by 15 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{300}{5 \\times 15} = 4\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 100 spheres, each of radius 0,89 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 300 - 295{,}30\\ldots = 4{,}7033\\ldots\\ \\text{cm}^3 = 4{,}70\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 100,
+   "height": "4",
+   "left": "300 - 704969*pi/7500",
+   "length": 5,
+   "radius": "89/100",
+   "spheres_volume": "704969*pi/7500",
+   "volume": 300,
+   "width": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "7",
+   "420 - 73728*pi/625"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 420 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 12 cm by 5 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "12 \\times 5 \\times h = 420",
+      "h = \\frac{420}{12 \\times 5} = 7\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 100 spheres, each of radius 0,96 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 100 \\times \\tfrac{4}{3} \\pi \\times 0{,}96^3 = 370{,}60\\ldots",
+      "\\text{left over} = 420 - 370{,}60\\ldots = 49{,}403\\ldots\\ \\text{cm}^3 = 49{,}4\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 420 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 12 cm by 5 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{420}{12 \\times 5} = 7\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 100 spheres, each of radius 0,96 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 420 - 370{,}60\\ldots = 49{,}403\\ldots\\ \\text{cm}^3 = 49{,}4\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 100,
+   "height": "7",
+   "left": "420 - 73728*pi/625",
+   "length": 12,
+   "radius": "24/25",
+   "spheres_volume": "73728*pi/625",
+   "volume": 420,
+   "width": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "10",
+   "910 - 73872*pi/625"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 910 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 7 cm by 13 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "7 \\times 13 \\times h = 910",
+      "h = \\frac{910}{7 \\times 13} = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 1900 spheres, each of radius 0,36 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 1900 \\times \\tfrac{4}{3} \\pi \\times 0{,}36^3 = 371{,}32\\ldots",
+      "\\text{left over} = 910 - 371{,}32\\ldots = 538{,}68\\ldots\\ \\text{cm}^3 = 539\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 910 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 7 cm by 13 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{910}{7 \\times 13} = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 1900 spheres, each of radius 0,36 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 910 - 371{,}32\\ldots = 538{,}68\\ldots\\ \\text{cm}^3 = 539\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 1900,
+   "height": "10",
+   "left": "910 - 73872*pi/625",
+   "length": 7,
+   "radius": "9/25",
+   "spheres_volume": "73872*pi/625",
+   "volume": 910,
+   "width": 13
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "3",
+   "168 - 2744*pi/75"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 168 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 7 cm by 8 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "7 \\times 8 \\times h = 168",
+      "h = \\frac{168}{7 \\times 8} = 3\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 80 spheres, each of radius 0,7 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 80 \\times \\tfrac{4}{3} \\pi \\times 0{,}7^3 = 114{,}94\\ldots",
+      "\\text{left over} = 168 - 114{,}94\\ldots = 53{,}060\\ldots\\ \\text{cm}^3 = 53{,}1\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 168 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 7 cm by 8 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{168}{7 \\times 8} = 3\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 80 spheres, each of radius 0,7 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 168 - 114{,}94\\ldots = 53{,}060\\ldots\\ \\text{cm}^3 = 53{,}1\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 80,
+   "height": "3",
+   "left": "168 - 2744*pi/75",
+   "length": 7,
+   "radius": "7/10",
+   "spheres_volume": "2744*pi/75",
+   "volume": 168,
+   "width": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "7",
+   "728 - 219501*pi/25000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 728 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 13 cm by 8 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "13 \\times 8 \\times h = 728",
+      "h = \\frac{728}{13 \\times 8} = 7\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 10 spheres, each of radius 0,87 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 10 \\times \\tfrac{4}{3} \\pi \\times 0{,}87^3 = 27{,}583\\ldots",
+      "\\text{left over} = 728 - 27{,}583\\ldots = 700{,}42\\ldots\\ \\text{cm}^3 = 700\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 728 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 13 cm by 8 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{728}{13 \\times 8} = 7\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 10 spheres, each of radius 0,87 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 728 - 27{,}583\\ldots = 700{,}42\\ldots\\ \\text{cm}^3 = 700\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 10,
+   "height": "7",
+   "left": "728 - 219501*pi/25000",
+   "length": 13,
+   "radius": "87/100",
+   "spheres_volume": "219501*pi/25000",
+   "volume": 728,
+   "width": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "9",
+   "585 - 148877*pi/15000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 585 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 13 cm by 5 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "13 \\times 5 \\times h = 585",
+      "h = \\frac{585}{13 \\times 5} = 9\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 50 spheres, each of radius 0,53 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 50 \\times \\tfrac{4}{3} \\pi \\times 0{,}53^3 = 31{,}181\\ldots",
+      "\\text{left over} = 585 - 31{,}181\\ldots = 553{,}82\\ldots\\ \\text{cm}^3 = 554\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 585 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 13 cm by 5 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{585}{13 \\times 5} = 9\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 50 spheres, each of radius 0,53 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 585 - 31{,}181\\ldots = 553{,}82\\ldots\\ \\text{cm}^3 = 554\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 50,
+   "height": "9",
+   "left": "585 - 148877*pi/15000",
+   "length": 13,
+   "radius": "53/100",
+   "spheres_volume": "148877*pi/15000",
+   "volume": 585,
+   "width": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "8",
+   "432 - 2197*pi/125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 432 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 9 cm by 6 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "9 \\times 6 \\times h = 432",
+      "h = \\frac{432}{9 \\times 6} = 8\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 750 spheres, each of radius 0,26 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 750 \\times \\tfrac{4}{3} \\pi \\times 0{,}26^3 = 55{,}217\\ldots",
+      "\\text{left over} = 432 - 55{,}217\\ldots = 376{,}78\\ldots\\ \\text{cm}^3 = 377\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 432 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 9 cm by 6 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{432}{9 \\times 6} = 8\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 750 spheres, each of radius 0,26 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 432 - 55{,}217\\ldots = 376{,}78\\ldots\\ \\text{cm}^3 = 377\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 750,
+   "height": "8",
+   "left": "432 - 2197*pi/125",
+   "length": 9,
+   "radius": "13/50",
+   "spheres_volume": "2197*pi/125",
+   "volume": 432,
+   "width": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "8",
+   "504 - 192456*pi/3125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 504 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 7 cm by 9 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "7 \\times 9 \\times h = 504",
+      "h = \\frac{504}{7 \\times 9} = 8\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 990 spheres, each of radius 0,36 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 990 \\times \\tfrac{4}{3} \\pi \\times 0{,}36^3 = 193{,}48\\ldots",
+      "\\text{left over} = 504 - 193{,}48\\ldots = 310{,}52\\ldots\\ \\text{cm}^3 = 311\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 504 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 7 cm by 9 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{504}{7 \\times 9} = 8\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 990 spheres, each of radius 0,36 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 504 - 193{,}48\\ldots = 310{,}52\\ldots\\ \\text{cm}^3 = 311\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 990,
+   "height": "8",
+   "left": "504 - 192456*pi/3125",
+   "length": 7,
+   "radius": "9/25",
+   "spheres_volume": "192456*pi/3125",
+   "volume": 504,
+   "width": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "7",
+   "1001 - 236196*pi/3125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 1001 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 11 cm by 13 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "11 \\times 13 \\times h = 1001",
+      "h = \\frac{1001}{11 \\times 13} = 7\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 360 spheres, each of radius 0,54 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{volume of the spheres} = 360 \\times \\tfrac{4}{3} \\pi \\times 0{,}54^3 = 237{,}45\\ldots",
+      "\\text{left over} = 1001 - 237{,}45\\ldots = 763{,}55\\ldots\\ \\text{cm}^3 = 764\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A cuboid of solid metal has a volume of 1001 cm\u00b3.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The base of the cuboid measures 11 cm by 13 cm. Calculate the height of the cuboid.",
+     "marks": 2,
+     "memo_steps": [
+      "h = \\frac{1001}{11 \\times 13} = 7\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The cuboid is melted down and cast into 360 spheres, each of radius 0,54 cm, with some metal left over. Find the volume of the metal left over.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{left over} = 1001 - 237{,}45\\ldots = 763{,}55\\ldots\\ \\text{cm}^3 = 764\\ \\text{cm}^3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "count": 360,
+   "height": "7",
+   "left": "1001 - 236196*pi/3125",
+   "length": 11,
+   "radius": "27/50",
+   "spheres_volume": "236196*pi/3125",
+   "volume": 1001,
+   "width": 13
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "height"
+   },
+   {
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "left",
+    "sf": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,5942 @@
+{
+ "0": {
+  "canonicals": [
+   "11",
+   "-288",
+   "Interval.open(-oo, 19/3)",
+   "-1",
+   "15",
+   "Union(Interval.open(-1, 5), Interval.open(19/3, 15))",
+   "1184/27",
+   "192",
+   "Interval.open(1184/27, 192)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 19 x^{2} + 55 x + 75",
+   "graph_svg": "25c093a3276c9c5e",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 38 x + 55 = 0",
+      "\\left(x - 11\\right) \\left(3 x - 5\\right) = 0",
+      "x = \\frac{5}{3} \\text{ or } x = 11",
+      "E \\text{ is the minimum, to the right: } x = 11",
+      "f(11) = -288",
+      "E(11;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 38 < 0",
+      "6x < 38",
+      "x < \\frac{19}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(5;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 5)(x^{2} - 14 x - 15)",
+      "= (x + 1)(x - 5)(x - 15)",
+      "A(-1;\\ 0),\\quad C(15;\\ 0)",
+      "f(x) > 0:\\ -1 < x < 5 \\text{ or } x > 15;\\quad f(x) < 0:\\ x < -1 \\text{ or } 5 < x < 15",
+      "f''(x) < 0:\\ x < \\frac{19}{3};\\quad f''(x) > 0:\\ x > \\frac{19}{3}",
+      "\\text{opposite signs: } {-1 < x < 5 \\text{ or } \\frac{19}{3} < x < 15}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -32x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-32}:\\quad f'(x) = -32",
+      "3 x^{2} - 38 x + 87 = 0",
+      "\\left(x - 3\\right) \\left(3 x - 29\\right) = 0",
+      "x = 3 \\text{ or } x = \\frac{29}{3}",
+      "x = 3:\\ y = 96,\\quad t = 96 - (-32)\\left(3\\right) = 192",
+      "x = \\frac{29}{3}:\\ y = - \\frac{7168}{27},\\quad t = - \\frac{7168}{27} - (-32)\\left(\\frac{29}{3}\\right) = \\frac{1184}{27}",
+      "\\frac{1184}{27} < t < 192"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 19 x^{2} + 55 x + 75",
+   "graph_svg": "25c093a3276c9c5e",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(11;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{19}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(5;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-1 < x < 5 \\text{ or } \\frac{19}{3} < x < 15}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -32x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{1184}{27} < t < 192"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -1,
+   "b": -19,
+   "c": 55,
+   "c_x": 15,
+   "concave_down": "Interval.open(-oo, 19/3)",
+   "contact_high": "29/3",
+   "contact_low": "3",
+   "d": 75,
+   "d_x": "5/3",
+   "e_x": "11",
+   "e_y": "-288",
+   "inflection": "19/3",
+   "m": -32,
+   "product": "Union(Interval.open(-1, 5), Interval.open(19/3, 15))",
+   "r1": -1,
+   "r2": 5,
+   "r3": 15,
+   "t_high": "192",
+   "t_low": "1184/27",
+   "t_range": "Interval.open(1184/27, 192)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "6",
+   "-144",
+   "Interval.open(-oo, 5/3)",
+   "-6",
+   "9",
+   "Union(Interval.open(-6, 5/3), Interval.open(2, 9))",
+   "2965/27",
+   "111",
+   "Interval.open(2965/27, 111)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 5 x^{2} - 48 x + 108",
+   "graph_svg": "0d5052f8ba6e27b7",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 10 x - 48 = 0",
+      "\\left(x - 6\\right) \\left(3 x + 8\\right) = 0",
+      "x = - \\frac{8}{3} \\text{ or } x = 6",
+      "E \\text{ is the minimum, to the right: } x = 6",
+      "f(6) = -144",
+      "E(6;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 10 < 0",
+      "6x < 10",
+      "x < \\frac{5}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 2)(x^{2} - 3 x - 54)",
+      "= (x + 6)(x - 2)(x - 9)",
+      "A(-6;\\ 0),\\quad C(9;\\ 0)",
+      "f(x) > 0:\\ -6 < x < 2 \\text{ or } x > 9;\\quad f(x) < 0:\\ x < -6 \\text{ or } 2 < x < 9",
+      "f''(x) < 0:\\ x < \\frac{5}{3};\\quad f''(x) > 0:\\ x > \\frac{5}{3}",
+      "\\text{opposite signs: } {-6 < x < \\frac{5}{3} \\text{ or } 2 < x < 9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -55x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-55}:\\quad f'(x) = -55",
+      "3 x^{2} - 10 x + 7 = 0",
+      "\\left(x - 1\\right) \\left(3 x - 7\\right) = 0",
+      "x = 1 \\text{ or } x = \\frac{7}{3}",
+      "x = 1:\\ y = 56,\\quad t = 56 - (-55)\\left(1\\right) = 111",
+      "x = \\frac{7}{3}:\\ y = - \\frac{500}{27},\\quad t = - \\frac{500}{27} - (-55)\\left(\\frac{7}{3}\\right) = \\frac{2965}{27}",
+      "\\frac{2965}{27} < t < 111"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 5 x^{2} - 48 x + 108",
+   "graph_svg": "0d5052f8ba6e27b7",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(6;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{5}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-6 < x < \\frac{5}{3} \\text{ or } 2 < x < 9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -55x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{2965}{27} < t < 111"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -6,
+   "b": -5,
+   "c": -48,
+   "c_x": 9,
+   "concave_down": "Interval.open(-oo, 5/3)",
+   "contact_high": "7/3",
+   "contact_low": "1",
+   "d": 108,
+   "d_x": "-8/3",
+   "e_x": "6",
+   "e_y": "-144",
+   "inflection": "5/3",
+   "m": -55,
+   "product": "Union(Interval.open(-6, 5/3), Interval.open(2, 9))",
+   "r1": -6,
+   "r2": 2,
+   "r3": 9,
+   "t_high": "111",
+   "t_low": "2965/27",
+   "t_range": "Interval.open(2965/27, 111)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "4",
+   "-36",
+   "Interval.open(-oo, 5/3)",
+   "-2",
+   "6",
+   "Union(Interval.open(-2, 1), Interval.open(5/3, 6))",
+   "16",
+   "436/27",
+   "Interval.open(16, 436/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 5 x^{2} - 8 x + 12",
+   "graph_svg": "b4806e6729fc48b0",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 10 x - 8 = 0",
+      "\\left(x - 4\\right) \\left(3 x + 2\\right) = 0",
+      "x = - \\frac{2}{3} \\text{ or } x = 4",
+      "E \\text{ is the minimum, to the right: } x = 4",
+      "f(4) = -36",
+      "E(4;\\ -36)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 10 < 0",
+      "6x < 10",
+      "x < \\frac{5}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 1)(x^{2} - 4 x - 12)",
+      "= (x + 2)(x - 1)(x - 6)",
+      "A(-2;\\ 0),\\quad C(6;\\ 0)",
+      "f(x) > 0:\\ -2 < x < 1 \\text{ or } x > 6;\\quad f(x) < 0:\\ x < -2 \\text{ or } 1 < x < 6",
+      "f''(x) < 0:\\ x < \\frac{5}{3};\\quad f''(x) > 0:\\ x > \\frac{5}{3}",
+      "\\text{opposite signs: } {-2 < x < 1 \\text{ or } \\frac{5}{3} < x < 6}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -16x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-16}:\\quad f'(x) = -16",
+      "3 x^{2} - 10 x + 8 = 0",
+      "\\left(x - 2\\right) \\left(3 x - 4\\right) = 0",
+      "x = \\frac{4}{3} \\text{ or } x = 2",
+      "x = \\frac{4}{3}:\\ y = - \\frac{140}{27},\\quad t = - \\frac{140}{27} - (-16)\\left(\\frac{4}{3}\\right) = \\frac{436}{27}",
+      "x = 2:\\ y = -16,\\quad t = -16 - (-16)\\left(2\\right) = 16",
+      "16 < t < \\frac{436}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 5 x^{2} - 8 x + 12",
+   "graph_svg": "b4806e6729fc48b0",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(4;\\ -36)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{5}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-2 < x < 1 \\text{ or } \\frac{5}{3} < x < 6}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -16x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "16 < t < \\frac{436}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -2,
+   "b": -5,
+   "c": -8,
+   "c_x": 6,
+   "concave_down": "Interval.open(-oo, 5/3)",
+   "contact_high": "2",
+   "contact_low": "4/3",
+   "d": 12,
+   "d_x": "-2/3",
+   "e_x": "4",
+   "e_y": "-36",
+   "inflection": "5/3",
+   "m": -16,
+   "product": "Union(Interval.open(-2, 1), Interval.open(5/3, 6))",
+   "r1": -2,
+   "r2": 1,
+   "r3": 6,
+   "t_high": "436/27",
+   "t_low": "16",
+   "t_range": "Interval.open(16, 436/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "9",
+   "-288",
+   "Interval.open(-oo, 13/3)",
+   "-3",
+   "13",
+   "Union(Interval.open(-3, 3), Interval.open(13/3, 13))",
+   "-5629/27",
+   "117",
+   "Interval.open(-5629/27, 117)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 13 x^{2} - 9 x + 117",
+   "graph_svg": "8c07c2213ca93011",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 26 x - 9 = 0",
+      "\\left(x - 9\\right) \\left(3 x + 1\\right) = 0",
+      "x = - \\frac{1}{3} \\text{ or } x = 9",
+      "E \\text{ is the minimum, to the right: } x = 9",
+      "f(9) = -288",
+      "E(9;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 26 < 0",
+      "6x < 26",
+      "x < \\frac{13}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(3;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 3)(x^{2} - 10 x - 39)",
+      "= (x + 3)(x - 3)(x - 13)",
+      "A(-3;\\ 0),\\quad C(13;\\ 0)",
+      "f(x) > 0:\\ -3 < x < 3 \\text{ or } x > 13;\\quad f(x) < 0:\\ x < -3 \\text{ or } 3 < x < 13",
+      "f''(x) < 0:\\ x < \\frac{13}{3};\\quad f''(x) > 0:\\ x > \\frac{13}{3}",
+      "\\text{opposite signs: } {-3 < x < 3 \\text{ or } \\frac{13}{3} < x < 13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -9x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-9}:\\quad f'(x) = -9",
+      "3 x^{2} - 26 x = 0",
+      "x \\left(3 x - 26\\right) = 0",
+      "x = 0 \\text{ or } x = \\frac{26}{3}",
+      "x = 0:\\ y = 117,\\quad t = 117 - (-9)\\left(0\\right) = 117",
+      "x = \\frac{26}{3}:\\ y = - \\frac{7735}{27},\\quad t = - \\frac{7735}{27} - (-9)\\left(\\frac{26}{3}\\right) = - \\frac{5629}{27}",
+      "- \\frac{5629}{27} < t < 117"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 13 x^{2} - 9 x + 117",
+   "graph_svg": "8c07c2213ca93011",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(9;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{13}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(3;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-3 < x < 3 \\text{ or } \\frac{13}{3} < x < 13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -9x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "- \\frac{5629}{27} < t < 117"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -3,
+   "b": -13,
+   "c": -9,
+   "c_x": 13,
+   "concave_down": "Interval.open(-oo, 13/3)",
+   "contact_high": "26/3",
+   "contact_low": "0",
+   "d": 117,
+   "d_x": "-1/3",
+   "e_x": "9",
+   "e_y": "-288",
+   "inflection": "13/3",
+   "m": -9,
+   "product": "Union(Interval.open(-3, 3), Interval.open(13/3, 13))",
+   "r1": -3,
+   "r2": 3,
+   "r3": 13,
+   "t_high": "117",
+   "t_low": "-5629/27",
+   "t_range": "Interval.open(-5629/27, 117)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "9",
+   "-288",
+   "Interval.open(-oo, 13/3)",
+   "-3",
+   "13",
+   "Union(Interval.open(-3, 3), Interval.open(13/3, 13))",
+   "2759/27",
+   "153",
+   "Interval.open(2759/27, 153)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 13 x^{2} - 9 x + 117",
+   "graph_svg": "8c07c2213ca93011",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 26 x - 9 = 0",
+      "\\left(x - 9\\right) \\left(3 x + 1\\right) = 0",
+      "x = - \\frac{1}{3} \\text{ or } x = 9",
+      "E \\text{ is the minimum, to the right: } x = 9",
+      "f(9) = -288",
+      "E(9;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 26 < 0",
+      "6x < 26",
+      "x < \\frac{13}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(3;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 3)(x^{2} - 10 x - 39)",
+      "= (x + 3)(x - 3)(x - 13)",
+      "A(-3;\\ 0),\\quad C(13;\\ 0)",
+      "f(x) > 0:\\ -3 < x < 3 \\text{ or } x > 13;\\quad f(x) < 0:\\ x < -3 \\text{ or } 3 < x < 13",
+      "f''(x) < 0:\\ x < \\frac{13}{3};\\quad f''(x) > 0:\\ x > \\frac{13}{3}",
+      "\\text{opposite signs: } {-3 < x < 3 \\text{ or } \\frac{13}{3} < x < 13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -49x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-49}:\\quad f'(x) = -49",
+      "3 x^{2} - 26 x + 40 = 0",
+      "\\left(x - 2\\right) \\left(3 x - 20\\right) = 0",
+      "x = 2 \\text{ or } x = \\frac{20}{3}",
+      "x = 2:\\ y = 55,\\quad t = 55 - (-49)\\left(2\\right) = 153",
+      "x = \\frac{20}{3}:\\ y = - \\frac{6061}{27},\\quad t = - \\frac{6061}{27} - (-49)\\left(\\frac{20}{3}\\right) = \\frac{2759}{27}",
+      "\\frac{2759}{27} < t < 153"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 13 x^{2} - 9 x + 117",
+   "graph_svg": "8c07c2213ca93011",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(9;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{13}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(3;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-3 < x < 3 \\text{ or } \\frac{13}{3} < x < 13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -49x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{2759}{27} < t < 153"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -3,
+   "b": -13,
+   "c": -9,
+   "c_x": 13,
+   "concave_down": "Interval.open(-oo, 13/3)",
+   "contact_high": "20/3",
+   "contact_low": "2",
+   "d": 117,
+   "d_x": "-1/3",
+   "e_x": "9",
+   "e_y": "-288",
+   "inflection": "13/3",
+   "m": -49,
+   "product": "Union(Interval.open(-3, 3), Interval.open(13/3, 13))",
+   "r1": -3,
+   "r2": 3,
+   "r3": 13,
+   "t_high": "153",
+   "t_low": "2759/27",
+   "t_range": "Interval.open(2759/27, 153)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "7",
+   "-144",
+   "Interval.open(-oo, 8/3)",
+   "-5",
+   "10",
+   "Union(Interval.open(-5, 8/3), Interval.open(3, 10))",
+   "100",
+   "4072/27",
+   "Interval.open(100, 4072/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 8 x^{2} - 35 x + 150",
+   "graph_svg": "afffaf88107e2ae9",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 16 x - 35 = 0",
+      "\\left(x - 7\\right) \\left(3 x + 5\\right) = 0",
+      "x = - \\frac{5}{3} \\text{ or } x = 7",
+      "E \\text{ is the minimum, to the right: } x = 7",
+      "f(7) = -144",
+      "E(7;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 16 < 0",
+      "6x < 16",
+      "x < \\frac{8}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(3;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 3)(x^{2} - 5 x - 50)",
+      "= (x + 5)(x - 3)(x - 10)",
+      "A(-5;\\ 0),\\quad C(10;\\ 0)",
+      "f(x) > 0:\\ -5 < x < 3 \\text{ or } x > 10;\\quad f(x) < 0:\\ x < -5 \\text{ or } 3 < x < 10",
+      "f''(x) < 0:\\ x < \\frac{8}{3};\\quad f''(x) > 0:\\ x > \\frac{8}{3}",
+      "\\text{opposite signs: } {-5 < x < \\frac{8}{3} \\text{ or } 3 < x < 10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -40x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-40}:\\quad f'(x) = -40",
+      "3 x^{2} - 16 x + 5 = 0",
+      "\\left(x - 5\\right) \\left(3 x - 1\\right) = 0",
+      "x = \\frac{1}{3} \\text{ or } x = 5",
+      "x = \\frac{1}{3}:\\ y = \\frac{3712}{27},\\quad t = \\frac{3712}{27} - (-40)\\left(\\frac{1}{3}\\right) = \\frac{4072}{27}",
+      "x = 5:\\ y = -100,\\quad t = -100 - (-40)\\left(5\\right) = 100",
+      "100 < t < \\frac{4072}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 8 x^{2} - 35 x + 150",
+   "graph_svg": "afffaf88107e2ae9",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(7;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{8}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(3;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-5 < x < \\frac{8}{3} \\text{ or } 3 < x < 10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -40x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "100 < t < \\frac{4072}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -5,
+   "b": -8,
+   "c": -35,
+   "c_x": 10,
+   "concave_down": "Interval.open(-oo, 8/3)",
+   "contact_high": "5",
+   "contact_low": "1/3",
+   "d": 150,
+   "d_x": "-5/3",
+   "e_x": "7",
+   "e_y": "-144",
+   "inflection": "8/3",
+   "m": -40,
+   "product": "Union(Interval.open(-5, 8/3), Interval.open(3, 10))",
+   "r1": -5,
+   "r2": 3,
+   "r3": 10,
+   "t_high": "4072/27",
+   "t_low": "100",
+   "t_range": "Interval.open(100, 4072/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "5",
+   "-144",
+   "Interval.open(-oo, 2/3)",
+   "-7",
+   "8",
+   "Union(Interval.open(-7, 2/3), Interval.open(1, 8))",
+   "1120/27",
+   "60",
+   "Interval.open(1120/27, 60)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 2 x^{2} - 55 x + 56",
+   "graph_svg": "5870846be3171ef6",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 4 x - 55 = 0",
+      "\\left(x - 5\\right) \\left(3 x + 11\\right) = 0",
+      "x = - \\frac{11}{3} \\text{ or } x = 5",
+      "E \\text{ is the minimum, to the right: } x = 5",
+      "f(5) = -144",
+      "E(5;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 4 < 0",
+      "6x < 4",
+      "x < \\frac{2}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 1)(x^{2} - x - 56)",
+      "= (x + 7)(x - 1)(x - 8)",
+      "A(-7;\\ 0),\\quad C(8;\\ 0)",
+      "f(x) > 0:\\ -7 < x < 1 \\text{ or } x > 8;\\quad f(x) < 0:\\ x < -7 \\text{ or } 1 < x < 8",
+      "f''(x) < 0:\\ x < \\frac{2}{3};\\quad f''(x) > 0:\\ x > \\frac{2}{3}",
+      "\\text{opposite signs: } {-7 < x < \\frac{2}{3} \\text{ or } 1 < x < 8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -48x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-48}:\\quad f'(x) = -48",
+      "3 x^{2} - 4 x - 7 = 0",
+      "\\left(x + 1\\right) \\left(3 x - 7\\right) = 0",
+      "x = -1 \\text{ or } x = \\frac{7}{3}",
+      "x = -1:\\ y = 108,\\quad t = 108 - (-48)\\left(-1\\right) = 60",
+      "x = \\frac{7}{3}:\\ y = - \\frac{1904}{27},\\quad t = - \\frac{1904}{27} - (-48)\\left(\\frac{7}{3}\\right) = \\frac{1120}{27}",
+      "\\frac{1120}{27} < t < 60"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 2 x^{2} - 55 x + 56",
+   "graph_svg": "5870846be3171ef6",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(5;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{2}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-7 < x < \\frac{2}{3} \\text{ or } 1 < x < 8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -48x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{1120}{27} < t < 60"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -7,
+   "b": -2,
+   "c": -55,
+   "c_x": 8,
+   "concave_down": "Interval.open(-oo, 2/3)",
+   "contact_high": "7/3",
+   "contact_low": "-1",
+   "d": 56,
+   "d_x": "-11/3",
+   "e_x": "5",
+   "e_y": "-144",
+   "inflection": "2/3",
+   "m": -48,
+   "product": "Union(Interval.open(-7, 2/3), Interval.open(1, 8))",
+   "r1": -7,
+   "r2": 1,
+   "r3": 8,
+   "t_high": "60",
+   "t_low": "1120/27",
+   "t_range": "Interval.open(1120/27, 60)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "7",
+   "-288",
+   "Interval.open(-oo, 7/3)",
+   "-5",
+   "11",
+   "Union(Interval.open(-5, 1), Interval.open(7/3, 11))",
+   "1805/27",
+   "67",
+   "Interval.open(1805/27, 67)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 7 x^{2} - 49 x + 55",
+   "graph_svg": "081fe3681c2a0430",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 14 x - 49 = 0",
+      "\\left(x - 7\\right) \\left(3 x + 7\\right) = 0",
+      "x = - \\frac{7}{3} \\text{ or } x = 7",
+      "E \\text{ is the minimum, to the right: } x = 7",
+      "f(7) = -288",
+      "E(7;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 14 < 0",
+      "6x < 14",
+      "x < \\frac{7}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 1)(x^{2} - 6 x - 55)",
+      "= (x + 5)(x - 1)(x - 11)",
+      "A(-5;\\ 0),\\quad C(11;\\ 0)",
+      "f(x) > 0:\\ -5 < x < 1 \\text{ or } x > 11;\\quad f(x) < 0:\\ x < -5 \\text{ or } 1 < x < 11",
+      "f''(x) < 0:\\ x < \\frac{7}{3};\\quad f''(x) > 0:\\ x > \\frac{7}{3}",
+      "\\text{opposite signs: } {-5 < x < 1 \\text{ or } \\frac{7}{3} < x < 11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -65x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-65}:\\quad f'(x) = -65",
+      "3 x^{2} - 14 x + 16 = 0",
+      "\\left(x - 2\\right) \\left(3 x - 8\\right) = 0",
+      "x = 2 \\text{ or } x = \\frac{8}{3}",
+      "x = 2:\\ y = -63,\\quad t = -63 - (-65)\\left(2\\right) = 67",
+      "x = \\frac{8}{3}:\\ y = - \\frac{2875}{27},\\quad t = - \\frac{2875}{27} - (-65)\\left(\\frac{8}{3}\\right) = \\frac{1805}{27}",
+      "\\frac{1805}{27} < t < 67"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 7 x^{2} - 49 x + 55",
+   "graph_svg": "081fe3681c2a0430",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(7;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{7}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-5 < x < 1 \\text{ or } \\frac{7}{3} < x < 11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -65x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{1805}{27} < t < 67"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -5,
+   "b": -7,
+   "c": -49,
+   "c_x": 11,
+   "concave_down": "Interval.open(-oo, 7/3)",
+   "contact_high": "8/3",
+   "contact_low": "2",
+   "d": 55,
+   "d_x": "-7/3",
+   "e_x": "7",
+   "e_y": "-288",
+   "inflection": "7/3",
+   "m": -65,
+   "product": "Union(Interval.open(-5, 1), Interval.open(7/3, 11))",
+   "r1": -5,
+   "r2": 1,
+   "r3": 11,
+   "t_high": "67",
+   "t_low": "1805/27",
+   "t_range": "Interval.open(1805/27, 67)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "8",
+   "-288",
+   "Interval.open(-oo, 10/3)",
+   "-4",
+   "12",
+   "Union(Interval.open(-4, 2), Interval.open(10/3, 12))",
+   "-100",
+   "2624/27",
+   "Interval.open(-100, 2624/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 10 x^{2} - 32 x + 96",
+   "graph_svg": "5868aea6b469f4e6",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 20 x - 32 = 0",
+      "\\left(x - 8\\right) \\left(3 x + 4\\right) = 0",
+      "x = - \\frac{4}{3} \\text{ or } x = 8",
+      "E \\text{ is the minimum, to the right: } x = 8",
+      "f(8) = -288",
+      "E(8;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 20 < 0",
+      "6x < 20",
+      "x < \\frac{10}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 2)(x^{2} - 8 x - 48)",
+      "= (x + 4)(x - 2)(x - 12)",
+      "A(-4;\\ 0),\\quad C(12;\\ 0)",
+      "f(x) > 0:\\ -4 < x < 2 \\text{ or } x > 12;\\quad f(x) < 0:\\ x < -4 \\text{ or } 2 < x < 12",
+      "f''(x) < 0:\\ x < \\frac{10}{3};\\quad f''(x) > 0:\\ x > \\frac{10}{3}",
+      "\\text{opposite signs: } {-4 < x < 2 \\text{ or } \\frac{10}{3} < x < 12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -25x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-25}:\\quad f'(x) = -25",
+      "3 x^{2} - 20 x - 7 = 0",
+      "\\left(x - 7\\right) \\left(3 x + 1\\right) = 0",
+      "x = - \\frac{1}{3} \\text{ or } x = 7",
+      "x = - \\frac{1}{3}:\\ y = \\frac{2849}{27},\\quad t = \\frac{2849}{27} - (-25)\\left(- \\frac{1}{3}\\right) = \\frac{2624}{27}",
+      "x = 7:\\ y = -275,\\quad t = -275 - (-25)\\left(7\\right) = -100",
+      "-100 < t < \\frac{2624}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 10 x^{2} - 32 x + 96",
+   "graph_svg": "5868aea6b469f4e6",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(8;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{10}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-4 < x < 2 \\text{ or } \\frac{10}{3} < x < 12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -25x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "-100 < t < \\frac{2624}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -4,
+   "b": -10,
+   "c": -32,
+   "c_x": 12,
+   "concave_down": "Interval.open(-oo, 10/3)",
+   "contact_high": "7",
+   "contact_low": "-1/3",
+   "d": 96,
+   "d_x": "-4/3",
+   "e_x": "8",
+   "e_y": "-288",
+   "inflection": "10/3",
+   "m": -25,
+   "product": "Union(Interval.open(-4, 2), Interval.open(10/3, 12))",
+   "r1": -4,
+   "r2": 2,
+   "r3": 12,
+   "t_high": "2624/27",
+   "t_low": "-100",
+   "t_range": "Interval.open(-100, 2624/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "9",
+   "-144",
+   "Interval.open(-oo, 14/3)",
+   "-3",
+   "12",
+   "Union(Interval.open(-3, 14/3), Interval.open(5, 12))",
+   "52",
+   "5404/27",
+   "Interval.open(52, 5404/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 14 x^{2} + 9 x + 180",
+   "graph_svg": "105a9cf9d9bbf039",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 28 x + 9 = 0",
+      "\\left(x - 9\\right) \\left(3 x - 1\\right) = 0",
+      "x = \\frac{1}{3} \\text{ or } x = 9",
+      "E \\text{ is the minimum, to the right: } x = 9",
+      "f(9) = -144",
+      "E(9;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 28 < 0",
+      "6x < 28",
+      "x < \\frac{14}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(5;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 5)(x^{2} - 9 x - 36)",
+      "= (x + 3)(x - 5)(x - 12)",
+      "A(-3;\\ 0),\\quad C(12;\\ 0)",
+      "f(x) > 0:\\ -3 < x < 5 \\text{ or } x > 12;\\quad f(x) < 0:\\ x < -3 \\text{ or } 5 < x < 12",
+      "f''(x) < 0:\\ x < \\frac{14}{3};\\quad f''(x) > 0:\\ x > \\frac{14}{3}",
+      "\\text{opposite signs: } {-3 < x < \\frac{14}{3} \\text{ or } 5 < x < 12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -23x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-23}:\\quad f'(x) = -23",
+      "3 x^{2} - 28 x + 32 = 0",
+      "\\left(x - 8\\right) \\left(3 x - 4\\right) = 0",
+      "x = \\frac{4}{3} \\text{ or } x = 8",
+      "x = \\frac{4}{3}:\\ y = \\frac{4576}{27},\\quad t = \\frac{4576}{27} - (-23)\\left(\\frac{4}{3}\\right) = \\frac{5404}{27}",
+      "x = 8:\\ y = -132,\\quad t = -132 - (-23)\\left(8\\right) = 52",
+      "52 < t < \\frac{5404}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 14 x^{2} + 9 x + 180",
+   "graph_svg": "105a9cf9d9bbf039",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(9;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{14}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(5;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-3 < x < \\frac{14}{3} \\text{ or } 5 < x < 12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -23x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "52 < t < \\frac{5404}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -3,
+   "b": -14,
+   "c": 9,
+   "c_x": 12,
+   "concave_down": "Interval.open(-oo, 14/3)",
+   "contact_high": "8",
+   "contact_low": "4/3",
+   "d": 180,
+   "d_x": "1/3",
+   "e_x": "9",
+   "e_y": "-144",
+   "inflection": "14/3",
+   "m": -23,
+   "product": "Union(Interval.open(-3, 14/3), Interval.open(5, 12))",
+   "r1": -3,
+   "r2": 5,
+   "r3": 12,
+   "t_high": "5404/27",
+   "t_low": "52",
+   "t_range": "Interval.open(52, 5404/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "6",
+   "-144",
+   "Interval.open(-oo, 5/3)",
+   "-6",
+   "9",
+   "Union(Interval.open(-6, 5/3), Interval.open(2, 9))",
+   "2965/27",
+   "111",
+   "Interval.open(2965/27, 111)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 5 x^{2} - 48 x + 108",
+   "graph_svg": "0d5052f8ba6e27b7",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 10 x - 48 = 0",
+      "\\left(x - 6\\right) \\left(3 x + 8\\right) = 0",
+      "x = - \\frac{8}{3} \\text{ or } x = 6",
+      "E \\text{ is the minimum, to the right: } x = 6",
+      "f(6) = -144",
+      "E(6;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 10 < 0",
+      "6x < 10",
+      "x < \\frac{5}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 2)(x^{2} - 3 x - 54)",
+      "= (x + 6)(x - 2)(x - 9)",
+      "A(-6;\\ 0),\\quad C(9;\\ 0)",
+      "f(x) > 0:\\ -6 < x < 2 \\text{ or } x > 9;\\quad f(x) < 0:\\ x < -6 \\text{ or } 2 < x < 9",
+      "f''(x) < 0:\\ x < \\frac{5}{3};\\quad f''(x) > 0:\\ x > \\frac{5}{3}",
+      "\\text{opposite signs: } {-6 < x < \\frac{5}{3} \\text{ or } 2 < x < 9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -55x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-55}:\\quad f'(x) = -55",
+      "3 x^{2} - 10 x + 7 = 0",
+      "\\left(x - 1\\right) \\left(3 x - 7\\right) = 0",
+      "x = 1 \\text{ or } x = \\frac{7}{3}",
+      "x = 1:\\ y = 56,\\quad t = 56 - (-55)\\left(1\\right) = 111",
+      "x = \\frac{7}{3}:\\ y = - \\frac{500}{27},\\quad t = - \\frac{500}{27} - (-55)\\left(\\frac{7}{3}\\right) = \\frac{2965}{27}",
+      "\\frac{2965}{27} < t < 111"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 5 x^{2} - 48 x + 108",
+   "graph_svg": "0d5052f8ba6e27b7",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(6;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{5}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-6 < x < \\frac{5}{3} \\text{ or } 2 < x < 9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -55x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{2965}{27} < t < 111"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -6,
+   "b": -5,
+   "c": -48,
+   "c_x": 9,
+   "concave_down": "Interval.open(-oo, 5/3)",
+   "contact_high": "7/3",
+   "contact_low": "1",
+   "d": 108,
+   "d_x": "-8/3",
+   "e_x": "6",
+   "e_y": "-144",
+   "inflection": "5/3",
+   "m": -55,
+   "product": "Union(Interval.open(-6, 5/3), Interval.open(2, 9))",
+   "r1": -6,
+   "r2": 2,
+   "r3": 9,
+   "t_high": "111",
+   "t_low": "2965/27",
+   "t_range": "Interval.open(2965/27, 111)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "10",
+   "-288",
+   "Interval.open(-oo, 16/3)",
+   "-2",
+   "14",
+   "Union(Interval.open(-2, 4), Interval.open(16/3, 14))",
+   "7070/27",
+   "262",
+   "Interval.open(7070/27, 262)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 16 x^{2} + 20 x + 112",
+   "graph_svg": "90619dd28cfa2cc3",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 32 x + 20 = 0",
+      "\\left(x - 10\\right) \\left(3 x - 2\\right) = 0",
+      "x = \\frac{2}{3} \\text{ or } x = 10",
+      "E \\text{ is the minimum, to the right: } x = 10",
+      "f(10) = -288",
+      "E(10;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 32 < 0",
+      "6x < 32",
+      "x < \\frac{16}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(4;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 4)(x^{2} - 12 x - 28)",
+      "= (x + 2)(x - 4)(x - 14)",
+      "A(-2;\\ 0),\\quad C(14;\\ 0)",
+      "f(x) > 0:\\ -2 < x < 4 \\text{ or } x > 14;\\quad f(x) < 0:\\ x < -2 \\text{ or } 4 < x < 14",
+      "f''(x) < 0:\\ x < \\frac{16}{3};\\quad f''(x) > 0:\\ x > \\frac{16}{3}",
+      "\\text{opposite signs: } {-2 < x < 4 \\text{ or } \\frac{16}{3} < x < 14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -65x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-65}:\\quad f'(x) = -65",
+      "3 x^{2} - 32 x + 85 = 0",
+      "\\left(x - 5\\right) \\left(3 x - 17\\right) = 0",
+      "x = 5 \\text{ or } x = \\frac{17}{3}",
+      "x = 5:\\ y = -63,\\quad t = -63 - (-65)\\left(5\\right) = 262",
+      "x = \\frac{17}{3}:\\ y = - \\frac{2875}{27},\\quad t = - \\frac{2875}{27} - (-65)\\left(\\frac{17}{3}\\right) = \\frac{7070}{27}",
+      "\\frac{7070}{27} < t < 262"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 16 x^{2} + 20 x + 112",
+   "graph_svg": "90619dd28cfa2cc3",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(10;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{16}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(4;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-2 < x < 4 \\text{ or } \\frac{16}{3} < x < 14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -65x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{7070}{27} < t < 262"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -2,
+   "b": -16,
+   "c": 20,
+   "c_x": 14,
+   "concave_down": "Interval.open(-oo, 16/3)",
+   "contact_high": "17/3",
+   "contact_low": "5",
+   "d": 112,
+   "d_x": "2/3",
+   "e_x": "10",
+   "e_y": "-288",
+   "inflection": "16/3",
+   "m": -65,
+   "product": "Union(Interval.open(-2, 4), Interval.open(16/3, 14))",
+   "r1": -2,
+   "r2": 4,
+   "r3": 14,
+   "t_high": "262",
+   "t_low": "7070/27",
+   "t_range": "Interval.open(7070/27, 262)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "11",
+   "-288",
+   "Interval.open(-oo, 19/3)",
+   "-1",
+   "15",
+   "Union(Interval.open(-1, 5), Interval.open(19/3, 15))",
+   "8825/27",
+   "327",
+   "Interval.open(8825/27, 327)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 19 x^{2} + 55 x + 75",
+   "graph_svg": "25c093a3276c9c5e",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 38 x + 55 = 0",
+      "\\left(x - 11\\right) \\left(3 x - 5\\right) = 0",
+      "x = \\frac{5}{3} \\text{ or } x = 11",
+      "E \\text{ is the minimum, to the right: } x = 11",
+      "f(11) = -288",
+      "E(11;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 38 < 0",
+      "6x < 38",
+      "x < \\frac{19}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(5;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 5)(x^{2} - 14 x - 15)",
+      "= (x + 1)(x - 5)(x - 15)",
+      "A(-1;\\ 0),\\quad C(15;\\ 0)",
+      "f(x) > 0:\\ -1 < x < 5 \\text{ or } x > 15;\\quad f(x) < 0:\\ x < -1 \\text{ or } 5 < x < 15",
+      "f''(x) < 0:\\ x < \\frac{19}{3};\\quad f''(x) > 0:\\ x > \\frac{19}{3}",
+      "\\text{opposite signs: } {-1 < x < 5 \\text{ or } \\frac{19}{3} < x < 15}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -65x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-65}:\\quad f'(x) = -65",
+      "3 x^{2} - 38 x + 120 = 0",
+      "\\left(x - 6\\right) \\left(3 x - 20\\right) = 0",
+      "x = 6 \\text{ or } x = \\frac{20}{3}",
+      "x = 6:\\ y = -63,\\quad t = -63 - (-65)\\left(6\\right) = 327",
+      "x = \\frac{20}{3}:\\ y = - \\frac{2875}{27},\\quad t = - \\frac{2875}{27} - (-65)\\left(\\frac{20}{3}\\right) = \\frac{8825}{27}",
+      "\\frac{8825}{27} < t < 327"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 19 x^{2} + 55 x + 75",
+   "graph_svg": "25c093a3276c9c5e",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(11;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{19}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(5;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-1 < x < 5 \\text{ or } \\frac{19}{3} < x < 15}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -65x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{8825}{27} < t < 327"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -1,
+   "b": -19,
+   "c": 55,
+   "c_x": 15,
+   "concave_down": "Interval.open(-oo, 19/3)",
+   "contact_high": "20/3",
+   "contact_low": "6",
+   "d": 75,
+   "d_x": "5/3",
+   "e_x": "11",
+   "e_y": "-288",
+   "inflection": "19/3",
+   "m": -65,
+   "product": "Union(Interval.open(-1, 5), Interval.open(19/3, 15))",
+   "r1": -1,
+   "r2": 5,
+   "r3": 15,
+   "t_high": "327",
+   "t_low": "8825/27",
+   "t_range": "Interval.open(8825/27, 327)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "11",
+   "-144",
+   "Interval.open(-oo, 20/3)",
+   "-1",
+   "14",
+   "Union(Interval.open(-1, 20/3), Interval.open(7, 14))",
+   "354",
+   "9814/27",
+   "Interval.open(354, 9814/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 20 x^{2} + 77 x + 98",
+   "graph_svg": "af24cb5cffa7533d",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 40 x + 77 = 0",
+      "\\left(x - 11\\right) \\left(3 x - 7\\right) = 0",
+      "x = \\frac{7}{3} \\text{ or } x = 11",
+      "E \\text{ is the minimum, to the right: } x = 11",
+      "f(11) = -144",
+      "E(11;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 40 < 0",
+      "6x < 40",
+      "x < \\frac{20}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(7;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 7)(x^{2} - 13 x - 14)",
+      "= (x + 1)(x - 7)(x - 14)",
+      "A(-1;\\ 0),\\quad C(14;\\ 0)",
+      "f(x) > 0:\\ -1 < x < 7 \\text{ or } x > 14;\\quad f(x) < 0:\\ x < -1 \\text{ or } 7 < x < 14",
+      "f''(x) < 0:\\ x < \\frac{20}{3};\\quad f''(x) > 0:\\ x > \\frac{20}{3}",
+      "\\text{opposite signs: } {-1 < x < \\frac{20}{3} \\text{ or } 7 < x < 14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -51x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-51}:\\quad f'(x) = -51",
+      "3 x^{2} - 40 x + 128 = 0",
+      "\\left(x - 8\\right) \\left(3 x - 16\\right) = 0",
+      "x = \\frac{16}{3} \\text{ or } x = 8",
+      "x = \\frac{16}{3}:\\ y = \\frac{2470}{27},\\quad t = \\frac{2470}{27} - (-51)\\left(\\frac{16}{3}\\right) = \\frac{9814}{27}",
+      "x = 8:\\ y = -54,\\quad t = -54 - (-51)\\left(8\\right) = 354",
+      "354 < t < \\frac{9814}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 20 x^{2} + 77 x + 98",
+   "graph_svg": "af24cb5cffa7533d",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(11;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{20}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(7;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-1 < x < \\frac{20}{3} \\text{ or } 7 < x < 14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -51x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "354 < t < \\frac{9814}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -1,
+   "b": -20,
+   "c": 77,
+   "c_x": 14,
+   "concave_down": "Interval.open(-oo, 20/3)",
+   "contact_high": "8",
+   "contact_low": "16/3",
+   "d": 98,
+   "d_x": "7/3",
+   "e_x": "11",
+   "e_y": "-144",
+   "inflection": "20/3",
+   "m": -51,
+   "product": "Union(Interval.open(-1, 20/3), Interval.open(7, 14))",
+   "r1": -1,
+   "r2": 7,
+   "r3": 14,
+   "t_high": "9814/27",
+   "t_low": "354",
+   "t_range": "Interval.open(354, 9814/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "6",
+   "-144",
+   "Interval.open(-oo, 5/3)",
+   "-6",
+   "9",
+   "Union(Interval.open(-6, 5/3), Interval.open(2, 9))",
+   "-17",
+   "3541/27",
+   "Interval.open(-17, 3541/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 5 x^{2} - 48 x + 108",
+   "graph_svg": "0d5052f8ba6e27b7",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 10 x - 48 = 0",
+      "\\left(x - 6\\right) \\left(3 x + 8\\right) = 0",
+      "x = - \\frac{8}{3} \\text{ or } x = 6",
+      "E \\text{ is the minimum, to the right: } x = 6",
+      "f(6) = -144",
+      "E(6;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 10 < 0",
+      "6x < 10",
+      "x < \\frac{5}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 2)(x^{2} - 3 x - 54)",
+      "= (x + 6)(x - 2)(x - 9)",
+      "A(-6;\\ 0),\\quad C(9;\\ 0)",
+      "f(x) > 0:\\ -6 < x < 2 \\text{ or } x > 9;\\quad f(x) < 0:\\ x < -6 \\text{ or } 2 < x < 9",
+      "f''(x) < 0:\\ x < \\frac{5}{3};\\quad f''(x) > 0:\\ x > \\frac{5}{3}",
+      "\\text{opposite signs: } {-6 < x < \\frac{5}{3} \\text{ or } 2 < x < 9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -23x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-23}:\\quad f'(x) = -23",
+      "3 x^{2} - 10 x - 25 = 0",
+      "\\left(x - 5\\right) \\left(3 x + 5\\right) = 0",
+      "x = - \\frac{5}{3} \\text{ or } x = 5",
+      "x = - \\frac{5}{3}:\\ y = \\frac{4576}{27},\\quad t = \\frac{4576}{27} - (-23)\\left(- \\frac{5}{3}\\right) = \\frac{3541}{27}",
+      "x = 5:\\ y = -132,\\quad t = -132 - (-23)\\left(5\\right) = -17",
+      "-17 < t < \\frac{3541}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 5 x^{2} - 48 x + 108",
+   "graph_svg": "0d5052f8ba6e27b7",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(6;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{5}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-6 < x < \\frac{5}{3} \\text{ or } 2 < x < 9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -23x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "-17 < t < \\frac{3541}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -6,
+   "b": -5,
+   "c": -48,
+   "c_x": 9,
+   "concave_down": "Interval.open(-oo, 5/3)",
+   "contact_high": "5",
+   "contact_low": "-5/3",
+   "d": 108,
+   "d_x": "-8/3",
+   "e_x": "6",
+   "e_y": "-144",
+   "inflection": "5/3",
+   "m": -23,
+   "product": "Union(Interval.open(-6, 5/3), Interval.open(2, 9))",
+   "r1": -6,
+   "r2": 2,
+   "r3": 9,
+   "t_high": "3541/27",
+   "t_low": "-17",
+   "t_range": "Interval.open(-17, 3541/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "11",
+   "-144",
+   "Interval.open(-oo, 20/3)",
+   "-1",
+   "14",
+   "Union(Interval.open(-1, 20/3), Interval.open(7, 14))",
+   "354",
+   "9814/27",
+   "Interval.open(354, 9814/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 20 x^{2} + 77 x + 98",
+   "graph_svg": "af24cb5cffa7533d",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 40 x + 77 = 0",
+      "\\left(x - 11\\right) \\left(3 x - 7\\right) = 0",
+      "x = \\frac{7}{3} \\text{ or } x = 11",
+      "E \\text{ is the minimum, to the right: } x = 11",
+      "f(11) = -144",
+      "E(11;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 40 < 0",
+      "6x < 40",
+      "x < \\frac{20}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(7;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 7)(x^{2} - 13 x - 14)",
+      "= (x + 1)(x - 7)(x - 14)",
+      "A(-1;\\ 0),\\quad C(14;\\ 0)",
+      "f(x) > 0:\\ -1 < x < 7 \\text{ or } x > 14;\\quad f(x) < 0:\\ x < -1 \\text{ or } 7 < x < 14",
+      "f''(x) < 0:\\ x < \\frac{20}{3};\\quad f''(x) > 0:\\ x > \\frac{20}{3}",
+      "\\text{opposite signs: } {-1 < x < \\frac{20}{3} \\text{ or } 7 < x < 14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -51x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-51}:\\quad f'(x) = -51",
+      "3 x^{2} - 40 x + 128 = 0",
+      "\\left(x - 8\\right) \\left(3 x - 16\\right) = 0",
+      "x = \\frac{16}{3} \\text{ or } x = 8",
+      "x = \\frac{16}{3}:\\ y = \\frac{2470}{27},\\quad t = \\frac{2470}{27} - (-51)\\left(\\frac{16}{3}\\right) = \\frac{9814}{27}",
+      "x = 8:\\ y = -54,\\quad t = -54 - (-51)\\left(8\\right) = 354",
+      "354 < t < \\frac{9814}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 20 x^{2} + 77 x + 98",
+   "graph_svg": "af24cb5cffa7533d",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(11;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{20}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(7;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-1 < x < \\frac{20}{3} \\text{ or } 7 < x < 14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -51x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "354 < t < \\frac{9814}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -1,
+   "b": -20,
+   "c": 77,
+   "c_x": 14,
+   "concave_down": "Interval.open(-oo, 20/3)",
+   "contact_high": "8",
+   "contact_low": "16/3",
+   "d": 98,
+   "d_x": "7/3",
+   "e_x": "11",
+   "e_y": "-144",
+   "inflection": "20/3",
+   "m": -51,
+   "product": "Union(Interval.open(-1, 20/3), Interval.open(7, 14))",
+   "r1": -1,
+   "r2": 7,
+   "r3": 14,
+   "t_high": "9814/27",
+   "t_low": "354",
+   "t_range": "Interval.open(354, 9814/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "11",
+   "-144",
+   "Interval.open(-oo, 20/3)",
+   "-1",
+   "14",
+   "Union(Interval.open(-1, 20/3), Interval.open(7, 14))",
+   "260",
+   "8392/27",
+   "Interval.open(260, 8392/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 20 x^{2} + 77 x + 98",
+   "graph_svg": "af24cb5cffa7533d",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 40 x + 77 = 0",
+      "\\left(x - 11\\right) \\left(3 x - 7\\right) = 0",
+      "x = \\frac{7}{3} \\text{ or } x = 11",
+      "E \\text{ is the minimum, to the right: } x = 11",
+      "f(11) = -144",
+      "E(11;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 40 < 0",
+      "6x < 40",
+      "x < \\frac{20}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(7;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 7)(x^{2} - 13 x - 14)",
+      "= (x + 1)(x - 7)(x - 14)",
+      "A(-1;\\ 0),\\quad C(14;\\ 0)",
+      "f(x) > 0:\\ -1 < x < 7 \\text{ or } x > 14;\\quad f(x) < 0:\\ x < -1 \\text{ or } 7 < x < 14",
+      "f''(x) < 0:\\ x < \\frac{20}{3};\\quad f''(x) > 0:\\ x > \\frac{20}{3}",
+      "\\text{opposite signs: } {-1 < x < \\frac{20}{3} \\text{ or } 7 < x < 14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -40x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-40}:\\quad f'(x) = -40",
+      "3 x^{2} - 40 x + 117 = 0",
+      "\\left(x - 9\\right) \\left(3 x - 13\\right) = 0",
+      "x = \\frac{13}{3} \\text{ or } x = 9",
+      "x = \\frac{13}{3}:\\ y = \\frac{3712}{27},\\quad t = \\frac{3712}{27} - (-40)\\left(\\frac{13}{3}\\right) = \\frac{8392}{27}",
+      "x = 9:\\ y = -100,\\quad t = -100 - (-40)\\left(9\\right) = 260",
+      "260 < t < \\frac{8392}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 20 x^{2} + 77 x + 98",
+   "graph_svg": "af24cb5cffa7533d",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(11;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{20}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(7;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-1 < x < \\frac{20}{3} \\text{ or } 7 < x < 14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -40x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "260 < t < \\frac{8392}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -1,
+   "b": -20,
+   "c": 77,
+   "c_x": 14,
+   "concave_down": "Interval.open(-oo, 20/3)",
+   "contact_high": "9",
+   "contact_low": "13/3",
+   "d": 98,
+   "d_x": "7/3",
+   "e_x": "11",
+   "e_y": "-144",
+   "inflection": "20/3",
+   "m": -40,
+   "product": "Union(Interval.open(-1, 20/3), Interval.open(7, 14))",
+   "r1": -1,
+   "r2": 7,
+   "r3": 14,
+   "t_high": "8392/27",
+   "t_low": "260",
+   "t_range": "Interval.open(260, 8392/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "10",
+   "-144",
+   "Interval.open(-oo, 17/3)",
+   "-2",
+   "13",
+   "Union(Interval.open(-2, 17/3), Interval.open(6, 13))",
+   "75",
+   "6025/27",
+   "Interval.open(75, 6025/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 17 x^{2} + 40 x + 156",
+   "graph_svg": "dccc4bdb6fb93e2a",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 34 x + 40 = 0",
+      "\\left(x - 10\\right) \\left(3 x - 4\\right) = 0",
+      "x = \\frac{4}{3} \\text{ or } x = 10",
+      "E \\text{ is the minimum, to the right: } x = 10",
+      "f(10) = -144",
+      "E(10;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 34 < 0",
+      "6x < 34",
+      "x < \\frac{17}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(6;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 6)(x^{2} - 11 x - 26)",
+      "= (x + 2)(x - 6)(x - 13)",
+      "A(-2;\\ 0),\\quad C(13;\\ 0)",
+      "f(x) > 0:\\ -2 < x < 6 \\text{ or } x > 13;\\quad f(x) < 0:\\ x < -2 \\text{ or } 6 < x < 13",
+      "f''(x) < 0:\\ x < \\frac{17}{3};\\quad f''(x) > 0:\\ x > \\frac{17}{3}",
+      "\\text{opposite signs: } {-2 < x < \\frac{17}{3} \\text{ or } 6 < x < 13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -23x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-23}:\\quad f'(x) = -23",
+      "3 x^{2} - 34 x + 63 = 0",
+      "\\left(x - 9\\right) \\left(3 x - 7\\right) = 0",
+      "x = \\frac{7}{3} \\text{ or } x = 9",
+      "x = \\frac{7}{3}:\\ y = \\frac{4576}{27},\\quad t = \\frac{4576}{27} - (-23)\\left(\\frac{7}{3}\\right) = \\frac{6025}{27}",
+      "x = 9:\\ y = -132,\\quad t = -132 - (-23)\\left(9\\right) = 75",
+      "75 < t < \\frac{6025}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 17 x^{2} + 40 x + 156",
+   "graph_svg": "dccc4bdb6fb93e2a",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(10;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{17}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(6;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-2 < x < \\frac{17}{3} \\text{ or } 6 < x < 13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -23x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "75 < t < \\frac{6025}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -2,
+   "b": -17,
+   "c": 40,
+   "c_x": 13,
+   "concave_down": "Interval.open(-oo, 17/3)",
+   "contact_high": "9",
+   "contact_low": "7/3",
+   "d": 156,
+   "d_x": "4/3",
+   "e_x": "10",
+   "e_y": "-144",
+   "inflection": "17/3",
+   "m": -23,
+   "product": "Union(Interval.open(-2, 17/3), Interval.open(6, 13))",
+   "r1": -2,
+   "r2": 6,
+   "r3": 13,
+   "t_high": "6025/27",
+   "t_low": "75",
+   "t_range": "Interval.open(75, 6025/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "8",
+   "-144",
+   "Interval.open(-oo, 11/3)",
+   "-4",
+   "11",
+   "Union(Interval.open(-4, 11/3), Interval.open(4, 11))",
+   "224",
+   "6052/27",
+   "Interval.open(224, 6052/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 11 x^{2} - 16 x + 176",
+   "graph_svg": "1e3d92c84c567580",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 22 x - 16 = 0",
+      "\\left(x - 8\\right) \\left(3 x + 2\\right) = 0",
+      "x = - \\frac{2}{3} \\text{ or } x = 8",
+      "E \\text{ is the minimum, to the right: } x = 8",
+      "f(8) = -144",
+      "E(8;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 22 < 0",
+      "6x < 22",
+      "x < \\frac{11}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(4;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 4)(x^{2} - 7 x - 44)",
+      "= (x + 4)(x - 4)(x - 11)",
+      "A(-4;\\ 0),\\quad C(11;\\ 0)",
+      "f(x) > 0:\\ -4 < x < 4 \\text{ or } x > 11;\\quad f(x) < 0:\\ x < -4 \\text{ or } 4 < x < 11",
+      "f''(x) < 0:\\ x < \\frac{11}{3};\\quad f''(x) > 0:\\ x > \\frac{11}{3}",
+      "\\text{opposite signs: } {-4 < x < \\frac{11}{3} \\text{ or } 4 < x < 11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -56x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-56}:\\quad f'(x) = -56",
+      "3 x^{2} - 22 x + 40 = 0",
+      "\\left(x - 4\\right) \\left(3 x - 10\\right) = 0",
+      "x = \\frac{10}{3} \\text{ or } x = 4",
+      "x = \\frac{10}{3}:\\ y = \\frac{1012}{27},\\quad t = \\frac{1012}{27} - (-56)\\left(\\frac{10}{3}\\right) = \\frac{6052}{27}",
+      "x = 4:\\ y = 0,\\quad t = 0 - (-56)\\left(4\\right) = 224",
+      "224 < t < \\frac{6052}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 11 x^{2} - 16 x + 176",
+   "graph_svg": "1e3d92c84c567580",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(8;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{11}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(4;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-4 < x < \\frac{11}{3} \\text{ or } 4 < x < 11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -56x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "224 < t < \\frac{6052}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -4,
+   "b": -11,
+   "c": -16,
+   "c_x": 11,
+   "concave_down": "Interval.open(-oo, 11/3)",
+   "contact_high": "4",
+   "contact_low": "10/3",
+   "d": 176,
+   "d_x": "-2/3",
+   "e_x": "8",
+   "e_y": "-144",
+   "inflection": "11/3",
+   "m": -56,
+   "product": "Union(Interval.open(-4, 11/3), Interval.open(4, 11))",
+   "r1": -4,
+   "r2": 4,
+   "r3": 11,
+   "t_high": "6052/27",
+   "t_low": "224",
+   "t_range": "Interval.open(224, 6052/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "10",
+   "-144",
+   "Interval.open(-oo, 17/3)",
+   "-2",
+   "13",
+   "Union(Interval.open(-2, 17/3), Interval.open(6, 13))",
+   "7600/27",
+   "300",
+   "Interval.open(7600/27, 300)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 17 x^{2} + 40 x + 156",
+   "graph_svg": "dccc4bdb6fb93e2a",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 34 x + 40 = 0",
+      "\\left(x - 10\\right) \\left(3 x - 4\\right) = 0",
+      "x = \\frac{4}{3} \\text{ or } x = 10",
+      "E \\text{ is the minimum, to the right: } x = 10",
+      "f(10) = -144",
+      "E(10;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 34 < 0",
+      "6x < 34",
+      "x < \\frac{17}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(6;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 6)(x^{2} - 11 x - 26)",
+      "= (x + 2)(x - 6)(x - 13)",
+      "A(-2;\\ 0),\\quad C(13;\\ 0)",
+      "f(x) > 0:\\ -2 < x < 6 \\text{ or } x > 13;\\quad f(x) < 0:\\ x < -2 \\text{ or } 6 < x < 13",
+      "f''(x) < 0:\\ x < \\frac{17}{3};\\quad f''(x) > 0:\\ x > \\frac{17}{3}",
+      "\\text{opposite signs: } {-2 < x < \\frac{17}{3} \\text{ or } 6 < x < 13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -48x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-48}:\\quad f'(x) = -48",
+      "3 x^{2} - 34 x + 88 = 0",
+      "\\left(x - 4\\right) \\left(3 x - 22\\right) = 0",
+      "x = 4 \\text{ or } x = \\frac{22}{3}",
+      "x = 4:\\ y = 108,\\quad t = 108 - (-48)\\left(4\\right) = 300",
+      "x = \\frac{22}{3}:\\ y = - \\frac{1904}{27},\\quad t = - \\frac{1904}{27} - (-48)\\left(\\frac{22}{3}\\right) = \\frac{7600}{27}",
+      "\\frac{7600}{27} < t < 300"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 17 x^{2} + 40 x + 156",
+   "graph_svg": "dccc4bdb6fb93e2a",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(10;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{17}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(6;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-2 < x < \\frac{17}{3} \\text{ or } 6 < x < 13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -48x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{7600}{27} < t < 300"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -2,
+   "b": -17,
+   "c": 40,
+   "c_x": 13,
+   "concave_down": "Interval.open(-oo, 17/3)",
+   "contact_high": "22/3",
+   "contact_low": "4",
+   "d": 156,
+   "d_x": "4/3",
+   "e_x": "10",
+   "e_y": "-144",
+   "inflection": "17/3",
+   "m": -48,
+   "product": "Union(Interval.open(-2, 17/3), Interval.open(6, 13))",
+   "r1": -2,
+   "r2": 6,
+   "r3": 13,
+   "t_high": "300",
+   "t_low": "7600/27",
+   "t_range": "Interval.open(7600/27, 300)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "10",
+   "-288",
+   "Interval.open(-oo, 16/3)",
+   "-2",
+   "14",
+   "Union(Interval.open(-2, 4), Interval.open(16/3, 14))",
+   "-50",
+   "3974/27",
+   "Interval.open(-50, 3974/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 16 x^{2} + 20 x + 112",
+   "graph_svg": "90619dd28cfa2cc3",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 32 x + 20 = 0",
+      "\\left(x - 10\\right) \\left(3 x - 2\\right) = 0",
+      "x = \\frac{2}{3} \\text{ or } x = 10",
+      "E \\text{ is the minimum, to the right: } x = 10",
+      "f(10) = -288",
+      "E(10;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 32 < 0",
+      "6x < 32",
+      "x < \\frac{16}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(4;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 4)(x^{2} - 12 x - 28)",
+      "= (x + 2)(x - 4)(x - 14)",
+      "A(-2;\\ 0),\\quad C(14;\\ 0)",
+      "f(x) > 0:\\ -2 < x < 4 \\text{ or } x > 14;\\quad f(x) < 0:\\ x < -2 \\text{ or } 4 < x < 14",
+      "f''(x) < 0:\\ x < \\frac{16}{3};\\quad f''(x) > 0:\\ x > \\frac{16}{3}",
+      "\\text{opposite signs: } {-2 < x < 4 \\text{ or } \\frac{16}{3} < x < 14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -25x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-25}:\\quad f'(x) = -25",
+      "3 x^{2} - 32 x + 45 = 0",
+      "\\left(x - 9\\right) \\left(3 x - 5\\right) = 0",
+      "x = \\frac{5}{3} \\text{ or } x = 9",
+      "x = \\frac{5}{3}:\\ y = \\frac{2849}{27},\\quad t = \\frac{2849}{27} - (-25)\\left(\\frac{5}{3}\\right) = \\frac{3974}{27}",
+      "x = 9:\\ y = -275,\\quad t = -275 - (-25)\\left(9\\right) = -50",
+      "-50 < t < \\frac{3974}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 16 x^{2} + 20 x + 112",
+   "graph_svg": "90619dd28cfa2cc3",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(10;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{16}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(4;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-2 < x < 4 \\text{ or } \\frac{16}{3} < x < 14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -25x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "-50 < t < \\frac{3974}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -2,
+   "b": -16,
+   "c": 20,
+   "c_x": 14,
+   "concave_down": "Interval.open(-oo, 16/3)",
+   "contact_high": "9",
+   "contact_low": "5/3",
+   "d": 112,
+   "d_x": "2/3",
+   "e_x": "10",
+   "e_y": "-288",
+   "inflection": "16/3",
+   "m": -25,
+   "product": "Union(Interval.open(-2, 4), Interval.open(16/3, 14))",
+   "r1": -2,
+   "r2": 4,
+   "r3": 14,
+   "t_high": "3974/27",
+   "t_low": "-50",
+   "t_range": "Interval.open(-50, 3974/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "5",
+   "-144",
+   "Interval.open(-oo, 2/3)",
+   "-7",
+   "8",
+   "Union(Interval.open(-7, 2/3), Interval.open(1, 8))",
+   "48",
+   "1552/27",
+   "Interval.open(48, 1552/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 2 x^{2} - 55 x + 56",
+   "graph_svg": "5870846be3171ef6",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 4 x - 55 = 0",
+      "\\left(x - 5\\right) \\left(3 x + 11\\right) = 0",
+      "x = - \\frac{11}{3} \\text{ or } x = 5",
+      "E \\text{ is the minimum, to the right: } x = 5",
+      "f(5) = -144",
+      "E(5;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 4 < 0",
+      "6x < 4",
+      "x < \\frac{2}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 1)(x^{2} - x - 56)",
+      "= (x + 7)(x - 1)(x - 8)",
+      "A(-7;\\ 0),\\quad C(8;\\ 0)",
+      "f(x) > 0:\\ -7 < x < 1 \\text{ or } x > 8;\\quad f(x) < 0:\\ x < -7 \\text{ or } 1 < x < 8",
+      "f''(x) < 0:\\ x < \\frac{2}{3};\\quad f''(x) > 0:\\ x > \\frac{2}{3}",
+      "\\text{opposite signs: } {-7 < x < \\frac{2}{3} \\text{ or } 1 < x < 8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -51x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-51}:\\quad f'(x) = -51",
+      "3 x^{2} - 4 x - 4 = 0",
+      "\\left(x - 2\\right) \\left(3 x + 2\\right) = 0",
+      "x = - \\frac{2}{3} \\text{ or } x = 2",
+      "x = - \\frac{2}{3}:\\ y = \\frac{2470}{27},\\quad t = \\frac{2470}{27} - (-51)\\left(- \\frac{2}{3}\\right) = \\frac{1552}{27}",
+      "x = 2:\\ y = -54,\\quad t = -54 - (-51)\\left(2\\right) = 48",
+      "48 < t < \\frac{1552}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 2 x^{2} - 55 x + 56",
+   "graph_svg": "5870846be3171ef6",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(5;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{2}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-7 < x < \\frac{2}{3} \\text{ or } 1 < x < 8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -51x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "48 < t < \\frac{1552}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -7,
+   "b": -2,
+   "c": -55,
+   "c_x": 8,
+   "concave_down": "Interval.open(-oo, 2/3)",
+   "contact_high": "2",
+   "contact_low": "-2/3",
+   "d": 56,
+   "d_x": "-11/3",
+   "e_x": "5",
+   "e_y": "-144",
+   "inflection": "2/3",
+   "m": -51,
+   "product": "Union(Interval.open(-7, 2/3), Interval.open(1, 8))",
+   "r1": -7,
+   "r2": 1,
+   "r3": 8,
+   "t_high": "1552/27",
+   "t_low": "48",
+   "t_range": "Interval.open(48, 1552/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "9",
+   "-144",
+   "Interval.open(-oo, 14/3)",
+   "-3",
+   "12",
+   "Union(Interval.open(-3, 14/3), Interval.open(5, 12))",
+   "7420/27",
+   "276",
+   "Interval.open(7420/27, 276)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 14 x^{2} + 9 x + 180",
+   "graph_svg": "105a9cf9d9bbf039",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 28 x + 9 = 0",
+      "\\left(x - 9\\right) \\left(3 x - 1\\right) = 0",
+      "x = \\frac{1}{3} \\text{ or } x = 9",
+      "E \\text{ is the minimum, to the right: } x = 9",
+      "f(9) = -144",
+      "E(9;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 28 < 0",
+      "6x < 28",
+      "x < \\frac{14}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(5;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 5)(x^{2} - 9 x - 36)",
+      "= (x + 3)(x - 5)(x - 12)",
+      "A(-3;\\ 0),\\quad C(12;\\ 0)",
+      "f(x) > 0:\\ -3 < x < 5 \\text{ or } x > 12;\\quad f(x) < 0:\\ x < -3 \\text{ or } 5 < x < 12",
+      "f''(x) < 0:\\ x < \\frac{14}{3};\\quad f''(x) > 0:\\ x > \\frac{14}{3}",
+      "\\text{opposite signs: } {-3 < x < \\frac{14}{3} \\text{ or } 5 < x < 12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -55x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-55}:\\quad f'(x) = -55",
+      "3 x^{2} - 28 x + 64 = 0",
+      "\\left(x - 4\\right) \\left(3 x - 16\\right) = 0",
+      "x = 4 \\text{ or } x = \\frac{16}{3}",
+      "x = 4:\\ y = 56,\\quad t = 56 - (-55)\\left(4\\right) = 276",
+      "x = \\frac{16}{3}:\\ y = - \\frac{500}{27},\\quad t = - \\frac{500}{27} - (-55)\\left(\\frac{16}{3}\\right) = \\frac{7420}{27}",
+      "\\frac{7420}{27} < t < 276"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 14 x^{2} + 9 x + 180",
+   "graph_svg": "105a9cf9d9bbf039",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(9;\\ -144)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{14}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(5;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-3 < x < \\frac{14}{3} \\text{ or } 5 < x < 12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -55x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{7420}{27} < t < 276"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -3,
+   "b": -14,
+   "c": 9,
+   "c_x": 12,
+   "concave_down": "Interval.open(-oo, 14/3)",
+   "contact_high": "16/3",
+   "contact_low": "4",
+   "d": 180,
+   "d_x": "1/3",
+   "e_x": "9",
+   "e_y": "-144",
+   "inflection": "14/3",
+   "m": -55,
+   "product": "Union(Interval.open(-3, 14/3), Interval.open(5, 12))",
+   "r1": -3,
+   "r2": 5,
+   "r3": 12,
+   "t_high": "276",
+   "t_low": "7420/27",
+   "t_range": "Interval.open(7420/27, 276)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "7",
+   "-288",
+   "Interval.open(-oo, 7/3)",
+   "-5",
+   "11",
+   "Union(Interval.open(-5, 1), Interval.open(7/3, 11))",
+   "-6115/27",
+   "99",
+   "Interval.open(-6115/27, 99)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 7 x^{2} - 49 x + 55",
+   "graph_svg": "081fe3681c2a0430",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 14 x - 49 = 0",
+      "\\left(x - 7\\right) \\left(3 x + 7\\right) = 0",
+      "x = - \\frac{7}{3} \\text{ or } x = 7",
+      "E \\text{ is the minimum, to the right: } x = 7",
+      "f(7) = -288",
+      "E(7;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 14 < 0",
+      "6x < 14",
+      "x < \\frac{7}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 1)(x^{2} - 6 x - 55)",
+      "= (x + 5)(x - 1)(x - 11)",
+      "A(-5;\\ 0),\\quad C(11;\\ 0)",
+      "f(x) > 0:\\ -5 < x < 1 \\text{ or } x > 11;\\quad f(x) < 0:\\ x < -5 \\text{ or } 1 < x < 11",
+      "f''(x) < 0:\\ x < \\frac{7}{3};\\quad f''(x) > 0:\\ x > \\frac{7}{3}",
+      "\\text{opposite signs: } {-5 < x < 1 \\text{ or } \\frac{7}{3} < x < 11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -9x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-9}:\\quad f'(x) = -9",
+      "3 x^{2} - 14 x - 40 = 0",
+      "\\left(x + 2\\right) \\left(3 x - 20\\right) = 0",
+      "x = -2 \\text{ or } x = \\frac{20}{3}",
+      "x = -2:\\ y = 117,\\quad t = 117 - (-9)\\left(-2\\right) = 99",
+      "x = \\frac{20}{3}:\\ y = - \\frac{7735}{27},\\quad t = - \\frac{7735}{27} - (-9)\\left(\\frac{20}{3}\\right) = - \\frac{6115}{27}",
+      "- \\frac{6115}{27} < t < 99"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 7 x^{2} - 49 x + 55",
+   "graph_svg": "081fe3681c2a0430",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(7;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{7}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-5 < x < 1 \\text{ or } \\frac{7}{3} < x < 11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -9x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "- \\frac{6115}{27} < t < 99"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -5,
+   "b": -7,
+   "c": -49,
+   "c_x": 11,
+   "concave_down": "Interval.open(-oo, 7/3)",
+   "contact_high": "20/3",
+   "contact_low": "-2",
+   "d": 55,
+   "d_x": "-7/3",
+   "e_x": "7",
+   "e_y": "-288",
+   "inflection": "7/3",
+   "m": -9,
+   "product": "Union(Interval.open(-5, 1), Interval.open(7/3, 11))",
+   "r1": -5,
+   "r2": 1,
+   "r3": 11,
+   "t_high": "99",
+   "t_low": "-6115/27",
+   "t_range": "Interval.open(-6115/27, 99)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "7",
+   "-288",
+   "Interval.open(-oo, 7/3)",
+   "-5",
+   "11",
+   "Union(Interval.open(-5, 1), Interval.open(7/3, 11))",
+   "113/27",
+   "55",
+   "Interval.open(113/27, 55)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 7 x^{2} - 49 x + 55",
+   "graph_svg": "081fe3681c2a0430",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 14 x - 49 = 0",
+      "\\left(x - 7\\right) \\left(3 x + 7\\right) = 0",
+      "x = - \\frac{7}{3} \\text{ or } x = 7",
+      "E \\text{ is the minimum, to the right: } x = 7",
+      "f(7) = -288",
+      "E(7;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 14 < 0",
+      "6x < 14",
+      "x < \\frac{7}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 1)(x^{2} - 6 x - 55)",
+      "= (x + 5)(x - 1)(x - 11)",
+      "A(-5;\\ 0),\\quad C(11;\\ 0)",
+      "f(x) > 0:\\ -5 < x < 1 \\text{ or } x > 11;\\quad f(x) < 0:\\ x < -5 \\text{ or } 1 < x < 11",
+      "f''(x) < 0:\\ x < \\frac{7}{3};\\quad f''(x) > 0:\\ x > \\frac{7}{3}",
+      "\\text{opposite signs: } {-5 < x < 1 \\text{ or } \\frac{7}{3} < x < 11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -49x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-49}:\\quad f'(x) = -49",
+      "3 x^{2} - 14 x = 0",
+      "x \\left(3 x - 14\\right) = 0",
+      "x = 0 \\text{ or } x = \\frac{14}{3}",
+      "x = 0:\\ y = 55,\\quad t = 55 - (-49)\\left(0\\right) = 55",
+      "x = \\frac{14}{3}:\\ y = - \\frac{6061}{27},\\quad t = - \\frac{6061}{27} - (-49)\\left(\\frac{14}{3}\\right) = \\frac{113}{27}",
+      "\\frac{113}{27} < t < 55"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 7 x^{2} - 49 x + 55",
+   "graph_svg": "081fe3681c2a0430",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(7;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{7}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-5 < x < 1 \\text{ or } \\frac{7}{3} < x < 11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -49x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{113}{27} < t < 55"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -5,
+   "b": -7,
+   "c": -49,
+   "c_x": 11,
+   "concave_down": "Interval.open(-oo, 7/3)",
+   "contact_high": "14/3",
+   "contact_low": "0",
+   "d": 55,
+   "d_x": "-7/3",
+   "e_x": "7",
+   "e_y": "-288",
+   "inflection": "7/3",
+   "m": -49,
+   "product": "Union(Interval.open(-5, 1), Interval.open(7/3, 11))",
+   "r1": -5,
+   "r2": 1,
+   "r3": 11,
+   "t_high": "55",
+   "t_low": "113/27",
+   "t_range": "Interval.open(113/27, 55)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "4",
+   "-36",
+   "Interval.open(-oo, 5/3)",
+   "-2",
+   "6",
+   "Union(Interval.open(-2, 1), Interval.open(5/3, 6))",
+   "3",
+   "337/27",
+   "Interval.open(3, 337/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 5 x^{2} - 8 x + 12",
+   "graph_svg": "b4806e6729fc48b0",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 10 x - 8 = 0",
+      "\\left(x - 4\\right) \\left(3 x + 2\\right) = 0",
+      "x = - \\frac{2}{3} \\text{ or } x = 4",
+      "E \\text{ is the minimum, to the right: } x = 4",
+      "f(4) = -36",
+      "E(4;\\ -36)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 10 < 0",
+      "6x < 10",
+      "x < \\frac{5}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 1)(x^{2} - 4 x - 12)",
+      "= (x + 2)(x - 1)(x - 6)",
+      "A(-2;\\ 0),\\quad C(6;\\ 0)",
+      "f(x) > 0:\\ -2 < x < 1 \\text{ or } x > 6;\\quad f(x) < 0:\\ x < -2 \\text{ or } 1 < x < 6",
+      "f''(x) < 0:\\ x < \\frac{5}{3};\\quad f''(x) > 0:\\ x > \\frac{5}{3}",
+      "\\text{opposite signs: } {-2 < x < 1 \\text{ or } \\frac{5}{3} < x < 6}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -11x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-11}:\\quad f'(x) = -11",
+      "3 x^{2} - 10 x + 3 = 0",
+      "\\left(x - 3\\right) \\left(3 x - 1\\right) = 0",
+      "x = \\frac{1}{3} \\text{ or } x = 3",
+      "x = \\frac{1}{3}:\\ y = \\frac{238}{27},\\quad t = \\frac{238}{27} - (-11)\\left(\\frac{1}{3}\\right) = \\frac{337}{27}",
+      "x = 3:\\ y = -30,\\quad t = -30 - (-11)\\left(3\\right) = 3",
+      "3 < t < \\frac{337}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 5 x^{2} - 8 x + 12",
+   "graph_svg": "b4806e6729fc48b0",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(4;\\ -36)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{5}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-2 < x < 1 \\text{ or } \\frac{5}{3} < x < 6}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -11x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "3 < t < \\frac{337}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -2,
+   "b": -5,
+   "c": -8,
+   "c_x": 6,
+   "concave_down": "Interval.open(-oo, 5/3)",
+   "contact_high": "3",
+   "contact_low": "1/3",
+   "d": 12,
+   "d_x": "-2/3",
+   "e_x": "4",
+   "e_y": "-36",
+   "inflection": "5/3",
+   "m": -11,
+   "product": "Union(Interval.open(-2, 1), Interval.open(5/3, 6))",
+   "r1": -2,
+   "r2": 1,
+   "r3": 6,
+   "t_high": "337/27",
+   "t_low": "3",
+   "t_range": "Interval.open(3, 337/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "5",
+   "-36",
+   "Interval.open(-oo, 8/3)",
+   "-1",
+   "7",
+   "Union(Interval.open(-1, 2), Interval.open(8/3, 7))",
+   "32",
+   "868/27",
+   "Interval.open(32, 868/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 8 x^{2} + 5 x + 14",
+   "graph_svg": "31f66824e6e75660",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 16 x + 5 = 0",
+      "\\left(x - 5\\right) \\left(3 x - 1\\right) = 0",
+      "x = \\frac{1}{3} \\text{ or } x = 5",
+      "E \\text{ is the minimum, to the right: } x = 5",
+      "f(5) = -36",
+      "E(5;\\ -36)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 16 < 0",
+      "6x < 16",
+      "x < \\frac{8}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 2)(x^{2} - 6 x - 7)",
+      "= (x + 1)(x - 2)(x - 7)",
+      "A(-1;\\ 0),\\quad C(7;\\ 0)",
+      "f(x) > 0:\\ -1 < x < 2 \\text{ or } x > 7;\\quad f(x) < 0:\\ x < -1 \\text{ or } 2 < x < 7",
+      "f''(x) < 0:\\ x < \\frac{8}{3};\\quad f''(x) > 0:\\ x > \\frac{8}{3}",
+      "\\text{opposite signs: } {-1 < x < 2 \\text{ or } \\frac{8}{3} < x < 7}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -16x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-16}:\\quad f'(x) = -16",
+      "3 x^{2} - 16 x + 21 = 0",
+      "\\left(x - 3\\right) \\left(3 x - 7\\right) = 0",
+      "x = \\frac{7}{3} \\text{ or } x = 3",
+      "x = \\frac{7}{3}:\\ y = - \\frac{140}{27},\\quad t = - \\frac{140}{27} - (-16)\\left(\\frac{7}{3}\\right) = \\frac{868}{27}",
+      "x = 3:\\ y = -16,\\quad t = -16 - (-16)\\left(3\\right) = 32",
+      "32 < t < \\frac{868}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 8 x^{2} + 5 x + 14",
+   "graph_svg": "31f66824e6e75660",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(5;\\ -36)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{8}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-1 < x < 2 \\text{ or } \\frac{8}{3} < x < 7}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -16x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "32 < t < \\frac{868}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -1,
+   "b": -8,
+   "c": 5,
+   "c_x": 7,
+   "concave_down": "Interval.open(-oo, 8/3)",
+   "contact_high": "3",
+   "contact_low": "7/3",
+   "d": 14,
+   "d_x": "1/3",
+   "e_x": "5",
+   "e_y": "-36",
+   "inflection": "8/3",
+   "m": -16,
+   "product": "Union(Interval.open(-1, 2), Interval.open(8/3, 7))",
+   "r1": -1,
+   "r2": 2,
+   "r3": 7,
+   "t_high": "868/27",
+   "t_low": "32",
+   "t_range": "Interval.open(32, 868/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "8",
+   "-288",
+   "Interval.open(-oo, 10/3)",
+   "-4",
+   "12",
+   "Union(Interval.open(-4, 2), Interval.open(10/3, 12))",
+   "2984/27",
+   "120",
+   "Interval.open(2984/27, 120)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 10 x^{2} - 32 x + 96",
+   "graph_svg": "5868aea6b469f4e6",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 20 x - 32 = 0",
+      "\\left(x - 8\\right) \\left(3 x + 4\\right) = 0",
+      "x = - \\frac{4}{3} \\text{ or } x = 8",
+      "E \\text{ is the minimum, to the right: } x = 8",
+      "f(8) = -288",
+      "E(8;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 20 < 0",
+      "6x < 20",
+      "x < \\frac{10}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 2)(x^{2} - 8 x - 48)",
+      "= (x + 4)(x - 2)(x - 12)",
+      "A(-4;\\ 0),\\quad C(12;\\ 0)",
+      "f(x) > 0:\\ -4 < x < 2 \\text{ or } x > 12;\\quad f(x) < 0:\\ x < -4 \\text{ or } 2 < x < 12",
+      "f''(x) < 0:\\ x < \\frac{10}{3};\\quad f''(x) > 0:\\ x > \\frac{10}{3}",
+      "\\text{opposite signs: } {-4 < x < 2 \\text{ or } \\frac{10}{3} < x < 12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -60x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-60}:\\quad f'(x) = -60",
+      "3 x^{2} - 20 x + 28 = 0",
+      "\\left(x - 2\\right) \\left(3 x - 14\\right) = 0",
+      "x = 2 \\text{ or } x = \\frac{14}{3}",
+      "x = 2:\\ y = 0,\\quad t = 0 - (-60)\\left(2\\right) = 120",
+      "x = \\frac{14}{3}:\\ y = - \\frac{4576}{27},\\quad t = - \\frac{4576}{27} - (-60)\\left(\\frac{14}{3}\\right) = \\frac{2984}{27}",
+      "\\frac{2984}{27} < t < 120"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 10 x^{2} - 32 x + 96",
+   "graph_svg": "5868aea6b469f4e6",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(8;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{10}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(2;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-4 < x < 2 \\text{ or } \\frac{10}{3} < x < 12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -60x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\frac{2984}{27} < t < 120"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -4,
+   "b": -10,
+   "c": -32,
+   "c_x": 12,
+   "concave_down": "Interval.open(-oo, 10/3)",
+   "contact_high": "14/3",
+   "contact_low": "2",
+   "d": 96,
+   "d_x": "-4/3",
+   "e_x": "8",
+   "e_y": "-288",
+   "inflection": "10/3",
+   "m": -60,
+   "product": "Union(Interval.open(-4, 2), Interval.open(10/3, 12))",
+   "r1": -4,
+   "r2": 2,
+   "r3": 12,
+   "t_high": "120",
+   "t_low": "2984/27",
+   "t_range": "Interval.open(2984/27, 120)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "7",
+   "-288",
+   "Interval.open(-oo, 7/3)",
+   "-5",
+   "11",
+   "Union(Interval.open(-5, 1), Interval.open(7/3, 11))",
+   "-20",
+   "1508/27",
+   "Interval.open(-20, 1508/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 7 x^{2} - 49 x + 55",
+   "graph_svg": "081fe3681c2a0430",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 14 x - 49 = 0",
+      "\\left(x - 7\\right) \\left(3 x + 7\\right) = 0",
+      "x = - \\frac{7}{3} \\text{ or } x = 7",
+      "E \\text{ is the minimum, to the right: } x = 7",
+      "f(7) = -288",
+      "E(7;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 14 < 0",
+      "6x < 14",
+      "x < \\frac{7}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 1)(x^{2} - 6 x - 55)",
+      "= (x + 5)(x - 1)(x - 11)",
+      "A(-5;\\ 0),\\quad C(11;\\ 0)",
+      "f(x) > 0:\\ -5 < x < 1 \\text{ or } x > 11;\\quad f(x) < 0:\\ x < -5 \\text{ or } 1 < x < 11",
+      "f''(x) < 0:\\ x < \\frac{7}{3};\\quad f''(x) > 0:\\ x > \\frac{7}{3}",
+      "\\text{opposite signs: } {-5 < x < 1 \\text{ or } \\frac{7}{3} < x < 11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -44x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-44}:\\quad f'(x) = -44",
+      "3 x^{2} - 14 x - 5 = 0",
+      "\\left(x - 5\\right) \\left(3 x + 1\\right) = 0",
+      "x = - \\frac{1}{3} \\text{ or } x = 5",
+      "x = - \\frac{1}{3}:\\ y = \\frac{1904}{27},\\quad t = \\frac{1904}{27} - (-44)\\left(- \\frac{1}{3}\\right) = \\frac{1508}{27}",
+      "x = 5:\\ y = -240,\\quad t = -240 - (-44)\\left(5\\right) = -20",
+      "-20 < t < \\frac{1508}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 7 x^{2} - 49 x + 55",
+   "graph_svg": "081fe3681c2a0430",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(7;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{7}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(1;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-5 < x < 1 \\text{ or } \\frac{7}{3} < x < 11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -44x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "-20 < t < \\frac{1508}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -5,
+   "b": -7,
+   "c": -49,
+   "c_x": 11,
+   "concave_down": "Interval.open(-oo, 7/3)",
+   "contact_high": "5",
+   "contact_low": "-1/3",
+   "d": 55,
+   "d_x": "-7/3",
+   "e_x": "7",
+   "e_y": "-288",
+   "inflection": "7/3",
+   "m": -44,
+   "product": "Union(Interval.open(-5, 1), Interval.open(7/3, 11))",
+   "r1": -5,
+   "r2": 1,
+   "r3": 11,
+   "t_high": "1508/27",
+   "t_low": "-20",
+   "t_range": "Interval.open(-20, 1508/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "9",
+   "-288",
+   "Interval.open(-oo, 13/3)",
+   "-3",
+   "13",
+   "Union(Interval.open(-3, 3), Interval.open(13/3, 13))",
+   "68",
+   "3884/27",
+   "Interval.open(68, 3884/27)"
+  ],
+  "card": {
+   "display_math": "f(x) = x^{3} - 13 x^{2} - 9 x + 117",
+   "graph_svg": "8c07c2213ca93011",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "f'(x) = 3 x^{2} - 26 x - 9 = 0",
+      "\\left(x - 9\\right) \\left(3 x + 1\\right) = 0",
+      "x = - \\frac{1}{3} \\text{ or } x = 9",
+      "E \\text{ is the minimum, to the right: } x = 9",
+      "f(9) = -288",
+      "E(9;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "f''(x) = 6 x - 26 < 0",
+      "6x < 26",
+      "x < \\frac{13}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(3;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "f(x) = (x - 3)(x^{2} - 10 x - 39)",
+      "= (x + 3)(x - 3)(x - 13)",
+      "A(-3;\\ 0),\\quad C(13;\\ 0)",
+      "f(x) > 0:\\ -3 < x < 3 \\text{ or } x > 13;\\quad f(x) < 0:\\ x < -3 \\text{ or } 3 < x < 13",
+      "f''(x) < 0:\\ x < \\frac{13}{3};\\quad f''(x) > 0:\\ x > \\frac{13}{3}",
+      "\\text{opposite signs: } {-3 < x < 3 \\text{ or } \\frac{13}{3} < x < 13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -44x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "\\text{the tangents to } f \\text{ with gradient } {-44}:\\quad f'(x) = -44",
+      "3 x^{2} - 26 x + 35 = 0",
+      "\\left(x - 7\\right) \\left(3 x - 5\\right) = 0",
+      "x = \\frac{5}{3} \\text{ or } x = 7",
+      "x = \\frac{5}{3}:\\ y = \\frac{1904}{27},\\quad t = \\frac{1904}{27} - (-44)\\left(\\frac{5}{3}\\right) = \\frac{3884}{27}",
+      "x = 7:\\ y = -240,\\quad t = -240 - (-44)\\left(7\\right) = 68",
+      "68 < t < \\frac{3884}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = x^{3} - 13 x^{2} - 9 x + 117",
+   "graph_svg": "8c07c2213ca93011",
+   "instruction": "The graph of $f$ is drawn below. $A$, $B$ and $C$ are the $x$-intercepts of $f$, and $D$ and $E$ are its turning points.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the coordinates of $E$.",
+     "marks": 4,
+     "memo_steps": [
+      "E(9;\\ -288)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f$ is concave down.",
+     "marks": 3,
+     "memo_steps": [
+      "x < \\frac{13}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$B(3;\\ 0)$. Determine the values of $x$ for which $f(x) \\cdot f''(x) < 0$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{opposite signs: } {-3 < x < 3 \\text{ or } \\frac{13}{3} < x < 13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "For which values of $t$ will the line $y = -44x + t$ intersect $f$ at three distinct points?",
+     "marks": 6,
+     "memo_steps": [
+      "68 < t < \\frac{3884}{27}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_x": -3,
+   "b": -13,
+   "c": -9,
+   "c_x": 13,
+   "concave_down": "Interval.open(-oo, 13/3)",
+   "contact_high": "7",
+   "contact_low": "5/3",
+   "d": 117,
+   "d_x": "-1/3",
+   "e_x": "9",
+   "e_y": "-288",
+   "inflection": "13/3",
+   "m": -44,
+   "product": "Union(Interval.open(-3, 3), Interval.open(13/3, 13))",
+   "r1": -3,
+   "r2": 3,
+   "r3": 13,
+   "t_high": "3884/27",
+   "t_low": "68",
+   "t_range": "Interval.open(68, 3884/27)"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "e_y"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "concave_down"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "c_x"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_low"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "t_high"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "t_range"
+   }
+  ]
+ }
+}

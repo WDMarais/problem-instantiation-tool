@@ -1,0 +1,3842 @@
+{
+ "0": {
+  "canonicals": [
+   "1/5",
+   "1/2384185791015625",
+   "625/4"
+  ],
+  "card": {
+   "display_math": "(t + 127) + (t + 27) + (t + 7) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 27}{t + 127} = \\dfrac{t + 7}{t + 27}",
+      "(t + 27)^{2} = (t + 127)(t + 7)",
+      "t^{2} + 54 t + 729 = t^{2} + 134 t + 889",
+      "- 80 t = 160",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{26}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -2:\\quad 125;\\ 25;\\ 5;\\ \\dots",
+      "r = \\dfrac{25}{125} = \\dfrac{1}{5}",
+      "T_{26} = 125\\left(\\frac{1}{5}\\right)^{25}",
+      "= 5^{3} \\cdot 5^{-25} = 5^{-22}",
+      "T_{26} = \\left(\\frac{1}{5}\\right)^{22}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{125}{1 - \\left(\\frac{1}{5}\\right)}",
+      "S_{\\infty} = \\dfrac{625}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 127) + (t + 27) + (t + 7) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -2$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{26}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{26} = \\left(\\frac{1}{5}\\right)^{22}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{625}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 125,
+   "j": 3,
+   "m": 22,
+   "n": 26,
+   "q": 5,
+   "r": "1/5",
+   "s_inf": "625/4",
+   "t": -2,
+   "term": "1/2384185791015625",
+   "u": [
+    127,
+    27,
+    7
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "1/3",
+   "1/6561",
+   "243/2"
+  ],
+  "card": {
+   "display_math": "(t + 83) + (t + 29) + (t + 11) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 29}{t + 83} = \\dfrac{t + 11}{t + 29}",
+      "(t + 29)^{2} = (t + 83)(t + 11)",
+      "t^{2} + 58 t + 841 = t^{2} + 94 t + 913",
+      "- 36 t = 72",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{13}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -2:\\quad 81;\\ 27;\\ 9;\\ \\dots",
+      "r = \\dfrac{27}{81} = \\dfrac{1}{3}",
+      "T_{13} = 81\\left(\\frac{1}{3}\\right)^{12}",
+      "= 3^{4} \\cdot 3^{-12} = 3^{-8}",
+      "T_{13} = \\left(\\frac{1}{3}\\right)^{8}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{81}{1 - \\left(\\frac{1}{3}\\right)}",
+      "S_{\\infty} = \\dfrac{243}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 83) + (t + 29) + (t + 11) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -2$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{13}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{13} = \\left(\\frac{1}{3}\\right)^{8}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{243}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 81,
+   "j": 4,
+   "m": 8,
+   "n": 13,
+   "q": 3,
+   "r": "1/3",
+   "s_inf": "243/2",
+   "t": -2,
+   "term": "1/6561",
+   "u": [
+    83,
+    29,
+    11
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-1/2",
+   "1/32",
+   "64/3"
+  ],
+  "card": {
+   "display_math": "(t + 24) + (t - 24) + t + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 24}{t + 24} = \\dfrac{t}{t - 24}",
+      "(t - 24)^{2} = t(t + 24)",
+      "t^{2} - 48 t + 576 = t^{2} + 24 t",
+      "- 72 t = -576",
+      "t = 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 8:\\quad 32;\\ -16;\\ 8;\\ \\dots",
+      "r = \\dfrac{-16}{32} = - \\dfrac{1}{2}",
+      "T_{11} = 32\\left(- \\frac{1}{2}\\right)^{10}",
+      "= 2^{5} \\cdot 2^{-10} = 2^{-5}",
+      "T_{11} = \\left(\\frac{1}{2}\\right)^{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{32}{1 - \\left(- \\frac{1}{2}\\right)}",
+      "S_{\\infty} = \\dfrac{64}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 24) + (t - 24) + t + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{11} = \\left(\\frac{1}{2}\\right)^{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{64}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 32,
+   "j": 5,
+   "m": 5,
+   "n": 11,
+   "q": 2,
+   "r": "-1/2",
+   "s_inf": "64/3",
+   "t": 8,
+   "term": "1/32",
+   "u": [
+    24,
+    -24,
+    0
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "-1/5",
+   "1/298023223876953125",
+   "625/6"
+  ],
+  "card": {
+   "display_math": "(t + 119) + (t - 31) + (t - 1) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 31}{t + 119} = \\dfrac{t - 1}{t - 31}",
+      "(t - 31)^{2} = (t + 119)(t - 1)",
+      "t^{2} - 62 t + 961 = t^{2} + 118 t - 119",
+      "- 180 t = -1080",
+      "t = 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 6:\\quad 125;\\ -25;\\ 5;\\ \\dots",
+      "r = \\dfrac{-25}{125} = - \\dfrac{1}{5}",
+      "T_{29} = 125\\left(- \\frac{1}{5}\\right)^{28}",
+      "= 5^{3} \\cdot 5^{-28} = 5^{-25}",
+      "T_{29} = \\left(\\frac{1}{5}\\right)^{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{125}{1 - \\left(- \\frac{1}{5}\\right)}",
+      "S_{\\infty} = \\dfrac{625}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 119) + (t - 31) + (t - 1) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{29} = \\left(\\frac{1}{5}\\right)^{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{625}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 125,
+   "j": 3,
+   "m": 25,
+   "n": 29,
+   "q": 5,
+   "r": "-1/5",
+   "s_inf": "625/6",
+   "t": 6,
+   "term": "1/298023223876953125",
+   "u": [
+    119,
+    -31,
+    -1
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "-1/5",
+   "1/19073486328125",
+   "625/6"
+  ],
+  "card": {
+   "display_math": "(t + 131) + (t - 19) + (t + 11) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -6$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 19}{t + 131} = \\dfrac{t + 11}{t - 19}",
+      "(t - 19)^{2} = (t + 131)(t + 11)",
+      "t^{2} - 38 t + 361 = t^{2} + 142 t + 1441",
+      "- 180 t = 1080",
+      "t = -6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{23}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -6:\\quad 125;\\ -25;\\ 5;\\ \\dots",
+      "r = \\dfrac{-25}{125} = - \\dfrac{1}{5}",
+      "T_{23} = 125\\left(- \\frac{1}{5}\\right)^{22}",
+      "= 5^{3} \\cdot 5^{-22} = 5^{-19}",
+      "T_{23} = \\left(\\frac{1}{5}\\right)^{19}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{125}{1 - \\left(- \\frac{1}{5}\\right)}",
+      "S_{\\infty} = \\dfrac{625}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 131) + (t - 19) + (t + 11) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -6$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{23}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{23} = \\left(\\frac{1}{5}\\right)^{19}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{625}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 125,
+   "j": 3,
+   "m": 19,
+   "n": 23,
+   "q": 5,
+   "r": "-1/5",
+   "s_inf": "625/6",
+   "t": -6,
+   "term": "1/19073486328125",
+   "u": [
+    131,
+    -19,
+    11
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "1/4",
+   "1/67108864",
+   "256/3"
+  ],
+  "card": {
+   "display_math": "(t + 54) + (t + 6) + (t - 6) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 6}{t + 54} = \\dfrac{t - 6}{t + 6}",
+      "(t + 6)^{2} = (t + 54)(t - 6)",
+      "t^{2} + 12 t + 36 = t^{2} + 48 t - 324",
+      "- 36 t = -360",
+      "t = 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 10:\\quad 64;\\ 16;\\ 4;\\ \\dots",
+      "r = \\dfrac{16}{64} = \\dfrac{1}{4}",
+      "T_{17} = 64\\left(\\frac{1}{4}\\right)^{16}",
+      "= 4^{3} \\cdot 4^{-16} = 4^{-13}",
+      "T_{17} = \\left(\\frac{1}{4}\\right)^{13}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{64}{1 - \\left(\\frac{1}{4}\\right)}",
+      "S_{\\infty} = \\dfrac{256}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 54) + (t + 6) + (t - 6) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{17} = \\left(\\frac{1}{4}\\right)^{13}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{256}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 64,
+   "j": 3,
+   "m": 13,
+   "n": 17,
+   "q": 4,
+   "r": "1/4",
+   "s_inf": "256/3",
+   "t": 10,
+   "term": "1/67108864",
+   "u": [
+    54,
+    6,
+    -6
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "1/2",
+   "1/2048",
+   "128"
+  ],
+  "card": {
+   "display_math": "(t + 66) + (t + 34) + (t + 18) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 34}{t + 66} = \\dfrac{t + 18}{t + 34}",
+      "(t + 34)^{2} = (t + 66)(t + 18)",
+      "t^{2} + 68 t + 1156 = t^{2} + 84 t + 1188",
+      "- 16 t = 32",
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{18}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -2:\\quad 64;\\ 32;\\ 16;\\ \\dots",
+      "r = \\dfrac{32}{64} = \\dfrac{1}{2}",
+      "T_{18} = 64\\left(\\frac{1}{2}\\right)^{17}",
+      "= 2^{6} \\cdot 2^{-17} = 2^{-11}",
+      "T_{18} = \\left(\\frac{1}{2}\\right)^{11}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{64}{1 - \\left(\\frac{1}{2}\\right)}",
+      "S_{\\infty} = 128"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 66) + (t + 34) + (t + 18) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -2$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{18}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{18} = \\left(\\frac{1}{2}\\right)^{11}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = 128"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 64,
+   "j": 6,
+   "m": 11,
+   "n": 18,
+   "q": 2,
+   "r": "1/2",
+   "s_inf": "128",
+   "t": -2,
+   "term": "1/2048",
+   "u": [
+    66,
+    34,
+    18
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "1/3",
+   "1/4782969",
+   "27/2"
+  ],
+  "card": {
+   "display_math": "(t + 14) + (t + 8) + (t + 6) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -5$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 8}{t + 14} = \\dfrac{t + 6}{t + 8}",
+      "(t + 8)^{2} = (t + 14)(t + 6)",
+      "t^{2} + 16 t + 64 = t^{2} + 20 t + 84",
+      "- 4 t = 20",
+      "t = -5"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -5:\\quad 9;\\ 3;\\ 1;\\ \\dots",
+      "r = \\dfrac{3}{9} = \\dfrac{1}{3}",
+      "T_{17} = 9\\left(\\frac{1}{3}\\right)^{16}",
+      "= 3^{2} \\cdot 3^{-16} = 3^{-14}",
+      "T_{17} = \\left(\\frac{1}{3}\\right)^{14}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{9}{1 - \\left(\\frac{1}{3}\\right)}",
+      "S_{\\infty} = \\dfrac{27}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 14) + (t + 8) + (t + 6) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -5$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -5"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{17} = \\left(\\frac{1}{3}\\right)^{14}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{27}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 9,
+   "j": 2,
+   "m": 14,
+   "n": 17,
+   "q": 3,
+   "r": "1/3",
+   "s_inf": "27/2",
+   "t": -5,
+   "term": "1/4782969",
+   "u": [
+    14,
+    8,
+    6
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "-1/4",
+   "1/274877906944",
+   "256/5"
+  ],
+  "card": {
+   "display_math": "(t + 65) + (t - 15) + (t + 5) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -1$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 15}{t + 65} = \\dfrac{t + 5}{t - 15}",
+      "(t - 15)^{2} = (t + 65)(t + 5)",
+      "t^{2} - 30 t + 225 = t^{2} + 70 t + 325",
+      "- 100 t = 100",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{23}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -1:\\quad 64;\\ -16;\\ 4;\\ \\dots",
+      "r = \\dfrac{-16}{64} = - \\dfrac{1}{4}",
+      "T_{23} = 64\\left(- \\frac{1}{4}\\right)^{22}",
+      "= 4^{3} \\cdot 4^{-22} = 4^{-19}",
+      "T_{23} = \\left(\\frac{1}{4}\\right)^{19}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{64}{1 - \\left(- \\frac{1}{4}\\right)}",
+      "S_{\\infty} = \\dfrac{256}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 65) + (t - 15) + (t + 5) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -1$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{23}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{23} = \\left(\\frac{1}{4}\\right)^{19}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{256}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 64,
+   "j": 3,
+   "m": 19,
+   "n": 23,
+   "q": 4,
+   "r": "-1/4",
+   "s_inf": "256/5",
+   "t": -1,
+   "term": "1/274877906944",
+   "u": [
+    65,
+    -15,
+    5
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "-1/5",
+   "1/48828125",
+   "625/6"
+  ],
+  "card": {
+   "display_math": "(t + 126) + (t - 24) + (t + 6) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -1$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 24}{t + 126} = \\dfrac{t + 6}{t - 24}",
+      "(t - 24)^{2} = (t + 126)(t + 6)",
+      "t^{2} - 48 t + 576 = t^{2} + 132 t + 756",
+      "- 180 t = 180",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -1:\\quad 125;\\ -25;\\ 5;\\ \\dots",
+      "r = \\dfrac{-25}{125} = - \\dfrac{1}{5}",
+      "T_{15} = 125\\left(- \\frac{1}{5}\\right)^{14}",
+      "= 5^{3} \\cdot 5^{-14} = 5^{-11}",
+      "T_{15} = \\left(\\frac{1}{5}\\right)^{11}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{125}{1 - \\left(- \\frac{1}{5}\\right)}",
+      "S_{\\infty} = \\dfrac{625}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 126) + (t - 24) + (t + 6) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -1$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{15} = \\left(\\frac{1}{5}\\right)^{11}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{625}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 125,
+   "j": 3,
+   "m": 11,
+   "n": 15,
+   "q": 5,
+   "r": "-1/5",
+   "s_inf": "625/6",
+   "t": -1,
+   "term": "1/48828125",
+   "u": [
+    126,
+    -24,
+    6
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-1/3",
+   "1/4782969",
+   "27/4"
+  ],
+  "card": {
+   "display_math": "(t + 9) + (t - 3) + (t + 1) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 3}{t + 9} = \\dfrac{t + 1}{t - 3}",
+      "(t - 3)^{2} = (t + 9)(t + 1)",
+      "t^{2} - 6 t + 9 = t^{2} + 10 t + 9",
+      "- 16 t = 0",
+      "t = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 0:\\quad 9;\\ -3;\\ 1;\\ \\dots",
+      "r = \\dfrac{-3}{9} = - \\dfrac{1}{3}",
+      "T_{17} = 9\\left(- \\frac{1}{3}\\right)^{16}",
+      "= 3^{2} \\cdot 3^{-16} = 3^{-14}",
+      "T_{17} = \\left(\\frac{1}{3}\\right)^{14}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{9}{1 - \\left(- \\frac{1}{3}\\right)}",
+      "S_{\\infty} = \\dfrac{27}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 9) + (t - 3) + (t + 1) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{17} = \\left(\\frac{1}{3}\\right)^{14}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{27}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 9,
+   "j": 2,
+   "m": 14,
+   "n": 17,
+   "q": 3,
+   "r": "-1/3",
+   "s_inf": "27/4",
+   "t": 0,
+   "term": "1/4782969",
+   "u": [
+    9,
+    -3,
+    1
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "1/2",
+   "1/512",
+   "128"
+  ],
+  "card": {
+   "display_math": "(t + 58) + (t + 26) + (t + 10) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 26}{t + 58} = \\dfrac{t + 10}{t + 26}",
+      "(t + 26)^{2} = (t + 58)(t + 10)",
+      "t^{2} + 52 t + 676 = t^{2} + 68 t + 580",
+      "- 16 t = -96",
+      "t = 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 6:\\quad 64;\\ 32;\\ 16;\\ \\dots",
+      "r = \\dfrac{32}{64} = \\dfrac{1}{2}",
+      "T_{16} = 64\\left(\\frac{1}{2}\\right)^{15}",
+      "= 2^{6} \\cdot 2^{-15} = 2^{-9}",
+      "T_{16} = \\left(\\frac{1}{2}\\right)^{9}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{64}{1 - \\left(\\frac{1}{2}\\right)}",
+      "S_{\\infty} = 128"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 58) + (t + 26) + (t + 10) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{16} = \\left(\\frac{1}{2}\\right)^{9}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = 128"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 64,
+   "j": 6,
+   "m": 9,
+   "n": 16,
+   "q": 2,
+   "r": "1/2",
+   "s_inf": "128",
+   "t": 6,
+   "term": "1/512",
+   "u": [
+    58,
+    26,
+    10
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "1/2",
+   "1/4096",
+   "8"
+  ],
+  "card": {
+   "display_math": "(t + 3) + (t + 1) + t + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 1}{t + 3} = \\dfrac{t}{t + 1}",
+      "(t + 1)^{2} = t(t + 3)",
+      "t^{2} + 2 t + 1 = t^{2} + 3 t",
+      "- t = -1",
+      "t = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 1:\\quad 4;\\ 2;\\ 1;\\ \\dots",
+      "r = \\dfrac{2}{4} = \\dfrac{1}{2}",
+      "T_{15} = 4\\left(\\frac{1}{2}\\right)^{14}",
+      "= 2^{2} \\cdot 2^{-14} = 2^{-12}",
+      "T_{15} = \\left(\\frac{1}{2}\\right)^{12}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{4}{1 - \\left(\\frac{1}{2}\\right)}",
+      "S_{\\infty} = 8"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 3) + (t + 1) + t + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{15} = \\left(\\frac{1}{2}\\right)^{12}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = 8"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "j": 2,
+   "m": 12,
+   "n": 15,
+   "q": 2,
+   "r": "1/2",
+   "s_inf": "8",
+   "t": 1,
+   "term": "1/4096",
+   "u": [
+    3,
+    1,
+    0
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "1/3",
+   "1/282429536481",
+   "81/2"
+  ],
+  "card": {
+   "display_math": "(t + 27) + (t + 9) + (t + 3) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 9}{t + 27} = \\dfrac{t + 3}{t + 9}",
+      "(t + 9)^{2} = (t + 27)(t + 3)",
+      "t^{2} + 18 t + 81 = t^{2} + 30 t + 81",
+      "- 12 t = 0",
+      "t = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{28}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 0:\\quad 27;\\ 9;\\ 3;\\ \\dots",
+      "r = \\dfrac{9}{27} = \\dfrac{1}{3}",
+      "T_{28} = 27\\left(\\frac{1}{3}\\right)^{27}",
+      "= 3^{3} \\cdot 3^{-27} = 3^{-24}",
+      "T_{28} = \\left(\\frac{1}{3}\\right)^{24}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{27}{1 - \\left(\\frac{1}{3}\\right)}",
+      "S_{\\infty} = \\dfrac{81}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 27) + (t + 9) + (t + 3) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 0"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{28}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{28} = \\left(\\frac{1}{3}\\right)^{24}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{81}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 27,
+   "j": 3,
+   "m": 24,
+   "n": 28,
+   "q": 3,
+   "r": "1/3",
+   "s_inf": "81/2",
+   "t": 0,
+   "term": "1/282429536481",
+   "u": [
+    27,
+    9,
+    3
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "-1/3",
+   "1/14348907",
+   "81/4"
+  ],
+  "card": {
+   "display_math": "(t + 17) + (t - 19) + (t - 7) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 19}{t + 17} = \\dfrac{t - 7}{t - 19}",
+      "(t - 19)^{2} = (t + 17)(t - 7)",
+      "t^{2} - 38 t + 361 = t^{2} + 10 t - 119",
+      "- 48 t = -480",
+      "t = 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{19}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 10:\\quad 27;\\ -9;\\ 3;\\ \\dots",
+      "r = \\dfrac{-9}{27} = - \\dfrac{1}{3}",
+      "T_{19} = 27\\left(- \\frac{1}{3}\\right)^{18}",
+      "= 3^{3} \\cdot 3^{-18} = 3^{-15}",
+      "T_{19} = \\left(\\frac{1}{3}\\right)^{15}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{27}{1 - \\left(- \\frac{1}{3}\\right)}",
+      "S_{\\infty} = \\dfrac{81}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 17) + (t - 19) + (t - 7) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{19}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{19} = \\left(\\frac{1}{3}\\right)^{15}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{81}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 27,
+   "j": 3,
+   "m": 15,
+   "n": 19,
+   "q": 3,
+   "r": "-1/3",
+   "s_inf": "81/4",
+   "t": 10,
+   "term": "1/14348907",
+   "u": [
+    17,
+    -19,
+    -7
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "1/3",
+   "1/10460353203",
+   "27/2"
+  ],
+  "card": {
+   "display_math": "t + (t - 6) + (t - 8) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 6}{t} = \\dfrac{t - 8}{t - 6}",
+      "(t - 6)^{2} = t(t - 8)",
+      "t^{2} - 12 t + 36 = t^{2} - 8 t",
+      "- 4 t = -36",
+      "t = 9"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 9:\\quad 9;\\ 3;\\ 1;\\ \\dots",
+      "r = \\dfrac{3}{9} = \\dfrac{1}{3}",
+      "T_{24} = 9\\left(\\frac{1}{3}\\right)^{23}",
+      "= 3^{2} \\cdot 3^{-23} = 3^{-21}",
+      "T_{24} = \\left(\\frac{1}{3}\\right)^{21}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{9}{1 - \\left(\\frac{1}{3}\\right)}",
+      "S_{\\infty} = \\dfrac{27}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "t + (t - 6) + (t - 8) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 9"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{24} = \\left(\\frac{1}{3}\\right)^{21}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{27}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 9,
+   "j": 2,
+   "m": 21,
+   "n": 24,
+   "q": 3,
+   "r": "1/3",
+   "s_inf": "27/2",
+   "t": 9,
+   "term": "1/10460353203",
+   "u": [
+    0,
+    -6,
+    -8
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "1/4",
+   "1/4294967296",
+   "64/3"
+  ],
+  "card": {
+   "display_math": "(t + 8) + (t - 4) + (t - 7) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 4}{t + 8} = \\dfrac{t - 7}{t - 4}",
+      "(t - 4)^{2} = (t + 8)(t - 7)",
+      "t^{2} - 8 t + 16 = t^{2} + t - 56",
+      "- 9 t = -72",
+      "t = 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{19}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 8:\\quad 16;\\ 4;\\ 1;\\ \\dots",
+      "r = \\dfrac{4}{16} = \\dfrac{1}{4}",
+      "T_{19} = 16\\left(\\frac{1}{4}\\right)^{18}",
+      "= 4^{2} \\cdot 4^{-18} = 4^{-16}",
+      "T_{19} = \\left(\\frac{1}{4}\\right)^{16}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{16}{1 - \\left(\\frac{1}{4}\\right)}",
+      "S_{\\infty} = \\dfrac{64}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 8) + (t - 4) + (t - 7) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{19}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{19} = \\left(\\frac{1}{4}\\right)^{16}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{64}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 16,
+   "j": 2,
+   "m": 16,
+   "n": 19,
+   "q": 4,
+   "r": "1/4",
+   "s_inf": "64/3",
+   "t": 8,
+   "term": "1/4294967296",
+   "u": [
+    8,
+    -4,
+    -7
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "1/5",
+   "1/1220703125",
+   "125/4"
+  ],
+  "card": {
+   "display_math": "(t + 30) + (t + 10) + (t + 6) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -5$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 10}{t + 30} = \\dfrac{t + 6}{t + 10}",
+      "(t + 10)^{2} = (t + 30)(t + 6)",
+      "t^{2} + 20 t + 100 = t^{2} + 36 t + 180",
+      "- 16 t = 80",
+      "t = -5"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -5:\\quad 25;\\ 5;\\ 1;\\ \\dots",
+      "r = \\dfrac{5}{25} = \\dfrac{1}{5}",
+      "T_{16} = 25\\left(\\frac{1}{5}\\right)^{15}",
+      "= 5^{2} \\cdot 5^{-15} = 5^{-13}",
+      "T_{16} = \\left(\\frac{1}{5}\\right)^{13}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{25}{1 - \\left(\\frac{1}{5}\\right)}",
+      "S_{\\infty} = \\dfrac{125}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 30) + (t + 10) + (t + 6) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -5$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -5"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{16} = \\left(\\frac{1}{5}\\right)^{13}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{125}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 25,
+   "j": 2,
+   "m": 13,
+   "n": 16,
+   "q": 5,
+   "r": "1/5",
+   "s_inf": "125/4",
+   "t": -5,
+   "term": "1/1220703125",
+   "u": [
+    30,
+    10,
+    6
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "1/5",
+   "1/7450580596923828125",
+   "125/4"
+  ],
+  "card": {
+   "display_math": "(t + 26) + (t + 6) + (t + 2) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -1$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 6}{t + 26} = \\dfrac{t + 2}{t + 6}",
+      "(t + 6)^{2} = (t + 26)(t + 2)",
+      "t^{2} + 12 t + 36 = t^{2} + 28 t + 52",
+      "- 16 t = 16",
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{30}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -1:\\quad 25;\\ 5;\\ 1;\\ \\dots",
+      "r = \\dfrac{5}{25} = \\dfrac{1}{5}",
+      "T_{30} = 25\\left(\\frac{1}{5}\\right)^{29}",
+      "= 5^{2} \\cdot 5^{-29} = 5^{-27}",
+      "T_{30} = \\left(\\frac{1}{5}\\right)^{27}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{25}{1 - \\left(\\frac{1}{5}\\right)}",
+      "S_{\\infty} = \\dfrac{125}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 26) + (t + 6) + (t + 2) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -1$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{30}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{30} = \\left(\\frac{1}{5}\\right)^{27}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{125}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 25,
+   "j": 2,
+   "m": 27,
+   "n": 30,
+   "q": 5,
+   "r": "1/5",
+   "s_inf": "125/4",
+   "t": -1,
+   "term": "1/7450580596923828125",
+   "u": [
+    26,
+    6,
+    2
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "1/3",
+   "1/282429536481",
+   "243/2"
+  ],
+  "card": {
+   "display_math": "(t + 78) + (t + 24) + (t + 6) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 24}{t + 78} = \\dfrac{t + 6}{t + 24}",
+      "(t + 24)^{2} = (t + 78)(t + 6)",
+      "t^{2} + 48 t + 576 = t^{2} + 84 t + 468",
+      "- 36 t = -108",
+      "t = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 3:\\quad 81;\\ 27;\\ 9;\\ \\dots",
+      "r = \\dfrac{27}{81} = \\dfrac{1}{3}",
+      "T_{29} = 81\\left(\\frac{1}{3}\\right)^{28}",
+      "= 3^{4} \\cdot 3^{-28} = 3^{-24}",
+      "T_{29} = \\left(\\frac{1}{3}\\right)^{24}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{81}{1 - \\left(\\frac{1}{3}\\right)}",
+      "S_{\\infty} = \\dfrac{243}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 78) + (t + 24) + (t + 6) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{29} = \\left(\\frac{1}{3}\\right)^{24}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{243}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 81,
+   "j": 4,
+   "m": 24,
+   "n": 29,
+   "q": 3,
+   "r": "1/3",
+   "s_inf": "243/2",
+   "t": 3,
+   "term": "1/282429536481",
+   "u": [
+    78,
+    24,
+    6
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "-1/5",
+   "1/1953125",
+   "625/6"
+  ],
+  "card": {
+   "display_math": "(t + 129) + (t - 21) + (t + 9) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -4$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 21}{t + 129} = \\dfrac{t + 9}{t - 21}",
+      "(t - 21)^{2} = (t + 129)(t + 9)",
+      "t^{2} - 42 t + 441 = t^{2} + 138 t + 1161",
+      "- 180 t = 720",
+      "t = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{13}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -4:\\quad 125;\\ -25;\\ 5;\\ \\dots",
+      "r = \\dfrac{-25}{125} = - \\dfrac{1}{5}",
+      "T_{13} = 125\\left(- \\frac{1}{5}\\right)^{12}",
+      "= 5^{3} \\cdot 5^{-12} = 5^{-9}",
+      "T_{13} = \\left(\\frac{1}{5}\\right)^{9}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{125}{1 - \\left(- \\frac{1}{5}\\right)}",
+      "S_{\\infty} = \\dfrac{625}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 129) + (t - 21) + (t + 9) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -4$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{13}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{13} = \\left(\\frac{1}{5}\\right)^{9}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{625}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 125,
+   "j": 3,
+   "m": 9,
+   "n": 13,
+   "q": 5,
+   "r": "-1/5",
+   "s_inf": "625/6",
+   "t": -4,
+   "term": "1/1953125",
+   "u": [
+    129,
+    -21,
+    9
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "1/2",
+   "1/2097152",
+   "256"
+  ],
+  "card": {
+   "display_math": "(t + 121) + (t + 57) + (t + 25) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 7$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 57}{t + 121} = \\dfrac{t + 25}{t + 57}",
+      "(t + 57)^{2} = (t + 121)(t + 25)",
+      "t^{2} + 114 t + 3249 = t^{2} + 146 t + 3025",
+      "- 32 t = -224",
+      "t = 7"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 7:\\quad 128;\\ 64;\\ 32;\\ \\dots",
+      "r = \\dfrac{64}{128} = \\dfrac{1}{2}",
+      "T_{29} = 128\\left(\\frac{1}{2}\\right)^{28}",
+      "= 2^{7} \\cdot 2^{-28} = 2^{-21}",
+      "T_{29} = \\left(\\frac{1}{2}\\right)^{21}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{128}{1 - \\left(\\frac{1}{2}\\right)}",
+      "S_{\\infty} = 256"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 121) + (t + 57) + (t + 25) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 7$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 7"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{29} = \\left(\\frac{1}{2}\\right)^{21}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = 256"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 128,
+   "j": 7,
+   "m": 21,
+   "n": 29,
+   "q": 2,
+   "r": "1/2",
+   "s_inf": "256",
+   "t": 7,
+   "term": "1/2097152",
+   "u": [
+    121,
+    57,
+    25
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "-1/2",
+   "1/4194304",
+   "32/3"
+  ],
+  "card": {
+   "display_math": "(t + 24) + t + (t + 12) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -8$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t}{t + 24} = \\dfrac{t + 12}{t}",
+      "t^{2} = (t + 24)(t + 12)",
+      "t^{2} = t^{2} + 36 t + 288",
+      "- 36 t = 288",
+      "t = -8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{27}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -8:\\quad 16;\\ -8;\\ 4;\\ \\dots",
+      "r = \\dfrac{-8}{16} = - \\dfrac{1}{2}",
+      "T_{27} = 16\\left(- \\frac{1}{2}\\right)^{26}",
+      "= 2^{4} \\cdot 2^{-26} = 2^{-22}",
+      "T_{27} = \\left(\\frac{1}{2}\\right)^{22}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{16}{1 - \\left(- \\frac{1}{2}\\right)}",
+      "S_{\\infty} = \\dfrac{32}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 24) + t + (t + 12) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -8$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{27}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{27} = \\left(\\frac{1}{2}\\right)^{22}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{32}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 16,
+   "j": 4,
+   "m": 22,
+   "n": 27,
+   "q": 2,
+   "r": "-1/2",
+   "s_inf": "32/3",
+   "t": -8,
+   "term": "1/4194304",
+   "u": [
+    24,
+    0,
+    12
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "1/3",
+   "1/282429536481",
+   "243/2"
+  ],
+  "card": {
+   "display_math": "(t + 80) + (t + 26) + (t + 8) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 26}{t + 80} = \\dfrac{t + 8}{t + 26}",
+      "(t + 26)^{2} = (t + 80)(t + 8)",
+      "t^{2} + 52 t + 676 = t^{2} + 88 t + 640",
+      "- 36 t = -36",
+      "t = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 1:\\quad 81;\\ 27;\\ 9;\\ \\dots",
+      "r = \\dfrac{27}{81} = \\dfrac{1}{3}",
+      "T_{29} = 81\\left(\\frac{1}{3}\\right)^{28}",
+      "= 3^{4} \\cdot 3^{-28} = 3^{-24}",
+      "T_{29} = \\left(\\frac{1}{3}\\right)^{24}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{81}{1 - \\left(\\frac{1}{3}\\right)}",
+      "S_{\\infty} = \\dfrac{243}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 80) + (t + 26) + (t + 8) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{29}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{29} = \\left(\\frac{1}{3}\\right)^{24}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{243}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 81,
+   "j": 4,
+   "m": 24,
+   "n": 29,
+   "q": 3,
+   "r": "1/3",
+   "s_inf": "243/2",
+   "t": 1,
+   "term": "1/282429536481",
+   "u": [
+    80,
+    26,
+    8
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "1/3",
+   "1/10460353203",
+   "81/2"
+  ],
+  "card": {
+   "display_math": "(t + 25) + (t + 7) + (t + 1) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 7}{t + 25} = \\dfrac{t + 1}{t + 7}",
+      "(t + 7)^{2} = (t + 25)(t + 1)",
+      "t^{2} + 14 t + 49 = t^{2} + 26 t + 25",
+      "- 12 t = -24",
+      "t = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{25}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 2:\\quad 27;\\ 9;\\ 3;\\ \\dots",
+      "r = \\dfrac{9}{27} = \\dfrac{1}{3}",
+      "T_{25} = 27\\left(\\frac{1}{3}\\right)^{24}",
+      "= 3^{3} \\cdot 3^{-24} = 3^{-21}",
+      "T_{25} = \\left(\\frac{1}{3}\\right)^{21}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{27}{1 - \\left(\\frac{1}{3}\\right)}",
+      "S_{\\infty} = \\dfrac{81}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 25) + (t + 7) + (t + 1) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{25}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{25} = \\left(\\frac{1}{3}\\right)^{21}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{81}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 27,
+   "j": 3,
+   "m": 21,
+   "n": 25,
+   "q": 3,
+   "r": "1/3",
+   "s_inf": "81/2",
+   "t": 2,
+   "term": "1/10460353203",
+   "u": [
+    25,
+    7,
+    1
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "1/4",
+   "1/67108864",
+   "256/3"
+  ],
+  "card": {
+   "display_math": "(t + 60) + (t + 12) + t + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 4$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t + 12}{t + 60} = \\dfrac{t}{t + 12}",
+      "(t + 12)^{2} = t(t + 60)",
+      "t^{2} + 24 t + 144 = t^{2} + 60 t",
+      "- 36 t = -144",
+      "t = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 4:\\quad 64;\\ 16;\\ 4;\\ \\dots",
+      "r = \\dfrac{16}{64} = \\dfrac{1}{4}",
+      "T_{17} = 64\\left(\\frac{1}{4}\\right)^{16}",
+      "= 4^{3} \\cdot 4^{-16} = 4^{-13}",
+      "T_{17} = \\left(\\frac{1}{4}\\right)^{13}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{64}{1 - \\left(\\frac{1}{4}\\right)}",
+      "S_{\\infty} = \\dfrac{256}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 60) + (t + 12) + t + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 4$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{17} = \\left(\\frac{1}{4}\\right)^{13}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{256}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 64,
+   "j": 3,
+   "m": 13,
+   "n": 17,
+   "q": 4,
+   "r": "1/4",
+   "s_inf": "256/3",
+   "t": 4,
+   "term": "1/67108864",
+   "u": [
+    60,
+    12,
+    0
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "-1/2",
+   "1/32",
+   "64/3"
+  ],
+  "card": {
+   "display_math": "(t + 41) + (t - 7) + (t + 17) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -9$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 7}{t + 41} = \\dfrac{t + 17}{t - 7}",
+      "(t - 7)^{2} = (t + 41)(t + 17)",
+      "t^{2} - 14 t + 49 = t^{2} + 58 t + 697",
+      "- 72 t = 648",
+      "t = -9"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -9:\\quad 32;\\ -16;\\ 8;\\ \\dots",
+      "r = \\dfrac{-16}{32} = - \\dfrac{1}{2}",
+      "T_{11} = 32\\left(- \\frac{1}{2}\\right)^{10}",
+      "= 2^{5} \\cdot 2^{-10} = 2^{-5}",
+      "T_{11} = \\left(\\frac{1}{2}\\right)^{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{32}{1 - \\left(- \\frac{1}{2}\\right)}",
+      "S_{\\infty} = \\dfrac{64}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 41) + (t - 7) + (t + 17) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -9$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -9"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{11} = \\left(\\frac{1}{2}\\right)^{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{64}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 32,
+   "j": 5,
+   "m": 5,
+   "n": 11,
+   "q": 2,
+   "r": "-1/2",
+   "s_inf": "64/3",
+   "t": -9,
+   "term": "1/32",
+   "u": [
+    41,
+    -7,
+    17
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-1/4",
+   "1/65536",
+   "64/5"
+  ],
+  "card": {
+   "display_math": "(t + 6) + (t - 14) + (t - 9) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 14}{t + 6} = \\dfrac{t - 9}{t - 14}",
+      "(t - 14)^{2} = (t + 6)(t - 9)",
+      "t^{2} - 28 t + 196 = t^{2} - 3 t - 54",
+      "- 25 t = -250",
+      "t = 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 10:\\quad 16;\\ -4;\\ 1;\\ \\dots",
+      "r = \\dfrac{-4}{16} = - \\dfrac{1}{4}",
+      "T_{11} = 16\\left(- \\frac{1}{4}\\right)^{10}",
+      "= 4^{2} \\cdot 4^{-10} = 4^{-8}",
+      "T_{11} = \\left(\\frac{1}{4}\\right)^{8}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{16}{1 - \\left(- \\frac{1}{4}\\right)}",
+      "S_{\\infty} = \\dfrac{64}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 6) + (t - 14) + (t - 9) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{11}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{11} = \\left(\\frac{1}{4}\\right)^{8}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{64}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 16,
+   "j": 2,
+   "m": 8,
+   "n": 11,
+   "q": 4,
+   "r": "-1/4",
+   "s_inf": "64/5",
+   "t": 10,
+   "term": "1/65536",
+   "u": [
+    6,
+    -14,
+    -9
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-1/3",
+   "1/1594323",
+   "81/4"
+  ],
+  "card": {
+   "display_math": "(t + 33) + (t - 3) + (t + 9) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -6$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 3}{t + 33} = \\dfrac{t + 9}{t - 3}",
+      "(t - 3)^{2} = (t + 33)(t + 9)",
+      "t^{2} - 6 t + 9 = t^{2} + 42 t + 297",
+      "- 48 t = 288",
+      "t = -6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -6:\\quad 27;\\ -9;\\ 3;\\ \\dots",
+      "r = \\dfrac{-9}{27} = - \\dfrac{1}{3}",
+      "T_{17} = 27\\left(- \\frac{1}{3}\\right)^{16}",
+      "= 3^{3} \\cdot 3^{-16} = 3^{-13}",
+      "T_{17} = \\left(\\frac{1}{3}\\right)^{13}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{27}{1 - \\left(- \\frac{1}{3}\\right)}",
+      "S_{\\infty} = \\dfrac{81}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 33) + (t - 3) + (t + 9) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -6$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{17}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{17} = \\left(\\frac{1}{3}\\right)^{13}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{81}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 27,
+   "j": 3,
+   "m": 13,
+   "n": 17,
+   "q": 3,
+   "r": "-1/3",
+   "s_inf": "81/4",
+   "t": -6,
+   "term": "1/1594323",
+   "u": [
+    33,
+    -3,
+    9
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "-1/5",
+   "1/48828125",
+   "625/6"
+  ],
+  "card": {
+   "display_math": "(t + 131) + (t - 19) + (t + 11) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -6$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\dfrac{t - 19}{t + 131} = \\dfrac{t + 11}{t - 19}",
+      "(t - 19)^{2} = (t + 131)(t + 11)",
+      "t^{2} - 38 t + 361 = t^{2} + 142 t + 1441",
+      "- 180 t = 1080",
+      "t = -6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -6:\\quad 125;\\ -25;\\ 5;\\ \\dots",
+      "r = \\dfrac{-25}{125} = - \\dfrac{1}{5}",
+      "T_{15} = 125\\left(- \\frac{1}{5}\\right)^{14}",
+      "= 5^{3} \\cdot 5^{-14} = 5^{-11}",
+      "T_{15} = \\left(\\frac{1}{5}\\right)^{11}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{a}{1 - r}",
+      "S_{\\infty} = \\dfrac{125}{1 - \\left(- \\frac{1}{5}\\right)}",
+      "S_{\\infty} = \\dfrac{625}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "(t + 131) + (t - 19) + (t + 11) + \\dots",
+   "graph_svg": null,
+   "instruction": "An infinite geometric series is given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $t = -6$.",
+     "marks": 3,
+     "memo_steps": [
+      "t = -6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate $T_{15}$. Write your answer in the form $b^{x}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{15} = \\left(\\frac{1}{5}\\right)^{11}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the sum of the infinite series.",
+     "marks": 2,
+     "memo_steps": [
+      "S_{\\infty} = \\dfrac{625}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 125,
+   "j": 3,
+   "m": 11,
+   "n": 15,
+   "q": 5,
+   "r": "-1/5",
+   "s_inf": "625/6",
+   "t": -6,
+   "term": "1/48828125",
+   "u": [
+    131,
+    -19,
+    11
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "term"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "s_inf"
+   }
+  ]
+ }
+}

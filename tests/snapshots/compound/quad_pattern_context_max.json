@@ -1,0 +1,4622 @@
+{
+ "0": {
+  "canonicals": [
+   "422",
+   "28",
+   "1574",
+   "54"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 116 & 222 & 324\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 116;\\ 222;\\ 324;\\ 422",
+      "\\Delta:\\ 106;\\ 102;\\ 98\\qquad \\Delta^{2} = -4",
+      "T_{4} = 422"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - 2 n^{2} + 112 n + 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -4 \\;\\Rightarrow\\; a = -2",
+      "3(-2) + b = 106 \\;\\Rightarrow\\; b = 112",
+      "-2 + 112 + c = 116 \\;\\Rightarrow\\; c = 6",
+      "T_n = - 2 n^{2} + 112 n + 6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{112}{2(-2)} = 28",
+      "T_{28} = -2(28)^{2} + 112(28) + 6",
+      "= 1574\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 222 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{2} = 222:\\quad \\dfrac{n + 2}{2} = 28",
+      "n + 2 = 56",
+      "n = 54"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 116 & 222 & 324\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = 422"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - 2 n^{2} + 112 n + 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 2 n^{2} + 112 n + 6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "= 1574\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 222 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 54"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "again": 54,
+   "b": 112,
+   "c": 6,
+   "context": 1,
+   "i": 2,
+   "max": 1574,
+   "n_max": 28,
+   "next": 422,
+   "p": 4,
+   "terms": [
+    116,
+    222,
+    324
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "179",
+   "22",
+   "468",
+   "43"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 27 & 68 & 107\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 27;\\ 68;\\ 107;\\ 144;\\ 179",
+      "\\Delta:\\ 41;\\ 39;\\ 37;\\ 35\\qquad \\Delta^{2} = -2",
+      "T_{5} = 179"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - n^{2} + 44 n - 16$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -2 \\;\\Rightarrow\\; a = -1",
+      "3(-1) + b = 41 \\;\\Rightarrow\\; b = 44",
+      "-1 + 44 + c = 27 \\;\\Rightarrow\\; c = -16",
+      "T_n = - n^{2} + 44 n - 16"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{44}{2(-1)} = 22",
+      "T_{22} = -(22)^{2} + 44(22) - 16",
+      "= 468\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 27 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{1} = 27:\\quad \\dfrac{n + 1}{2} = 22",
+      "n + 1 = 44",
+      "n = 43"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 27 & 68 & 107\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 179"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - n^{2} + 44 n - 16$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - n^{2} + 44 n - 16"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "= 468\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 27 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 43"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "again": 43,
+   "b": 44,
+   "c": -16,
+   "context": 1,
+   "i": 1,
+   "max": 468,
+   "n_max": 22,
+   "next": 179,
+   "p": 5,
+   "terms": [
+    27,
+    68,
+    107
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "82",
+   "5",
+   "82",
+   "7"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 34 & 55 & 70\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 34;\\ 55;\\ 70;\\ 79;\\ 82",
+      "\\Delta:\\ 21;\\ 15;\\ 9;\\ 3\\qquad \\Delta^{2} = -6",
+      "T_{5} = 82"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 30 n + 7$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -6 \\;\\Rightarrow\\; a = -3",
+      "3(-3) + b = 21 \\;\\Rightarrow\\; b = 30",
+      "-3 + 30 + c = 34 \\;\\Rightarrow\\; c = 7",
+      "T_n = - 3 n^{2} + 30 n + 7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{30}{2(-3)} = 5",
+      "T_{5} = -3(5)^{2} + 30(5) + 7",
+      "= 82\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 70 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{3} = 70:\\quad \\dfrac{n + 3}{2} = 5",
+      "n + 3 = 10",
+      "n = 7"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 34 & 55 & 70\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 82"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 30 n + 7$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 30 n + 7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 82\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 70 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 7"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "again": 7,
+   "b": 30,
+   "c": 7,
+   "context": 0,
+   "i": 3,
+   "max": 82,
+   "n_max": 5,
+   "next": 82,
+   "p": 5,
+   "terms": [
+    34,
+    55,
+    70
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "379",
+   "21",
+   "891",
+   "39"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 91 & 169 & 243\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 91;\\ 169;\\ 243;\\ 313;\\ 379",
+      "\\Delta:\\ 78;\\ 74;\\ 70;\\ 66\\qquad \\Delta^{2} = -4",
+      "T_{5} = 379"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 84 n + 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -4 \\;\\Rightarrow\\; a = -2",
+      "3(-2) + b = 78 \\;\\Rightarrow\\; b = 84",
+      "-2 + 84 + c = 91 \\;\\Rightarrow\\; c = 9",
+      "T_n = - 2 n^{2} + 84 n + 9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{84}{2(-2)} = 21",
+      "T_{21} = -2(21)^{2} + 84(21) + 9",
+      "= 891\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 243 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{3} = 243:\\quad \\dfrac{n + 3}{2} = 21",
+      "n + 3 = 42",
+      "n = 39"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 91 & 169 & 243\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 379"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 84 n + 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 2 n^{2} + 84 n + 9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 891\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 243 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 39"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "again": 39,
+   "b": 84,
+   "c": 9,
+   "context": 0,
+   "i": 3,
+   "max": 891,
+   "n_max": 21,
+   "next": 379,
+   "p": 5,
+   "terms": [
+    91,
+    169,
+    243
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "229",
+   "12",
+   "301",
+   "22"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 59 & 101 & 139\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 59;\\ 101;\\ 139;\\ 173;\\ 203;\\ 229",
+      "\\Delta:\\ 42;\\ 38;\\ 34;\\ 30;\\ 26\\qquad \\Delta^{2} = -4",
+      "T_{6} = 229"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 48 n + 13$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -4 \\;\\Rightarrow\\; a = -2",
+      "3(-2) + b = 42 \\;\\Rightarrow\\; b = 48",
+      "-2 + 48 + c = 59 \\;\\Rightarrow\\; c = 13",
+      "T_n = - 2 n^{2} + 48 n + 13"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{48}{2(-2)} = 12",
+      "T_{12} = -2(12)^{2} + 48(12) + 13",
+      "= 301\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 101 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{2} = 101:\\quad \\dfrac{n + 2}{2} = 12",
+      "n + 2 = 24",
+      "n = 22"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 59 & 101 & 139\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 229"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 48 n + 13$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 2 n^{2} + 48 n + 13"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 301\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 101 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 22"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "again": 22,
+   "b": 48,
+   "c": 13,
+   "context": 0,
+   "i": 2,
+   "max": 301,
+   "n_max": 12,
+   "next": 229,
+   "p": 6,
+   "terms": [
+    59,
+    101,
+    139
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "231",
+   "13",
+   "329",
+   "25"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 41 & 87 & 129\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 41;\\ 87;\\ 129;\\ 167;\\ 201;\\ 231",
+      "\\Delta:\\ 46;\\ 42;\\ 38;\\ 34;\\ 30\\qquad \\Delta^{2} = -4",
+      "T_{6} = 231"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 52 n - 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -4 \\;\\Rightarrow\\; a = -2",
+      "3(-2) + b = 46 \\;\\Rightarrow\\; b = 52",
+      "-2 + 52 + c = 41 \\;\\Rightarrow\\; c = -9",
+      "T_n = - 2 n^{2} + 52 n - 9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{52}{2(-2)} = 13",
+      "T_{13} = -2(13)^{2} + 52(13) - 9",
+      "= 329\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 41 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{1} = 41:\\quad \\dfrac{n + 1}{2} = 13",
+      "n + 1 = 26",
+      "n = 25"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 41 & 87 & 129\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 231"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 52 n - 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 2 n^{2} + 52 n - 9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 329\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 41 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 25"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "again": 25,
+   "b": 52,
+   "c": -9,
+   "context": 0,
+   "i": 1,
+   "max": 329,
+   "n_max": 13,
+   "next": 231,
+   "p": 6,
+   "terms": [
+    41,
+    87,
+    129
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "181",
+   "23",
+   "542",
+   "44"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 58 & 101 & 142\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 58;\\ 101;\\ 142;\\ 181",
+      "\\Delta:\\ 43;\\ 41;\\ 39\\qquad \\Delta^{2} = -2",
+      "T_{4} = 181"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - n^{2} + 46 n + 13$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -2 \\;\\Rightarrow\\; a = -1",
+      "3(-1) + b = 43 \\;\\Rightarrow\\; b = 46",
+      "-1 + 46 + c = 58 \\;\\Rightarrow\\; c = 13",
+      "T_n = - n^{2} + 46 n + 13"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{46}{2(-1)} = 23",
+      "T_{23} = -(23)^{2} + 46(23) + 13",
+      "= 542\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 101 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{2} = 101:\\quad \\dfrac{n + 2}{2} = 23",
+      "n + 2 = 46",
+      "n = 44"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 58 & 101 & 142\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = 181"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - n^{2} + 46 n + 13$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - n^{2} + 46 n + 13"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "= 542\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 101 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 44"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "again": 44,
+   "b": 46,
+   "c": 13,
+   "context": 1,
+   "i": 2,
+   "max": 542,
+   "n_max": 23,
+   "next": 181,
+   "p": 4,
+   "terms": [
+    58,
+    101,
+    142
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "25",
+   "4",
+   "29",
+   "7"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 20 & 25 & 28\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 20;\\ 25;\\ 28;\\ 29;\\ 28;\\ 25",
+      "\\Delta:\\ 5;\\ 3;\\ 1;\\ -1;\\ -3\\qquad \\Delta^{2} = -2",
+      "T_{6} = 25"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - n^{2} + 8 n + 13$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -2 \\;\\Rightarrow\\; a = -1",
+      "3(-1) + b = 5 \\;\\Rightarrow\\; b = 8",
+      "-1 + 8 + c = 20 \\;\\Rightarrow\\; c = 13",
+      "T_n = - n^{2} + 8 n + 13"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{8}{2(-1)} = 4",
+      "T_{4} = -(4)^{2} + 8(4) + 13",
+      "= 29\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 20 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{1} = 20:\\quad \\dfrac{n + 1}{2} = 4",
+      "n + 1 = 8",
+      "n = 7"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 20 & 25 & 28\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 25"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - n^{2} + 8 n + 13$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - n^{2} + 8 n + 13"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 29\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 20 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 7"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "again": 7,
+   "b": 8,
+   "c": 13,
+   "context": 0,
+   "i": 1,
+   "max": 29,
+   "n_max": 4,
+   "next": 25,
+   "p": 6,
+   "terms": [
+    20,
+    25,
+    28
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "340",
+   "19",
+   "732",
+   "36"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 84 & 154 & 220\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 84;\\ 154;\\ 220;\\ 282;\\ 340",
+      "\\Delta:\\ 70;\\ 66;\\ 62;\\ 58\\qquad \\Delta^{2} = -4",
+      "T_{5} = 340"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 76 n + 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -4 \\;\\Rightarrow\\; a = -2",
+      "3(-2) + b = 70 \\;\\Rightarrow\\; b = 76",
+      "-2 + 76 + c = 84 \\;\\Rightarrow\\; c = 10",
+      "T_n = - 2 n^{2} + 76 n + 10"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{76}{2(-2)} = 19",
+      "T_{19} = -2(19)^{2} + 76(19) + 10",
+      "= 732\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 154 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{2} = 154:\\quad \\dfrac{n + 2}{2} = 19",
+      "n + 2 = 38",
+      "n = 36"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 84 & 154 & 220\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 340"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 76 n + 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 2 n^{2} + 76 n + 10"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 732\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 154 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 36"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "again": 36,
+   "b": 76,
+   "c": 10,
+   "context": 0,
+   "i": 2,
+   "max": 732,
+   "n_max": 19,
+   "next": 340,
+   "p": 5,
+   "terms": [
+    84,
+    154,
+    220
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "434",
+   "17",
+   "866",
+   "32"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 98 & 191 & 278\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 98;\\ 191;\\ 278;\\ 359;\\ 434",
+      "\\Delta:\\ 93;\\ 87;\\ 81;\\ 75\\qquad \\Delta^{2} = -6",
+      "T_{5} = 434"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 102 n - 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -6 \\;\\Rightarrow\\; a = -3",
+      "3(-3) + b = 93 \\;\\Rightarrow\\; b = 102",
+      "-3 + 102 + c = 98 \\;\\Rightarrow\\; c = -1",
+      "T_n = - 3 n^{2} + 102 n - 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{102}{2(-3)} = 17",
+      "T_{17} = -3(17)^{2} + 102(17) - 1",
+      "= 866\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 191 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{2} = 191:\\quad \\dfrac{n + 2}{2} = 17",
+      "n + 2 = 34",
+      "n = 32"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 98 & 191 & 278\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 434"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 102 n - 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 102 n - 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 866\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 191 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 32"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "again": 32,
+   "b": 102,
+   "c": -1,
+   "context": 0,
+   "i": 2,
+   "max": 866,
+   "n_max": 17,
+   "next": 434,
+   "p": 5,
+   "terms": [
+    98,
+    191,
+    278
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "53",
+   "7",
+   "57",
+   "13"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 21 & 32 & 41\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 21;\\ 32;\\ 41;\\ 48;\\ 53",
+      "\\Delta:\\ 11;\\ 9;\\ 7;\\ 5\\qquad \\Delta^{2} = -2",
+      "T_{5} = 53"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - n^{2} + 14 n + 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -2 \\;\\Rightarrow\\; a = -1",
+      "3(-1) + b = 11 \\;\\Rightarrow\\; b = 14",
+      "-1 + 14 + c = 21 \\;\\Rightarrow\\; c = 8",
+      "T_n = - n^{2} + 14 n + 8"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{14}{2(-1)} = 7",
+      "T_{7} = -(7)^{2} + 14(7) + 8",
+      "= 57\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 21 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{1} = 21:\\quad \\dfrac{n + 1}{2} = 7",
+      "n + 1 = 14",
+      "n = 13"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 21 & 32 & 41\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 53"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - n^{2} + 14 n + 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - n^{2} + 14 n + 8"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 57\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 21 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 13"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "again": 13,
+   "b": 14,
+   "c": 8,
+   "context": 0,
+   "i": 1,
+   "max": 57,
+   "n_max": 7,
+   "next": 53,
+   "p": 5,
+   "terms": [
+    21,
+    32,
+    41
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "85",
+   "5",
+   "88",
+   "7"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 40 & 61 & 76\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 40;\\ 61;\\ 76;\\ 85",
+      "\\Delta:\\ 21;\\ 15;\\ 9\\qquad \\Delta^{2} = -6",
+      "T_{4} = 85"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 30 n + 13$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -6 \\;\\Rightarrow\\; a = -3",
+      "3(-3) + b = 21 \\;\\Rightarrow\\; b = 30",
+      "-3 + 30 + c = 40 \\;\\Rightarrow\\; c = 13",
+      "T_n = - 3 n^{2} + 30 n + 13"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{30}{2(-3)} = 5",
+      "T_{5} = -3(5)^{2} + 30(5) + 13",
+      "= 88\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 76 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{3} = 76:\\quad \\dfrac{n + 3}{2} = 5",
+      "n + 3 = 10",
+      "n = 7"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 40 & 61 & 76\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = 85"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 30 n + 13$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 30 n + 13"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 88\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 76 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 7"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "again": 7,
+   "b": 30,
+   "c": 13,
+   "context": 0,
+   "i": 3,
+   "max": 88,
+   "n_max": 5,
+   "next": 85,
+   "p": 4,
+   "terms": [
+    40,
+    61,
+    76
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "638",
+   "30",
+   "1790",
+   "57"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 108 & 222 & 332\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 108;\\ 222;\\ 332;\\ 438;\\ 540;\\ 638",
+      "\\Delta:\\ 114;\\ 110;\\ 106;\\ 102;\\ 98\\qquad \\Delta^{2} = -4",
+      "T_{6} = 638"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - 2 n^{2} + 120 n - 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -4 \\;\\Rightarrow\\; a = -2",
+      "3(-2) + b = 114 \\;\\Rightarrow\\; b = 120",
+      "-2 + 120 + c = 108 \\;\\Rightarrow\\; c = -10",
+      "T_n = - 2 n^{2} + 120 n - 10"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{120}{2(-2)} = 30",
+      "T_{30} = -2(30)^{2} + 120(30) - 10",
+      "= 1790\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 332 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{3} = 332:\\quad \\dfrac{n + 3}{2} = 30",
+      "n + 3 = 60",
+      "n = 57"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 108 & 222 & 332\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 638"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - 2 n^{2} + 120 n - 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 2 n^{2} + 120 n - 10"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "= 1790\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 332 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 57"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "again": 57,
+   "b": 120,
+   "c": -10,
+   "context": 1,
+   "i": 3,
+   "max": 1790,
+   "n_max": 30,
+   "next": 638,
+   "p": 6,
+   "terms": [
+    108,
+    222,
+    332
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "664",
+   "25",
+   "1864",
+   "47"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 136 & 277 & 412\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 136;\\ 277;\\ 412;\\ 541;\\ 664",
+      "\\Delta:\\ 141;\\ 135;\\ 129;\\ 123\\qquad \\Delta^{2} = -6",
+      "T_{5} = 664"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 150 n - 11$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -6 \\;\\Rightarrow\\; a = -3",
+      "3(-3) + b = 141 \\;\\Rightarrow\\; b = 150",
+      "-3 + 150 + c = 136 \\;\\Rightarrow\\; c = -11",
+      "T_n = - 3 n^{2} + 150 n - 11"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{150}{2(-3)} = 25",
+      "T_{25} = -3(25)^{2} + 150(25) - 11",
+      "= 1864\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 412 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{3} = 412:\\quad \\dfrac{n + 3}{2} = 25",
+      "n + 3 = 50",
+      "n = 47"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 136 & 277 & 412\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 664"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 150 n - 11$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 150 n - 11"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 1864\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 412 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 47"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "again": 47,
+   "b": 150,
+   "c": -11,
+   "context": 0,
+   "i": 3,
+   "max": 1864,
+   "n_max": 25,
+   "next": 664,
+   "p": 5,
+   "terms": [
+    136,
+    277,
+    412
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "174",
+   "17",
+   "295",
+   "32"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 39 & 70 & 99\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 39;\\ 70;\\ 99;\\ 126;\\ 151;\\ 174",
+      "\\Delta:\\ 31;\\ 29;\\ 27;\\ 25;\\ 23\\qquad \\Delta^{2} = -2",
+      "T_{6} = 174"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - n^{2} + 34 n + 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -2 \\;\\Rightarrow\\; a = -1",
+      "3(-1) + b = 31 \\;\\Rightarrow\\; b = 34",
+      "-1 + 34 + c = 39 \\;\\Rightarrow\\; c = 6",
+      "T_n = - n^{2} + 34 n + 6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{34}{2(-1)} = 17",
+      "T_{17} = -(17)^{2} + 34(17) + 6",
+      "= 295\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 70 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{2} = 70:\\quad \\dfrac{n + 2}{2} = 17",
+      "n + 2 = 34",
+      "n = 32"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 39 & 70 & 99\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 174"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - n^{2} + 34 n + 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - n^{2} + 34 n + 6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "= 295\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 70 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 32"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "again": 32,
+   "b": 34,
+   "c": 6,
+   "context": 1,
+   "i": 2,
+   "max": 295,
+   "n_max": 17,
+   "next": 174,
+   "p": 6,
+   "terms": [
+    39,
+    70,
+    99
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "77",
+   "11",
+   "102",
+   "20"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 2 & 21 & 38\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 2;\\ 21;\\ 38;\\ 53;\\ 66;\\ 77",
+      "\\Delta:\\ 19;\\ 17;\\ 15;\\ 13;\\ 11\\qquad \\Delta^{2} = -2",
+      "T_{6} = 77"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - n^{2} + 22 n - 19$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -2 \\;\\Rightarrow\\; a = -1",
+      "3(-1) + b = 19 \\;\\Rightarrow\\; b = 22",
+      "-1 + 22 + c = 2 \\;\\Rightarrow\\; c = -19",
+      "T_n = - n^{2} + 22 n - 19"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{22}{2(-1)} = 11",
+      "T_{11} = -(11)^{2} + 22(11) - 19",
+      "= 102\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 21 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{2} = 21:\\quad \\dfrac{n + 2}{2} = 11",
+      "n + 2 = 22",
+      "n = 20"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 2 & 21 & 38\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 77"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - n^{2} + 22 n - 19$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - n^{2} + 22 n - 19"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 102\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 21 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 20"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "again": 20,
+   "b": 22,
+   "c": -19,
+   "context": 0,
+   "i": 2,
+   "max": 102,
+   "n_max": 11,
+   "next": 77,
+   "p": 6,
+   "terms": [
+    2,
+    21,
+    38
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "433",
+   "30",
+   "1785",
+   "57"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 103 & 217 & 327\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 103;\\ 217;\\ 327;\\ 433",
+      "\\Delta:\\ 114;\\ 110;\\ 106\\qquad \\Delta^{2} = -4",
+      "T_{4} = 433"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - 2 n^{2} + 120 n - 15$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -4 \\;\\Rightarrow\\; a = -2",
+      "3(-2) + b = 114 \\;\\Rightarrow\\; b = 120",
+      "-2 + 120 + c = 103 \\;\\Rightarrow\\; c = -15",
+      "T_n = - 2 n^{2} + 120 n - 15"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{120}{2(-2)} = 30",
+      "T_{30} = -2(30)^{2} + 120(30) - 15",
+      "= 1785\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 327 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{3} = 327:\\quad \\dfrac{n + 3}{2} = 30",
+      "n + 3 = 60",
+      "n = 57"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 103 & 217 & 327\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = 433"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - 2 n^{2} + 120 n - 15$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 2 n^{2} + 120 n - 15"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "= 1785\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 327 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 57"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "again": 57,
+   "b": 120,
+   "c": -15,
+   "context": 1,
+   "i": 3,
+   "max": 1785,
+   "n_max": 30,
+   "next": 433,
+   "p": 4,
+   "terms": [
+    103,
+    217,
+    327
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "353",
+   "16",
+   "785",
+   "31"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 110 & 197 & 278\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 110;\\ 197;\\ 278;\\ 353",
+      "\\Delta:\\ 87;\\ 81;\\ 75\\qquad \\Delta^{2} = -6",
+      "T_{4} = 353"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 96 n + 17$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -6 \\;\\Rightarrow\\; a = -3",
+      "3(-3) + b = 87 \\;\\Rightarrow\\; b = 96",
+      "-3 + 96 + c = 110 \\;\\Rightarrow\\; c = 17",
+      "T_n = - 3 n^{2} + 96 n + 17"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{96}{2(-3)} = 16",
+      "T_{16} = -3(16)^{2} + 96(16) + 17",
+      "= 785\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 110 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{1} = 110:\\quad \\dfrac{n + 1}{2} = 16",
+      "n + 1 = 32",
+      "n = 31"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 110 & 197 & 278\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = 353"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 96 n + 17$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 96 n + 17"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 785\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 110 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 31"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "again": 31,
+   "b": 96,
+   "c": 17,
+   "context": 0,
+   "i": 1,
+   "max": 785,
+   "n_max": 16,
+   "next": 353,
+   "p": 4,
+   "terms": [
+    110,
+    197,
+    278
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "396",
+   "28",
+   "1548",
+   "54"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 90 & 196 & 298\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 90;\\ 196;\\ 298;\\ 396",
+      "\\Delta:\\ 106;\\ 102;\\ 98\\qquad \\Delta^{2} = -4",
+      "T_{4} = 396"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - 2 n^{2} + 112 n - 20$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -4 \\;\\Rightarrow\\; a = -2",
+      "3(-2) + b = 106 \\;\\Rightarrow\\; b = 112",
+      "-2 + 112 + c = 90 \\;\\Rightarrow\\; c = -20",
+      "T_n = - 2 n^{2} + 112 n - 20"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{112}{2(-2)} = 28",
+      "T_{28} = -2(28)^{2} + 112(28) - 20",
+      "= 1548\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 196 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{2} = 196:\\quad \\dfrac{n + 2}{2} = 28",
+      "n + 2 = 56",
+      "n = 54"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 90 & 196 & 298\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = 396"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - 2 n^{2} + 112 n - 20$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 2 n^{2} + 112 n - 20"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "= 1548\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 196 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 54"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "again": 54,
+   "b": 112,
+   "c": -20,
+   "context": 1,
+   "i": 2,
+   "max": 1548,
+   "n_max": 28,
+   "next": 396,
+   "p": 4,
+   "terms": [
+    90,
+    196,
+    298
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "218",
+   "10",
+   "293",
+   "17"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 50 & 101 & 146\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 50;\\ 101;\\ 146;\\ 185;\\ 218",
+      "\\Delta:\\ 51;\\ 45;\\ 39;\\ 33\\qquad \\Delta^{2} = -6",
+      "T_{5} = 218"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 60 n - 7$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -6 \\;\\Rightarrow\\; a = -3",
+      "3(-3) + b = 51 \\;\\Rightarrow\\; b = 60",
+      "-3 + 60 + c = 50 \\;\\Rightarrow\\; c = -7",
+      "T_n = - 3 n^{2} + 60 n - 7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{60}{2(-3)} = 10",
+      "T_{10} = -3(10)^{2} + 60(10) - 7",
+      "= 293\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 146 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{3} = 146:\\quad \\dfrac{n + 3}{2} = 10",
+      "n + 3 = 20",
+      "n = 17"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 50 & 101 & 146\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 218"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 60 n - 7$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 60 n - 7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 293\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 146 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 17"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "again": 17,
+   "b": 60,
+   "c": -7,
+   "context": 0,
+   "i": 3,
+   "max": 293,
+   "n_max": 10,
+   "next": 218,
+   "p": 5,
+   "terms": [
+    50,
+    101,
+    146
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "492",
+   "19",
+   "1080",
+   "37"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 108 & 213 & 312\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 108;\\ 213;\\ 312;\\ 405;\\ 492",
+      "\\Delta:\\ 105;\\ 99;\\ 93;\\ 87\\qquad \\Delta^{2} = -6",
+      "T_{5} = 492"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 114 n - 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -6 \\;\\Rightarrow\\; a = -3",
+      "3(-3) + b = 105 \\;\\Rightarrow\\; b = 114",
+      "-3 + 114 + c = 108 \\;\\Rightarrow\\; c = -3",
+      "T_n = - 3 n^{2} + 114 n - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{114}{2(-3)} = 19",
+      "T_{19} = -3(19)^{2} + 114(19) - 3",
+      "= 1080\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 108 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{1} = 108:\\quad \\dfrac{n + 1}{2} = 19",
+      "n + 1 = 38",
+      "n = 37"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 108 & 213 & 312\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 492"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 114 n - 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 114 n - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 1080\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 108 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 37"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "again": 37,
+   "b": 114,
+   "c": -3,
+   "context": 0,
+   "i": 1,
+   "max": 1080,
+   "n_max": 19,
+   "next": 492,
+   "p": 5,
+   "terms": [
+    108,
+    213,
+    312
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "276",
+   "27",
+   "717",
+   "51"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 41 & 92 & 141\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 41;\\ 92;\\ 141;\\ 188;\\ 233;\\ 276",
+      "\\Delta:\\ 51;\\ 49;\\ 47;\\ 45;\\ 43\\qquad \\Delta^{2} = -2",
+      "T_{6} = 276"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - n^{2} + 54 n - 12$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -2 \\;\\Rightarrow\\; a = -1",
+      "3(-1) + b = 51 \\;\\Rightarrow\\; b = 54",
+      "-1 + 54 + c = 41 \\;\\Rightarrow\\; c = -12",
+      "T_n = - n^{2} + 54 n - 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{54}{2(-1)} = 27",
+      "T_{27} = -(27)^{2} + 54(27) - 12",
+      "= 717\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 141 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{3} = 141:\\quad \\dfrac{n + 3}{2} = 27",
+      "n + 3 = 54",
+      "n = 51"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 41 & 92 & 141\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 276"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - n^{2} + 54 n - 12$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - n^{2} + 54 n - 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 717\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 141 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 51"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "again": 51,
+   "b": 54,
+   "c": -12,
+   "context": 0,
+   "i": 3,
+   "max": 717,
+   "n_max": 27,
+   "next": 276,
+   "p": 6,
+   "terms": [
+    41,
+    92,
+    141
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "110",
+   "6",
+   "110",
+   "9"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 35 & 62 & 83\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 35;\\ 62;\\ 83;\\ 98;\\ 107;\\ 110",
+      "\\Delta:\\ 27;\\ 21;\\ 15;\\ 9;\\ 3\\qquad \\Delta^{2} = -6",
+      "T_{6} = 110"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - 3 n^{2} + 36 n + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -6 \\;\\Rightarrow\\; a = -3",
+      "3(-3) + b = 27 \\;\\Rightarrow\\; b = 36",
+      "-3 + 36 + c = 35 \\;\\Rightarrow\\; c = 2",
+      "T_n = - 3 n^{2} + 36 n + 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{36}{2(-3)} = 6",
+      "T_{6} = -3(6)^{2} + 36(6) + 2",
+      "= 110\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 83 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{3} = 83:\\quad \\dfrac{n + 3}{2} = 6",
+      "n + 3 = 12",
+      "n = 9"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 35 & 62 & 83\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 110"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - 3 n^{2} + 36 n + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 36 n + 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "= 110\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 83 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 9"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "again": 9,
+   "b": 36,
+   "c": 2,
+   "context": 1,
+   "i": 3,
+   "max": 110,
+   "n_max": 6,
+   "next": 110,
+   "p": 6,
+   "terms": [
+    35,
+    62,
+    83
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "174",
+   "22",
+   "498",
+   "42"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 57 & 98 & 137\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 57;\\ 98;\\ 137;\\ 174",
+      "\\Delta:\\ 41;\\ 39;\\ 37\\qquad \\Delta^{2} = -2",
+      "T_{4} = 174"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - n^{2} + 44 n + 14$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -2 \\;\\Rightarrow\\; a = -1",
+      "3(-1) + b = 41 \\;\\Rightarrow\\; b = 44",
+      "-1 + 44 + c = 57 \\;\\Rightarrow\\; c = 14",
+      "T_n = - n^{2} + 44 n + 14"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{44}{2(-1)} = 22",
+      "T_{22} = -(22)^{2} + 44(22) + 14",
+      "= 498\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 98 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{2} = 98:\\quad \\dfrac{n + 2}{2} = 22",
+      "n + 2 = 44",
+      "n = 42"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 57 & 98 & 137\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = 174"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - n^{2} + 44 n + 14$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - n^{2} + 44 n + 14"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "= 498\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 98 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 42"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "again": 42,
+   "b": 44,
+   "c": 14,
+   "context": 1,
+   "i": 2,
+   "max": 498,
+   "n_max": 22,
+   "next": 174,
+   "p": 4,
+   "terms": [
+    57,
+    98,
+    137
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "106",
+   "13",
+   "155",
+   "24"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 11 & 34 & 55\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 11;\\ 34;\\ 55;\\ 74;\\ 91;\\ 106",
+      "\\Delta:\\ 23;\\ 21;\\ 19;\\ 17;\\ 15\\qquad \\Delta^{2} = -2",
+      "T_{6} = 106"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - n^{2} + 26 n - 14$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -2 \\;\\Rightarrow\\; a = -1",
+      "3(-1) + b = 23 \\;\\Rightarrow\\; b = 26",
+      "-1 + 26 + c = 11 \\;\\Rightarrow\\; c = -14",
+      "T_n = - n^{2} + 26 n - 14"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{26}{2(-1)} = 13",
+      "T_{13} = -(13)^{2} + 26(13) - 14",
+      "= 155\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 34 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{2} = 34:\\quad \\dfrac{n + 2}{2} = 13",
+      "n + 2 = 26",
+      "n = 24"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Day} & 1 & 2 & 3 \\\\ \\hline \\text{Visitors} & 11 & 34 & 55\\end{array}",
+   "graph_svg": null,
+   "instruction": "The number of visitors to a pop-up market on each day it is open forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the number of visitors on day 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 106"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the number of visitors on day $n$ is $T_n = - n^{2} + 26 n - 14$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - n^{2} + 26 n - 14"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the largest number of visitors on one day.",
+     "marks": 3,
+     "memo_steps": [
+      "= 155\\text{ visitors}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "On which day are there 34 visitors for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 24"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "again": 24,
+   "b": 26,
+   "c": -14,
+   "context": 1,
+   "i": 2,
+   "max": 155,
+   "n_max": 13,
+   "next": 106,
+   "p": 6,
+   "terms": [
+    11,
+    34,
+    55
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "326",
+   "12",
+   "434",
+   "21"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 71 & 134 & 191\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 71;\\ 134;\\ 191;\\ 242;\\ 287;\\ 326",
+      "\\Delta:\\ 63;\\ 57;\\ 51;\\ 45;\\ 39\\qquad \\Delta^{2} = -6",
+      "T_{6} = 326"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 72 n + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -6 \\;\\Rightarrow\\; a = -3",
+      "3(-3) + b = 63 \\;\\Rightarrow\\; b = 72",
+      "-3 + 72 + c = 71 \\;\\Rightarrow\\; c = 2",
+      "T_n = - 3 n^{2} + 72 n + 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{72}{2(-3)} = 12",
+      "T_{12} = -3(12)^{2} + 72(12) + 2",
+      "= 434\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 191 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{3} = 191:\\quad \\dfrac{n + 3}{2} = 12",
+      "n + 3 = 24",
+      "n = 21"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 71 & 134 & 191\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 326"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 72 n + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 72 n + 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 434\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 191 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 21"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "again": 21,
+   "b": 72,
+   "c": 2,
+   "context": 0,
+   "i": 3,
+   "max": 434,
+   "n_max": 12,
+   "next": 326,
+   "p": 6,
+   "terms": [
+    71,
+    134,
+    191
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "810",
+   "30",
+   "2685",
+   "58"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 162 & 333 & 498\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 162;\\ 333;\\ 498;\\ 657;\\ 810",
+      "\\Delta:\\ 171;\\ 165;\\ 159;\\ 153\\qquad \\Delta^{2} = -6",
+      "T_{5} = 810"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 180 n - 15$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -6 \\;\\Rightarrow\\; a = -3",
+      "3(-3) + b = 171 \\;\\Rightarrow\\; b = 180",
+      "-3 + 180 + c = 162 \\;\\Rightarrow\\; c = -15",
+      "T_n = - 3 n^{2} + 180 n - 15"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{180}{2(-3)} = 30",
+      "T_{30} = -3(30)^{2} + 180(30) - 15",
+      "= 2685\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 333 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{2} = 333:\\quad \\dfrac{n + 2}{2} = 30",
+      "n + 2 = 60",
+      "n = 58"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 162 & 333 & 498\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 810"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 3 n^{2} + 180 n - 15$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 180 n - 15"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 2685\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 333 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 58"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "again": 58,
+   "b": 180,
+   "c": -15,
+   "context": 0,
+   "i": 2,
+   "max": 2685,
+   "n_max": 30,
+   "next": 810,
+   "p": 5,
+   "terms": [
+    162,
+    333,
+    498
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "125",
+   "8",
+   "133",
+   "15"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 35 & 61 & 83\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 35;\\ 61;\\ 83;\\ 101;\\ 115;\\ 125",
+      "\\Delta:\\ 26;\\ 22;\\ 18;\\ 14;\\ 10\\qquad \\Delta^{2} = -4",
+      "T_{6} = 125"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 32 n + 5$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -4 \\;\\Rightarrow\\; a = -2",
+      "3(-2) + b = 26 \\;\\Rightarrow\\; b = 32",
+      "-2 + 32 + c = 35 \\;\\Rightarrow\\; c = 5",
+      "T_n = - 2 n^{2} + 32 n + 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{32}{2(-2)} = 8",
+      "T_{8} = -2(8)^{2} + 32(8) + 5",
+      "= 133\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 35 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{1} = 35:\\quad \\dfrac{n + 1}{2} = 8",
+      "n + 1 = 16",
+      "n = 15"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 35 & 61 & 83\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 6.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 125"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 32 n + 5$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 2 n^{2} + 32 n + 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 133\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 35 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 15"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "again": 15,
+   "b": 32,
+   "c": 5,
+   "context": 0,
+   "i": 1,
+   "max": 133,
+   "n_max": 8,
+   "next": 125,
+   "p": 6,
+   "terms": [
+    35,
+    61,
+    83
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "108",
+   "15",
+   "229",
+   "29"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 33 & 60 & 85\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 33;\\ 60;\\ 85;\\ 108",
+      "\\Delta:\\ 27;\\ 25;\\ 23\\qquad \\Delta^{2} = -2",
+      "T_{4} = 108"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - n^{2} + 30 n + 4$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -2 \\;\\Rightarrow\\; a = -1",
+      "3(-1) + b = 27 \\;\\Rightarrow\\; b = 30",
+      "-1 + 30 + c = 33 \\;\\Rightarrow\\; c = 4",
+      "T_n = - n^{2} + 30 n + 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{30}{2(-1)} = 15",
+      "T_{15} = -(15)^{2} + 30(15) + 4",
+      "= 229\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 33 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{1} = 33:\\quad \\dfrac{n + 1}{2} = 15",
+      "n + 1 = 30",
+      "n = 29"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 33 & 60 & 85\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 4.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = 108"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - n^{2} + 30 n + 4$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - n^{2} + 30 n + 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 229\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 33 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 29"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "again": 29,
+   "b": 30,
+   "c": 4,
+   "context": 0,
+   "i": 1,
+   "max": 229,
+   "n_max": 15,
+   "next": 108,
+   "p": 4,
+   "terms": [
+    33,
+    60,
+    85
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "413",
+   "23",
+   "1061",
+   "45"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 93 & 179 & 261\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T:\\ 93;\\ 179;\\ 261;\\ 339;\\ 413",
+      "\\Delta:\\ 86;\\ 82;\\ 78;\\ 74\\qquad \\Delta^{2} = -4",
+      "T_{5} = 413"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 92 n + 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -4 \\;\\Rightarrow\\; a = -2",
+      "3(-2) + b = 86 \\;\\Rightarrow\\; b = 92",
+      "-2 + 92 + c = 93 \\;\\Rightarrow\\; c = 3",
+      "T_n = - 2 n^{2} + 92 n + 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "n = -\\dfrac{b}{2a} = -\\dfrac{92}{2(-2)} = 23",
+      "T_{23} = -2(23)^{2} + 92(23) + 3",
+      "= 1061\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 93 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "T_{1} = 93:\\quad \\dfrac{n + 1}{2} = 23",
+      "n + 1 = 46",
+      "n = 45"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c|c|c}\\text{Second} & 1 & 2 & 3 \\\\ \\hline \\text{Depth (m)} & 93 & 179 & 261\\end{array}",
+   "graph_svg": null,
+   "instruction": "A torpedo dives and then rises again. Its depth below sea level, in metres, at the end of each second forms a quadratic pattern.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the depth of the torpedo at the end of second 5.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 413"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that the depth of the torpedo at the end of second $n$ is $T_n = - 2 n^{2} + 92 n + 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 2 n^{2} + 92 n + 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the greatest depth the torpedo reaches.",
+     "marks": 3,
+     "memo_steps": [
+      "= 1061\\text{ m}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "After how many seconds is the torpedo 93 m below sea level for the second time?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 45"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "again": 45,
+   "b": 92,
+   "c": 3,
+   "context": 0,
+   "i": 1,
+   "max": 1061,
+   "n_max": 23,
+   "next": 413,
+   "p": 5,
+   "terms": [
+    93,
+    179,
+    261
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "max"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "again"
+   }
+  ]
+ }
+}
