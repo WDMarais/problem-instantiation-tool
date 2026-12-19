@@ -27,7 +27,7 @@ from worksheets.slot_number import BadSlotNumber, SlotNumber
 ROOT = Path(__file__).resolve().parents[2]
 PROBLEMS = ROOT / "content" / "problems"
 TEMPLATES = ROOT / "worksheets" / "templates"
-PREDICATES = ROOT / "content" / "scope_predicates.py"
+PREDICATES = ROOT / "content" / "scope"
 TESTS = ROOT / "tests"
 
 
@@ -169,7 +169,16 @@ def template_{a.id}(
 
 
 def _predicate(a) -> str:
-    return f'''
+    return f'''"""In-scope predicate (F1) for ``content.problems.{a.id}``.
+
+The registry is ``content/scope/__init__.py``."""
+
+from __future__ import annotations
+
+from content.problems.{a.id} import {a.id}
+from content.scope import in_scope_of
+from problem_instantiation_tool.schemas import ProblemInstance
+
 
 @in_scope_of({a.id})
 def {a.id}_in_scope(instance: ProblemInstance) -> list[str]:
@@ -191,7 +200,7 @@ ways.
 """
 
 from content.problems.{a.id} import {a.id}
-from content.scope_predicates import {a.id}_in_scope
+from content.scope.{a.id} import {a.id}_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 
@@ -267,7 +276,8 @@ def scaffold(a) -> list[Path]:
         raise ScaffoldError(f"no topic module {topic.relative_to(ROOT)}")
     module = PROBLEMS / f"{a.id}.py"
     test = TESTS / f"test_{a.id}.py"
-    for path in (module, test):
+    predicate = PREDICATES / f"{a.id}.py"
+    for path in (module, test, predicate):
         if path.exists():
             raise ScaffoldError(f"{path.relative_to(ROOT)} exists")
     taken = subprocess.run(
@@ -294,13 +304,12 @@ def scaffold(a) -> list[Path]:
             if parts
         ],
     )
-    psrc = _with_imports(PREDICATES.read_text(), imports)
 
     module.write_text(_problem_module(a, parts))
     test.write_text(_test(a, parts))
     topic.write_text(tsrc.rstrip("\n") + "\n" + _template(a, parts))
-    PREDICATES.write_text(psrc.rstrip("\n") + "\n" + _predicate(a))
-    written = [module, topic, PREDICATES, test]
+    predicate.write_text(_predicate(a))
+    written = [module, topic, predicate, test]
     files = [str(p.relative_to(ROOT)) for p in written]
     # fix (imports) and format first, so the check only reports what is left
     ruff = ["uv", "run", "ruff"]

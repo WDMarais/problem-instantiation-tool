@@ -25,7 +25,7 @@ lattice point (``a`` a perfect square) and must not collapse onto the y-axis
 (``q + √a ≠ 0``, else A = C), and the 4.4 region must be one clean non-empty
 half-open interval (``a > 0``, ``q ≠ 0``, ``q | a`` for an integer x-intercept).
 The predicate re-derives all of this from the presented ``a, p, q`` — see
-``content/scope_predicates.py``.
+``content/scope/hyperbola_properties.py``.
 
 **Either sign of q.** With ``a > 0`` the region ``f ≤ 0`` is the bounded ``[C, -p)``
 only when ``q > 0``; for ``q < 0`` it is two rays. So 4.4 asks the mirror image

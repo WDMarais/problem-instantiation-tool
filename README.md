@@ -138,7 +138,7 @@ is the brief for auditing the library at scale with it.
 |---|---|
 | `problem_instantiation_tool/` | The engine. `engine.py` (`instantiate` / `rate`), `schemas.py` (`Problem`, `ProblemInstance`, attempts, `CorpusAnchor`), `verifier.py` (verifier kinds: exact/numeric/symbolic/set equality, MCQ, `value_and_reason`, carry-forward), `model.py` (`ProblemModel`, `Move`, `Ask`), `evidence.py` (what an attempt says about each skill), `scope.py` (the F1 harness), `registry.py`, `normalizers/`, `exceptions.py`. |
 | `content/problems/` | One module per problem family: generator, verifier spec, method. |
-| `content/scope_predicates.py` | One F1 predicate per problem, registered with `@in_scope_of(problem)`. |
+| `content/scope/` | One F1 predicate per problem, in a module per family (`content/scope/<family>.py`), registered with `@in_scope_of(problem)`; `content/scope_predicates.py` imports them all. |
 | `content/generators/`, `sheet.py`, `renderers/` | Acquisition sheets (short drills on one move) and their A4 renderer. |
 | `worksheets/templates/` | Per-topic templates turning an instance into a `ProblemCard`: instruction, memo steps, figure, sub-parts for a compound. Each registers itself with `@registers(problem)`. |
 | `worksheets/generate.py` | Collects the registered templates into `PROBLEMS` (about 270) and assembles worksheets. |
@@ -169,7 +169,7 @@ uv run python tools/dev/scaffold.py my_problem --topic trigonometry \
 
 This writes `content/problems/my_problem.py`, a template stub in
 `worksheets/templates/trigonometry.py`, a predicate stub in
-`content/scope_predicates.py` and `tests/test_my_problem.py`. All are registered and
+`content/scope/my_problem.py` and `tests/test_my_problem.py`. All are registered and
 all raise `NotImplementedError` until written. With `--parts` it is a compound: one
 sub-part and one tagged verifier step per part. It prints the `PaperSlot` to paste
 into `worksheets/paper.py`. Then:

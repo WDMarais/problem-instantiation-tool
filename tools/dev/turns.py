@@ -21,6 +21,7 @@ from pathlib import Path
 REG = (
     "worksheets/generate.py",
     "content/scope_predicates.py",
+    "content/scope/",
     "worksheets/paper.py",
     "test_compound_characterization",
     "test_audit_hand_marks",

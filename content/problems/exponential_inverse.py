@@ -27,7 +27,7 @@ A and B, ``q = by - 1`` and ``p^ax = ay - q`` must give an integer base ``p ≥ 
 or a unit fraction ``p = 1/n`` — ``ay - q`` a genuine ``|ax|``-th power — so the
 range is the clean ``y > q``; ``ay ≠ 0`` so g is not horizontal (g⁻¹ exists); and
 ``ax ≠ by`` so g's two points (A and the swapped B) have distinct x (slope
-defined). See ``content/scope_predicates.py``.
+defined). See ``content/scope/exponential_inverse.py``.
 """
 
 from __future__ import annotations

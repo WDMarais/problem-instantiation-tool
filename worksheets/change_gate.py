@@ -13,16 +13,15 @@ How a file is placed, from the code rather than a hand list:
 
 - **A paper's families.** Each slot names a problem; its roots are the template's
   module (``@registers``), the ``content/problems`` module that defines the
-  problem and its ``sequence_fn``'s module. A family reaches the static import
-  closure of its roots (every ``import`` in the file, function bodies included).
+  problem, its ``sequence_fn``'s module and its predicate's ``content/scope``
+  module. A family reaches the static import closure of its roots (every
+  ``import`` in the file, function bodies included).
 - **Shared code** (infra): the closure of the modules every page runs through
   (the route, ``build_paper``, the sweep and the pin hash), not entering family
   modules. A change here is everything.
-- **Refined shared files**: in ``worksheets/paper.py`` a change only inside one
-  paper's ``PaperSpec(...)`` or its ``PAPERS`` entry reaches that paper; in
-  ``content/scope_predicates.py`` a change only inside one ``@in_scope_of``
-  predicate reaches the papers that use its problems. Any other line of either
-  file is everything.
+- **A refined shared file**: in ``worksheets/paper.py`` a change only inside one
+  paper's ``PaperSpec(...)`` or its ``PAPERS`` entry reaches that paper. Any
+  other line of it is everything.
 - Not run by a page: ``tests/``, ``docs/``, ``tools/``, ``deploy/`` and top-level
   ``*.md`` files, unless the import graph says a page imports it. Nor is a
   ``demo/`` page or asset that still exists: a paper page only hashes an asset
@@ -59,7 +58,6 @@ ENTRY = (
 # a file under these, or a top-level *.md, runs in no page unless imported by one
 NOT_RUN = ("tests/", "docs/", "tools/", "deploy/")
 PAPER_PY = "worksheets/paper.py"
-PREDICATES_PY = "content/scope_predicates.py"
 
 
 class GateError(RuntimeError):
@@ -164,7 +162,6 @@ class Map:
     roots: dict[str, set[str]]  # problem id → its family's root modules
     reach: dict[str, set[str]]  # problem id → modules its family reaches
     infra: set[str]  # modules every page runs through
-    problem_vars: dict[str, str]  # scope_predicates.py's name for a problem → id
     spec_vars: dict[str, str]  # paper.py variable (_NOV2025_P1) → paper id
     modules: dict[str, Path]
     # template module → its top-level names; problem id → the names in its
@@ -424,6 +421,10 @@ def build_map() -> Map:
         r = {_defined_in(entry.template)}
         if entry.sequence_fn is not None:
             r.add(_defined_in(entry.sequence_fn))
+        # the predicate's family module, found by name (content.scope_predicates
+        # imports them by pkgutil, which the import graph can't see)
+        if pid in scope_predicates.PREDICATES:
+            r.add(scope_predicates.PREDICATES[pid].__module__)
         for name, mod in list(sys.modules.items()):
             if name.startswith("content.problems.") and any(
                 v is entry.problem for v in vars(mod).values()
@@ -456,20 +457,13 @@ def build_map() -> Map:
         for r in roots[pid] - set(indexes):
             start[r] = None
         reach[pid], uses[pid] = _reach(start, graph, infra, indexes)
-    problem_vars = {
-        name: val.id
-        for name, val in vars(scope_predicates).items()
-        if getattr(val, "id", None) in PROBLEMS and val is PROBLEMS[val.id].problem
-    }
     spec_vars = {
         var: pid
         for var, val in vars(paper).items()
         for pid, spec in paper.PAPERS.items()
         if val is spec and var != "PAPERS"
     }
-    return Map(
-        papers, roots, reach, infra, problem_vars, spec_vars, modules, indexes, uses
-    )
+    return Map(papers, roots, reach, infra, spec_vars, modules, indexes, uses)
 
 
 # ── the diff ──────────────────────────────────────────────────────────────────
@@ -666,37 +660,6 @@ def _paper_py(c: Change, m: Map) -> set[str] | None:
     return found
 
 
-def _predicates_py(text: str, lines: set[int], m: Map) -> set[str] | None:
-    """The papers using the problems whose predicates these lines are in (or a
-    family these lines import), or None if any line is outside both."""
-    spans = _top_level_spans(text)
-    found: set[str] = set()  # problem ids
-    papers: set[str] = set()
-    for line in lines:
-        node = _owner(spans, line)
-        if node is None:
-            continue
-        fam = _family_import(node, m)
-        if fam is not None:
-            papers |= fam
-            continue
-        scopes = [
-            d
-            for d in getattr(node, "decorator_list", [])
-            if isinstance(d, ast.Call) and getattr(d.func, "id", None) == "in_scope_of"
-        ]
-        if not isinstance(node, ast.FunctionDef) or not scopes:
-            return None
-        # the problems named in its decorators, on this side: a predicate moved
-        # from one problem to another reaches both
-        for d in scopes:
-            for arg in d.args:
-                if not isinstance(arg, ast.Name) or arg.id not in m.problem_vars:
-                    return None  # a problem the gate can't name
-                found.add(m.problem_vars[arg.id])
-    return papers | m.papers_using(found)
-
-
 # ── placing a change ──────────────────────────────────────────────────────────
 
 
@@ -730,18 +693,6 @@ def place(c: Change, m: Map, sel: Selection) -> None:
             sel.all(c.path, "a change outside the specs and paper-keyed tables")
         else:
             sel.add(c.path, papers, f"specs of {sorted(papers) or 'no served paper'}")
-        return
-    if c.path == PREDICATES_PY:
-        papers = set()
-        for text, lines in ((c.old_text, c.old), (c.new_text, c.new)):
-            if not lines:
-                continue
-            got = _predicates_py(text, lines, m) if text is not None else None
-            if got is None:
-                sel.all(c.path, "a line outside any one predicate")
-                return
-            papers |= got
-        sel.add(c.path, papers, f"predicates of {sorted(papers) or 'no served paper'}")
         return
     if mod in m.indexes and c.old_text is not None and c.new_text is not None:
         papers = _template_module(c, mod, m)
