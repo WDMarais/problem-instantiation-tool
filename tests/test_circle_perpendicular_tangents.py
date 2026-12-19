@@ -17,7 +17,9 @@ import pytest
 from content.problems.circle_perpendicular_tangents import (
     circle_perpendicular_tangents,
 )
-from content.scope_predicates import circle_perpendicular_tangents_in_scope
+from content.scope.circle_perpendicular_tangents import (
+    circle_perpendicular_tangents_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

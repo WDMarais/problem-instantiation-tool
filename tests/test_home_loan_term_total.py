@@ -13,7 +13,7 @@ the F1 predicate is exercised both ways.
 import types
 
 from content.problems.home_loan_term_total import home_loan_term_total
-from content.scope_predicates import home_loan_term_total_in_scope
+from content.scope.home_loan_term_total import home_loan_term_total_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

@@ -21,7 +21,7 @@ from sympy.parsing.sympy_parser import (
 
 from content.problems import cubic_positive_gradient as module
 from content.problems.cubic_positive_gradient import cubic_positive_gradient
-from content.scope_predicates import cubic_positive_gradient_in_scope
+from content.scope.cubic_positive_gradient import cubic_positive_gradient_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

@@ -24,7 +24,7 @@ from content.problems.log_inverse_shifted_range import (
     solve,
     source_params,
 )
-from content.scope_predicates import log_inverse_shifted_range_in_scope
+from content.scope.log_inverse_shifted_range import log_inverse_shifted_range_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

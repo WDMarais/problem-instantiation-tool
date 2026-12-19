@@ -19,7 +19,7 @@ import sympy
 
 from content.problems import conditional_tree as module
 from content.problems.conditional_tree import CONTEXTS, conditional_tree
-from content.scope_predicates import conditional_tree_in_scope
+from content.scope.conditional_tree import conditional_tree_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

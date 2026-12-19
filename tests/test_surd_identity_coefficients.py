@@ -18,7 +18,7 @@ from content.problems.surd_identity_coefficients import (
     combine,
     surd_identity_coefficients,
 )
-from content.scope_predicates import surd_identity_coefficients_in_scope
+from content.scope.surd_identity_coefficients import surd_identity_coefficients_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

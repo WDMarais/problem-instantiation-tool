@@ -12,7 +12,7 @@ import re
 import pytest
 
 from content.problems.linear_function_range import linear_function_range
-from content.scope_predicates import linear_function_range_in_scope
+from content.scope.linear_function_range import linear_function_range_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

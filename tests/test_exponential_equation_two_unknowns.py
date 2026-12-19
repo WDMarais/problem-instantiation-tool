@@ -19,7 +19,9 @@ from content.problems import exponential_equation_two_unknowns as module
 from content.problems.exponential_equation_two_unknowns import (
     exponential_equation_two_unknowns,
 )
-from content.scope_predicates import exponential_equation_two_unknowns_in_scope
+from content.scope.exponential_equation_two_unknowns import (
+    exponential_equation_two_unknowns_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

@@ -21,7 +21,7 @@ import sympy
 
 from content.problems import double_angle_tan_graph as module
 from content.problems.double_angle_tan_graph import double_angle_tan_graph
-from content.scope_predicates import double_angle_tan_graph_in_scope
+from content.scope.double_angle_tan_graph import double_angle_tan_graph_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

@@ -18,7 +18,7 @@ import pytest
 
 from content.problems import ogive_reading as module
 from content.problems.ogive_reading import ogive_reading
-from content.scope_predicates import ogive_reading_in_scope
+from content.scope.ogive_reading import ogive_reading_in_scope
 from content.steps import stats
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same

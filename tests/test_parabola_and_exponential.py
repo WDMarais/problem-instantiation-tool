@@ -20,7 +20,7 @@ from content.problems.parabola_and_exponential import (
     analyse,
     parabola_and_exponential,
 )
-from content.scope_predicates import parabola_and_exponential_in_scope
+from content.scope.parabola_and_exponential import parabola_and_exponential_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

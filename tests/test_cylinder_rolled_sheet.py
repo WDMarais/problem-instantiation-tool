@@ -21,7 +21,7 @@ from content.problems.cylinder_rolled_sheet import (
     cylinder_rolled_sheet,
     source_params,
 )
-from content.scope_predicates import cylinder_rolled_sheet_in_scope
+from content.scope.cylinder_rolled_sheet import cylinder_rolled_sheet_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

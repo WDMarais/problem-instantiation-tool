@@ -23,7 +23,7 @@ from content.problems.fraction_tree_complete import (
     fraction_tree_complete,
     model,
 )
-from content.scope_predicates import fraction_tree_complete_in_scope
+from content.scope.fraction_tree_complete import fraction_tree_complete_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

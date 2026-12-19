@@ -15,7 +15,7 @@ import sympy
 
 from content.problems import exponential_point_image as module
 from content.problems.exponential_point_image import exponential_point_image
-from content.scope_predicates import exponential_point_image_in_scope
+from content.scope.exponential_point_image import exponential_point_image_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

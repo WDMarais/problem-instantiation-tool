@@ -20,7 +20,7 @@ from content.problems.arith_sigma_lower_limit import (
     _gen,
     arith_sigma_lower_limit,
 )
-from content.scope_predicates import arith_sigma_lower_limit_in_scope
+from content.scope.arith_sigma_lower_limit import arith_sigma_lower_limit_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

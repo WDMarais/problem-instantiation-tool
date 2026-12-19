@@ -23,7 +23,7 @@ from content.problems.regression_outlier import (
     loo_residuals,
     regression_outlier,
 )
-from content.scope_predicates import regression_outlier_in_scope
+from content.scope.regression_outlier import regression_outlier_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

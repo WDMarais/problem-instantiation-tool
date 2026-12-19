@@ -21,7 +21,7 @@ import sympy
 
 from content.problems import reduce_sqrt_real as module
 from content.problems.reduce_sqrt_real import reduce_sqrt_real
-from content.scope_predicates import reduce_sqrt_real_in_scope
+from content.scope.reduce_sqrt_real import reduce_sqrt_real_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

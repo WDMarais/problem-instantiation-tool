@@ -14,7 +14,9 @@ import sympy
 from content.problems.integers_in_double_inequality import (
     integers_in_double_inequality,
 )
-from content.scope_predicates import integers_in_double_inequality_in_scope
+from content.scope.integers_in_double_inequality import (
+    integers_in_double_inequality_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

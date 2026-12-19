@@ -14,7 +14,9 @@ import types
 import sympy
 
 from content.problems.arith_series_term_sum_sigma import arith_series_term_sum_sigma
-from content.scope_predicates import arith_series_term_sum_sigma_in_scope
+from content.scope.arith_series_term_sum_sigma import (
+    arith_series_term_sum_sigma_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

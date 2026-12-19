@@ -18,7 +18,9 @@ from content.problems.nonlinear_simultaneous_words import (
     _gen,
     nonlinear_simultaneous_words,
 )
-from content.scope_predicates import nonlinear_simultaneous_words_in_scope
+from content.scope.nonlinear_simultaneous_words import (
+    nonlinear_simultaneous_words_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

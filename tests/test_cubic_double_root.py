@@ -18,7 +18,7 @@ from content.problems.cubic_double_root import (
     cubic_double_root,
     side_words,
 )
-from content.scope_predicates import cubic_double_root_in_scope
+from content.scope.cubic_double_root import cubic_double_root_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

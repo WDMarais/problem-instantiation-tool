@@ -13,7 +13,7 @@ import pytest
 import sympy
 
 from content.problems.monomial_quotient_indices import monomial_quotient_indices
-from content.scope_predicates import monomial_quotient_indices_in_scope
+from content.scope.monomial_quotient_indices import monomial_quotient_indices_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

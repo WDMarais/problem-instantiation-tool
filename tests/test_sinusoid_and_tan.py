@@ -15,7 +15,7 @@ import types
 import sympy
 
 from content.problems.sinusoid_and_tan import sinusoid_and_tan
-from content.scope_predicates import sinusoid_and_tan_in_scope
+from content.scope.sinusoid_and_tan import sinusoid_and_tan_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

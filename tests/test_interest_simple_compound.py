@@ -21,7 +21,7 @@ from content.problems.interest_simple_compound import (
     answers,
     interest_simple_compound,
 )
-from content.scope_predicates import interest_simple_compound_in_scope
+from content.scope.interest_simple_compound import interest_simple_compound_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

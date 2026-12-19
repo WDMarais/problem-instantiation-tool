@@ -19,7 +19,7 @@ import pytest
 import sympy
 
 from content.problems.exp_trig_quadratic import exp_trig_quadratic
-from content.scope_predicates import exp_trig_quadratic_in_scope
+from content.scope.exp_trig_quadratic import exp_trig_quadratic_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

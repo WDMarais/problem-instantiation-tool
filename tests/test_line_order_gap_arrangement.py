@@ -18,7 +18,7 @@ import sympy
 
 from content.problems import line_order_gap_arrangement as module
 from content.problems.line_order_gap_arrangement import line_order_gap_arrangement
-from content.scope_predicates import line_order_gap_arrangement_in_scope
+from content.scope.line_order_gap_arrangement import line_order_gap_arrangement_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay
 from problem_instantiation_tool.registry import InMemoryRegistry

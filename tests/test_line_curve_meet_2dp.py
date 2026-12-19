@@ -18,7 +18,7 @@ from sympy.parsing.sympy_parser import (
 )
 
 from content.problems.line_curve_meet_2dp import answers, line_curve_meet_2dp
-from content.scope_predicates import line_curve_meet_2dp_in_scope
+from content.scope.line_curve_meet_2dp import line_curve_meet_2dp_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

@@ -17,7 +17,7 @@ import types
 import sympy
 
 from content.problems.circle_diameter_tangent import circle_diameter_tangent
-from content.scope_predicates import circle_diameter_tangent_in_scope
+from content.scope.circle_diameter_tangent import circle_diameter_tangent_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

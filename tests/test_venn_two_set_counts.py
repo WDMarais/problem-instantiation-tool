@@ -13,7 +13,7 @@ from math import dist
 import pytest
 
 from content.problems.venn_two_set_counts import venn_two_set_counts
-from content.scope_predicates import venn_two_set_counts_in_scope
+from content.scope.venn_two_set_counts import venn_two_set_counts_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

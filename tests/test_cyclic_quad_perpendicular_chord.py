@@ -22,7 +22,9 @@ from content.problems.cyclic_quad_perpendicular_chord import (
     REASONS,
     cyclic_quad_perpendicular_chord,
 )
-from content.scope_predicates import cyclic_quad_perpendicular_chord_in_scope
+from content.scope.cyclic_quad_perpendicular_chord import (
+    cyclic_quad_perpendicular_chord_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

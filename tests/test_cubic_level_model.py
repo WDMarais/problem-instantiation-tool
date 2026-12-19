@@ -15,7 +15,7 @@ import types
 import sympy
 
 from content.problems.cubic_level_model import cubic_level_model, v_of
-from content.scope_predicates import cubic_level_model_in_scope
+from content.scope.cubic_level_model import cubic_level_model_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

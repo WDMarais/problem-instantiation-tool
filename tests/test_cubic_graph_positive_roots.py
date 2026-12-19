@@ -16,7 +16,7 @@ import sympy
 
 from content.problems import cubic_graph_positive_roots as module
 from content.problems.cubic_graph_positive_roots import cubic_graph_positive_roots
-from content.scope_predicates import cubic_graph_positive_roots_in_scope
+from content.scope.cubic_graph_positive_roots import cubic_graph_positive_roots_in_scope
 from content.steps.cubic import NoPositiveRootsError, k_positive_roots
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same

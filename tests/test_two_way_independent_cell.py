@@ -22,7 +22,7 @@ from content.problems.two_way_independent_cell import (
     source_params,
     two_way_independent_cell,
 )
-from content.scope_predicates import two_way_independent_cell_in_scope
+from content.scope.two_way_independent_cell import two_way_independent_cell_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

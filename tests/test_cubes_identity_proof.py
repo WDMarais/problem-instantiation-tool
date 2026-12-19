@@ -21,7 +21,7 @@ from content.problems.cubes_identity_proof import (
     LETTERS,
     cubes_identity_proof,
 )
-from content.scope_predicates import cubes_identity_proof_in_scope
+from content.scope.cubes_identity_proof import cubes_identity_proof_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from worksheets.templates.trigonometry import template_cubes_identity_proof

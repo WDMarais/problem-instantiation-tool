@@ -18,7 +18,9 @@ from content.problems.segment_length_perpendicular import (
     model,
     segment_length_perpendicular,
 )
-from content.scope_predicates import segment_length_perpendicular_in_scope
+from content.scope.segment_length_perpendicular import (
+    segment_length_perpendicular_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import same
 from problem_instantiation_tool.registry import InMemoryRegistry

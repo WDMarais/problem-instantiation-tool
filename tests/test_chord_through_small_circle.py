@@ -20,7 +20,7 @@ from content.problems.chord_through_small_circle import (
     _PAIRS,
     chord_through_small_circle,
 )
-from content.scope_predicates import chord_through_small_circle_in_scope
+from content.scope.chord_through_small_circle import chord_through_small_circle_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

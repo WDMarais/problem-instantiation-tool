@@ -12,7 +12,7 @@ import re
 import pytest
 
 from content.problems.power_rule_unknowns import power_rule_unknowns
-from content.scope_predicates import power_rule_unknowns_in_scope
+from content.scope.power_rule_unknowns import power_rule_unknowns_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

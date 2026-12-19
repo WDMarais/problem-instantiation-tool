@@ -20,7 +20,7 @@ import pytest
 
 from content.problems import regression_spread as module
 from content.problems.regression_spread import regression_spread
-from content.scope_predicates import regression_spread_in_scope
+from content.scope.regression_spread import regression_spread_in_scope
 from content.steps import stats
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same

@@ -16,7 +16,7 @@ import types
 import pytest
 
 from content.problems.cyclic_quad_half_angle import cyclic_quad_half_angle
-from content.scope_predicates import cyclic_quad_half_angle_in_scope
+from content.scope.cyclic_quad_half_angle import cyclic_quad_half_angle_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

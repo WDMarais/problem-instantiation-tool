@@ -17,7 +17,7 @@ import pytest
 import sympy
 
 from content.problems.hyperbola_and_line import hyperbola_and_line
-from content.scope_predicates import hyperbola_and_line_in_scope
+from content.scope.hyperbola_and_line import hyperbola_and_line_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

@@ -20,7 +20,9 @@ from content.problems.quadrilateral_two_triangles import (
     answers,
     quadrilateral_two_triangles,
 )
-from content.scope_predicates import quadrilateral_two_triangles_in_scope
+from content.scope.quadrilateral_two_triangles import (
+    quadrilateral_two_triangles_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

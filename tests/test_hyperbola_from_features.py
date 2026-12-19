@@ -18,7 +18,7 @@ from fractions import Fraction
 import sympy
 
 from content.problems.hyperbola_from_features import hyperbola_from_features
-from content.scope_predicates import hyperbola_from_features_in_scope
+from content.scope.hyperbola_from_features import hyperbola_from_features_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

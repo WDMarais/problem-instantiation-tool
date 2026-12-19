@@ -16,7 +16,7 @@ from math import isqrt
 import sympy
 
 from content.problems.exponential_equation_lead import exponential_equation_lead
-from content.scope_predicates import exponential_equation_lead_in_scope
+from content.scope.exponential_equation_lead import exponential_equation_lead_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

@@ -15,7 +15,7 @@ import pytest
 import sympy
 
 from content.problems.speed_time_decelerate import speed_time_decelerate
-from content.scope_predicates import speed_time_decelerate_in_scope
+from content.scope.speed_time_decelerate import speed_time_decelerate_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

@@ -16,7 +16,7 @@ from fractions import Fraction
 import pytest
 
 from content.problems.centre_cyclic_quad_in_x import centre_cyclic_quad_in_x
-from content.scope_predicates import centre_cyclic_quad_in_x_in_scope
+from content.scope.centre_cyclic_quad_in_x import centre_cyclic_quad_in_x_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

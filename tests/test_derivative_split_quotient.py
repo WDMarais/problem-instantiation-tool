@@ -19,7 +19,7 @@ from sympy.parsing.sympy_parser import (
 )
 
 from content.problems.derivative_split_quotient import _gen, derivative_split_quotient
-from content.scope_predicates import derivative_split_quotient_in_scope
+from content.scope.derivative_split_quotient import derivative_split_quotient_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

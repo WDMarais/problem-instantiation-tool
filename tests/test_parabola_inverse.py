@@ -16,7 +16,7 @@ import sympy
 
 from content.problems import parabola_inverse as module
 from content.problems.parabola_inverse import parabola_inverse
-from content.scope_predicates import parabola_inverse_in_scope
+from content.scope.parabola_inverse import parabola_inverse_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry

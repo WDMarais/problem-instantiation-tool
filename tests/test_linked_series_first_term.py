@@ -15,7 +15,7 @@ import pytest
 import sympy
 
 from content.problems.linked_series_first_term import linked_series_first_term
-from content.scope_predicates import linked_series_first_term_in_scope
+from content.scope.linked_series_first_term import linked_series_first_term_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

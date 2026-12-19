@@ -15,7 +15,7 @@ import types
 import sympy
 
 from content.problems.parallel_lines_circle import parallel_lines_circle
-from content.scope_predicates import parallel_lines_circle_in_scope
+from content.scope.parallel_lines_circle import parallel_lines_circle_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

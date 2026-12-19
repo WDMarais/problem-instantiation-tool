@@ -12,7 +12,7 @@ the verifier, and the F1 predicate is exercised both ways.
 import types
 
 from content.problems.grouped_ogive import grouped_ogive, monotone_cubic, read_x
-from content.scope_predicates import grouped_ogive_in_scope
+from content.scope.grouped_ogive import grouped_ogive_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

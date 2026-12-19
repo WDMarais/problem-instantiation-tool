@@ -19,7 +19,7 @@ from content.problems.prism_equilateral_surface import (
     answers,
     prism_equilateral_surface,
 )
-from content.scope_predicates import prism_equilateral_surface_in_scope
+from content.scope.prism_equilateral_surface import prism_equilateral_surface_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import (

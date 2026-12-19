@@ -19,7 +19,7 @@ from content.problems.lines_region_draw import (
     corners,
     lines_region_draw,
 )
-from content.scope_predicates import lines_region_draw_in_scope
+from content.scope.lines_region_draw import lines_region_draw_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import ProblemInstance

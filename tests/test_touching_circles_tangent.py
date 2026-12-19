@@ -16,7 +16,7 @@ import types
 import pytest
 
 from content.problems.touching_circles_tangent import touching_circles_tangent
-from content.scope_predicates import touching_circles_tangent_in_scope
+from content.scope.touching_circles_tangent import touching_circles_tangent_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 

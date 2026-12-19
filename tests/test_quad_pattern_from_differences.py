@@ -18,7 +18,9 @@ import sympy
 from content.problems.quad_pattern_from_differences import (
     quad_pattern_from_differences,
 )
-from content.scope_predicates import quad_pattern_from_differences_in_scope
+from content.scope.quad_pattern_from_differences import (
+    quad_pattern_from_differences_in_scope,
+)
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

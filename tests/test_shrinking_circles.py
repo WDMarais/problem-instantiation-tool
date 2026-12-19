@@ -17,7 +17,7 @@ import pytest
 import sympy
 
 from content.problems.shrinking_circles import shrinking_circles
-from content.scope_predicates import shrinking_circles_in_scope
+from content.scope.shrinking_circles import shrinking_circles_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep

@@ -20,7 +20,7 @@ import sympy
 
 from content.problems import puppet_stage as module
 from content.problems.puppet_stage import puppet_stage
-from content.scope_predicates import puppet_stage_in_scope
+from content.scope.puppet_stage import puppet_stage_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.model import ProblemModel, replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry
