@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shlex
 import subprocess
 import sys
 import time
@@ -90,8 +91,9 @@ def snapshot() -> str:
 
 
 def pytest(tests: list[str] | None) -> str:
-    with _heavy():
-        out = _run(["uv", "run", "pytest", "-q", *(tests or [])])
+    cmd = ["uv", "run", "pytest", "-q", *(tests or [])]
+    with _heavy(shlex.join(cmd)):
+        out = _run(cmd)
     return out.strip().splitlines()[-1]
 
 
@@ -101,13 +103,10 @@ def last_failures() -> str:
     cache = ROOT / ".pytest_cache" / "v" / "cache" / "lastfailed"
     if not cache.exists() or not json.loads(cache.read_text()):
         return "none recorded"  # skip pytest's ~45 s of start-up for nothing
-    with _heavy():
-        proc = subprocess.run(
-            ["uv", "run", "pytest", "-q", "--lf", "--lfnf=none"],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-        )
+    cmd = ["uv", "run", "pytest", "-q", "--lf", "--lfnf=none"]
+    with _heavy(shlex.join(cmd)) as lease:
+        proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        lease.ok = proc.returncode == 0
     out = proc.stdout + proc.stderr
     if proc.returncode == 5:  # pytest: no tests collected, so nothing failed last time
         return "none recorded"
@@ -136,7 +135,7 @@ def review(paper: str, qs: list[str], seeds: list[int]) -> str:
     out = REVIEW / paper
     out.mkdir(parents=True, exist_ok=True)
     cells = []
-    with _heavy(), sync_playwright() as pw:
+    with _heavy(f"finish.py review {paper}"), sync_playwright() as pw:
         browser = pw.chromium.launch()
         page = browser.new_page()
         try:
