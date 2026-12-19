@@ -1,0 +1,34 @@
+"""Helpers and bounds more than one family's in-scope predicates use."""
+
+from __future__ import annotations
+
+import math
+
+_QUAD_AB_COEFF = 2  # quadratic_inequality / discriminant_nature draw a in {±1, ±2}
+
+
+def _integer_roots(a: int, b: int, c: int) -> tuple[list[int], str | None]:
+    """Solve ax²+bx+c=0 over the integers. Return (roots, reason-if-not-clean).
+
+    ``reason`` is None when the roots are two real integers; otherwise it names why
+    they are out of the archetype's scope (complex, irrational, non-integer)."""
+    disc = b * b - 4 * a * c
+    if disc < 0:
+        return [], f"discriminant {disc} < 0: non-real roots"
+    root = math.isqrt(disc)
+    if root * root != disc:
+        return [], f"discriminant {disc} is not a perfect square: irrational roots"
+    if (-b + root) % (2 * a) != 0 or (-b - root) % (2 * a) != 0:
+        return [], f"(-b ± √Δ)/2a is non-integer for a={a}, b={b}, c={c}"
+    return [(-b + root) // (2 * a), (-b - root) // (2 * a)], None
+
+
+_CAC_FN = {"sin": math.sin, "cos": math.cos, "tan": math.tan}
+
+
+def _ictt_angle(v, r1, r2) -> float:
+    """The angle r1-v-r2 in degrees."""
+    a1 = math.atan2(r1[1] - v[1], r1[0] - v[0])
+    a2 = math.atan2(r2[1] - v[1], r2[0] - v[0])
+    d = abs(math.degrees(a1 - a2)) % 360
+    return min(d, 360 - d)
