@@ -18,30 +18,17 @@ commit: the message is still the author's.
 from __future__ import annotations
 
 import argparse
-import fcntl
 import json
 import os
 import subprocess
 import sys
 import time
-from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).parent))
+from heavylock import held as _heavy  # noqa: E402
 
-# in git's common directory, not this checkout's var/, so every worktree queues on it
-LOCK = (
-    Path(
-        subprocess.run(
-            ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-            check=True,
-        ).stdout.strip()
-    )
-    / "heavy.lock"
-)
 REVIEW = ROOT / "var" / "review"
 ALWAYS = ("tests/test_compound_characterization.py", "tests/test_audit_hand_marks.py")
 
@@ -63,18 +50,6 @@ def _run(cmd: list[str], env: dict | None = None) -> str:
         print(out[-6000:])
         raise StepFailedError(" ".join(cmd))
     return out
-
-
-@contextmanager
-def _heavy():
-    LOCK.parent.mkdir(exist_ok=True)
-    with open(LOCK, "w") as fh:
-        try:
-            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            print("  waiting for another session's heavy run ...", flush=True)
-            fcntl.flock(fh, fcntl.LOCK_EX)
-        yield
 
 
 def changed_py() -> list[str]:
@@ -150,7 +125,6 @@ def coverage(papers: list[str]) -> str:
 
 
 def review(paper: str, qs: list[str], seeds: list[int]) -> str:
-    sys.path.insert(0, str(Path(__file__).parent))
     import devport
     import shot
     from playwright.sync_api import sync_playwright

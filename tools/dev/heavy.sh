@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Run a heavy command (the full suite, the seed sweep) under the machine-wide heavy
-# lock: heavy.lock in git's common directory, shared by every worktree and taken
-# by finish.py too. A second heavy run waits rather than running alongside
-# (7.8 GB of RAM).
+# lock (tools/dev/heavylock.py: heavy.lock in git's common directory, shared by
+# every worktree and taken by finish.py too). A second heavy run waits rather than
+# running alongside (7.8 GB of RAM).
 #
 #   tools/dev/heavy.sh uv run pytest -q
 #   tools/dev/heavy.sh uv run python -m worksheets.sweep_seeds paper sheet
@@ -13,7 +13,6 @@
 # (`tail -f var/heavy/latest.log`) even when the caller pipes it through `tail`.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-lock="$(git rev-parse --path-format=absolute --git-common-dir)/heavy.lock"
 mkdir -p var/heavy
 log="var/heavy/$(date +%Y%m%d-%H%M%S)-$$.log"
 ln -sfn "$(basename "$log")" var/heavy/latest.log
@@ -24,7 +23,4 @@ if (( ${#old[@]} > 19 )); then
   rm -- "${old[@]:0:${#old[@]}-19}"
 fi
 echo "heavy: output also in $PWD/$log" >&2
-if ! flock -n "$lock" true; then
-  echo "waiting for another session's heavy run ..." | tee -a "$log" >&2
-fi
-flock "$lock" "$@" 2>&1 | tee -a "$log"
+uv run python tools/dev/heavylock.py run -- "$@" 2>&1 | tee -a "$log"
