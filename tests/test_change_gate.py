@@ -1,0 +1,186 @@
+"""The change gate (worksheets/change_gate.py): which served papers a diff reaches.
+
+The trace test is the soundness check: every repo file a real page build runs
+must be inside what the gate's map says that paper reaches. A dispatch the import
+graph can't see (a registry lookup, a lazy import) fails there, before the gate
+can leave a reachable paper out of a deploy check."""
+
+from __future__ import annotations
+
+import difflib
+import sys
+from pathlib import Path
+
+import pytest
+
+from worksheets import change_gate as g
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def m() -> g.Map:
+    return g.build_map()
+
+
+def _change(path: str, old: str | None, new: str | None) -> g.Change:
+    a = (old or "").splitlines()
+    b = (new or "").splitlines()
+    olds, news = set(), set()
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b).get_opcodes():
+        if tag != "equal":
+            olds |= set(range(i1 + 1, i2 + 1)) if i2 > i1 else {i1, i1 + 1}
+            news |= set(range(j1 + 1, j2 + 1)) if j2 > j1 else {j1, j1 + 1}
+    return g.Change(path, olds if old else set(), news if new else set(), old, new)
+
+
+def _edit(path: str, old: str, new: str, after: str = "") -> g.Change:
+    """Replace the first ``old`` that comes after ``after`` in the file."""
+    text = (ROOT / path).read_text()
+    at = text.index(old, text.index(after))
+    return _change(path, text, text[:at] + new + text[at + len(old) :])
+
+
+def _select(m, *cs) -> g.Selection:
+    return g.select(cs, m)
+
+
+# ── paper.py: specs and paper-keyed tables ────────────────────────────────────
+
+
+def test_a_slot_changed_in_one_spec_reaches_that_paper_only(m):
+    c = _edit(
+        g.PAPER_PY,
+        '"quadratic — collect to standard form, then the formula",',
+        '"quadratic — collected, then the formula",',
+        after="_NOV2025_P1 = PaperSpec(",
+    )
+    sel = _select(m, c)
+    assert not sel.everything
+    assert sel.papers == {"2025_nov_p1"}
+
+
+def test_a_comment_inside_a_spec_reaches_nothing(m):
+    c = _edit(
+        g.PAPER_PY,
+        "# Question 1 — equations. 1.1.1 is",
+        "# Question 1 — equations (reworded). 1.1.1 is",
+    )
+    sel = _select(m, c)
+    assert not sel.everything and sel.papers == set()
+
+
+def test_a_papers_entry_reaches_its_paper(m):
+    c = _edit(g.PAPER_PY, '"2024_nov_p2": _NOV2024_P2,', '"2024_nov_p2": _NOV2023_P2,')
+    sel = _select(m, c)
+    assert not sel.everything and sel.papers == {"2024_nov_p2"}
+
+
+def test_code_in_paper_py_is_everything(m):
+    c = _edit(
+        g.PAPER_PY,
+        "engine = Engine(registry=InMemoryRegistry(REGISTRY))",
+        "engine = Engine(registry=InMemoryRegistry(dict(REGISTRY)))",
+    )
+    assert _select(m, c).everything
+
+
+# ── scope_predicates.py ───────────────────────────────────────────────────────
+
+
+def _a_predicate(m) -> tuple[str, str, str]:
+    """(a predicate's def line, a problem it scopes, a paper using that problem)."""
+    from content import scope_predicates as sp
+
+    for pid, fn in sp.PREDICATES.items():
+        users = m.papers_using({pid})
+        if fn.__module__ == sp.__name__ and users and users != set(m.papers):
+            return f"def {fn.__name__}(", pid, sorted(users)[0]
+    raise AssertionError("no predicate used by some papers but not all")
+
+
+def test_a_predicate_body_reaches_the_papers_using_its_problems(m):
+    head, pid, paper = _a_predicate(m)
+    text = (ROOT / g.PREDICATES_PY).read_text()
+    start = text.index(head)
+    body = text.index("\n", start) + 1  # the line after the def: inside the body
+    new = text[:body] + "    _ = None  # an edit\n" + text[body:]
+    sel = _select(m, _change(g.PREDICATES_PY, text, new))
+    assert not sel.everything
+    assert paper in sel.papers
+    assert sel.papers == m.papers_using({pid}) | sel.papers  # nothing beyond its users
+    assert sel.papers != set(m.papers)
+
+
+def test_a_helper_in_scope_predicates_is_everything(m):
+    c = _edit(g.PREDICATES_PY, "import math\n", "import math\nimport cmath\n")
+    assert _select(m, c).everything
+
+
+# ── modules, files ────────────────────────────────────────────────────────────
+
+
+def test_shared_code_is_everything(m):
+    assert "demo.app" in m.infra
+    c = _edit("demo/app.py", "def paper_page(", "def paper_page(  ")
+    assert _select(m, c).everything
+
+
+def test_a_family_module_reaches_its_papers_not_all(m):
+    c = _edit("content/problems/quadratic_formula.py", "\n", "\n\n")
+    sel = _select(m, c)
+    assert not sel.everything
+    assert "2025_nov_p1" in sel.papers
+    assert sel.papers != set(m.papers)
+
+
+def test_files_no_page_runs_reach_nothing(m):
+    sel = _select(
+        m,
+        _change("tests/test_x.py", None, "x = 1\n"),
+        _change("README.md", "a\n", "b\n"),
+        _change("demo/static/theme.css", "a{}\n", "b{}\n"),
+    )
+    assert not sel.everything and sel.papers == set()
+
+
+def test_unplaceable_files_are_everything(m):
+    for c in (
+        _change("pyproject.toml", "a\n", "b\n"),
+        _change("uv.lock", "a\n", "b\n"),
+        _change("demo/static/theme.css", "a{}\n", None),  # deleted: a link breaks
+        _change("content/problems/tables.json", "{}\n", "[]\n"),  # data
+    ):
+        assert _select(m, c).everything, c.path
+
+
+# ── soundness: the map covers what a real build runs ─────────────────────────
+
+
+@pytest.mark.parametrize("paper", sorted(__import__("worksheets.paper").paper.PAPERS))
+def test_every_file_a_build_runs_is_in_its_papers_map(m, paper):
+    from demo.app import _build_paper, _paper_spec, paper_page
+    from worksheets.pin_outputs import hash_paper
+
+    ran: set[str] = set()
+
+    def prof(frame, event, arg):
+        if event == "call":
+            ran.add(frame.f_code.co_filename)
+
+    spec = _paper_spec(paper)
+    for seed in (1, 2):
+        sys.setprofile(prof)
+        try:
+            rendered = _build_paper(paper, spec, seed)
+            paper_page(paper, spec, seed, rendered)
+            hash_paper(rendered)
+        finally:
+            sys.setprofile(None)
+    mods = set()
+    for f in ran:
+        p = Path(f)
+        if p.is_relative_to(ROOT) and ".venv" not in p.parts:
+            mods.add(g.module_of(p.relative_to(ROOT).as_posix()))
+    missing = mods - m.deps(paper)
+    assert not missing, f"{paper} ran modules the gate's map leaves out: {missing}"
