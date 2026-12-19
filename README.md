@@ -192,6 +192,7 @@ into `worksheets/paper.py`. Then:
 | `tools/dev/scaffold.py` | A new problem's stubs, wired in (above). |
 | `tools/dev/finish.py` | Everything after the design work on a build (above). |
 | `tools/dev/heavy.sh CMD` | Runs a heavy command (full suite, sweep, pin check) under `heavy.lock`, shared by every worktree, and logs it to `var/heavy/latest.log`. |
+| `tools/dev/page_profile.py` | Where a paper page's time goes (generation, KaTeX, route HTML, pin hash), and how often TeX strings repeat. Heavy if it runs past a minute: through `heavy.sh`. |
 | `tools/dev/heavylock.py status` | Who holds `heavy.lock` (worktree, branch, command, pid, since when) and when it should be free, from the last successful run of the same command. A run that has to wait prints the same. |
 | `tools/dev/server.sh [stop]` | (Re)starts this checkout's site with draft papers shown, on the first free port in 8790–8799 (`var/server.port`), so each worktree runs its own. |
 | `tools/dev/devport.py free\|current` | The port helper the others use. |
