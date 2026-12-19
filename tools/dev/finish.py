@@ -8,6 +8,11 @@ and memo screenshots.
     uv run python tools/dev/finish.py                              # lint .. coverage
     uv run python tools/dev/finish.py --paper 2026_mj_p2 --q 7 5   # .. + review page
     uv run python tools/dev/finish.py --quick                      # no full suite
+    uv run python tools/dev/finish.py --fast                       # lattice: the diff's
+
+--fast runs the full suite with the scope lattice (half its time) narrowed to the
+problems the diff since --since (default: the merge-base with main) can move, by
+`worksheets.change_gate BASE --problems`; all of it when that says everything.
 
 The full suite and the browser take a lock (heavy.lock in git's common directory,
 which every worktree shares; tools/dev/heavy.sh takes the same one), so sessions on
@@ -90,11 +95,28 @@ def snapshot() -> str:
     return out.strip().splitlines()[-1]
 
 
-def pytest(tests: list[str] | None) -> str:
+def pytest(tests: list[str] | None, env: dict | None = None) -> str:
     cmd = ["uv", "run", "pytest", "-q", *(tests or [])]
     with _heavy(shlex.join(cmd)):
-        out = _run(cmd)
+        out = _run(cmd, env=env)
     return out.strip().splitlines()[-1]
+
+
+def lattice_env(since: str | None) -> tuple[dict, str]:
+    """PIT_SCOPE_ONLY for the problems the diff since ``since`` can move, and
+    what it chose; no narrowing when the gate says everything."""
+    base = since or _run(["git", "merge-base", "HEAD", "main"]).strip()
+    got = _run(
+        ["uv", "run", "python", "-m", "worksheets.change_gate", base, "--problems"]
+    ).strip()
+    if got == "everything":
+        return {}, f"whole lattice (since {base[:8]}: everything)"
+    return {"PIT_SCOPE_ONLY": got}, f"lattice for {got or 'no problem'}"
+
+
+def fast_suite(since: str | None) -> str:
+    env, chose = lattice_env(since)
+    return f"{chose}; {pytest(None, env)}"
 
 
 def last_failures() -> str:
@@ -175,9 +197,19 @@ def main() -> None:
     ap.add_argument("--q", nargs="+", default=[], help="question numbers to review")
     ap.add_argument("--seeds", type=int, nargs="+", default=[4, 77])
     ap.add_argument("--quick", action="store_true", help="skip the full suite")
+    ap.add_argument(
+        "--fast",
+        action="store_true",
+        help="the full suite with the scope lattice narrowed to the diff's problems",
+    )
+    ap.add_argument("--since", help="--fast's base commit (default: merge-base main)")
     a = ap.parse_args()
     if a.q and not a.paper:
         ap.error("--q needs --paper")
+    if a.fast and a.quick:
+        ap.error("--fast and --quick: pick one")
+    if a.since and not a.fast:
+        ap.error("--since needs --fast")
 
     files = changed_py()
     steps = [
@@ -186,7 +218,9 @@ def main() -> None:
         ("targeted tests", lambda: pytest(targeted_tests(files))),
         ("last failures", last_failures),
     ]
-    if not a.quick:
+    if a.fast:
+        steps.append(("suite, lattice narrowed", lambda: fast_suite(a.since)))
+    elif not a.quick:
         # no --ff/--maxfail here: xdist's worksteal hands each worker its share
         # up front and lets it finish, so a planted failure that ran first still
         # cost a whole suite (2026-12-18); the step above is the fast check
