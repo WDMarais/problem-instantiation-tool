@@ -52,7 +52,9 @@ def params_key(params: dict) -> tuple:
     return _key(dict(params))
 
 
-_tables: dict[str, OrderedDict[bytes, tuple]] = {}
+# One table per (problem, predicate): a test that swaps a problem's predicate in
+# gets a fresh table, never verdicts the real predicate left behind.
+_tables: dict[tuple[str, Callable], OrderedDict[bytes, tuple]] = {}
 
 
 def verdict(problem_id: str, predicate: Callable, instance) -> list:
@@ -61,7 +63,7 @@ def verdict(problem_id: str, predicate: Callable, instance) -> list:
         key = hashlib.sha256(repr(params_key(instance.params)).encode()).digest()
     except UncacheableParamError:
         return predicate(instance)
-    table = _tables.setdefault(problem_id, OrderedDict())
+    table = _tables.setdefault((problem_id, predicate), OrderedDict())
     if key in table:
         table.move_to_end(key)
         return list(table[key])
