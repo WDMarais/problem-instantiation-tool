@@ -30,6 +30,12 @@ box has 7.8 GB and each worker holds a whole app.
     uv run python -m worksheets.sweep_seeds sheet --only linear_collect --last 200
     uv run python -m worksheets.sweep_seeds draft --only 2024_nov_p1
     uv run python -m worksheets.sweep_seeds paper sheet --pins   # + the pin check
+    uv run python -m worksheets.sweep_seeds paper sheet --pins --changed-since BASE
+
+``--changed-since BASE`` sweeps only the papers a change since commit ``BASE`` can
+reach (``worksheets.change_gate``: the import graph, down to the template
+functions each paper's problems use); anything it can't place counts as every
+paper. Sheets and drafts are swept whole either way.
 
 With ``--pins`` the same pass is also ``pin_outputs check``: each served page is
 built once, rendered and hashed, and what it found is saved for ``pin_outputs
@@ -241,6 +247,23 @@ def summary(tallies: dict[tuple[str, str], Tally], secs: float) -> str:
     return "\n".join(lines)
 
 
+def changed_only(todo: list[Page], base: str) -> list[Page]:
+    """The paper pages a change since ``base`` (worktree included) can reach;
+    every other kind's pages as they were. The gate fails safe: anything it
+    can't place selects every paper."""
+    from worksheets import change_gate
+
+    sel = change_gate.select(change_gate.changes(base))
+    if sel.everything:
+        print(f"changed since {base}: every paper", file=sys.stderr)
+        return todo
+    print(
+        f"changed since {base}: papers {' '.join(sorted(sel.papers)) or '(none)'}",
+        file=sys.stderr,
+    )
+    return [p for p in todo if p.kind != "paper" or p.name in sel.papers]
+
+
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
@@ -252,6 +275,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--first", type=int, default=1)
     parser.add_argument("--last", type=int, default=MAX_SEED)
     parser.add_argument("--only", nargs="*", default=(), help="these documents only")
+    parser.add_argument(
+        "--changed-since",
+        metavar="BASE",
+        help="only the papers a change since commit BASE can reach "
+        "(worksheets.change_gate); sheets and drafts are swept whole",
+    )
     # 8: the fastest on this 12-core machine (4: 53 s, 8: 41 s, 12: 50 s for 600
     # paper pages, 2026-12-16)
     parser.add_argument("--workers", type=int, default=8)
@@ -272,6 +301,10 @@ def main(argv: list[str] | None = None) -> int:
         todo = pages(args.kind, args.first, args.last, args.only)
     except ValueError as e:
         parser.error(str(e))
+    if args.changed_since:
+        if args.only:
+            parser.error("--changed-since picks the papers itself: drop --only")
+        todo = changed_only(todo, args.changed_since)
 
     if args.pins:
         from worksheets import pin_outputs

@@ -120,3 +120,29 @@ def test_failed_pages_leave_the_pins_unchecked(tmp_path, monkeypatch, capsys):
     assert sweep_seeds.main([*run, "--pins"]) == 1
     assert "pins: not checked" in capsys.readouterr().out
     assert not (tmp_path / "found").exists()  # nothing for accept to take
+
+
+def _gate(monkeypatch, everything: bool, papers: set[str]):
+    from worksheets import change_gate
+
+    sel = change_gate.Selection(everything=everything, papers=papers, why={})
+    monkeypatch.setattr(change_gate, "changes", lambda base: [])
+    monkeypatch.setattr(change_gate, "select", lambda cs: sel)
+
+
+def test_changed_since_sweeps_the_gates_papers_and_every_sheet(monkeypatch):
+    _gate(monkeypatch, False, {"2025_nov_p1"})
+    todo = pages(["paper", "sheet"], 1, 1)
+    kept = sweep_seeds.changed_only(todo, "HEAD")
+    assert {p.name for p in kept if p.kind == "paper"} == {"2025_nov_p1"}
+    assert [p for p in kept if p.kind == "sheet"] == [
+        p for p in todo if p.kind == "sheet"
+    ]
+
+
+def test_changed_since_sweeps_every_paper_when_the_gate_cannot_place_a_change(
+    monkeypatch,
+):
+    _gate(monkeypatch, True, set())
+    todo = pages(["paper", "sheet"], 1, 1)
+    assert sweep_seeds.changed_only(todo, "HEAD") == todo

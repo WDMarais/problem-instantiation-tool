@@ -145,6 +145,7 @@ is the brief for auditing the library at scale with it.
 | `worksheets/paper.py` | Papers: a `PaperSpec` of `PaperSlot`s per sitting, held to the real paper (`tests/skeletons/`). Served papers in `PAPERS` (2023–2026, ten so far); ones being built in `DRAFT_PAPERS`. |
 | `worksheets/audit_marks.py`, `audit_hand_marks.py` | Mark audits: engine marks that only pay for SymPy's work, and a reviewed verdict on every hand-marked share. |
 | `worksheets/sweep_seeds.py`, `pin_outputs.py` | Pre-deploy checks: every servable page at every seed; a hash per served link (`tests/pins/`). |
+| `worksheets/change_gate.py BASE [--why]` | Which served papers a change since commit `BASE` can reach (import graph, down to the template functions each paper's problems use); anything it can't place is every paper. `sweep_seeds --changed-since BASE` sweeps just those. |
 | `render/` | Figures to SVG: graphs, Euclidean geometry, Venn, box-and-whisker, 3D scenes. See `render/DESIGN.md`. |
 | `srs/` | Spaced-repetition prototype: skills are qualified operations, scheduled with FSRS from the evidence ledger and served as (problem, ask) items at fresh seeds. See `docs/ops-srs/design.md`. |
 | `corpus/` | Reports over the tagged past papers in `docs/corpus-tags/`: `funnel` (operations, recurrence), `coverage` (what the library can set), `boundary` (against CAPS and the Examination Guidelines). Numbers and tags only, never the exam's words. |
