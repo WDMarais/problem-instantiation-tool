@@ -161,6 +161,47 @@ def test_a_family_module_reaches_its_papers_not_all(m):
     assert sel.papers != set(m.papers)
 
 
+def test_a_family_module_names_its_problems(m):
+    c = _edit("content/problems/quadratic_formula.py", "\n", "\n\n")
+    assert _select(m, c).problems == {"quadratic_formula"}
+
+
+def test_a_template_change_names_the_problems_running_it(m):
+    c = _edit(
+        "worksheets/templates/algebra.py",
+        'detail: str = "full"',
+        'detail: str = "brief"',
+        after="@registers(monic_factorise_problem)",
+    )
+    sel = _select(m, c)
+    assert not sel.everything
+    assert sel.problems == {"monic_factorise"}
+
+
+def test_files_no_page_runs_name_no_problems(m):
+    sel = _select(m, _change("tests/test_x.py", None, "x = 1\n"))
+    assert sel.problems == set()
+
+
+def test_the_lattice_runs_for_the_problems_a_diff_reaches(m):
+    c = _edit("content/problems/quadratic_formula.py", "\n", "\n\n")
+    assert g.lattice_problems([c], m) == {"quadratic_formula"}
+    assert g.lattice_problems([_change("README.md", "a\n", "b\n")], m) == set()
+
+
+@pytest.mark.parametrize(
+    "path",
+    ["tests/test_scope.py", "tests/conftest.py", "problem_instantiation_tool/scope.py"],
+)
+def test_the_lattice_s_own_code_runs_it_all(m, path):
+    assert g.lattice_problems([_edit(path, "\n", "\n\n")], m) is None
+
+
+def test_shared_code_runs_the_whole_lattice(m):
+    c = _edit("demo/app.py", "def paper_page(", "def paper_page(  ")
+    assert g.lattice_problems([c], m) is None
+
+
 def test_files_no_page_runs_reach_nothing(m):
     sel = _select(
         m,
