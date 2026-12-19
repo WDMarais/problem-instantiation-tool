@@ -167,6 +167,22 @@ class Map:
     problem_vars: dict[str, str]  # scope_predicates.py's name for a problem → id
     spec_vars: dict[str, str]  # paper.py variable (_NOV2025_P1) → paper id
     modules: dict[str, Path]
+    # template module → its top-level names; problem id → the names in its
+    # template module that its template (and sequence function) can run
+    indexes: dict[str, TopLevel] = field(default_factory=dict)
+    uses: dict[str, dict[str, set[str]]] = field(default_factory=dict)
+
+    def names(self, paper: str) -> dict[str, set[str]]:
+        """Template module → the top-level names the paper's templates can run."""
+        out: dict[str, set[str]] = {}
+        for pid in self.papers[paper]:
+            for mod, names in self.uses[pid].items():
+                out.setdefault(mod, set()).update(names)
+        return out
+
+    def problems_using(self, module: str, names: Iterable[str]) -> set[str]:
+        names = set(names)
+        return {p for p, by in self.uses.items() if by.get(module, set()) & names}
 
     def papers_using(self, problem_ids: Iterable[str]) -> set[str]:
         ids = set(problem_ids)
@@ -183,11 +199,212 @@ class Map:
         return out
 
 
+# ── inside a template module: which top-level names a template runs ──────────
+
+
+@dataclass
+class TopLevel:
+    """One module's top-level statements: what each defines and the names it uses."""
+
+    defs: dict[str, set[str]]  # name → the module's own names it uses
+    imports: dict[str, set[Bound]]  # local name → where it is imported from
+    spans: list[tuple[int, int, ast.stmt]]
+    forms: dict[str, list[str]] = field(default_factory=dict)  # name → its ASTs
+
+    def form(self, name: str) -> str:
+        """What ``name`` is, comments and layout aside: to tell whether an edit
+        on its lines changed it."""
+        return repr((sorted(self.imports.get(name, ()), key=str), self.forms.get(name)))
+
+    def names_at(self, line: int) -> set[str] | None:
+        """The names the statement at ``line`` defines; empty for a blank or a
+        comment line; None for a statement that defines nothing by name (an
+        ``if``, a call): that is module-level code."""
+        node = _owner(self.spans, line)
+        if node is None:
+            return set()
+        names = _defined(node)
+        return names or None
+
+    def closure(self, start: Iterable[str]) -> set[str]:
+        seen = set(start)
+        todo = list(seen)
+        while todo:
+            for n in self.defs.get(todo.pop(), ()):
+                if n not in seen:
+                    seen.add(n)
+                    todo.append(n)
+        return seen
+
+
+def _defined(node: ast.stmt) -> set[str]:
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+        return {node.name}
+    if isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+        out: set[str] = set()
+        for t in targets:
+            got = _target_names(t)
+            if got is None:
+                return set()
+            out |= got
+        return out
+    if isinstance(node, (ast.Import, ast.ImportFrom)):
+        if any(a.name == "*" for a in node.names):
+            return set()
+        return {(a.asname or a.name).split(".")[0] for a in node.names}
+    return set()
+
+
+def _target_names(t: ast.expr) -> set[str] | None:
+    """The module names an assignment target sets: ``a``, ``a, b``, and
+    ``a[k]`` or ``a.x`` (which change ``a``); None for anything else."""
+    if isinstance(t, ast.Name):
+        return {t.id}
+    if isinstance(t, (ast.Tuple, ast.List)):
+        out: set[str] = set()
+        for e in t.elts:
+            got = _target_names(e)
+            if got is None:
+                return None
+            out |= got
+        return out
+    if isinstance(t, (ast.Subscript, ast.Attribute)) and isinstance(t.value, ast.Name):
+        return {t.value.id}
+    return None
+
+
+def index(name: str, text: str, modules: dict[str, Path]) -> TopLevel:
+    tree = ast.parse(text)
+    spans = _top_level_spans(text)
+    top = {n for _, _, node in spans for n in _defined(node)}
+    defs: dict[str, set[str]] = {}
+    imports: dict[str, set[Bound]] = {}
+    forms: dict[str, list[str]] = {}
+    for _, _, node in spans:
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            for local, mods in _bound(name, node, modules).items():
+                imports.setdefault(local, set()).update(mods)
+            continue
+        used = {n.id for n in ast.walk(node) if isinstance(n, ast.Name)} & top
+        for d in _defined(node):
+            defs.setdefault(d, set()).update(used - {d})
+            forms.setdefault(d, []).append(ast.dump(node))
+    del tree
+    return TopLevel(defs, imports, spans, forms)
+
+
+Bound = tuple[str, str | None]  # (repo module, the name imported from it | None)
+
+
+def _bound(
+    name: str, node: ast.stmt, modules: dict[str, Path]
+) -> dict[str, set[Bound]]:
+    """local name → where an import statement binds it from: (module, name) for
+    ``from m import name``, (module, None) for a whole module (its parent
+    packages too, since importing a.b runs a/__init__.py)."""
+    out: dict[str, set[Bound]] = {}
+    if isinstance(node, ast.Import):
+        for a in node.names:
+            local = a.asname or a.name.split(".")[0]
+            got = {(m, None) for m in [*_parents(a.name), a.name] if m in modules}
+            if got:
+                out[local] = got
+        return out
+    base = node.module or ""
+    if node.level:
+        pkg = (
+            name.rpartition(".")[0] if not modules[name].name == "__init__.py" else name
+        )
+        for _ in range(node.level - 1):
+            pkg = pkg.rpartition(".")[0]
+        base = f"{pkg}.{base}" if base else pkg
+    for a in node.names:
+        sub = f"{base}.{a.name}"
+        got: set[Bound] = {(m, None) for m in _parents(base) if m in modules}
+        if sub in modules:
+            got.add((sub, None))
+        if base in modules:
+            got.add((base, None) if sub in modules else (base, a.name))
+        if got:
+            out[a.asname or a.name] = got
+    return out
+
+
+def _fn_name(fn) -> str:
+    while hasattr(fn, "func"):
+        fn = fn.func
+    return fn.__name__
+
+
 def _defined_in(fn) -> str:
     """A function's module, through any functools.partial around it."""
     while hasattr(fn, "func"):
         fn = fn.func
     return fn.__module__
+
+
+def _reach(
+    start: dict[str, set[str] | None],
+    graph: dict[str, set[str]],
+    infra: set[str],
+    indexes: dict[str, TopLevel],
+) -> tuple[set[str], dict[str, set[str]]]:
+    """The modules a problem can run, and the names it can run in each indexed
+    (template) module. ``start`` maps a module to the names it starts from there,
+    or None for the whole module.
+
+    An indexed module reached for some names contributes only what those names
+    use (in the module, and the imports they bind), plus everything if it has
+    module-level code beyond definitions; any other module contributes all of
+    its imports, as an ordinary import closure."""
+    names: dict[str, set[str]] = {}
+    whole: set[str] = set()
+    todo = list(start.items())
+    while todo:
+        mod, want = todo.pop()
+        if mod in infra:
+            continue
+        ix = indexes.get(mod)
+        if ix is None or want is None or _has_module_code(ix):
+            if mod in whole:
+                continue
+            whole.add(mod)
+            if ix is not None:  # whole: every name in it
+                want = set(ix.defs) | set(ix.imports)
+                names[mod] = names.get(mod, set()) | want
+            todo.extend((d, None) for d in graph.get(mod, ()))
+            continue
+        new = ix.closure(want) - names.get(mod, set())
+        if not new:
+            continue
+        names[mod] = names.get(mod, set()) | new
+        for local in new:
+            for src, orig in ix.imports.get(local, ()):
+                todo.append((src, None if orig is None else {orig}))
+    return whole | set(names), names
+
+
+def _is_register_call(node: ast.stmt) -> bool:
+    return (
+        isinstance(node, ast.Expr)
+        and isinstance(node.value, ast.Call)
+        and getattr(node.value.func, "id", None) == "register"
+    )
+
+
+def _has_module_code(ix: TopLevel) -> bool:
+    """Statements other than definitions, imports and a docstring: they run at
+    import, with names the index can't follow, so the module counts whole."""
+    for _, _, node in ix.spans:
+        if _defined(node) or isinstance(node, (ast.Import, ast.ImportFrom)):
+            continue
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
+            continue
+        if _is_register_call(node):
+            continue  # registration only: an edit to one is still module-level
+        return True
+    return False
 
 
 def build_map() -> Map:
@@ -218,8 +435,27 @@ def build_map() -> Map:
         roots[pid] = r
     family = set().union(*roots.values())
     infra = closure(ENTRY, graph, stop=family)
-    reach = {pid: closure(r, graph, stop=infra) for pid, r in roots.items()}
 
+    # A template module holds many families: a problem reaches only the names
+    # its template runs there and the modules those names come from, plus the
+    # module's statements that define nothing by name (they run at import).
+    tmods = {
+        m for m in modules if m.startswith("worksheets.templates.") and m not in infra
+    } | ({_defined_in(e.template) for e in PROBLEMS.values()} - infra)
+    indexes = {t: index(t, modules[t].read_text(), modules) for t in tmods}
+    uses: dict[str, dict[str, set[str]]] = {}
+    reach: dict[str, set[str]] = {}
+    for pid, entry in PROBLEMS.items():
+        fns = [entry.template] + ([entry.sequence_fn] if entry.sequence_fn else [])
+        start: dict[str, set[str] | None] = {r: None for r in roots[pid]}
+        for fn in fns:
+            t = _defined_in(fn)
+            if t in indexes:
+                start[t] = (start.get(t) or set()) | {_fn_name(fn)}
+        # the problem's own module, whole; its template's module, by name
+        for r in roots[pid] - set(indexes):
+            start[r] = None
+        reach[pid], uses[pid] = _reach(start, graph, infra, indexes)
     problem_vars = {
         name: val.id
         for name, val in vars(scope_predicates).items()
@@ -231,7 +467,9 @@ def build_map() -> Map:
         for pid, spec in paper.PAPERS.items()
         if val is spec and var != "PAPERS"
     }
-    return Map(papers, roots, reach, infra, problem_vars, spec_vars, modules)
+    return Map(
+        papers, roots, reach, infra, problem_vars, spec_vars, modules, indexes, uses
+    )
 
 
 # ── the diff ──────────────────────────────────────────────────────────────────
@@ -462,6 +700,27 @@ def _predicates_py(text: str, lines: set[int], m: Map) -> set[str] | None:
 # ── placing a change ──────────────────────────────────────────────────────────
 
 
+def _template_module(c: Change, mod: str, m: Map) -> set[str] | None:
+    """The papers whose templates run a top-level name these lines change, or
+    None if a line is module-level code (an ``if``, a ``register(...)`` call) or
+    a name that is gone (whatever ran it now fails)."""
+    now = index(mod, c.new_text, m.modules)
+    before = index(mod, c.old_text, m.modules)
+    names: set[str] = set()
+    for ix, lines in ((before, c.old), (now, c.new)):
+        for line in lines:
+            got = ix.names_at(line)
+            if got is None:
+                return None
+            names |= got
+    if names - set(now.defs) - set(now.imports):
+        return None  # a name removed: a template still running it would fail
+    # only the names whose code or binding changed: not a comment, nor a name
+    # that shares an import line with one that did
+    names = {n for n in names if before.form(n) != now.form(n)}
+    return m.papers_using(m.problems_using(mod, names))
+
+
 def place(c: Change, m: Map, sel: Selection) -> None:
     mod = module_of(c.path)
     known = mod in m.modules or (c.old_text is not None and mod is not None)
@@ -483,6 +742,15 @@ def place(c: Change, m: Map, sel: Selection) -> None:
                 return
             papers |= got
         sel.add(c.path, papers, f"predicates of {sorted(papers) or 'no served paper'}")
+        return
+    if mod in m.indexes and c.old_text is not None and c.new_text is not None:
+        papers = _template_module(c, mod, m)
+        if papers is None:
+            papers = m.papers_reaching(mod)
+            reason = "module-level code: every family in it"
+        else:
+            reason = "the templates it changes"
+        sel.add(c.path, papers, f"{reason}: {sorted(papers) or 'no served paper'}")
         return
     if mod is not None and known:
         if mod in m.infra:
@@ -525,6 +793,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("head", nargs="?", help="default: the worktree, untracked too")
     ap.add_argument("--why", action="store_true", help="each file's reason")
     a = ap.parse_args(argv)
+    if a.head is not None and _git("rev-parse", a.head) != _git("rev-parse", "HEAD"):
+        raise GateError(
+            f"the map is read from the checked-out code, so {a.head} must be "
+            "checked out (or leave it out to use the worktree)"
+        )
     sel = select(changes(a.base, a.head))
     if a.why:
         for path, reason in sorted(sel.why.items()):
