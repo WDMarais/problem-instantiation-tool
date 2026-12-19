@@ -47,6 +47,7 @@ from worksheets.cards import (
     WorksheetEntry,
 )
 from worksheets.registration import merge_into
+from worksheets.verdict_cache import verdict
 
 # ── registry ──────────────────────────────────────────────────────────────────
 
@@ -834,7 +835,7 @@ def _generate_unique_retry(
         fallback = None  # last in-scope (or, ungated, last) candidate — see below
         for _ in range(max_retries):
             candidate = engine.instantiate(problem_id, seed=rng.randint(0, 2**31))
-            if predicate is not None and predicate(candidate):
+            if predicate is not None and verdict(problem_id, predicate, candidate):
                 continue  # out of scope: reject like a duplicate, keep drawing
             fallback = (
                 candidate  # in scope (or ungated): safe to emit if uniqueness fails
@@ -856,7 +857,7 @@ def _generate_unique_retry(
                 raise ScopeViolationError(
                     candidate.spec.id,
                     dict(candidate.params),
-                    predicate(candidate),
+                    verdict(problem_id, predicate, candidate),
                     seed=candidate.seed,
                 )
             # Ran out of *unique* in-scope draws — uniqueness is best-effort, so emit
