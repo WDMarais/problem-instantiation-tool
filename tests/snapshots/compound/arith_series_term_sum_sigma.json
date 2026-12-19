@@ -1,0 +1,3692 @@
+{
+ "0": {
+  "canonicals": [
+   "147",
+   "4*n**2 - n",
+   "75106"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $3 + 11 + 19 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $1171$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 3 + (n - 1)(8) = 1171",
+      "8 n - 5 = 1171",
+      "n = 147"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(3) + (n - 1)(8)\\right]",
+      "S_n = \\frac{n}{2}\\left[8 n - 2\\right]",
+      "S_n = 4 n^{2} - n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=54}^{147}\\left(8 n - 5\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{147} - S_{53}",
+      "= \\left[4(147)^2 - (147)\\right] - \\left[4(53)^2 - (53)\\right]",
+      "= 75106"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $3 + 11 + 19 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $1171$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 147"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 4 n^{2} - n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=54}^{147}\\left(8 n - 5\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 75106"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "d": 8,
+   "m": 54,
+   "n_term": 147,
+   "sigma": 75106,
+   "sum_expr": "4*n**2 - n",
+   "terms": [
+    3,
+    11,
+    19
+   ],
+   "value": 1171
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "56",
+   "-2*n**2 + 12*n",
+   "-4650"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $10 + 6 + 2 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-210$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 10 + (n - 1)(-4) = -210",
+      "- 4 n + 14 = -210",
+      "n = 56"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(10) + (n - 1)(-4)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 4 n + 24\\right]",
+      "S_n = - 2 n^{2} + 12 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=26}^{56}\\left(- 4 n + 14\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{56} - S_{25}",
+      "= \\left[-2(56)^2 + 12(56)\\right] - \\left[-2(25)^2 + 12(25)\\right]",
+      "= -4650"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $10 + 6 + 2 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-210$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 56"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - 2 n^{2} + 12 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=26}^{56}\\left(- 4 n + 14\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -4650"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 10,
+   "d": -4,
+   "m": 26,
+   "n_term": 56,
+   "sigma": -4650,
+   "sum_expr": "-2*n**2 + 12*n",
+   "terms": [
+    10,
+    6,
+    2
+   ],
+   "value": -210
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "149",
+   "2*n**2 - 11*n",
+   "20200"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-9 - 5 - 1 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $583$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -9 + (n - 1)(4) = 583",
+      "4 n - 13 = 583",
+      "n = 149"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-9) + (n - 1)(4)\\right]",
+      "S_n = \\frac{n}{2}\\left[4 n - 22\\right]",
+      "S_n = 2 n^{2} - 11 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=110}^{149}\\left(4 n - 13\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{149} - S_{109}",
+      "= \\left[2(149)^2 - 11(149)\\right] - \\left[2(109)^2 - 11(109)\\right]",
+      "= 20200"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-9 - 5 - 1 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $583$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 149"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 2 n^{2} - 11 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=110}^{149}\\left(4 n - 13\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 20200"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -9,
+   "d": 4,
+   "m": 110,
+   "n_term": 149,
+   "sigma": 20200,
+   "sum_expr": "2*n**2 - 11*n",
+   "terms": [
+    -9,
+    -5,
+    -1
+   ],
+   "value": 583
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "159",
+   "n**2 + 8*n",
+   "13800"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $9 + 11 + 13 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $325$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 9 + (n - 1)(2) = 325",
+      "2 n + 7 = 325",
+      "n = 159"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(9) + (n - 1)(2)\\right]",
+      "S_n = \\frac{n}{2}\\left[2 n + 16\\right]",
+      "S_n = n^{2} + 8 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=110}^{159}\\left(2 n + 7\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{159} - S_{109}",
+      "= \\left[(159)^2 + 8(159)\\right] - \\left[(109)^2 + 8(109)\\right]",
+      "= 13800"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $9 + 11 + 13 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $325$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 159"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = n^{2} + 8 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=110}^{159}\\left(2 n + 7\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 13800"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 9,
+   "d": 2,
+   "m": 110,
+   "n_term": 159,
+   "sigma": 13800,
+   "sum_expr": "n**2 + 8*n",
+   "terms": [
+    9,
+    11,
+    13
+   ],
+   "value": 325
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "175",
+   "n**2 - 3*n",
+   "10362"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-2 + 0 + 2 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $346$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -2 + (n - 1)(2) = 346",
+      "2 n - 4 = 346",
+      "n = 175"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-2) + (n - 1)(2)\\right]",
+      "S_n = \\frac{n}{2}\\left[2 n - 6\\right]",
+      "S_n = n^{2} - 3 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=143}^{175}\\left(2 n - 4\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{175} - S_{142}",
+      "= \\left[(175)^2 - 3(175)\\right] - \\left[(142)^2 - 3(142)\\right]",
+      "= 10362"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-2 + 0 + 2 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $346$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 175"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = n^{2} - 3 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=143}^{175}\\left(2 n - 4\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 10362"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "d": 2,
+   "m": 143,
+   "n_term": 175,
+   "sigma": 10362,
+   "sum_expr": "n**2 - 3*n",
+   "terms": [
+    -2,
+    0,
+    2
+   ],
+   "value": 346
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "87",
+   "-n**2 + 2*n",
+   "-2772"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $1 - 1 - 3 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-171$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 1 + (n - 1)(-2) = -171",
+      "- 2 n + 3 = -171",
+      "n = 87"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(1) + (n - 1)(-2)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 2 n + 4\\right]",
+      "S_n = - n^{2} + 2 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=70}^{87}\\left(- 2 n + 3\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{87} - S_{69}",
+      "= \\left[-(87)^2 + 2(87)\\right] - \\left[-(69)^2 + 2(69)\\right]",
+      "= -2772"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $1 - 1 - 3 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-171$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 87"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - n^{2} + 2 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=70}^{87}\\left(- 2 n + 3\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -2772"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 1,
+   "d": -2,
+   "m": 70,
+   "n_term": 87,
+   "sigma": -2772,
+   "sum_expr": "-n**2 + 2*n",
+   "terms": [
+    1,
+    -1,
+    -3
+   ],
+   "value": -171
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "174",
+   "-3*n**2 + 14*n",
+   "-66392"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $11 + 5 - 1 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-1027$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 11 + (n - 1)(-6) = -1027",
+      "- 6 n + 17 = -1027",
+      "n = 174"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(11) + (n - 1)(-6)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 6 n + 28\\right]",
+      "S_n = - 3 n^{2} + 14 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=89}^{174}\\left(- 6 n + 17\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{174} - S_{88}",
+      "= \\left[-3(174)^2 + 14(174)\\right] - \\left[-3(88)^2 + 14(88)\\right]",
+      "= -66392"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $11 + 5 - 1 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-1027$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 174"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - 3 n^{2} + 14 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=89}^{174}\\left(- 6 n + 17\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -66392"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 11,
+   "d": -6,
+   "m": 89,
+   "n_term": 174,
+   "sigma": -66392,
+   "sum_expr": "-3*n**2 + 14*n",
+   "terms": [
+    11,
+    5,
+    -1
+   ],
+   "value": -1027
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "173",
+   "-2*n**2 - 8*n",
+   "-15042"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-10 - 14 - 18 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-698$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -10 + (n - 1)(-4) = -698",
+      "- 4 n - 6 = -698",
+      "n = 173"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-10) + (n - 1)(-4)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 4 n - 16\\right]",
+      "S_n = - 2 n^{2} - 8 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=151}^{173}\\left(- 4 n - 6\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{173} - S_{150}",
+      "= \\left[-2(173)^2 - 8(173)\\right] - \\left[-2(150)^2 - 8(150)\\right]",
+      "= -15042"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-10 - 14 - 18 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-698$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 173"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - 2 n^{2} - 8 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=151}^{173}\\left(- 4 n - 6\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -15042"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -10,
+   "d": -4,
+   "m": 151,
+   "n_term": 173,
+   "sigma": -15042,
+   "sum_expr": "-2*n**2 - 8*n",
+   "terms": [
+    -10,
+    -14,
+    -18
+   ],
+   "value": -698
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "163",
+   "-n**2 + 8*n",
+   "-18056"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $7 + 5 + 3 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-317$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 7 + (n - 1)(-2) = -317",
+      "- 2 n + 9 = -317",
+      "n = 163"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(7) + (n - 1)(-2)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 2 n + 16\\right]",
+      "S_n = - n^{2} + 8 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=90}^{163}\\left(- 2 n + 9\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{163} - S_{89}",
+      "= \\left[-(163)^2 + 8(163)\\right] - \\left[-(89)^2 + 8(89)\\right]",
+      "= -18056"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $7 + 5 + 3 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-317$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 163"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - n^{2} + 8 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=90}^{163}\\left(- 2 n + 9\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -18056"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 7,
+   "d": -2,
+   "m": 90,
+   "n_term": 163,
+   "sigma": -18056,
+   "sum_expr": "-n**2 + 8*n",
+   "terms": [
+    7,
+    5,
+    3
+   ],
+   "value": -317
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "117",
+   "2*n**2 + 3*n",
+   "13365"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $5 + 9 + 13 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $469$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 5 + (n - 1)(4) = 469",
+      "4 n + 1 = 469",
+      "n = 117"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(5) + (n - 1)(4)\\right]",
+      "S_n = \\frac{n}{2}\\left[4 n + 6\\right]",
+      "S_n = 2 n^{2} + 3 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=85}^{117}\\left(4 n + 1\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{117} - S_{84}",
+      "= \\left[2(117)^2 + 3(117)\\right] - \\left[2(84)^2 + 3(84)\\right]",
+      "= 13365"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $5 + 9 + 13 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $469$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 117"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 2 n^{2} + 3 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=85}^{117}\\left(4 n + 1\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 13365"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 5,
+   "d": 4,
+   "m": 85,
+   "n_term": 117,
+   "sigma": 13365,
+   "sum_expr": "2*n**2 + 3*n",
+   "terms": [
+    5,
+    9,
+    13
+   ],
+   "value": 469
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "154",
+   "-2*n**2 - 5*n",
+   "-30814"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-7 - 11 - 15 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-619$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -7 + (n - 1)(-4) = -619",
+      "- 4 n - 3 = -619",
+      "n = 154"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-7) + (n - 1)(-4)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 4 n - 10\\right]",
+      "S_n = - 2 n^{2} - 5 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=93}^{154}\\left(- 4 n - 3\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{154} - S_{92}",
+      "= \\left[-2(154)^2 - 5(154)\\right] - \\left[-2(92)^2 - 5(92)\\right]",
+      "= -30814"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-7 - 11 - 15 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-619$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 154"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - 2 n^{2} - 5 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=93}^{154}\\left(- 4 n - 3\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -30814"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -7,
+   "d": -4,
+   "m": 93,
+   "n_term": 154,
+   "sigma": -30814,
+   "sum_expr": "-2*n**2 - 5*n",
+   "terms": [
+    -7,
+    -11,
+    -15
+   ],
+   "value": -619
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "173",
+   "3*n**2 - 12*n",
+   "73440"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-9 - 3 + 3 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $1023$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -9 + (n - 1)(6) = 1023",
+      "6 n - 15 = 1023",
+      "n = 173"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-9) + (n - 1)(6)\\right]",
+      "S_n = \\frac{n}{2}\\left[6 n - 24\\right]",
+      "S_n = 3 n^{2} - 12 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=72}^{173}\\left(6 n - 15\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{173} - S_{71}",
+      "= \\left[3(173)^2 - 12(173)\\right] - \\left[3(71)^2 - 12(71)\\right]",
+      "= 73440"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-9 - 3 + 3 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $1023$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 173"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 3 n^{2} - 12 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=72}^{173}\\left(6 n - 15\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 73440"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -9,
+   "d": 6,
+   "m": 72,
+   "n_term": 173,
+   "sigma": 73440,
+   "sum_expr": "3*n**2 - 12*n",
+   "terms": [
+    -9,
+    -3,
+    3
+   ],
+   "value": 1023
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "63",
+   "4*n**2 - 13*n",
+   "12882"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-9 - 1 + 7 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $487$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -9 + (n - 1)(8) = 487",
+      "8 n - 17 = 487",
+      "n = 63"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-9) + (n - 1)(8)\\right]",
+      "S_n = \\frac{n}{2}\\left[8 n - 26\\right]",
+      "S_n = 4 n^{2} - 13 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=26}^{63}\\left(8 n - 17\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{63} - S_{25}",
+      "= \\left[4(63)^2 - 13(63)\\right] - \\left[4(25)^2 - 13(25)\\right]",
+      "= 12882"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-9 - 1 + 7 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $487$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 63"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 4 n^{2} - 13 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=26}^{63}\\left(8 n - 17\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 12882"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -9,
+   "d": 8,
+   "m": 26,
+   "n_term": 63,
+   "sigma": 12882,
+   "sum_expr": "4*n**2 - 13*n",
+   "terms": [
+    -9,
+    -1,
+    7
+   ],
+   "value": 487
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "78",
+   "3*n**2 + 10*n",
+   "13579"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $13 + 19 + 25 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $475$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 13 + (n - 1)(6) = 475",
+      "6 n + 7 = 475",
+      "n = 78"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(13) + (n - 1)(6)\\right]",
+      "S_n = \\frac{n}{2}\\left[6 n + 20\\right]",
+      "S_n = 3 n^{2} + 10 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=42}^{78}\\left(6 n + 7\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{78} - S_{41}",
+      "= \\left[3(78)^2 + 10(78)\\right] - \\left[3(41)^2 + 10(41)\\right]",
+      "= 13579"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $13 + 19 + 25 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $475$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 78"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 3 n^{2} + 10 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=42}^{78}\\left(6 n + 7\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 13579"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 13,
+   "d": 6,
+   "m": 42,
+   "n_term": 78,
+   "sigma": 13579,
+   "sum_expr": "3*n**2 + 10*n",
+   "terms": [
+    13,
+    19,
+    25
+   ],
+   "value": 475
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "147",
+   "-2*n**2 + 7*n",
+   "-9810"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $5 + 1 - 3 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-579$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 5 + (n - 1)(-4) = -579",
+      "- 4 n + 9 = -579",
+      "n = 147"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(5) + (n - 1)(-4)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 4 n + 14\\right]",
+      "S_n = - 2 n^{2} + 7 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=130}^{147}\\left(- 4 n + 9\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{147} - S_{129}",
+      "= \\left[-2(147)^2 + 7(147)\\right] - \\left[-2(129)^2 + 7(129)\\right]",
+      "= -9810"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $5 + 1 - 3 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-579$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 147"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - 2 n^{2} + 7 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=130}^{147}\\left(- 4 n + 9\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -9810"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 5,
+   "d": -4,
+   "m": 130,
+   "n_term": 147,
+   "sigma": -9810,
+   "sum_expr": "-2*n**2 + 7*n",
+   "terms": [
+    5,
+    1,
+    -3
+   ],
+   "value": -579
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "46",
+   "-2*n**2 - n",
+   "-2067"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-3 - 7 - 11 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-183$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -3 + (n - 1)(-4) = -183",
+      "- 4 n + 1 = -183",
+      "n = 46"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-3) + (n - 1)(-4)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 4 n - 2\\right]",
+      "S_n = - 2 n^{2} - n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=34}^{46}\\left(- 4 n + 1\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{46} - S_{33}",
+      "= \\left[-2(46)^2 - (46)\\right] - \\left[-2(33)^2 - (33)\\right]",
+      "= -2067"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-3 - 7 - 11 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-183$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 46"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - 2 n^{2} - n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=34}^{46}\\left(- 4 n + 1\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -2067"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "d": -4,
+   "m": 34,
+   "n_term": 46,
+   "sigma": -2067,
+   "sum_expr": "-2*n**2 - n",
+   "terms": [
+    -3,
+    -7,
+    -11
+   ],
+   "value": -183
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "61",
+   "4*n**2 - 5*n",
+   "13079"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-1 + 7 + 15 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $479$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -1 + (n - 1)(8) = 479",
+      "8 n - 9 = 479",
+      "n = 61"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-1) + (n - 1)(8)\\right]",
+      "S_n = \\frac{n}{2}\\left[8 n - 10\\right]",
+      "S_n = 4 n^{2} - 5 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=21}^{61}\\left(8 n - 9\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{61} - S_{20}",
+      "= \\left[4(61)^2 - 5(61)\\right] - \\left[4(20)^2 - 5(20)\\right]",
+      "= 13079"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-1 + 7 + 15 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $479$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 61"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 4 n^{2} - 5 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=21}^{61}\\left(8 n - 9\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 13079"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "d": 8,
+   "m": 21,
+   "n_term": 61,
+   "sigma": 13079,
+   "sum_expr": "4*n**2 - 5*n",
+   "terms": [
+    -1,
+    7,
+    15
+   ],
+   "value": 479
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "189",
+   "3*n**2 + n",
+   "85592"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $4 + 10 + 16 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $1132$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 4 + (n - 1)(6) = 1132",
+      "6 n - 2 = 1132",
+      "n = 189"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(4) + (n - 1)(6)\\right]",
+      "S_n = \\frac{n}{2}\\left[6 n + 2\\right]",
+      "S_n = 3 n^{2} + n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=86}^{189}\\left(6 n - 2\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{189} - S_{85}",
+      "= \\left[3(189)^2 + (189)\\right] - \\left[3(85)^2 + (85)\\right]",
+      "= 85592"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $4 + 10 + 16 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $1132$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 189"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 3 n^{2} + n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=86}^{189}\\left(6 n - 2\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 85592"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "d": 6,
+   "m": 86,
+   "n_term": 189,
+   "sigma": 85592,
+   "sum_expr": "3*n**2 + n",
+   "terms": [
+    4,
+    10,
+    16
+   ],
+   "value": 1132
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "94",
+   "n**2 - 11*n",
+   "5940"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-10 - 8 - 6 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $176$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -10 + (n - 1)(2) = 176",
+      "2 n - 12 = 176",
+      "n = 94"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-10) + (n - 1)(2)\\right]",
+      "S_n = \\frac{n}{2}\\left[2 n - 22\\right]",
+      "S_n = n^{2} - 11 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=50}^{94}\\left(2 n - 12\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{94} - S_{49}",
+      "= \\left[(94)^2 - 11(94)\\right] - \\left[(49)^2 - 11(49)\\right]",
+      "= 5940"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-10 - 8 - 6 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $176$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 94"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = n^{2} - 11 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=50}^{94}\\left(2 n - 12\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 5940"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -10,
+   "d": 2,
+   "m": 50,
+   "n_term": 94,
+   "sigma": 5940,
+   "sum_expr": "n**2 - 11*n",
+   "terms": [
+    -10,
+    -8,
+    -6
+   ],
+   "value": 176
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "92",
+   "3*n**2 - 7*n",
+   "15732"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-4 + 2 + 8 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $542$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -4 + (n - 1)(6) = 542",
+      "6 n - 10 = 542",
+      "n = 92"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-4) + (n - 1)(6)\\right]",
+      "S_n = \\frac{n}{2}\\left[6 n - 14\\right]",
+      "S_n = 3 n^{2} - 7 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=57}^{92}\\left(6 n - 10\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{92} - S_{56}",
+      "= \\left[3(92)^2 - 7(92)\\right] - \\left[3(56)^2 - 7(56)\\right]",
+      "= 15732"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-4 + 2 + 8 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $542$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 92"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 3 n^{2} - 7 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=57}^{92}\\left(6 n - 10\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 15732"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -4,
+   "d": 6,
+   "m": 57,
+   "n_term": 92,
+   "sigma": 15732,
+   "sum_expr": "3*n**2 - 7*n",
+   "terms": [
+    -4,
+    2,
+    8
+   ],
+   "value": 542
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "110",
+   "3*n**2 + 4*n",
+   "21333"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $7 + 13 + 19 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $661$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 7 + (n - 1)(6) = 661",
+      "6 n + 1 = 661",
+      "n = 110"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(7) + (n - 1)(6)\\right]",
+      "S_n = \\frac{n}{2}\\left[6 n + 8\\right]",
+      "S_n = 3 n^{2} + 4 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=72}^{110}\\left(6 n + 1\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{110} - S_{71}",
+      "= \\left[3(110)^2 + 4(110)\\right] - \\left[3(71)^2 + 4(71)\\right]",
+      "= 21333"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $7 + 13 + 19 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $661$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 110"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 3 n^{2} + 4 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=72}^{110}\\left(6 n + 1\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 21333"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 7,
+   "d": 6,
+   "m": 72,
+   "n_term": 110,
+   "sigma": 21333,
+   "sum_expr": "3*n**2 + 4*n",
+   "terms": [
+    7,
+    13,
+    19
+   ],
+   "value": 661
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "73",
+   "-3*n**2 + 18*n",
+   "-5952"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $15 + 9 + 3 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-417$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 15 + (n - 1)(-6) = -417",
+      "- 6 n + 21 = -417",
+      "n = 73"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(15) + (n - 1)(-6)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 6 n + 36\\right]",
+      "S_n = - 3 n^{2} + 18 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=58}^{73}\\left(- 6 n + 21\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{73} - S_{57}",
+      "= \\left[-3(73)^2 + 18(73)\\right] - \\left[-3(57)^2 + 18(57)\\right]",
+      "= -5952"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $15 + 9 + 3 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-417$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 73"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - 3 n^{2} + 18 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=58}^{73}\\left(- 6 n + 21\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -5952"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 15,
+   "d": -6,
+   "m": 58,
+   "n_term": 73,
+   "sigma": -5952,
+   "sum_expr": "-3*n**2 + 18*n",
+   "terms": [
+    15,
+    9,
+    3
+   ],
+   "value": -417
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "128",
+   "2*n**2 - 10*n",
+   "5280"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-8 - 4 + 0 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $500$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -8 + (n - 1)(4) = 500",
+      "4 n - 12 = 500",
+      "n = 128"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-8) + (n - 1)(4)\\right]",
+      "S_n = \\frac{n}{2}\\left[4 n - 20\\right]",
+      "S_n = 2 n^{2} - 10 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=118}^{128}\\left(4 n - 12\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{128} - S_{117}",
+      "= \\left[2(128)^2 - 10(128)\\right] - \\left[2(117)^2 - 10(117)\\right]",
+      "= 5280"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-8 - 4 + 0 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $500$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 128"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 2 n^{2} - 10 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=118}^{128}\\left(4 n - 12\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 5280"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -8,
+   "d": 4,
+   "m": 118,
+   "n_term": 128,
+   "sigma": 5280,
+   "sum_expr": "2*n**2 - 10*n",
+   "terms": [
+    -8,
+    -4,
+    0
+   ],
+   "value": 500
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "179",
+   "-2*n**2 + 12*n",
+   "-51870"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $10 + 6 + 2 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-702$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 10 + (n - 1)(-4) = -702",
+      "- 4 n + 14 = -702",
+      "n = 179"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(10) + (n - 1)(-4)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 4 n + 24\\right]",
+      "S_n = - 2 n^{2} + 12 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=75}^{179}\\left(- 4 n + 14\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{179} - S_{74}",
+      "= \\left[-2(179)^2 + 12(179)\\right] - \\left[-2(74)^2 + 12(74)\\right]",
+      "= -51870"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $10 + 6 + 2 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-702$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 179"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - 2 n^{2} + 12 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=75}^{179}\\left(- 4 n + 14\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -51870"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 10,
+   "d": -4,
+   "m": 75,
+   "n_term": 179,
+   "sigma": -51870,
+   "sum_expr": "-2*n**2 + 12*n",
+   "terms": [
+    10,
+    6,
+    2
+   ],
+   "value": -702
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "66",
+   "-2*n**2 + 3*n",
+   "-4420"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $1 - 3 - 7 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-259$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 1 + (n - 1)(-4) = -259",
+      "- 4 n + 5 = -259",
+      "n = 66"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(1) + (n - 1)(-4)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 4 n + 6\\right]",
+      "S_n = - 2 n^{2} + 3 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=47}^{66}\\left(- 4 n + 5\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{66} - S_{46}",
+      "= \\left[-2(66)^2 + 3(66)\\right] - \\left[-2(46)^2 + 3(46)\\right]",
+      "= -4420"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $1 - 3 - 7 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-259$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 66"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - 2 n^{2} + 3 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=47}^{66}\\left(- 4 n + 5\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -4420"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 1,
+   "d": -4,
+   "m": 47,
+   "n_term": 66,
+   "sigma": -4420,
+   "sum_expr": "-2*n**2 + 3*n",
+   "terms": [
+    1,
+    -3,
+    -7
+   ],
+   "value": -259
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "131",
+   "2*n**2 - 4*n",
+   "10472"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-2 + 2 + 6 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $518$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -2 + (n - 1)(4) = 518",
+      "4 n - 6 = 518",
+      "n = 131"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-2) + (n - 1)(4)\\right]",
+      "S_n = \\frac{n}{2}\\left[4 n - 8\\right]",
+      "S_n = 2 n^{2} - 4 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=110}^{131}\\left(4 n - 6\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{131} - S_{109}",
+      "= \\left[2(131)^2 - 4(131)\\right] - \\left[2(109)^2 - 4(109)\\right]",
+      "= 10472"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-2 + 2 + 6 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $518$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 131"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 2 n^{2} - 4 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=110}^{131}\\left(4 n - 6\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 10472"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "d": 4,
+   "m": 110,
+   "n_term": 131,
+   "sigma": 10472,
+   "sum_expr": "2*n**2 - 4*n",
+   "terms": [
+    -2,
+    2,
+    6
+   ],
+   "value": 518
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "60",
+   "4*n**2 + 6*n",
+   "9932"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $10 + 18 + 26 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $482$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 10 + (n - 1)(8) = 482",
+      "8 n + 2 = 482",
+      "n = 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(10) + (n - 1)(8)\\right]",
+      "S_n = \\frac{n}{2}\\left[8 n + 12\\right]",
+      "S_n = 4 n^{2} + 6 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=35}^{60}\\left(8 n + 2\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{60} - S_{34}",
+      "= \\left[4(60)^2 + 6(60)\\right] - \\left[4(34)^2 + 6(34)\\right]",
+      "= 9932"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $10 + 18 + 26 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $482$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = 4 n^{2} + 6 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=35}^{60}\\left(8 n + 2\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 9932"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 10,
+   "d": 8,
+   "m": 35,
+   "n_term": 60,
+   "sigma": 9932,
+   "sum_expr": "4*n**2 + 6*n",
+   "terms": [
+    10,
+    18,
+    26
+   ],
+   "value": 482
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "141",
+   "-n**2 - 5*n",
+   "-3300"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-6 - 8 - 10 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-286$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = -6 + (n - 1)(-2) = -286",
+      "- 2 n - 4 = -286",
+      "n = 141"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(-6) + (n - 1)(-2)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 2 n - 10\\right]",
+      "S_n = - n^{2} - 5 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=130}^{141}\\left(- 2 n - 4\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{141} - S_{129}",
+      "= \\left[-(141)^2 - 5(141)\\right] - \\left[-(129)^2 - 5(129)\\right]",
+      "= -3300"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $-6 - 8 - 10 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-286$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 141"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - n^{2} - 5 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=130}^{141}\\left(- 2 n - 4\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -3300"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -6,
+   "d": -2,
+   "m": 130,
+   "n_term": 141,
+   "sigma": -3300,
+   "sum_expr": "-n**2 - 5*n",
+   "terms": [
+    -6,
+    -8,
+    -10
+   ],
+   "value": -286
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "136",
+   "-2*n**2 + 5*n",
+   "-29412"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $3 - 1 - 5 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-537$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 3 + (n - 1)(-4) = -537",
+      "- 4 n + 7 = -537",
+      "n = 136"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(3) + (n - 1)(-4)\\right]",
+      "S_n = \\frac{n}{2}\\left[- 4 n + 10\\right]",
+      "S_n = - 2 n^{2} + 5 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=61}^{136}\\left(- 4 n + 7\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{136} - S_{60}",
+      "= \\left[-2(136)^2 + 5(136)\\right] - \\left[-2(60)^2 + 5(60)\\right]",
+      "= -29412"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $3 - 1 - 5 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $-537$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 136"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = - 2 n^{2} + 5 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=61}^{136}\\left(- 4 n + 7\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= -29412"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "d": -4,
+   "m": 61,
+   "n_term": 136,
+   "sigma": -29412,
+   "sum_expr": "-2*n**2 + 5*n",
+   "terms": [
+    3,
+    -1,
+    -5
+   ],
+   "value": -537
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "135",
+   "n**2 + 10*n",
+   "12711"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $11 + 13 + 15 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $279$?",
+     "marks": 2,
+     "memo_steps": [
+      "T_n = 11 + (n - 1)(2) = 279",
+      "2 n + 9 = 279",
+      "n = 135"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = \\frac{n}{2}\\left[2(11) + (n - 1)(2)\\right]",
+      "S_n = \\frac{n}{2}\\left[2 n + 20\\right]",
+      "S_n = n^{2} + 10 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=79}^{135}\\left(2 n + 9\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "S_{135} - S_{78}",
+      "= \\left[(135)^2 + 10(135)\\right] - \\left[(78)^2 + 10(78)\\right]",
+      "= 12711"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given the arithmetic series $11 + 13 + 15 + \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Which term of the series is equal to $279$?",
+     "marks": 2,
+     "memo_steps": [
+      "n = 135"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine $S_n$, the sum of the first $n$ terms, in terms of $n$. Simplify fully.",
+     "marks": 2,
+     "memo_steps": [
+      "S_n = n^{2} + 10 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "\\sum_{n=79}^{135}\\left(2 n + 9\\right)",
+     "instruction": "Calculate the value of:",
+     "marks": 2,
+     "memo_steps": [
+      "= 12711"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 11,
+   "d": 2,
+   "m": 79,
+   "n_term": 135,
+   "sigma": 12711,
+   "sum_expr": "n**2 + 10*n",
+   "terms": [
+    11,
+    13,
+    15
+   ],
+   "value": 279
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "n_term"
+   },
+   {
+    "answer_form": "sum",
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_expr"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sigma"
+   }
+  ]
+ }
+}

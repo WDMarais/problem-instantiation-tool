@@ -1,0 +1,2972 @@
+{
+ "0": {
+  "canonicals": [
+   "24",
+   "6",
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ae8d3c7983113f13",
+   "instruction": "$n(\\mathscr{E}) = 24$, $n\\left((A \\cup B)'\\right) = 0$, $n(A) = 12$ and $n(B) = 18$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 24 - 0 = 24",
+      "n(A \\cap B) = 12 + 18 - 24 = 6 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "8a8be8b8e1eabb89",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 18 - 6 = 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ae8d3c7983113f13",
+   "instruction": "$n(\\mathscr{E}) = 24$, $n\\left((A \\cup B)'\\right) = 0$, $n(A) = 12$ and $n(B) = 18$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 12 + 18 - 24 = 6 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "8a8be8b8e1eabb89",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 18 - 6 = 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 6,
+   "answer_both": 6,
+   "answer_only": 12,
+   "b_only": 12,
+   "both": 6,
+   "n_a": 12,
+   "n_b": 18,
+   "n_total": 24,
+   "none": 0,
+   "only": "b",
+   "union": 24
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "12",
+   "1",
+   "2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 16$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 3$ and $n(B) = 10$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 16 - 4 = 12",
+      "n(A \\cap B) = 3 + 10 - 12 = 1 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "665338300cb00a11",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 3 - 1 = 2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 16$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 3$ and $n(B) = 10$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 3 + 10 - 12 = 1 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "665338300cb00a11",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 3 - 1 = 2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 2,
+   "answer_both": 1,
+   "answer_only": 2,
+   "b_only": 9,
+   "both": 1,
+   "n_a": 3,
+   "n_b": 10,
+   "n_total": 16,
+   "none": 4,
+   "only": "a",
+   "union": 12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "15",
+   "6",
+   "9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b4c094e35a242702",
+   "instruction": "$n(\\mathscr{E}) = 22$, $n\\left((A \\cup B)'\\right) = 7$, $n(A) = 15$ and $n(B) = 6$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 22 - 7 = 15",
+      "n(A \\cap B) = 15 + 6 - 15 = 6 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "23d4914f16b5fd66",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 15 - 6 = 9"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b4c094e35a242702",
+   "instruction": "$n(\\mathscr{E}) = 22$, $n\\left((A \\cup B)'\\right) = 7$, $n(A) = 15$ and $n(B) = 6$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 15 + 6 - 15 = 6 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "23d4914f16b5fd66",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 15 - 6 = 9"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 9,
+   "answer_both": 6,
+   "answer_only": 9,
+   "b_only": 0,
+   "both": 6,
+   "n_a": 15,
+   "n_b": 6,
+   "n_total": 22,
+   "none": 7,
+   "only": "a",
+   "union": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "22",
+   "7",
+   "7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b4c094e35a242702",
+   "instruction": "$n(\\mathscr{E}) = 29$, $n\\left((A \\cup B)'\\right) = 7$, $n(A) = 14$ and $n(B) = 15$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 29 - 7 = 22",
+      "n(A \\cap B) = 14 + 15 - 22 = 7 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "5e12f7dfc4152fb5",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 14 - 7 = 7"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b4c094e35a242702",
+   "instruction": "$n(\\mathscr{E}) = 29$, $n\\left((A \\cup B)'\\right) = 7$, $n(A) = 14$ and $n(B) = 15$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 14 + 15 - 22 = 7 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "5e12f7dfc4152fb5",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 14 - 7 = 7"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 7,
+   "answer_both": 7,
+   "answer_only": 7,
+   "b_only": 8,
+   "both": 7,
+   "n_a": 14,
+   "n_b": 15,
+   "n_total": 29,
+   "none": 7,
+   "only": "a",
+   "union": 22
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "21",
+   "10",
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "59ac4c41126767d6",
+   "instruction": "$n(\\mathscr{E}) = 29$, $n\\left((A \\cup B)'\\right) = 8$, $n(A) = 17$ and $n(B) = 14$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 29 - 8 = 21",
+      "n(A \\cap B) = 17 + 14 - 21 = 10 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "c561ef74dcd64373",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 14 - 10 = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "59ac4c41126767d6",
+   "instruction": "$n(\\mathscr{E}) = 29$, $n\\left((A \\cup B)'\\right) = 8$, $n(A) = 17$ and $n(B) = 14$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 17 + 14 - 21 = 10 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "c561ef74dcd64373",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 14 - 10 = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 7,
+   "answer_both": 10,
+   "answer_only": 4,
+   "b_only": 4,
+   "both": 10,
+   "n_a": 17,
+   "n_b": 14,
+   "n_total": 29,
+   "none": 8,
+   "only": "b",
+   "union": 21
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "18",
+   "10",
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c383a7cf0b8982a0",
+   "instruction": "$n(\\mathscr{E}) = 20$, $n\\left((A \\cup B)'\\right) = 2$, $n(A) = 14$ and $n(B) = 14$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 20 - 2 = 18",
+      "n(A \\cap B) = 14 + 14 - 18 = 10 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "d0b2b98f91201a7e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 14 - 10 = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c383a7cf0b8982a0",
+   "instruction": "$n(\\mathscr{E}) = 20$, $n\\left((A \\cup B)'\\right) = 2$, $n(A) = 14$ and $n(B) = 14$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 14 + 14 - 18 = 10 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "d0b2b98f91201a7e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 14 - 10 = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 4,
+   "answer_both": 10,
+   "answer_only": 4,
+   "b_only": 4,
+   "both": 10,
+   "n_a": 14,
+   "n_b": 14,
+   "n_total": 20,
+   "none": 2,
+   "only": "a",
+   "union": 18
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "20",
+   "10",
+   "1"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "59ac4c41126767d6",
+   "instruction": "$n(\\mathscr{E}) = 28$, $n\\left((A \\cup B)'\\right) = 8$, $n(A) = 11$ and $n(B) = 19$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 28 - 8 = 20",
+      "n(A \\cap B) = 11 + 19 - 20 = 10 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "11ca05d4f615d127",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 11 - 10 = 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "59ac4c41126767d6",
+   "instruction": "$n(\\mathscr{E}) = 28$, $n\\left((A \\cup B)'\\right) = 8$, $n(A) = 11$ and $n(B) = 19$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 11 + 19 - 20 = 10 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "11ca05d4f615d127",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 11 - 10 = 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 1,
+   "answer_both": 10,
+   "answer_only": 1,
+   "b_only": 9,
+   "both": 10,
+   "n_a": 11,
+   "n_b": 19,
+   "n_total": 28,
+   "none": 8,
+   "only": "a",
+   "union": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "11",
+   "8",
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ae8d3c7983113f13",
+   "instruction": "$n(\\mathscr{E}) = 11$, $n\\left((A \\cup B)'\\right) = 0$, $n(A) = 11$ and $n(B) = 8$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 11 - 0 = 11",
+      "n(A \\cap B) = 11 + 8 - 11 = 8 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "48e08e57824e3f23",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 11 - 8 = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ae8d3c7983113f13",
+   "instruction": "$n(\\mathscr{E}) = 11$, $n\\left((A \\cup B)'\\right) = 0$, $n(A) = 11$ and $n(B) = 8$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 11 + 8 - 11 = 8 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "48e08e57824e3f23",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 11 - 8 = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 3,
+   "answer_both": 8,
+   "answer_only": 3,
+   "b_only": 0,
+   "both": 8,
+   "n_a": 11,
+   "n_b": 8,
+   "n_total": 11,
+   "none": 0,
+   "only": "a",
+   "union": 11
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "19",
+   "7",
+   "7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 23$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 12$ and $n(B) = 14$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 23 - 4 = 19",
+      "n(A \\cap B) = 12 + 14 - 19 = 7 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "0d286cf5957673ec",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 14 - 7 = 7"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 23$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 12$ and $n(B) = 14$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 12 + 14 - 19 = 7 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "0d286cf5957673ec",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 14 - 7 = 7"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 5,
+   "answer_both": 7,
+   "answer_only": 7,
+   "b_only": 7,
+   "both": 7,
+   "n_a": 12,
+   "n_b": 14,
+   "n_total": 23,
+   "none": 4,
+   "only": "b",
+   "union": 19
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "18",
+   "4",
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8e86608944a68081",
+   "instruction": "$n(\\mathscr{E}) = 23$, $n\\left((A \\cup B)'\\right) = 5$, $n(A) = 12$ and $n(B) = 10$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 23 - 5 = 18",
+      "n(A \\cap B) = 12 + 10 - 18 = 4 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "16a4894009cbf1b8",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 10 - 4 = 6"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8e86608944a68081",
+   "instruction": "$n(\\mathscr{E}) = 23$, $n\\left((A \\cup B)'\\right) = 5$, $n(A) = 12$ and $n(B) = 10$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 12 + 10 - 18 = 4 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "16a4894009cbf1b8",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 10 - 4 = 6"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 8,
+   "answer_both": 4,
+   "answer_only": 6,
+   "b_only": 6,
+   "both": 4,
+   "n_a": 12,
+   "n_b": 10,
+   "n_total": 23,
+   "none": 5,
+   "only": "b",
+   "union": 18
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "13",
+   "10",
+   "1"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b4c094e35a242702",
+   "instruction": "$n(\\mathscr{E}) = 20$, $n\\left((A \\cup B)'\\right) = 7$, $n(A) = 12$ and $n(B) = 11$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 20 - 7 = 13",
+      "n(A \\cap B) = 12 + 11 - 13 = 10 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "6bb2c61829db5dfc",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 11 - 10 = 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b4c094e35a242702",
+   "instruction": "$n(\\mathscr{E}) = 20$, $n\\left((A \\cup B)'\\right) = 7$, $n(A) = 12$ and $n(B) = 11$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 12 + 11 - 13 = 10 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "6bb2c61829db5dfc",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 11 - 10 = 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 2,
+   "answer_both": 10,
+   "answer_only": 1,
+   "b_only": 1,
+   "both": 10,
+   "n_a": 12,
+   "n_b": 11,
+   "n_total": 20,
+   "none": 7,
+   "only": "b",
+   "union": 13
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "18",
+   "8",
+   "10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0f5237745d6a69c4",
+   "instruction": "$n(\\mathscr{E}) = 19$, $n\\left((A \\cup B)'\\right) = 1$, $n(A) = 18$ and $n(B) = 8$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 19 - 1 = 18",
+      "n(A \\cap B) = 18 + 8 - 18 = 8 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "e01f25fd6550112e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 18 - 8 = 10"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0f5237745d6a69c4",
+   "instruction": "$n(\\mathscr{E}) = 19$, $n\\left((A \\cup B)'\\right) = 1$, $n(A) = 18$ and $n(B) = 8$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 18 + 8 - 18 = 8 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "e01f25fd6550112e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 18 - 8 = 10"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 10,
+   "answer_both": 8,
+   "answer_only": 10,
+   "b_only": 0,
+   "both": 8,
+   "n_a": 18,
+   "n_b": 8,
+   "n_total": 19,
+   "none": 1,
+   "only": "a",
+   "union": 18
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "2",
+   "1",
+   "0"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8e86608944a68081",
+   "instruction": "$n(\\mathscr{E}) = 7$, $n\\left((A \\cup B)'\\right) = 5$, $n(A) = 1$ and $n(B) = 2$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 7 - 5 = 2",
+      "n(A \\cap B) = 1 + 2 - 2 = 1 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "a39916d362c274db",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 1 - 1 = 0"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8e86608944a68081",
+   "instruction": "$n(\\mathscr{E}) = 7$, $n\\left((A \\cup B)'\\right) = 5$, $n(A) = 1$ and $n(B) = 2$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 1 + 2 - 2 = 1 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "a39916d362c274db",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 1 - 1 = 0"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 0,
+   "answer_both": 1,
+   "answer_only": 0,
+   "b_only": 1,
+   "both": 1,
+   "n_a": 1,
+   "n_b": 2,
+   "n_total": 7,
+   "none": 5,
+   "only": "a",
+   "union": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "23",
+   "2",
+   "11"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 27$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 13$ and $n(B) = 12$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 27 - 4 = 23",
+      "n(A \\cap B) = 13 + 12 - 23 = 2 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "9300d6df913e7878",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 13 - 2 = 11"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 27$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 13$ and $n(B) = 12$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 13 + 12 - 23 = 2 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "9300d6df913e7878",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 13 - 2 = 11"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 11,
+   "answer_both": 2,
+   "answer_only": 11,
+   "b_only": 10,
+   "both": 2,
+   "n_a": 13,
+   "n_b": 12,
+   "n_total": 27,
+   "none": 4,
+   "only": "a",
+   "union": 23
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "14",
+   "6",
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 18$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 8$ and $n(B) = 12$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 18 - 4 = 14",
+      "n(A \\cap B) = 8 + 12 - 14 = 6 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "adcd4b4db684b388",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 12 - 6 = 6"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 18$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 8$ and $n(B) = 12$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 8 + 12 - 14 = 6 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "adcd4b4db684b388",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 12 - 6 = 6"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 2,
+   "answer_both": 6,
+   "answer_only": 6,
+   "b_only": 6,
+   "both": 6,
+   "n_a": 8,
+   "n_b": 12,
+   "n_total": 18,
+   "none": 4,
+   "only": "b",
+   "union": 14
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "5",
+   "0",
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2c90319bfdf6ed6e",
+   "instruction": "$n(\\mathscr{E}) = 14$, $n\\left((A \\cup B)'\\right) = 9$, $n(A) = 2$ and $n(B) = 3$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 14 - 9 = 5",
+      "n(A \\cap B) = 2 + 3 - 5 = 0 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "1b23c04e6769adab",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 3 - 0 = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2c90319bfdf6ed6e",
+   "instruction": "$n(\\mathscr{E}) = 14$, $n\\left((A \\cup B)'\\right) = 9$, $n(A) = 2$ and $n(B) = 3$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 2 + 3 - 5 = 0 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "1b23c04e6769adab",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 3 - 0 = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 2,
+   "answer_both": 0,
+   "answer_only": 3,
+   "b_only": 3,
+   "both": 0,
+   "n_a": 2,
+   "n_b": 3,
+   "n_total": 14,
+   "none": 9,
+   "only": "b",
+   "union": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "17",
+   "1",
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ae8d3c7983113f13",
+   "instruction": "$n(\\mathscr{E}) = 17$, $n\\left((A \\cup B)'\\right) = 0$, $n(A) = 13$ and $n(B) = 5$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 17 - 0 = 17",
+      "n(A \\cap B) = 13 + 5 - 17 = 1 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "ac3224716ae64e06",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 5 - 1 = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ae8d3c7983113f13",
+   "instruction": "$n(\\mathscr{E}) = 17$, $n\\left((A \\cup B)'\\right) = 0$, $n(A) = 13$ and $n(B) = 5$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 13 + 5 - 17 = 1 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "ac3224716ae64e06",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 5 - 1 = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 12,
+   "answer_both": 1,
+   "answer_only": 4,
+   "b_only": 4,
+   "both": 1,
+   "n_a": 13,
+   "n_b": 5,
+   "n_total": 17,
+   "none": 0,
+   "only": "b",
+   "union": 17
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "26",
+   "9",
+   "11"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c383a7cf0b8982a0",
+   "instruction": "$n(\\mathscr{E}) = 28$, $n\\left((A \\cup B)'\\right) = 2$, $n(A) = 20$ and $n(B) = 15$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 28 - 2 = 26",
+      "n(A \\cap B) = 20 + 15 - 26 = 9 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "f370c17e9e2382a4",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 20 - 9 = 11"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c383a7cf0b8982a0",
+   "instruction": "$n(\\mathscr{E}) = 28$, $n\\left((A \\cup B)'\\right) = 2$, $n(A) = 20$ and $n(B) = 15$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 20 + 15 - 26 = 9 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "f370c17e9e2382a4",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 20 - 9 = 11"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 11,
+   "answer_both": 9,
+   "answer_only": 11,
+   "b_only": 6,
+   "both": 9,
+   "n_a": 20,
+   "n_b": 15,
+   "n_total": 28,
+   "none": 2,
+   "only": "a",
+   "union": 26
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "18",
+   "0",
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "78407be5ff8b2e06",
+   "instruction": "$n(\\mathscr{E}) = 21$, $n\\left((A \\cup B)'\\right) = 3$, $n(A) = 6$ and $n(B) = 12$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 21 - 3 = 18",
+      "n(A \\cap B) = 6 + 12 - 18 = 0 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "71648181edcef9af",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 12 - 0 = 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "78407be5ff8b2e06",
+   "instruction": "$n(\\mathscr{E}) = 21$, $n\\left((A \\cup B)'\\right) = 3$, $n(A) = 6$ and $n(B) = 12$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 6 + 12 - 18 = 0 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "71648181edcef9af",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 12 - 0 = 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 6,
+   "answer_both": 0,
+   "answer_only": 12,
+   "b_only": 12,
+   "both": 0,
+   "n_a": 6,
+   "n_b": 12,
+   "n_total": 21,
+   "none": 3,
+   "only": "b",
+   "union": 18
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "24",
+   "10",
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "78407be5ff8b2e06",
+   "instruction": "$n(\\mathscr{E}) = 27$, $n\\left((A \\cup B)'\\right) = 3$, $n(A) = 21$ and $n(B) = 13$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 27 - 3 = 24",
+      "n(A \\cap B) = 21 + 13 - 24 = 10 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "ef080cff67b97437",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 13 - 10 = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "78407be5ff8b2e06",
+   "instruction": "$n(\\mathscr{E}) = 27$, $n\\left((A \\cup B)'\\right) = 3$, $n(A) = 21$ and $n(B) = 13$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 21 + 13 - 24 = 10 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "ef080cff67b97437",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 13 - 10 = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 11,
+   "answer_both": 10,
+   "answer_only": 3,
+   "b_only": 3,
+   "both": 10,
+   "n_a": 21,
+   "n_b": 13,
+   "n_total": 27,
+   "none": 3,
+   "only": "b",
+   "union": 24
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "21",
+   "4",
+   "10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 25$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 14$ and $n(B) = 11$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 25 - 4 = 21",
+      "n(A \\cap B) = 14 + 11 - 21 = 4 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "176f2e056d38103b",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 14 - 4 = 10"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 25$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 14$ and $n(B) = 11$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 14 + 11 - 21 = 4 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "176f2e056d38103b",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 14 - 4 = 10"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 10,
+   "answer_both": 4,
+   "answer_only": 10,
+   "b_only": 7,
+   "both": 4,
+   "n_a": 14,
+   "n_b": 11,
+   "n_total": 25,
+   "none": 4,
+   "only": "a",
+   "union": 21
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "14",
+   "2",
+   "1"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "59ac4c41126767d6",
+   "instruction": "$n(\\mathscr{E}) = 22$, $n\\left((A \\cup B)'\\right) = 8$, $n(A) = 3$ and $n(B) = 13$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 22 - 8 = 14",
+      "n(A \\cap B) = 3 + 13 - 14 = 2 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "876a088bdeccb622",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 3 - 2 = 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "59ac4c41126767d6",
+   "instruction": "$n(\\mathscr{E}) = 22$, $n\\left((A \\cup B)'\\right) = 8$, $n(A) = 3$ and $n(B) = 13$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 3 + 13 - 14 = 2 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "876a088bdeccb622",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 3 - 2 = 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 1,
+   "answer_both": 2,
+   "answer_only": 1,
+   "b_only": 11,
+   "both": 2,
+   "n_a": 3,
+   "n_b": 13,
+   "n_total": 22,
+   "none": 8,
+   "only": "a",
+   "union": 14
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "14",
+   "5",
+   "1"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2c90319bfdf6ed6e",
+   "instruction": "$n(\\mathscr{E}) = 23$, $n\\left((A \\cup B)'\\right) = 9$, $n(A) = 13$ and $n(B) = 6$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 23 - 9 = 14",
+      "n(A \\cap B) = 13 + 6 - 14 = 5 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "c2c083ffbcab7d7f",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 6 - 5 = 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2c90319bfdf6ed6e",
+   "instruction": "$n(\\mathscr{E}) = 23$, $n\\left((A \\cup B)'\\right) = 9$, $n(A) = 13$ and $n(B) = 6$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 13 + 6 - 14 = 5 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "c2c083ffbcab7d7f",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 6 - 5 = 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 8,
+   "answer_both": 5,
+   "answer_only": 1,
+   "b_only": 1,
+   "both": 5,
+   "n_a": 13,
+   "n_b": 6,
+   "n_total": 23,
+   "none": 9,
+   "only": "b",
+   "union": 14
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "20",
+   "8",
+   "9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c383a7cf0b8982a0",
+   "instruction": "$n(\\mathscr{E}) = 22$, $n\\left((A \\cup B)'\\right) = 2$, $n(A) = 11$ and $n(B) = 17$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 22 - 2 = 20",
+      "n(A \\cap B) = 11 + 17 - 20 = 8 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "39bd594bab1469c7",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 17 - 8 = 9"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c383a7cf0b8982a0",
+   "instruction": "$n(\\mathscr{E}) = 22$, $n\\left((A \\cup B)'\\right) = 2$, $n(A) = 11$ and $n(B) = 17$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 11 + 17 - 20 = 8 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "39bd594bab1469c7",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 17 - 8 = 9"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 3,
+   "answer_both": 8,
+   "answer_only": 9,
+   "b_only": 9,
+   "both": 8,
+   "n_a": 11,
+   "n_b": 17,
+   "n_total": 22,
+   "none": 2,
+   "only": "b",
+   "union": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "8",
+   "1",
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0fba9cf9fc99cba7",
+   "instruction": "$n(\\mathscr{E}) = 14$, $n\\left((A \\cup B)'\\right) = 6$, $n(A) = 4$ and $n(B) = 5$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 14 - 6 = 8",
+      "n(A \\cap B) = 4 + 5 - 8 = 1 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "bcd20f219ca109b8",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 5 - 1 = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0fba9cf9fc99cba7",
+   "instruction": "$n(\\mathscr{E}) = 14$, $n\\left((A \\cup B)'\\right) = 6$, $n(A) = 4$ and $n(B) = 5$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 4 + 5 - 8 = 1 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "bcd20f219ca109b8",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 5 - 1 = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 3,
+   "answer_both": 1,
+   "answer_only": 4,
+   "b_only": 4,
+   "both": 1,
+   "n_a": 4,
+   "n_b": 5,
+   "n_total": 14,
+   "none": 6,
+   "only": "b",
+   "union": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "18",
+   "5",
+   "9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "59ac4c41126767d6",
+   "instruction": "$n(\\mathscr{E}) = 26$, $n\\left((A \\cup B)'\\right) = 8$, $n(A) = 14$ and $n(B) = 9$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 26 - 8 = 18",
+      "n(A \\cap B) = 14 + 9 - 18 = 5 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "750d265fcf1da5f7",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 14 - 5 = 9"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "59ac4c41126767d6",
+   "instruction": "$n(\\mathscr{E}) = 26$, $n\\left((A \\cup B)'\\right) = 8$, $n(A) = 14$ and $n(B) = 9$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 14 + 9 - 18 = 5 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "750d265fcf1da5f7",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 14 - 5 = 9"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 9,
+   "answer_both": 5,
+   "answer_only": 9,
+   "b_only": 4,
+   "both": 5,
+   "n_a": 14,
+   "n_b": 9,
+   "n_total": 26,
+   "none": 8,
+   "only": "a",
+   "union": 18
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "22",
+   "1",
+   "9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b4c094e35a242702",
+   "instruction": "$n(\\mathscr{E}) = 29$, $n\\left((A \\cup B)'\\right) = 7$, $n(A) = 13$ and $n(B) = 10$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 29 - 7 = 22",
+      "n(A \\cap B) = 13 + 10 - 22 = 1 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "0cc131f9231f14ad",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 10 - 1 = 9"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b4c094e35a242702",
+   "instruction": "$n(\\mathscr{E}) = 29$, $n\\left((A \\cup B)'\\right) = 7$, $n(A) = 13$ and $n(B) = 10$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 13 + 10 - 22 = 1 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "0cc131f9231f14ad",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A' \\cap B)$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A' \\cap B) = 10 - 1 = 9"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 12,
+   "answer_both": 1,
+   "answer_only": 9,
+   "b_only": 9,
+   "both": 1,
+   "n_a": 13,
+   "n_b": 10,
+   "n_total": 29,
+   "none": 7,
+   "only": "b",
+   "union": 22
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "13",
+   "6",
+   "5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ae8d3c7983113f13",
+   "instruction": "$n(\\mathscr{E}) = 13$, $n\\left((A \\cup B)'\\right) = 0$, $n(A) = 11$ and $n(B) = 8$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 13 - 0 = 13",
+      "n(A \\cap B) = 11 + 8 - 13 = 6 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "49bed879bcb5182b",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 11 - 6 = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ae8d3c7983113f13",
+   "instruction": "$n(\\mathscr{E}) = 13$, $n\\left((A \\cup B)'\\right) = 0$, $n(A) = 11$ and $n(B) = 8$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 11 + 8 - 13 = 6 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "49bed879bcb5182b",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 11 - 6 = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 5,
+   "answer_both": 6,
+   "answer_only": 5,
+   "b_only": 2,
+   "both": 6,
+   "n_a": 11,
+   "n_b": 8,
+   "n_total": 13,
+   "none": 0,
+   "only": "a",
+   "union": 13
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "14",
+   "6",
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c383a7cf0b8982a0",
+   "instruction": "$n(\\mathscr{E}) = 16$, $n\\left((A \\cup B)'\\right) = 2$, $n(A) = 9$ and $n(B) = 11$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 16 - 2 = 14",
+      "n(A \\cap B) = 9 + 11 - 14 = 6 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "f33987b0f82ab683",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 9 - 6 = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c383a7cf0b8982a0",
+   "instruction": "$n(\\mathscr{E}) = 16$, $n\\left((A \\cup B)'\\right) = 2$, $n(A) = 9$ and $n(B) = 11$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 9 + 11 - 14 = 6 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "f33987b0f82ab683",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 9 - 6 = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 3,
+   "answer_both": 6,
+   "answer_only": 3,
+   "b_only": 5,
+   "both": 6,
+   "n_a": 9,
+   "n_b": 11,
+   "n_total": 16,
+   "none": 2,
+   "only": "a",
+   "union": 14
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "21",
+   "5",
+   "7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 25$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 12$ and $n(B) = 14$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cup B) = 25 - 4 = 21",
+      "n(A \\cap B) = 12 + 14 - 21 = 5 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "c3f5c6d923701bce",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 12 - 5 = 7"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6f81f17db53ab070",
+   "instruction": "$n(\\mathscr{E}) = 25$, $n\\left((A \\cup B)'\\right) = 4$, $n(A) = 12$ and $n(B) = 14$. The Venn diagram shows the count outside both sets.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B)$.",
+     "marks": 2,
+     "memo_steps": [
+      "n(A \\cap B) = 12 + 14 - 21 = 5 \\quad \\text{(the overlap is counted in both totals)}"
+     ],
+     "memo_svg": "c3f5c6d923701bce",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Find $n(A \\cap B')$.",
+     "marks": 1,
+     "memo_steps": [
+      "n(A \\cap B') = 12 - 5 = 7"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 7,
+   "answer_both": 5,
+   "answer_only": 7,
+   "b_only": 9,
+   "both": 5,
+   "n_a": 12,
+   "n_b": 14,
+   "n_total": 25,
+   "none": 4,
+   "only": "a",
+   "union": 21
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "union"
+   },
+   {
+    "implies_earlier": true,
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_both"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_only"
+   }
+  ]
+ }
+}

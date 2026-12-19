@@ -1,0 +1,6062 @@
+{
+ "0": {
+  "canonicals": [
+   "Interval(-4, 4)",
+   "180",
+   "Interval.open(0, 180)",
+   "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "Interval(-90, 90)",
+   "-cos(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2710c00b5660dd43",
+   "instruction": "The graphs of $f(x) = -4\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-4;\\ 4]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = 4\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x < 0",
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "-4\\cos x \\le 0 \\Rightarrow \\cos x \\ge 0",
+      "x \\in [-90^\\circ;\\ 90^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $45^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 45^\\circ)) = \\sin(2x - 90^\\circ) = - \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2710c00b5660dd43",
+   "instruction": "The graphs of $f(x) = -4\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-4;\\ 4]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-90^\\circ;\\ 90^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $45^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 45^\\circ)) = \\sin(2x - 90^\\circ) = - \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -4,
+   "answer_f_nonpositive": "Interval(-90, 90)",
+   "answer_increasing": "Interval.open(0, 180)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "answer_range": "Interval(-4, 4)",
+   "answer_shift": "-cos(2*x)",
+   "b": 2,
+   "boundary": 90,
+   "f_latex": "-4\\cos x",
+   "fneg_latex": "[-90^\\circ;\\ 90^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(0^\\circ;\\ 180^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
+   "q": 0,
+   "range_latex": "[-4;\\ 4]",
+   "shift_deg": 45,
+   "shift_latex": "- \\cos{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "Interval(-2, 6)",
+   "120",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "Union(Interval(-180, -120), Interval(120, 180))",
+   "-sin(3*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "11185b73f3251ae4",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -4\\,\\sin 3x\\,\\sin x < 0 \\Rightarrow \\sin 3x\\,\\sin x > 0",
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "4\\cos x + 2 \\le 0 \\Rightarrow \\cos x \\le - \\frac{1}{2}",
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "11185b73f3251ae4",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_f_nonpositive": "Union(Interval(-180, -120), Interval(120, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "120",
+   "answer_prod_negative": "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "answer_range": "Interval(-2, 6)",
+   "answer_shift": "-sin(3*x)",
+   "b": 3,
+   "boundary": 120,
+   "f_latex": "4\\cos x + 2",
+   "fneg_latex": "[-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin 3x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
+   "q": 2,
+   "range_latex": "[-2;\\ 6]",
+   "shift_deg": 60,
+   "shift_latex": "- \\sin{\\left(3 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "Interval(-2, 2)",
+   "360",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "Union(Interval(-180, -90), Interval(90, 180))",
+   "-sin(x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "824fb45fa049edb6",
+   "instruction": "The graphs of $f(x) = 2\\cos x$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -2\\,\\sin^2 x < 0 \\Rightarrow \\sin^2 x > 0",
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "2\\cos x \\le 0 \\Rightarrow \\cos x \\le 0",
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $180^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 180^\\circ) = - \\sin{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "824fb45fa049edb6",
+   "instruction": "The graphs of $f(x) = 2\\cos x$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $180^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 180^\\circ) = - \\sin{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "answer_f_nonpositive": "Union(Interval(-180, -90), Interval(90, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "360",
+   "answer_prod_negative": "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "answer_range": "Interval(-2, 2)",
+   "answer_shift": "-sin(x)",
+   "b": 1,
+   "boundary": 90,
+   "f_latex": "2\\cos x",
+   "fneg_latex": "[-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
+   "q": 0,
+   "range_latex": "[-2;\\ 2]",
+   "shift_deg": 180,
+   "shift_latex": "- \\sin{\\left(x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "Interval(-6, 2)",
+   "120",
+   "Interval.open(0, 180)",
+   "Union(Interval.open(-120, -60), Interval.open(60, 120))",
+   "Interval(-120, 120)",
+   "-sin(3*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b8831b46e8605109",
+   "instruction": "The graphs of $f(x) = -4\\cos x - 2$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-6;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = 4\\,\\sin 3x\\,\\sin x < 0 \\Rightarrow \\sin 3x\\,\\sin x < 0",
+      "x \\in (-120^\\circ;\\ -60^\\circ)\\ \\cup\\ (60^\\circ;\\ 120^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "-4\\cos x - 2 \\le 0 \\Rightarrow \\cos x \\ge - \\frac{1}{2}",
+      "x \\in [-120^\\circ;\\ 120^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b8831b46e8605109",
+   "instruction": "The graphs of $f(x) = -4\\cos x - 2$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-6;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-120^\\circ;\\ -60^\\circ)\\ \\cup\\ (60^\\circ;\\ 120^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-120^\\circ;\\ 120^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -4,
+   "answer_f_nonpositive": "Interval(-120, 120)",
+   "answer_increasing": "Interval.open(0, 180)",
+   "answer_period": "120",
+   "answer_prod_negative": "Union(Interval.open(-120, -60), Interval.open(60, 120))",
+   "answer_range": "Interval(-6, 2)",
+   "answer_shift": "-sin(3*x)",
+   "b": 3,
+   "boundary": 120,
+   "f_latex": "-4\\cos x - 2",
+   "fneg_latex": "[-120^\\circ;\\ 120^\\circ]",
+   "g_latex": "\\sin 3x",
+   "incr_latex": "(0^\\circ;\\ 180^\\circ)",
+   "prod_latex": "(-120^\\circ;\\ -60^\\circ)\\ \\cup\\ (60^\\circ;\\ 120^\\circ)",
+   "q": -2,
+   "range_latex": "[-6;\\ 2]",
+   "shift_deg": 60,
+   "shift_latex": "- \\sin{\\left(3 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "Interval(-6, 2)",
+   "180",
+   "Interval.open(0, 180)",
+   "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "Interval(-120, 120)",
+   "-cos(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4c3a73f06df84229",
+   "instruction": "The graphs of $f(x) = -4\\cos x - 2$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-6;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = 4\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x < 0",
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "-4\\cos x - 2 \\le 0 \\Rightarrow \\cos x \\ge - \\frac{1}{2}",
+      "x \\in [-120^\\circ;\\ 120^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $45^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 45^\\circ)) = \\sin(2x - 90^\\circ) = - \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4c3a73f06df84229",
+   "instruction": "The graphs of $f(x) = -4\\cos x - 2$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-6;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-120^\\circ;\\ 120^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $45^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 45^\\circ)) = \\sin(2x - 90^\\circ) = - \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -4,
+   "answer_f_nonpositive": "Interval(-120, 120)",
+   "answer_increasing": "Interval.open(0, 180)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "answer_range": "Interval(-6, 2)",
+   "answer_shift": "-cos(2*x)",
+   "b": 2,
+   "boundary": 120,
+   "f_latex": "-4\\cos x - 2",
+   "fneg_latex": "[-120^\\circ;\\ 120^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(0^\\circ;\\ 180^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
+   "q": -2,
+   "range_latex": "[-6;\\ 2]",
+   "shift_deg": 45,
+   "shift_latex": "- \\cos{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "Interval(-3, 1)",
+   "180",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-90, 0), Interval.open(0, 90))",
+   "Union(Interval(-180, -60), Interval(60, 180))",
+   "cos(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "55c76ed1cf8d43d5",
+   "instruction": "The graphs of $f(x) = 2\\cos x - 1$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 1]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -2\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x > 0",
+      "x \\in (-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "2\\cos x - 1 \\le 0 \\Rightarrow \\cos x \\le \\frac{1}{2}",
+      "x \\in [-180^\\circ;\\ -60^\\circ]\\ \\cup\\ [60^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $135^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 135^\\circ)) = \\sin(2x - 270^\\circ) = \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "55c76ed1cf8d43d5",
+   "instruction": "The graphs of $f(x) = 2\\cos x - 1$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 1]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -60^\\circ]\\ \\cup\\ [60^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $135^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 135^\\circ)) = \\sin(2x - 270^\\circ) = \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "answer_f_nonpositive": "Union(Interval(-180, -60), Interval(60, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-90, 0), Interval.open(0, 90))",
+   "answer_range": "Interval(-3, 1)",
+   "answer_shift": "cos(2*x)",
+   "b": 2,
+   "boundary": 60,
+   "f_latex": "2\\cos x - 1",
+   "fneg_latex": "[-180^\\circ;\\ -60^\\circ]\\ \\cup\\ [60^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)",
+   "q": -1,
+   "range_latex": "[-3;\\ 1]",
+   "shift_deg": 135,
+   "shift_latex": "\\cos{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "Interval(-1, 3)",
+   "120",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "Union(Interval(-180, -120), Interval(120, 180))",
+   "-sin(3*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "24262d3c91c76617",
+   "instruction": "The graphs of $f(x) = 2\\cos x + 1$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-1;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -2\\,\\sin 3x\\,\\sin x < 0 \\Rightarrow \\sin 3x\\,\\sin x > 0",
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "2\\cos x + 1 \\le 0 \\Rightarrow \\cos x \\le - \\frac{1}{2}",
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "24262d3c91c76617",
+   "instruction": "The graphs of $f(x) = 2\\cos x + 1$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-1;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "answer_f_nonpositive": "Union(Interval(-180, -120), Interval(120, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "120",
+   "answer_prod_negative": "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "answer_range": "Interval(-1, 3)",
+   "answer_shift": "-sin(3*x)",
+   "b": 3,
+   "boundary": 120,
+   "f_latex": "2\\cos x + 1",
+   "fneg_latex": "[-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin 3x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
+   "q": 1,
+   "range_latex": "[-1;\\ 3]",
+   "shift_deg": 60,
+   "shift_latex": "- \\sin{\\left(3 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "Interval(-2, 6)",
+   "360",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "Union(Interval(-180, -120), Interval(120, 180))",
+   "cos(x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "05a411a22a792360",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -4\\,\\sin^2 x < 0 \\Rightarrow \\sin^2 x > 0",
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "4\\cos x + 2 \\le 0 \\Rightarrow \\cos x \\le - \\frac{1}{2}",
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $270^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 270^\\circ) = \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "05a411a22a792360",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $270^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 270^\\circ) = \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_f_nonpositive": "Union(Interval(-180, -120), Interval(120, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "360",
+   "answer_prod_negative": "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "answer_range": "Interval(-2, 6)",
+   "answer_shift": "cos(x)",
+   "b": 1,
+   "boundary": 120,
+   "f_latex": "4\\cos x + 2",
+   "fneg_latex": "[-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
+   "q": 2,
+   "range_latex": "[-2;\\ 6]",
+   "shift_deg": 270,
+   "shift_latex": "\\cos{\\left(x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "Interval(-3, 1)",
+   "180",
+   "Interval.open(0, 180)",
+   "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "Interval(-120, 120)",
+   "-sin(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "56f2995c342f63a9",
+   "instruction": "The graphs of $f(x) = -2\\cos x - 1$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 1]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 2\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = 2\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x < 0",
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "-2\\cos x - 1 \\le 0 \\Rightarrow \\cos x \\ge - \\frac{1}{2}",
+      "x \\in [-120^\\circ;\\ 120^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 90^\\circ)) = \\sin(2x - 180^\\circ) = - \\sin{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "56f2995c342f63a9",
+   "instruction": "The graphs of $f(x) = -2\\cos x - 1$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 1]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 2\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-120^\\circ;\\ 120^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 90^\\circ)) = \\sin(2x - 180^\\circ) = - \\sin{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "answer_f_nonpositive": "Interval(-120, 120)",
+   "answer_increasing": "Interval.open(0, 180)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "answer_range": "Interval(-3, 1)",
+   "answer_shift": "-sin(2*x)",
+   "b": 2,
+   "boundary": 120,
+   "f_latex": "-2\\cos x - 1",
+   "fneg_latex": "[-120^\\circ;\\ 120^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(0^\\circ;\\ 180^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
+   "q": -1,
+   "range_latex": "[-3;\\ 1]",
+   "shift_deg": 90,
+   "shift_latex": "- \\sin{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "Interval(-2, 2)",
+   "180",
+   "Interval.open(0, 180)",
+   "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "Interval(-90, 90)",
+   "-sin(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f6cd94ac0cf0ca44",
+   "instruction": "The graphs of $f(x) = -2\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 2\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = 2\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x < 0",
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "-2\\cos x \\le 0 \\Rightarrow \\cos x \\ge 0",
+      "x \\in [-90^\\circ;\\ 90^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 90^\\circ)) = \\sin(2x - 180^\\circ) = - \\sin{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f6cd94ac0cf0ca44",
+   "instruction": "The graphs of $f(x) = -2\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 2\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-90^\\circ;\\ 90^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 90^\\circ)) = \\sin(2x - 180^\\circ) = - \\sin{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "answer_f_nonpositive": "Interval(-90, 90)",
+   "answer_increasing": "Interval.open(0, 180)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "answer_range": "Interval(-2, 2)",
+   "answer_shift": "-sin(2*x)",
+   "b": 2,
+   "boundary": 90,
+   "f_latex": "-2\\cos x",
+   "fneg_latex": "[-90^\\circ;\\ 90^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(0^\\circ;\\ 180^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
+   "q": 0,
+   "range_latex": "[-2;\\ 2]",
+   "shift_deg": 90,
+   "shift_latex": "- \\sin{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "Interval(-2, 6)",
+   "360",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "Union(Interval(-180, -120), Interval(120, 180))",
+   "cos(x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "05a411a22a792360",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -4\\,\\sin^2 x < 0 \\Rightarrow \\sin^2 x > 0",
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "4\\cos x + 2 \\le 0 \\Rightarrow \\cos x \\le - \\frac{1}{2}",
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $270^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 270^\\circ) = \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "05a411a22a792360",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $270^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 270^\\circ) = \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_f_nonpositive": "Union(Interval(-180, -120), Interval(120, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "360",
+   "answer_prod_negative": "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "answer_range": "Interval(-2, 6)",
+   "answer_shift": "cos(x)",
+   "b": 1,
+   "boundary": 120,
+   "f_latex": "4\\cos x + 2",
+   "fneg_latex": "[-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
+   "q": 2,
+   "range_latex": "[-2;\\ 6]",
+   "shift_deg": 270,
+   "shift_latex": "\\cos{\\left(x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "Interval(-3, 3)",
+   "360",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "Union(Interval(-180, -90), Interval(90, 180))",
+   "cos(x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "67154d8565b1fb3c",
+   "instruction": "The graphs of $f(x) = 3\\cos x$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -3\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -3\\,\\sin^2 x < 0 \\Rightarrow \\sin^2 x > 0",
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "3\\cos x \\le 0 \\Rightarrow \\cos x \\le 0",
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $270^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 270^\\circ) = \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "67154d8565b1fb3c",
+   "instruction": "The graphs of $f(x) = 3\\cos x$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -3\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $270^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 270^\\circ) = \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "answer_f_nonpositive": "Union(Interval(-180, -90), Interval(90, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "360",
+   "answer_prod_negative": "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "answer_range": "Interval(-3, 3)",
+   "answer_shift": "cos(x)",
+   "b": 1,
+   "boundary": 90,
+   "f_latex": "3\\cos x",
+   "fneg_latex": "[-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
+   "q": 0,
+   "range_latex": "[-3;\\ 3]",
+   "shift_deg": 270,
+   "shift_latex": "\\cos{\\left(x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "Interval(-4, 4)",
+   "360",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "Union(Interval(-180, -90), Interval(90, 180))",
+   "-cos(x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b8478d144be4b82e",
+   "instruction": "The graphs of $f(x) = 4\\cos x$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-4;\\ 4]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -4\\,\\sin^2 x < 0 \\Rightarrow \\sin^2 x > 0",
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "4\\cos x \\le 0 \\Rightarrow \\cos x \\le 0",
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 90^\\circ) = - \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b8478d144be4b82e",
+   "instruction": "The graphs of $f(x) = 4\\cos x$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-4;\\ 4]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 90^\\circ) = - \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_f_nonpositive": "Union(Interval(-180, -90), Interval(90, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "360",
+   "answer_prod_negative": "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "answer_range": "Interval(-4, 4)",
+   "answer_shift": "-cos(x)",
+   "b": 1,
+   "boundary": 90,
+   "f_latex": "4\\cos x",
+   "fneg_latex": "[-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
+   "q": 0,
+   "range_latex": "[-4;\\ 4]",
+   "shift_deg": 90,
+   "shift_latex": "- \\cos{\\left(x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "Interval(-3, 3)",
+   "120",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "Union(Interval(-180, -90), Interval(90, 180))",
+   "-sin(3*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "bddac371a3d569f7",
+   "instruction": "The graphs of $f(x) = 3\\cos x$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -3\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -3\\,\\sin 3x\\,\\sin x < 0 \\Rightarrow \\sin 3x\\,\\sin x > 0",
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "3\\cos x \\le 0 \\Rightarrow \\cos x \\le 0",
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "bddac371a3d569f7",
+   "instruction": "The graphs of $f(x) = 3\\cos x$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -3\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "answer_f_nonpositive": "Union(Interval(-180, -90), Interval(90, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "120",
+   "answer_prod_negative": "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "answer_range": "Interval(-3, 3)",
+   "answer_shift": "-sin(3*x)",
+   "b": 3,
+   "boundary": 90,
+   "f_latex": "3\\cos x",
+   "fneg_latex": "[-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin 3x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
+   "q": 0,
+   "range_latex": "[-3;\\ 3]",
+   "shift_deg": 60,
+   "shift_latex": "- \\sin{\\left(3 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "Interval(-2, 6)",
+   "180",
+   "Interval.open(0, 180)",
+   "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "Interval(-60, 60)",
+   "cos(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "20e8f08985baa9da",
+   "instruction": "The graphs of $f(x) = -4\\cos x + 2$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = 4\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x < 0",
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "-4\\cos x + 2 \\le 0 \\Rightarrow \\cos x \\ge \\frac{1}{2}",
+      "x \\in [-60^\\circ;\\ 60^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $135^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 135^\\circ)) = \\sin(2x - 270^\\circ) = \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "20e8f08985baa9da",
+   "instruction": "The graphs of $f(x) = -4\\cos x + 2$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-60^\\circ;\\ 60^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $135^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 135^\\circ)) = \\sin(2x - 270^\\circ) = \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -4,
+   "answer_f_nonpositive": "Interval(-60, 60)",
+   "answer_increasing": "Interval.open(0, 180)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "answer_range": "Interval(-2, 6)",
+   "answer_shift": "cos(2*x)",
+   "b": 2,
+   "boundary": 60,
+   "f_latex": "-4\\cos x + 2",
+   "fneg_latex": "[-60^\\circ;\\ 60^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(0^\\circ;\\ 180^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
+   "q": 2,
+   "range_latex": "[-2;\\ 6]",
+   "shift_deg": 135,
+   "shift_latex": "\\cos{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "Interval(-2, 6)",
+   "360",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "Union(Interval(-180, -120), Interval(120, 180))",
+   "-cos(x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "05a411a22a792360",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -4\\,\\sin^2 x < 0 \\Rightarrow \\sin^2 x > 0",
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "4\\cos x + 2 \\le 0 \\Rightarrow \\cos x \\le - \\frac{1}{2}",
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 90^\\circ) = - \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "05a411a22a792360",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 90^\\circ) = - \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_f_nonpositive": "Union(Interval(-180, -120), Interval(120, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "360",
+   "answer_prod_negative": "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "answer_range": "Interval(-2, 6)",
+   "answer_shift": "-cos(x)",
+   "b": 1,
+   "boundary": 120,
+   "f_latex": "4\\cos x + 2",
+   "fneg_latex": "[-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
+   "q": 2,
+   "range_latex": "[-2;\\ 6]",
+   "shift_deg": 90,
+   "shift_latex": "- \\cos{\\left(x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "Interval(-4, 4)",
+   "180",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-90, 0), Interval.open(0, 90))",
+   "Union(Interval(-180, -90), Interval(90, 180))",
+   "-cos(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "abdb781b5dbc1b8a",
+   "instruction": "The graphs of $f(x) = 4\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-4;\\ 4]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -4\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x > 0",
+      "x \\in (-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "4\\cos x \\le 0 \\Rightarrow \\cos x \\le 0",
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $45^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 45^\\circ)) = \\sin(2x - 90^\\circ) = - \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "abdb781b5dbc1b8a",
+   "instruction": "The graphs of $f(x) = 4\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-4;\\ 4]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $45^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 45^\\circ)) = \\sin(2x - 90^\\circ) = - \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_f_nonpositive": "Union(Interval(-180, -90), Interval(90, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-90, 0), Interval.open(0, 90))",
+   "answer_range": "Interval(-4, 4)",
+   "answer_shift": "-cos(2*x)",
+   "b": 2,
+   "boundary": 90,
+   "f_latex": "4\\cos x",
+   "fneg_latex": "[-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)",
+   "q": 0,
+   "range_latex": "[-4;\\ 4]",
+   "shift_deg": 45,
+   "shift_latex": "- \\cos{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "Interval(-3, 3)",
+   "180",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-90, 0), Interval.open(0, 90))",
+   "Union(Interval(-180, -90), Interval(90, 180))",
+   "-cos(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5977486152dc7547",
+   "instruction": "The graphs of $f(x) = 3\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -3\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -3\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x > 0",
+      "x \\in (-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "3\\cos x \\le 0 \\Rightarrow \\cos x \\le 0",
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $45^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 45^\\circ)) = \\sin(2x - 90^\\circ) = - \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5977486152dc7547",
+   "instruction": "The graphs of $f(x) = 3\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -3\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $45^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 45^\\circ)) = \\sin(2x - 90^\\circ) = - \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "answer_f_nonpositive": "Union(Interval(-180, -90), Interval(90, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-90, 0), Interval.open(0, 90))",
+   "answer_range": "Interval(-3, 3)",
+   "answer_shift": "-cos(2*x)",
+   "b": 2,
+   "boundary": 90,
+   "f_latex": "3\\cos x",
+   "fneg_latex": "[-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)",
+   "q": 0,
+   "range_latex": "[-3;\\ 3]",
+   "shift_deg": 45,
+   "shift_latex": "- \\cos{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "Interval(-6, 2)",
+   "360",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "Union(Interval(-180, -60), Interval(60, 180))",
+   "-cos(x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5af265d331c629f0",
+   "instruction": "The graphs of $f(x) = 4\\cos x - 2$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-6;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -4\\,\\sin^2 x < 0 \\Rightarrow \\sin^2 x > 0",
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "4\\cos x - 2 \\le 0 \\Rightarrow \\cos x \\le \\frac{1}{2}",
+      "x \\in [-180^\\circ;\\ -60^\\circ]\\ \\cup\\ [60^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 90^\\circ) = - \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5af265d331c629f0",
+   "instruction": "The graphs of $f(x) = 4\\cos x - 2$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-6;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -60^\\circ]\\ \\cup\\ [60^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 90^\\circ) = - \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_f_nonpositive": "Union(Interval(-180, -60), Interval(60, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "360",
+   "answer_prod_negative": "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "answer_range": "Interval(-6, 2)",
+   "answer_shift": "-cos(x)",
+   "b": 1,
+   "boundary": 60,
+   "f_latex": "4\\cos x - 2",
+   "fneg_latex": "[-180^\\circ;\\ -60^\\circ]\\ \\cup\\ [60^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
+   "q": -2,
+   "range_latex": "[-6;\\ 2]",
+   "shift_deg": 90,
+   "shift_latex": "- \\cos{\\left(x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "Interval(-3, 3)",
+   "360",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "Union(Interval(-180, -90), Interval(90, 180))",
+   "cos(x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "67154d8565b1fb3c",
+   "instruction": "The graphs of $f(x) = 3\\cos x$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -3\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -3\\,\\sin^2 x < 0 \\Rightarrow \\sin^2 x > 0",
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "3\\cos x \\le 0 \\Rightarrow \\cos x \\le 0",
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $270^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 270^\\circ) = \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "67154d8565b1fb3c",
+   "instruction": "The graphs of $f(x) = 3\\cos x$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -3\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $270^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 270^\\circ) = \\cos{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "answer_f_nonpositive": "Union(Interval(-180, -90), Interval(90, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "360",
+   "answer_prod_negative": "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "answer_range": "Interval(-3, 3)",
+   "answer_shift": "cos(x)",
+   "b": 1,
+   "boundary": 90,
+   "f_latex": "3\\cos x",
+   "fneg_latex": "[-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
+   "q": 0,
+   "range_latex": "[-3;\\ 3]",
+   "shift_deg": 270,
+   "shift_latex": "\\cos{\\left(x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "Interval(-3, 3)",
+   "180",
+   "Interval.open(0, 180)",
+   "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "Interval(-90, 90)",
+   "-sin(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5141144993a168df",
+   "instruction": "The graphs of $f(x) = -3\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 3\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = 3\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x < 0",
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "-3\\cos x \\le 0 \\Rightarrow \\cos x \\ge 0",
+      "x \\in [-90^\\circ;\\ 90^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 90^\\circ)) = \\sin(2x - 180^\\circ) = - \\sin{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5141144993a168df",
+   "instruction": "The graphs of $f(x) = -3\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 3\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-90^\\circ;\\ 90^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 90^\\circ)) = \\sin(2x - 180^\\circ) = - \\sin{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "answer_f_nonpositive": "Interval(-90, 90)",
+   "answer_increasing": "Interval.open(0, 180)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "answer_range": "Interval(-3, 3)",
+   "answer_shift": "-sin(2*x)",
+   "b": 2,
+   "boundary": 90,
+   "f_latex": "-3\\cos x",
+   "fneg_latex": "[-90^\\circ;\\ 90^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(0^\\circ;\\ 180^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
+   "q": 0,
+   "range_latex": "[-3;\\ 3]",
+   "shift_deg": 90,
+   "shift_latex": "- \\sin{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "Interval(-1, 3)",
+   "120",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "Union(Interval(-180, -120), Interval(120, 180))",
+   "cos(3*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "24262d3c91c76617",
+   "instruction": "The graphs of $f(x) = 2\\cos x + 1$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-1;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -2\\,\\sin 3x\\,\\sin x < 0 \\Rightarrow \\sin 3x\\,\\sin x > 0",
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "2\\cos x + 1 \\le 0 \\Rightarrow \\cos x \\le - \\frac{1}{2}",
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 90^\\circ)) = \\sin(3x - 270^\\circ) = \\cos{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "24262d3c91c76617",
+   "instruction": "The graphs of $f(x) = 2\\cos x + 1$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-1;\\ 3]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $90^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 90^\\circ)) = \\sin(3x - 270^\\circ) = \\cos{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "answer_f_nonpositive": "Union(Interval(-180, -120), Interval(120, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "120",
+   "answer_prod_negative": "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "answer_range": "Interval(-1, 3)",
+   "answer_shift": "cos(3*x)",
+   "b": 3,
+   "boundary": 120,
+   "f_latex": "2\\cos x + 1",
+   "fneg_latex": "[-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin 3x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
+   "q": 1,
+   "range_latex": "[-1;\\ 3]",
+   "shift_deg": 90,
+   "shift_latex": "\\cos{\\left(3 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "Interval(-2, 2)",
+   "360",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "Union(Interval(-180, -90), Interval(90, 180))",
+   "-sin(x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "824fb45fa049edb6",
+   "instruction": "The graphs of $f(x) = 2\\cos x$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -2\\,\\sin^2 x < 0 \\Rightarrow \\sin^2 x > 0",
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "2\\cos x \\le 0 \\Rightarrow \\cos x \\le 0",
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $180^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 180^\\circ) = - \\sin{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "824fb45fa049edb6",
+   "instruction": "The graphs of $f(x) = 2\\cos x$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $180^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 180^\\circ) = - \\sin{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "answer_f_nonpositive": "Union(Interval(-180, -90), Interval(90, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "360",
+   "answer_prod_negative": "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "answer_range": "Interval(-2, 2)",
+   "answer_shift": "-sin(x)",
+   "b": 1,
+   "boundary": 90,
+   "f_latex": "2\\cos x",
+   "fneg_latex": "[-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
+   "q": 0,
+   "range_latex": "[-2;\\ 2]",
+   "shift_deg": 180,
+   "shift_latex": "- \\sin{\\left(x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "Interval(-2, 6)",
+   "120",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "Union(Interval(-180, -120), Interval(120, 180))",
+   "-sin(3*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "11185b73f3251ae4",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -4\\,\\sin 3x\\,\\sin x < 0 \\Rightarrow \\sin 3x\\,\\sin x > 0",
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "4\\cos x + 2 \\le 0 \\Rightarrow \\cos x \\le - \\frac{1}{2}",
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "11185b73f3251ae4",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_f_nonpositive": "Union(Interval(-180, -120), Interval(120, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "120",
+   "answer_prod_negative": "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "answer_range": "Interval(-2, 6)",
+   "answer_shift": "-sin(3*x)",
+   "b": 3,
+   "boundary": 120,
+   "f_latex": "4\\cos x + 2",
+   "fneg_latex": "[-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin 3x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
+   "q": 2,
+   "range_latex": "[-2;\\ 6]",
+   "shift_deg": 60,
+   "shift_latex": "- \\sin{\\left(3 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "Interval(-2, 6)",
+   "180",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-90, 0), Interval.open(0, 90))",
+   "Union(Interval(-180, -120), Interval(120, 180))",
+   "cos(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "7185602db4cd3dcc",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -4\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x > 0",
+      "x \\in (-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "4\\cos x + 2 \\le 0 \\Rightarrow \\cos x \\le - \\frac{1}{2}",
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $135^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 135^\\circ)) = \\sin(2x - 270^\\circ) = \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "7185602db4cd3dcc",
+   "instruction": "The graphs of $f(x) = 4\\cos x + 2$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $135^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 135^\\circ)) = \\sin(2x - 270^\\circ) = \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_f_nonpositive": "Union(Interval(-180, -120), Interval(120, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-90, 0), Interval.open(0, 90))",
+   "answer_range": "Interval(-2, 6)",
+   "answer_shift": "cos(2*x)",
+   "b": 2,
+   "boundary": 120,
+   "f_latex": "4\\cos x + 2",
+   "fneg_latex": "[-180^\\circ;\\ -120^\\circ]\\ \\cup\\ [120^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-90^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 90^\\circ)",
+   "q": 2,
+   "range_latex": "[-2;\\ 6]",
+   "shift_deg": 135,
+   "shift_latex": "\\cos{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "Interval(-2, 2)",
+   "180",
+   "Interval.open(0, 180)",
+   "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "Interval(-90, 90)",
+   "cos(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f6cd94ac0cf0ca44",
+   "instruction": "The graphs of $f(x) = -2\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 2\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = 2\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x < 0",
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "-2\\cos x \\le 0 \\Rightarrow \\cos x \\ge 0",
+      "x \\in [-90^\\circ;\\ 90^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $135^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 135^\\circ)) = \\sin(2x - 270^\\circ) = \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f6cd94ac0cf0ca44",
+   "instruction": "The graphs of $f(x) = -2\\cos x$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 2\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-90^\\circ;\\ 90^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $135^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 135^\\circ)) = \\sin(2x - 270^\\circ) = \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "answer_f_nonpositive": "Interval(-90, 90)",
+   "answer_increasing": "Interval.open(0, 180)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "answer_range": "Interval(-2, 2)",
+   "answer_shift": "cos(2*x)",
+   "b": 2,
+   "boundary": 90,
+   "f_latex": "-2\\cos x",
+   "fneg_latex": "[-90^\\circ;\\ 90^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(0^\\circ;\\ 180^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
+   "q": 0,
+   "range_latex": "[-2;\\ 2]",
+   "shift_deg": 135,
+   "shift_latex": "\\cos{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "Interval(-4, 4)",
+   "120",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "Union(Interval(-180, -90), Interval(90, 180))",
+   "-sin(3*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "54439f5b5d2945f3",
+   "instruction": "The graphs of $f(x) = 4\\cos x$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-4;\\ 4]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -4\\,\\sin 3x\\,\\sin x < 0 \\Rightarrow \\sin 3x\\,\\sin x > 0",
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "4\\cos x \\le 0 \\Rightarrow \\cos x \\le 0",
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "54439f5b5d2945f3",
+   "instruction": "The graphs of $f(x) = 4\\cos x$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-4;\\ 4]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -4\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 4,
+   "answer_f_nonpositive": "Union(Interval(-180, -90), Interval(90, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "120",
+   "answer_prod_negative": "Union(Interval.open(-180, -120), Interval.open(-60, 0), Interval.open(0, 60), Interval.open(120, 180))",
+   "answer_range": "Interval(-4, 4)",
+   "answer_shift": "-sin(3*x)",
+   "b": 3,
+   "boundary": 90,
+   "f_latex": "4\\cos x",
+   "fneg_latex": "[-180^\\circ;\\ -90^\\circ]\\ \\cup\\ [90^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin 3x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -120^\\circ)\\ \\cup\\ (-60^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 60^\\circ)\\ \\cup\\ (120^\\circ;\\ 180^\\circ)",
+   "q": 0,
+   "range_latex": "[-4;\\ 4]",
+   "shift_deg": 60,
+   "shift_latex": "- \\sin{\\left(3 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "Interval(-3, 1)",
+   "360",
+   "Interval.open(-180, 0)",
+   "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "Union(Interval(-180, -60), Interval(60, 180))",
+   "-sin(x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "744a22b8438a0293",
+   "instruction": "The graphs of $f(x) = 2\\cos x - 1$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 1]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = -2\\,\\sin^2 x < 0 \\Rightarrow \\sin^2 x > 0",
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "2\\cos x - 1 \\le 0 \\Rightarrow \\cos x \\le \\frac{1}{2}",
+      "x \\in [-180^\\circ;\\ -60^\\circ]\\ \\cup\\ [60^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $180^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 180^\\circ) = - \\sin{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "744a22b8438a0293",
+   "instruction": "The graphs of $f(x) = 2\\cos x - 1$ and $g(x) = \\sin x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-3;\\ 1]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{1} = 360^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = -2\\sin x > 0 \\Rightarrow \\sin x < 0 \\Rightarrow x \\in (-180^\\circ;\\ 0^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-180^\\circ;\\ -60^\\circ]\\ \\cup\\ [60^\\circ;\\ 180^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $180^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(x - 180^\\circ) = - \\sin{\\left(x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "answer_f_nonpositive": "Union(Interval(-180, -60), Interval(60, 180))",
+   "answer_increasing": "Interval.open(-180, 0)",
+   "answer_period": "360",
+   "answer_prod_negative": "Union(Interval.open(-180, 0), Interval.open(0, 180))",
+   "answer_range": "Interval(-3, 1)",
+   "answer_shift": "-sin(x)",
+   "b": 1,
+   "boundary": 60,
+   "f_latex": "2\\cos x - 1",
+   "fneg_latex": "[-180^\\circ;\\ -60^\\circ]\\ \\cup\\ [60^\\circ;\\ 180^\\circ]",
+   "g_latex": "\\sin x",
+   "incr_latex": "(-180^\\circ;\\ 0^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ 0^\\circ)\\ \\cup\\ (0^\\circ;\\ 180^\\circ)",
+   "q": -1,
+   "range_latex": "[-3;\\ 1]",
+   "shift_deg": 180,
+   "shift_latex": "- \\sin{\\left(x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "Interval(-2, 6)",
+   "180",
+   "Interval.open(0, 180)",
+   "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "Interval(-60, 60)",
+   "-cos(2*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "20e8f08985baa9da",
+   "instruction": "The graphs of $f(x) = -4\\cos x + 2$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = 4\\,\\sin 2x\\,\\sin x < 0 \\Rightarrow \\sin 2x\\,\\sin x < 0",
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "-4\\cos x + 2 \\le 0 \\Rightarrow \\cos x \\ge \\frac{1}{2}",
+      "x \\in [-60^\\circ;\\ 60^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $45^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 45^\\circ)) = \\sin(2x - 90^\\circ) = - \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "20e8f08985baa9da",
+   "instruction": "The graphs of $f(x) = -4\\cos x + 2$ and $g(x) = \\sin 2x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-2;\\ 6]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{2} = 180^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-60^\\circ;\\ 60^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $45^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(2(x - 45^\\circ)) = \\sin(2x - 90^\\circ) = - \\cos{\\left(2 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -4,
+   "answer_f_nonpositive": "Interval(-60, 60)",
+   "answer_increasing": "Interval.open(0, 180)",
+   "answer_period": "180",
+   "answer_prod_negative": "Union(Interval.open(-180, -90), Interval.open(90, 180))",
+   "answer_range": "Interval(-2, 6)",
+   "answer_shift": "-cos(2*x)",
+   "b": 2,
+   "boundary": 60,
+   "f_latex": "-4\\cos x + 2",
+   "fneg_latex": "[-60^\\circ;\\ 60^\\circ]",
+   "g_latex": "\\sin 2x",
+   "incr_latex": "(0^\\circ;\\ 180^\\circ)",
+   "prod_latex": "(-180^\\circ;\\ -90^\\circ)\\ \\cup\\ (90^\\circ;\\ 180^\\circ)",
+   "q": 2,
+   "range_latex": "[-2;\\ 6]",
+   "shift_deg": 45,
+   "shift_latex": "- \\cos{\\left(2 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "Interval(-6, 2)",
+   "120",
+   "Interval.open(0, 180)",
+   "Union(Interval.open(-120, -60), Interval.open(60, 120))",
+   "Interval(-120, 120)",
+   "-sin(3*x)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b8831b46e8605109",
+   "instruction": "The graphs of $f(x) = -4\\cos x - 2$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-6;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "g\\cdot f' = 4\\,\\sin 3x\\,\\sin x < 0 \\Rightarrow \\sin 3x\\,\\sin x < 0",
+      "x \\in (-120^\\circ;\\ -60^\\circ)\\ \\cup\\ (60^\\circ;\\ 120^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "-4\\cos x - 2 \\le 0 \\Rightarrow \\cos x \\ge - \\frac{1}{2}",
+      "x \\in [-120^\\circ;\\ 120^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b8831b46e8605109",
+   "instruction": "The graphs of $f(x) = -4\\cos x - 2$ and $g(x) = \\sin 3x$ are drawn for $x \\in [-180^\\circ;\\ 180^\\circ]$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\in [-6;\\ 2]"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the period of $g$.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{period} = \\frac{360^\\circ}{3} = 120^\\circ"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "For which values of $x$ is $f$ increasing?",
+     "marks": 1,
+     "memo_steps": [
+      "f'(x) = 4\\sin x > 0 \\Rightarrow \\sin x > 0 \\Rightarrow x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $g(x)\\cdot f'(x) < 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (-120^\\circ;\\ -60^\\circ)\\ \\cup\\ (60^\\circ;\\ 120^\\circ)"
+     ],
+     "suffix": "4.1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 3,
+     "memo_steps": [
+      "x \\in [-120^\\circ;\\ 120^\\circ]"
+     ],
+     "suffix": "4.2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The graph of $g$ is shifted $60^\\circ$ to the right to obtain $h$. Determine the equation of $h$ in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = \\sin(3(x - 60^\\circ)) = \\sin(3x - 180^\\circ) = - \\sin{\\left(3 x \\right)}"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -4,
+   "answer_f_nonpositive": "Interval(-120, 120)",
+   "answer_increasing": "Interval.open(0, 180)",
+   "answer_period": "120",
+   "answer_prod_negative": "Union(Interval.open(-120, -60), Interval.open(60, 120))",
+   "answer_range": "Interval(-6, 2)",
+   "answer_shift": "-sin(3*x)",
+   "b": 3,
+   "boundary": 120,
+   "f_latex": "-4\\cos x - 2",
+   "fneg_latex": "[-120^\\circ;\\ 120^\\circ]",
+   "g_latex": "\\sin 3x",
+   "incr_latex": "(0^\\circ;\\ 180^\\circ)",
+   "prod_latex": "(-120^\\circ;\\ -60^\\circ)\\ \\cup\\ (60^\\circ;\\ 120^\\circ)",
+   "q": -2,
+   "range_latex": "[-6;\\ 2]",
+   "shift_deg": 60,
+   "shift_latex": "- \\sin{\\left(3 x \\right)}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_range"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_period"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "answer_increasing"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_prod_negative"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 3,
+    "param_key": "answer_f_nonpositive"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_shift"
+   }
+  ]
+ }
+}

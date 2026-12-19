@@ -1,0 +1,3902 @@
+{
+ "0": {
+  "canonicals": [
+   "24/25",
+   "-336/625",
+   "-527/625"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3162bcddd3abf0b3",
+   "instruction": "In the diagram, $P(24;\\ -7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(24)^2 + (-7)^2} = 25",
+      "\\cos A = \\frac{x}{r} = \\frac{24}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = - \\frac{7}{25}",
+      "\\sin 2A = 2\\sin A\\cos A",
+      "= 2\\left(- \\frac{7}{25}\\right)\\left(\\frac{24}{25}\\right) = - \\frac{336}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A + B)$, given that $\\cos B = - \\frac{7}{25}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B < 0 \\text{ on } (180^\\circ;\\ 360^\\circ) \\text{ only in quadrant 3}",
+      "\\sin B = - \\frac{24}{25}",
+      "\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B",
+      "= (- \\frac{7}{25})(- \\frac{7}{25}) + (\\frac{24}{25})(- \\frac{24}{25}) = - \\frac{527}{625}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3162bcddd3abf0b3",
+   "instruction": "In the diagram, $P(24;\\ -7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = \\frac{24}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\left(- \\frac{7}{25}\\right)\\left(\\frac{24}{25}\\right) = - \\frac{336}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A + B)$, given that $\\cos B = - \\frac{7}{25}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{7}{25})(- \\frac{7}{25}) + (\\frac{24}{25})(- \\frac{24}{25}) = - \\frac{527}{625}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-527/625",
+   "answer_double": "-336/625",
+   "answer_ratio": "24/25",
+   "comp_fn": "sin",
+   "dbl": "sin",
+   "fn1": "cos",
+   "fn_b": "cos",
+   "hi": 360,
+   "lo": 180,
+   "op": 1,
+   "other_a": "-7/25",
+   "other_b": "-24/25",
+   "quad_b": 3,
+   "r": "25",
+   "value_b": "-7/25",
+   "x": 24,
+   "y": -7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "5/13",
+   "119/169",
+   "-204/325"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "84b311d8c339d99b",
+   "instruction": "In the diagram, $P(12;\\ 5)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(12)^2 + (5)^2} = 13",
+      "\\sin A = \\frac{y}{r} = \\frac{5}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{12}{13}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(\\frac{12}{13}\\right)^2 - \\left(\\frac{5}{13}\\right)^2 = \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = - \\frac{24}{25}$ and $0^\\circ < B < 180^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B < 0 \\text{ on } (0^\\circ;\\ 180^\\circ) \\text{ only in quadrant 2}",
+      "\\sin B = \\frac{7}{25}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (\\frac{5}{13})(- \\frac{24}{25}) - (\\frac{12}{13})(\\frac{7}{25}) = - \\frac{204}{325}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "84b311d8c339d99b",
+   "instruction": "In the diagram, $P(12;\\ 5)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{y}{r} = \\frac{5}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(\\frac{12}{13}\\right)^2 - \\left(\\frac{5}{13}\\right)^2 = \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = - \\frac{24}{25}$ and $0^\\circ < B < 180^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{5}{13})(- \\frac{24}{25}) - (\\frac{12}{13})(\\frac{7}{25}) = - \\frac{204}{325}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-204/325",
+   "answer_double": "119/169",
+   "answer_ratio": "5/13",
+   "comp_fn": "sin",
+   "dbl": "cos",
+   "fn1": "sin",
+   "fn_b": "cos",
+   "hi": 180,
+   "lo": 0,
+   "op": -1,
+   "other_a": "12/13",
+   "other_b": "7/25",
+   "quad_b": 2,
+   "r": "13",
+   "value_b": "-24/25",
+   "x": 12,
+   "y": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "3/5",
+   "24/25",
+   "3/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3b9b41729852c266",
+   "instruction": "In the diagram, $P(3;\\ 4)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(3)^2 + (4)^2} = 5",
+      "\\cos A = \\frac{x}{r} = \\frac{3}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{4}{5}",
+      "\\sin 2A = 2\\sin A\\cos A",
+      "= 2\\left(\\frac{4}{5}\\right)\\left(\\frac{3}{5}\\right) = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\sin B = \\frac{24}{25}$ and $90^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B > 0 \\text{ on } (90^\\circ;\\ 360^\\circ) \\text{ only in quadrant 2}",
+      "\\cos B = - \\frac{7}{25}",
+      "\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B",
+      "= (\\frac{3}{5})(- \\frac{7}{25}) + (\\frac{4}{5})(\\frac{24}{25}) = \\frac{3}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3b9b41729852c266",
+   "instruction": "In the diagram, $P(3;\\ 4)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = \\frac{3}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\left(\\frac{4}{5}\\right)\\left(\\frac{3}{5}\\right) = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\sin B = \\frac{24}{25}$ and $90^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{3}{5})(- \\frac{7}{25}) + (\\frac{4}{5})(\\frac{24}{25}) = \\frac{3}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "3/5",
+   "answer_double": "24/25",
+   "answer_ratio": "3/5",
+   "comp_fn": "cos",
+   "dbl": "sin",
+   "fn1": "cos",
+   "fn_b": "sin",
+   "hi": 360,
+   "lo": 90,
+   "op": -1,
+   "other_a": "4/5",
+   "other_b": "-7/25",
+   "quad_b": 2,
+   "r": "5",
+   "value_b": "24/25",
+   "x": 3,
+   "y": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "-7/25",
+   "527/625",
+   "253/325"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3162bcddd3abf0b3",
+   "instruction": "In the diagram, $P(24;\\ -7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(24)^2 + (-7)^2} = 25",
+      "\\sin A = \\frac{y}{r} = - \\frac{7}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{24}{25}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(\\frac{24}{25}\\right)^2 - \\left(- \\frac{7}{25}\\right)^2 = \\frac{527}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\cos B = \\frac{12}{13}$ and $0^\\circ < B < 180^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B > 0 \\text{ on } (0^\\circ;\\ 180^\\circ) \\text{ only in quadrant 1}",
+      "\\sin B = \\frac{5}{13}",
+      "\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B",
+      "= (\\frac{24}{25})(\\frac{12}{13}) + (- \\frac{7}{25})(\\frac{5}{13}) = \\frac{253}{325}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3162bcddd3abf0b3",
+   "instruction": "In the diagram, $P(24;\\ -7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{y}{r} = - \\frac{7}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(\\frac{24}{25}\\right)^2 - \\left(- \\frac{7}{25}\\right)^2 = \\frac{527}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\cos B = \\frac{12}{13}$ and $0^\\circ < B < 180^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{24}{25})(\\frac{12}{13}) + (- \\frac{7}{25})(\\frac{5}{13}) = \\frac{253}{325}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "253/325",
+   "answer_double": "527/625",
+   "answer_ratio": "-7/25",
+   "comp_fn": "cos",
+   "dbl": "cos",
+   "fn1": "sin",
+   "fn_b": "cos",
+   "hi": 180,
+   "lo": 0,
+   "op": -1,
+   "other_a": "24/25",
+   "other_b": "5/13",
+   "quad_b": 1,
+   "r": "25",
+   "value_b": "12/13",
+   "x": 24,
+   "y": -7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "-7/25",
+   "336/625",
+   "117/125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4bd917840310e7b2",
+   "instruction": "In the diagram, $P(-7;\\ -24)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-7)^2 + (-24)^2} = 25",
+      "\\cos A = \\frac{x}{r} = - \\frac{7}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = - \\frac{24}{25}",
+      "\\sin 2A = 2\\sin A\\cos A",
+      "= 2\\left(- \\frac{24}{25}\\right)\\left(- \\frac{7}{25}\\right) = \\frac{336}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A + B)$, given that $\\cos B = - \\frac{4}{5}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B < 0 \\text{ on } (180^\\circ;\\ 360^\\circ) \\text{ only in quadrant 3}",
+      "\\sin B = - \\frac{3}{5}",
+      "\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B",
+      "= (- \\frac{24}{25})(- \\frac{4}{5}) + (- \\frac{7}{25})(- \\frac{3}{5}) = \\frac{117}{125}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4bd917840310e7b2",
+   "instruction": "In the diagram, $P(-7;\\ -24)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = - \\frac{7}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\left(- \\frac{24}{25}\\right)\\left(- \\frac{7}{25}\\right) = \\frac{336}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A + B)$, given that $\\cos B = - \\frac{4}{5}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{24}{25})(- \\frac{4}{5}) + (- \\frac{7}{25})(- \\frac{3}{5}) = \\frac{117}{125}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "117/125",
+   "answer_double": "336/625",
+   "answer_ratio": "-7/25",
+   "comp_fn": "sin",
+   "dbl": "sin",
+   "fn1": "cos",
+   "fn_b": "cos",
+   "hi": 360,
+   "lo": 180,
+   "op": 1,
+   "other_a": "-24/25",
+   "other_b": "-3/5",
+   "quad_b": 3,
+   "r": "25",
+   "value_b": "-4/5",
+   "x": -7,
+   "y": -24
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-8/17",
+   "-161/289",
+   "21/221"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f24f263c4cf8e946",
+   "instruction": "In the diagram, $P(-8;\\ 15)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-8)^2 + (15)^2} = 17",
+      "\\cos A = \\frac{x}{r} = - \\frac{8}{17}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{15}{17}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(- \\frac{8}{17}\\right)^2 - \\left(\\frac{15}{17}\\right)^2 = - \\frac{161}{289}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = \\frac{12}{13}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B > 0 \\text{ on } (90^\\circ;\\ 270^\\circ) \\text{ only in quadrant 2}",
+      "\\cos B = - \\frac{5}{13}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (\\frac{15}{17})(- \\frac{5}{13}) - (- \\frac{8}{17})(\\frac{12}{13}) = \\frac{21}{221}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f24f263c4cf8e946",
+   "instruction": "In the diagram, $P(-8;\\ 15)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = - \\frac{8}{17}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(- \\frac{8}{17}\\right)^2 - \\left(\\frac{15}{17}\\right)^2 = - \\frac{161}{289}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = \\frac{12}{13}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{15}{17})(- \\frac{5}{13}) - (- \\frac{8}{17})(\\frac{12}{13}) = \\frac{21}{221}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "21/221",
+   "answer_double": "-161/289",
+   "answer_ratio": "-8/17",
+   "comp_fn": "sin",
+   "dbl": "cos",
+   "fn1": "cos",
+   "fn_b": "sin",
+   "hi": 270,
+   "lo": 90,
+   "op": -1,
+   "other_a": "15/17",
+   "other_b": "-5/13",
+   "quad_b": 2,
+   "r": "17",
+   "value_b": "12/13",
+   "x": -8,
+   "y": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "3/5",
+   "-24/25",
+   "36/85"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "04b8d7684a3f14fd",
+   "instruction": "In the diagram, $P(-4;\\ 3)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-4)^2 + (3)^2} = 5",
+      "\\sin A = \\frac{y}{r} = \\frac{3}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = - \\frac{4}{5}",
+      "\\sin 2A = 2\\sin A\\cos A",
+      "= 2\\left(\\frac{3}{5}\\right)\\left(- \\frac{4}{5}\\right) = - \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\cos B = - \\frac{15}{17}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B < 0 \\text{ on } (180^\\circ;\\ 360^\\circ) \\text{ only in quadrant 3}",
+      "\\sin B = - \\frac{8}{17}",
+      "\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B",
+      "= (- \\frac{4}{5})(- \\frac{15}{17}) + (\\frac{3}{5})(- \\frac{8}{17}) = \\frac{36}{85}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "04b8d7684a3f14fd",
+   "instruction": "In the diagram, $P(-4;\\ 3)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{y}{r} = \\frac{3}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\left(\\frac{3}{5}\\right)\\left(- \\frac{4}{5}\\right) = - \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\cos B = - \\frac{15}{17}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{4}{5})(- \\frac{15}{17}) + (\\frac{3}{5})(- \\frac{8}{17}) = \\frac{36}{85}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "36/85",
+   "answer_double": "-24/25",
+   "answer_ratio": "3/5",
+   "comp_fn": "cos",
+   "dbl": "sin",
+   "fn1": "sin",
+   "fn_b": "cos",
+   "hi": 360,
+   "lo": 180,
+   "op": -1,
+   "other_a": "-4/5",
+   "other_b": "-8/17",
+   "quad_b": 3,
+   "r": "5",
+   "value_b": "-15/17",
+   "x": -4,
+   "y": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "5/13",
+   "-119/169",
+   "-33/65"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ba741578a5f1f79a",
+   "instruction": "In the diagram, $P(5;\\ 12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(5)^2 + (12)^2} = 13",
+      "\\cos A = \\frac{x}{r} = \\frac{5}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{12}{13}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(\\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = - \\frac{3}{5}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B < 0 \\text{ on } (90^\\circ;\\ 270^\\circ) \\text{ only in quadrant 3}",
+      "\\cos B = - \\frac{4}{5}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (\\frac{12}{13})(- \\frac{4}{5}) - (\\frac{5}{13})(- \\frac{3}{5}) = - \\frac{33}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ba741578a5f1f79a",
+   "instruction": "In the diagram, $P(5;\\ 12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = \\frac{5}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(\\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = - \\frac{3}{5}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{12}{13})(- \\frac{4}{5}) - (\\frac{5}{13})(- \\frac{3}{5}) = - \\frac{33}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-33/65",
+   "answer_double": "-119/169",
+   "answer_ratio": "5/13",
+   "comp_fn": "sin",
+   "dbl": "cos",
+   "fn1": "cos",
+   "fn_b": "sin",
+   "hi": 270,
+   "lo": 90,
+   "op": -1,
+   "other_a": "12/13",
+   "other_b": "-4/5",
+   "quad_b": 3,
+   "r": "13",
+   "value_b": "-3/5",
+   "x": 5,
+   "y": 12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "-15/17",
+   "-161/289",
+   "-297/425"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e3b48faf5b0be970",
+   "instruction": "In the diagram, $P(-8;\\ -15)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-8)^2 + (-15)^2} = 17",
+      "\\sin A = \\frac{y}{r} = - \\frac{15}{17}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = - \\frac{8}{17}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(- \\frac{8}{17}\\right)^2 - \\left(- \\frac{15}{17}\\right)^2 = - \\frac{161}{289}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = \\frac{7}{25}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B > 0 \\text{ on } (180^\\circ;\\ 360^\\circ) \\text{ only in quadrant 4}",
+      "\\sin B = - \\frac{24}{25}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (- \\frac{15}{17})(\\frac{7}{25}) - (- \\frac{8}{17})(- \\frac{24}{25}) = - \\frac{297}{425}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e3b48faf5b0be970",
+   "instruction": "In the diagram, $P(-8;\\ -15)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{y}{r} = - \\frac{15}{17}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(- \\frac{8}{17}\\right)^2 - \\left(- \\frac{15}{17}\\right)^2 = - \\frac{161}{289}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = \\frac{7}{25}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{15}{17})(\\frac{7}{25}) - (- \\frac{8}{17})(- \\frac{24}{25}) = - \\frac{297}{425}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-297/425",
+   "answer_double": "-161/289",
+   "answer_ratio": "-15/17",
+   "comp_fn": "sin",
+   "dbl": "cos",
+   "fn1": "sin",
+   "fn_b": "cos",
+   "hi": 360,
+   "lo": 180,
+   "op": -1,
+   "other_a": "-8/17",
+   "other_b": "-24/25",
+   "quad_b": 4,
+   "r": "17",
+   "value_b": "7/25",
+   "x": -8,
+   "y": -15
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "-7/25",
+   "527/625",
+   "-416/425"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "eaca658181be8146",
+   "instruction": "In the diagram, $P(-24;\\ -7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-24)^2 + (-7)^2} = 25",
+      "\\sin A = \\frac{y}{r} = - \\frac{7}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = - \\frac{24}{25}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(- \\frac{24}{25}\\right)^2 - \\left(- \\frac{7}{25}\\right)^2 = \\frac{527}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\sin B = \\frac{8}{17}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B > 0 \\text{ on } (-90^\\circ;\\ 90^\\circ) \\text{ only in quadrant 1}",
+      "\\cos B = \\frac{15}{17}",
+      "\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B",
+      "= (- \\frac{24}{25})(\\frac{15}{17}) + (- \\frac{7}{25})(\\frac{8}{17}) = - \\frac{416}{425}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "eaca658181be8146",
+   "instruction": "In the diagram, $P(-24;\\ -7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{y}{r} = - \\frac{7}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(- \\frac{24}{25}\\right)^2 - \\left(- \\frac{7}{25}\\right)^2 = \\frac{527}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\sin B = \\frac{8}{17}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{24}{25})(\\frac{15}{17}) + (- \\frac{7}{25})(\\frac{8}{17}) = - \\frac{416}{425}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-416/425",
+   "answer_double": "527/625",
+   "answer_ratio": "-7/25",
+   "comp_fn": "cos",
+   "dbl": "cos",
+   "fn1": "sin",
+   "fn_b": "sin",
+   "hi": 90,
+   "lo": -90,
+   "op": -1,
+   "other_a": "-24/25",
+   "other_b": "15/17",
+   "quad_b": 1,
+   "r": "25",
+   "value_b": "8/17",
+   "x": -24,
+   "y": -7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-12/13",
+   "-119/169",
+   "0"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "25f3f732afe95591",
+   "instruction": "In the diagram, $P(5;\\ -12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(5)^2 + (-12)^2} = 13",
+      "\\sin A = \\frac{y}{r} = - \\frac{12}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{5}{13}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(- \\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\cos B = \\frac{12}{13}$ and $0^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B > 0 \\text{ on } (0^\\circ;\\ 270^\\circ) \\text{ only in quadrant 1}",
+      "\\sin B = \\frac{5}{13}",
+      "\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B",
+      "= (\\frac{5}{13})(\\frac{12}{13}) + (- \\frac{12}{13})(\\frac{5}{13}) = 0"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "25f3f732afe95591",
+   "instruction": "In the diagram, $P(5;\\ -12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{y}{r} = - \\frac{12}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(- \\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\cos B = \\frac{12}{13}$ and $0^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{5}{13})(\\frac{12}{13}) + (- \\frac{12}{13})(\\frac{5}{13}) = 0"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "0",
+   "answer_double": "-119/169",
+   "answer_ratio": "-12/13",
+   "comp_fn": "cos",
+   "dbl": "cos",
+   "fn1": "sin",
+   "fn_b": "cos",
+   "hi": 270,
+   "lo": 0,
+   "op": -1,
+   "other_a": "5/13",
+   "other_b": "5/13",
+   "quad_b": 1,
+   "r": "13",
+   "value_b": "12/13",
+   "x": 5,
+   "y": -12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "4/5",
+   "24/25",
+   "77/85"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "087b321ea08f4c91",
+   "instruction": "In the diagram, $P(4;\\ 3)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(4)^2 + (3)^2} = 5",
+      "\\cos A = \\frac{x}{r} = \\frac{4}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{3}{5}",
+      "\\sin 2A = 2\\sin A\\cos A",
+      "= 2\\left(\\frac{3}{5}\\right)\\left(\\frac{4}{5}\\right) = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = \\frac{15}{17}$ and $90^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B > 0 \\text{ on } (90^\\circ;\\ 360^\\circ) \\text{ only in quadrant 4}",
+      "\\sin B = - \\frac{8}{17}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (\\frac{3}{5})(\\frac{15}{17}) - (\\frac{4}{5})(- \\frac{8}{17}) = \\frac{77}{85}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "087b321ea08f4c91",
+   "instruction": "In the diagram, $P(4;\\ 3)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = \\frac{4}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\left(\\frac{3}{5}\\right)\\left(\\frac{4}{5}\\right) = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = \\frac{15}{17}$ and $90^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{3}{5})(\\frac{15}{17}) - (\\frac{4}{5})(- \\frac{8}{17}) = \\frac{77}{85}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "77/85",
+   "answer_double": "24/25",
+   "answer_ratio": "4/5",
+   "comp_fn": "sin",
+   "dbl": "sin",
+   "fn1": "cos",
+   "fn_b": "cos",
+   "hi": 360,
+   "lo": 90,
+   "op": -1,
+   "other_a": "3/5",
+   "other_b": "-8/17",
+   "quad_b": 4,
+   "r": "5",
+   "value_b": "15/17",
+   "x": 4,
+   "y": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-3/5",
+   "24/25",
+   "-84/85"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "42ddcbeedf6a8fb8",
+   "instruction": "In the diagram, $P(-3;\\ -4)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-3)^2 + (-4)^2} = 5",
+      "\\cos A = \\frac{x}{r} = - \\frac{3}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = - \\frac{4}{5}",
+      "\\sin 2A = 2\\sin A\\cos A",
+      "= 2\\left(- \\frac{4}{5}\\right)\\left(- \\frac{3}{5}\\right) = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\sin B = \\frac{15}{17}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B > 0 \\text{ on } (-90^\\circ;\\ 90^\\circ) \\text{ only in quadrant 1}",
+      "\\cos B = \\frac{8}{17}",
+      "\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B",
+      "= (- \\frac{3}{5})(\\frac{8}{17}) + (- \\frac{4}{5})(\\frac{15}{17}) = - \\frac{84}{85}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "42ddcbeedf6a8fb8",
+   "instruction": "In the diagram, $P(-3;\\ -4)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = - \\frac{3}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\left(- \\frac{4}{5}\\right)\\left(- \\frac{3}{5}\\right) = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\sin B = \\frac{15}{17}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{3}{5})(\\frac{8}{17}) + (- \\frac{4}{5})(\\frac{15}{17}) = - \\frac{84}{85}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-84/85",
+   "answer_double": "24/25",
+   "answer_ratio": "-3/5",
+   "comp_fn": "cos",
+   "dbl": "sin",
+   "fn1": "cos",
+   "fn_b": "sin",
+   "hi": 90,
+   "lo": -90,
+   "op": -1,
+   "other_a": "-4/5",
+   "other_b": "8/17",
+   "quad_b": 1,
+   "r": "5",
+   "value_b": "15/17",
+   "x": -3,
+   "y": -4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "12/13",
+   "-119/169",
+   "16/65"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ba741578a5f1f79a",
+   "instruction": "In the diagram, $P(5;\\ 12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(5)^2 + (12)^2} = 13",
+      "\\sin A = \\frac{y}{r} = \\frac{12}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{5}{13}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(\\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\sin B = \\frac{3}{5}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B > 0 \\text{ on } (90^\\circ;\\ 270^\\circ) \\text{ only in quadrant 2}",
+      "\\cos B = - \\frac{4}{5}",
+      "\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B",
+      "= (\\frac{5}{13})(- \\frac{4}{5}) + (\\frac{12}{13})(\\frac{3}{5}) = \\frac{16}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ba741578a5f1f79a",
+   "instruction": "In the diagram, $P(5;\\ 12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{y}{r} = \\frac{12}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(\\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\sin B = \\frac{3}{5}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{5}{13})(- \\frac{4}{5}) + (\\frac{12}{13})(\\frac{3}{5}) = \\frac{16}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "16/65",
+   "answer_double": "-119/169",
+   "answer_ratio": "12/13",
+   "comp_fn": "cos",
+   "dbl": "cos",
+   "fn1": "sin",
+   "fn_b": "sin",
+   "hi": 270,
+   "lo": 90,
+   "op": -1,
+   "other_a": "5/13",
+   "other_b": "-4/5",
+   "quad_b": 2,
+   "r": "13",
+   "value_b": "3/5",
+   "x": 5,
+   "y": 12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "-12/13",
+   "-120/169",
+   "-1"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "25f3f732afe95591",
+   "instruction": "In the diagram, $P(5;\\ -12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(5)^2 + (-12)^2} = 13",
+      "\\sin A = \\frac{y}{r} = - \\frac{12}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{5}{13}",
+      "\\sin 2A = 2\\sin A\\cos A",
+      "= 2\\left(- \\frac{12}{13}\\right)\\left(\\frac{5}{13}\\right) = - \\frac{120}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A + B)$, given that $\\cos B = \\frac{12}{13}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B > 0 \\text{ on } (180^\\circ;\\ 360^\\circ) \\text{ only in quadrant 4}",
+      "\\sin B = - \\frac{5}{13}",
+      "\\sin(A + B) = \\sin A\\cos B + \\cos A\\sin B",
+      "= (- \\frac{12}{13})(\\frac{12}{13}) + (\\frac{5}{13})(- \\frac{5}{13}) = -1"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "25f3f732afe95591",
+   "instruction": "In the diagram, $P(5;\\ -12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{y}{r} = - \\frac{12}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\left(- \\frac{12}{13}\\right)\\left(\\frac{5}{13}\\right) = - \\frac{120}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A + B)$, given that $\\cos B = \\frac{12}{13}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{12}{13})(\\frac{12}{13}) + (\\frac{5}{13})(- \\frac{5}{13}) = -1"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-1",
+   "answer_double": "-120/169",
+   "answer_ratio": "-12/13",
+   "comp_fn": "sin",
+   "dbl": "sin",
+   "fn1": "sin",
+   "fn_b": "cos",
+   "hi": 360,
+   "lo": 180,
+   "op": 1,
+   "other_a": "5/13",
+   "other_b": "-5/13",
+   "quad_b": 4,
+   "r": "13",
+   "value_b": "12/13",
+   "x": 5,
+   "y": -12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "5/13",
+   "-119/169",
+   "-171/221"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "25f3f732afe95591",
+   "instruction": "In the diagram, $P(5;\\ -12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(5)^2 + (-12)^2} = 13",
+      "\\cos A = \\frac{x}{r} = \\frac{5}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = - \\frac{12}{13}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(- \\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = \\frac{15}{17}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B > 0 \\text{ on } (-90^\\circ;\\ 90^\\circ) \\text{ only in quadrant 1}",
+      "\\cos B = \\frac{8}{17}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (- \\frac{12}{13})(\\frac{8}{17}) - (\\frac{5}{13})(\\frac{15}{17}) = - \\frac{171}{221}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "25f3f732afe95591",
+   "instruction": "In the diagram, $P(5;\\ -12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = \\frac{5}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(- \\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = \\frac{15}{17}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{12}{13})(\\frac{8}{17}) - (\\frac{5}{13})(\\frac{15}{17}) = - \\frac{171}{221}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-171/221",
+   "answer_double": "-119/169",
+   "answer_ratio": "5/13",
+   "comp_fn": "sin",
+   "dbl": "cos",
+   "fn1": "cos",
+   "fn_b": "sin",
+   "hi": 90,
+   "lo": -90,
+   "op": -1,
+   "other_a": "-12/13",
+   "other_b": "8/17",
+   "quad_b": 1,
+   "r": "13",
+   "value_b": "15/17",
+   "x": 5,
+   "y": -12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "15/17",
+   "240/289",
+   "-87/425"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "64fb2ba791985cb3",
+   "instruction": "In the diagram, $P(15;\\ 8)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(15)^2 + (8)^2} = 17",
+      "\\cos A = \\frac{x}{r} = \\frac{15}{17}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{8}{17}",
+      "\\sin 2A = 2\\sin A\\cos A",
+      "= 2\\left(\\frac{8}{17}\\right)\\left(\\frac{15}{17}\\right) = \\frac{240}{289}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\cos B = \\frac{7}{25}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B > 0 \\text{ on } (180^\\circ;\\ 360^\\circ) \\text{ only in quadrant 4}",
+      "\\sin B = - \\frac{24}{25}",
+      "\\cos(A - B) = \\cos A\\cos B + \\sin A\\sin B",
+      "= (\\frac{15}{17})(\\frac{7}{25}) + (\\frac{8}{17})(- \\frac{24}{25}) = - \\frac{87}{425}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "64fb2ba791985cb3",
+   "instruction": "In the diagram, $P(15;\\ 8)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = \\frac{15}{17}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\left(\\frac{8}{17}\\right)\\left(\\frac{15}{17}\\right) = \\frac{240}{289}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A - B)$, given that $\\cos B = \\frac{7}{25}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{15}{17})(\\frac{7}{25}) + (\\frac{8}{17})(- \\frac{24}{25}) = - \\frac{87}{425}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-87/425",
+   "answer_double": "240/289",
+   "answer_ratio": "15/17",
+   "comp_fn": "cos",
+   "dbl": "sin",
+   "fn1": "cos",
+   "fn_b": "cos",
+   "hi": 360,
+   "lo": 180,
+   "op": -1,
+   "other_a": "8/17",
+   "other_b": "-24/25",
+   "quad_b": 4,
+   "r": "17",
+   "value_b": "7/25",
+   "x": 15,
+   "y": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "-24/25",
+   "527/625",
+   "253/325"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "37de6a28f1e04b11",
+   "instruction": "In the diagram, $P(-24;\\ 7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-24)^2 + (7)^2} = 25",
+      "\\cos A = \\frac{x}{r} = - \\frac{24}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{7}{25}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(- \\frac{24}{25}\\right)^2 - \\left(\\frac{7}{25}\\right)^2 = \\frac{527}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A + B)$, given that $\\sin B = \\frac{5}{13}$ and $90^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B > 0 \\text{ on } (90^\\circ;\\ 360^\\circ) \\text{ only in quadrant 2}",
+      "\\cos B = - \\frac{12}{13}",
+      "\\cos(A + B) = \\cos A\\cos B - \\sin A\\sin B",
+      "= (- \\frac{24}{25})(- \\frac{12}{13}) - (\\frac{7}{25})(\\frac{5}{13}) = \\frac{253}{325}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "37de6a28f1e04b11",
+   "instruction": "In the diagram, $P(-24;\\ 7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = - \\frac{24}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(- \\frac{24}{25}\\right)^2 - \\left(\\frac{7}{25}\\right)^2 = \\frac{527}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A + B)$, given that $\\sin B = \\frac{5}{13}$ and $90^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{24}{25})(- \\frac{12}{13}) - (\\frac{7}{25})(\\frac{5}{13}) = \\frac{253}{325}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "253/325",
+   "answer_double": "527/625",
+   "answer_ratio": "-24/25",
+   "comp_fn": "cos",
+   "dbl": "cos",
+   "fn1": "cos",
+   "fn_b": "sin",
+   "hi": 360,
+   "lo": 90,
+   "op": 1,
+   "other_a": "7/25",
+   "other_b": "-12/13",
+   "quad_b": 2,
+   "r": "25",
+   "value_b": "5/13",
+   "x": -24,
+   "y": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "24/25",
+   "336/625",
+   "336/625"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "7fe15dd0bc57caa7",
+   "instruction": "In the diagram, $P(24;\\ 7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(24)^2 + (7)^2} = 25",
+      "\\cos A = \\frac{x}{r} = \\frac{24}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{7}{25}",
+      "\\sin 2A = 2\\sin A\\cos A",
+      "= 2\\left(\\frac{7}{25}\\right)\\left(\\frac{24}{25}\\right) = \\frac{336}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A + B)$, given that $\\cos B = \\frac{7}{25}$ and $90^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B > 0 \\text{ on } (90^\\circ;\\ 360^\\circ) \\text{ only in quadrant 4}",
+      "\\sin B = - \\frac{24}{25}",
+      "\\cos(A + B) = \\cos A\\cos B - \\sin A\\sin B",
+      "= (\\frac{24}{25})(\\frac{7}{25}) - (\\frac{7}{25})(- \\frac{24}{25}) = \\frac{336}{625}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "7fe15dd0bc57caa7",
+   "instruction": "In the diagram, $P(24;\\ 7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = \\frac{24}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\left(\\frac{7}{25}\\right)\\left(\\frac{24}{25}\\right) = \\frac{336}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A + B)$, given that $\\cos B = \\frac{7}{25}$ and $90^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{24}{25})(\\frac{7}{25}) - (\\frac{7}{25})(- \\frac{24}{25}) = \\frac{336}{625}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "336/625",
+   "answer_double": "336/625",
+   "answer_ratio": "24/25",
+   "comp_fn": "cos",
+   "dbl": "sin",
+   "fn1": "cos",
+   "fn_b": "cos",
+   "hi": 360,
+   "lo": 90,
+   "op": 1,
+   "other_a": "7/25",
+   "other_b": "-24/25",
+   "quad_b": 4,
+   "r": "25",
+   "value_b": "7/25",
+   "x": 24,
+   "y": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "12/13",
+   "119/169",
+   "-323/325"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d33cc9ec3de637a9",
+   "instruction": "In the diagram, $P(12;\\ -5)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(12)^2 + (-5)^2} = 13",
+      "\\cos A = \\frac{x}{r} = \\frac{12}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = - \\frac{5}{13}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(\\frac{12}{13}\\right)^2 - \\left(- \\frac{5}{13}\\right)^2 = \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A + B)$, given that $\\sin B = - \\frac{7}{25}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B < 0 \\text{ on } (90^\\circ;\\ 270^\\circ) \\text{ only in quadrant 3}",
+      "\\cos B = - \\frac{24}{25}",
+      "\\cos(A + B) = \\cos A\\cos B - \\sin A\\sin B",
+      "= (\\frac{12}{13})(- \\frac{24}{25}) - (- \\frac{5}{13})(- \\frac{7}{25}) = - \\frac{323}{325}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d33cc9ec3de637a9",
+   "instruction": "In the diagram, $P(12;\\ -5)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = \\frac{12}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(\\frac{12}{13}\\right)^2 - \\left(- \\frac{5}{13}\\right)^2 = \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A + B)$, given that $\\sin B = - \\frac{7}{25}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{12}{13})(- \\frac{24}{25}) - (- \\frac{5}{13})(- \\frac{7}{25}) = - \\frac{323}{325}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-323/325",
+   "answer_double": "119/169",
+   "answer_ratio": "12/13",
+   "comp_fn": "cos",
+   "dbl": "cos",
+   "fn1": "cos",
+   "fn_b": "sin",
+   "hi": 270,
+   "lo": 90,
+   "op": 1,
+   "other_a": "-5/13",
+   "other_b": "-24/25",
+   "quad_b": 3,
+   "r": "13",
+   "value_b": "-7/25",
+   "x": 12,
+   "y": -5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "-24/25",
+   "527/625",
+   "44/125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "eaca658181be8146",
+   "instruction": "In the diagram, $P(-24;\\ -7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-24)^2 + (-7)^2} = 25",
+      "\\cos A = \\frac{x}{r} = - \\frac{24}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = - \\frac{7}{25}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(- \\frac{24}{25}\\right)^2 - \\left(- \\frac{7}{25}\\right)^2 = \\frac{527}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A + B)$, given that $\\cos B = - \\frac{3}{5}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B < 0 \\text{ on } (180^\\circ;\\ 360^\\circ) \\text{ only in quadrant 3}",
+      "\\sin B = - \\frac{4}{5}",
+      "\\cos(A + B) = \\cos A\\cos B - \\sin A\\sin B",
+      "= (- \\frac{24}{25})(- \\frac{3}{5}) - (- \\frac{7}{25})(- \\frac{4}{5}) = \\frac{44}{125}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "eaca658181be8146",
+   "instruction": "In the diagram, $P(-24;\\ -7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = - \\frac{24}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(- \\frac{24}{25}\\right)^2 - \\left(- \\frac{7}{25}\\right)^2 = \\frac{527}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A + B)$, given that $\\cos B = - \\frac{3}{5}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{24}{25})(- \\frac{3}{5}) - (- \\frac{7}{25})(- \\frac{4}{5}) = \\frac{44}{125}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "44/125",
+   "answer_double": "527/625",
+   "answer_ratio": "-24/25",
+   "comp_fn": "cos",
+   "dbl": "cos",
+   "fn1": "cos",
+   "fn_b": "cos",
+   "hi": 360,
+   "lo": 180,
+   "op": 1,
+   "other_a": "-7/25",
+   "other_b": "-4/5",
+   "quad_b": 3,
+   "r": "25",
+   "value_b": "-3/5",
+   "x": -24,
+   "y": -7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-4/5",
+   "7/25",
+   "-44/125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "04b8d7684a3f14fd",
+   "instruction": "In the diagram, $P(-4;\\ 3)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-4)^2 + (3)^2} = 5",
+      "\\cos A = \\frac{x}{r} = - \\frac{4}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{3}{5}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(- \\frac{4}{5}\\right)^2 - \\left(\\frac{3}{5}\\right)^2 = \\frac{7}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A + B)$, given that $\\sin B = \\frac{24}{25}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B > 0 \\text{ on } (90^\\circ;\\ 270^\\circ) \\text{ only in quadrant 2}",
+      "\\cos B = - \\frac{7}{25}",
+      "\\cos(A + B) = \\cos A\\cos B - \\sin A\\sin B",
+      "= (- \\frac{4}{5})(- \\frac{7}{25}) - (\\frac{3}{5})(\\frac{24}{25}) = - \\frac{44}{125}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "04b8d7684a3f14fd",
+   "instruction": "In the diagram, $P(-4;\\ 3)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = - \\frac{4}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(- \\frac{4}{5}\\right)^2 - \\left(\\frac{3}{5}\\right)^2 = \\frac{7}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\cos(A + B)$, given that $\\sin B = \\frac{24}{25}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{4}{5})(- \\frac{7}{25}) - (\\frac{3}{5})(\\frac{24}{25}) = - \\frac{44}{125}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-44/125",
+   "answer_double": "7/25",
+   "answer_ratio": "-4/5",
+   "comp_fn": "cos",
+   "dbl": "cos",
+   "fn1": "cos",
+   "fn_b": "sin",
+   "hi": 270,
+   "lo": 90,
+   "op": 1,
+   "other_a": "3/5",
+   "other_b": "-7/25",
+   "quad_b": 2,
+   "r": "5",
+   "value_b": "24/25",
+   "x": -4,
+   "y": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "-3/5",
+   "24/25",
+   "-3/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "42ddcbeedf6a8fb8",
+   "instruction": "In the diagram, $P(-3;\\ -4)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-3)^2 + (-4)^2} = 5",
+      "\\cos A = \\frac{x}{r} = - \\frac{3}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = - \\frac{4}{5}",
+      "\\sin 2A = 2\\sin A\\cos A",
+      "= 2\\left(- \\frac{4}{5}\\right)\\left(- \\frac{3}{5}\\right) = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = \\frac{7}{25}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B > 0 \\text{ on } (-90^\\circ;\\ 90^\\circ) \\text{ only in quadrant 1}",
+      "\\cos B = \\frac{24}{25}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (- \\frac{4}{5})(\\frac{24}{25}) - (- \\frac{3}{5})(\\frac{7}{25}) = - \\frac{3}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "42ddcbeedf6a8fb8",
+   "instruction": "In the diagram, $P(-3;\\ -4)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = - \\frac{3}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\left(- \\frac{4}{5}\\right)\\left(- \\frac{3}{5}\\right) = \\frac{24}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = \\frac{7}{25}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{4}{5})(\\frac{24}{25}) - (- \\frac{3}{5})(\\frac{7}{25}) = - \\frac{3}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-3/5",
+   "answer_double": "24/25",
+   "answer_ratio": "-3/5",
+   "comp_fn": "sin",
+   "dbl": "sin",
+   "fn1": "cos",
+   "fn_b": "sin",
+   "hi": 90,
+   "lo": -90,
+   "op": -1,
+   "other_a": "-4/5",
+   "other_b": "24/25",
+   "quad_b": 1,
+   "r": "5",
+   "value_b": "7/25",
+   "x": -3,
+   "y": -4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "5/13",
+   "-120/169",
+   "16/65"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0d3fd8382a0e1b53",
+   "instruction": "In the diagram, $P(-12;\\ 5)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-12)^2 + (5)^2} = 13",
+      "\\sin A = \\frac{y}{r} = \\frac{5}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = - \\frac{12}{13}",
+      "\\sin 2A = 2\\sin A\\cos A",
+      "= 2\\left(\\frac{5}{13}\\right)\\left(- \\frac{12}{13}\\right) = - \\frac{120}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = - \\frac{4}{5}$ and $0^\\circ < B < 180^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B < 0 \\text{ on } (0^\\circ;\\ 180^\\circ) \\text{ only in quadrant 2}",
+      "\\sin B = \\frac{3}{5}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (\\frac{5}{13})(- \\frac{4}{5}) - (- \\frac{12}{13})(\\frac{3}{5}) = \\frac{16}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0d3fd8382a0e1b53",
+   "instruction": "In the diagram, $P(-12;\\ 5)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{y}{r} = \\frac{5}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\left(\\frac{5}{13}\\right)\\left(- \\frac{12}{13}\\right) = - \\frac{120}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = - \\frac{4}{5}$ and $0^\\circ < B < 180^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{5}{13})(- \\frac{4}{5}) - (- \\frac{12}{13})(\\frac{3}{5}) = \\frac{16}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "16/65",
+   "answer_double": "-120/169",
+   "answer_ratio": "5/13",
+   "comp_fn": "sin",
+   "dbl": "sin",
+   "fn1": "sin",
+   "fn_b": "cos",
+   "hi": 180,
+   "lo": 0,
+   "op": -1,
+   "other_a": "-12/13",
+   "other_b": "3/5",
+   "quad_b": 2,
+   "r": "13",
+   "value_b": "-4/5",
+   "x": -12,
+   "y": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-12/13",
+   "-119/169",
+   "16/65"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "25f3f732afe95591",
+   "instruction": "In the diagram, $P(5;\\ -12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(5)^2 + (-12)^2} = 13",
+      "\\sin A = \\frac{y}{r} = - \\frac{12}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{5}{13}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(- \\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = - \\frac{3}{5}$ and $0^\\circ < B < 180^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B < 0 \\text{ on } (0^\\circ;\\ 180^\\circ) \\text{ only in quadrant 2}",
+      "\\sin B = \\frac{4}{5}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (- \\frac{12}{13})(- \\frac{3}{5}) - (\\frac{5}{13})(\\frac{4}{5}) = \\frac{16}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "25f3f732afe95591",
+   "instruction": "In the diagram, $P(5;\\ -12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{y}{r} = - \\frac{12}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(- \\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = - \\frac{3}{5}$ and $0^\\circ < B < 180^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{12}{13})(- \\frac{3}{5}) - (\\frac{5}{13})(\\frac{4}{5}) = \\frac{16}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "16/65",
+   "answer_double": "-119/169",
+   "answer_ratio": "-12/13",
+   "comp_fn": "sin",
+   "dbl": "cos",
+   "fn1": "sin",
+   "fn_b": "cos",
+   "hi": 180,
+   "lo": 0,
+   "op": -1,
+   "other_a": "5/13",
+   "other_b": "4/5",
+   "quad_b": 2,
+   "r": "13",
+   "value_b": "-3/5",
+   "x": 5,
+   "y": -12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "8/17",
+   "161/289",
+   "84/85"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "64fb2ba791985cb3",
+   "instruction": "In the diagram, $P(15;\\ 8)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(15)^2 + (8)^2} = 17",
+      "\\sin A = \\frac{y}{r} = \\frac{8}{17}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{15}{17}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(\\frac{15}{17}\\right)^2 - \\left(\\frac{8}{17}\\right)^2 = \\frac{161}{289}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = - \\frac{4}{5}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B < 0 \\text{ on } (-90^\\circ;\\ 90^\\circ) \\text{ only in quadrant 4}",
+      "\\cos B = \\frac{3}{5}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (\\frac{8}{17})(\\frac{3}{5}) - (\\frac{15}{17})(- \\frac{4}{5}) = \\frac{84}{85}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "64fb2ba791985cb3",
+   "instruction": "In the diagram, $P(15;\\ 8)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\sin A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = \\frac{y}{r} = \\frac{8}{17}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(\\frac{15}{17}\\right)^2 - \\left(\\frac{8}{17}\\right)^2 = \\frac{161}{289}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = - \\frac{4}{5}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (\\frac{8}{17})(\\frac{3}{5}) - (\\frac{15}{17})(- \\frac{4}{5}) = \\frac{84}{85}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "84/85",
+   "answer_double": "161/289",
+   "answer_ratio": "8/17",
+   "comp_fn": "sin",
+   "dbl": "cos",
+   "fn1": "sin",
+   "fn_b": "sin",
+   "hi": 90,
+   "lo": -90,
+   "op": -1,
+   "other_a": "15/17",
+   "other_b": "3/5",
+   "quad_b": 4,
+   "r": "17",
+   "value_b": "-4/5",
+   "x": 15,
+   "y": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "-3/5",
+   "-7/25",
+   "33/65"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "42ddcbeedf6a8fb8",
+   "instruction": "In the diagram, $P(-3;\\ -4)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-3)^2 + (-4)^2} = 5",
+      "\\cos A = \\frac{x}{r} = - \\frac{3}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = - \\frac{4}{5}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(- \\frac{3}{5}\\right)^2 - \\left(- \\frac{4}{5}\\right)^2 = - \\frac{7}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = - \\frac{12}{13}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B < 0 \\text{ on } (180^\\circ;\\ 360^\\circ) \\text{ only in quadrant 3}",
+      "\\sin B = - \\frac{5}{13}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (- \\frac{4}{5})(- \\frac{12}{13}) - (- \\frac{3}{5})(- \\frac{5}{13}) = \\frac{33}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "42ddcbeedf6a8fb8",
+   "instruction": "In the diagram, $P(-3;\\ -4)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = - \\frac{3}{5}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(- \\frac{3}{5}\\right)^2 - \\left(- \\frac{4}{5}\\right)^2 = - \\frac{7}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = - \\frac{12}{13}$ and $180^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{4}{5})(- \\frac{12}{13}) - (- \\frac{3}{5})(- \\frac{5}{13}) = \\frac{33}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "33/65",
+   "answer_double": "-7/25",
+   "answer_ratio": "-3/5",
+   "comp_fn": "sin",
+   "dbl": "cos",
+   "fn1": "cos",
+   "fn_b": "cos",
+   "hi": 360,
+   "lo": 180,
+   "op": -1,
+   "other_a": "-4/5",
+   "other_b": "-5/13",
+   "quad_b": 3,
+   "r": "5",
+   "value_b": "-12/13",
+   "x": -3,
+   "y": -4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "15/17",
+   "161/289",
+   "-13/85"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b5b8de8c2ceb6eb7",
+   "instruction": "In the diagram, $P(15;\\ -8)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(15)^2 + (-8)^2} = 17",
+      "\\cos A = \\frac{x}{r} = \\frac{15}{17}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = - \\frac{8}{17}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(\\frac{15}{17}\\right)^2 - \\left(- \\frac{8}{17}\\right)^2 = \\frac{161}{289}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = \\frac{3}{5}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B > 0 \\text{ on } (90^\\circ;\\ 270^\\circ) \\text{ only in quadrant 2}",
+      "\\cos B = - \\frac{4}{5}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (- \\frac{8}{17})(- \\frac{4}{5}) - (\\frac{15}{17})(\\frac{3}{5}) = - \\frac{13}{85}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b5b8de8c2ceb6eb7",
+   "instruction": "In the diagram, $P(15;\\ -8)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = \\frac{15}{17}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(\\frac{15}{17}\\right)^2 - \\left(- \\frac{8}{17}\\right)^2 = \\frac{161}{289}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = \\frac{3}{5}$ and $90^\\circ < B < 270^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{8}{17})(- \\frac{4}{5}) - (\\frac{15}{17})(\\frac{3}{5}) = - \\frac{13}{85}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-13/85",
+   "answer_double": "161/289",
+   "answer_ratio": "15/17",
+   "comp_fn": "sin",
+   "dbl": "cos",
+   "fn1": "cos",
+   "fn_b": "sin",
+   "hi": 270,
+   "lo": 90,
+   "op": -1,
+   "other_a": "-8/17",
+   "other_b": "-4/5",
+   "quad_b": 2,
+   "r": "17",
+   "value_b": "3/5",
+   "x": 15,
+   "y": -8
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "5/13",
+   "-119/169",
+   "-63/65"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "25f3f732afe95591",
+   "instruction": "In the diagram, $P(5;\\ -12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(5)^2 + (-12)^2} = 13",
+      "\\cos A = \\frac{x}{r} = \\frac{5}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = - \\frac{12}{13}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(- \\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = \\frac{3}{5}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin B > 0 \\text{ on } (-90^\\circ;\\ 90^\\circ) \\text{ only in quadrant 1}",
+      "\\cos B = \\frac{4}{5}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (- \\frac{12}{13})(\\frac{4}{5}) - (\\frac{5}{13})(\\frac{3}{5}) = - \\frac{63}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "25f3f732afe95591",
+   "instruction": "In the diagram, $P(5;\\ -12)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = \\frac{5}{13}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(\\frac{5}{13}\\right)^2 - \\left(- \\frac{12}{13}\\right)^2 = - \\frac{119}{169}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\sin B = \\frac{3}{5}$ and $-90^\\circ < B < 90^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{12}{13})(\\frac{4}{5}) - (\\frac{5}{13})(\\frac{3}{5}) = - \\frac{63}{65}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-63/65",
+   "answer_double": "-119/169",
+   "answer_ratio": "5/13",
+   "comp_fn": "sin",
+   "dbl": "cos",
+   "fn1": "cos",
+   "fn_b": "sin",
+   "hi": 90,
+   "lo": -90,
+   "op": -1,
+   "other_a": "-12/13",
+   "other_b": "4/5",
+   "quad_b": 1,
+   "r": "13",
+   "value_b": "3/5",
+   "x": 5,
+   "y": -12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "-24/25",
+   "527/625",
+   "-117/125"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "eaca658181be8146",
+   "instruction": "In the diagram, $P(-24;\\ -7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "r = \\sqrt{(-24)^2 + (-7)^2} = 25",
+      "\\cos A = \\frac{x}{r} = - \\frac{24}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\sin A = - \\frac{7}{25}",
+      "\\cos 2A = \\cos^2 A - \\sin^2 A",
+      "= \\left(- \\frac{24}{25}\\right)^2 - \\left(- \\frac{7}{25}\\right)^2 = \\frac{527}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = \\frac{3}{5}$ and $90^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos B > 0 \\text{ on } (90^\\circ;\\ 360^\\circ) \\text{ only in quadrant 4}",
+      "\\sin B = - \\frac{4}{5}",
+      "\\sin(A - B) = \\sin A\\cos B - \\cos A\\sin B",
+      "= (- \\frac{7}{25})(\\frac{3}{5}) - (- \\frac{24}{25})(- \\frac{4}{5}) = - \\frac{117}{125}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "eaca658181be8146",
+   "instruction": "In the diagram, $P(-24;\\ -7)$ lies on the terminal arm of the angle $A$, measured anticlockwise from the positive $x$-axis. Without using a calculator, determine the value of each of the following.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos A$",
+     "marks": 2,
+     "memo_steps": [
+      "\\cos A = \\frac{x}{r} = - \\frac{24}{25}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$\\cos 2A$",
+     "marks": 2,
+     "memo_steps": [
+      "= \\left(- \\frac{24}{25}\\right)^2 - \\left(- \\frac{7}{25}\\right)^2 = \\frac{527}{625}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 4,
+     "display_math": "",
+     "instruction": "$\\sin(A - B)$, given that $\\cos B = \\frac{3}{5}$ and $90^\\circ < B < 360^\\circ$",
+     "marks": 4,
+     "memo_steps": [
+      "= (- \\frac{7}{25})(\\frac{3}{5}) - (- \\frac{24}{25})(- \\frac{4}{5}) = - \\frac{117}{125}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_compound": "-117/125",
+   "answer_double": "527/625",
+   "answer_ratio": "-24/25",
+   "comp_fn": "sin",
+   "dbl": "cos",
+   "fn1": "cos",
+   "fn_b": "cos",
+   "hi": 360,
+   "lo": 90,
+   "op": -1,
+   "other_a": "-7/25",
+   "other_b": "-4/5",
+   "quad_b": 4,
+   "r": "25",
+   "value_b": "3/5",
+   "x": -24,
+   "y": -7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_ratio",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_double",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 4,
+    "param_key": "answer_compound",
+    "require_exact_form": true
+   }
+  ]
+ }
+}

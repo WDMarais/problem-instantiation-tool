@@ -1,0 +1,3452 @@
+{
+ "0": {
+  "canonicals": [
+   "-2",
+   "Interval.open(-oo, -2)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "87b88986267dea1c",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 2)$ is the turning point of $f$ and B$(3;\\ 0)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 8 x - 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(2;\\ 2)\\;\\Rightarrow\\; f(x) = a(x - 2)^2 + 2",
+      "\\text{sub } B(3;\\ 0):\\quad 0 = a(3 - 2)^2 + 2 \\;\\Rightarrow\\; a = -2",
+      "f(x) = -2(x - 2)^2 + 2 = - 2 x^{2} + 8 x - 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 2 x^{2} + 8 x - 6 + k;\\quad \\text{maximum value } = 2 + k \\ (\\text{at } x = 2)",
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 2:\\quad g'(x) = 2(2) - f(x) = 2 x^{2} - 8 x + 10",
+      "g'(x) = 2 x^{2} - 8 x + 10 > 0 \\text{ for all } x\\ (\\text{minimum } = 2 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "87b88986267dea1c",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 2)$ is the turning point of $f$ and B$(3;\\ 0)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 8 x - 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -2(x - 2)^2 + 2 = - 2 x^{2} + 8 x - 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "a_coeff": -2,
+   "bx": 3,
+   "by": 0,
+   "f_expanded": "-2*x**2 + 8*x - 6",
+   "g_prime": "2*x**2 - 8*x + 10",
+   "h": 2,
+   "inflection_x": 2,
+   "k_set": "Interval.open(-oo, -2)",
+   "p": -2,
+   "q": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "-1",
+   "Interval.open(-oo, -4)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "1353277ed8e3c4f4",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 4)$ is the turning point of $f$ and B$(-4;\\ 0)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 4 x$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-2;\\ 4)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 4",
+      "\\text{sub } B(-4;\\ 0):\\quad 0 = a(-4 + 2)^2 + 4 \\;\\Rightarrow\\; a = -1",
+      "f(x) = -1(x + 2)^2 + 4 = - x^{2} - 4 x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - x^{2} - 4 x + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = -2)",
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = x^{2} + 4 x + 8",
+      "g'(x) = x^{2} + 4 x + 8 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "1353277ed8e3c4f4",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 4)$ is the turning point of $f$ and B$(-4;\\ 0)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 4 x$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -1(x + 2)^2 + 4 = - x^{2} - 4 x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "a_coeff": -1,
+   "bx": -4,
+   "by": 0,
+   "f_expanded": "-x**2 - 4*x",
+   "g_prime": "x**2 + 4*x + 8",
+   "h": -2,
+   "inflection_x": -2,
+   "k_set": "Interval.open(-oo, -4)",
+   "p": 2,
+   "q": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-3",
+   "Interval.open(-oo, -6)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "f361d5b93bedf47d",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 6)$ is the turning point of $f$ and B$(0;\\ -6)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 12 x - 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-2;\\ 6)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 6",
+      "\\text{sub } B(0;\\ -6):\\quad -6 = a(0 + 2)^2 + 6 \\;\\Rightarrow\\; a = -3",
+      "f(x) = -3(x + 2)^2 + 6 = - 3 x^{2} - 12 x - 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 3 x^{2} - 12 x - 6 + k;\\quad \\text{maximum value } = 6 + k \\ (\\text{at } x = -2)",
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 6:\\quad g'(x) = 2(6) - f(x) = 3 x^{2} + 12 x + 18",
+      "g'(x) = 3 x^{2} + 12 x + 18 > 0 \\text{ for all } x\\ (\\text{minimum } = 6 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "f361d5b93bedf47d",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 6)$ is the turning point of $f$ and B$(0;\\ -6)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 12 x - 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -3(x + 2)^2 + 6 = - 3 x^{2} - 12 x - 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "a_coeff": -3,
+   "bx": 0,
+   "by": -6,
+   "f_expanded": "-3*x**2 - 12*x - 6",
+   "g_prime": "3*x**2 + 12*x + 18",
+   "h": -2,
+   "inflection_x": -2,
+   "k_set": "Interval.open(-oo, -6)",
+   "p": 2,
+   "q": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "-2",
+   "Interval.open(-oo, -6)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "29c346615b303320",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 6)$ is the turning point of $f$ and B$(1;\\ 4)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 8 x - 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(2;\\ 6)\\;\\Rightarrow\\; f(x) = a(x - 2)^2 + 6",
+      "\\text{sub } B(1;\\ 4):\\quad 4 = a(1 - 2)^2 + 6 \\;\\Rightarrow\\; a = -2",
+      "f(x) = -2(x - 2)^2 + 6 = - 2 x^{2} + 8 x - 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 2 x^{2} + 8 x - 2 + k;\\quad \\text{maximum value } = 6 + k \\ (\\text{at } x = 2)",
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 6:\\quad g'(x) = 2(6) - f(x) = 2 x^{2} - 8 x + 14",
+      "g'(x) = 2 x^{2} - 8 x + 14 > 0 \\text{ for all } x\\ (\\text{minimum } = 6 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "29c346615b303320",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 6)$ is the turning point of $f$ and B$(1;\\ 4)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 8 x - 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -2(x - 2)^2 + 6 = - 2 x^{2} + 8 x - 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "a_coeff": -2,
+   "bx": 1,
+   "by": 4,
+   "f_expanded": "-2*x**2 + 8*x - 2",
+   "g_prime": "2*x**2 - 8*x + 14",
+   "h": 2,
+   "inflection_x": 2,
+   "k_set": "Interval.open(-oo, -6)",
+   "p": -2,
+   "q": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "-2",
+   "Interval.open(-oo, -4)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "2b58f9e445d682d0",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 4)$ is the turning point of $f$ and B$(0;\\ 2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 4 x + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(1;\\ 4)\\;\\Rightarrow\\; f(x) = a(x - 1)^2 + 4",
+      "\\text{sub } B(0;\\ 2):\\quad 2 = a(0 - 1)^2 + 4 \\;\\Rightarrow\\; a = -2",
+      "f(x) = -2(x - 1)^2 + 4 = - 2 x^{2} + 4 x + 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 2 x^{2} + 4 x + 2 + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = 1)",
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = 2 x^{2} - 4 x + 6",
+      "g'(x) = 2 x^{2} - 4 x + 6 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "2b58f9e445d682d0",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 4)$ is the turning point of $f$ and B$(0;\\ 2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 4 x + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -2(x - 1)^2 + 4 = - 2 x^{2} + 4 x + 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "a_coeff": -2,
+   "bx": 0,
+   "by": 2,
+   "f_expanded": "-2*x**2 + 4*x + 2",
+   "g_prime": "2*x**2 - 4*x + 6",
+   "h": 1,
+   "inflection_x": 1,
+   "k_set": "Interval.open(-oo, -4)",
+   "p": -1,
+   "q": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-2",
+   "Interval.open(-oo, -3)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "e4760059438752aa",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 3)$ is the turning point of $f$ and B$(0;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 4 x + 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(1;\\ 3)\\;\\Rightarrow\\; f(x) = a(x - 1)^2 + 3",
+      "\\text{sub } B(0;\\ 1):\\quad 1 = a(0 - 1)^2 + 3 \\;\\Rightarrow\\; a = -2",
+      "f(x) = -2(x - 1)^2 + 3 = - 2 x^{2} + 4 x + 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 2 x^{2} + 4 x + 1 + k;\\quad \\text{maximum value } = 3 + k \\ (\\text{at } x = 1)",
+      "\\text{downward, no real roots} \\Rightarrow 3 + k < 0 \\;\\Rightarrow\\; k < -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 3$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 3:\\quad g'(x) = 2(3) - f(x) = 2 x^{2} - 4 x + 5",
+      "g'(x) = 2 x^{2} - 4 x + 5 > 0 \\text{ for all } x\\ (\\text{minimum } = 3 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "e4760059438752aa",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 3)$ is the turning point of $f$ and B$(0;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 4 x + 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -2(x - 1)^2 + 3 = - 2 x^{2} + 4 x + 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 3 + k < 0 \\;\\Rightarrow\\; k < -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 3$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "a_coeff": -2,
+   "bx": 0,
+   "by": 1,
+   "f_expanded": "-2*x**2 + 4*x + 1",
+   "g_prime": "2*x**2 - 4*x + 5",
+   "h": 1,
+   "inflection_x": 1,
+   "k_set": "Interval.open(-oo, -3)",
+   "p": -1,
+   "q": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "-1",
+   "Interval.open(-oo, -4)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "1d765bb16fd052ef",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 4)$ is the turning point of $f$ and B$(0;\\ 3)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 2 x + 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-1;\\ 4)\\;\\Rightarrow\\; f(x) = a(x + 1)^2 + 4",
+      "\\text{sub } B(0;\\ 3):\\quad 3 = a(0 + 1)^2 + 4 \\;\\Rightarrow\\; a = -1",
+      "f(x) = -1(x + 1)^2 + 4 = - x^{2} - 2 x + 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - x^{2} - 2 x + 3 + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = -1)",
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = x^{2} + 2 x + 5",
+      "g'(x) = x^{2} + 2 x + 5 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "1d765bb16fd052ef",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 4)$ is the turning point of $f$ and B$(0;\\ 3)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 2 x + 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -1(x + 1)^2 + 4 = - x^{2} - 2 x + 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "a_coeff": -1,
+   "bx": 0,
+   "by": 3,
+   "f_expanded": "-x**2 - 2*x + 3",
+   "g_prime": "x**2 + 2*x + 5",
+   "h": -1,
+   "inflection_x": -1,
+   "k_set": "Interval.open(-oo, -4)",
+   "p": 1,
+   "q": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-1",
+   "Interval.open(-oo, -2)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "3a84701f35583159",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 2)$ is the turning point of $f$ and B$(-3;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 4 x - 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-2;\\ 2)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 2",
+      "\\text{sub } B(-3;\\ 1):\\quad 1 = a(-3 + 2)^2 + 2 \\;\\Rightarrow\\; a = -1",
+      "f(x) = -1(x + 2)^2 + 2 = - x^{2} - 4 x - 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - x^{2} - 4 x - 2 + k;\\quad \\text{maximum value } = 2 + k \\ (\\text{at } x = -2)",
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 2:\\quad g'(x) = 2(2) - f(x) = x^{2} + 4 x + 6",
+      "g'(x) = x^{2} + 4 x + 6 > 0 \\text{ for all } x\\ (\\text{minimum } = 2 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "3a84701f35583159",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 2)$ is the turning point of $f$ and B$(-3;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 4 x - 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -1(x + 2)^2 + 2 = - x^{2} - 4 x - 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "a_coeff": -1,
+   "bx": -3,
+   "by": 1,
+   "f_expanded": "-x**2 - 4*x - 2",
+   "g_prime": "x**2 + 4*x + 6",
+   "h": -2,
+   "inflection_x": -2,
+   "k_set": "Interval.open(-oo, -2)",
+   "p": 2,
+   "q": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "-2",
+   "Interval.open(-oo, -6)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "2bc672819409c71d",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 6)$ is the turning point of $f$ and B$(3;\\ 4)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 8 x - 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(2;\\ 6)\\;\\Rightarrow\\; f(x) = a(x - 2)^2 + 6",
+      "\\text{sub } B(3;\\ 4):\\quad 4 = a(3 - 2)^2 + 6 \\;\\Rightarrow\\; a = -2",
+      "f(x) = -2(x - 2)^2 + 6 = - 2 x^{2} + 8 x - 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 2 x^{2} + 8 x - 2 + k;\\quad \\text{maximum value } = 6 + k \\ (\\text{at } x = 2)",
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 6:\\quad g'(x) = 2(6) - f(x) = 2 x^{2} - 8 x + 14",
+      "g'(x) = 2 x^{2} - 8 x + 14 > 0 \\text{ for all } x\\ (\\text{minimum } = 6 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "2bc672819409c71d",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 6)$ is the turning point of $f$ and B$(3;\\ 4)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 8 x - 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -2(x - 2)^2 + 6 = - 2 x^{2} + 8 x - 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "a_coeff": -2,
+   "bx": 3,
+   "by": 4,
+   "f_expanded": "-2*x**2 + 8*x - 2",
+   "g_prime": "2*x**2 - 8*x + 14",
+   "h": 2,
+   "inflection_x": 2,
+   "k_set": "Interval.open(-oo, -6)",
+   "p": -2,
+   "q": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "-3",
+   "Interval.open(-oo, -4)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "636875c7841c6913",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 4)$ is the turning point of $f$ and B$(3;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} + 12 x - 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(2;\\ 4)\\;\\Rightarrow\\; f(x) = a(x - 2)^2 + 4",
+      "\\text{sub } B(3;\\ 1):\\quad 1 = a(3 - 2)^2 + 4 \\;\\Rightarrow\\; a = -3",
+      "f(x) = -3(x - 2)^2 + 4 = - 3 x^{2} + 12 x - 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 3 x^{2} + 12 x - 8 + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = 2)",
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = 3 x^{2} - 12 x + 16",
+      "g'(x) = 3 x^{2} - 12 x + 16 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "636875c7841c6913",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 4)$ is the turning point of $f$ and B$(3;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} + 12 x - 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -3(x - 2)^2 + 4 = - 3 x^{2} + 12 x - 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "a_coeff": -3,
+   "bx": 3,
+   "by": 1,
+   "f_expanded": "-3*x**2 + 12*x - 8",
+   "g_prime": "3*x**2 - 12*x + 16",
+   "h": 2,
+   "inflection_x": 2,
+   "k_set": "Interval.open(-oo, -4)",
+   "p": -2,
+   "q": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-1",
+   "Interval.open(-oo, -6)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "4ee1b76ae425aa2e",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 6)$ is the turning point of $f$ and B$(-1;\\ 5)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 4 x + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-2;\\ 6)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 6",
+      "\\text{sub } B(-1;\\ 5):\\quad 5 = a(-1 + 2)^2 + 6 \\;\\Rightarrow\\; a = -1",
+      "f(x) = -1(x + 2)^2 + 6 = - x^{2} - 4 x + 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - x^{2} - 4 x + 2 + k;\\quad \\text{maximum value } = 6 + k \\ (\\text{at } x = -2)",
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 6:\\quad g'(x) = 2(6) - f(x) = x^{2} + 4 x + 10",
+      "g'(x) = x^{2} + 4 x + 10 > 0 \\text{ for all } x\\ (\\text{minimum } = 6 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "4ee1b76ae425aa2e",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 6)$ is the turning point of $f$ and B$(-1;\\ 5)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 4 x + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -1(x + 2)^2 + 6 = - x^{2} - 4 x + 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "a_coeff": -1,
+   "bx": -1,
+   "by": 5,
+   "f_expanded": "-x**2 - 4*x + 2",
+   "g_prime": "x**2 + 4*x + 10",
+   "h": -2,
+   "inflection_x": -2,
+   "k_set": "Interval.open(-oo, -6)",
+   "p": 2,
+   "q": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "-3",
+   "Interval.open(-oo, -2)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "26f1a732c808d47e",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 2)$ is the turning point of $f$ and B$(-3;\\ -1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 12 x - 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-2;\\ 2)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 2",
+      "\\text{sub } B(-3;\\ -1):\\quad -1 = a(-3 + 2)^2 + 2 \\;\\Rightarrow\\; a = -3",
+      "f(x) = -3(x + 2)^2 + 2 = - 3 x^{2} - 12 x - 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 3 x^{2} - 12 x - 10 + k;\\quad \\text{maximum value } = 2 + k \\ (\\text{at } x = -2)",
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 2:\\quad g'(x) = 2(2) - f(x) = 3 x^{2} + 12 x + 14",
+      "g'(x) = 3 x^{2} + 12 x + 14 > 0 \\text{ for all } x\\ (\\text{minimum } = 2 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "26f1a732c808d47e",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 2)$ is the turning point of $f$ and B$(-3;\\ -1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 12 x - 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -3(x + 2)^2 + 2 = - 3 x^{2} - 12 x - 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "a_coeff": -3,
+   "bx": -3,
+   "by": -1,
+   "f_expanded": "-3*x**2 - 12*x - 10",
+   "g_prime": "3*x**2 + 12*x + 14",
+   "h": -2,
+   "inflection_x": -2,
+   "k_set": "Interval.open(-oo, -2)",
+   "p": 2,
+   "q": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-1",
+   "Interval.open(-oo, -2)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "97cef89cfdf4117c",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 2)$ is the turning point of $f$ and B$(-1;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 4 x - 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-2;\\ 2)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 2",
+      "\\text{sub } B(-1;\\ 1):\\quad 1 = a(-1 + 2)^2 + 2 \\;\\Rightarrow\\; a = -1",
+      "f(x) = -1(x + 2)^2 + 2 = - x^{2} - 4 x - 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - x^{2} - 4 x - 2 + k;\\quad \\text{maximum value } = 2 + k \\ (\\text{at } x = -2)",
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 2:\\quad g'(x) = 2(2) - f(x) = x^{2} + 4 x + 6",
+      "g'(x) = x^{2} + 4 x + 6 > 0 \\text{ for all } x\\ (\\text{minimum } = 2 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "97cef89cfdf4117c",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 2)$ is the turning point of $f$ and B$(-1;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 4 x - 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -1(x + 2)^2 + 2 = - x^{2} - 4 x - 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "a_coeff": -1,
+   "bx": -1,
+   "by": 1,
+   "f_expanded": "-x**2 - 4*x - 2",
+   "g_prime": "x**2 + 4*x + 6",
+   "h": -2,
+   "inflection_x": -2,
+   "k_set": "Interval.open(-oo, -2)",
+   "p": 2,
+   "q": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-3",
+   "Interval.open(-oo, -4)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "25351bb20612a809",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 4)$ is the turning point of $f$ and B$(-3;\\ -8)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 6 x + 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-1;\\ 4)\\;\\Rightarrow\\; f(x) = a(x + 1)^2 + 4",
+      "\\text{sub } B(-3;\\ -8):\\quad -8 = a(-3 + 1)^2 + 4 \\;\\Rightarrow\\; a = -3",
+      "f(x) = -3(x + 1)^2 + 4 = - 3 x^{2} - 6 x + 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 3 x^{2} - 6 x + 1 + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = -1)",
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = 3 x^{2} + 6 x + 7",
+      "g'(x) = 3 x^{2} + 6 x + 7 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "25351bb20612a809",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 4)$ is the turning point of $f$ and B$(-3;\\ -8)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 6 x + 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -3(x + 1)^2 + 4 = - 3 x^{2} - 6 x + 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "a_coeff": -3,
+   "bx": -3,
+   "by": -8,
+   "f_expanded": "-3*x**2 - 6*x + 1",
+   "g_prime": "3*x**2 + 6*x + 7",
+   "h": -1,
+   "inflection_x": -1,
+   "k_set": "Interval.open(-oo, -4)",
+   "p": 1,
+   "q": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "-1",
+   "Interval.open(-oo, -6)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "7cc912d553713156",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 6)$ is the turning point of $f$ and B$(3;\\ 5)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} + 4 x + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(2;\\ 6)\\;\\Rightarrow\\; f(x) = a(x - 2)^2 + 6",
+      "\\text{sub } B(3;\\ 5):\\quad 5 = a(3 - 2)^2 + 6 \\;\\Rightarrow\\; a = -1",
+      "f(x) = -1(x - 2)^2 + 6 = - x^{2} + 4 x + 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - x^{2} + 4 x + 2 + k;\\quad \\text{maximum value } = 6 + k \\ (\\text{at } x = 2)",
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 6:\\quad g'(x) = 2(6) - f(x) = x^{2} - 4 x + 10",
+      "g'(x) = x^{2} - 4 x + 10 > 0 \\text{ for all } x\\ (\\text{minimum } = 6 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "7cc912d553713156",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 6)$ is the turning point of $f$ and B$(3;\\ 5)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} + 4 x + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -1(x - 2)^2 + 6 = - x^{2} + 4 x + 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "a_coeff": -1,
+   "bx": 3,
+   "by": 5,
+   "f_expanded": "-x**2 + 4*x + 2",
+   "g_prime": "x**2 - 4*x + 10",
+   "h": 2,
+   "inflection_x": 2,
+   "k_set": "Interval.open(-oo, -6)",
+   "p": -2,
+   "q": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "-1",
+   "Interval.open(-oo, -2)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "8782f58a073579f5",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 2)$ is the turning point of $f$ and B$(1;\\ -2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 2 x + 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-1;\\ 2)\\;\\Rightarrow\\; f(x) = a(x + 1)^2 + 2",
+      "\\text{sub } B(1;\\ -2):\\quad -2 = a(1 + 1)^2 + 2 \\;\\Rightarrow\\; a = -1",
+      "f(x) = -1(x + 1)^2 + 2 = - x^{2} - 2 x + 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - x^{2} - 2 x + 1 + k;\\quad \\text{maximum value } = 2 + k \\ (\\text{at } x = -1)",
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 2:\\quad g'(x) = 2(2) - f(x) = x^{2} + 2 x + 3",
+      "g'(x) = x^{2} + 2 x + 3 > 0 \\text{ for all } x\\ (\\text{minimum } = 2 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "8782f58a073579f5",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 2)$ is the turning point of $f$ and B$(1;\\ -2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 2 x + 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -1(x + 1)^2 + 2 = - x^{2} - 2 x + 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "a_coeff": -1,
+   "bx": 1,
+   "by": -2,
+   "f_expanded": "-x**2 - 2*x + 1",
+   "g_prime": "x**2 + 2*x + 3",
+   "h": -1,
+   "inflection_x": -1,
+   "k_set": "Interval.open(-oo, -2)",
+   "p": 1,
+   "q": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-2",
+   "Interval.open(-oo, -2)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "884eed00913705a5",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 2)$ is the turning point of $f$ and B$(-1;\\ 0)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} - 8 x - 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-2;\\ 2)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 2",
+      "\\text{sub } B(-1;\\ 0):\\quad 0 = a(-1 + 2)^2 + 2 \\;\\Rightarrow\\; a = -2",
+      "f(x) = -2(x + 2)^2 + 2 = - 2 x^{2} - 8 x - 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 2 x^{2} - 8 x - 6 + k;\\quad \\text{maximum value } = 2 + k \\ (\\text{at } x = -2)",
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 2:\\quad g'(x) = 2(2) - f(x) = 2 x^{2} + 8 x + 10",
+      "g'(x) = 2 x^{2} + 8 x + 10 > 0 \\text{ for all } x\\ (\\text{minimum } = 2 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "884eed00913705a5",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 2)$ is the turning point of $f$ and B$(-1;\\ 0)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} - 8 x - 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -2(x + 2)^2 + 2 = - 2 x^{2} - 8 x - 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "a_coeff": -2,
+   "bx": -1,
+   "by": 0,
+   "f_expanded": "-2*x**2 - 8*x - 6",
+   "g_prime": "2*x**2 + 8*x + 10",
+   "h": -2,
+   "inflection_x": -2,
+   "k_set": "Interval.open(-oo, -2)",
+   "p": 2,
+   "q": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "-3",
+   "Interval.open(-oo, -3)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "8c672786cfa7a66f",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 3)$ is the turning point of $f$ and B$(1;\\ 0)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} + 12 x - 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(2;\\ 3)\\;\\Rightarrow\\; f(x) = a(x - 2)^2 + 3",
+      "\\text{sub } B(1;\\ 0):\\quad 0 = a(1 - 2)^2 + 3 \\;\\Rightarrow\\; a = -3",
+      "f(x) = -3(x - 2)^2 + 3 = - 3 x^{2} + 12 x - 9"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 3 x^{2} + 12 x - 9 + k;\\quad \\text{maximum value } = 3 + k \\ (\\text{at } x = 2)",
+      "\\text{downward, no real roots} \\Rightarrow 3 + k < 0 \\;\\Rightarrow\\; k < -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 3$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 3:\\quad g'(x) = 2(3) - f(x) = 3 x^{2} - 12 x + 15",
+      "g'(x) = 3 x^{2} - 12 x + 15 > 0 \\text{ for all } x\\ (\\text{minimum } = 3 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "8c672786cfa7a66f",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 3)$ is the turning point of $f$ and B$(1;\\ 0)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} + 12 x - 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -3(x - 2)^2 + 3 = - 3 x^{2} + 12 x - 9"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 3 + k < 0 \\;\\Rightarrow\\; k < -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 3$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "a_coeff": -3,
+   "bx": 1,
+   "by": 0,
+   "f_expanded": "-3*x**2 + 12*x - 9",
+   "g_prime": "3*x**2 - 12*x + 15",
+   "h": 2,
+   "inflection_x": 2,
+   "k_set": "Interval.open(-oo, -3)",
+   "p": -2,
+   "q": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "-2",
+   "Interval.open(-oo, -3)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "a2bd8e622cd012e5",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 3)$ is the turning point of $f$ and B$(-1;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} - 8 x - 5$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-2;\\ 3)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 3",
+      "\\text{sub } B(-1;\\ 1):\\quad 1 = a(-1 + 2)^2 + 3 \\;\\Rightarrow\\; a = -2",
+      "f(x) = -2(x + 2)^2 + 3 = - 2 x^{2} - 8 x - 5"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 2 x^{2} - 8 x - 5 + k;\\quad \\text{maximum value } = 3 + k \\ (\\text{at } x = -2)",
+      "\\text{downward, no real roots} \\Rightarrow 3 + k < 0 \\;\\Rightarrow\\; k < -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 3$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 3:\\quad g'(x) = 2(3) - f(x) = 2 x^{2} + 8 x + 11",
+      "g'(x) = 2 x^{2} + 8 x + 11 > 0 \\text{ for all } x\\ (\\text{minimum } = 3 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "a2bd8e622cd012e5",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 3)$ is the turning point of $f$ and B$(-1;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} - 8 x - 5$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -2(x + 2)^2 + 3 = - 2 x^{2} - 8 x - 5"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 3 + k < 0 \\;\\Rightarrow\\; k < -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 3$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "a_coeff": -2,
+   "bx": -1,
+   "by": 1,
+   "f_expanded": "-2*x**2 - 8*x - 5",
+   "g_prime": "2*x**2 + 8*x + 11",
+   "h": -2,
+   "inflection_x": -2,
+   "k_set": "Interval.open(-oo, -3)",
+   "p": 2,
+   "q": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "-3",
+   "Interval.open(-oo, -3)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "b8eeab232d9c7366",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 3)$ is the turning point of $f$ and B$(1;\\ -9)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 6 x$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-1;\\ 3)\\;\\Rightarrow\\; f(x) = a(x + 1)^2 + 3",
+      "\\text{sub } B(1;\\ -9):\\quad -9 = a(1 + 1)^2 + 3 \\;\\Rightarrow\\; a = -3",
+      "f(x) = -3(x + 1)^2 + 3 = - 3 x^{2} - 6 x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 3 x^{2} - 6 x + k;\\quad \\text{maximum value } = 3 + k \\ (\\text{at } x = -1)",
+      "\\text{downward, no real roots} \\Rightarrow 3 + k < 0 \\;\\Rightarrow\\; k < -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 3$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 3:\\quad g'(x) = 2(3) - f(x) = 3 x^{2} + 6 x + 6",
+      "g'(x) = 3 x^{2} + 6 x + 6 > 0 \\text{ for all } x\\ (\\text{minimum } = 3 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "b8eeab232d9c7366",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 3)$ is the turning point of $f$ and B$(1;\\ -9)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 6 x$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -3(x + 1)^2 + 3 = - 3 x^{2} - 6 x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 3 + k < 0 \\;\\Rightarrow\\; k < -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 3$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "a_coeff": -3,
+   "bx": 1,
+   "by": -9,
+   "f_expanded": "-3*x**2 - 6*x",
+   "g_prime": "3*x**2 + 6*x + 6",
+   "h": -1,
+   "inflection_x": -1,
+   "k_set": "Interval.open(-oo, -3)",
+   "p": 1,
+   "q": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "-3",
+   "Interval.open(-oo, -4)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "636875c7841c6913",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 4)$ is the turning point of $f$ and B$(3;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} + 12 x - 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(2;\\ 4)\\;\\Rightarrow\\; f(x) = a(x - 2)^2 + 4",
+      "\\text{sub } B(3;\\ 1):\\quad 1 = a(3 - 2)^2 + 4 \\;\\Rightarrow\\; a = -3",
+      "f(x) = -3(x - 2)^2 + 4 = - 3 x^{2} + 12 x - 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 3 x^{2} + 12 x - 8 + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = 2)",
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = 3 x^{2} - 12 x + 16",
+      "g'(x) = 3 x^{2} - 12 x + 16 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "636875c7841c6913",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(2;\\ 4)$ is the turning point of $f$ and B$(3;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} + 12 x - 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -3(x - 2)^2 + 4 = - 3 x^{2} + 12 x - 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "a_coeff": -3,
+   "bx": 3,
+   "by": 1,
+   "f_expanded": "-3*x**2 + 12*x - 8",
+   "g_prime": "3*x**2 - 12*x + 16",
+   "h": 2,
+   "inflection_x": 2,
+   "k_set": "Interval.open(-oo, -4)",
+   "p": -2,
+   "q": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-1",
+   "Interval.open(-oo, -3)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "646c735a1b376597",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 3)$ is the turning point of $f$ and B$(-2;\\ 2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 2 x + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-1;\\ 3)\\;\\Rightarrow\\; f(x) = a(x + 1)^2 + 3",
+      "\\text{sub } B(-2;\\ 2):\\quad 2 = a(-2 + 1)^2 + 3 \\;\\Rightarrow\\; a = -1",
+      "f(x) = -1(x + 1)^2 + 3 = - x^{2} - 2 x + 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - x^{2} - 2 x + 2 + k;\\quad \\text{maximum value } = 3 + k \\ (\\text{at } x = -1)",
+      "\\text{downward, no real roots} \\Rightarrow 3 + k < 0 \\;\\Rightarrow\\; k < -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 3$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 3:\\quad g'(x) = 2(3) - f(x) = x^{2} + 2 x + 4",
+      "g'(x) = x^{2} + 2 x + 4 > 0 \\text{ for all } x\\ (\\text{minimum } = 3 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "646c735a1b376597",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 3)$ is the turning point of $f$ and B$(-2;\\ 2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 2 x + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -1(x + 1)^2 + 3 = - x^{2} - 2 x + 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 3 + k < 0 \\;\\Rightarrow\\; k < -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 3$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "a_coeff": -1,
+   "bx": -2,
+   "by": 2,
+   "f_expanded": "-x**2 - 2*x + 2",
+   "g_prime": "x**2 + 2*x + 4",
+   "h": -1,
+   "inflection_x": -1,
+   "k_set": "Interval.open(-oo, -3)",
+   "p": 1,
+   "q": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "-3",
+   "Interval.open(-oo, -4)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "5828328833c190a7",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 4)$ is the turning point of $f$ and B$(-1;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 12 x - 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-2;\\ 4)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 4",
+      "\\text{sub } B(-1;\\ 1):\\quad 1 = a(-1 + 2)^2 + 4 \\;\\Rightarrow\\; a = -3",
+      "f(x) = -3(x + 2)^2 + 4 = - 3 x^{2} - 12 x - 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 3 x^{2} - 12 x - 8 + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = -2)",
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = 3 x^{2} + 12 x + 16",
+      "g'(x) = 3 x^{2} + 12 x + 16 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "5828328833c190a7",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 4)$ is the turning point of $f$ and B$(-1;\\ 1)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 12 x - 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -3(x + 2)^2 + 4 = - 3 x^{2} - 12 x - 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "a_coeff": -3,
+   "bx": -1,
+   "by": 1,
+   "f_expanded": "-3*x**2 - 12*x - 8",
+   "g_prime": "3*x**2 + 12*x + 16",
+   "h": -2,
+   "inflection_x": -2,
+   "k_set": "Interval.open(-oo, -4)",
+   "p": 2,
+   "q": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "-1",
+   "Interval.open(-oo, -4)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "24d1861b816ba96e",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 4)$ is the turning point of $f$ and B$(1;\\ 0)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 2 x + 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-1;\\ 4)\\;\\Rightarrow\\; f(x) = a(x + 1)^2 + 4",
+      "\\text{sub } B(1;\\ 0):\\quad 0 = a(1 + 1)^2 + 4 \\;\\Rightarrow\\; a = -1",
+      "f(x) = -1(x + 1)^2 + 4 = - x^{2} - 2 x + 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - x^{2} - 2 x + 3 + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = -1)",
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = x^{2} + 2 x + 5",
+      "g'(x) = x^{2} + 2 x + 5 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "24d1861b816ba96e",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 4)$ is the turning point of $f$ and B$(1;\\ 0)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} - 2 x + 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -1(x + 1)^2 + 4 = - x^{2} - 2 x + 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "a_coeff": -1,
+   "bx": 1,
+   "by": 0,
+   "f_expanded": "-x**2 - 2*x + 3",
+   "g_prime": "x**2 + 2*x + 5",
+   "h": -1,
+   "inflection_x": -1,
+   "k_set": "Interval.open(-oo, -4)",
+   "p": 1,
+   "q": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-1",
+   "Interval.open(-oo, -2)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "100a7a05d9e9016d",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 2)$ is the turning point of $f$ and B$(3;\\ -2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} + 2 x + 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(1;\\ 2)\\;\\Rightarrow\\; f(x) = a(x - 1)^2 + 2",
+      "\\text{sub } B(3;\\ -2):\\quad -2 = a(3 - 1)^2 + 2 \\;\\Rightarrow\\; a = -1",
+      "f(x) = -1(x - 1)^2 + 2 = - x^{2} + 2 x + 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - x^{2} + 2 x + 1 + k;\\quad \\text{maximum value } = 2 + k \\ (\\text{at } x = 1)",
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 2:\\quad g'(x) = 2(2) - f(x) = x^{2} - 2 x + 3",
+      "g'(x) = x^{2} - 2 x + 3 > 0 \\text{ for all } x\\ (\\text{minimum } = 2 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "100a7a05d9e9016d",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 2)$ is the turning point of $f$ and B$(3;\\ -2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} + 2 x + 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -1(x - 1)^2 + 2 = - x^{2} + 2 x + 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 2 + k < 0 \\;\\Rightarrow\\; k < -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 2$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "a_coeff": -1,
+   "bx": 3,
+   "by": -2,
+   "f_expanded": "-x**2 + 2*x + 1",
+   "g_prime": "x**2 - 2*x + 3",
+   "h": 1,
+   "inflection_x": 1,
+   "k_set": "Interval.open(-oo, -2)",
+   "p": -1,
+   "q": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "-3",
+   "Interval.open(-oo, -4)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "3b10149003c26e6a",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 4)$ is the turning point of $f$ and B$(-1;\\ -8)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} + 6 x + 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(1;\\ 4)\\;\\Rightarrow\\; f(x) = a(x - 1)^2 + 4",
+      "\\text{sub } B(-1;\\ -8):\\quad -8 = a(-1 - 1)^2 + 4 \\;\\Rightarrow\\; a = -3",
+      "f(x) = -3(x - 1)^2 + 4 = - 3 x^{2} + 6 x + 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 3 x^{2} + 6 x + 1 + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = 1)",
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = 3 x^{2} - 6 x + 7",
+      "g'(x) = 3 x^{2} - 6 x + 7 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "3b10149003c26e6a",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 4)$ is the turning point of $f$ and B$(-1;\\ -8)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} + 6 x + 1$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -3(x - 1)^2 + 4 = - 3 x^{2} + 6 x + 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "a_coeff": -3,
+   "bx": -1,
+   "by": -8,
+   "f_expanded": "-3*x**2 + 6*x + 1",
+   "g_prime": "3*x**2 - 6*x + 7",
+   "h": 1,
+   "inflection_x": 1,
+   "k_set": "Interval.open(-oo, -4)",
+   "p": -1,
+   "q": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "-3",
+   "Interval.open(-oo, -6)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "70201c69bc6a388a",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 6)$ is the turning point of $f$ and B$(-1;\\ 3)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 12 x - 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-2;\\ 6)\\;\\Rightarrow\\; f(x) = a(x + 2)^2 + 6",
+      "\\text{sub } B(-1;\\ 3):\\quad 3 = a(-1 + 2)^2 + 6 \\;\\Rightarrow\\; a = -3",
+      "f(x) = -3(x + 2)^2 + 6 = - 3 x^{2} - 12 x - 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 3 x^{2} - 12 x - 6 + k;\\quad \\text{maximum value } = 6 + k \\ (\\text{at } x = -2)",
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 6:\\quad g'(x) = 2(6) - f(x) = 3 x^{2} + 12 x + 18",
+      "g'(x) = 3 x^{2} + 12 x + 18 > 0 \\text{ for all } x\\ (\\text{minimum } = 6 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -2$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "70201c69bc6a388a",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-2;\\ 6)$ is the turning point of $f$ and B$(-1;\\ 3)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 3 x^{2} - 12 x - 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -3(x + 2)^2 + 6 = - 3 x^{2} - 12 x - 6"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "a_coeff": -3,
+   "bx": -1,
+   "by": 3,
+   "f_expanded": "-3*x**2 - 12*x - 6",
+   "g_prime": "3*x**2 + 12*x + 18",
+   "h": -2,
+   "inflection_x": -2,
+   "k_set": "Interval.open(-oo, -6)",
+   "p": 2,
+   "q": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-2",
+   "Interval.open(-oo, -6)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "c2fc7a37efed7e63",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 6)$ is the turning point of $f$ and B$(-3;\\ -2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} - 4 x + 4$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(-1;\\ 6)\\;\\Rightarrow\\; f(x) = a(x + 1)^2 + 6",
+      "\\text{sub } B(-3;\\ -2):\\quad -2 = a(-3 + 1)^2 + 6 \\;\\Rightarrow\\; a = -2",
+      "f(x) = -2(x + 1)^2 + 6 = - 2 x^{2} - 4 x + 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 2 x^{2} - 4 x + 4 + k;\\quad \\text{maximum value } = 6 + k \\ (\\text{at } x = -1)",
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 6:\\quad g'(x) = 2(6) - f(x) = 2 x^{2} + 4 x + 8",
+      "g'(x) = 2 x^{2} + 4 x + 8 > 0 \\text{ for all } x\\ (\\text{minimum } = 6 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = -1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "c2fc7a37efed7e63",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(-1;\\ 6)$ is the turning point of $f$ and B$(-3;\\ -2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} - 4 x + 4$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -2(x + 1)^2 + 6 = - 2 x^{2} - 4 x + 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "a_coeff": -2,
+   "bx": -3,
+   "by": -2,
+   "f_expanded": "-2*x**2 - 4*x + 4",
+   "g_prime": "2*x**2 + 4*x + 8",
+   "h": -1,
+   "inflection_x": -1,
+   "k_set": "Interval.open(-oo, -6)",
+   "p": 1,
+   "q": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-1",
+   "Interval.open(-oo, -6)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "64a6ff8c542e8c0c",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 6)$ is the turning point of $f$ and B$(0;\\ 5)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} + 2 x + 5$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(1;\\ 6)\\;\\Rightarrow\\; f(x) = a(x - 1)^2 + 6",
+      "\\text{sub } B(0;\\ 5):\\quad 5 = a(0 - 1)^2 + 6 \\;\\Rightarrow\\; a = -1",
+      "f(x) = -1(x - 1)^2 + 6 = - x^{2} + 2 x + 5"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - x^{2} + 2 x + 5 + k;\\quad \\text{maximum value } = 6 + k \\ (\\text{at } x = 1)",
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 6:\\quad g'(x) = 2(6) - f(x) = x^{2} - 2 x + 7",
+      "g'(x) = x^{2} - 2 x + 7 > 0 \\text{ for all } x\\ (\\text{minimum } = 6 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "64a6ff8c542e8c0c",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 6)$ is the turning point of $f$ and B$(0;\\ 5)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - x^{2} + 2 x + 5$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -1(x - 1)^2 + 6 = - x^{2} + 2 x + 5"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 6 + k < 0 \\;\\Rightarrow\\; k < -6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 6$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -1,
+   "a_coeff": -1,
+   "bx": 0,
+   "by": 5,
+   "f_expanded": "-x**2 + 2*x + 5",
+   "g_prime": "x**2 - 2*x + 7",
+   "h": 1,
+   "inflection_x": 1,
+   "k_set": "Interval.open(-oo, -6)",
+   "p": -1,
+   "q": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "-2",
+   "Interval.open(-oo, -4)"
+  ],
+  "card": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "2b58f9e445d682d0",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 4)$ is the turning point of $f$ and B$(0;\\ 2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 4 x + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{turning point } C(1;\\ 4)\\;\\Rightarrow\\; f(x) = a(x - 1)^2 + 4",
+      "\\text{sub } B(0;\\ 2):\\quad 2 = a(0 - 1)^2 + 4 \\;\\Rightarrow\\; a = -2",
+      "f(x) = -2(x - 1)^2 + 4 = - 2 x^{2} + 4 x + 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "h(x) = - 2 x^{2} + 4 x + 2 + k;\\quad \\text{maximum value } = 4 + k \\ (\\text{at } x = 1)",
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{reflect in } y = 4:\\quad g'(x) = 2(4) - f(x) = 2 x^{2} - 4 x + 6",
+      "g'(x) = 2 x^{2} - 4 x + 6 > 0 \\text{ for all } x\\ (\\text{minimum } = 4 > 0)",
+      "$\\therefore g$ is strictly increasing: no stationary points, inflection at $x = 1$.",
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = a(x + p)^2 + q",
+   "graph_svg": "2b58f9e445d682d0",
+   "instruction": "The graph of $f(x) = a(x + p)^2 + q$ is drawn below. C$(1;\\ 4)$ is the turning point of $f$ and B$(0;\\ 2)$ is a point on $f$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $f(x) = - 2 x^{2} + 4 x + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "f(x) = -2(x - 1)^2 + 4 = - 2 x^{2} + 4 x + 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the value(s) of $k$ for which $h(x) = f(x) + k$ will have no real roots.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{downward, no real roots} \\Rightarrow 4 + k < 0 \\;\\Rightarrow\\; k < -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The graph of $y = g'(x)$, the derivative of $g$, is obtained by reflecting $f$ in the line $y = 4$. Draw a sketch graph of $g$ if $g(0) < 0$, clearly indicating any stationary points.",
+     "marks": 4,
+     "memo_steps": [
+      "Sketch: an always-increasing cubic with $g(0) < 0$."
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "a_coeff": -2,
+   "bx": 0,
+   "by": 2,
+   "f_expanded": "-2*x**2 + 4*x + 2",
+   "g_prime": "2*x**2 - 4*x + 6",
+   "h": 1,
+   "inflection_x": 1,
+   "k_set": "Interval.open(-oo, -4)",
+   "p": -1,
+   "q": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_coeff"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "k_set"
+   }
+  ]
+ }
+}

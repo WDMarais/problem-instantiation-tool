@@ -1,0 +1,6773 @@
+{
+ "0": {
+  "canonicals": [
+   "50 < x \u2264 60",
+   "(2, 11, 28)",
+   "(44, 57, 67, 83)",
+   "68.3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 30 < x \\le 40 & 2 \\\\ 40 < x \\le 50 & 9 \\\\ 50 < x \\le 60 & 17 \\\\ 60 < x \\le 70 & 16 \\\\ 70 < x \\le 80 & 13 \\\\ 80 < x \\le 90 & 10 \\\\ 90 < x \\le 100 & 16\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 17 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 2;\\ 11;\\ 28",
+      "\\text{then } 44;\\ 57;\\ 67;\\ 83\\quad (n = 83)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 30 < x \\le 40 & 2 & 2 \\\\ 40 < x \\le 50 & 9 & 11 \\\\ 50 < x \\le 60 & 17 & 28 \\\\ 60 < x \\le 70 & 16 & 44 \\\\ 70 < x \\le 80 & 13 & 57 \\\\ 80 < x \\le 90 & 10 & 67 \\\\ 90 < x \\le 100 & 16 & 83\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (30;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (40;\\ 2);\\ (50;\\ 11);\\ (60;\\ 28);\\ (70;\\ 44)",
+      "(80;\\ 57);\\ (90;\\ 67);\\ (100;\\ 83)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "3cb4e13675f2642c",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{83}{2} = 41{,}5\\;\\Rightarrow\\; \\text{median} \\approx 68\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 30 < x \\le 40 & 2 \\\\ 40 < x \\le 50 & 9 \\\\ 50 < x \\le 60 & 17 \\\\ 60 < x \\le 70 & 16 \\\\ 70 < x \\le 80 & 13 \\\\ 80 < x \\le 90 & 10 \\\\ 90 < x \\le 100 & 16\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 17 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 30 < x \\le 40 & 2 & 2 \\\\ 40 < x \\le 50 & 9 & 11 \\\\ 50 < x \\le 60 & 17 & 28 \\\\ 60 < x \\le 70 & 16 & 44 \\\\ 70 < x \\le 80 & 13 & 57 \\\\ 80 < x \\le 90 & 10 & 67 \\\\ 90 < x \\le 100 & 16 & 83\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "3cb4e13675f2642c",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{83}{2} = 41{,}5\\;\\Rightarrow\\; \\text{median} \\approx 68\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+   ],
+   "cum": [
+    2,
+    11,
+    28,
+    44,
+    57,
+    67,
+    83
+   ],
+   "cum_first": [
+    2,
+    11,
+    28
+   ],
+   "cum_last": [
+    44,
+    57,
+    67,
+    83
+   ],
+   "freqs": [
+    2,
+    9,
+    17,
+    16,
+    13,
+    10,
+    16
+   ],
+   "labels": [
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90",
+    "90 < x \u2264 100"
+   ],
+   "median": 68.3,
+   "modal_class": "50 < x \u2264 60",
+   "n": 83,
+   "ogive_points": [
+    [
+     30,
+     0
+    ],
+    [
+     40,
+     2
+    ],
+    [
+     50,
+     11
+    ],
+    [
+     60,
+     28
+    ],
+    [
+     70,
+     44
+    ],
+    [
+     80,
+     57
+    ],
+    [
+     90,
+     67
+    ],
+    [
+     100,
+     83
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "30 < x \u2264 40",
+   "(9, 13, 29)",
+   "(54, 69, 85)",
+   "35.3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 9 \\\\ 10 < x \\le 20 & 4 \\\\ 20 < x \\le 30 & 16 \\\\ 30 < x \\le 40 & 25 \\\\ 40 < x \\le 50 & 15 \\\\ 50 < x \\le 60 & 16\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 9;\\ 13;\\ 29",
+      "\\text{then } 54;\\ 69;\\ 85\\quad (n = 85)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 9 & 9 \\\\ 10 < x \\le 20 & 4 & 13 \\\\ 20 < x \\le 30 & 16 & 29 \\\\ 30 < x \\le 40 & 25 & 54 \\\\ 40 < x \\le 50 & 15 & 69 \\\\ 50 < x \\le 60 & 16 & 85\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (0;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (10;\\ 9);\\ (20;\\ 13);\\ (30;\\ 29)",
+      "(40;\\ 54);\\ (50;\\ 69);\\ (60;\\ 85)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "d3b5f921b9a95c67",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{85}{2} = 42{,}5\\;\\Rightarrow\\; \\text{median} \\approx 35\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 9 \\\\ 10 < x \\le 20 & 4 \\\\ 20 < x \\le 30 & 16 \\\\ 30 < x \\le 40 & 25 \\\\ 40 < x \\le 50 & 15 \\\\ 50 < x \\le 60 & 16\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 9 & 9 \\\\ 10 < x \\le 20 & 4 & 13 \\\\ 20 < x \\le 30 & 16 & 29 \\\\ 30 < x \\le 40 & 25 & 54 \\\\ 40 < x \\le 50 & 15 & 69 \\\\ 50 < x \\le 60 & 16 & 85\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "d3b5f921b9a95c67",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{85}{2} = 42{,}5\\;\\Rightarrow\\; \\text{median} \\approx 35\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+   ],
+   "cum": [
+    9,
+    13,
+    29,
+    54,
+    69,
+    85
+   ],
+   "cum_first": [
+    9,
+    13,
+    29
+   ],
+   "cum_last": [
+    54,
+    69,
+    85
+   ],
+   "freqs": [
+    9,
+    4,
+    16,
+    25,
+    15,
+    16
+   ],
+   "labels": [
+    "0 < x \u2264 10",
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60"
+   ],
+   "median": 35.3,
+   "modal_class": "30 < x \u2264 40",
+   "n": 85,
+   "ogive_points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     30,
+     29
+    ],
+    [
+     40,
+     54
+    ],
+    [
+     50,
+     69
+    ],
+    [
+     60,
+     85
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "20 < x \u2264 30",
+   "(14, 30, 49, 50)",
+   "(57, 72, 88, 97)",
+   "29.1"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 14 \\\\ 10 < x \\le 20 & 16 \\\\ 20 < x \\le 30 & 19 \\\\ 30 < x \\le 40 & 1 \\\\ 40 < x \\le 50 & 7 \\\\ 50 < x \\le 60 & 15 \\\\ 60 < x \\le 70 & 16 \\\\ 70 < x \\le 80 & 9\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 19 \\;\\Rightarrow\\; 20 < x \\le 30"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 14;\\ 30;\\ 49;\\ 50",
+      "\\text{then } 57;\\ 72;\\ 88;\\ 97\\quad (n = 97)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 14 & 14 \\\\ 10 < x \\le 20 & 16 & 30 \\\\ 20 < x \\le 30 & 19 & 49 \\\\ 30 < x \\le 40 & 1 & 50 \\\\ 40 < x \\le 50 & 7 & 57 \\\\ 50 < x \\le 60 & 15 & 72 \\\\ 60 < x \\le 70 & 16 & 88 \\\\ 70 < x \\le 80 & 9 & 97\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (0;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (10;\\ 14);\\ (20;\\ 30);\\ (30;\\ 49);\\ (40;\\ 50)",
+      "(50;\\ 57);\\ (60;\\ 72);\\ (70;\\ 88);\\ (80;\\ 97)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "1e569eee708ad8a0",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{97}{2} = 48{,}5\\;\\Rightarrow\\; \\text{median} \\approx 29\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 14 \\\\ 10 < x \\le 20 & 16 \\\\ 20 < x \\le 30 & 19 \\\\ 30 < x \\le 40 & 1 \\\\ 40 < x \\le 50 & 7 \\\\ 50 < x \\le 60 & 15 \\\\ 60 < x \\le 70 & 16 \\\\ 70 < x \\le 80 & 9\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 19 \\;\\Rightarrow\\; 20 < x \\le 30"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 14 & 14 \\\\ 10 < x \\le 20 & 16 & 30 \\\\ 20 < x \\le 30 & 19 & 49 \\\\ 30 < x \\le 40 & 1 & 50 \\\\ 40 < x \\le 50 & 7 & 57 \\\\ 50 < x \\le 60 & 15 & 72 \\\\ 60 < x \\le 70 & 16 & 88 \\\\ 70 < x \\le 80 & 9 & 97\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "1e569eee708ad8a0",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{97}{2} = 48{,}5\\;\\Rightarrow\\; \\text{median} \\approx 29\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "cum": [
+    14,
+    30,
+    49,
+    50,
+    57,
+    72,
+    88,
+    97
+   ],
+   "cum_first": [
+    14,
+    30,
+    49,
+    50
+   ],
+   "cum_last": [
+    57,
+    72,
+    88,
+    97
+   ],
+   "freqs": [
+    14,
+    16,
+    19,
+    1,
+    7,
+    15,
+    16,
+    9
+   ],
+   "labels": [
+    "0 < x \u2264 10",
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80"
+   ],
+   "median": 29.1,
+   "modal_class": "20 < x \u2264 30",
+   "n": 97,
+   "ogive_points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     30,
+     49
+    ],
+    [
+     40,
+     50
+    ],
+    [
+     50,
+     57
+    ],
+    [
+     60,
+     72
+    ],
+    [
+     70,
+     88
+    ],
+    [
+     80,
+     97
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "50 < x \u2264 60",
+   "(15, 32, 51)",
+   "(58, 64, 81, 97)",
+   "58.3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 30 < x \\le 40 & 15 \\\\ 40 < x \\le 50 & 17 \\\\ 50 < x \\le 60 & 19 \\\\ 60 < x \\le 70 & 7 \\\\ 70 < x \\le 80 & 6 \\\\ 80 < x \\le 90 & 17 \\\\ 90 < x \\le 100 & 16\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 19 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 15;\\ 32;\\ 51",
+      "\\text{then } 58;\\ 64;\\ 81;\\ 97\\quad (n = 97)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 30 < x \\le 40 & 15 & 15 \\\\ 40 < x \\le 50 & 17 & 32 \\\\ 50 < x \\le 60 & 19 & 51 \\\\ 60 < x \\le 70 & 7 & 58 \\\\ 70 < x \\le 80 & 6 & 64 \\\\ 80 < x \\le 90 & 17 & 81 \\\\ 90 < x \\le 100 & 16 & 97\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (30;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (40;\\ 15);\\ (50;\\ 32);\\ (60;\\ 51);\\ (70;\\ 58)",
+      "(80;\\ 64);\\ (90;\\ 81);\\ (100;\\ 97)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "e33db118200bac99",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{97}{2} = 48{,}5\\;\\Rightarrow\\; \\text{median} \\approx 58\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 30 < x \\le 40 & 15 \\\\ 40 < x \\le 50 & 17 \\\\ 50 < x \\le 60 & 19 \\\\ 60 < x \\le 70 & 7 \\\\ 70 < x \\le 80 & 6 \\\\ 80 < x \\le 90 & 17 \\\\ 90 < x \\le 100 & 16\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 19 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 30 < x \\le 40 & 15 & 15 \\\\ 40 < x \\le 50 & 17 & 32 \\\\ 50 < x \\le 60 & 19 & 51 \\\\ 60 < x \\le 70 & 7 & 58 \\\\ 70 < x \\le 80 & 6 & 64 \\\\ 80 < x \\le 90 & 17 & 81 \\\\ 90 < x \\le 100 & 16 & 97\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "e33db118200bac99",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{97}{2} = 48{,}5\\;\\Rightarrow\\; \\text{median} \\approx 58\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+   ],
+   "cum": [
+    15,
+    32,
+    51,
+    58,
+    64,
+    81,
+    97
+   ],
+   "cum_first": [
+    15,
+    32,
+    51
+   ],
+   "cum_last": [
+    58,
+    64,
+    81,
+    97
+   ],
+   "freqs": [
+    15,
+    17,
+    19,
+    7,
+    6,
+    17,
+    16
+   ],
+   "labels": [
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90",
+    "90 < x \u2264 100"
+   ],
+   "median": 58.3,
+   "modal_class": "50 < x \u2264 60",
+   "n": 97,
+   "ogive_points": [
+    [
+     30,
+     0
+    ],
+    [
+     40,
+     15
+    ],
+    [
+     50,
+     32
+    ],
+    [
+     60,
+     51
+    ],
+    [
+     70,
+     58
+    ],
+    [
+     80,
+     64
+    ],
+    [
+     90,
+     81
+    ],
+    [
+     100,
+     97
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "70 < x \u2264 80",
+   "(12, 28, 37)",
+   "(58, 73, 96, 116)",
+   "60.0"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 12 \\\\ 30 < x \\le 40 & 16 \\\\ 40 < x \\le 50 & 9 \\\\ 50 < x \\le 60 & 21 \\\\ 60 < x \\le 70 & 15 \\\\ 70 < x \\le 80 & 23 \\\\ 80 < x \\le 90 & 20\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 70 < x \\le 80"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 12;\\ 28;\\ 37",
+      "\\text{then } 58;\\ 73;\\ 96;\\ 116\\quad (n = 116)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 12 & 12 \\\\ 30 < x \\le 40 & 16 & 28 \\\\ 40 < x \\le 50 & 9 & 37 \\\\ 50 < x \\le 60 & 21 & 58 \\\\ 60 < x \\le 70 & 15 & 73 \\\\ 70 < x \\le 80 & 23 & 96 \\\\ 80 < x \\le 90 & 20 & 116\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (20;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (30;\\ 12);\\ (40;\\ 28);\\ (50;\\ 37);\\ (60;\\ 58)",
+      "(70;\\ 73);\\ (80;\\ 96);\\ (90;\\ 116)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "cfc973309a4a507f",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{116}{2} = 58\\;\\Rightarrow\\; \\text{median} \\approx 60\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 12 \\\\ 30 < x \\le 40 & 16 \\\\ 40 < x \\le 50 & 9 \\\\ 50 < x \\le 60 & 21 \\\\ 60 < x \\le 70 & 15 \\\\ 70 < x \\le 80 & 23 \\\\ 80 < x \\le 90 & 20\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 70 < x \\le 80"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 12 & 12 \\\\ 30 < x \\le 40 & 16 & 28 \\\\ 40 < x \\le 50 & 9 & 37 \\\\ 50 < x \\le 60 & 21 & 58 \\\\ 60 < x \\le 70 & 15 & 73 \\\\ 70 < x \\le 80 & 23 & 96 \\\\ 80 < x \\le 90 & 20 & 116\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "cfc973309a4a507f",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{116}{2} = 58\\;\\Rightarrow\\; \\text{median} \\approx 60\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+   ],
+   "cum": [
+    12,
+    28,
+    37,
+    58,
+    73,
+    96,
+    116
+   ],
+   "cum_first": [
+    12,
+    28,
+    37
+   ],
+   "cum_last": [
+    58,
+    73,
+    96,
+    116
+   ],
+   "freqs": [
+    12,
+    16,
+    9,
+    21,
+    15,
+    23,
+    20
+   ],
+   "labels": [
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90"
+   ],
+   "median": 60.0,
+   "modal_class": "70 < x \u2264 80",
+   "n": 116,
+   "ogive_points": [
+    [
+     20,
+     0
+    ],
+    [
+     30,
+     12
+    ],
+    [
+     40,
+     28
+    ],
+    [
+     50,
+     37
+    ],
+    [
+     60,
+     58
+    ],
+    [
+     70,
+     73
+    ],
+    [
+     80,
+     96
+    ],
+    [
+     90,
+     116
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "40 < x \u2264 50",
+   "(8, 29, 53)",
+   "(59, 64, 67, 85)",
+   "45.2"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 8 \\\\ 30 < x \\le 40 & 21 \\\\ 40 < x \\le 50 & 24 \\\\ 50 < x \\le 60 & 6 \\\\ 60 < x \\le 70 & 5 \\\\ 70 < x \\le 80 & 3 \\\\ 80 < x \\le 90 & 18\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 24 \\;\\Rightarrow\\; 40 < x \\le 50"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 8;\\ 29;\\ 53",
+      "\\text{then } 59;\\ 64;\\ 67;\\ 85\\quad (n = 85)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 8 & 8 \\\\ 30 < x \\le 40 & 21 & 29 \\\\ 40 < x \\le 50 & 24 & 53 \\\\ 50 < x \\le 60 & 6 & 59 \\\\ 60 < x \\le 70 & 5 & 64 \\\\ 70 < x \\le 80 & 3 & 67 \\\\ 80 < x \\le 90 & 18 & 85\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (20;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (30;\\ 8);\\ (40;\\ 29);\\ (50;\\ 53);\\ (60;\\ 59)",
+      "(70;\\ 64);\\ (80;\\ 67);\\ (90;\\ 85)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "6421be93f5f3f208",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{85}{2} = 42{,}5\\;\\Rightarrow\\; \\text{median} \\approx 45\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 8 \\\\ 30 < x \\le 40 & 21 \\\\ 40 < x \\le 50 & 24 \\\\ 50 < x \\le 60 & 6 \\\\ 60 < x \\le 70 & 5 \\\\ 70 < x \\le 80 & 3 \\\\ 80 < x \\le 90 & 18\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 24 \\;\\Rightarrow\\; 40 < x \\le 50"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 8 & 8 \\\\ 30 < x \\le 40 & 21 & 29 \\\\ 40 < x \\le 50 & 24 & 53 \\\\ 50 < x \\le 60 & 6 & 59 \\\\ 60 < x \\le 70 & 5 & 64 \\\\ 70 < x \\le 80 & 3 & 67 \\\\ 80 < x \\le 90 & 18 & 85\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "6421be93f5f3f208",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{85}{2} = 42{,}5\\;\\Rightarrow\\; \\text{median} \\approx 45\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+   ],
+   "cum": [
+    8,
+    29,
+    53,
+    59,
+    64,
+    67,
+    85
+   ],
+   "cum_first": [
+    8,
+    29,
+    53
+   ],
+   "cum_last": [
+    59,
+    64,
+    67,
+    85
+   ],
+   "freqs": [
+    8,
+    21,
+    24,
+    6,
+    5,
+    3,
+    18
+   ],
+   "labels": [
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90"
+   ],
+   "median": 45.2,
+   "modal_class": "40 < x \u2264 50",
+   "n": 85,
+   "ogive_points": [
+    [
+     20,
+     0
+    ],
+    [
+     30,
+     8
+    ],
+    [
+     40,
+     29
+    ],
+    [
+     50,
+     53
+    ],
+    [
+     60,
+     59
+    ],
+    [
+     70,
+     64
+    ],
+    [
+     80,
+     67
+    ],
+    [
+     90,
+     85
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "20 < x \u2264 30",
+   "(13, 38, 42)",
+   "(51, 59, 70)",
+   "28.2"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 13 \\\\ 20 < x \\le 30 & 25 \\\\ 30 < x \\le 40 & 4 \\\\ 40 < x \\le 50 & 9 \\\\ 50 < x \\le 60 & 8 \\\\ 60 < x \\le 70 & 11\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 20 < x \\le 30"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 13;\\ 38;\\ 42",
+      "\\text{then } 51;\\ 59;\\ 70\\quad (n = 70)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 13 & 13 \\\\ 20 < x \\le 30 & 25 & 38 \\\\ 30 < x \\le 40 & 4 & 42 \\\\ 40 < x \\le 50 & 9 & 51 \\\\ 50 < x \\le 60 & 8 & 59 \\\\ 60 < x \\le 70 & 11 & 70\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (10;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (20;\\ 13);\\ (30;\\ 38);\\ (40;\\ 42)",
+      "(50;\\ 51);\\ (60;\\ 59);\\ (70;\\ 70)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "979d1e0b4bd6f52b",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{70}{2} = 35\\;\\Rightarrow\\; \\text{median} \\approx 28\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 13 \\\\ 20 < x \\le 30 & 25 \\\\ 30 < x \\le 40 & 4 \\\\ 40 < x \\le 50 & 9 \\\\ 50 < x \\le 60 & 8 \\\\ 60 < x \\le 70 & 11\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 20 < x \\le 30"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 13 & 13 \\\\ 20 < x \\le 30 & 25 & 38 \\\\ 30 < x \\le 40 & 4 & 42 \\\\ 40 < x \\le 50 & 9 & 51 \\\\ 50 < x \\le 60 & 8 & 59 \\\\ 60 < x \\le 70 & 11 & 70\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "979d1e0b4bd6f52b",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{70}{2} = 35\\;\\Rightarrow\\; \\text{median} \\approx 28\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70
+   ],
+   "cum": [
+    13,
+    38,
+    42,
+    51,
+    59,
+    70
+   ],
+   "cum_first": [
+    13,
+    38,
+    42
+   ],
+   "cum_last": [
+    51,
+    59,
+    70
+   ],
+   "freqs": [
+    13,
+    25,
+    4,
+    9,
+    8,
+    11
+   ],
+   "labels": [
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70"
+   ],
+   "median": 28.2,
+   "modal_class": "20 < x \u2264 30",
+   "n": 70,
+   "ogive_points": [
+    [
+     10,
+     0
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     30,
+     38
+    ],
+    [
+     40,
+     42
+    ],
+    [
+     50,
+     51
+    ],
+    [
+     60,
+     59
+    ],
+    [
+     70,
+     70
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "10 < x \u2264 20",
+   "(17, 41, 43)",
+   "(49, 57, 58)",
+   "14.4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 17 \\\\ 10 < x \\le 20 & 24 \\\\ 20 < x \\le 30 & 2 \\\\ 30 < x \\le 40 & 6 \\\\ 40 < x \\le 50 & 8 \\\\ 50 < x \\le 60 & 1\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 24 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 17;\\ 41;\\ 43",
+      "\\text{then } 49;\\ 57;\\ 58\\quad (n = 58)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 17 & 17 \\\\ 10 < x \\le 20 & 24 & 41 \\\\ 20 < x \\le 30 & 2 & 43 \\\\ 30 < x \\le 40 & 6 & 49 \\\\ 40 < x \\le 50 & 8 & 57 \\\\ 50 < x \\le 60 & 1 & 58\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (0;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (10;\\ 17);\\ (20;\\ 41);\\ (30;\\ 43)",
+      "(40;\\ 49);\\ (50;\\ 57);\\ (60;\\ 58)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "ad80c46f95809904",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{58}{2} = 29\\;\\Rightarrow\\; \\text{median} \\approx 14\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 17 \\\\ 10 < x \\le 20 & 24 \\\\ 20 < x \\le 30 & 2 \\\\ 30 < x \\le 40 & 6 \\\\ 40 < x \\le 50 & 8 \\\\ 50 < x \\le 60 & 1\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 24 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 17 & 17 \\\\ 10 < x \\le 20 & 24 & 41 \\\\ 20 < x \\le 30 & 2 & 43 \\\\ 30 < x \\le 40 & 6 & 49 \\\\ 40 < x \\le 50 & 8 & 57 \\\\ 50 < x \\le 60 & 1 & 58\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "ad80c46f95809904",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{58}{2} = 29\\;\\Rightarrow\\; \\text{median} \\approx 14\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+   ],
+   "cum": [
+    17,
+    41,
+    43,
+    49,
+    57,
+    58
+   ],
+   "cum_first": [
+    17,
+    41,
+    43
+   ],
+   "cum_last": [
+    49,
+    57,
+    58
+   ],
+   "freqs": [
+    17,
+    24,
+    2,
+    6,
+    8,
+    1
+   ],
+   "labels": [
+    "0 < x \u2264 10",
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60"
+   ],
+   "median": 14.4,
+   "modal_class": "10 < x \u2264 20",
+   "n": 58,
+   "ogive_points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     20,
+     41
+    ],
+    [
+     30,
+     43
+    ],
+    [
+     40,
+     49
+    ],
+    [
+     50,
+     57
+    ],
+    [
+     60,
+     58
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "30 < x \u2264 40",
+   "(16, 26, 40)",
+   "(48, 63, 64, 78)",
+   "59.1"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 30 < x \\le 40 & 16 \\\\ 40 < x \\le 50 & 10 \\\\ 50 < x \\le 60 & 14 \\\\ 60 < x \\le 70 & 8 \\\\ 70 < x \\le 80 & 15 \\\\ 80 < x \\le 90 & 1 \\\\ 90 < x \\le 100 & 14\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 16 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 16;\\ 26;\\ 40",
+      "\\text{then } 48;\\ 63;\\ 64;\\ 78\\quad (n = 78)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 30 < x \\le 40 & 16 & 16 \\\\ 40 < x \\le 50 & 10 & 26 \\\\ 50 < x \\le 60 & 14 & 40 \\\\ 60 < x \\le 70 & 8 & 48 \\\\ 70 < x \\le 80 & 15 & 63 \\\\ 80 < x \\le 90 & 1 & 64 \\\\ 90 < x \\le 100 & 14 & 78\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (30;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (40;\\ 16);\\ (50;\\ 26);\\ (60;\\ 40);\\ (70;\\ 48)",
+      "(80;\\ 63);\\ (90;\\ 64);\\ (100;\\ 78)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "962b57f4d50b9732",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{78}{2} = 39\\;\\Rightarrow\\; \\text{median} \\approx 59\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 30 < x \\le 40 & 16 \\\\ 40 < x \\le 50 & 10 \\\\ 50 < x \\le 60 & 14 \\\\ 60 < x \\le 70 & 8 \\\\ 70 < x \\le 80 & 15 \\\\ 80 < x \\le 90 & 1 \\\\ 90 < x \\le 100 & 14\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 16 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 30 < x \\le 40 & 16 & 16 \\\\ 40 < x \\le 50 & 10 & 26 \\\\ 50 < x \\le 60 & 14 & 40 \\\\ 60 < x \\le 70 & 8 & 48 \\\\ 70 < x \\le 80 & 15 & 63 \\\\ 80 < x \\le 90 & 1 & 64 \\\\ 90 < x \\le 100 & 14 & 78\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "962b57f4d50b9732",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{78}{2} = 39\\;\\Rightarrow\\; \\text{median} \\approx 59\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+   ],
+   "cum": [
+    16,
+    26,
+    40,
+    48,
+    63,
+    64,
+    78
+   ],
+   "cum_first": [
+    16,
+    26,
+    40
+   ],
+   "cum_last": [
+    48,
+    63,
+    64,
+    78
+   ],
+   "freqs": [
+    16,
+    10,
+    14,
+    8,
+    15,
+    1,
+    14
+   ],
+   "labels": [
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90",
+    "90 < x \u2264 100"
+   ],
+   "median": 59.1,
+   "modal_class": "30 < x \u2264 40",
+   "n": 78,
+   "ogive_points": [
+    [
+     30,
+     0
+    ],
+    [
+     40,
+     16
+    ],
+    [
+     50,
+     26
+    ],
+    [
+     60,
+     40
+    ],
+    [
+     70,
+     48
+    ],
+    [
+     80,
+     63
+    ],
+    [
+     90,
+     64
+    ],
+    [
+     100,
+     78
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "50 < x \u2264 60",
+   "(10, 22, 32, 38)",
+   "(63, 86, 109, 127)",
+   "60.2"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 10 \\\\ 20 < x \\le 30 & 12 \\\\ 30 < x \\le 40 & 10 \\\\ 40 < x \\le 50 & 6 \\\\ 50 < x \\le 60 & 25 \\\\ 60 < x \\le 70 & 23 \\\\ 70 < x \\le 80 & 23 \\\\ 80 < x \\le 90 & 18\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 10;\\ 22;\\ 32;\\ 38",
+      "\\text{then } 63;\\ 86;\\ 109;\\ 127\\quad (n = 127)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 10 & 10 \\\\ 20 < x \\le 30 & 12 & 22 \\\\ 30 < x \\le 40 & 10 & 32 \\\\ 40 < x \\le 50 & 6 & 38 \\\\ 50 < x \\le 60 & 25 & 63 \\\\ 60 < x \\le 70 & 23 & 86 \\\\ 70 < x \\le 80 & 23 & 109 \\\\ 80 < x \\le 90 & 18 & 127\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (10;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (20;\\ 10);\\ (30;\\ 22);\\ (40;\\ 32);\\ (50;\\ 38)",
+      "(60;\\ 63);\\ (70;\\ 86);\\ (80;\\ 109);\\ (90;\\ 127)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "4130b68a4f2c4dcd",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{127}{2} = 63{,}5\\;\\Rightarrow\\; \\text{median} \\approx 60\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 10 \\\\ 20 < x \\le 30 & 12 \\\\ 30 < x \\le 40 & 10 \\\\ 40 < x \\le 50 & 6 \\\\ 50 < x \\le 60 & 25 \\\\ 60 < x \\le 70 & 23 \\\\ 70 < x \\le 80 & 23 \\\\ 80 < x \\le 90 & 18\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 10 & 10 \\\\ 20 < x \\le 30 & 12 & 22 \\\\ 30 < x \\le 40 & 10 & 32 \\\\ 40 < x \\le 50 & 6 & 38 \\\\ 50 < x \\le 60 & 25 & 63 \\\\ 60 < x \\le 70 & 23 & 86 \\\\ 70 < x \\le 80 & 23 & 109 \\\\ 80 < x \\le 90 & 18 & 127\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "4130b68a4f2c4dcd",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{127}{2} = 63{,}5\\;\\Rightarrow\\; \\text{median} \\approx 60\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+   ],
+   "cum": [
+    10,
+    22,
+    32,
+    38,
+    63,
+    86,
+    109,
+    127
+   ],
+   "cum_first": [
+    10,
+    22,
+    32,
+    38
+   ],
+   "cum_last": [
+    63,
+    86,
+    109,
+    127
+   ],
+   "freqs": [
+    10,
+    12,
+    10,
+    6,
+    25,
+    23,
+    23,
+    18
+   ],
+   "labels": [
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90"
+   ],
+   "median": 60.2,
+   "modal_class": "50 < x \u2264 60",
+   "n": 127,
+   "ogive_points": [
+    [
+     10,
+     0
+    ],
+    [
+     20,
+     10
+    ],
+    [
+     30,
+     22
+    ],
+    [
+     40,
+     32
+    ],
+    [
+     50,
+     38
+    ],
+    [
+     60,
+     63
+    ],
+    [
+     70,
+     86
+    ],
+    [
+     80,
+     109
+    ],
+    [
+     90,
+     127
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "0 < x \u2264 10",
+   "(22, 37, 48)",
+   "(56, 63, 79)",
+   "22.0"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 22 \\\\ 10 < x \\le 20 & 15 \\\\ 20 < x \\le 30 & 11 \\\\ 30 < x \\le 40 & 8 \\\\ 40 < x \\le 50 & 7 \\\\ 50 < x \\le 60 & 16\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 22 \\;\\Rightarrow\\; 0 < x \\le 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 22;\\ 37;\\ 48",
+      "\\text{then } 56;\\ 63;\\ 79\\quad (n = 79)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 22 & 22 \\\\ 10 < x \\le 20 & 15 & 37 \\\\ 20 < x \\le 30 & 11 & 48 \\\\ 30 < x \\le 40 & 8 & 56 \\\\ 40 < x \\le 50 & 7 & 63 \\\\ 50 < x \\le 60 & 16 & 79\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (0;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (10;\\ 22);\\ (20;\\ 37);\\ (30;\\ 48)",
+      "(40;\\ 56);\\ (50;\\ 63);\\ (60;\\ 79)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "f7cc3672a7f6fcff",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{79}{2} = 39{,}5\\;\\Rightarrow\\; \\text{median} \\approx 22\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 22 \\\\ 10 < x \\le 20 & 15 \\\\ 20 < x \\le 30 & 11 \\\\ 30 < x \\le 40 & 8 \\\\ 40 < x \\le 50 & 7 \\\\ 50 < x \\le 60 & 16\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 22 \\;\\Rightarrow\\; 0 < x \\le 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 22 & 22 \\\\ 10 < x \\le 20 & 15 & 37 \\\\ 20 < x \\le 30 & 11 & 48 \\\\ 30 < x \\le 40 & 8 & 56 \\\\ 40 < x \\le 50 & 7 & 63 \\\\ 50 < x \\le 60 & 16 & 79\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "f7cc3672a7f6fcff",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{79}{2} = 39{,}5\\;\\Rightarrow\\; \\text{median} \\approx 22\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+   ],
+   "cum": [
+    22,
+    37,
+    48,
+    56,
+    63,
+    79
+   ],
+   "cum_first": [
+    22,
+    37,
+    48
+   ],
+   "cum_last": [
+    56,
+    63,
+    79
+   ],
+   "freqs": [
+    22,
+    15,
+    11,
+    8,
+    7,
+    16
+   ],
+   "labels": [
+    "0 < x \u2264 10",
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60"
+   ],
+   "median": 22.0,
+   "modal_class": "0 < x \u2264 10",
+   "n": 79,
+   "ogive_points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     20,
+     37
+    ],
+    [
+     30,
+     48
+    ],
+    [
+     40,
+     56
+    ],
+    [
+     50,
+     63
+    ],
+    [
+     60,
+     79
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "20 < x \u2264 30",
+   "(19, 24, 44, 53)",
+   "(57, 66, 80, 91)",
+   "31.1"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 19 \\\\ 10 < x \\le 20 & 5 \\\\ 20 < x \\le 30 & 20 \\\\ 30 < x \\le 40 & 9 \\\\ 40 < x \\le 50 & 4 \\\\ 50 < x \\le 60 & 9 \\\\ 60 < x \\le 70 & 14 \\\\ 70 < x \\le 80 & 11\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 20 \\;\\Rightarrow\\; 20 < x \\le 30"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 19;\\ 24;\\ 44;\\ 53",
+      "\\text{then } 57;\\ 66;\\ 80;\\ 91\\quad (n = 91)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 19 & 19 \\\\ 10 < x \\le 20 & 5 & 24 \\\\ 20 < x \\le 30 & 20 & 44 \\\\ 30 < x \\le 40 & 9 & 53 \\\\ 40 < x \\le 50 & 4 & 57 \\\\ 50 < x \\le 60 & 9 & 66 \\\\ 60 < x \\le 70 & 14 & 80 \\\\ 70 < x \\le 80 & 11 & 91\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (0;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (10;\\ 19);\\ (20;\\ 24);\\ (30;\\ 44);\\ (40;\\ 53)",
+      "(50;\\ 57);\\ (60;\\ 66);\\ (70;\\ 80);\\ (80;\\ 91)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "2df8dc8511729bde",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{91}{2} = 45{,}5\\;\\Rightarrow\\; \\text{median} \\approx 31\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 19 \\\\ 10 < x \\le 20 & 5 \\\\ 20 < x \\le 30 & 20 \\\\ 30 < x \\le 40 & 9 \\\\ 40 < x \\le 50 & 4 \\\\ 50 < x \\le 60 & 9 \\\\ 60 < x \\le 70 & 14 \\\\ 70 < x \\le 80 & 11\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 20 \\;\\Rightarrow\\; 20 < x \\le 30"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 19 & 19 \\\\ 10 < x \\le 20 & 5 & 24 \\\\ 20 < x \\le 30 & 20 & 44 \\\\ 30 < x \\le 40 & 9 & 53 \\\\ 40 < x \\le 50 & 4 & 57 \\\\ 50 < x \\le 60 & 9 & 66 \\\\ 60 < x \\le 70 & 14 & 80 \\\\ 70 < x \\le 80 & 11 & 91\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "2df8dc8511729bde",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{91}{2} = 45{,}5\\;\\Rightarrow\\; \\text{median} \\approx 31\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "cum": [
+    19,
+    24,
+    44,
+    53,
+    57,
+    66,
+    80,
+    91
+   ],
+   "cum_first": [
+    19,
+    24,
+    44,
+    53
+   ],
+   "cum_last": [
+    57,
+    66,
+    80,
+    91
+   ],
+   "freqs": [
+    19,
+    5,
+    20,
+    9,
+    4,
+    9,
+    14,
+    11
+   ],
+   "labels": [
+    "0 < x \u2264 10",
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80"
+   ],
+   "median": 31.1,
+   "modal_class": "20 < x \u2264 30",
+   "n": 91,
+   "ogive_points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     19
+    ],
+    [
+     20,
+     24
+    ],
+    [
+     30,
+     44
+    ],
+    [
+     40,
+     53
+    ],
+    [
+     50,
+     57
+    ],
+    [
+     60,
+     66
+    ],
+    [
+     70,
+     80
+    ],
+    [
+     80,
+     91
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "30 < x \u2264 40",
+   "(3, 15, 21)",
+   "(45, 67, 77)",
+   "37.4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 3 \\\\ 10 < x \\le 20 & 12 \\\\ 20 < x \\le 30 & 6 \\\\ 30 < x \\le 40 & 24 \\\\ 40 < x \\le 50 & 22 \\\\ 50 < x \\le 60 & 10\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 24 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 3;\\ 15;\\ 21",
+      "\\text{then } 45;\\ 67;\\ 77\\quad (n = 77)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 3 & 3 \\\\ 10 < x \\le 20 & 12 & 15 \\\\ 20 < x \\le 30 & 6 & 21 \\\\ 30 < x \\le 40 & 24 & 45 \\\\ 40 < x \\le 50 & 22 & 67 \\\\ 50 < x \\le 60 & 10 & 77\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (0;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (10;\\ 3);\\ (20;\\ 15);\\ (30;\\ 21)",
+      "(40;\\ 45);\\ (50;\\ 67);\\ (60;\\ 77)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "4034c63357eae345",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{77}{2} = 38{,}5\\;\\Rightarrow\\; \\text{median} \\approx 37\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 3 \\\\ 10 < x \\le 20 & 12 \\\\ 20 < x \\le 30 & 6 \\\\ 30 < x \\le 40 & 24 \\\\ 40 < x \\le 50 & 22 \\\\ 50 < x \\le 60 & 10\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 24 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 3 & 3 \\\\ 10 < x \\le 20 & 12 & 15 \\\\ 20 < x \\le 30 & 6 & 21 \\\\ 30 < x \\le 40 & 24 & 45 \\\\ 40 < x \\le 50 & 22 & 67 \\\\ 50 < x \\le 60 & 10 & 77\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "4034c63357eae345",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{77}{2} = 38{,}5\\;\\Rightarrow\\; \\text{median} \\approx 37\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+   ],
+   "cum": [
+    3,
+    15,
+    21,
+    45,
+    67,
+    77
+   ],
+   "cum_first": [
+    3,
+    15,
+    21
+   ],
+   "cum_last": [
+    45,
+    67,
+    77
+   ],
+   "freqs": [
+    3,
+    12,
+    6,
+    24,
+    22,
+    10
+   ],
+   "labels": [
+    "0 < x \u2264 10",
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60"
+   ],
+   "median": 37.4,
+   "modal_class": "30 < x \u2264 40",
+   "n": 77,
+   "ogive_points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     30,
+     21
+    ],
+    [
+     40,
+     45
+    ],
+    [
+     50,
+     67
+    ],
+    [
+     60,
+     77
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "20 < x \u2264 30",
+   "(25, 30, 39, 61)",
+   "(82, 86, 97, 116)",
+   "58.7"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 25 \\\\ 30 < x \\le 40 & 5 \\\\ 40 < x \\le 50 & 9 \\\\ 50 < x \\le 60 & 22 \\\\ 60 < x \\le 70 & 21 \\\\ 70 < x \\le 80 & 4 \\\\ 80 < x \\le 90 & 11 \\\\ 90 < x \\le 100 & 19\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 20 < x \\le 30"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 25;\\ 30;\\ 39;\\ 61",
+      "\\text{then } 82;\\ 86;\\ 97;\\ 116\\quad (n = 116)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 25 & 25 \\\\ 30 < x \\le 40 & 5 & 30 \\\\ 40 < x \\le 50 & 9 & 39 \\\\ 50 < x \\le 60 & 22 & 61 \\\\ 60 < x \\le 70 & 21 & 82 \\\\ 70 < x \\le 80 & 4 & 86 \\\\ 80 < x \\le 90 & 11 & 97 \\\\ 90 < x \\le 100 & 19 & 116\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (20;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (30;\\ 25);\\ (40;\\ 30);\\ (50;\\ 39);\\ (60;\\ 61)",
+      "(70;\\ 82);\\ (80;\\ 86);\\ (90;\\ 97);\\ (100;\\ 116)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "172f4ead21ff6b27",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{116}{2} = 58\\;\\Rightarrow\\; \\text{median} \\approx 59\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 25 \\\\ 30 < x \\le 40 & 5 \\\\ 40 < x \\le 50 & 9 \\\\ 50 < x \\le 60 & 22 \\\\ 60 < x \\le 70 & 21 \\\\ 70 < x \\le 80 & 4 \\\\ 80 < x \\le 90 & 11 \\\\ 90 < x \\le 100 & 19\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 20 < x \\le 30"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 25 & 25 \\\\ 30 < x \\le 40 & 5 & 30 \\\\ 40 < x \\le 50 & 9 & 39 \\\\ 50 < x \\le 60 & 22 & 61 \\\\ 60 < x \\le 70 & 21 & 82 \\\\ 70 < x \\le 80 & 4 & 86 \\\\ 80 < x \\le 90 & 11 & 97 \\\\ 90 < x \\le 100 & 19 & 116\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "172f4ead21ff6b27",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{116}{2} = 58\\;\\Rightarrow\\; \\text{median} \\approx 59\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+   ],
+   "cum": [
+    25,
+    30,
+    39,
+    61,
+    82,
+    86,
+    97,
+    116
+   ],
+   "cum_first": [
+    25,
+    30,
+    39,
+    61
+   ],
+   "cum_last": [
+    82,
+    86,
+    97,
+    116
+   ],
+   "freqs": [
+    25,
+    5,
+    9,
+    22,
+    21,
+    4,
+    11,
+    19
+   ],
+   "labels": [
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90",
+    "90 < x \u2264 100"
+   ],
+   "median": 58.7,
+   "modal_class": "20 < x \u2264 30",
+   "n": 116,
+   "ogive_points": [
+    [
+     20,
+     0
+    ],
+    [
+     30,
+     25
+    ],
+    [
+     40,
+     30
+    ],
+    [
+     50,
+     39
+    ],
+    [
+     60,
+     61
+    ],
+    [
+     70,
+     82
+    ],
+    [
+     80,
+     86
+    ],
+    [
+     90,
+     97
+    ],
+    [
+     100,
+     116
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "30 < x \u2264 40",
+   "(23, 37, 58)",
+   "(68, 84, 91)",
+   "54.0"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 30 < x \\le 40 & 23 \\\\ 40 < x \\le 50 & 14 \\\\ 50 < x \\le 60 & 21 \\\\ 60 < x \\le 70 & 10 \\\\ 70 < x \\le 80 & 16 \\\\ 80 < x \\le 90 & 7\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 23;\\ 37;\\ 58",
+      "\\text{then } 68;\\ 84;\\ 91\\quad (n = 91)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 30 < x \\le 40 & 23 & 23 \\\\ 40 < x \\le 50 & 14 & 37 \\\\ 50 < x \\le 60 & 21 & 58 \\\\ 60 < x \\le 70 & 10 & 68 \\\\ 70 < x \\le 80 & 16 & 84 \\\\ 80 < x \\le 90 & 7 & 91\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (30;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (40;\\ 23);\\ (50;\\ 37);\\ (60;\\ 58)",
+      "(70;\\ 68);\\ (80;\\ 84);\\ (90;\\ 91)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "f6029e6ca58fad50",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{91}{2} = 45{,}5\\;\\Rightarrow\\; \\text{median} \\approx 54\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 30 < x \\le 40 & 23 \\\\ 40 < x \\le 50 & 14 \\\\ 50 < x \\le 60 & 21 \\\\ 60 < x \\le 70 & 10 \\\\ 70 < x \\le 80 & 16 \\\\ 80 < x \\le 90 & 7\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 30 < x \\le 40 & 23 & 23 \\\\ 40 < x \\le 50 & 14 & 37 \\\\ 50 < x \\le 60 & 21 & 58 \\\\ 60 < x \\le 70 & 10 & 68 \\\\ 70 < x \\le 80 & 16 & 84 \\\\ 80 < x \\le 90 & 7 & 91\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "f6029e6ca58fad50",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{91}{2} = 45{,}5\\;\\Rightarrow\\; \\text{median} \\approx 54\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+   ],
+   "cum": [
+    23,
+    37,
+    58,
+    68,
+    84,
+    91
+   ],
+   "cum_first": [
+    23,
+    37,
+    58
+   ],
+   "cum_last": [
+    68,
+    84,
+    91
+   ],
+   "freqs": [
+    23,
+    14,
+    21,
+    10,
+    16,
+    7
+   ],
+   "labels": [
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90"
+   ],
+   "median": 54.0,
+   "modal_class": "30 < x \u2264 40",
+   "n": 91,
+   "ogive_points": [
+    [
+     30,
+     0
+    ],
+    [
+     40,
+     23
+    ],
+    [
+     50,
+     37
+    ],
+    [
+     60,
+     58
+    ],
+    [
+     70,
+     68
+    ],
+    [
+     80,
+     84
+    ],
+    [
+     90,
+     91
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "50 < x \u2264 60",
+   "(1, 21, 36)",
+   "(42, 65, 69)",
+   "38.7"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 1 \\\\ 20 < x \\le 30 & 20 \\\\ 30 < x \\le 40 & 15 \\\\ 40 < x \\le 50 & 6 \\\\ 50 < x \\le 60 & 23 \\\\ 60 < x \\le 70 & 4\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 1;\\ 21;\\ 36",
+      "\\text{then } 42;\\ 65;\\ 69\\quad (n = 69)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 1 & 1 \\\\ 20 < x \\le 30 & 20 & 21 \\\\ 30 < x \\le 40 & 15 & 36 \\\\ 40 < x \\le 50 & 6 & 42 \\\\ 50 < x \\le 60 & 23 & 65 \\\\ 60 < x \\le 70 & 4 & 69\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (10;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (20;\\ 1);\\ (30;\\ 21);\\ (40;\\ 36)",
+      "(50;\\ 42);\\ (60;\\ 65);\\ (70;\\ 69)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "dc70d61b77c5de70",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{69}{2} = 34{,}5\\;\\Rightarrow\\; \\text{median} \\approx 39\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 1 \\\\ 20 < x \\le 30 & 20 \\\\ 30 < x \\le 40 & 15 \\\\ 40 < x \\le 50 & 6 \\\\ 50 < x \\le 60 & 23 \\\\ 60 < x \\le 70 & 4\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 1 & 1 \\\\ 20 < x \\le 30 & 20 & 21 \\\\ 30 < x \\le 40 & 15 & 36 \\\\ 40 < x \\le 50 & 6 & 42 \\\\ 50 < x \\le 60 & 23 & 65 \\\\ 60 < x \\le 70 & 4 & 69\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "dc70d61b77c5de70",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{69}{2} = 34{,}5\\;\\Rightarrow\\; \\text{median} \\approx 39\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70
+   ],
+   "cum": [
+    1,
+    21,
+    36,
+    42,
+    65,
+    69
+   ],
+   "cum_first": [
+    1,
+    21,
+    36
+   ],
+   "cum_last": [
+    42,
+    65,
+    69
+   ],
+   "freqs": [
+    1,
+    20,
+    15,
+    6,
+    23,
+    4
+   ],
+   "labels": [
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70"
+   ],
+   "median": 38.7,
+   "modal_class": "50 < x \u2264 60",
+   "n": 69,
+   "ogive_points": [
+    [
+     10,
+     0
+    ],
+    [
+     20,
+     1
+    ],
+    [
+     30,
+     21
+    ],
+    [
+     40,
+     36
+    ],
+    [
+     50,
+     42
+    ],
+    [
+     60,
+     65
+    ],
+    [
+     70,
+     69
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "10 < x \u2264 20",
+   "(1, 20, 30)",
+   "(44, 57, 74, 86)",
+   "39.3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 1 \\\\ 10 < x \\le 20 & 19 \\\\ 20 < x \\le 30 & 10 \\\\ 30 < x \\le 40 & 14 \\\\ 40 < x \\le 50 & 13 \\\\ 50 < x \\le 60 & 17 \\\\ 60 < x \\le 70 & 12\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 19 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 1;\\ 20;\\ 30",
+      "\\text{then } 44;\\ 57;\\ 74;\\ 86\\quad (n = 86)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 1 & 1 \\\\ 10 < x \\le 20 & 19 & 20 \\\\ 20 < x \\le 30 & 10 & 30 \\\\ 30 < x \\le 40 & 14 & 44 \\\\ 40 < x \\le 50 & 13 & 57 \\\\ 50 < x \\le 60 & 17 & 74 \\\\ 60 < x \\le 70 & 12 & 86\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (0;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (10;\\ 1);\\ (20;\\ 20);\\ (30;\\ 30);\\ (40;\\ 44)",
+      "(50;\\ 57);\\ (60;\\ 74);\\ (70;\\ 86)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "8b14b741dad312a1",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{86}{2} = 43\\;\\Rightarrow\\; \\text{median} \\approx 39\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 1 \\\\ 10 < x \\le 20 & 19 \\\\ 20 < x \\le 30 & 10 \\\\ 30 < x \\le 40 & 14 \\\\ 40 < x \\le 50 & 13 \\\\ 50 < x \\le 60 & 17 \\\\ 60 < x \\le 70 & 12\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 19 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 1 & 1 \\\\ 10 < x \\le 20 & 19 & 20 \\\\ 20 < x \\le 30 & 10 & 30 \\\\ 30 < x \\le 40 & 14 & 44 \\\\ 40 < x \\le 50 & 13 & 57 \\\\ 50 < x \\le 60 & 17 & 74 \\\\ 60 < x \\le 70 & 12 & 86\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "8b14b741dad312a1",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{86}{2} = 43\\;\\Rightarrow\\; \\text{median} \\approx 39\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70
+   ],
+   "cum": [
+    1,
+    20,
+    30,
+    44,
+    57,
+    74,
+    86
+   ],
+   "cum_first": [
+    1,
+    20,
+    30
+   ],
+   "cum_last": [
+    44,
+    57,
+    74,
+    86
+   ],
+   "freqs": [
+    1,
+    19,
+    10,
+    14,
+    13,
+    17,
+    12
+   ],
+   "labels": [
+    "0 < x \u2264 10",
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70"
+   ],
+   "median": 39.3,
+   "modal_class": "10 < x \u2264 20",
+   "n": 86,
+   "ogive_points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     30,
+     30
+    ],
+    [
+     40,
+     44
+    ],
+    [
+     50,
+     57
+    ],
+    [
+     60,
+     74
+    ],
+    [
+     70,
+     86
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "40 < x \u2264 50",
+   "(1, 16, 31, 55)",
+   "(76, 80, 81, 98)",
+   "47.5"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 1 \\\\ 20 < x \\le 30 & 15 \\\\ 30 < x \\le 40 & 15 \\\\ 40 < x \\le 50 & 24 \\\\ 50 < x \\le 60 & 21 \\\\ 60 < x \\le 70 & 4 \\\\ 70 < x \\le 80 & 1 \\\\ 80 < x \\le 90 & 17\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 24 \\;\\Rightarrow\\; 40 < x \\le 50"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 1;\\ 16;\\ 31;\\ 55",
+      "\\text{then } 76;\\ 80;\\ 81;\\ 98\\quad (n = 98)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 1 & 1 \\\\ 20 < x \\le 30 & 15 & 16 \\\\ 30 < x \\le 40 & 15 & 31 \\\\ 40 < x \\le 50 & 24 & 55 \\\\ 50 < x \\le 60 & 21 & 76 \\\\ 60 < x \\le 70 & 4 & 80 \\\\ 70 < x \\le 80 & 1 & 81 \\\\ 80 < x \\le 90 & 17 & 98\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (10;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (20;\\ 1);\\ (30;\\ 16);\\ (40;\\ 31);\\ (50;\\ 55)",
+      "(60;\\ 76);\\ (70;\\ 80);\\ (80;\\ 81);\\ (90;\\ 98)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "3f2cdd7dfa728280",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{98}{2} = 49\\;\\Rightarrow\\; \\text{median} \\approx 48\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 1 \\\\ 20 < x \\le 30 & 15 \\\\ 30 < x \\le 40 & 15 \\\\ 40 < x \\le 50 & 24 \\\\ 50 < x \\le 60 & 21 \\\\ 60 < x \\le 70 & 4 \\\\ 70 < x \\le 80 & 1 \\\\ 80 < x \\le 90 & 17\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 24 \\;\\Rightarrow\\; 40 < x \\le 50"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 1 & 1 \\\\ 20 < x \\le 30 & 15 & 16 \\\\ 30 < x \\le 40 & 15 & 31 \\\\ 40 < x \\le 50 & 24 & 55 \\\\ 50 < x \\le 60 & 21 & 76 \\\\ 60 < x \\le 70 & 4 & 80 \\\\ 70 < x \\le 80 & 1 & 81 \\\\ 80 < x \\le 90 & 17 & 98\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "3f2cdd7dfa728280",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{98}{2} = 49\\;\\Rightarrow\\; \\text{median} \\approx 48\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+   ],
+   "cum": [
+    1,
+    16,
+    31,
+    55,
+    76,
+    80,
+    81,
+    98
+   ],
+   "cum_first": [
+    1,
+    16,
+    31,
+    55
+   ],
+   "cum_last": [
+    76,
+    80,
+    81,
+    98
+   ],
+   "freqs": [
+    1,
+    15,
+    15,
+    24,
+    21,
+    4,
+    1,
+    17
+   ],
+   "labels": [
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90"
+   ],
+   "median": 47.5,
+   "modal_class": "40 < x \u2264 50",
+   "n": 98,
+   "ogive_points": [
+    [
+     10,
+     0
+    ],
+    [
+     20,
+     1
+    ],
+    [
+     30,
+     16
+    ],
+    [
+     40,
+     31
+    ],
+    [
+     50,
+     55
+    ],
+    [
+     60,
+     76
+    ],
+    [
+     70,
+     80
+    ],
+    [
+     80,
+     81
+    ],
+    [
+     90,
+     98
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "50 < x \u2264 60",
+   "(7, 17, 38)",
+   "(54, 56, 81, 90)",
+   "33.5"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 7 \\\\ 10 < x \\le 20 & 10 \\\\ 20 < x \\le 30 & 21 \\\\ 30 < x \\le 40 & 16 \\\\ 40 < x \\le 50 & 2 \\\\ 50 < x \\le 60 & 25 \\\\ 60 < x \\le 70 & 9\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 7;\\ 17;\\ 38",
+      "\\text{then } 54;\\ 56;\\ 81;\\ 90\\quad (n = 90)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 7 & 7 \\\\ 10 < x \\le 20 & 10 & 17 \\\\ 20 < x \\le 30 & 21 & 38 \\\\ 30 < x \\le 40 & 16 & 54 \\\\ 40 < x \\le 50 & 2 & 56 \\\\ 50 < x \\le 60 & 25 & 81 \\\\ 60 < x \\le 70 & 9 & 90\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (0;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (10;\\ 7);\\ (20;\\ 17);\\ (30;\\ 38);\\ (40;\\ 54)",
+      "(50;\\ 56);\\ (60;\\ 81);\\ (70;\\ 90)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "d2ac57ade47216f0",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{90}{2} = 45\\;\\Rightarrow\\; \\text{median} \\approx 34\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 7 \\\\ 10 < x \\le 20 & 10 \\\\ 20 < x \\le 30 & 21 \\\\ 30 < x \\le 40 & 16 \\\\ 40 < x \\le 50 & 2 \\\\ 50 < x \\le 60 & 25 \\\\ 60 < x \\le 70 & 9\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 7 & 7 \\\\ 10 < x \\le 20 & 10 & 17 \\\\ 20 < x \\le 30 & 21 & 38 \\\\ 30 < x \\le 40 & 16 & 54 \\\\ 40 < x \\le 50 & 2 & 56 \\\\ 50 < x \\le 60 & 25 & 81 \\\\ 60 < x \\le 70 & 9 & 90\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "d2ac57ade47216f0",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{90}{2} = 45\\;\\Rightarrow\\; \\text{median} \\approx 34\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70
+   ],
+   "cum": [
+    7,
+    17,
+    38,
+    54,
+    56,
+    81,
+    90
+   ],
+   "cum_first": [
+    7,
+    17,
+    38
+   ],
+   "cum_last": [
+    54,
+    56,
+    81,
+    90
+   ],
+   "freqs": [
+    7,
+    10,
+    21,
+    16,
+    2,
+    25,
+    9
+   ],
+   "labels": [
+    "0 < x \u2264 10",
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70"
+   ],
+   "median": 33.5,
+   "modal_class": "50 < x \u2264 60",
+   "n": 90,
+   "ogive_points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     7
+    ],
+    [
+     20,
+     17
+    ],
+    [
+     30,
+     38
+    ],
+    [
+     40,
+     54
+    ],
+    [
+     50,
+     56
+    ],
+    [
+     60,
+     81
+    ],
+    [
+     70,
+     90
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "70 < x \u2264 80",
+   "(22, 29, 43, 63)",
+   "(81, 83, 88, 113)",
+   "36.8"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 22 \\\\ 10 < x \\le 20 & 7 \\\\ 20 < x \\le 30 & 14 \\\\ 30 < x \\le 40 & 20 \\\\ 40 < x \\le 50 & 18 \\\\ 50 < x \\le 60 & 2 \\\\ 60 < x \\le 70 & 5 \\\\ 70 < x \\le 80 & 25\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 70 < x \\le 80"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 22;\\ 29;\\ 43;\\ 63",
+      "\\text{then } 81;\\ 83;\\ 88;\\ 113\\quad (n = 113)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 22 & 22 \\\\ 10 < x \\le 20 & 7 & 29 \\\\ 20 < x \\le 30 & 14 & 43 \\\\ 30 < x \\le 40 & 20 & 63 \\\\ 40 < x \\le 50 & 18 & 81 \\\\ 50 < x \\le 60 & 2 & 83 \\\\ 60 < x \\le 70 & 5 & 88 \\\\ 70 < x \\le 80 & 25 & 113\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (0;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (10;\\ 22);\\ (20;\\ 29);\\ (30;\\ 43);\\ (40;\\ 63)",
+      "(50;\\ 81);\\ (60;\\ 83);\\ (70;\\ 88);\\ (80;\\ 113)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "f08316699d898bdc",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{113}{2} = 56{,}5\\;\\Rightarrow\\; \\text{median} \\approx 37\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 22 \\\\ 10 < x \\le 20 & 7 \\\\ 20 < x \\le 30 & 14 \\\\ 30 < x \\le 40 & 20 \\\\ 40 < x \\le 50 & 18 \\\\ 50 < x \\le 60 & 2 \\\\ 60 < x \\le 70 & 5 \\\\ 70 < x \\le 80 & 25\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 70 < x \\le 80"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 22 & 22 \\\\ 10 < x \\le 20 & 7 & 29 \\\\ 20 < x \\le 30 & 14 & 43 \\\\ 30 < x \\le 40 & 20 & 63 \\\\ 40 < x \\le 50 & 18 & 81 \\\\ 50 < x \\le 60 & 2 & 83 \\\\ 60 < x \\le 70 & 5 & 88 \\\\ 70 < x \\le 80 & 25 & 113\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "f08316699d898bdc",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{113}{2} = 56{,}5\\;\\Rightarrow\\; \\text{median} \\approx 37\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "cum": [
+    22,
+    29,
+    43,
+    63,
+    81,
+    83,
+    88,
+    113
+   ],
+   "cum_first": [
+    22,
+    29,
+    43,
+    63
+   ],
+   "cum_last": [
+    81,
+    83,
+    88,
+    113
+   ],
+   "freqs": [
+    22,
+    7,
+    14,
+    20,
+    18,
+    2,
+    5,
+    25
+   ],
+   "labels": [
+    "0 < x \u2264 10",
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80"
+   ],
+   "median": 36.8,
+   "modal_class": "70 < x \u2264 80",
+   "n": 113,
+   "ogive_points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     20,
+     29
+    ],
+    [
+     30,
+     43
+    ],
+    [
+     40,
+     63
+    ],
+    [
+     50,
+     81
+    ],
+    [
+     60,
+     83
+    ],
+    [
+     70,
+     88
+    ],
+    [
+     80,
+     113
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "10 < x \u2264 20",
+   "(23, 32, 42, 49)",
+   "(52, 55, 64, 82)",
+   "38.9"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 23 \\\\ 20 < x \\le 30 & 9 \\\\ 30 < x \\le 40 & 10 \\\\ 40 < x \\le 50 & 7 \\\\ 50 < x \\le 60 & 3 \\\\ 60 < x \\le 70 & 3 \\\\ 70 < x \\le 80 & 9 \\\\ 80 < x \\le 90 & 18\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 23;\\ 32;\\ 42;\\ 49",
+      "\\text{then } 52;\\ 55;\\ 64;\\ 82\\quad (n = 82)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 23 & 23 \\\\ 20 < x \\le 30 & 9 & 32 \\\\ 30 < x \\le 40 & 10 & 42 \\\\ 40 < x \\le 50 & 7 & 49 \\\\ 50 < x \\le 60 & 3 & 52 \\\\ 60 < x \\le 70 & 3 & 55 \\\\ 70 < x \\le 80 & 9 & 64 \\\\ 80 < x \\le 90 & 18 & 82\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (10;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (20;\\ 23);\\ (30;\\ 32);\\ (40;\\ 42);\\ (50;\\ 49)",
+      "(60;\\ 52);\\ (70;\\ 55);\\ (80;\\ 64);\\ (90;\\ 82)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "c355defef30a010c",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{82}{2} = 41\\;\\Rightarrow\\; \\text{median} \\approx 39\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 23 \\\\ 20 < x \\le 30 & 9 \\\\ 30 < x \\le 40 & 10 \\\\ 40 < x \\le 50 & 7 \\\\ 50 < x \\le 60 & 3 \\\\ 60 < x \\le 70 & 3 \\\\ 70 < x \\le 80 & 9 \\\\ 80 < x \\le 90 & 18\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 23 & 23 \\\\ 20 < x \\le 30 & 9 & 32 \\\\ 30 < x \\le 40 & 10 & 42 \\\\ 40 < x \\le 50 & 7 & 49 \\\\ 50 < x \\le 60 & 3 & 52 \\\\ 60 < x \\le 70 & 3 & 55 \\\\ 70 < x \\le 80 & 9 & 64 \\\\ 80 < x \\le 90 & 18 & 82\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "c355defef30a010c",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{82}{2} = 41\\;\\Rightarrow\\; \\text{median} \\approx 39\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+   ],
+   "cum": [
+    23,
+    32,
+    42,
+    49,
+    52,
+    55,
+    64,
+    82
+   ],
+   "cum_first": [
+    23,
+    32,
+    42,
+    49
+   ],
+   "cum_last": [
+    52,
+    55,
+    64,
+    82
+   ],
+   "freqs": [
+    23,
+    9,
+    10,
+    7,
+    3,
+    3,
+    9,
+    18
+   ],
+   "labels": [
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90"
+   ],
+   "median": 38.9,
+   "modal_class": "10 < x \u2264 20",
+   "n": 82,
+   "ogive_points": [
+    [
+     10,
+     0
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     30,
+     32
+    ],
+    [
+     40,
+     42
+    ],
+    [
+     50,
+     49
+    ],
+    [
+     60,
+     52
+    ],
+    [
+     70,
+     55
+    ],
+    [
+     80,
+     64
+    ],
+    [
+     90,
+     82
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "30 < x \u2264 40",
+   "(18, 38, 61)",
+   "(67, 75, 80)",
+   "30.9"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 18 \\\\ 20 < x \\le 30 & 20 \\\\ 30 < x \\le 40 & 23 \\\\ 40 < x \\le 50 & 6 \\\\ 50 < x \\le 60 & 8 \\\\ 60 < x \\le 70 & 5\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 18;\\ 38;\\ 61",
+      "\\text{then } 67;\\ 75;\\ 80\\quad (n = 80)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 18 & 18 \\\\ 20 < x \\le 30 & 20 & 38 \\\\ 30 < x \\le 40 & 23 & 61 \\\\ 40 < x \\le 50 & 6 & 67 \\\\ 50 < x \\le 60 & 8 & 75 \\\\ 60 < x \\le 70 & 5 & 80\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (10;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (20;\\ 18);\\ (30;\\ 38);\\ (40;\\ 61)",
+      "(50;\\ 67);\\ (60;\\ 75);\\ (70;\\ 80)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "ddefa1dec32037b5",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{80}{2} = 40\\;\\Rightarrow\\; \\text{median} \\approx 31\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 18 \\\\ 20 < x \\le 30 & 20 \\\\ 30 < x \\le 40 & 23 \\\\ 40 < x \\le 50 & 6 \\\\ 50 < x \\le 60 & 8 \\\\ 60 < x \\le 70 & 5\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 18 & 18 \\\\ 20 < x \\le 30 & 20 & 38 \\\\ 30 < x \\le 40 & 23 & 61 \\\\ 40 < x \\le 50 & 6 & 67 \\\\ 50 < x \\le 60 & 8 & 75 \\\\ 60 < x \\le 70 & 5 & 80\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "ddefa1dec32037b5",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{80}{2} = 40\\;\\Rightarrow\\; \\text{median} \\approx 31\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70
+   ],
+   "cum": [
+    18,
+    38,
+    61,
+    67,
+    75,
+    80
+   ],
+   "cum_first": [
+    18,
+    38,
+    61
+   ],
+   "cum_last": [
+    67,
+    75,
+    80
+   ],
+   "freqs": [
+    18,
+    20,
+    23,
+    6,
+    8,
+    5
+   ],
+   "labels": [
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70"
+   ],
+   "median": 30.9,
+   "modal_class": "30 < x \u2264 40",
+   "n": 80,
+   "ogive_points": [
+    [
+     10,
+     0
+    ],
+    [
+     20,
+     18
+    ],
+    [
+     30,
+     38
+    ],
+    [
+     40,
+     61
+    ],
+    [
+     50,
+     67
+    ],
+    [
+     60,
+     75
+    ],
+    [
+     70,
+     80
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "50 < x \u2264 60",
+   "(14, 15, 17, 21)",
+   "(36, 57, 65, 77)",
+   "51.3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 14 \\\\ 10 < x \\le 20 & 1 \\\\ 20 < x \\le 30 & 2 \\\\ 30 < x \\le 40 & 4 \\\\ 40 < x \\le 50 & 15 \\\\ 50 < x \\le 60 & 21 \\\\ 60 < x \\le 70 & 8 \\\\ 70 < x \\le 80 & 12\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 21 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 14;\\ 15;\\ 17;\\ 21",
+      "\\text{then } 36;\\ 57;\\ 65;\\ 77\\quad (n = 77)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 14 & 14 \\\\ 10 < x \\le 20 & 1 & 15 \\\\ 20 < x \\le 30 & 2 & 17 \\\\ 30 < x \\le 40 & 4 & 21 \\\\ 40 < x \\le 50 & 15 & 36 \\\\ 50 < x \\le 60 & 21 & 57 \\\\ 60 < x \\le 70 & 8 & 65 \\\\ 70 < x \\le 80 & 12 & 77\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (0;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (10;\\ 14);\\ (20;\\ 15);\\ (30;\\ 17);\\ (40;\\ 21)",
+      "(50;\\ 36);\\ (60;\\ 57);\\ (70;\\ 65);\\ (80;\\ 77)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "ae775ac2b856e2e5",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{77}{2} = 38{,}5\\;\\Rightarrow\\; \\text{median} \\approx 51\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 14 \\\\ 10 < x \\le 20 & 1 \\\\ 20 < x \\le 30 & 2 \\\\ 30 < x \\le 40 & 4 \\\\ 40 < x \\le 50 & 15 \\\\ 50 < x \\le 60 & 21 \\\\ 60 < x \\le 70 & 8 \\\\ 70 < x \\le 80 & 12\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 21 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 14 & 14 \\\\ 10 < x \\le 20 & 1 & 15 \\\\ 20 < x \\le 30 & 2 & 17 \\\\ 30 < x \\le 40 & 4 & 21 \\\\ 40 < x \\le 50 & 15 & 36 \\\\ 50 < x \\le 60 & 21 & 57 \\\\ 60 < x \\le 70 & 8 & 65 \\\\ 70 < x \\le 80 & 12 & 77\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "ae775ac2b856e2e5",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{77}{2} = 38{,}5\\;\\Rightarrow\\; \\text{median} \\approx 51\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "cum": [
+    14,
+    15,
+    17,
+    21,
+    36,
+    57,
+    65,
+    77
+   ],
+   "cum_first": [
+    14,
+    15,
+    17,
+    21
+   ],
+   "cum_last": [
+    36,
+    57,
+    65,
+    77
+   ],
+   "freqs": [
+    14,
+    1,
+    2,
+    4,
+    15,
+    21,
+    8,
+    12
+   ],
+   "labels": [
+    "0 < x \u2264 10",
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80"
+   ],
+   "median": 51.3,
+   "modal_class": "50 < x \u2264 60",
+   "n": 77,
+   "ogive_points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     30,
+     17
+    ],
+    [
+     40,
+     21
+    ],
+    [
+     50,
+     36
+    ],
+    [
+     60,
+     57
+    ],
+    [
+     70,
+     65
+    ],
+    [
+     80,
+     77
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "40 < x \u2264 50",
+   "(12, 32, 48)",
+   "(69, 88, 91)",
+   "38.6"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 12 \\\\ 20 < x \\le 30 & 20 \\\\ 30 < x \\le 40 & 16 \\\\ 40 < x \\le 50 & 21 \\\\ 50 < x \\le 60 & 19 \\\\ 60 < x \\le 70 & 3\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 21 \\;\\Rightarrow\\; 40 < x \\le 50"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 12;\\ 32;\\ 48",
+      "\\text{then } 69;\\ 88;\\ 91\\quad (n = 91)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 12 & 12 \\\\ 20 < x \\le 30 & 20 & 32 \\\\ 30 < x \\le 40 & 16 & 48 \\\\ 40 < x \\le 50 & 21 & 69 \\\\ 50 < x \\le 60 & 19 & 88 \\\\ 60 < x \\le 70 & 3 & 91\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (10;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (20;\\ 12);\\ (30;\\ 32);\\ (40;\\ 48)",
+      "(50;\\ 69);\\ (60;\\ 88);\\ (70;\\ 91)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "1d18a1811a0d90b5",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{91}{2} = 45{,}5\\;\\Rightarrow\\; \\text{median} \\approx 39\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 12 \\\\ 20 < x \\le 30 & 20 \\\\ 30 < x \\le 40 & 16 \\\\ 40 < x \\le 50 & 21 \\\\ 50 < x \\le 60 & 19 \\\\ 60 < x \\le 70 & 3\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 21 \\;\\Rightarrow\\; 40 < x \\le 50"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 12 & 12 \\\\ 20 < x \\le 30 & 20 & 32 \\\\ 30 < x \\le 40 & 16 & 48 \\\\ 40 < x \\le 50 & 21 & 69 \\\\ 50 < x \\le 60 & 19 & 88 \\\\ 60 < x \\le 70 & 3 & 91\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "1d18a1811a0d90b5",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{91}{2} = 45{,}5\\;\\Rightarrow\\; \\text{median} \\approx 39\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70
+   ],
+   "cum": [
+    12,
+    32,
+    48,
+    69,
+    88,
+    91
+   ],
+   "cum_first": [
+    12,
+    32,
+    48
+   ],
+   "cum_last": [
+    69,
+    88,
+    91
+   ],
+   "freqs": [
+    12,
+    20,
+    16,
+    21,
+    19,
+    3
+   ],
+   "labels": [
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70"
+   ],
+   "median": 38.6,
+   "modal_class": "40 < x \u2264 50",
+   "n": 91,
+   "ogive_points": [
+    [
+     10,
+     0
+    ],
+    [
+     20,
+     12
+    ],
+    [
+     30,
+     32
+    ],
+    [
+     40,
+     48
+    ],
+    [
+     50,
+     69
+    ],
+    [
+     60,
+     88
+    ],
+    [
+     70,
+     91
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "30 < x \u2264 40",
+   "(4, 28, 41)",
+   "(57, 62, 65)",
+   "42.9"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 4 \\\\ 30 < x \\le 40 & 24 \\\\ 40 < x \\le 50 & 13 \\\\ 50 < x \\le 60 & 16 \\\\ 60 < x \\le 70 & 5 \\\\ 70 < x \\le 80 & 3\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 24 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 4;\\ 28;\\ 41",
+      "\\text{then } 57;\\ 62;\\ 65\\quad (n = 65)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 4 & 4 \\\\ 30 < x \\le 40 & 24 & 28 \\\\ 40 < x \\le 50 & 13 & 41 \\\\ 50 < x \\le 60 & 16 & 57 \\\\ 60 < x \\le 70 & 5 & 62 \\\\ 70 < x \\le 80 & 3 & 65\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (20;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (30;\\ 4);\\ (40;\\ 28);\\ (50;\\ 41)",
+      "(60;\\ 57);\\ (70;\\ 62);\\ (80;\\ 65)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "894e1c58ebcaecfa",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{65}{2} = 32{,}5\\;\\Rightarrow\\; \\text{median} \\approx 43\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 4 \\\\ 30 < x \\le 40 & 24 \\\\ 40 < x \\le 50 & 13 \\\\ 50 < x \\le 60 & 16 \\\\ 60 < x \\le 70 & 5 \\\\ 70 < x \\le 80 & 3\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 24 \\;\\Rightarrow\\; 30 < x \\le 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 4 & 4 \\\\ 30 < x \\le 40 & 24 & 28 \\\\ 40 < x \\le 50 & 13 & 41 \\\\ 50 < x \\le 60 & 16 & 57 \\\\ 60 < x \\le 70 & 5 & 62 \\\\ 70 < x \\le 80 & 3 & 65\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "894e1c58ebcaecfa",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{65}{2} = 32{,}5\\;\\Rightarrow\\; \\text{median} \\approx 43\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "cum": [
+    4,
+    28,
+    41,
+    57,
+    62,
+    65
+   ],
+   "cum_first": [
+    4,
+    28,
+    41
+   ],
+   "cum_last": [
+    57,
+    62,
+    65
+   ],
+   "freqs": [
+    4,
+    24,
+    13,
+    16,
+    5,
+    3
+   ],
+   "labels": [
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80"
+   ],
+   "median": 42.9,
+   "modal_class": "30 < x \u2264 40",
+   "n": 65,
+   "ogive_points": [
+    [
+     20,
+     0
+    ],
+    [
+     30,
+     4
+    ],
+    [
+     40,
+     28
+    ],
+    [
+     50,
+     41
+    ],
+    [
+     60,
+     57
+    ],
+    [
+     70,
+     62
+    ],
+    [
+     80,
+     65
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "10 < x \u2264 20",
+   "(25, 33, 54, 56)",
+   "(62, 66, 78, 94)",
+   "35.9"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 25 \\\\ 20 < x \\le 30 & 8 \\\\ 30 < x \\le 40 & 21 \\\\ 40 < x \\le 50 & 2 \\\\ 50 < x \\le 60 & 6 \\\\ 60 < x \\le 70 & 4 \\\\ 70 < x \\le 80 & 12 \\\\ 80 < x \\le 90 & 16\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 25;\\ 33;\\ 54;\\ 56",
+      "\\text{then } 62;\\ 66;\\ 78;\\ 94\\quad (n = 94)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 25 & 25 \\\\ 20 < x \\le 30 & 8 & 33 \\\\ 30 < x \\le 40 & 21 & 54 \\\\ 40 < x \\le 50 & 2 & 56 \\\\ 50 < x \\le 60 & 6 & 62 \\\\ 60 < x \\le 70 & 4 & 66 \\\\ 70 < x \\le 80 & 12 & 78 \\\\ 80 < x \\le 90 & 16 & 94\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (10;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (20;\\ 25);\\ (30;\\ 33);\\ (40;\\ 54);\\ (50;\\ 56)",
+      "(60;\\ 62);\\ (70;\\ 66);\\ (80;\\ 78);\\ (90;\\ 94)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "1505ccf437d2f00a",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{94}{2} = 47\\;\\Rightarrow\\; \\text{median} \\approx 36\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 25 \\\\ 20 < x \\le 30 & 8 \\\\ 30 < x \\le 40 & 21 \\\\ 40 < x \\le 50 & 2 \\\\ 50 < x \\le 60 & 6 \\\\ 60 < x \\le 70 & 4 \\\\ 70 < x \\le 80 & 12 \\\\ 80 < x \\le 90 & 16\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 25 & 25 \\\\ 20 < x \\le 30 & 8 & 33 \\\\ 30 < x \\le 40 & 21 & 54 \\\\ 40 < x \\le 50 & 2 & 56 \\\\ 50 < x \\le 60 & 6 & 62 \\\\ 60 < x \\le 70 & 4 & 66 \\\\ 70 < x \\le 80 & 12 & 78 \\\\ 80 < x \\le 90 & 16 & 94\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "1505ccf437d2f00a",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{94}{2} = 47\\;\\Rightarrow\\; \\text{median} \\approx 36\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+   ],
+   "cum": [
+    25,
+    33,
+    54,
+    56,
+    62,
+    66,
+    78,
+    94
+   ],
+   "cum_first": [
+    25,
+    33,
+    54,
+    56
+   ],
+   "cum_last": [
+    62,
+    66,
+    78,
+    94
+   ],
+   "freqs": [
+    25,
+    8,
+    21,
+    2,
+    6,
+    4,
+    12,
+    16
+   ],
+   "labels": [
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90"
+   ],
+   "median": 35.9,
+   "modal_class": "10 < x \u2264 20",
+   "n": 94,
+   "ogive_points": [
+    [
+     10,
+     0
+    ],
+    [
+     20,
+     25
+    ],
+    [
+     30,
+     33
+    ],
+    [
+     40,
+     54
+    ],
+    [
+     50,
+     56
+    ],
+    [
+     60,
+     62
+    ],
+    [
+     70,
+     66
+    ],
+    [
+     80,
+     78
+    ],
+    [
+     90,
+     94
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "10 < x \u2264 20",
+   "(16, 41, 50, 52)",
+   "(53, 58, 80, 99)",
+   "29.1"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 16 \\\\ 10 < x \\le 20 & 25 \\\\ 20 < x \\le 30 & 9 \\\\ 30 < x \\le 40 & 2 \\\\ 40 < x \\le 50 & 1 \\\\ 50 < x \\le 60 & 5 \\\\ 60 < x \\le 70 & 22 \\\\ 70 < x \\le 80 & 19\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 16;\\ 41;\\ 50;\\ 52",
+      "\\text{then } 53;\\ 58;\\ 80;\\ 99\\quad (n = 99)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 16 & 16 \\\\ 10 < x \\le 20 & 25 & 41 \\\\ 20 < x \\le 30 & 9 & 50 \\\\ 30 < x \\le 40 & 2 & 52 \\\\ 40 < x \\le 50 & 1 & 53 \\\\ 50 < x \\le 60 & 5 & 58 \\\\ 60 < x \\le 70 & 22 & 80 \\\\ 70 < x \\le 80 & 19 & 99\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (0;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (10;\\ 16);\\ (20;\\ 41);\\ (30;\\ 50);\\ (40;\\ 52)",
+      "(50;\\ 53);\\ (60;\\ 58);\\ (70;\\ 80);\\ (80;\\ 99)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "e6e361a204b58e54",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{99}{2} = 49{,}5\\;\\Rightarrow\\; \\text{median} \\approx 29\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 0 < x \\le 10 & 16 \\\\ 10 < x \\le 20 & 25 \\\\ 20 < x \\le 30 & 9 \\\\ 30 < x \\le 40 & 2 \\\\ 40 < x \\le 50 & 1 \\\\ 50 < x \\le 60 & 5 \\\\ 60 < x \\le 70 & 22 \\\\ 70 < x \\le 80 & 19\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 25 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 0 < x \\le 10 & 16 & 16 \\\\ 10 < x \\le 20 & 25 & 41 \\\\ 20 < x \\le 30 & 9 & 50 \\\\ 30 < x \\le 40 & 2 & 52 \\\\ 40 < x \\le 50 & 1 & 53 \\\\ 50 < x \\le 60 & 5 & 58 \\\\ 60 < x \\le 70 & 22 & 80 \\\\ 70 < x \\le 80 & 19 & 99\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "e6e361a204b58e54",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{99}{2} = 49{,}5\\;\\Rightarrow\\; \\text{median} \\approx 29\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "cum": [
+    16,
+    41,
+    50,
+    52,
+    53,
+    58,
+    80,
+    99
+   ],
+   "cum_first": [
+    16,
+    41,
+    50,
+    52
+   ],
+   "cum_last": [
+    53,
+    58,
+    80,
+    99
+   ],
+   "freqs": [
+    16,
+    25,
+    9,
+    2,
+    1,
+    5,
+    22,
+    19
+   ],
+   "labels": [
+    "0 < x \u2264 10",
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80"
+   ],
+   "median": 29.1,
+   "modal_class": "10 < x \u2264 20",
+   "n": 99,
+   "ogive_points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     16
+    ],
+    [
+     20,
+     41
+    ],
+    [
+     30,
+     50
+    ],
+    [
+     40,
+     52
+    ],
+    [
+     50,
+     53
+    ],
+    [
+     60,
+     58
+    ],
+    [
+     70,
+     80
+    ],
+    [
+     80,
+     99
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "10 < x \u2264 20",
+   "(19, 21, 38)",
+   "(45, 47, 50, 64)",
+   "36.6"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 19 \\\\ 20 < x \\le 30 & 2 \\\\ 30 < x \\le 40 & 17 \\\\ 40 < x \\le 50 & 7 \\\\ 50 < x \\le 60 & 2 \\\\ 60 < x \\le 70 & 3 \\\\ 70 < x \\le 80 & 14\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 19 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 19;\\ 21;\\ 38",
+      "\\text{then } 45;\\ 47;\\ 50;\\ 64\\quad (n = 64)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 19 & 19 \\\\ 20 < x \\le 30 & 2 & 21 \\\\ 30 < x \\le 40 & 17 & 38 \\\\ 40 < x \\le 50 & 7 & 45 \\\\ 50 < x \\le 60 & 2 & 47 \\\\ 60 < x \\le 70 & 3 & 50 \\\\ 70 < x \\le 80 & 14 & 64\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (10;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (20;\\ 19);\\ (30;\\ 21);\\ (40;\\ 38);\\ (50;\\ 45)",
+      "(60;\\ 47);\\ (70;\\ 50);\\ (80;\\ 64)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "e76296f6cdd3bdf6",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{64}{2} = 32\\;\\Rightarrow\\; \\text{median} \\approx 37\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 10 < x \\le 20 & 19 \\\\ 20 < x \\le 30 & 2 \\\\ 30 < x \\le 40 & 17 \\\\ 40 < x \\le 50 & 7 \\\\ 50 < x \\le 60 & 2 \\\\ 60 < x \\le 70 & 3 \\\\ 70 < x \\le 80 & 14\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 19 \\;\\Rightarrow\\; 10 < x \\le 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 10 < x \\le 20 & 19 & 19 \\\\ 20 < x \\le 30 & 2 & 21 \\\\ 30 < x \\le 40 & 17 & 38 \\\\ 40 < x \\le 50 & 7 & 45 \\\\ 50 < x \\le 60 & 2 & 47 \\\\ 60 < x \\le 70 & 3 & 50 \\\\ 70 < x \\le 80 & 14 & 64\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "e76296f6cdd3bdf6",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{64}{2} = 32\\;\\Rightarrow\\; \\text{median} \\approx 37\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "cum": [
+    19,
+    21,
+    38,
+    45,
+    47,
+    50,
+    64
+   ],
+   "cum_first": [
+    19,
+    21,
+    38
+   ],
+   "cum_last": [
+    45,
+    47,
+    50,
+    64
+   ],
+   "freqs": [
+    19,
+    2,
+    17,
+    7,
+    2,
+    3,
+    14
+   ],
+   "labels": [
+    "10 < x \u2264 20",
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80"
+   ],
+   "median": 36.6,
+   "modal_class": "10 < x \u2264 20",
+   "n": 64,
+   "ogive_points": [
+    [
+     10,
+     0
+    ],
+    [
+     20,
+     19
+    ],
+    [
+     30,
+     21
+    ],
+    [
+     40,
+     38
+    ],
+    [
+     50,
+     45
+    ],
+    [
+     60,
+     47
+    ],
+    [
+     70,
+     50
+    ],
+    [
+     80,
+     64
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "50 < x \u2264 60",
+   "(13, 18, 25)",
+   "(48, 50, 53)",
+   "50.9"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 13 \\\\ 30 < x \\le 40 & 5 \\\\ 40 < x \\le 50 & 7 \\\\ 50 < x \\le 60 & 23 \\\\ 60 < x \\le 70 & 2 \\\\ 70 < x \\le 80 & 3\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 13;\\ 18;\\ 25",
+      "\\text{then } 48;\\ 50;\\ 53\\quad (n = 53)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 13 & 13 \\\\ 30 < x \\le 40 & 5 & 18 \\\\ 40 < x \\le 50 & 7 & 25 \\\\ 50 < x \\le 60 & 23 & 48 \\\\ 60 < x \\le 70 & 2 & 50 \\\\ 70 < x \\le 80 & 3 & 53\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (20;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (30;\\ 13);\\ (40;\\ 18);\\ (50;\\ 25)",
+      "(60;\\ 48);\\ (70;\\ 50);\\ (80;\\ 53)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "9320b92d3c757850",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{53}{2} = 26{,}5\\;\\Rightarrow\\; \\text{median} \\approx 51\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 13 \\\\ 30 < x \\le 40 & 5 \\\\ 40 < x \\le 50 & 7 \\\\ 50 < x \\le 60 & 23 \\\\ 60 < x \\le 70 & 2 \\\\ 70 < x \\le 80 & 3\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 23 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 13 & 13 \\\\ 30 < x \\le 40 & 5 & 18 \\\\ 40 < x \\le 50 & 7 & 25 \\\\ 50 < x \\le 60 & 23 & 48 \\\\ 60 < x \\le 70 & 2 & 50 \\\\ 70 < x \\le 80 & 3 & 53\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "9320b92d3c757850",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{53}{2} = 26{,}5\\;\\Rightarrow\\; \\text{median} \\approx 51\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80
+   ],
+   "cum": [
+    13,
+    18,
+    25,
+    48,
+    50,
+    53
+   ],
+   "cum_first": [
+    13,
+    18,
+    25
+   ],
+   "cum_last": [
+    48,
+    50,
+    53
+   ],
+   "freqs": [
+    13,
+    5,
+    7,
+    23,
+    2,
+    3
+   ],
+   "labels": [
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80"
+   ],
+   "median": 50.9,
+   "modal_class": "50 < x \u2264 60",
+   "n": 53,
+   "ogive_points": [
+    [
+     20,
+     0
+    ],
+    [
+     30,
+     13
+    ],
+    [
+     40,
+     18
+    ],
+    [
+     50,
+     25
+    ],
+    [
+     60,
+     48
+    ],
+    [
+     70,
+     50
+    ],
+    [
+     80,
+     53
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "50 < x \u2264 60",
+   "(9, 14, 20)",
+   "(42, 43, 54, 71)",
+   "56.1"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 9 \\\\ 30 < x \\le 40 & 5 \\\\ 40 < x \\le 50 & 6 \\\\ 50 < x \\le 60 & 22 \\\\ 60 < x \\le 70 & 1 \\\\ 70 < x \\le 80 & 11 \\\\ 80 < x \\le 90 & 17\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 22 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{running totals: } 9;\\ 14;\\ 20",
+      "\\text{then } 42;\\ 43;\\ 54;\\ 71\\quad (n = 71)",
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 9 & 9 \\\\ 30 < x \\le 40 & 5 & 14 \\\\ 40 < x \\le 50 & 6 & 20 \\\\ 50 < x \\le 60 & 22 & 42 \\\\ 60 < x \\le 70 & 1 & 43 \\\\ 70 < x \\le 80 & 11 & 54 \\\\ 80 < x \\le 90 & 17 & 71\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{grounded at } (20;\\ 0)",
+      "\\text{plotted at the upper boundaries: } (30;\\ 9);\\ (40;\\ 14);\\ (50;\\ 20);\\ (60;\\ 42)",
+      "(70;\\ 43);\\ (80;\\ 54);\\ (90;\\ 71)",
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "2acc170421841e3e",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{71}{2} = 35{,}5\\;\\Rightarrow\\; \\text{median} \\approx 56\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{marks (as a \\%)} & \\text{frequency} \\\\ \\hline 20 < x \\le 30 & 9 \\\\ 30 < x \\le 40 & 5 \\\\ 40 < x \\le 50 & 6 \\\\ 50 < x \\le 60 & 22 \\\\ 60 < x \\le 70 & 1 \\\\ 70 < x \\le 80 & 11 \\\\ 80 < x \\le 90 & 17\\end{array}",
+   "graph_svg": null,
+   "instruction": "The marks, as a percentage, that the Grade 12 learners at a school obtained in an examination are summarised in the frequency table below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the modal class interval for the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{largest frequency} = 22 \\;\\Rightarrow\\; 50 < x \\le 60"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Complete a cumulative frequency column for the table.",
+     "marks": 2,
+     "memo_steps": [
+      "\\begin{array}{c|c|c}\\text{marks (as a \\%)} & \\text{frequency} & \\text{cumulative frequency} \\\\ \\hline 20 < x \\le 30 & 9 & 9 \\\\ 30 < x \\le 40 & 5 & 14 \\\\ 40 < x \\le 50 & 6 & 20 \\\\ 50 < x \\le 60 & 22 & 42 \\\\ 60 < x \\le 70 & 1 & 43 \\\\ 70 < x \\le 80 & 11 & 54 \\\\ 80 < x \\le 90 & 17 & 71\\end{array}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a cumulative frequency curve (ogive) to represent the data.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{joined with a smooth curve}"
+     ],
+     "memo_svg": "2acc170421841e3e",
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Use the ogive to estimate the median of the data.",
+     "marks": 1,
+     "memo_steps": [
+      "\\tfrac{n}{2} = \\tfrac{71}{2} = 35{,}5\\;\\Rightarrow\\; \\text{median} \\approx 56\\ \\text{(read off the curve)}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bounds": [
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+   ],
+   "cum": [
+    9,
+    14,
+    20,
+    42,
+    43,
+    54,
+    71
+   ],
+   "cum_first": [
+    9,
+    14,
+    20
+   ],
+   "cum_last": [
+    42,
+    43,
+    54,
+    71
+   ],
+   "freqs": [
+    9,
+    5,
+    6,
+    22,
+    1,
+    11,
+    17
+   ],
+   "labels": [
+    "20 < x \u2264 30",
+    "30 < x \u2264 40",
+    "40 < x \u2264 50",
+    "50 < x \u2264 60",
+    "60 < x \u2264 70",
+    "70 < x \u2264 80",
+    "80 < x \u2264 90"
+   ],
+   "median": 56.1,
+   "modal_class": "50 < x \u2264 60",
+   "n": 71,
+   "ogive_points": [
+    [
+     20,
+     0
+    ],
+    [
+     30,
+     9
+    ],
+    [
+     40,
+     14
+    ],
+    [
+     50,
+     20
+    ],
+    [
+     60,
+     42
+    ],
+    [
+     70,
+     43
+    ],
+    [
+     80,
+     54
+    ],
+    [
+     90,
+     71
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "modal_class"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_first"
+   },
+   {
+    "kind": "set_equality",
+    "marks_possible": 1,
+    "param_key": "cum_last"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "median",
+    "tolerance": 2
+   }
+  ]
+ }
+}

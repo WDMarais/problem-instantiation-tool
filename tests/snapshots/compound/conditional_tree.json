@@ -1,0 +1,3302 @@
+{
+ "0": {
+  "canonicals": [
+   "1/2",
+   "1/50",
+   "23/50",
+   "19/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 50%. For a learner who goes, the probability that the learner passes the trial examination is 98%. For a learner who does not go, the probability that the learner passes the trial examination is 54%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Camp } 0{,}5,\\ \\text{No camp } 1 - 0{,}5 = 0{,}5",
+      "\\text{after Camp: Pass } 0{,}98,\\ \\text{Fail } 1 - 0{,}98 = 0{,}02",
+      "\\text{after No camp: Pass } 0{,}54,\\ \\text{Fail } 1 - 0{,}54 = 0{,}46"
+     ],
+     "memo_svg": "ad8d01bc9d287856",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Pass}) = P(\\text{Camp; Pass}) + P(\\text{No camp; Pass})",
+      "= 0{,}5 \\times 0{,}98 + 0{,}5 \\times 0{,}54",
+      "= 0{,}49 + 0{,}27 = 0{,}76"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 50%. For a learner who goes, the probability that the learner passes the trial examination is 98%. For a learner who does not go, the probability that the learner passes the trial examination is 54%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No camp: Pass } 0{,}54,\\ \\text{Fail } 1 - 0{,}54 = 0{,}46"
+     ],
+     "memo_svg": "ad8d01bc9d287856",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}49 + 0{,}27 = 0{,}76"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "19/25",
+   "ask": "yes",
+   "context": 2,
+   "p": "1/2",
+   "p_not": "1/2",
+   "p_pct": 50,
+   "q1": "49/50",
+   "q1_not": "1/50",
+   "q1_pct": 98,
+   "q2": "27/50",
+   "q2_not": "23/50",
+   "q2_pct": 54,
+   "via_first": "49/100",
+   "via_other": "27/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "41/50",
+   "27/100",
+   "1/50",
+   "187/200"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 18%. For a learner who goes, the probability that the learner passes the trial examination is 73%. For a learner who does not go, the probability that the learner passes the trial examination is 98%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Camp } 0{,}18,\\ \\text{No camp } 1 - 0{,}18 = 0{,}82",
+      "\\text{after Camp: Pass } 0{,}73,\\ \\text{Fail } 1 - 0{,}73 = 0{,}27",
+      "\\text{after No camp: Pass } 0{,}98,\\ \\text{Fail } 1 - 0{,}98 = 0{,}02"
+     ],
+     "memo_svg": "6d57f0711f581849",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Pass}) = P(\\text{Camp; Pass}) + P(\\text{No camp; Pass})",
+      "= 0{,}18 \\times 0{,}73 + 0{,}82 \\times 0{,}98",
+      "= 0{,}1314 + 0{,}8036 = 0{,}935"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 18%. For a learner who goes, the probability that the learner passes the trial examination is 73%. For a learner who does not go, the probability that the learner passes the trial examination is 98%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No camp: Pass } 0{,}98,\\ \\text{Fail } 1 - 0{,}98 = 0{,}02"
+     ],
+     "memo_svg": "6d57f0711f581849",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}1314 + 0{,}8036 = 0{,}935"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "187/200",
+   "ask": "yes",
+   "context": 2,
+   "p": "9/50",
+   "p_not": "41/50",
+   "p_pct": 18,
+   "q1": "73/100",
+   "q1_not": "27/100",
+   "q1_pct": 73,
+   "q2": "49/50",
+   "q2_not": "1/50",
+   "q2_pct": 98,
+   "via_first": "657/5000",
+   "via_other": "2009/2500"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "13/50",
+   "19/20",
+   "9/20",
+   "41/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that load-shedding is scheduled on an evening is 74%. On an evening with load-shedding, the probability that a family cooks on its gas stove is 5%. On an evening without it, the probability that a family cooks on its gas stove is 55%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Load-shedding } 0{,}74,\\ \\text{No load-shedding } 1 - 0{,}74 = 0{,}26",
+      "\\text{after Load-shedding: Gas } 0{,}05,\\ \\text{No gas } 1 - 0{,}05 = 0{,}95",
+      "\\text{after No load-shedding: Gas } 0{,}55,\\ \\text{No gas } 1 - 0{,}55 = 0{,}45"
+     ],
+     "memo_svg": "4359460f983c22a9",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the family does NOT cook on its gas stove.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{No gas}) = P(\\text{Load-shedding; No gas}) + P(\\text{No load-shedding; No gas})",
+      "= 0{,}74 \\times 0{,}95 + 0{,}26 \\times 0{,}45",
+      "= 0{,}703 + 0{,}117 = 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that load-shedding is scheduled on an evening is 74%. On an evening with load-shedding, the probability that a family cooks on its gas stove is 5%. On an evening without it, the probability that a family cooks on its gas stove is 55%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No load-shedding: Gas } 0{,}55,\\ \\text{No gas } 1 - 0{,}55 = 0{,}45"
+     ],
+     "memo_svg": "4359460f983c22a9",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the family does NOT cook on its gas stove.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}703 + 0{,}117 = 0{,}82"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "41/50",
+   "ask": "not",
+   "context": 4,
+   "p": "37/50",
+   "p_not": "13/50",
+   "p_pct": 74,
+   "q1": "1/20",
+   "q1_not": "19/20",
+   "q1_pct": 5,
+   "q2": "11/20",
+   "q2_not": "9/20",
+   "q2_pct": 55,
+   "via_first": "703/1000",
+   "via_other": "117/1000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "21/50",
+   "7/25",
+   "2/5",
+   "413/1250"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that load-shedding is scheduled on an evening is 58%. On an evening with load-shedding, the probability that a family cooks on its gas stove is 72%. On an evening without it, the probability that a family cooks on its gas stove is 60%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Load-shedding } 0{,}58,\\ \\text{No load-shedding } 1 - 0{,}58 = 0{,}42",
+      "\\text{after Load-shedding: Gas } 0{,}72,\\ \\text{No gas } 1 - 0{,}72 = 0{,}28",
+      "\\text{after No load-shedding: Gas } 0{,}6,\\ \\text{No gas } 1 - 0{,}6 = 0{,}4"
+     ],
+     "memo_svg": "74bfd703f759a48f",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the family does NOT cook on its gas stove.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{No gas}) = P(\\text{Load-shedding; No gas}) + P(\\text{No load-shedding; No gas})",
+      "= 0{,}58 \\times 0{,}28 + 0{,}42 \\times 0{,}4",
+      "= 0{,}1624 + 0{,}168 = 0{,}3304"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that load-shedding is scheduled on an evening is 58%. On an evening with load-shedding, the probability that a family cooks on its gas stove is 72%. On an evening without it, the probability that a family cooks on its gas stove is 60%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No load-shedding: Gas } 0{,}6,\\ \\text{No gas } 1 - 0{,}6 = 0{,}4"
+     ],
+     "memo_svg": "74bfd703f759a48f",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the family does NOT cook on its gas stove.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}1624 + 0{,}168 = 0{,}3304"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "413/1250",
+   "ask": "not",
+   "context": 4,
+   "p": "29/50",
+   "p_not": "21/50",
+   "p_pct": 58,
+   "q1": "18/25",
+   "q1_not": "7/25",
+   "q1_pct": 72,
+   "q2": "3/5",
+   "q2_not": "2/5",
+   "q2_pct": 60,
+   "via_first": "203/1250",
+   "via_other": "21/125"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "39/100",
+   "13/20",
+   "3/20",
+   "91/200"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 61%. When it leaves late, the probability that a passenger on it is late for work is 35%. When it leaves on time, the probability that a passenger on it is late for work is 85%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Taxi late } 0{,}61,\\ \\text{Taxi on time } 1 - 0{,}61 = 0{,}39",
+      "\\text{after Taxi late: Late } 0{,}35,\\ \\text{Not late } 1 - 0{,}35 = 0{,}65",
+      "\\text{after Taxi on time: Late } 0{,}85,\\ \\text{Not late } 1 - 0{,}85 = 0{,}15"
+     ],
+     "memo_svg": "f10b596b95857fb6",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is NOT late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Not late}) = P(\\text{Taxi late; Not late}) + P(\\text{Taxi on time; Not late})",
+      "= 0{,}61 \\times 0{,}65 + 0{,}39 \\times 0{,}15",
+      "= 0{,}3965 + 0{,}0585 = 0{,}455"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 61%. When it leaves late, the probability that a passenger on it is late for work is 35%. When it leaves on time, the probability that a passenger on it is late for work is 85%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Taxi on time: Late } 0{,}85,\\ \\text{Not late } 1 - 0{,}85 = 0{,}15"
+     ],
+     "memo_svg": "f10b596b95857fb6",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is NOT late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}3965 + 0{,}0585 = 0{,}455"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "91/200",
+   "ask": "not",
+   "context": 1,
+   "p": "61/100",
+   "p_not": "39/100",
+   "p_pct": 61,
+   "q1": "7/20",
+   "q1_not": "13/20",
+   "q1_pct": 35,
+   "q2": "17/20",
+   "q2_not": "3/20",
+   "q2_pct": 85,
+   "via_first": "793/2000",
+   "via_other": "117/2000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "33/50",
+   "31/50",
+   "3/25",
+   "71/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 34%. When it leaves late, the probability that a passenger on it is late for work is 38%. When it leaves on time, the probability that a passenger on it is late for work is 88%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Taxi late } 0{,}34,\\ \\text{Taxi on time } 1 - 0{,}34 = 0{,}66",
+      "\\text{after Taxi late: Late } 0{,}38,\\ \\text{Not late } 1 - 0{,}38 = 0{,}62",
+      "\\text{after Taxi on time: Late } 0{,}88,\\ \\text{Not late } 1 - 0{,}88 = 0{,}12"
+     ],
+     "memo_svg": "9cabb3a2c9394b47",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Taxi late; Late}) + P(\\text{Taxi on time; Late})",
+      "= 0{,}34 \\times 0{,}38 + 0{,}66 \\times 0{,}88",
+      "= 0{,}1292 + 0{,}5808 = 0{,}71"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 34%. When it leaves late, the probability that a passenger on it is late for work is 38%. When it leaves on time, the probability that a passenger on it is late for work is 88%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Taxi on time: Late } 0{,}88,\\ \\text{Not late } 1 - 0{,}88 = 0{,}12"
+     ],
+     "memo_svg": "9cabb3a2c9394b47",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}1292 + 0{,}5808 = 0{,}71"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "71/100",
+   "ask": "yes",
+   "context": 1,
+   "p": "17/50",
+   "p_not": "33/50",
+   "p_pct": 34,
+   "q1": "19/50",
+   "q1_not": "31/50",
+   "q1_pct": 38,
+   "q2": "22/25",
+   "q2_not": "3/25",
+   "q2_pct": 88,
+   "via_first": "323/2500",
+   "via_other": "363/625"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "43/50",
+   "21/100",
+   "1/10",
+   "4423/5000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 14%. For a learner who goes, the probability that the learner passes the trial examination is 79%. For a learner who does not go, the probability that the learner passes the trial examination is 90%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Camp } 0{,}14,\\ \\text{No camp } 1 - 0{,}14 = 0{,}86",
+      "\\text{after Camp: Pass } 0{,}79,\\ \\text{Fail } 1 - 0{,}79 = 0{,}21",
+      "\\text{after No camp: Pass } 0{,}9,\\ \\text{Fail } 1 - 0{,}9 = 0{,}1"
+     ],
+     "memo_svg": "5e1b235adaf73df5",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Pass}) = P(\\text{Camp; Pass}) + P(\\text{No camp; Pass})",
+      "= 0{,}14 \\times 0{,}79 + 0{,}86 \\times 0{,}9",
+      "= 0{,}1106 + 0{,}774 = 0{,}8846"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 14%. For a learner who goes, the probability that the learner passes the trial examination is 79%. For a learner who does not go, the probability that the learner passes the trial examination is 90%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No camp: Pass } 0{,}9,\\ \\text{Fail } 1 - 0{,}9 = 0{,}1"
+     ],
+     "memo_svg": "5e1b235adaf73df5",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}1106 + 0{,}774 = 0{,}8846"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "4423/5000",
+   "ask": "yes",
+   "context": 2,
+   "p": "7/50",
+   "p_not": "43/50",
+   "p_pct": 14,
+   "q1": "79/100",
+   "q1_not": "21/100",
+   "q1_pct": 79,
+   "q2": "9/10",
+   "q2_not": "1/10",
+   "q2_pct": 90,
+   "via_first": "553/5000",
+   "via_other": "387/500"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "73/100",
+   "49/50",
+   "33/100",
+   "989/2000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 27%. When it leaves late, the probability that a passenger on it is late for work is 2%. When it leaves on time, the probability that a passenger on it is late for work is 67%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Taxi late } 0{,}27,\\ \\text{Taxi on time } 1 - 0{,}27 = 0{,}73",
+      "\\text{after Taxi late: Late } 0{,}02,\\ \\text{Not late } 1 - 0{,}02 = 0{,}98",
+      "\\text{after Taxi on time: Late } 0{,}67,\\ \\text{Not late } 1 - 0{,}67 = 0{,}33"
+     ],
+     "memo_svg": "16d0d0cb6e185544",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Taxi late; Late}) + P(\\text{Taxi on time; Late})",
+      "= 0{,}27 \\times 0{,}02 + 0{,}73 \\times 0{,}67",
+      "= 0{,}0054 + 0{,}4891 = 0{,}4945"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 27%. When it leaves late, the probability that a passenger on it is late for work is 2%. When it leaves on time, the probability that a passenger on it is late for work is 67%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Taxi on time: Late } 0{,}67,\\ \\text{Not late } 1 - 0{,}67 = 0{,}33"
+     ],
+     "memo_svg": "16d0d0cb6e185544",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}0054 + 0{,}4891 = 0{,}4945"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "989/2000",
+   "ask": "yes",
+   "context": 1,
+   "p": "27/100",
+   "p_not": "73/100",
+   "p_pct": 27,
+   "q1": "1/50",
+   "q1_not": "49/50",
+   "q1_pct": 2,
+   "q2": "67/100",
+   "q2_not": "33/100",
+   "q2_pct": 67,
+   "via_first": "27/5000",
+   "via_other": "4891/10000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "53/100",
+   "39/100",
+   "19/50",
+   "3847/10000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a farm's borehole pump is serviced in a given month is 47%. In a month when it is serviced, the probability that the pump breaks down that month is 61%. In a month when it is not serviced, the probability that the pump breaks down that month is 62%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Serviced } 0{,}47,\\ \\text{Not serviced } 1 - 0{,}47 = 0{,}53",
+      "\\text{after Serviced: Breaks } 0{,}61,\\ \\text{Runs } 1 - 0{,}61 = 0{,}39",
+      "\\text{after Not serviced: Breaks } 0{,}62,\\ \\text{Runs } 1 - 0{,}62 = 0{,}38"
+     ],
+     "memo_svg": "07d8f1d851ec68c1",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the pump does NOT break down that month.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Runs}) = P(\\text{Serviced; Runs}) + P(\\text{Not serviced; Runs})",
+      "= 0{,}47 \\times 0{,}39 + 0{,}53 \\times 0{,}38",
+      "= 0{,}1833 + 0{,}2014 = 0{,}3847"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a farm's borehole pump is serviced in a given month is 47%. In a month when it is serviced, the probability that the pump breaks down that month is 61%. In a month when it is not serviced, the probability that the pump breaks down that month is 62%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Not serviced: Breaks } 0{,}62,\\ \\text{Runs } 1 - 0{,}62 = 0{,}38"
+     ],
+     "memo_svg": "07d8f1d851ec68c1",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the pump does NOT break down that month.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}1833 + 0{,}2014 = 0{,}3847"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "3847/10000",
+   "ask": "not",
+   "context": 3,
+   "p": "47/100",
+   "p_not": "53/100",
+   "p_pct": 47,
+   "q1": "61/100",
+   "q1_not": "39/100",
+   "q1_pct": 61,
+   "q2": "31/50",
+   "q2_not": "19/50",
+   "q2_pct": 62,
+   "via_first": "1833/10000",
+   "via_other": "1007/5000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "33/100",
+   "23/50",
+   "61/100",
+   "1019/2000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 67%. For a learner who goes, the probability that the learner passes the trial examination is 54%. For a learner who does not go, the probability that the learner passes the trial examination is 39%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Camp } 0{,}67,\\ \\text{No camp } 1 - 0{,}67 = 0{,}33",
+      "\\text{after Camp: Pass } 0{,}54,\\ \\text{Fail } 1 - 0{,}54 = 0{,}46",
+      "\\text{after No camp: Pass } 0{,}39,\\ \\text{Fail } 1 - 0{,}39 = 0{,}61"
+     ],
+     "memo_svg": "8e9790f5dca4f6d7",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner does NOT pass the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Fail}) = P(\\text{Camp; Fail}) + P(\\text{No camp; Fail})",
+      "= 0{,}67 \\times 0{,}46 + 0{,}33 \\times 0{,}61",
+      "= 0{,}3082 + 0{,}2013 = 0{,}5095"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 67%. For a learner who goes, the probability that the learner passes the trial examination is 54%. For a learner who does not go, the probability that the learner passes the trial examination is 39%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No camp: Pass } 0{,}39,\\ \\text{Fail } 1 - 0{,}39 = 0{,}61"
+     ],
+     "memo_svg": "8e9790f5dca4f6d7",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner does NOT pass the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}3082 + 0{,}2013 = 0{,}5095"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "1019/2000",
+   "ask": "not",
+   "context": 2,
+   "p": "67/100",
+   "p_not": "33/100",
+   "p_pct": 67,
+   "q1": "27/50",
+   "q1_not": "23/50",
+   "q1_pct": 54,
+   "q2": "39/100",
+   "q2_not": "61/100",
+   "q2_pct": 39,
+   "via_first": "1541/5000",
+   "via_other": "2013/10000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "19/25",
+   "21/25",
+   "3/20",
+   "789/2500"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 24%. For a learner who goes, the probability that the learner passes the trial examination is 16%. For a learner who does not go, the probability that the learner passes the trial examination is 85%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Camp } 0{,}24,\\ \\text{No camp } 1 - 0{,}24 = 0{,}76",
+      "\\text{after Camp: Pass } 0{,}16,\\ \\text{Fail } 1 - 0{,}16 = 0{,}84",
+      "\\text{after No camp: Pass } 0{,}85,\\ \\text{Fail } 1 - 0{,}85 = 0{,}15"
+     ],
+     "memo_svg": "7791ad0ffd73f04b",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner does NOT pass the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Fail}) = P(\\text{Camp; Fail}) + P(\\text{No camp; Fail})",
+      "= 0{,}24 \\times 0{,}84 + 0{,}76 \\times 0{,}15",
+      "= 0{,}2016 + 0{,}114 = 0{,}3156"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 24%. For a learner who goes, the probability that the learner passes the trial examination is 16%. For a learner who does not go, the probability that the learner passes the trial examination is 85%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No camp: Pass } 0{,}85,\\ \\text{Fail } 1 - 0{,}85 = 0{,}15"
+     ],
+     "memo_svg": "7791ad0ffd73f04b",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner does NOT pass the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}2016 + 0{,}114 = 0{,}3156"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "789/2500",
+   "ask": "not",
+   "context": 2,
+   "p": "6/25",
+   "p_not": "19/25",
+   "p_pct": 24,
+   "q1": "4/25",
+   "q1_not": "21/25",
+   "q1_pct": 16,
+   "q2": "17/20",
+   "q2_not": "3/20",
+   "q2_pct": 85,
+   "via_first": "126/625",
+   "via_other": "57/500"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "13/100",
+   "47/50",
+   "33/100",
+   "1393/10000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that load-shedding is scheduled on an evening is 87%. On an evening with load-shedding, the probability that a family cooks on its gas stove is 6%. On an evening without it, the probability that a family cooks on its gas stove is 67%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Load-shedding } 0{,}87,\\ \\text{No load-shedding } 1 - 0{,}87 = 0{,}13",
+      "\\text{after Load-shedding: Gas } 0{,}06,\\ \\text{No gas } 1 - 0{,}06 = 0{,}94",
+      "\\text{after No load-shedding: Gas } 0{,}67,\\ \\text{No gas } 1 - 0{,}67 = 0{,}33"
+     ],
+     "memo_svg": "c2e6fbbf9733a4b8",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a family cooks on its gas stove.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Gas}) = P(\\text{Load-shedding; Gas}) + P(\\text{No load-shedding; Gas})",
+      "= 0{,}87 \\times 0{,}06 + 0{,}13 \\times 0{,}67",
+      "= 0{,}0522 + 0{,}0871 = 0{,}1393"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that load-shedding is scheduled on an evening is 87%. On an evening with load-shedding, the probability that a family cooks on its gas stove is 6%. On an evening without it, the probability that a family cooks on its gas stove is 67%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No load-shedding: Gas } 0{,}67,\\ \\text{No gas } 1 - 0{,}67 = 0{,}33"
+     ],
+     "memo_svg": "c2e6fbbf9733a4b8",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a family cooks on its gas stove.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}0522 + 0{,}0871 = 0{,}1393"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "1393/10000",
+   "ask": "yes",
+   "context": 4,
+   "p": "87/100",
+   "p_not": "13/100",
+   "p_pct": 87,
+   "q1": "3/50",
+   "q1_not": "47/50",
+   "q1_pct": 6,
+   "q2": "67/100",
+   "q2_not": "33/100",
+   "q2_pct": 67,
+   "via_first": "261/5000",
+   "via_other": "871/10000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "23/25",
+   "22/25",
+   "89/100",
+   "2223/2500"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 8%. When it leaves late, the probability that a passenger on it is late for work is 12%. When it leaves on time, the probability that a passenger on it is late for work is 11%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Taxi late } 0{,}08,\\ \\text{Taxi on time } 1 - 0{,}08 = 0{,}92",
+      "\\text{after Taxi late: Late } 0{,}12,\\ \\text{Not late } 1 - 0{,}12 = 0{,}88",
+      "\\text{after Taxi on time: Late } 0{,}11,\\ \\text{Not late } 1 - 0{,}11 = 0{,}89"
+     ],
+     "memo_svg": "fe0f9cc5f63f0c3a",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is NOT late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Not late}) = P(\\text{Taxi late; Not late}) + P(\\text{Taxi on time; Not late})",
+      "= 0{,}08 \\times 0{,}88 + 0{,}92 \\times 0{,}89",
+      "= 0{,}0704 + 0{,}8188 = 0{,}8892"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 8%. When it leaves late, the probability that a passenger on it is late for work is 12%. When it leaves on time, the probability that a passenger on it is late for work is 11%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Taxi on time: Late } 0{,}11,\\ \\text{Not late } 1 - 0{,}11 = 0{,}89"
+     ],
+     "memo_svg": "fe0f9cc5f63f0c3a",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is NOT late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}0704 + 0{,}8188 = 0{,}8892"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "2223/2500",
+   "ask": "not",
+   "context": 1,
+   "p": "2/25",
+   "p_not": "23/25",
+   "p_pct": 8,
+   "q1": "3/25",
+   "q1_not": "22/25",
+   "q1_pct": 12,
+   "q2": "11/100",
+   "q2_not": "89/100",
+   "q2_pct": 11,
+   "via_first": "44/625",
+   "via_other": "2047/2500"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "7/100",
+   "3/25",
+   "1/100",
+   "8877/10000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 93%. For a learner who goes, the probability that the learner passes the trial examination is 88%. For a learner who does not go, the probability that the learner passes the trial examination is 99%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Camp } 0{,}93,\\ \\text{No camp } 1 - 0{,}93 = 0{,}07",
+      "\\text{after Camp: Pass } 0{,}88,\\ \\text{Fail } 1 - 0{,}88 = 0{,}12",
+      "\\text{after No camp: Pass } 0{,}99,\\ \\text{Fail } 1 - 0{,}99 = 0{,}01"
+     ],
+     "memo_svg": "9bf0d3e1146f61b4",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Pass}) = P(\\text{Camp; Pass}) + P(\\text{No camp; Pass})",
+      "= 0{,}93 \\times 0{,}88 + 0{,}07 \\times 0{,}99",
+      "= 0{,}8184 + 0{,}0693 = 0{,}8877"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 93%. For a learner who goes, the probability that the learner passes the trial examination is 88%. For a learner who does not go, the probability that the learner passes the trial examination is 99%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No camp: Pass } 0{,}99,\\ \\text{Fail } 1 - 0{,}99 = 0{,}01"
+     ],
+     "memo_svg": "9bf0d3e1146f61b4",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}8184 + 0{,}0693 = 0{,}8877"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "8877/10000",
+   "ask": "yes",
+   "context": 2,
+   "p": "93/100",
+   "p_not": "7/100",
+   "p_pct": 93,
+   "q1": "22/25",
+   "q1_not": "3/25",
+   "q1_pct": 88,
+   "q2": "99/100",
+   "q2_not": "1/100",
+   "q2_pct": 99,
+   "via_first": "1023/1250",
+   "via_other": "693/10000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "39/50",
+   "23/50",
+   "11/100",
+   "187/1000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 22%. For a learner who goes, the probability that the learner passes the trial examination is 54%. For a learner who does not go, the probability that the learner passes the trial examination is 89%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Camp } 0{,}22,\\ \\text{No camp } 1 - 0{,}22 = 0{,}78",
+      "\\text{after Camp: Pass } 0{,}54,\\ \\text{Fail } 1 - 0{,}54 = 0{,}46",
+      "\\text{after No camp: Pass } 0{,}89,\\ \\text{Fail } 1 - 0{,}89 = 0{,}11"
+     ],
+     "memo_svg": "2428c259b585d9c5",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner does NOT pass the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Fail}) = P(\\text{Camp; Fail}) + P(\\text{No camp; Fail})",
+      "= 0{,}22 \\times 0{,}46 + 0{,}78 \\times 0{,}11",
+      "= 0{,}1012 + 0{,}0858 = 0{,}187"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 22%. For a learner who goes, the probability that the learner passes the trial examination is 54%. For a learner who does not go, the probability that the learner passes the trial examination is 89%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No camp: Pass } 0{,}89,\\ \\text{Fail } 1 - 0{,}89 = 0{,}11"
+     ],
+     "memo_svg": "2428c259b585d9c5",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner does NOT pass the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}1012 + 0{,}0858 = 0{,}187"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "187/1000",
+   "ask": "not",
+   "context": 2,
+   "p": "11/50",
+   "p_not": "39/50",
+   "p_pct": 22,
+   "q1": "27/50",
+   "q1_not": "23/50",
+   "q1_pct": 54,
+   "q2": "89/100",
+   "q2_not": "11/100",
+   "q2_pct": 89,
+   "via_first": "253/2500",
+   "via_other": "429/5000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "41/50",
+   "17/25",
+   "24/25",
+   "1137/1250"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 18%. When it leaves late, the probability that a passenger on it is late for work is 32%. When it leaves on time, the probability that a passenger on it is late for work is 4%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Taxi late } 0{,}18,\\ \\text{Taxi on time } 1 - 0{,}18 = 0{,}82",
+      "\\text{after Taxi late: Late } 0{,}32,\\ \\text{Not late } 1 - 0{,}32 = 0{,}68",
+      "\\text{after Taxi on time: Late } 0{,}04,\\ \\text{Not late } 1 - 0{,}04 = 0{,}96"
+     ],
+     "memo_svg": "7e73bbfa8de84ba0",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is NOT late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Not late}) = P(\\text{Taxi late; Not late}) + P(\\text{Taxi on time; Not late})",
+      "= 0{,}18 \\times 0{,}68 + 0{,}82 \\times 0{,}96",
+      "= 0{,}1224 + 0{,}7872 = 0{,}9096"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 18%. When it leaves late, the probability that a passenger on it is late for work is 32%. When it leaves on time, the probability that a passenger on it is late for work is 4%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Taxi on time: Late } 0{,}04,\\ \\text{Not late } 1 - 0{,}04 = 0{,}96"
+     ],
+     "memo_svg": "7e73bbfa8de84ba0",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is NOT late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}1224 + 0{,}7872 = 0{,}9096"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "1137/1250",
+   "ask": "not",
+   "context": 1,
+   "p": "9/50",
+   "p_not": "41/50",
+   "p_pct": 18,
+   "q1": "8/25",
+   "q1_not": "17/25",
+   "q1_pct": 32,
+   "q2": "1/25",
+   "q2_not": "24/25",
+   "q2_pct": 4,
+   "via_first": "153/1250",
+   "via_other": "492/625"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "31/50",
+   "89/100",
+   "97/100",
+   "2349/2500"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a farm's borehole pump is serviced in a given month is 38%. In a month when it is serviced, the probability that the pump breaks down that month is 11%. In a month when it is not serviced, the probability that the pump breaks down that month is 3%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Serviced } 0{,}38,\\ \\text{Not serviced } 1 - 0{,}38 = 0{,}62",
+      "\\text{after Serviced: Breaks } 0{,}11,\\ \\text{Runs } 1 - 0{,}11 = 0{,}89",
+      "\\text{after Not serviced: Breaks } 0{,}03,\\ \\text{Runs } 1 - 0{,}03 = 0{,}97"
+     ],
+     "memo_svg": "63ac68e3d3e878ba",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the pump does NOT break down that month.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Runs}) = P(\\text{Serviced; Runs}) + P(\\text{Not serviced; Runs})",
+      "= 0{,}38 \\times 0{,}89 + 0{,}62 \\times 0{,}97",
+      "= 0{,}3382 + 0{,}6014 = 0{,}9396"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a farm's borehole pump is serviced in a given month is 38%. In a month when it is serviced, the probability that the pump breaks down that month is 11%. In a month when it is not serviced, the probability that the pump breaks down that month is 3%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Not serviced: Breaks } 0{,}03,\\ \\text{Runs } 1 - 0{,}03 = 0{,}97"
+     ],
+     "memo_svg": "63ac68e3d3e878ba",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the pump does NOT break down that month.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}3382 + 0{,}6014 = 0{,}9396"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "2349/2500",
+   "ask": "not",
+   "context": 3,
+   "p": "19/50",
+   "p_not": "31/50",
+   "p_pct": 38,
+   "q1": "11/100",
+   "q1_not": "89/100",
+   "q1_pct": 11,
+   "q2": "3/100",
+   "q2_not": "97/100",
+   "q2_pct": 3,
+   "via_first": "1691/5000",
+   "via_other": "3007/5000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "2/25",
+   "1/2",
+   "1/4",
+   "13/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 92%. When it leaves late, the probability that a passenger on it is late for work is 50%. When it leaves on time, the probability that a passenger on it is late for work is 75%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Taxi late } 0{,}92,\\ \\text{Taxi on time } 1 - 0{,}92 = 0{,}08",
+      "\\text{after Taxi late: Late } 0{,}5,\\ \\text{Not late } 1 - 0{,}5 = 0{,}5",
+      "\\text{after Taxi on time: Late } 0{,}75,\\ \\text{Not late } 1 - 0{,}75 = 0{,}25"
+     ],
+     "memo_svg": "8f5148f48e034cce",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Taxi late; Late}) + P(\\text{Taxi on time; Late})",
+      "= 0{,}92 \\times 0{,}5 + 0{,}08 \\times 0{,}75",
+      "= 0{,}46 + 0{,}06 = 0{,}52"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 92%. When it leaves late, the probability that a passenger on it is late for work is 50%. When it leaves on time, the probability that a passenger on it is late for work is 75%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Taxi on time: Late } 0{,}75,\\ \\text{Not late } 1 - 0{,}75 = 0{,}25"
+     ],
+     "memo_svg": "8f5148f48e034cce",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}46 + 0{,}06 = 0{,}52"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "13/25",
+   "ask": "yes",
+   "context": 1,
+   "p": "23/25",
+   "p_not": "2/25",
+   "p_pct": 92,
+   "q1": "1/2",
+   "q1_not": "1/2",
+   "q1_pct": 50,
+   "q2": "3/4",
+   "q2_not": "1/4",
+   "q2_pct": 75,
+   "via_first": "23/50",
+   "via_other": "3/50"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "51/100",
+   "1/100",
+   "49/50",
+   "4953/10000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 49%. For a learner who goes, the probability that the learner passes the trial examination is 99%. For a learner who does not go, the probability that the learner passes the trial examination is 2%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Camp } 0{,}49,\\ \\text{No camp } 1 - 0{,}49 = 0{,}51",
+      "\\text{after Camp: Pass } 0{,}99,\\ \\text{Fail } 1 - 0{,}99 = 0{,}01",
+      "\\text{after No camp: Pass } 0{,}02,\\ \\text{Fail } 1 - 0{,}02 = 0{,}98"
+     ],
+     "memo_svg": "d6bdc1ecadb40ed0",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Pass}) = P(\\text{Camp; Pass}) + P(\\text{No camp; Pass})",
+      "= 0{,}49 \\times 0{,}99 + 0{,}51 \\times 0{,}02",
+      "= 0{,}4851 + 0{,}0102 = 0{,}4953"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 49%. For a learner who goes, the probability that the learner passes the trial examination is 99%. For a learner who does not go, the probability that the learner passes the trial examination is 2%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No camp: Pass } 0{,}02,\\ \\text{Fail } 1 - 0{,}02 = 0{,}98"
+     ],
+     "memo_svg": "d6bdc1ecadb40ed0",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}4851 + 0{,}0102 = 0{,}4953"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "4953/10000",
+   "ask": "yes",
+   "context": 2,
+   "p": "49/100",
+   "p_not": "51/100",
+   "p_pct": 49,
+   "q1": "99/100",
+   "q1_not": "1/100",
+   "q1_pct": 99,
+   "q2": "1/50",
+   "q2_not": "49/50",
+   "q2_pct": 2,
+   "via_first": "4851/10000",
+   "via_other": "51/5000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "1/25",
+   "37/50",
+   "3/20",
+   "709/2500"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a farm's borehole pump is serviced in a given month is 96%. In a month when it is serviced, the probability that the pump breaks down that month is 26%. In a month when it is not serviced, the probability that the pump breaks down that month is 85%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Serviced } 0{,}96,\\ \\text{Not serviced } 1 - 0{,}96 = 0{,}04",
+      "\\text{after Serviced: Breaks } 0{,}26,\\ \\text{Runs } 1 - 0{,}26 = 0{,}74",
+      "\\text{after Not serviced: Breaks } 0{,}85,\\ \\text{Runs } 1 - 0{,}85 = 0{,}15"
+     ],
+     "memo_svg": "ad6b3f767a0b9dcc",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the pump breaks down that month.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Breaks}) = P(\\text{Serviced; Breaks}) + P(\\text{Not serviced; Breaks})",
+      "= 0{,}96 \\times 0{,}26 + 0{,}04 \\times 0{,}85",
+      "= 0{,}2496 + 0{,}034 = 0{,}2836"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a farm's borehole pump is serviced in a given month is 96%. In a month when it is serviced, the probability that the pump breaks down that month is 26%. In a month when it is not serviced, the probability that the pump breaks down that month is 85%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Not serviced: Breaks } 0{,}85,\\ \\text{Runs } 1 - 0{,}85 = 0{,}15"
+     ],
+     "memo_svg": "ad6b3f767a0b9dcc",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the pump breaks down that month.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}2496 + 0{,}034 = 0{,}2836"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "709/2500",
+   "ask": "yes",
+   "context": 3,
+   "p": "24/25",
+   "p_not": "1/25",
+   "p_pct": 96,
+   "q1": "13/50",
+   "q1_not": "37/50",
+   "q1_pct": 26,
+   "q2": "17/20",
+   "q2_not": "3/20",
+   "q2_pct": 85,
+   "via_first": "156/625",
+   "via_other": "17/500"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "4/25",
+   "19/50",
+   "1/10",
+   "419/1250"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 84%. For a learner who goes, the probability that the learner passes the trial examination is 62%. For a learner who does not go, the probability that the learner passes the trial examination is 90%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Camp } 0{,}84,\\ \\text{No camp } 1 - 0{,}84 = 0{,}16",
+      "\\text{after Camp: Pass } 0{,}62,\\ \\text{Fail } 1 - 0{,}62 = 0{,}38",
+      "\\text{after No camp: Pass } 0{,}9,\\ \\text{Fail } 1 - 0{,}9 = 0{,}1"
+     ],
+     "memo_svg": "60f59c3a72b65b88",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner does NOT pass the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Fail}) = P(\\text{Camp; Fail}) + P(\\text{No camp; Fail})",
+      "= 0{,}84 \\times 0{,}38 + 0{,}16 \\times 0{,}1",
+      "= 0{,}3192 + 0{,}016 = 0{,}3352"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 84%. For a learner who goes, the probability that the learner passes the trial examination is 62%. For a learner who does not go, the probability that the learner passes the trial examination is 90%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No camp: Pass } 0{,}9,\\ \\text{Fail } 1 - 0{,}9 = 0{,}1"
+     ],
+     "memo_svg": "60f59c3a72b65b88",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner does NOT pass the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}3192 + 0{,}016 = 0{,}3352"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "419/1250",
+   "ask": "not",
+   "context": 2,
+   "p": "21/25",
+   "p_not": "4/25",
+   "p_pct": 84,
+   "q1": "31/50",
+   "q1_not": "19/50",
+   "q1_pct": 62,
+   "q2": "9/10",
+   "q2_not": "1/10",
+   "q2_pct": 90,
+   "via_first": "399/1250",
+   "via_other": "2/125"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "17/20",
+   "1/25",
+   "83/100",
+   "577/2000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 15%. When it leaves late, the probability that a passenger on it is late for work is 96%. When it leaves on time, the probability that a passenger on it is late for work is 17%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Taxi late } 0{,}15,\\ \\text{Taxi on time } 1 - 0{,}15 = 0{,}85",
+      "\\text{after Taxi late: Late } 0{,}96,\\ \\text{Not late } 1 - 0{,}96 = 0{,}04",
+      "\\text{after Taxi on time: Late } 0{,}17,\\ \\text{Not late } 1 - 0{,}17 = 0{,}83"
+     ],
+     "memo_svg": "90e4a767863964bc",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Taxi late; Late}) + P(\\text{Taxi on time; Late})",
+      "= 0{,}15 \\times 0{,}96 + 0{,}85 \\times 0{,}17",
+      "= 0{,}144 + 0{,}1445 = 0{,}2885"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 15%. When it leaves late, the probability that a passenger on it is late for work is 96%. When it leaves on time, the probability that a passenger on it is late for work is 17%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Taxi on time: Late } 0{,}17,\\ \\text{Not late } 1 - 0{,}17 = 0{,}83"
+     ],
+     "memo_svg": "90e4a767863964bc",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}144 + 0{,}1445 = 0{,}2885"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "577/2000",
+   "ask": "yes",
+   "context": 1,
+   "p": "3/20",
+   "p_not": "17/20",
+   "p_pct": 15,
+   "q1": "24/25",
+   "q1_not": "1/25",
+   "q1_pct": 96,
+   "q2": "17/100",
+   "q2_not": "83/100",
+   "q2_pct": 17,
+   "via_first": "18/125",
+   "via_other": "289/2000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "29/100",
+   "9/10",
+   "11/20",
+   "1597/2000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that it rains on the day of a school's athletics meeting is 71%. If it rains, the probability that the meeting is postponed is 10%. If it does not rain, the probability that the meeting is postponed is 45%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Rain } 0{,}71,\\ \\text{No rain } 1 - 0{,}71 = 0{,}29",
+      "\\text{after Rain: Postponed } 0{,}1,\\ \\text{Not postponed } 1 - 0{,}1 = 0{,}9",
+      "\\text{after No rain: Postponed } 0{,}45,\\ \\text{Not postponed } 1 - 0{,}45 = 0{,}55"
+     ],
+     "memo_svg": "6a8df2a036a4a611",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the meeting is NOT postponed.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Not postponed}) = P(\\text{Rain; Not postponed}) + P(\\text{No rain; Not postponed})",
+      "= 0{,}71 \\times 0{,}9 + 0{,}29 \\times 0{,}55",
+      "= 0{,}639 + 0{,}1595 = 0{,}7985"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that it rains on the day of a school's athletics meeting is 71%. If it rains, the probability that the meeting is postponed is 10%. If it does not rain, the probability that the meeting is postponed is 45%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No rain: Postponed } 0{,}45,\\ \\text{Not postponed } 1 - 0{,}45 = 0{,}55"
+     ],
+     "memo_svg": "6a8df2a036a4a611",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the meeting is NOT postponed.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}639 + 0{,}1595 = 0{,}7985"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "1597/2000",
+   "ask": "not",
+   "context": 0,
+   "p": "71/100",
+   "p_not": "29/100",
+   "p_pct": 71,
+   "q1": "1/10",
+   "q1_not": "9/10",
+   "q1_pct": 10,
+   "q2": "9/20",
+   "q2_not": "11/20",
+   "q2_pct": 45,
+   "via_first": "639/1000",
+   "via_other": "319/2000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "69/100",
+   "6/25",
+   "3/10",
+   "3593/5000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 31%. For a learner who goes, the probability that the learner passes the trial examination is 76%. For a learner who does not go, the probability that the learner passes the trial examination is 70%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Camp } 0{,}31,\\ \\text{No camp } 1 - 0{,}31 = 0{,}69",
+      "\\text{after Camp: Pass } 0{,}76,\\ \\text{Fail } 1 - 0{,}76 = 0{,}24",
+      "\\text{after No camp: Pass } 0{,}7,\\ \\text{Fail } 1 - 0{,}7 = 0{,}3"
+     ],
+     "memo_svg": "ffa8d7d749fe42fe",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Pass}) = P(\\text{Camp; Pass}) + P(\\text{No camp; Pass})",
+      "= 0{,}31 \\times 0{,}76 + 0{,}69 \\times 0{,}7",
+      "= 0{,}2356 + 0{,}483 = 0{,}7186"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a learner goes to the holiday revision camp is 31%. For a learner who goes, the probability that the learner passes the trial examination is 76%. For a learner who does not go, the probability that the learner passes the trial examination is 70%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No camp: Pass } 0{,}7,\\ \\text{Fail } 1 - 0{,}7 = 0{,}3"
+     ],
+     "memo_svg": "ffa8d7d749fe42fe",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the learner passes the trial examination.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}2356 + 0{,}483 = 0{,}7186"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "3593/5000",
+   "ask": "yes",
+   "context": 2,
+   "p": "31/100",
+   "p_not": "69/100",
+   "p_pct": 31,
+   "q1": "19/25",
+   "q1_not": "6/25",
+   "q1_pct": 76,
+   "q2": "7/10",
+   "q2_not": "3/10",
+   "q2_pct": 70,
+   "via_first": "589/2500",
+   "via_other": "483/1000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "69/100",
+   "61/100",
+   "43/50",
+   "313/400"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a farm's borehole pump is serviced in a given month is 31%. In a month when it is serviced, the probability that the pump breaks down that month is 39%. In a month when it is not serviced, the probability that the pump breaks down that month is 14%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Serviced } 0{,}31,\\ \\text{Not serviced } 1 - 0{,}31 = 0{,}69",
+      "\\text{after Serviced: Breaks } 0{,}39,\\ \\text{Runs } 1 - 0{,}39 = 0{,}61",
+      "\\text{after Not serviced: Breaks } 0{,}14,\\ \\text{Runs } 1 - 0{,}14 = 0{,}86"
+     ],
+     "memo_svg": "69b8544bd68b7c83",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the pump does NOT break down that month.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Runs}) = P(\\text{Serviced; Runs}) + P(\\text{Not serviced; Runs})",
+      "= 0{,}31 \\times 0{,}61 + 0{,}69 \\times 0{,}86",
+      "= 0{,}1891 + 0{,}5934 = 0{,}7825"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that a farm's borehole pump is serviced in a given month is 31%. In a month when it is serviced, the probability that the pump breaks down that month is 39%. In a month when it is not serviced, the probability that the pump breaks down that month is 14%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Not serviced: Breaks } 0{,}14,\\ \\text{Runs } 1 - 0{,}14 = 0{,}86"
+     ],
+     "memo_svg": "69b8544bd68b7c83",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the pump does NOT break down that month.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}1891 + 0{,}5934 = 0{,}7825"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "313/400",
+   "ask": "not",
+   "context": 3,
+   "p": "31/100",
+   "p_not": "69/100",
+   "p_pct": 31,
+   "q1": "39/100",
+   "q1_not": "61/100",
+   "q1_pct": 39,
+   "q2": "7/50",
+   "q2_not": "43/50",
+   "q2_pct": 14,
+   "via_first": "1891/10000",
+   "via_other": "2967/5000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "1/5",
+   "67/100",
+   "1/20",
+   "273/500"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that load-shedding is scheduled on an evening is 80%. On an evening with load-shedding, the probability that a family cooks on its gas stove is 33%. On an evening without it, the probability that a family cooks on its gas stove is 95%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Load-shedding } 0{,}8,\\ \\text{No load-shedding } 1 - 0{,}8 = 0{,}2",
+      "\\text{after Load-shedding: Gas } 0{,}33,\\ \\text{No gas } 1 - 0{,}33 = 0{,}67",
+      "\\text{after No load-shedding: Gas } 0{,}95,\\ \\text{No gas } 1 - 0{,}95 = 0{,}05"
+     ],
+     "memo_svg": "e5d721b9697b9e37",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the family does NOT cook on its gas stove.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{No gas}) = P(\\text{Load-shedding; No gas}) + P(\\text{No load-shedding; No gas})",
+      "= 0{,}8 \\times 0{,}67 + 0{,}2 \\times 0{,}05",
+      "= 0{,}536 + 0{,}01 = 0{,}546"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that load-shedding is scheduled on an evening is 80%. On an evening with load-shedding, the probability that a family cooks on its gas stove is 33%. On an evening without it, the probability that a family cooks on its gas stove is 95%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No load-shedding: Gas } 0{,}95,\\ \\text{No gas } 1 - 0{,}95 = 0{,}05"
+     ],
+     "memo_svg": "e5d721b9697b9e37",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the family does NOT cook on its gas stove.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}536 + 0{,}01 = 0{,}546"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "273/500",
+   "ask": "not",
+   "context": 4,
+   "p": "4/5",
+   "p_not": "1/5",
+   "p_pct": 80,
+   "q1": "33/100",
+   "q1_not": "67/100",
+   "q1_pct": 33,
+   "q2": "19/20",
+   "q2_not": "1/20",
+   "q2_pct": 95,
+   "via_first": "67/125",
+   "via_other": "1/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "13/50",
+   "89/100",
+   "37/100",
+   "1887/2500"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that it rains on the day of a school's athletics meeting is 74%. If it rains, the probability that the meeting is postponed is 11%. If it does not rain, the probability that the meeting is postponed is 63%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Rain } 0{,}74,\\ \\text{No rain } 1 - 0{,}74 = 0{,}26",
+      "\\text{after Rain: Postponed } 0{,}11,\\ \\text{Not postponed } 1 - 0{,}11 = 0{,}89",
+      "\\text{after No rain: Postponed } 0{,}63,\\ \\text{Not postponed } 1 - 0{,}63 = 0{,}37"
+     ],
+     "memo_svg": "c2b640f304d06c87",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the meeting is NOT postponed.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Not postponed}) = P(\\text{Rain; Not postponed}) + P(\\text{No rain; Not postponed})",
+      "= 0{,}74 \\times 0{,}89 + 0{,}26 \\times 0{,}37",
+      "= 0{,}6586 + 0{,}0962 = 0{,}7548"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that it rains on the day of a school's athletics meeting is 74%. If it rains, the probability that the meeting is postponed is 11%. If it does not rain, the probability that the meeting is postponed is 63%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No rain: Postponed } 0{,}63,\\ \\text{Not postponed } 1 - 0{,}63 = 0{,}37"
+     ],
+     "memo_svg": "c2b640f304d06c87",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the meeting is NOT postponed.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}6586 + 0{,}0962 = 0{,}7548"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "1887/2500",
+   "ask": "not",
+   "context": 0,
+   "p": "37/50",
+   "p_not": "13/50",
+   "p_pct": 74,
+   "q1": "11/100",
+   "q1_not": "89/100",
+   "q1_pct": 11,
+   "q2": "63/100",
+   "q2_not": "37/100",
+   "q2_pct": 63,
+   "via_first": "3293/5000",
+   "via_other": "481/5000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "29/50",
+   "4/5",
+   "49/100",
+   "1899/5000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that it rains on the day of a school's athletics meeting is 42%. If it rains, the probability that the meeting is postponed is 20%. If it does not rain, the probability that the meeting is postponed is 51%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Rain } 0{,}42,\\ \\text{No rain } 1 - 0{,}42 = 0{,}58",
+      "\\text{after Rain: Postponed } 0{,}2,\\ \\text{Not postponed } 1 - 0{,}2 = 0{,}8",
+      "\\text{after No rain: Postponed } 0{,}51,\\ \\text{Not postponed } 1 - 0{,}51 = 0{,}49"
+     ],
+     "memo_svg": "9dfcfd60436644ca",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the meeting is postponed.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Postponed}) = P(\\text{Rain; Postponed}) + P(\\text{No rain; Postponed})",
+      "= 0{,}42 \\times 0{,}2 + 0{,}58 \\times 0{,}51",
+      "= 0{,}084 + 0{,}2958 = 0{,}3798"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that it rains on the day of a school's athletics meeting is 42%. If it rains, the probability that the meeting is postponed is 20%. If it does not rain, the probability that the meeting is postponed is 51%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after No rain: Postponed } 0{,}51,\\ \\text{Not postponed } 1 - 0{,}51 = 0{,}49"
+     ],
+     "memo_svg": "9dfcfd60436644ca",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that the meeting is postponed.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}084 + 0{,}2958 = 0{,}3798"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "1899/5000",
+   "ask": "yes",
+   "context": 0,
+   "p": "21/50",
+   "p_not": "29/50",
+   "p_pct": 42,
+   "q1": "1/5",
+   "q1_not": "4/5",
+   "q1_pct": 20,
+   "q2": "51/100",
+   "q2_not": "49/100",
+   "q2_pct": 51,
+   "via_first": "21/250",
+   "via_other": "1479/5000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "7/10",
+   "13/25",
+   "51/100",
+   "487/1000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 30%. When it leaves late, the probability that a passenger on it is late for work is 48%. When it leaves on time, the probability that a passenger on it is late for work is 49%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Taxi late } 0{,}3,\\ \\text{Taxi on time } 1 - 0{,}3 = 0{,}7",
+      "\\text{after Taxi late: Late } 0{,}48,\\ \\text{Not late } 1 - 0{,}48 = 0{,}52",
+      "\\text{after Taxi on time: Late } 0{,}49,\\ \\text{Not late } 1 - 0{,}49 = 0{,}51"
+     ],
+     "memo_svg": "740d6ed444e4374a",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Taxi late; Late}) + P(\\text{Taxi on time; Late})",
+      "= 0{,}3 \\times 0{,}48 + 0{,}7 \\times 0{,}49",
+      "= 0{,}144 + 0{,}343 = 0{,}487"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 30%. When it leaves late, the probability that a passenger on it is late for work is 48%. When it leaves on time, the probability that a passenger on it is late for work is 49%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Taxi on time: Late } 0{,}49,\\ \\text{Not late } 1 - 0{,}49 = 0{,}51"
+     ],
+     "memo_svg": "740d6ed444e4374a",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}144 + 0{,}343 = 0{,}487"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "487/1000",
+   "ask": "yes",
+   "context": 1,
+   "p": "3/10",
+   "p_not": "7/10",
+   "p_pct": 30,
+   "q1": "12/25",
+   "q1_not": "13/25",
+   "q1_pct": 48,
+   "q2": "49/100",
+   "q2_not": "51/100",
+   "q2_pct": 49,
+   "via_first": "18/125",
+   "via_other": "343/1000"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "2/5",
+   "21/100",
+   "13/25",
+   "167/500"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 60%. When it leaves late, the probability that a passenger on it is late for work is 79%. When it leaves on time, the probability that a passenger on it is late for work is 48%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{first fork: Taxi late } 0{,}6,\\ \\text{Taxi on time } 1 - 0{,}6 = 0{,}4",
+      "\\text{after Taxi late: Late } 0{,}79,\\ \\text{Not late } 1 - 0{,}79 = 0{,}21",
+      "\\text{after Taxi on time: Late } 0{,}48,\\ \\text{Not late } 1 - 0{,}48 = 0{,}52"
+     ],
+     "memo_svg": "869befe1562b9b90",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is NOT late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Not late}) = P(\\text{Taxi late; Not late}) + P(\\text{Taxi on time; Not late})",
+      "= 0{,}6 \\times 0{,}21 + 0{,}4 \\times 0{,}52",
+      "= 0{,}126 + 0{,}208 = 0{,}334"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "The probability that the early taxi leaves the rank late is 60%. When it leaves late, the probability that a passenger on it is late for work is 79%. When it leaves on time, the probability that a passenger on it is late for work is 48%.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Draw a tree diagram to show this information, with the probability on every branch.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{after Taxi on time: Late } 0{,}48,\\ \\text{Not late } 1 - 0{,}48 = 0{,}52"
+     ],
+     "memo_svg": "869befe1562b9b90",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the probability that a passenger on it is NOT late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= 0{,}126 + 0{,}208 = 0{,}334"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "167/500",
+   "ask": "not",
+   "context": 1,
+   "p": "3/5",
+   "p_not": "2/5",
+   "p_pct": 60,
+   "q1": "79/100",
+   "q1_not": "21/100",
+   "q1_pct": 79,
+   "q2": "12/25",
+   "q2_not": "13/25",
+   "q2_pct": 48,
+   "via_first": "63/500",
+   "via_other": "26/125"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q1_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "q2_not"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer"
+   }
+  ]
+ }
+}

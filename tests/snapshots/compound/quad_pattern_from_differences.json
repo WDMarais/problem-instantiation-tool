@@ -1,0 +1,3452 @@
+{
+ "0": {
+  "canonicals": [
+   "53",
+   "1350",
+   "1/2",
+   "1/2",
+   "n**2/2 + n/2 - 28"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $2;\\ 3;\\ 4;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{53} = 1403$, calculate $T_{52}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 3 - 2 = 1",
+      "T_{53} - T_{52} = 2 + (52 - 1)(1) = 53",
+      "T_{52} = 1403 - 53 = 1350"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{5} = -13$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 1 \\Rightarrow a = \\frac{1}{2}",
+      "3a + b = 2 \\Rightarrow 3\\left(\\frac{1}{2}\\right) + b = 2 \\Rightarrow b = \\frac{1}{2}",
+      "T_{5} = \\frac{1}{2}(5)^2 + \\frac{1}{2}(5) + c = -13 \\Rightarrow c = -28",
+      "T_n = \\frac{n^{2}}{2} + \\frac{n}{2} - 28"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $2;\\ 3;\\ 4;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{53} = 1403$, calculate $T_{52}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{52} = 1403 - 53 = 1350"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{5} = -13$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = \\frac{n^{2}}{2} + \\frac{n}{2} - 28"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 53,
+   "T_K": 1403,
+   "T_m": -13,
+   "T_prev": 1350,
+   "a": "1/2",
+   "b": "1/2",
+   "c": -28,
+   "c_drawn": -28,
+   "f1": 2,
+   "f_into": 53,
+   "general_term": "n**2/2 + n/2 - 28",
+   "m": 5,
+   "s": 1,
+   "s_drawn": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "454",
+   "25544",
+   "2",
+   "-12",
+   "2*n**2 - 12*n + 24"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-6;\\ -2;\\ 2;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{117} = 25998$, calculate $T_{116}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-2) - (-6) = 4",
+      "T_{117} - T_{116} = -6 + (116 - 1)(4) = 454",
+      "T_{116} = 25998 - 454 = 25544"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{1} = 14$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 4 \\Rightarrow a = 2",
+      "3a + b = -6 \\Rightarrow 3\\left(2\\right) + b = -6 \\Rightarrow b = -12",
+      "T_{1} = 2(1)^2 + \\left(-12\\right)(1) + c = 14 \\Rightarrow c = 24",
+      "T_n = 2 n^{2} - 12 n + 24"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-6;\\ -2;\\ 2;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{117} = 25998$, calculate $T_{116}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{116} = 25998 - 454 = 25544"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{1} = 14$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = 2 n^{2} - 12 n + 24"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 117,
+   "T_K": 25998,
+   "T_m": 14,
+   "T_prev": 25544,
+   "a": 2,
+   "b": -12,
+   "c": 24,
+   "c_drawn": 24,
+   "f1": -6,
+   "f_into": 454,
+   "general_term": "2*n**2 - 12*n + 24",
+   "m": 1,
+   "s": 4,
+   "s_drawn": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-466",
+   "-17843",
+   "-3",
+   "17",
+   "-3*n**2 + 17*n - 3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $8;\\ 2;\\ -4;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{81} = -18309$, calculate $T_{80}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 2 - 8 = -6",
+      "T_{81} - T_{80} = 8 + (80 - 1)(-6) = -466",
+      "T_{80} = -18309 - \\left(-466\\right) = -17843"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{5} = 7$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -6 \\Rightarrow a = -3",
+      "3a + b = 8 \\Rightarrow 3\\left(-3\\right) + b = 8 \\Rightarrow b = 17",
+      "T_{5} = \\left(-3\\right)(5)^2 + 17(5) + c = 7 \\Rightarrow c = -3",
+      "T_n = - 3 n^{2} + 17 n - 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $8;\\ 2;\\ -4;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{81} = -18309$, calculate $T_{80}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{80} = -18309 - \\left(-466\\right) = -17843"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{5} = 7$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 17 n - 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 81,
+   "T_K": -18309,
+   "T_m": 7,
+   "T_prev": -17843,
+   "a": -3,
+   "b": 17,
+   "c": -3,
+   "c_drawn": -3,
+   "f1": 8,
+   "f_into": -466,
+   "general_term": "-3*n**2 + 17*n - 3",
+   "m": 5,
+   "s": -6,
+   "s_drawn": -6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "355",
+   "20851",
+   "3/2",
+   "-1/2",
+   "3*n**2/2 - n/2 + 24"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $4;\\ 7;\\ 10;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{119} = 21206$, calculate $T_{118}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 7 - 4 = 3",
+      "T_{119} - T_{118} = 4 + (118 - 1)(3) = 355",
+      "T_{118} = 21206 - 355 = 20851"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{4} = 46$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 3 \\Rightarrow a = \\frac{3}{2}",
+      "3a + b = 4 \\Rightarrow 3\\left(\\frac{3}{2}\\right) + b = 4 \\Rightarrow b = - \\frac{1}{2}",
+      "T_{4} = \\frac{3}{2}(4)^2 + \\left(- \\frac{1}{2}\\right)(4) + c = 46 \\Rightarrow c = 24",
+      "T_n = \\frac{3 n^{2}}{2} - \\frac{n}{2} + 24"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $4;\\ 7;\\ 10;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{119} = 21206$, calculate $T_{118}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{118} = 21206 - 355 = 20851"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{4} = 46$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = \\frac{3 n^{2}}{2} - \\frac{n}{2} + 24"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 119,
+   "T_K": 21206,
+   "T_m": 46,
+   "T_prev": 20851,
+   "a": "3/2",
+   "b": "-1/2",
+   "c": 24,
+   "c_drawn": 24,
+   "f1": 4,
+   "f_into": 355,
+   "general_term": "3*n**2/2 - n/2 + 24",
+   "m": 4,
+   "s": 3,
+   "s_drawn": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "-165",
+   "-6696",
+   "-1",
+   "8",
+   "-n**2 + 8*n + 12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $5;\\ 3;\\ 1;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{87} = -6861$, calculate $T_{86}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 3 - 5 = -2",
+      "T_{87} - T_{86} = 5 + (86 - 1)(-2) = -165",
+      "T_{86} = -6861 - \\left(-165\\right) = -6696"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{6} = 24$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -2 \\Rightarrow a = -1",
+      "3a + b = 5 \\Rightarrow 3\\left(-1\\right) + b = 5 \\Rightarrow b = 8",
+      "T_{6} = \\left(-1\\right)(6)^2 + 8(6) + c = 24 \\Rightarrow c = 12",
+      "T_n = - n^{2} + 8 n + 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $5;\\ 3;\\ 1;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{87} = -6861$, calculate $T_{86}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{86} = -6861 - \\left(-165\\right) = -6696"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{6} = 24$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - n^{2} + 8 n + 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 87,
+   "T_K": -6861,
+   "T_m": 24,
+   "T_prev": -6696,
+   "a": -1,
+   "b": 8,
+   "c": 12,
+   "c_drawn": 12,
+   "f1": 5,
+   "f_into": -165,
+   "general_term": "-n**2 + 8*n + 12",
+   "m": 6,
+   "s": -2,
+   "s_drawn": -2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-212",
+   "-11117",
+   "-1",
+   "1",
+   "-n**2 + n + 13"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-2;\\ -4;\\ -6;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{107} = -11329$, calculate $T_{106}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-4) - (-2) = -2",
+      "T_{107} - T_{106} = -2 + (106 - 1)(-2) = -212",
+      "T_{106} = -11329 - \\left(-212\\right) = -11117"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = 11$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -2 \\Rightarrow a = -1",
+      "3a + b = -2 \\Rightarrow 3\\left(-1\\right) + b = -2 \\Rightarrow b = 1",
+      "T_{2} = \\left(-1\\right)(2)^2 + 1(2) + c = 11 \\Rightarrow c = 13",
+      "T_n = - n^{2} + n + 13"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-2;\\ -4;\\ -6;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{107} = -11329$, calculate $T_{106}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{106} = -11329 - \\left(-212\\right) = -11117"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = 11$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - n^{2} + n + 13"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 107,
+   "T_K": -11329,
+   "T_m": 11,
+   "T_prev": -11117,
+   "a": -1,
+   "b": 1,
+   "c": 13,
+   "c_drawn": 13,
+   "f1": -2,
+   "f_into": -212,
+   "general_term": "-n**2 + n + 13",
+   "m": 2,
+   "s": -2,
+   "s_drawn": -2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "449",
+   "24969",
+   "2",
+   "-13",
+   "2*n**2 - 13*n + 14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-7;\\ -3;\\ 1;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{116} = 25418$, calculate $T_{115}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-3) - (-7) = 4",
+      "T_{116} - T_{115} = -7 + (115 - 1)(4) = 449",
+      "T_{115} = 25418 - 449 = 24969"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{6} = 8$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 4 \\Rightarrow a = 2",
+      "3a + b = -7 \\Rightarrow 3\\left(2\\right) + b = -7 \\Rightarrow b = -13",
+      "T_{6} = 2(6)^2 + \\left(-13\\right)(6) + c = 8 \\Rightarrow c = 14",
+      "T_n = 2 n^{2} - 13 n + 14"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-7;\\ -3;\\ 1;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{116} = 25418$, calculate $T_{115}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{115} = 25418 - 449 = 24969"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{6} = 8$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = 2 n^{2} - 13 n + 14"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 116,
+   "T_K": 25418,
+   "T_m": 8,
+   "T_prev": 24969,
+   "a": 2,
+   "b": -13,
+   "c": 14,
+   "c_drawn": 14,
+   "f1": -7,
+   "f_into": 449,
+   "general_term": "2*n**2 - 13*n + 14",
+   "m": 6,
+   "s": 4,
+   "s_drawn": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-676",
+   "-37739",
+   "-3",
+   "5",
+   "-3*n**2 + 5*n + 3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-4;\\ -10;\\ -16;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{114} = -38415$, calculate $T_{113}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-10) - (-4) = -6",
+      "T_{114} - T_{113} = -4 + (113 - 1)(-6) = -676",
+      "T_{113} = -38415 - \\left(-676\\right) = -37739"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{1} = 5$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -6 \\Rightarrow a = -3",
+      "3a + b = -4 \\Rightarrow 3\\left(-3\\right) + b = -4 \\Rightarrow b = 5",
+      "T_{1} = \\left(-3\\right)(1)^2 + 5(1) + c = 5 \\Rightarrow c = 3",
+      "T_n = - 3 n^{2} + 5 n + 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-4;\\ -10;\\ -16;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{114} = -38415$, calculate $T_{113}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{113} = -38415 - \\left(-676\\right) = -37739"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{1} = 5$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 5 n + 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 114,
+   "T_K": -38415,
+   "T_m": 5,
+   "T_prev": -37739,
+   "a": -3,
+   "b": 5,
+   "c": 3,
+   "c_drawn": 3,
+   "f1": -4,
+   "f_into": -676,
+   "general_term": "-3*n**2 + 5*n + 3",
+   "m": 1,
+   "s": -6,
+   "s_drawn": -6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "109",
+   "2915",
+   "1",
+   "-2",
+   "n**2 - 2*n"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $1;\\ 3;\\ 5;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{56} = 3024$, calculate $T_{55}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 3 - 1 = 2",
+      "T_{56} - T_{55} = 1 + (55 - 1)(2) = 109",
+      "T_{55} = 3024 - 109 = 2915"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{4} = 8$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 2 \\Rightarrow a = 1",
+      "3a + b = 1 \\Rightarrow 3\\left(1\\right) + b = 1 \\Rightarrow b = -2",
+      "T_{4} = 1(4)^2 + \\left(-2\\right)(4) + c = 8 \\Rightarrow c = 0",
+      "T_n = n^{2} - 2 n"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $1;\\ 3;\\ 5;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{56} = 3024$, calculate $T_{55}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{55} = 3024 - 109 = 2915"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{4} = 8$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = n^{2} - 2 n"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 56,
+   "T_K": 3024,
+   "T_m": 8,
+   "T_prev": 2915,
+   "a": 1,
+   "b": -2,
+   "c": 0,
+   "c_drawn": 0,
+   "f1": 1,
+   "f_into": 109,
+   "general_term": "n**2 - 2*n",
+   "m": 4,
+   "s": 2,
+   "s_drawn": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "62",
+   "1902",
+   "1/2",
+   "9/2",
+   "n**2/2 + 9*n/2 + 21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $6;\\ 7;\\ 8;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{58} = 1964$, calculate $T_{57}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 7 - 6 = 1",
+      "T_{58} - T_{57} = 6 + (57 - 1)(1) = 62",
+      "T_{57} = 1964 - 62 = 1902"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = 39$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 1 \\Rightarrow a = \\frac{1}{2}",
+      "3a + b = 6 \\Rightarrow 3\\left(\\frac{1}{2}\\right) + b = 6 \\Rightarrow b = \\frac{9}{2}",
+      "T_{3} = \\frac{1}{2}(3)^2 + \\frac{9}{2}(3) + c = 39 \\Rightarrow c = 21",
+      "T_n = \\frac{n^{2}}{2} + \\frac{9 n}{2} + 21"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $6;\\ 7;\\ 8;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{58} = 1964$, calculate $T_{57}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{57} = 1964 - 62 = 1902"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = 39$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = \\frac{n^{2}}{2} + \\frac{9 n}{2} + 21"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 58,
+   "T_K": 1964,
+   "T_m": 39,
+   "T_prev": 1902,
+   "a": "1/2",
+   "b": "9/2",
+   "c": 21,
+   "c_drawn": 21,
+   "f1": 6,
+   "f_into": 62,
+   "general_term": "n**2/2 + 9*n/2 + 21",
+   "m": 3,
+   "s": 1,
+   "s_drawn": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-380",
+   "-14238",
+   "-5/2",
+   "5/2",
+   "-5*n**2/2 + 5*n/2 + 12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-5;\\ -10;\\ -15;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{77} = -14618$, calculate $T_{76}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-10) - (-5) = -5",
+      "T_{77} - T_{76} = -5 + (76 - 1)(-5) = -380",
+      "T_{76} = -14618 - \\left(-380\\right) = -14238"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = -3$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -5 \\Rightarrow a = - \\frac{5}{2}",
+      "3a + b = -5 \\Rightarrow 3\\left(- \\frac{5}{2}\\right) + b = -5 \\Rightarrow b = \\frac{5}{2}",
+      "T_{3} = \\left(- \\frac{5}{2}\\right)(3)^2 + \\frac{5}{2}(3) + c = -3 \\Rightarrow c = 12",
+      "T_n = - \\frac{5 n^{2}}{2} + \\frac{5 n}{2} + 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-5;\\ -10;\\ -15;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{77} = -14618$, calculate $T_{76}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{76} = -14618 - \\left(-380\\right) = -14238"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = -3$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - \\frac{5 n^{2}}{2} + \\frac{5 n}{2} + 12"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 77,
+   "T_K": -14618,
+   "T_m": -3,
+   "T_prev": -14238,
+   "a": "-5/2",
+   "b": "5/2",
+   "c": 12,
+   "c_drawn": 12,
+   "f1": -5,
+   "f_into": -380,
+   "general_term": "-5*n**2/2 + 5*n/2 + 12",
+   "m": 3,
+   "s": -5,
+   "s_drawn": -5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "240",
+   "9427",
+   "3/2",
+   "-27/2",
+   "3*n**2/2 - 27*n/2 - 23"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-9;\\ -6;\\ -3;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{85} = 9667$, calculate $T_{84}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-6) - (-9) = 3",
+      "T_{85} - T_{84} = -9 + (84 - 1)(3) = 240",
+      "T_{84} = 9667 - 240 = 9427"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = -44$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 3 \\Rightarrow a = \\frac{3}{2}",
+      "3a + b = -9 \\Rightarrow 3\\left(\\frac{3}{2}\\right) + b = -9 \\Rightarrow b = - \\frac{27}{2}",
+      "T_{2} = \\frac{3}{2}(2)^2 + \\left(- \\frac{27}{2}\\right)(2) + c = -44 \\Rightarrow c = -23",
+      "T_n = \\frac{3 n^{2}}{2} - \\frac{27 n}{2} - 23"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-9;\\ -6;\\ -3;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{85} = 9667$, calculate $T_{84}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{84} = 9667 - 240 = 9427"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = -44$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = \\frac{3 n^{2}}{2} - \\frac{27 n}{2} - 23"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 85,
+   "T_K": 9667,
+   "T_m": -44,
+   "T_prev": 9427,
+   "a": "3/2",
+   "b": "-27/2",
+   "c": -23,
+   "c_drawn": -23,
+   "f1": -9,
+   "f_into": 240,
+   "general_term": "3*n**2/2 - 27*n/2 - 23",
+   "m": 2,
+   "s": 3,
+   "s_drawn": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-329",
+   "-10685",
+   "-5/2",
+   "-3/2",
+   "-5*n**2/2 - 3*n/2 - 25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-9;\\ -14;\\ -19;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{66} = -11014$, calculate $T_{65}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-14) - (-9) = -5",
+      "T_{66} - T_{65} = -9 + (65 - 1)(-5) = -329",
+      "T_{65} = -11014 - \\left(-329\\right) = -10685"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = -38$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -5 \\Rightarrow a = - \\frac{5}{2}",
+      "3a + b = -9 \\Rightarrow 3\\left(- \\frac{5}{2}\\right) + b = -9 \\Rightarrow b = - \\frac{3}{2}",
+      "T_{2} = \\left(- \\frac{5}{2}\\right)(2)^2 + \\left(- \\frac{3}{2}\\right)(2) + c = -38 \\Rightarrow c = -25",
+      "T_n = - \\frac{5 n^{2}}{2} - \\frac{3 n}{2} - 25"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-9;\\ -14;\\ -19;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{66} = -11014$, calculate $T_{65}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{65} = -11014 - \\left(-329\\right) = -10685"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = -38$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - \\frac{5 n^{2}}{2} - \\frac{3 n}{2} - 25"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 66,
+   "T_K": -11014,
+   "T_m": -38,
+   "T_prev": -10685,
+   "a": "-5/2",
+   "b": "-3/2",
+   "c": -25,
+   "c_drawn": -25,
+   "f1": -9,
+   "f_into": -329,
+   "general_term": "-5*n**2/2 - 3*n/2 - 25",
+   "m": 2,
+   "s": -5,
+   "s_drawn": -5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-204",
+   "-10287",
+   "-1",
+   "-3",
+   "-n**2 - 3*n + 13"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-6;\\ -8;\\ -10;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{101} = -10491$, calculate $T_{100}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-8) - (-6) = -2",
+      "T_{101} - T_{100} = -6 + (100 - 1)(-2) = -204",
+      "T_{100} = -10491 - \\left(-204\\right) = -10287"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{1} = 9$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -2 \\Rightarrow a = -1",
+      "3a + b = -6 \\Rightarrow 3\\left(-1\\right) + b = -6 \\Rightarrow b = -3",
+      "T_{1} = \\left(-1\\right)(1)^2 + \\left(-3\\right)(1) + c = 9 \\Rightarrow c = 13",
+      "T_n = - n^{2} - 3 n + 13"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-6;\\ -8;\\ -10;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{101} = -10491$, calculate $T_{100}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{100} = -10491 - \\left(-204\\right) = -10287"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{1} = 9$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - n^{2} - 3 n + 13"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 101,
+   "T_K": -10491,
+   "T_m": 9,
+   "T_prev": -10287,
+   "a": -1,
+   "b": -3,
+   "c": 13,
+   "c_drawn": 13,
+   "f1": -6,
+   "f_into": -204,
+   "general_term": "-n**2 - 3*n + 13",
+   "m": 1,
+   "s": -2,
+   "s_drawn": -2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "66",
+   "2138",
+   "1/2",
+   "-13/2",
+   "n**2/2 - 13*n/2 + 14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-5;\\ -4;\\ -3;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{73} = 2204$, calculate $T_{72}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-4) - (-5) = 1",
+      "T_{73} - T_{72} = -5 + (72 - 1)(1) = 66",
+      "T_{72} = 2204 - 66 = 2138"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{6} = -7$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 1 \\Rightarrow a = \\frac{1}{2}",
+      "3a + b = -5 \\Rightarrow 3\\left(\\frac{1}{2}\\right) + b = -5 \\Rightarrow b = - \\frac{13}{2}",
+      "T_{6} = \\frac{1}{2}(6)^2 + \\left(- \\frac{13}{2}\\right)(6) + c = -7 \\Rightarrow c = 14",
+      "T_n = \\frac{n^{2}}{2} - \\frac{13 n}{2} + 14"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-5;\\ -4;\\ -3;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{73} = 2204$, calculate $T_{72}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{72} = 2204 - 66 = 2138"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{6} = -7$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = \\frac{n^{2}}{2} - \\frac{13 n}{2} + 14"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 73,
+   "T_K": 2204,
+   "T_m": -7,
+   "T_prev": 2138,
+   "a": "1/2",
+   "b": "-13/2",
+   "c": 14,
+   "c_drawn": 14,
+   "f1": -5,
+   "f_into": 66,
+   "general_term": "n**2/2 - 13*n/2 + 14",
+   "m": 6,
+   "s": 1,
+   "s_drawn": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "-294",
+   "-14288",
+   "-3/2",
+   "-3/2",
+   "-3*n**2/2 - 3*n/2 - 29"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-6;\\ -9;\\ -12;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{98} = -14582$, calculate $T_{97}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-9) - (-6) = -3",
+      "T_{98} - T_{97} = -6 + (97 - 1)(-3) = -294",
+      "T_{97} = -14582 - \\left(-294\\right) = -14288"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{4} = -59$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -3 \\Rightarrow a = - \\frac{3}{2}",
+      "3a + b = -6 \\Rightarrow 3\\left(- \\frac{3}{2}\\right) + b = -6 \\Rightarrow b = - \\frac{3}{2}",
+      "T_{4} = \\left(- \\frac{3}{2}\\right)(4)^2 + \\left(- \\frac{3}{2}\\right)(4) + c = -59 \\Rightarrow c = -29",
+      "T_n = - \\frac{3 n^{2}}{2} - \\frac{3 n}{2} - 29"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-6;\\ -9;\\ -12;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{98} = -14582$, calculate $T_{97}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{97} = -14582 - \\left(-294\\right) = -14288"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{4} = -59$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - \\frac{3 n^{2}}{2} - \\frac{3 n}{2} - 29"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 98,
+   "T_K": -14582,
+   "T_m": -59,
+   "T_prev": -14288,
+   "a": "-3/2",
+   "b": "-3/2",
+   "c": -29,
+   "c_drawn": -29,
+   "f1": -6,
+   "f_into": -294,
+   "general_term": "-3*n**2/2 - 3*n/2 - 29",
+   "m": 4,
+   "s": -3,
+   "s_drawn": -3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-466",
+   "-21508",
+   "-5/2",
+   "13/2",
+   "-5*n**2/2 + 13*n/2 - 29"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-1;\\ -6;\\ -11;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{95} = -21974$, calculate $T_{94}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-6) - (-1) = -5",
+      "T_{95} - T_{94} = -1 + (94 - 1)(-5) = -466",
+      "T_{94} = -21974 - \\left(-466\\right) = -21508"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = -32$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -5 \\Rightarrow a = - \\frac{5}{2}",
+      "3a + b = -1 \\Rightarrow 3\\left(- \\frac{5}{2}\\right) + b = -1 \\Rightarrow b = \\frac{13}{2}",
+      "T_{3} = \\left(- \\frac{5}{2}\\right)(3)^2 + \\frac{13}{2}(3) + c = -32 \\Rightarrow c = -29",
+      "T_n = - \\frac{5 n^{2}}{2} + \\frac{13 n}{2} - 29"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-1;\\ -6;\\ -11;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{95} = -21974$, calculate $T_{94}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{94} = -21974 - \\left(-466\\right) = -21508"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = -32$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - \\frac{5 n^{2}}{2} + \\frac{13 n}{2} - 29"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 95,
+   "T_K": -21974,
+   "T_m": -32,
+   "T_prev": -21508,
+   "a": "-5/2",
+   "b": "13/2",
+   "c": -29,
+   "c_drawn": -29,
+   "f1": -1,
+   "f_into": -466,
+   "general_term": "-5*n**2/2 + 13*n/2 - 29",
+   "m": 3,
+   "s": -5,
+   "s_drawn": -5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "182",
+   "4029",
+   "2",
+   "-4",
+   "2*n**2 - 4*n - 19"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $2;\\ 6;\\ 10;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{47} = 4211$, calculate $T_{46}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 6 - 2 = 4",
+      "T_{47} - T_{46} = 2 + (46 - 1)(4) = 182",
+      "T_{46} = 4211 - 182 = 4029"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = -19$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 4 \\Rightarrow a = 2",
+      "3a + b = 2 \\Rightarrow 3\\left(2\\right) + b = 2 \\Rightarrow b = -4",
+      "T_{2} = 2(2)^2 + \\left(-4\\right)(2) + c = -19 \\Rightarrow c = -19",
+      "T_n = 2 n^{2} - 4 n - 19"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $2;\\ 6;\\ 10;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{47} = 4211$, calculate $T_{46}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{46} = 4211 - 182 = 4029"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = -19$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = 2 n^{2} - 4 n - 19"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 47,
+   "T_K": 4211,
+   "T_m": -19,
+   "T_prev": 4029,
+   "a": 2,
+   "b": -4,
+   "c": -19,
+   "c_drawn": -19,
+   "f1": 2,
+   "f_into": 182,
+   "general_term": "2*n**2 - 4*n - 19",
+   "m": 2,
+   "s": 4,
+   "s_drawn": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "-340",
+   "-9471",
+   "-3",
+   "11",
+   "-3*n**2 + 11*n - 17"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $2;\\ -4;\\ -10;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{59} = -9811$, calculate $T_{58}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-4) - 2 = -6",
+      "T_{59} - T_{58} = 2 + (58 - 1)(-6) = -340",
+      "T_{58} = -9811 - \\left(-340\\right) = -9471"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{6} = -59$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -6 \\Rightarrow a = -3",
+      "3a + b = 2 \\Rightarrow 3\\left(-3\\right) + b = 2 \\Rightarrow b = 11",
+      "T_{6} = \\left(-3\\right)(6)^2 + 11(6) + c = -59 \\Rightarrow c = -17",
+      "T_n = - 3 n^{2} + 11 n - 17"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $2;\\ -4;\\ -10;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{59} = -9811$, calculate $T_{58}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{58} = -9811 - \\left(-340\\right) = -9471"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{6} = -59$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - 3 n^{2} + 11 n - 17"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 59,
+   "T_K": -9811,
+   "T_m": -59,
+   "T_prev": -9471,
+   "a": -3,
+   "b": 11,
+   "c": -17,
+   "c_drawn": -17,
+   "f1": 2,
+   "f_into": -340,
+   "general_term": "-3*n**2 + 11*n - 17",
+   "m": 6,
+   "s": -6,
+   "s_drawn": -6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "361",
+   "12822",
+   "5/2",
+   "-23/2",
+   "5*n**2/2 - 23*n/2 - 17"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-4;\\ 1;\\ 6;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{75} = 13183$, calculate $T_{74}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 1 - (-4) = 5",
+      "T_{75} - T_{74} = -4 + (74 - 1)(5) = 361",
+      "T_{74} = 13183 - 361 = 12822"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{5} = -12$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 5 \\Rightarrow a = \\frac{5}{2}",
+      "3a + b = -4 \\Rightarrow 3\\left(\\frac{5}{2}\\right) + b = -4 \\Rightarrow b = - \\frac{23}{2}",
+      "T_{5} = \\frac{5}{2}(5)^2 + \\left(- \\frac{23}{2}\\right)(5) + c = -12 \\Rightarrow c = -17",
+      "T_n = \\frac{5 n^{2}}{2} - \\frac{23 n}{2} - 17"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-4;\\ 1;\\ 6;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{75} = 13183$, calculate $T_{74}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{74} = 13183 - 361 = 12822"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{5} = -12$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = \\frac{5 n^{2}}{2} - \\frac{23 n}{2} - 17"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 75,
+   "T_K": 13183,
+   "T_m": -12,
+   "T_prev": 12822,
+   "a": "5/2",
+   "b": "-23/2",
+   "c": -17,
+   "c_drawn": -17,
+   "f1": -4,
+   "f_into": 361,
+   "general_term": "5*n**2/2 - 23*n/2 - 17",
+   "m": 5,
+   "s": 5,
+   "s_drawn": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "116",
+   "3308",
+   "1",
+   "7",
+   "n**2 + 7*n + 14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $10;\\ 12;\\ 14;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{55} = 3424$, calculate $T_{54}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 12 - 10 = 2",
+      "T_{55} - T_{54} = 10 + (54 - 1)(2) = 116",
+      "T_{54} = 3424 - 116 = 3308"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = 44$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 2 \\Rightarrow a = 1",
+      "3a + b = 10 \\Rightarrow 3\\left(1\\right) + b = 10 \\Rightarrow b = 7",
+      "T_{3} = 1(3)^2 + 7(3) + c = 44 \\Rightarrow c = 14",
+      "T_n = n^{2} + 7 n + 14"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $10;\\ 12;\\ 14;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{55} = 3424$, calculate $T_{54}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{54} = 3424 - 116 = 3308"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = 44$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = n^{2} + 7 n + 14"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 55,
+   "T_K": 3424,
+   "T_m": 44,
+   "T_prev": 3308,
+   "a": 1,
+   "b": 7,
+   "c": 14,
+   "c_drawn": 14,
+   "f1": 10,
+   "f_into": 116,
+   "general_term": "n**2 + 7*n + 14",
+   "m": 3,
+   "s": 2,
+   "s_drawn": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "515",
+   "21802",
+   "3",
+   "-16",
+   "3*n**2 - 16*n - 22"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-7;\\ -1;\\ 5;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{89} = 22317$, calculate $T_{88}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-1) - (-7) = 6",
+      "T_{89} - T_{88} = -7 + (88 - 1)(6) = 515",
+      "T_{88} = 22317 - 515 = 21802"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{5} = -27$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 6 \\Rightarrow a = 3",
+      "3a + b = -7 \\Rightarrow 3\\left(3\\right) + b = -7 \\Rightarrow b = -16",
+      "T_{5} = 3(5)^2 + \\left(-16\\right)(5) + c = -27 \\Rightarrow c = -22",
+      "T_n = 3 n^{2} - 16 n - 22"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-7;\\ -1;\\ 5;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{89} = 22317$, calculate $T_{88}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{88} = 22317 - 515 = 21802"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{5} = -27$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = 3 n^{2} - 16 n - 22"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 89,
+   "T_K": 22317,
+   "T_m": -27,
+   "T_prev": 21802,
+   "a": 3,
+   "b": -16,
+   "c": -22,
+   "c_drawn": -22,
+   "f1": -7,
+   "f_into": 515,
+   "general_term": "3*n**2 - 16*n - 22",
+   "m": 5,
+   "s": 6,
+   "s_drawn": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "-463",
+   "-21193",
+   "-5/2",
+   "29/2",
+   "-5*n**2/2 + 29*n/2 - 8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $7;\\ 2;\\ -3;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{96} = -21656$, calculate $T_{95}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 2 - 7 = -5",
+      "T_{96} - T_{95} = 7 + (95 - 1)(-5) = -463",
+      "T_{95} = -21656 - \\left(-463\\right) = -21193"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{5} = 2$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -5 \\Rightarrow a = - \\frac{5}{2}",
+      "3a + b = 7 \\Rightarrow 3\\left(- \\frac{5}{2}\\right) + b = 7 \\Rightarrow b = \\frac{29}{2}",
+      "T_{5} = \\left(- \\frac{5}{2}\\right)(5)^2 + \\frac{29}{2}(5) + c = 2 \\Rightarrow c = -8",
+      "T_n = - \\frac{5 n^{2}}{2} + \\frac{29 n}{2} - 8"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $7;\\ 2;\\ -3;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{96} = -21656$, calculate $T_{95}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{95} = -21656 - \\left(-463\\right) = -21193"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{5} = 2$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - \\frac{5 n^{2}}{2} + \\frac{29 n}{2} - 8"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 96,
+   "T_K": -21656,
+   "T_m": 2,
+   "T_prev": -21193,
+   "a": "-5/2",
+   "b": "29/2",
+   "c": -8,
+   "c_drawn": -8,
+   "f1": 7,
+   "f_into": -463,
+   "general_term": "-5*n**2/2 + 29*n/2 - 8",
+   "m": 5,
+   "s": -5,
+   "s_drawn": -5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "133",
+   "2139",
+   "2",
+   "-9",
+   "2*n**2 - 9*n + 4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-3;\\ 1;\\ 5;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{36} = 2272$, calculate $T_{35}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 1 - (-3) = 4",
+      "T_{36} - T_{35} = -3 + (35 - 1)(4) = 133",
+      "T_{35} = 2272 - 133 = 2139"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = -5$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 4 \\Rightarrow a = 2",
+      "3a + b = -3 \\Rightarrow 3\\left(2\\right) + b = -3 \\Rightarrow b = -9",
+      "T_{3} = 2(3)^2 + \\left(-9\\right)(3) + c = -5 \\Rightarrow c = 4",
+      "T_n = 2 n^{2} - 9 n + 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-3;\\ 1;\\ 5;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{36} = 2272$, calculate $T_{35}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{35} = 2272 - 133 = 2139"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = -5$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = 2 n^{2} - 9 n + 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 36,
+   "T_K": 2272,
+   "T_m": -5,
+   "T_prev": 2139,
+   "a": 2,
+   "b": -9,
+   "c": 4,
+   "c_drawn": 4,
+   "f1": -3,
+   "f_into": 133,
+   "general_term": "2*n**2 - 9*n + 4",
+   "m": 3,
+   "s": 4,
+   "s_drawn": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-223",
+   "-12345",
+   "-1",
+   "0",
+   "-n**2 - 24"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-3;\\ -5;\\ -7;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{112} = -12568$, calculate $T_{111}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-5) - (-3) = -2",
+      "T_{112} - T_{111} = -3 + (111 - 1)(-2) = -223",
+      "T_{111} = -12568 - \\left(-223\\right) = -12345"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{4} = -40$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -2 \\Rightarrow a = -1",
+      "3a + b = -3 \\Rightarrow 3\\left(-1\\right) + b = -3 \\Rightarrow b = 0",
+      "T_{4} = \\left(-1\\right)(4)^2 + 0(4) + c = -40 \\Rightarrow c = -24",
+      "T_n = - n^{2} - 24"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-3;\\ -5;\\ -7;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{112} = -12568$, calculate $T_{111}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{111} = -12568 - \\left(-223\\right) = -12345"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{4} = -40$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - n^{2} - 24"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 112,
+   "T_K": -12568,
+   "T_m": -40,
+   "T_prev": -12345,
+   "a": -1,
+   "b": 0,
+   "c": -24,
+   "c_drawn": -24,
+   "f1": -3,
+   "f_into": -223,
+   "general_term": "-n**2 - 24",
+   "m": 4,
+   "s": -2,
+   "s_drawn": -2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "-117",
+   "-3311",
+   "-1",
+   "12",
+   "-n**2 + 12*n + 17"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $9;\\ 7;\\ 5;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{65} = -3428$, calculate $T_{64}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 7 - 9 = -2",
+      "T_{65} - T_{64} = 9 + (64 - 1)(-2) = -117",
+      "T_{64} = -3428 - \\left(-117\\right) = -3311"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{6} = 53$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -2 \\Rightarrow a = -1",
+      "3a + b = 9 \\Rightarrow 3\\left(-1\\right) + b = 9 \\Rightarrow b = 12",
+      "T_{6} = \\left(-1\\right)(6)^2 + 12(6) + c = 53 \\Rightarrow c = 17",
+      "T_n = - n^{2} + 12 n + 17"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $9;\\ 7;\\ 5;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{65} = -3428$, calculate $T_{64}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{64} = -3428 - \\left(-117\\right) = -3311"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{6} = 53$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - n^{2} + 12 n + 17"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 65,
+   "T_K": -3428,
+   "T_m": 53,
+   "T_prev": -3311,
+   "a": -1,
+   "b": 12,
+   "c": 17,
+   "c_drawn": 17,
+   "f1": 9,
+   "f_into": -117,
+   "general_term": "-n**2 + 12*n + 17",
+   "m": 6,
+   "s": -2,
+   "s_drawn": -2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "-567",
+   "-31841",
+   "-5/2",
+   "31/2",
+   "-5*n**2/2 + 31*n/2 + 1"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $8;\\ 3;\\ -2;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{117} = -32408$, calculate $T_{116}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 3 - 8 = -5",
+      "T_{117} - T_{116} = 8 + (116 - 1)(-5) = -567",
+      "T_{116} = -32408 - \\left(-567\\right) = -31841"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = 25$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -5 \\Rightarrow a = - \\frac{5}{2}",
+      "3a + b = 8 \\Rightarrow 3\\left(- \\frac{5}{2}\\right) + b = 8 \\Rightarrow b = \\frac{31}{2}",
+      "T_{3} = \\left(- \\frac{5}{2}\\right)(3)^2 + \\frac{31}{2}(3) + c = 25 \\Rightarrow c = 1",
+      "T_n = - \\frac{5 n^{2}}{2} + \\frac{31 n}{2} + 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $8;\\ 3;\\ -2;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{117} = -32408$, calculate $T_{116}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{116} = -32408 - \\left(-567\\right) = -31841"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{3} = 25$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - \\frac{5 n^{2}}{2} + \\frac{31 n}{2} + 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 117,
+   "T_K": -32408,
+   "T_m": 25,
+   "T_prev": -31841,
+   "a": "-5/2",
+   "b": "31/2",
+   "c": 1,
+   "c_drawn": 1,
+   "f1": 8,
+   "f_into": -567,
+   "general_term": "-5*n**2/2 + 31*n/2 + 1",
+   "m": 3,
+   "s": -5,
+   "s_drawn": -5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-404",
+   "-20201",
+   "-2",
+   "6",
+   "-2*n**2 + 6*n - 5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $0;\\ -4;\\ -8;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{103} = -20605$, calculate $T_{102}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-4) - 0 = -4",
+      "T_{103} - T_{102} = 0 + (102 - 1)(-4) = -404",
+      "T_{102} = -20605 - \\left(-404\\right) = -20201"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{1} = -1$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -4 \\Rightarrow a = -2",
+      "3a + b = 0 \\Rightarrow 3\\left(-2\\right) + b = 0 \\Rightarrow b = 6",
+      "T_{1} = \\left(-2\\right)(1)^2 + 6(1) + c = -1 \\Rightarrow c = -5",
+      "T_n = - 2 n^{2} + 6 n - 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $0;\\ -4;\\ -8;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{103} = -20605$, calculate $T_{102}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{102} = -20605 - \\left(-404\\right) = -20201"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{1} = -1$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - 2 n^{2} + 6 n - 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 103,
+   "T_K": -20605,
+   "T_m": -1,
+   "T_prev": -20201,
+   "a": -2,
+   "b": 6,
+   "c": -5,
+   "c_drawn": -5,
+   "f1": 0,
+   "f_into": -404,
+   "general_term": "-2*n**2 + 6*n - 5",
+   "m": 1,
+   "s": -4,
+   "s_drawn": -4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-37",
+   "-671",
+   "-1/2",
+   "-3/2",
+   "-n**2/2 - 3*n/2 - 6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-3;\\ -4;\\ -5;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{36} = -708$, calculate $T_{35}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = (-4) - (-3) = -1",
+      "T_{36} - T_{35} = -3 + (35 - 1)(-1) = -37",
+      "T_{35} = -708 - \\left(-37\\right) = -671"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = -11$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = -1 \\Rightarrow a = - \\frac{1}{2}",
+      "3a + b = -3 \\Rightarrow 3\\left(- \\frac{1}{2}\\right) + b = -3 \\Rightarrow b = - \\frac{3}{2}",
+      "T_{2} = \\left(- \\frac{1}{2}\\right)(2)^2 + \\left(- \\frac{3}{2}\\right)(2) + c = -11 \\Rightarrow c = -6",
+      "T_n = - \\frac{n^{2}}{2} - \\frac{3 n}{2} - 6"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $-3;\\ -4;\\ -5;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{36} = -708$, calculate $T_{35}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{35} = -708 - \\left(-37\\right) = -671"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = -11$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = - \\frac{n^{2}}{2} - \\frac{3 n}{2} - 6"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 36,
+   "T_K": -708,
+   "T_m": -11,
+   "T_prev": -671,
+   "a": "-1/2",
+   "b": "-3/2",
+   "c": -6,
+   "c_drawn": -6,
+   "f1": -3,
+   "f_into": -37,
+   "general_term": "-n**2/2 - 3*n/2 - 6",
+   "m": 2,
+   "s": -1,
+   "s_drawn": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "212",
+   "5505",
+   "2",
+   "-2",
+   "2*n**2 - 2*n - 7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $4;\\ 8;\\ 12;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{54} = 5717$, calculate $T_{53}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{second difference} = 8 - 4 = 4",
+      "T_{54} - T_{53} = 4 + (53 - 1)(4) = 212",
+      "T_{53} = 5717 - 212 = 5505"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = -3$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "2a = 4 \\Rightarrow a = 2",
+      "3a + b = 4 \\Rightarrow 3\\left(2\\right) + b = 4 \\Rightarrow b = -2",
+      "T_{2} = 2(2)^2 + \\left(-2\\right)(2) + c = -3 \\Rightarrow c = -7",
+      "T_n = 2 n^{2} - 2 n - 7"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has first differences $4;\\ 8;\\ 12;\\ \\dots$",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Given that $T_{54} = 5717$, calculate $T_{53}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{53} = 5717 - 212 = 5505"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Given that $T_{2} = -3$, determine the general term $T_n$.",
+     "marks": 5,
+     "memo_steps": [
+      "T_n = 2 n^{2} - 2 n - 7"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "K": 54,
+   "T_K": 5717,
+   "T_m": -3,
+   "T_prev": 5505,
+   "a": 2,
+   "b": -2,
+   "c": -7,
+   "c_drawn": -7,
+   "f1": 4,
+   "f_into": 212,
+   "general_term": "2*n**2 - 2*n - 7",
+   "m": 2,
+   "s": 4,
+   "s_drawn": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_into"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "T_prev"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "general_term"
+   }
+  ]
+ }
+}

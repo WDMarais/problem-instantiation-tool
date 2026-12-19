@@ -1,0 +1,3089 @@
+{
+ "0": {
+  "canonicals": [
+   "39916800",
+   "36288000",
+   "5/66"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 learners compete in a cross-country run, where there are no tied finishes. Andrew and Lerato are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 12 learners can finish if Lerato finishes immediately after Andrew.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Andrew then Lerato as one unit, in that order: } 11 \\text{ units}",
+      "11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that seven or more learners finish after Andrew and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Lerato finishes at least } 8 \\text{ places after Andrew}",
+      "\\text{Andrew 1st: Lerato in } \\text{places } 9 \\text{ to } 12: 4",
+      "\\text{Andrew 2nd: Lerato in } \\text{places } 10 \\text{ to } 12: 3",
+      "\\text{Andrew 3rd: Lerato in } \\text{places } 11 \\text{ to } 12: 2",
+      "\\text{Andrew 4th: Lerato in } \\text{place } 12: 1",
+      "\\text{places for the pair: } 4 + 3 + 2 + 1 = 10",
+      "\\text{the other } 10 \\text{ finish in } 10! \\text{ ways}",
+      "n(E) = 10 \\times 10! = 36\\,288\\,000",
+      "P(E) = \\dfrac{10 \\times 10!}{12!} = \\dfrac{5}{66}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 learners compete in a cross-country run, where there are no tied finishes. Andrew and Lerato are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 12 learners can finish if Lerato finishes immediately after Andrew.",
+     "marks": 2,
+     "memo_steps": [
+      "11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that seven or more learners finish after Andrew and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{10 \\times 10!}{12!} = \\dfrac{5}{66}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "39916800",
+   "contest": "a cross-country run",
+   "event": "36288000",
+   "first": "Andrew",
+   "m": 7,
+   "n": 12,
+   "noun": "learners",
+   "p_at_least": "5/66",
+   "positions": 10,
+   "second": "Lerato",
+   "total": "479001600"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "720",
+   "120",
+   "1/42"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners compete in a race, where there are no tied finishes. Lerato and Bongi are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 runners can finish if Bongi finishes immediately after Lerato.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Lerato then Bongi as one unit, in that order: } 6 \\text{ units}",
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that five or more runners finish after Lerato and before Bongi.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Bongi finishes at least } 6 \\text{ places after Lerato}",
+      "\\text{only Lerato 1st and Bongi 7th: } 1",
+      "\\text{the other } 5 \\text{ finish in } 5! \\text{ ways}",
+      "n(E) = 1 \\times 5! = 120",
+      "P(E) = \\dfrac{1 \\times 5!}{7!} = \\dfrac{1}{42}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners compete in a race, where there are no tied finishes. Lerato and Bongi are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 runners can finish if Bongi finishes immediately after Lerato.",
+     "marks": 2,
+     "memo_steps": [
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that five or more runners finish after Lerato and before Bongi.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{1 \\times 5!}{7!} = \\dfrac{1}{42}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "720",
+   "contest": "a race",
+   "event": "120",
+   "first": "Lerato",
+   "m": 5,
+   "n": 7,
+   "noun": "runners",
+   "p_at_least": "1/42",
+   "positions": 1,
+   "second": "Bongi",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "362880",
+   "1451520",
+   "2/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 learners compete in a cross-country run, where there are no tied finishes. Johan and Kagiso are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 10 learners can finish if Kagiso finishes immediately after Johan.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Johan then Kagiso as one unit, in that order: } 9 \\text{ units}",
+      "9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that at least one learner finishes after Johan and before Kagiso.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Kagiso finishes at least } 2 \\text{ places after Johan}",
+      "\\text{Johan 1st: Kagiso in } \\text{places } 3 \\text{ to } 10: 8",
+      "\\text{Johan 2nd: Kagiso in } \\text{places } 4 \\text{ to } 10: 7",
+      "\\vdots",
+      "\\text{Johan 8th: Kagiso in } \\text{place } 10: 1",
+      "\\text{places for the pair: } 8 + 7 + \\cdots + 1 = 36",
+      "\\text{the other } 8 \\text{ finish in } 8! \\text{ ways}",
+      "n(E) = 36 \\times 8! = 1\\,451\\,520",
+      "P(E) = \\dfrac{36 \\times 8!}{10!} = \\dfrac{2}{5}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 learners compete in a cross-country run, where there are no tied finishes. Johan and Kagiso are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 10 learners can finish if Kagiso finishes immediately after Johan.",
+     "marks": 2,
+     "memo_steps": [
+      "9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that at least one learner finishes after Johan and before Kagiso.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{36 \\times 8!}{10!} = \\dfrac{2}{5}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "362880",
+   "contest": "a cross-country run",
+   "event": "1451520",
+   "first": "Johan",
+   "m": 1,
+   "n": 10,
+   "noun": "learners",
+   "p_at_least": "2/5",
+   "positions": 36,
+   "second": "Kagiso",
+   "total": "3628800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "40320",
+   "5040",
+   "1/72"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 learners compete in a cross-country run, where there are no tied finishes. Johan and Naledi are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 9 learners can finish if Naledi finishes immediately after Johan.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Johan then Naledi as one unit, in that order: } 8 \\text{ units}",
+      "8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that seven or more learners finish after Johan and before Naledi.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Naledi finishes at least } 8 \\text{ places after Johan}",
+      "\\text{only Johan 1st and Naledi 9th: } 1",
+      "\\text{the other } 7 \\text{ finish in } 7! \\text{ ways}",
+      "n(E) = 1 \\times 7! = 5\\,040",
+      "P(E) = \\dfrac{1 \\times 7!}{9!} = \\dfrac{1}{72}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 learners compete in a cross-country run, where there are no tied finishes. Johan and Naledi are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 9 learners can finish if Naledi finishes immediately after Johan.",
+     "marks": 2,
+     "memo_steps": [
+      "8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that seven or more learners finish after Johan and before Naledi.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{1 \\times 7!}{9!} = \\dfrac{1}{72}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "40320",
+   "contest": "a cross-country run",
+   "event": "5040",
+   "first": "Johan",
+   "m": 7,
+   "n": 9,
+   "noun": "learners",
+   "p_at_least": "1/72",
+   "positions": 1,
+   "second": "Naledi",
+   "total": "362880"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "40320",
+   "75600",
+   "5/24"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 cyclists compete in a time trial, where there are no tied finishes. Thandi and Ayesha are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 9 cyclists can finish if Ayesha finishes immediately after Thandi.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Thandi then Ayesha as one unit, in that order: } 8 \\text{ units}",
+      "8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that three or more cyclists finish after Thandi and before Ayesha.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Ayesha finishes at least } 4 \\text{ places after Thandi}",
+      "\\text{Thandi 1st: Ayesha in } \\text{places } 5 \\text{ to } 9: 5",
+      "\\text{Thandi 2nd: Ayesha in } \\text{places } 6 \\text{ to } 9: 4",
+      "\\vdots",
+      "\\text{Thandi 5th: Ayesha in } \\text{place } 9: 1",
+      "\\text{places for the pair: } 5 + 4 + \\cdots + 1 = 15",
+      "\\text{the other } 7 \\text{ finish in } 7! \\text{ ways}",
+      "n(E) = 15 \\times 7! = 75\\,600",
+      "P(E) = \\dfrac{15 \\times 7!}{9!} = \\dfrac{5}{24}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 cyclists compete in a time trial, where there are no tied finishes. Thandi and Ayesha are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 9 cyclists can finish if Ayesha finishes immediately after Thandi.",
+     "marks": 2,
+     "memo_steps": [
+      "8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that three or more cyclists finish after Thandi and before Ayesha.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{15 \\times 7!}{9!} = \\dfrac{5}{24}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "40320",
+   "contest": "a time trial",
+   "event": "75600",
+   "first": "Thandi",
+   "m": 3,
+   "n": 9,
+   "noun": "cyclists",
+   "p_at_least": "5/24",
+   "positions": 15,
+   "second": "Ayesha",
+   "total": "362880"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "5040",
+   "7200",
+   "5/28"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 swimmers compete in a 100 m freestyle final, where there are no tied finishes. Zanele and Pieter are two of the swimmers.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 8 swimmers can finish if Pieter finishes immediately after Zanele.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Zanele then Pieter as one unit, in that order: } 7 \\text{ units}",
+      "7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that three or more swimmers finish after Zanele and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Pieter finishes at least } 4 \\text{ places after Zanele}",
+      "\\text{Zanele 1st: Pieter in } \\text{places } 5 \\text{ to } 8: 4",
+      "\\text{Zanele 2nd: Pieter in } \\text{places } 6 \\text{ to } 8: 3",
+      "\\text{Zanele 3rd: Pieter in } \\text{places } 7 \\text{ to } 8: 2",
+      "\\text{Zanele 4th: Pieter in } \\text{place } 8: 1",
+      "\\text{places for the pair: } 4 + 3 + 2 + 1 = 10",
+      "\\text{the other } 6 \\text{ finish in } 6! \\text{ ways}",
+      "n(E) = 10 \\times 6! = 7\\,200",
+      "P(E) = \\dfrac{10 \\times 6!}{8!} = \\dfrac{5}{28}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 swimmers compete in a 100 m freestyle final, where there are no tied finishes. Zanele and Pieter are two of the swimmers.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 8 swimmers can finish if Pieter finishes immediately after Zanele.",
+     "marks": 2,
+     "memo_steps": [
+      "7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that three or more swimmers finish after Zanele and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{10 \\times 6!}{8!} = \\dfrac{5}{28}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "5040",
+   "contest": "a 100 m freestyle final",
+   "event": "7200",
+   "first": "Zanele",
+   "m": 3,
+   "n": 8,
+   "noun": "swimmers",
+   "p_at_least": "5/28",
+   "positions": 10,
+   "second": "Pieter",
+   "total": "40320"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "120",
+   "144",
+   "1/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "6 cyclists compete in a time trial, where there are no tied finishes. Ruan and Lerato are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 6 cyclists can finish if Lerato finishes immediately after Ruan.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Ruan then Lerato as one unit, in that order: } 5 \\text{ units}",
+      "5! = 120"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that two or more cyclists finish after Ruan and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Lerato finishes at least } 3 \\text{ places after Ruan}",
+      "\\text{Ruan 1st: Lerato in } \\text{places } 4 \\text{ to } 6: 3",
+      "\\text{Ruan 2nd: Lerato in } \\text{places } 5 \\text{ to } 6: 2",
+      "\\text{Ruan 3rd: Lerato in } \\text{place } 6: 1",
+      "\\text{places for the pair: } 3 + 2 + 1 = 6",
+      "\\text{the other } 4 \\text{ finish in } 4! \\text{ ways}",
+      "n(E) = 6 \\times 4! = 144",
+      "P(E) = \\dfrac{6 \\times 4!}{6!} = \\dfrac{1}{5}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "6 cyclists compete in a time trial, where there are no tied finishes. Ruan and Lerato are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 6 cyclists can finish if Lerato finishes immediately after Ruan.",
+     "marks": 2,
+     "memo_steps": [
+      "5! = 120"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that two or more cyclists finish after Ruan and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{6 \\times 4!}{6!} = \\dfrac{1}{5}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "120",
+   "contest": "a time trial",
+   "event": "144",
+   "first": "Ruan",
+   "m": 2,
+   "n": 6,
+   "noun": "cyclists",
+   "p_at_least": "1/5",
+   "positions": 6,
+   "second": "Lerato",
+   "total": "720"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "720",
+   "1800",
+   "5/14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners compete in a race, where there are no tied finishes. Thandi and Pieter are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 runners can finish if Pieter finishes immediately after Thandi.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Thandi then Pieter as one unit, in that order: } 6 \\text{ units}",
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that at least one runner finishes after Thandi and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Pieter finishes at least } 2 \\text{ places after Thandi}",
+      "\\text{Thandi 1st: Pieter in } \\text{places } 3 \\text{ to } 7: 5",
+      "\\text{Thandi 2nd: Pieter in } \\text{places } 4 \\text{ to } 7: 4",
+      "\\vdots",
+      "\\text{Thandi 5th: Pieter in } \\text{place } 7: 1",
+      "\\text{places for the pair: } 5 + 4 + \\cdots + 1 = 15",
+      "\\text{the other } 5 \\text{ finish in } 5! \\text{ ways}",
+      "n(E) = 15 \\times 5! = 1\\,800",
+      "P(E) = \\dfrac{15 \\times 5!}{7!} = \\dfrac{5}{14}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners compete in a race, where there are no tied finishes. Thandi and Pieter are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 runners can finish if Pieter finishes immediately after Thandi.",
+     "marks": 2,
+     "memo_steps": [
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that at least one runner finishes after Thandi and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{15 \\times 5!}{7!} = \\dfrac{5}{14}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "720",
+   "contest": "a race",
+   "event": "1800",
+   "first": "Thandi",
+   "m": 1,
+   "n": 7,
+   "noun": "runners",
+   "p_at_least": "5/14",
+   "positions": 15,
+   "second": "Pieter",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "5040",
+   "4320",
+   "3/28"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 learners compete in a cross-country run, where there are no tied finishes. Lerato and Ayesha are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 8 learners can finish if Ayesha finishes immediately after Lerato.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Lerato then Ayesha as one unit, in that order: } 7 \\text{ units}",
+      "7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that four or more learners finish after Lerato and before Ayesha.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Ayesha finishes at least } 5 \\text{ places after Lerato}",
+      "\\text{Lerato 1st: Ayesha in } \\text{places } 6 \\text{ to } 8: 3",
+      "\\text{Lerato 2nd: Ayesha in } \\text{places } 7 \\text{ to } 8: 2",
+      "\\text{Lerato 3rd: Ayesha in } \\text{place } 8: 1",
+      "\\text{places for the pair: } 3 + 2 + 1 = 6",
+      "\\text{the other } 6 \\text{ finish in } 6! \\text{ ways}",
+      "n(E) = 6 \\times 6! = 4\\,320",
+      "P(E) = \\dfrac{6 \\times 6!}{8!} = \\dfrac{3}{28}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 learners compete in a cross-country run, where there are no tied finishes. Lerato and Ayesha are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 8 learners can finish if Ayesha finishes immediately after Lerato.",
+     "marks": 2,
+     "memo_steps": [
+      "7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that four or more learners finish after Lerato and before Ayesha.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{6 \\times 6!}{8!} = \\dfrac{3}{28}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "5040",
+   "contest": "a cross-country run",
+   "event": "4320",
+   "first": "Lerato",
+   "m": 4,
+   "n": 8,
+   "noun": "learners",
+   "p_at_least": "3/28",
+   "positions": 6,
+   "second": "Ayesha",
+   "total": "40320"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "362880",
+   "120960",
+   "1/30"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 cyclists compete in a time trial, where there are no tied finishes. Sipho and Lerato are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 10 cyclists can finish if Lerato finishes immediately after Sipho.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Sipho then Lerato as one unit, in that order: } 9 \\text{ units}",
+      "9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that seven or more cyclists finish after Sipho and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Lerato finishes at least } 8 \\text{ places after Sipho}",
+      "\\text{Sipho 1st: Lerato in } \\text{places } 9 \\text{ to } 10: 2",
+      "\\text{Sipho 2nd: Lerato in } \\text{place } 10: 1",
+      "\\text{places for the pair: } 2 + 1 = 3",
+      "\\text{the other } 8 \\text{ finish in } 8! \\text{ ways}",
+      "n(E) = 3 \\times 8! = 120\\,960",
+      "P(E) = \\dfrac{3 \\times 8!}{10!} = \\dfrac{1}{30}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 cyclists compete in a time trial, where there are no tied finishes. Sipho and Lerato are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 10 cyclists can finish if Lerato finishes immediately after Sipho.",
+     "marks": 2,
+     "memo_steps": [
+      "9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that seven or more cyclists finish after Sipho and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{3 \\times 8!}{10!} = \\dfrac{1}{30}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "362880",
+   "contest": "a time trial",
+   "event": "120960",
+   "first": "Sipho",
+   "m": 7,
+   "n": 10,
+   "noun": "cyclists",
+   "p_at_least": "1/30",
+   "positions": 3,
+   "second": "Lerato",
+   "total": "3628800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "720",
+   "1800",
+   "5/14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners compete in a cross-country run, where there are no tied finishes. Sipho and Pieter are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 learners can finish if Pieter finishes immediately after Sipho.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Sipho then Pieter as one unit, in that order: } 6 \\text{ units}",
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that at least one learner finishes after Sipho and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Pieter finishes at least } 2 \\text{ places after Sipho}",
+      "\\text{Sipho 1st: Pieter in } \\text{places } 3 \\text{ to } 7: 5",
+      "\\text{Sipho 2nd: Pieter in } \\text{places } 4 \\text{ to } 7: 4",
+      "\\vdots",
+      "\\text{Sipho 5th: Pieter in } \\text{place } 7: 1",
+      "\\text{places for the pair: } 5 + 4 + \\cdots + 1 = 15",
+      "\\text{the other } 5 \\text{ finish in } 5! \\text{ ways}",
+      "n(E) = 15 \\times 5! = 1\\,800",
+      "P(E) = \\dfrac{15 \\times 5!}{7!} = \\dfrac{5}{14}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners compete in a cross-country run, where there are no tied finishes. Sipho and Pieter are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 learners can finish if Pieter finishes immediately after Sipho.",
+     "marks": 2,
+     "memo_steps": [
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that at least one learner finishes after Sipho and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{15 \\times 5!}{7!} = \\dfrac{5}{14}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "720",
+   "contest": "a cross-country run",
+   "event": "1800",
+   "first": "Sipho",
+   "m": 1,
+   "n": 7,
+   "noun": "learners",
+   "p_at_least": "5/14",
+   "positions": 15,
+   "second": "Pieter",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "3628800",
+   "16329600",
+   "9/22"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 runners compete in a race, where there are no tied finishes. Naledi and Pieter are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 11 runners can finish if Pieter finishes immediately after Naledi.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Naledi then Pieter as one unit, in that order: } 10 \\text{ units}",
+      "10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that at least one runner finishes after Naledi and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Pieter finishes at least } 2 \\text{ places after Naledi}",
+      "\\text{Naledi 1st: Pieter in } \\text{places } 3 \\text{ to } 11: 9",
+      "\\text{Naledi 2nd: Pieter in } \\text{places } 4 \\text{ to } 11: 8",
+      "\\vdots",
+      "\\text{Naledi 9th: Pieter in } \\text{place } 11: 1",
+      "\\text{places for the pair: } 9 + 8 + \\cdots + 1 = 45",
+      "\\text{the other } 9 \\text{ finish in } 9! \\text{ ways}",
+      "n(E) = 45 \\times 9! = 16\\,329\\,600",
+      "P(E) = \\dfrac{45 \\times 9!}{11!} = \\dfrac{9}{22}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 runners compete in a race, where there are no tied finishes. Naledi and Pieter are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 11 runners can finish if Pieter finishes immediately after Naledi.",
+     "marks": 2,
+     "memo_steps": [
+      "10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that at least one runner finishes after Naledi and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{45 \\times 9!}{11!} = \\dfrac{9}{22}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "3628800",
+   "contest": "a race",
+   "event": "16329600",
+   "first": "Naledi",
+   "m": 1,
+   "n": 11,
+   "noun": "runners",
+   "p_at_least": "9/22",
+   "positions": 45,
+   "second": "Pieter",
+   "total": "39916800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "39916800",
+   "199584000",
+   "5/12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 runners compete in a race, where there are no tied finishes. Bongi and Sipho are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 12 runners can finish if Sipho finishes immediately after Bongi.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Bongi then Sipho as one unit, in that order: } 11 \\text{ units}",
+      "11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that at least one runner finishes after Bongi and before Sipho.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Sipho finishes at least } 2 \\text{ places after Bongi}",
+      "\\text{Bongi 1st: Sipho in } \\text{places } 3 \\text{ to } 12: 10",
+      "\\text{Bongi 2nd: Sipho in } \\text{places } 4 \\text{ to } 12: 9",
+      "\\vdots",
+      "\\text{Bongi 10th: Sipho in } \\text{place } 12: 1",
+      "\\text{places for the pair: } 10 + 9 + \\cdots + 1 = 55",
+      "\\text{the other } 10 \\text{ finish in } 10! \\text{ ways}",
+      "n(E) = 55 \\times 10! = 199\\,584\\,000",
+      "P(E) = \\dfrac{55 \\times 10!}{12!} = \\dfrac{5}{12}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 runners compete in a race, where there are no tied finishes. Bongi and Sipho are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 12 runners can finish if Sipho finishes immediately after Bongi.",
+     "marks": 2,
+     "memo_steps": [
+      "11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that at least one runner finishes after Bongi and before Sipho.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{55 \\times 10!}{12!} = \\dfrac{5}{12}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "39916800",
+   "contest": "a race",
+   "event": "199584000",
+   "first": "Bongi",
+   "m": 1,
+   "n": 12,
+   "noun": "runners",
+   "p_at_least": "5/12",
+   "positions": 55,
+   "second": "Sipho",
+   "total": "479001600"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "3628800",
+   "10160640",
+   "14/55"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 cyclists compete in a time trial, where there are no tied finishes. Zanele and Ruan are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 11 cyclists can finish if Ruan finishes immediately after Zanele.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Zanele then Ruan as one unit, in that order: } 10 \\text{ units}",
+      "10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that three or more cyclists finish after Zanele and before Ruan.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Ruan finishes at least } 4 \\text{ places after Zanele}",
+      "\\text{Zanele 1st: Ruan in } \\text{places } 5 \\text{ to } 11: 7",
+      "\\text{Zanele 2nd: Ruan in } \\text{places } 6 \\text{ to } 11: 6",
+      "\\vdots",
+      "\\text{Zanele 7th: Ruan in } \\text{place } 11: 1",
+      "\\text{places for the pair: } 7 + 6 + \\cdots + 1 = 28",
+      "\\text{the other } 9 \\text{ finish in } 9! \\text{ ways}",
+      "n(E) = 28 \\times 9! = 10\\,160\\,640",
+      "P(E) = \\dfrac{28 \\times 9!}{11!} = \\dfrac{14}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 cyclists compete in a time trial, where there are no tied finishes. Zanele and Ruan are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 11 cyclists can finish if Ruan finishes immediately after Zanele.",
+     "marks": 2,
+     "memo_steps": [
+      "10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that three or more cyclists finish after Zanele and before Ruan.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{28 \\times 9!}{11!} = \\dfrac{14}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "3628800",
+   "contest": "a time trial",
+   "event": "10160640",
+   "first": "Zanele",
+   "m": 3,
+   "n": 11,
+   "noun": "cyclists",
+   "p_at_least": "14/55",
+   "positions": 28,
+   "second": "Ruan",
+   "total": "39916800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "720",
+   "360",
+   "1/14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners compete in a cross-country run, where there are no tied finishes. Zanele and Lerato are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 learners can finish if Lerato finishes immediately after Zanele.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Zanele then Lerato as one unit, in that order: } 6 \\text{ units}",
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that four or more learners finish after Zanele and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Lerato finishes at least } 5 \\text{ places after Zanele}",
+      "\\text{Zanele 1st: Lerato in } \\text{places } 6 \\text{ to } 7: 2",
+      "\\text{Zanele 2nd: Lerato in } \\text{place } 7: 1",
+      "\\text{places for the pair: } 2 + 1 = 3",
+      "\\text{the other } 5 \\text{ finish in } 5! \\text{ ways}",
+      "n(E) = 3 \\times 5! = 360",
+      "P(E) = \\dfrac{3 \\times 5!}{7!} = \\dfrac{1}{14}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners compete in a cross-country run, where there are no tied finishes. Zanele and Lerato are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 learners can finish if Lerato finishes immediately after Zanele.",
+     "marks": 2,
+     "memo_steps": [
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that four or more learners finish after Zanele and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{3 \\times 5!}{7!} = \\dfrac{1}{14}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "720",
+   "contest": "a cross-country run",
+   "event": "360",
+   "first": "Zanele",
+   "m": 4,
+   "n": 7,
+   "noun": "learners",
+   "p_at_least": "1/14",
+   "positions": 3,
+   "second": "Lerato",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "720",
+   "1200",
+   "5/21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners compete in a race, where there are no tied finishes. Kagiso and Johan are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 runners can finish if Johan finishes immediately after Kagiso.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Kagiso then Johan as one unit, in that order: } 6 \\text{ units}",
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that two or more runners finish after Kagiso and before Johan.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Johan finishes at least } 3 \\text{ places after Kagiso}",
+      "\\text{Kagiso 1st: Johan in } \\text{places } 4 \\text{ to } 7: 4",
+      "\\text{Kagiso 2nd: Johan in } \\text{places } 5 \\text{ to } 7: 3",
+      "\\text{Kagiso 3rd: Johan in } \\text{places } 6 \\text{ to } 7: 2",
+      "\\text{Kagiso 4th: Johan in } \\text{place } 7: 1",
+      "\\text{places for the pair: } 4 + 3 + 2 + 1 = 10",
+      "\\text{the other } 5 \\text{ finish in } 5! \\text{ ways}",
+      "n(E) = 10 \\times 5! = 1\\,200",
+      "P(E) = \\dfrac{10 \\times 5!}{7!} = \\dfrac{5}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners compete in a race, where there are no tied finishes. Kagiso and Johan are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 runners can finish if Johan finishes immediately after Kagiso.",
+     "marks": 2,
+     "memo_steps": [
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that two or more runners finish after Kagiso and before Johan.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{10 \\times 5!}{7!} = \\dfrac{5}{21}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "720",
+   "contest": "a race",
+   "event": "1200",
+   "first": "Kagiso",
+   "m": 2,
+   "n": 7,
+   "noun": "runners",
+   "p_at_least": "5/21",
+   "positions": 10,
+   "second": "Johan",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "39916800",
+   "76204800",
+   "7/44"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 runners compete in a race, where there are no tied finishes. Andrew and Kagiso are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 12 runners can finish if Kagiso finishes immediately after Andrew.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Andrew then Kagiso as one unit, in that order: } 11 \\text{ units}",
+      "11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that five or more runners finish after Andrew and before Kagiso.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Kagiso finishes at least } 6 \\text{ places after Andrew}",
+      "\\text{Andrew 1st: Kagiso in } \\text{places } 7 \\text{ to } 12: 6",
+      "\\text{Andrew 2nd: Kagiso in } \\text{places } 8 \\text{ to } 12: 5",
+      "\\vdots",
+      "\\text{Andrew 6th: Kagiso in } \\text{place } 12: 1",
+      "\\text{places for the pair: } 6 + 5 + \\cdots + 1 = 21",
+      "\\text{the other } 10 \\text{ finish in } 10! \\text{ ways}",
+      "n(E) = 21 \\times 10! = 76\\,204\\,800",
+      "P(E) = \\dfrac{21 \\times 10!}{12!} = \\dfrac{7}{44}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 runners compete in a race, where there are no tied finishes. Andrew and Kagiso are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 12 runners can finish if Kagiso finishes immediately after Andrew.",
+     "marks": 2,
+     "memo_steps": [
+      "11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that five or more runners finish after Andrew and before Kagiso.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{21 \\times 10!}{12!} = \\dfrac{7}{44}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "39916800",
+   "contest": "a race",
+   "event": "76204800",
+   "first": "Andrew",
+   "m": 5,
+   "n": 12,
+   "noun": "runners",
+   "p_at_least": "7/44",
+   "positions": 21,
+   "second": "Kagiso",
+   "total": "479001600"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "3628800",
+   "2177280",
+   "3/55"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 swimmers compete in a 100 m freestyle final, where there are no tied finishes. Pieter and Thandi are two of the swimmers.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 11 swimmers can finish if Thandi finishes immediately after Pieter.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Pieter then Thandi as one unit, in that order: } 10 \\text{ units}",
+      "10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that seven or more swimmers finish after Pieter and before Thandi.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Thandi finishes at least } 8 \\text{ places after Pieter}",
+      "\\text{Pieter 1st: Thandi in } \\text{places } 9 \\text{ to } 11: 3",
+      "\\text{Pieter 2nd: Thandi in } \\text{places } 10 \\text{ to } 11: 2",
+      "\\text{Pieter 3rd: Thandi in } \\text{place } 11: 1",
+      "\\text{places for the pair: } 3 + 2 + 1 = 6",
+      "\\text{the other } 9 \\text{ finish in } 9! \\text{ ways}",
+      "n(E) = 6 \\times 9! = 2\\,177\\,280",
+      "P(E) = \\dfrac{6 \\times 9!}{11!} = \\dfrac{3}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 swimmers compete in a 100 m freestyle final, where there are no tied finishes. Pieter and Thandi are two of the swimmers.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 11 swimmers can finish if Thandi finishes immediately after Pieter.",
+     "marks": 2,
+     "memo_steps": [
+      "10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that seven or more swimmers finish after Pieter and before Thandi.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{6 \\times 9!}{11!} = \\dfrac{3}{55}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "3628800",
+   "contest": "a 100 m freestyle final",
+   "event": "2177280",
+   "first": "Pieter",
+   "m": 7,
+   "n": 11,
+   "noun": "swimmers",
+   "p_at_least": "3/55",
+   "positions": 6,
+   "second": "Thandi",
+   "total": "39916800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "40320",
+   "5040",
+   "1/72"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 runners compete in a race, where there are no tied finishes. Pieter and Lerato are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 9 runners can finish if Lerato finishes immediately after Pieter.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Pieter then Lerato as one unit, in that order: } 8 \\text{ units}",
+      "8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that seven or more runners finish after Pieter and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Lerato finishes at least } 8 \\text{ places after Pieter}",
+      "\\text{only Pieter 1st and Lerato 9th: } 1",
+      "\\text{the other } 7 \\text{ finish in } 7! \\text{ ways}",
+      "n(E) = 1 \\times 7! = 5\\,040",
+      "P(E) = \\dfrac{1 \\times 7!}{9!} = \\dfrac{1}{72}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 runners compete in a race, where there are no tied finishes. Pieter and Lerato are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 9 runners can finish if Lerato finishes immediately after Pieter.",
+     "marks": 2,
+     "memo_steps": [
+      "8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that seven or more runners finish after Pieter and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{1 \\times 7!}{9!} = \\dfrac{1}{72}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "40320",
+   "contest": "a race",
+   "event": "5040",
+   "first": "Pieter",
+   "m": 7,
+   "n": 9,
+   "noun": "runners",
+   "p_at_least": "1/72",
+   "positions": 1,
+   "second": "Lerato",
+   "total": "362880"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "3628800",
+   "7620480",
+   "21/110"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 swimmers compete in a 100 m freestyle final, where there are no tied finishes. Ayesha and Kagiso are two of the swimmers.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 11 swimmers can finish if Kagiso finishes immediately after Ayesha.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Ayesha then Kagiso as one unit, in that order: } 10 \\text{ units}",
+      "10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that four or more swimmers finish after Ayesha and before Kagiso.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Kagiso finishes at least } 5 \\text{ places after Ayesha}",
+      "\\text{Ayesha 1st: Kagiso in } \\text{places } 6 \\text{ to } 11: 6",
+      "\\text{Ayesha 2nd: Kagiso in } \\text{places } 7 \\text{ to } 11: 5",
+      "\\vdots",
+      "\\text{Ayesha 6th: Kagiso in } \\text{place } 11: 1",
+      "\\text{places for the pair: } 6 + 5 + \\cdots + 1 = 21",
+      "\\text{the other } 9 \\text{ finish in } 9! \\text{ ways}",
+      "n(E) = 21 \\times 9! = 7\\,620\\,480",
+      "P(E) = \\dfrac{21 \\times 9!}{11!} = \\dfrac{21}{110}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 swimmers compete in a 100 m freestyle final, where there are no tied finishes. Ayesha and Kagiso are two of the swimmers.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 11 swimmers can finish if Kagiso finishes immediately after Ayesha.",
+     "marks": 2,
+     "memo_steps": [
+      "10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that four or more swimmers finish after Ayesha and before Kagiso.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{21 \\times 9!}{11!} = \\dfrac{21}{110}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "3628800",
+   "contest": "a 100 m freestyle final",
+   "event": "7620480",
+   "first": "Ayesha",
+   "m": 4,
+   "n": 11,
+   "noun": "swimmers",
+   "p_at_least": "21/110",
+   "positions": 21,
+   "second": "Kagiso",
+   "total": "39916800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "3628800",
+   "1088640",
+   "3/110"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 cyclists compete in a time trial, where there are no tied finishes. Lerato and Pieter are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 11 cyclists can finish if Pieter finishes immediately after Lerato.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Lerato then Pieter as one unit, in that order: } 10 \\text{ units}",
+      "10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that eight or more cyclists finish after Lerato and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Pieter finishes at least } 9 \\text{ places after Lerato}",
+      "\\text{Lerato 1st: Pieter in } \\text{places } 10 \\text{ to } 11: 2",
+      "\\text{Lerato 2nd: Pieter in } \\text{place } 11: 1",
+      "\\text{places for the pair: } 2 + 1 = 3",
+      "\\text{the other } 9 \\text{ finish in } 9! \\text{ ways}",
+      "n(E) = 3 \\times 9! = 1\\,088\\,640",
+      "P(E) = \\dfrac{3 \\times 9!}{11!} = \\dfrac{3}{110}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "11 cyclists compete in a time trial, where there are no tied finishes. Lerato and Pieter are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 11 cyclists can finish if Pieter finishes immediately after Lerato.",
+     "marks": 2,
+     "memo_steps": [
+      "10! = 3\\,628\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that eight or more cyclists finish after Lerato and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{3 \\times 9!}{11!} = \\dfrac{3}{110}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "3628800",
+   "contest": "a time trial",
+   "event": "1088640",
+   "first": "Lerato",
+   "m": 8,
+   "n": 11,
+   "noun": "cyclists",
+   "p_at_least": "3/110",
+   "positions": 3,
+   "second": "Pieter",
+   "total": "39916800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "120",
+   "144",
+   "1/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "6 swimmers compete in a 100 m freestyle final, where there are no tied finishes. Pieter and Thandi are two of the swimmers.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 6 swimmers can finish if Thandi finishes immediately after Pieter.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Pieter then Thandi as one unit, in that order: } 5 \\text{ units}",
+      "5! = 120"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that two or more swimmers finish after Pieter and before Thandi.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Thandi finishes at least } 3 \\text{ places after Pieter}",
+      "\\text{Pieter 1st: Thandi in } \\text{places } 4 \\text{ to } 6: 3",
+      "\\text{Pieter 2nd: Thandi in } \\text{places } 5 \\text{ to } 6: 2",
+      "\\text{Pieter 3rd: Thandi in } \\text{place } 6: 1",
+      "\\text{places for the pair: } 3 + 2 + 1 = 6",
+      "\\text{the other } 4 \\text{ finish in } 4! \\text{ ways}",
+      "n(E) = 6 \\times 4! = 144",
+      "P(E) = \\dfrac{6 \\times 4!}{6!} = \\dfrac{1}{5}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "6 swimmers compete in a 100 m freestyle final, where there are no tied finishes. Pieter and Thandi are two of the swimmers.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 6 swimmers can finish if Thandi finishes immediately after Pieter.",
+     "marks": 2,
+     "memo_steps": [
+      "5! = 120"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that two or more swimmers finish after Pieter and before Thandi.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{6 \\times 4!}{6!} = \\dfrac{1}{5}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "120",
+   "contest": "a 100 m freestyle final",
+   "event": "144",
+   "first": "Pieter",
+   "m": 2,
+   "n": 6,
+   "noun": "swimmers",
+   "p_at_least": "1/5",
+   "positions": 6,
+   "second": "Thandi",
+   "total": "720"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "362880",
+   "1128960",
+   "14/45"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 cyclists compete in a time trial, where there are no tied finishes. Kagiso and Ruan are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 10 cyclists can finish if Ruan finishes immediately after Kagiso.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Kagiso then Ruan as one unit, in that order: } 9 \\text{ units}",
+      "9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that two or more cyclists finish after Kagiso and before Ruan.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Ruan finishes at least } 3 \\text{ places after Kagiso}",
+      "\\text{Kagiso 1st: Ruan in } \\text{places } 4 \\text{ to } 10: 7",
+      "\\text{Kagiso 2nd: Ruan in } \\text{places } 5 \\text{ to } 10: 6",
+      "\\vdots",
+      "\\text{Kagiso 7th: Ruan in } \\text{place } 10: 1",
+      "\\text{places for the pair: } 7 + 6 + \\cdots + 1 = 28",
+      "\\text{the other } 8 \\text{ finish in } 8! \\text{ ways}",
+      "n(E) = 28 \\times 8! = 1\\,128\\,960",
+      "P(E) = \\dfrac{28 \\times 8!}{10!} = \\dfrac{14}{45}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 cyclists compete in a time trial, where there are no tied finishes. Kagiso and Ruan are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 10 cyclists can finish if Ruan finishes immediately after Kagiso.",
+     "marks": 2,
+     "memo_steps": [
+      "9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that two or more cyclists finish after Kagiso and before Ruan.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{28 \\times 8!}{10!} = \\dfrac{14}{45}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "362880",
+   "contest": "a time trial",
+   "event": "1128960",
+   "first": "Kagiso",
+   "m": 2,
+   "n": 10,
+   "noun": "cyclists",
+   "p_at_least": "14/45",
+   "positions": 28,
+   "second": "Ruan",
+   "total": "3628800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "720",
+   "120",
+   "1/42"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 swimmers compete in a 100 m freestyle final, where there are no tied finishes. Sipho and Kagiso are two of the swimmers.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 swimmers can finish if Kagiso finishes immediately after Sipho.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Sipho then Kagiso as one unit, in that order: } 6 \\text{ units}",
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that five or more swimmers finish after Sipho and before Kagiso.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Kagiso finishes at least } 6 \\text{ places after Sipho}",
+      "\\text{only Sipho 1st and Kagiso 7th: } 1",
+      "\\text{the other } 5 \\text{ finish in } 5! \\text{ ways}",
+      "n(E) = 1 \\times 5! = 120",
+      "P(E) = \\dfrac{1 \\times 5!}{7!} = \\dfrac{1}{42}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 swimmers compete in a 100 m freestyle final, where there are no tied finishes. Sipho and Kagiso are two of the swimmers.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 swimmers can finish if Kagiso finishes immediately after Sipho.",
+     "marks": 2,
+     "memo_steps": [
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that five or more swimmers finish after Sipho and before Kagiso.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{1 \\times 5!}{7!} = \\dfrac{1}{42}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "720",
+   "contest": "a 100 m freestyle final",
+   "event": "120",
+   "first": "Sipho",
+   "m": 5,
+   "n": 7,
+   "noun": "swimmers",
+   "p_at_least": "1/42",
+   "positions": 1,
+   "second": "Kagiso",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "720",
+   "720",
+   "1/7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners compete in a race, where there are no tied finishes. Ruan and Ayesha are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 runners can finish if Ayesha finishes immediately after Ruan.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Ruan then Ayesha as one unit, in that order: } 6 \\text{ units}",
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that three or more runners finish after Ruan and before Ayesha.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Ayesha finishes at least } 4 \\text{ places after Ruan}",
+      "\\text{Ruan 1st: Ayesha in } \\text{places } 5 \\text{ to } 7: 3",
+      "\\text{Ruan 2nd: Ayesha in } \\text{places } 6 \\text{ to } 7: 2",
+      "\\text{Ruan 3rd: Ayesha in } \\text{place } 7: 1",
+      "\\text{places for the pair: } 3 + 2 + 1 = 6",
+      "\\text{the other } 5 \\text{ finish in } 5! \\text{ ways}",
+      "n(E) = 6 \\times 5! = 720",
+      "P(E) = \\dfrac{6 \\times 5!}{7!} = \\dfrac{1}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 runners compete in a race, where there are no tied finishes. Ruan and Ayesha are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 runners can finish if Ayesha finishes immediately after Ruan.",
+     "marks": 2,
+     "memo_steps": [
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that three or more runners finish after Ruan and before Ayesha.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{6 \\times 5!}{7!} = \\dfrac{1}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "720",
+   "contest": "a race",
+   "event": "720",
+   "first": "Ruan",
+   "m": 3,
+   "n": 7,
+   "noun": "runners",
+   "p_at_least": "1/7",
+   "positions": 6,
+   "second": "Ayesha",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "362880",
+   "403200",
+   "1/9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 cyclists compete in a time trial, where there are no tied finishes. Ruan and Zanele are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 10 cyclists can finish if Zanele finishes immediately after Ruan.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Ruan then Zanele as one unit, in that order: } 9 \\text{ units}",
+      "9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that five or more cyclists finish after Ruan and before Zanele.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Zanele finishes at least } 6 \\text{ places after Ruan}",
+      "\\text{Ruan 1st: Zanele in } \\text{places } 7 \\text{ to } 10: 4",
+      "\\text{Ruan 2nd: Zanele in } \\text{places } 8 \\text{ to } 10: 3",
+      "\\text{Ruan 3rd: Zanele in } \\text{places } 9 \\text{ to } 10: 2",
+      "\\text{Ruan 4th: Zanele in } \\text{place } 10: 1",
+      "\\text{places for the pair: } 4 + 3 + 2 + 1 = 10",
+      "\\text{the other } 8 \\text{ finish in } 8! \\text{ ways}",
+      "n(E) = 10 \\times 8! = 403\\,200",
+      "P(E) = \\dfrac{10 \\times 8!}{10!} = \\dfrac{1}{9}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "10 cyclists compete in a time trial, where there are no tied finishes. Ruan and Zanele are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 10 cyclists can finish if Zanele finishes immediately after Ruan.",
+     "marks": 2,
+     "memo_steps": [
+      "9! = 362\\,880"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that five or more cyclists finish after Ruan and before Zanele.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{10 \\times 8!}{10!} = \\dfrac{1}{9}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "362880",
+   "contest": "a time trial",
+   "event": "403200",
+   "first": "Ruan",
+   "m": 5,
+   "n": 10,
+   "noun": "cyclists",
+   "p_at_least": "1/9",
+   "positions": 10,
+   "second": "Zanele",
+   "total": "3628800"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "39916800",
+   "3628800",
+   "1/132"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 runners compete in a race, where there are no tied finishes. Johan and Lerato are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 12 runners can finish if Lerato finishes immediately after Johan.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Johan then Lerato as one unit, in that order: } 11 \\text{ units}",
+      "11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that ten or more runners finish after Johan and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Lerato finishes at least } 11 \\text{ places after Johan}",
+      "\\text{only Johan 1st and Lerato 12th: } 1",
+      "\\text{the other } 10 \\text{ finish in } 10! \\text{ ways}",
+      "n(E) = 1 \\times 10! = 3\\,628\\,800",
+      "P(E) = \\dfrac{1 \\times 10!}{12!} = \\dfrac{1}{132}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "12 runners compete in a race, where there are no tied finishes. Johan and Lerato are two of the runners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 12 runners can finish if Lerato finishes immediately after Johan.",
+     "marks": 2,
+     "memo_steps": [
+      "11! = 39\\,916\\,800"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that ten or more runners finish after Johan and before Lerato.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{1 \\times 10!}{12!} = \\dfrac{1}{132}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "39916800",
+   "contest": "a race",
+   "event": "3628800",
+   "first": "Johan",
+   "m": 10,
+   "n": 12,
+   "noun": "runners",
+   "p_at_least": "1/132",
+   "positions": 1,
+   "second": "Lerato",
+   "total": "479001600"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "5040",
+   "10800",
+   "15/56"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 learners compete in a cross-country run, where there are no tied finishes. Zanele and Andrew are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 8 learners can finish if Andrew finishes immediately after Zanele.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Zanele then Andrew as one unit, in that order: } 7 \\text{ units}",
+      "7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that two or more learners finish after Zanele and before Andrew.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Andrew finishes at least } 3 \\text{ places after Zanele}",
+      "\\text{Zanele 1st: Andrew in } \\text{places } 4 \\text{ to } 8: 5",
+      "\\text{Zanele 2nd: Andrew in } \\text{places } 5 \\text{ to } 8: 4",
+      "\\vdots",
+      "\\text{Zanele 5th: Andrew in } \\text{place } 8: 1",
+      "\\text{places for the pair: } 5 + 4 + \\cdots + 1 = 15",
+      "\\text{the other } 6 \\text{ finish in } 6! \\text{ ways}",
+      "n(E) = 15 \\times 6! = 10\\,800",
+      "P(E) = \\dfrac{15 \\times 6!}{8!} = \\dfrac{15}{56}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "8 learners compete in a cross-country run, where there are no tied finishes. Zanele and Andrew are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 8 learners can finish if Andrew finishes immediately after Zanele.",
+     "marks": 2,
+     "memo_steps": [
+      "7! = 5\\,040"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that two or more learners finish after Zanele and before Andrew.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{15 \\times 6!}{8!} = \\dfrac{15}{56}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "5040",
+   "contest": "a cross-country run",
+   "event": "10800",
+   "first": "Zanele",
+   "m": 2,
+   "n": 8,
+   "noun": "learners",
+   "p_at_least": "15/56",
+   "positions": 15,
+   "second": "Andrew",
+   "total": "40320"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "720",
+   "720",
+   "1/7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners compete in a cross-country run, where there are no tied finishes. Thandi and Pieter are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 learners can finish if Pieter finishes immediately after Thandi.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Thandi then Pieter as one unit, in that order: } 6 \\text{ units}",
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that three or more learners finish after Thandi and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Pieter finishes at least } 4 \\text{ places after Thandi}",
+      "\\text{Thandi 1st: Pieter in } \\text{places } 5 \\text{ to } 7: 3",
+      "\\text{Thandi 2nd: Pieter in } \\text{places } 6 \\text{ to } 7: 2",
+      "\\text{Thandi 3rd: Pieter in } \\text{place } 7: 1",
+      "\\text{places for the pair: } 3 + 2 + 1 = 6",
+      "\\text{the other } 5 \\text{ finish in } 5! \\text{ ways}",
+      "n(E) = 6 \\times 5! = 720",
+      "P(E) = \\dfrac{6 \\times 5!}{7!} = \\dfrac{1}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "7 learners compete in a cross-country run, where there are no tied finishes. Thandi and Pieter are two of the learners.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 7 learners can finish if Pieter finishes immediately after Thandi.",
+     "marks": 2,
+     "memo_steps": [
+      "6! = 720"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that three or more learners finish after Thandi and before Pieter.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{6 \\times 5!}{7!} = \\dfrac{1}{7}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "720",
+   "contest": "a cross-country run",
+   "event": "720",
+   "first": "Thandi",
+   "m": 3,
+   "n": 7,
+   "noun": "learners",
+   "p_at_least": "1/7",
+   "positions": 6,
+   "second": "Pieter",
+   "total": "5040"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "40320",
+   "30240",
+   "1/12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 cyclists compete in a time trial, where there are no tied finishes. Lerato and Thandi are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 9 cyclists can finish if Thandi finishes immediately after Lerato.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Lerato then Thandi as one unit, in that order: } 8 \\text{ units}",
+      "8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that five or more cyclists finish after Lerato and before Thandi.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{Thandi finishes at least } 6 \\text{ places after Lerato}",
+      "\\text{Lerato 1st: Thandi in } \\text{places } 7 \\text{ to } 9: 3",
+      "\\text{Lerato 2nd: Thandi in } \\text{places } 8 \\text{ to } 9: 2",
+      "\\text{Lerato 3rd: Thandi in } \\text{place } 9: 1",
+      "\\text{places for the pair: } 3 + 2 + 1 = 6",
+      "\\text{the other } 7 \\text{ finish in } 7! \\text{ ways}",
+      "n(E) = 6 \\times 7! = 30\\,240",
+      "P(E) = \\dfrac{6 \\times 7!}{9!} = \\dfrac{1}{12}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "9 cyclists compete in a time trial, where there are no tied finishes. Lerato and Thandi are two of the cyclists.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the number of different ways in which the 9 cyclists can finish if Thandi finishes immediately after Lerato.",
+     "marks": 2,
+     "memo_steps": [
+      "8! = 40\\,320"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the probability that five or more cyclists finish after Lerato and before Thandi.",
+     "marks": 4,
+     "memo_steps": [
+      "P(E) = \\dfrac{6 \\times 7!}{9!} = \\dfrac{1}{12}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "block": "40320",
+   "contest": "a time trial",
+   "event": "30240",
+   "first": "Lerato",
+   "m": 5,
+   "n": 9,
+   "noun": "cyclists",
+   "p_at_least": "1/12",
+   "positions": 6,
+   "second": "Thandi",
+   "total": "362880"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "block"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "event"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_at_least"
+   }
+  ]
+ }
+}

@@ -1,0 +1,4502 @@
+{
+ "0": {
+  "canonicals": [
+   "18*sqrt(10)",
+   "6009/100",
+   "18*sqrt(2)",
+   "8451/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "29932c54a064c352",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 101^\\circ$ and $B\\hat{K}C = 61{,}9^\\circ$. The area of $ABCD$ is $972\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 18\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 972 = 3AB^2",
+      "AB^2 = 324;\\quad AB = 18\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 18^2 + 54^2 = 3240",
+      "AC = 18 \\sqrt{10} = 56{,}92\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 101^\\circ} = \\frac{54}{\\sin 61{,}9^\\circ}",
+      "KC = \\frac{54 \\sin 101^\\circ}{\\sin 61{,}9^\\circ} = 60{,}09\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 18^2 + 18^2;\\quad AK = 18 \\sqrt{2} = 25{,}46\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(60{,}09)^2 = (18 \\sqrt{2})^2 + (18 \\sqrt{10})^2 - 2(18 \\sqrt{2})(18 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0957",
+      "K\\hat{A}C = 84{,}51^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "29932c54a064c352",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 101^\\circ$ and $B\\hat{K}C = 61{,}9^\\circ$. The area of $ABCD$ is $972\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 18\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 324;\\quad AB = 18\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 18 \\sqrt{10} = 56{,}92\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{54 \\sin 101^\\circ}{\\sin 61{,}9^\\circ} = 60{,}09\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 84{,}51^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "18",
+   "answer_ac": "18*sqrt(10)",
+   "answer_ak": "18*sqrt(2)",
+   "answer_kac": "8451/100",
+   "answer_kc": "6009/100",
+   "area": 972,
+   "bc": "54",
+   "beta": 101,
+   "kappa": "619/10",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "10*sqrt(5)",
+   "1249/50",
+   "10*sqrt(2)",
+   "831/10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "dc781e7f80d4ac87",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 108^\\circ$ and $B\\hat{K}C = 49{,}6^\\circ$. The area of $ABCD$ is $200\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 10\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 200 = 2AB^2",
+      "AB^2 = 100;\\quad AB = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 10^2 + 20^2 = 500",
+      "AC = 10 \\sqrt{5} = 22{,}36\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 108^\\circ} = \\frac{20}{\\sin 49{,}6^\\circ}",
+      "KC = \\frac{20 \\sin 108^\\circ}{\\sin 49{,}6^\\circ} = 24{,}98\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 10^2 + 10^2;\\quad AK = 10 \\sqrt{2} = 14{,}14\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(24{,}98)^2 = (10 \\sqrt{2})^2 + (10 \\sqrt{5})^2 - 2(10 \\sqrt{2})(10 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}1202",
+      "K\\hat{A}C = 83{,}10^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "dc781e7f80d4ac87",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 108^\\circ$ and $B\\hat{K}C = 49{,}6^\\circ$. The area of $ABCD$ is $200\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 10\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 100;\\quad AB = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 10 \\sqrt{5} = 22{,}36\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{20 \\sin 108^\\circ}{\\sin 49{,}6^\\circ} = 24{,}98\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 83{,}10^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "10",
+   "answer_ac": "10*sqrt(5)",
+   "answer_ak": "10*sqrt(2)",
+   "answer_kac": "831/10",
+   "answer_kc": "1249/50",
+   "area": 200,
+   "bc": "20",
+   "beta": 108,
+   "kappa": "248/5",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "24*sqrt(5)",
+   "6153/100",
+   "24*sqrt(2)",
+   "8613/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8a0b23aa557423da",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 113^\\circ$ and $B\\hat{K}C = 45{,}9^\\circ$. The area of $ABCD$ is $1152\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 24\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 1152 = 2AB^2",
+      "AB^2 = 576;\\quad AB = 24\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 24^2 + 48^2 = 2880",
+      "AC = 24 \\sqrt{5} = 53{,}67\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 113^\\circ} = \\frac{48}{\\sin 45{,}9^\\circ}",
+      "KC = \\frac{48 \\sin 113^\\circ}{\\sin 45{,}9^\\circ} = 61{,}53\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 24^2 + 24^2;\\quad AK = 24 \\sqrt{2} = 33{,}94\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(61{,}53)^2 = (24 \\sqrt{2})^2 + (24 \\sqrt{5})^2 - 2(24 \\sqrt{2})(24 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0675",
+      "K\\hat{A}C = 86{,}13^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8a0b23aa557423da",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 113^\\circ$ and $B\\hat{K}C = 45{,}9^\\circ$. The area of $ABCD$ is $1152\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 24\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 576;\\quad AB = 24\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 24 \\sqrt{5} = 53{,}67\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{48 \\sin 113^\\circ}{\\sin 45{,}9^\\circ} = 61{,}53\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 86{,}13^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "24",
+   "answer_ac": "24*sqrt(5)",
+   "answer_ak": "24*sqrt(2)",
+   "answer_kac": "8613/100",
+   "answer_kc": "6153/100",
+   "area": 1152,
+   "bc": "48",
+   "beta": 113,
+   "kappa": "459/10",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "20*sqrt(10)",
+   "7053/100",
+   "20*sqrt(2)",
+   "464/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1f7d9feaa0f81ca8",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 114^\\circ$ and $B\\hat{K}C = 51{,}0^\\circ$. The area of $ABCD$ is $1200\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 20\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 1200 = 3AB^2",
+      "AB^2 = 400;\\quad AB = 20\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 20^2 + 60^2 = 4000",
+      "AC = 20 \\sqrt{10} = 63{,}25\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 114^\\circ} = \\frac{60}{\\sin 51{,}0^\\circ}",
+      "KC = \\frac{60 \\sin 114^\\circ}{\\sin 51{,}0^\\circ} = 70{,}53\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 20^2 + 20^2;\\quad AK = 20 \\sqrt{2} = 28{,}28\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(70{,}53)^2 = (20 \\sqrt{2})^2 + (20 \\sqrt{10})^2 - 2(20 \\sqrt{2})(20 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = -0{,}0488",
+      "K\\hat{A}C = 92{,}80^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1f7d9feaa0f81ca8",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 114^\\circ$ and $B\\hat{K}C = 51{,}0^\\circ$. The area of $ABCD$ is $1200\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 20\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 400;\\quad AB = 20\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 20 \\sqrt{10} = 63{,}25\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{60 \\sin 114^\\circ}{\\sin 51{,}0^\\circ} = 70{,}53\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 92{,}80^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "20",
+   "answer_ac": "20*sqrt(10)",
+   "answer_ak": "20*sqrt(2)",
+   "answer_kac": "464/5",
+   "answer_kc": "7053/100",
+   "area": 1200,
+   "bc": "60",
+   "beta": 114,
+   "kappa": "51",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "21*sqrt(10)",
+   "7597/100",
+   "21*sqrt(2)",
+   "4849/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2df4323eb9b7b37d",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 121^\\circ$ and $B\\hat{K}C = 45{,}3^\\circ$. The area of $ABCD$ is $1323\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 21\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 1323 = 3AB^2",
+      "AB^2 = 441;\\quad AB = 21\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 21^2 + 63^2 = 4410",
+      "AC = 21 \\sqrt{10} = 66{,}41\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 121^\\circ} = \\frac{63}{\\sin 45{,}3^\\circ}",
+      "KC = \\frac{63 \\sin 121^\\circ}{\\sin 45{,}3^\\circ} = 75{,}97\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 21^2 + 21^2;\\quad AK = 21 \\sqrt{2} = 29{,}70\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(75{,}97)^2 = (21 \\sqrt{2})^2 + (21 \\sqrt{10})^2 - 2(21 \\sqrt{2})(21 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = -0{,}1215",
+      "K\\hat{A}C = 96{,}98^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2df4323eb9b7b37d",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 121^\\circ$ and $B\\hat{K}C = 45{,}3^\\circ$. The area of $ABCD$ is $1323\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 21\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 441;\\quad AB = 21\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 21 \\sqrt{10} = 66{,}41\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{63 \\sin 121^\\circ}{\\sin 45{,}3^\\circ} = 75{,}97\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 96{,}98^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "21",
+   "answer_ac": "21*sqrt(10)",
+   "answer_ak": "21*sqrt(2)",
+   "answer_kac": "4849/50",
+   "answer_kc": "7597/100",
+   "area": 1323,
+   "bc": "63",
+   "beta": 121,
+   "kappa": "453/10",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "14*sqrt(10)",
+   "1013/20",
+   "14*sqrt(2)",
+   "9699/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ff905112d34a85ac",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 121^\\circ$ and $B\\hat{K}C = 45{,}3^\\circ$. The area of $ABCD$ is $588\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 14\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 588 = 3AB^2",
+      "AB^2 = 196;\\quad AB = 14\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 14^2 + 42^2 = 1960",
+      "AC = 14 \\sqrt{10} = 44{,}27\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 121^\\circ} = \\frac{42}{\\sin 45{,}3^\\circ}",
+      "KC = \\frac{42 \\sin 121^\\circ}{\\sin 45{,}3^\\circ} = 50{,}65\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 14^2 + 14^2;\\quad AK = 14 \\sqrt{2} = 19{,}80\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(50{,}65)^2 = (14 \\sqrt{2})^2 + (14 \\sqrt{10})^2 - 2(14 \\sqrt{2})(14 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = -0{,}1217",
+      "K\\hat{A}C = 96{,}99^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ff905112d34a85ac",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 121^\\circ$ and $B\\hat{K}C = 45{,}3^\\circ$. The area of $ABCD$ is $588\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 14\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 196;\\quad AB = 14\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 14 \\sqrt{10} = 44{,}27\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{42 \\sin 121^\\circ}{\\sin 45{,}3^\\circ} = 50{,}65\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 96{,}99^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "14",
+   "answer_ac": "14*sqrt(10)",
+   "answer_ak": "14*sqrt(2)",
+   "answer_kac": "9699/100",
+   "answer_kc": "1013/20",
+   "area": 588,
+   "bc": "42",
+   "beta": 121,
+   "kappa": "453/10",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "9*sqrt(5)",
+   "562/25",
+   "9*sqrt(2)",
+   "8309/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6ea4dbf6aa84dfdc",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 108^\\circ$ and $B\\hat{K}C = 49{,}6^\\circ$. The area of $ABCD$ is $162\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 9\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 162 = 2AB^2",
+      "AB^2 = 81;\\quad AB = 9\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 9^2 + 18^2 = 405",
+      "AC = 9 \\sqrt{5} = 20{,}12\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 108^\\circ} = \\frac{18}{\\sin 49{,}6^\\circ}",
+      "KC = \\frac{18 \\sin 108^\\circ}{\\sin 49{,}6^\\circ} = 22{,}48\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 9^2 + 9^2;\\quad AK = 9 \\sqrt{2} = 12{,}73\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(22{,}48)^2 = (9 \\sqrt{2})^2 + (9 \\sqrt{5})^2 - 2(9 \\sqrt{2})(9 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}1203",
+      "K\\hat{A}C = 83{,}09^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6ea4dbf6aa84dfdc",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 108^\\circ$ and $B\\hat{K}C = 49{,}6^\\circ$. The area of $ABCD$ is $162\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 9\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 81;\\quad AB = 9\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 9 \\sqrt{5} = 20{,}12\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{18 \\sin 108^\\circ}{\\sin 49{,}6^\\circ} = 22{,}48\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 83{,}09^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "9",
+   "answer_ac": "9*sqrt(5)",
+   "answer_ak": "9*sqrt(2)",
+   "answer_kac": "8309/100",
+   "answer_kc": "562/25",
+   "area": 162,
+   "bc": "18",
+   "beta": 108,
+   "kappa": "248/5",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "12*sqrt(5)",
+   "3117/100",
+   "12*sqrt(2)",
+   "8771/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d9e5a47600179914",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 116^\\circ$ and $B\\hat{K}C = 43{,}8^\\circ$. The area of $ABCD$ is $288\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 12\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 288 = 2AB^2",
+      "AB^2 = 144;\\quad AB = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 12^2 + 24^2 = 720",
+      "AC = 12 \\sqrt{5} = 26{,}83\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 116^\\circ} = \\frac{24}{\\sin 43{,}8^\\circ}",
+      "KC = \\frac{24 \\sin 116^\\circ}{\\sin 43{,}8^\\circ} = 31{,}17\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 12^2 + 12^2;\\quad AK = 12 \\sqrt{2} = 16{,}97\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(31{,}17)^2 = (12 \\sqrt{2})^2 + (12 \\sqrt{5})^2 - 2(12 \\sqrt{2})(12 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0400",
+      "K\\hat{A}C = 87{,}71^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d9e5a47600179914",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 116^\\circ$ and $B\\hat{K}C = 43{,}8^\\circ$. The area of $ABCD$ is $288\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 12\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 144;\\quad AB = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 12 \\sqrt{5} = 26{,}83\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{24 \\sin 116^\\circ}{\\sin 43{,}8^\\circ} = 31{,}17\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 87{,}71^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "12",
+   "answer_ac": "12*sqrt(5)",
+   "answer_ak": "12*sqrt(2)",
+   "answer_kac": "8771/100",
+   "answer_kc": "3117/100",
+   "area": 288,
+   "bc": "24",
+   "beta": 116,
+   "kappa": "219/5",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "17*sqrt(10)",
+   "1504/25",
+   "17*sqrt(2)",
+   "1867/20"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "71429569217ce505",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 115^\\circ$ and $B\\hat{K}C = 50{,}2^\\circ$. The area of $ABCD$ is $867\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 17\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 867 = 3AB^2",
+      "AB^2 = 289;\\quad AB = 17\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 17^2 + 51^2 = 2890",
+      "AC = 17 \\sqrt{10} = 53{,}76\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 115^\\circ} = \\frac{51}{\\sin 50{,}2^\\circ}",
+      "KC = \\frac{51 \\sin 115^\\circ}{\\sin 50{,}2^\\circ} = 60{,}16\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 17^2 + 17^2;\\quad AK = 17 \\sqrt{2} = 24{,}04\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(60{,}16)^2 = (17 \\sqrt{2})^2 + (17 \\sqrt{10})^2 - 2(17 \\sqrt{2})(17 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = -0{,}0585",
+      "K\\hat{A}C = 93{,}35^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "71429569217ce505",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 115^\\circ$ and $B\\hat{K}C = 50{,}2^\\circ$. The area of $ABCD$ is $867\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 17\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 289;\\quad AB = 17\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 17 \\sqrt{10} = 53{,}76\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{51 \\sin 115^\\circ}{\\sin 50{,}2^\\circ} = 60{,}16\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 93{,}35^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "17",
+   "answer_ac": "17*sqrt(10)",
+   "answer_ak": "17*sqrt(2)",
+   "answer_kac": "1867/20",
+   "answer_kc": "1504/25",
+   "area": 867,
+   "bc": "51",
+   "beta": 115,
+   "kappa": "251/5",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "22*sqrt(10)",
+   "2016/25",
+   "22*sqrt(2)",
+   "2481/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "cb856015f80626a9",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 125^\\circ$ and $B\\hat{K}C = 42{,}1^\\circ$. The area of $ABCD$ is $1452\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 22\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 1452 = 3AB^2",
+      "AB^2 = 484;\\quad AB = 22\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 22^2 + 66^2 = 4840",
+      "AC = 22 \\sqrt{10} = 69{,}57\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 125^\\circ} = \\frac{66}{\\sin 42{,}1^\\circ}",
+      "KC = \\frac{66 \\sin 125^\\circ}{\\sin 42{,}1^\\circ} = 80{,}64\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 22^2 + 22^2;\\quad AK = 22 \\sqrt{2} = 31{,}11\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(80{,}64)^2 = (22 \\sqrt{2})^2 + (22 \\sqrt{10})^2 - 2(22 \\sqrt{2})(22 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = -0{,}1605",
+      "K\\hat{A}C = 99{,}24^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "cb856015f80626a9",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 125^\\circ$ and $B\\hat{K}C = 42{,}1^\\circ$. The area of $ABCD$ is $1452\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 22\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 484;\\quad AB = 22\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 22 \\sqrt{10} = 69{,}57\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{66 \\sin 125^\\circ}{\\sin 42{,}1^\\circ} = 80{,}64\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 99{,}24^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "22",
+   "answer_ac": "22*sqrt(10)",
+   "answer_ak": "22*sqrt(2)",
+   "answer_kac": "2481/25",
+   "answer_kc": "2016/25",
+   "area": 1452,
+   "bc": "66",
+   "beta": 125,
+   "kappa": "421/10",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "11*sqrt(5)",
+   "1461/50",
+   "11*sqrt(2)",
+   "9051/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c893d2710410795e",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 121^\\circ$ and $B\\hat{K}C = 40{,}2^\\circ$. The area of $ABCD$ is $242\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 11\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 242 = 2AB^2",
+      "AB^2 = 121;\\quad AB = 11\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 11^2 + 22^2 = 605",
+      "AC = 11 \\sqrt{5} = 24{,}60\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 121^\\circ} = \\frac{22}{\\sin 40{,}2^\\circ}",
+      "KC = \\frac{22 \\sin 121^\\circ}{\\sin 40{,}2^\\circ} = 29{,}22\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 11^2 + 11^2;\\quad AK = 11 \\sqrt{2} = 15{,}56\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(29{,}22)^2 = (11 \\sqrt{2})^2 + (11 \\sqrt{5})^2 - 2(11 \\sqrt{2})(11 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = -0{,}0089",
+      "K\\hat{A}C = 90{,}51^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c893d2710410795e",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 121^\\circ$ and $B\\hat{K}C = 40{,}2^\\circ$. The area of $ABCD$ is $242\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 11\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 121;\\quad AB = 11\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 11 \\sqrt{5} = 24{,}60\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{22 \\sin 121^\\circ}{\\sin 40{,}2^\\circ} = 29{,}22\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 90{,}51^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "11",
+   "answer_ac": "11*sqrt(5)",
+   "answer_ak": "11*sqrt(2)",
+   "answer_kac": "9051/100",
+   "answer_kc": "1461/50",
+   "area": 242,
+   "bc": "22",
+   "beta": 121,
+   "kappa": "201/5",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "7*sqrt(5)",
+   "909/50",
+   "7*sqrt(2)",
+   "8769/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "692d722c239bcb04",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 116^\\circ$ and $B\\hat{K}C = 43{,}8^\\circ$. The area of $ABCD$ is $98\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 7\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 98 = 2AB^2",
+      "AB^2 = 49;\\quad AB = 7\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 7^2 + 14^2 = 245",
+      "AC = 7 \\sqrt{5} = 15{,}65\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 116^\\circ} = \\frac{14}{\\sin 43{,}8^\\circ}",
+      "KC = \\frac{14 \\sin 116^\\circ}{\\sin 43{,}8^\\circ} = 18{,}18\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 7^2 + 7^2;\\quad AK = 7 \\sqrt{2} = 9{,}90\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(18{,}18)^2 = (7 \\sqrt{2})^2 + (7 \\sqrt{5})^2 - 2(7 \\sqrt{2})(7 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0403",
+      "K\\hat{A}C = 87{,}69^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "692d722c239bcb04",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 116^\\circ$ and $B\\hat{K}C = 43{,}8^\\circ$. The area of $ABCD$ is $98\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 7\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 49;\\quad AB = 7\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 7 \\sqrt{5} = 15{,}65\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{14 \\sin 116^\\circ}{\\sin 43{,}8^\\circ} = 18{,}18\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 87{,}69^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "7",
+   "answer_ac": "7*sqrt(5)",
+   "answer_ak": "7*sqrt(2)",
+   "answer_kac": "8769/100",
+   "answer_kc": "909/50",
+   "area": 98,
+   "bc": "14",
+   "beta": 116,
+   "kappa": "219/5",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "7*sqrt(5)",
+   "1691/100",
+   "7*sqrt(2)",
+   "7939/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "788c3a071a21505c",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 102^\\circ$ and $B\\hat{K}C = 54{,}1^\\circ$. The area of $ABCD$ is $98\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 7\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 98 = 2AB^2",
+      "AB^2 = 49;\\quad AB = 7\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 7^2 + 14^2 = 245",
+      "AC = 7 \\sqrt{5} = 15{,}65\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 102^\\circ} = \\frac{14}{\\sin 54{,}1^\\circ}",
+      "KC = \\frac{14 \\sin 102^\\circ}{\\sin 54{,}1^\\circ} = 16{,}91\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 7^2 + 7^2;\\quad AK = 7 \\sqrt{2} = 9{,}90\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(16{,}91)^2 = (7 \\sqrt{2})^2 + (7 \\sqrt{5})^2 - 2(7 \\sqrt{2})(7 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}1841",
+      "K\\hat{A}C = 79{,}39^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "788c3a071a21505c",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 102^\\circ$ and $B\\hat{K}C = 54{,}1^\\circ$. The area of $ABCD$ is $98\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 7\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 49;\\quad AB = 7\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 7 \\sqrt{5} = 15{,}65\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{14 \\sin 102^\\circ}{\\sin 54{,}1^\\circ} = 16{,}91\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 79{,}39^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "7",
+   "answer_ac": "7*sqrt(5)",
+   "answer_ak": "7*sqrt(2)",
+   "answer_kac": "7939/100",
+   "answer_kc": "1691/100",
+   "area": 98,
+   "bc": "14",
+   "beta": 102,
+   "kappa": "541/10",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "10*sqrt(10)",
+   "1809/50",
+   "10*sqrt(2)",
+   "97"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "60cd85843a099faf",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 121^\\circ$ and $B\\hat{K}C = 45{,}3^\\circ$. The area of $ABCD$ is $300\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 10\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 300 = 3AB^2",
+      "AB^2 = 100;\\quad AB = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 10^2 + 30^2 = 1000",
+      "AC = 10 \\sqrt{10} = 31{,}62\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 121^\\circ} = \\frac{30}{\\sin 45{,}3^\\circ}",
+      "KC = \\frac{30 \\sin 121^\\circ}{\\sin 45{,}3^\\circ} = 36{,}18\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 10^2 + 10^2;\\quad AK = 10 \\sqrt{2} = 14{,}14\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(36{,}18)^2 = (10 \\sqrt{2})^2 + (10 \\sqrt{10})^2 - 2(10 \\sqrt{2})(10 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = -0{,}1219",
+      "K\\hat{A}C = 97{,}00^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "60cd85843a099faf",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 121^\\circ$ and $B\\hat{K}C = 45{,}3^\\circ$. The area of $ABCD$ is $300\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 10\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 100;\\quad AB = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 10 \\sqrt{10} = 31{,}62\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{30 \\sin 121^\\circ}{\\sin 45{,}3^\\circ} = 36{,}18\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 97{,}00^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "10",
+   "answer_ac": "10*sqrt(10)",
+   "answer_ak": "10*sqrt(2)",
+   "answer_kac": "97",
+   "answer_kc": "1809/50",
+   "area": 300,
+   "bc": "30",
+   "beta": 121,
+   "kappa": "453/10",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "11*sqrt(10)",
+   "3993/100",
+   "11*sqrt(2)",
+   "2439/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "941c41533db7b29a",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 122^\\circ$ and $B\\hat{K}C = 44{,}5^\\circ$. The area of $ABCD$ is $363\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 11\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 363 = 3AB^2",
+      "AB^2 = 121;\\quad AB = 11\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 11^2 + 33^2 = 1210",
+      "AC = 11 \\sqrt{10} = 34{,}79\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 122^\\circ} = \\frac{33}{\\sin 44{,}5^\\circ}",
+      "KC = \\frac{33 \\sin 122^\\circ}{\\sin 44{,}5^\\circ} = 39{,}93\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 11^2 + 11^2;\\quad AK = 11 \\sqrt{2} = 15{,}56\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(39{,}93)^2 = (11 \\sqrt{2})^2 + (11 \\sqrt{10})^2 - 2(11 \\sqrt{2})(11 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = -0{,}1316",
+      "K\\hat{A}C = 97{,}56^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "941c41533db7b29a",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 122^\\circ$ and $B\\hat{K}C = 44{,}5^\\circ$. The area of $ABCD$ is $363\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 11\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 121;\\quad AB = 11\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 11 \\sqrt{10} = 34{,}79\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{33 \\sin 122^\\circ}{\\sin 44{,}5^\\circ} = 39{,}93\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 97{,}56^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "11",
+   "answer_ac": "11*sqrt(10)",
+   "answer_ak": "11*sqrt(2)",
+   "answer_kac": "2439/25",
+   "answer_kc": "3993/100",
+   "area": 363,
+   "bc": "33",
+   "beta": 122,
+   "kappa": "89/2",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "10*sqrt(5)",
+   "2387/100",
+   "10*sqrt(2)",
+   "1953/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0dcdf02d6884adb1",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 100^\\circ$ and $B\\hat{K}C = 55{,}6^\\circ$. The area of $ABCD$ is $200\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 10\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 200 = 2AB^2",
+      "AB^2 = 100;\\quad AB = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 10^2 + 20^2 = 500",
+      "AC = 10 \\sqrt{5} = 22{,}36\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 100^\\circ} = \\frac{20}{\\sin 55{,}6^\\circ}",
+      "KC = \\frac{20 \\sin 100^\\circ}{\\sin 55{,}6^\\circ} = 23{,}87\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 10^2 + 10^2;\\quad AK = 10 \\sqrt{2} = 14{,}14\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(23{,}87)^2 = (10 \\sqrt{2})^2 + (10 \\sqrt{5})^2 - 2(10 \\sqrt{2})(10 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}2059",
+      "K\\hat{A}C = 78{,}12^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0dcdf02d6884adb1",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 100^\\circ$ and $B\\hat{K}C = 55{,}6^\\circ$. The area of $ABCD$ is $200\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 10\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 100;\\quad AB = 10\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 10 \\sqrt{5} = 22{,}36\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{20 \\sin 100^\\circ}{\\sin 55{,}6^\\circ} = 23{,}87\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 78{,}12^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "10",
+   "answer_ac": "10*sqrt(5)",
+   "answer_ak": "10*sqrt(2)",
+   "answer_kac": "1953/25",
+   "answer_kc": "2387/100",
+   "area": 200,
+   "bc": "20",
+   "beta": 100,
+   "kappa": "278/5",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "15*sqrt(5)",
+   "3581/100",
+   "15*sqrt(2)",
+   "7813/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "32b893f3ac274de1",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 100^\\circ$ and $B\\hat{K}C = 55{,}6^\\circ$. The area of $ABCD$ is $450\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 15\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 450 = 2AB^2",
+      "AB^2 = 225;\\quad AB = 15\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 15^2 + 30^2 = 1125",
+      "AC = 15 \\sqrt{5} = 33{,}54\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 100^\\circ} = \\frac{30}{\\sin 55{,}6^\\circ}",
+      "KC = \\frac{30 \\sin 100^\\circ}{\\sin 55{,}6^\\circ} = 35{,}81\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 15^2 + 15^2;\\quad AK = 15 \\sqrt{2} = 21{,}21\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(35{,}81)^2 = (15 \\sqrt{2})^2 + (15 \\sqrt{5})^2 - 2(15 \\sqrt{2})(15 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}2056",
+      "K\\hat{A}C = 78{,}13^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "32b893f3ac274de1",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 100^\\circ$ and $B\\hat{K}C = 55{,}6^\\circ$. The area of $ABCD$ is $450\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 15\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 225;\\quad AB = 15\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 15 \\sqrt{5} = 33{,}54\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{30 \\sin 100^\\circ}{\\sin 55{,}6^\\circ} = 35{,}81\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 78{,}13^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "15",
+   "answer_ac": "15*sqrt(5)",
+   "answer_ak": "15*sqrt(2)",
+   "answer_kac": "7813/100",
+   "answer_kc": "3581/100",
+   "area": 450,
+   "bc": "30",
+   "beta": 100,
+   "kappa": "278/5",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "18*sqrt(5)",
+   "4447/100",
+   "18*sqrt(2)",
+   "1637/20"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6b1068a4847f0a2d",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 106^\\circ$ and $B\\hat{K}C = 51{,}1^\\circ$. The area of $ABCD$ is $648\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 18\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 648 = 2AB^2",
+      "AB^2 = 324;\\quad AB = 18\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 18^2 + 36^2 = 1620",
+      "AC = 18 \\sqrt{5} = 40{,}25\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 106^\\circ} = \\frac{36}{\\sin 51{,}1^\\circ}",
+      "KC = \\frac{36 \\sin 106^\\circ}{\\sin 51{,}1^\\circ} = 44{,}47\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 18^2 + 18^2;\\quad AK = 18 \\sqrt{2} = 25{,}46\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(44{,}47)^2 = (18 \\sqrt{2})^2 + (18 \\sqrt{5})^2 - 2(18 \\sqrt{2})(18 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}1417",
+      "K\\hat{A}C = 81{,}85^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6b1068a4847f0a2d",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 106^\\circ$ and $B\\hat{K}C = 51{,}1^\\circ$. The area of $ABCD$ is $648\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 18\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 324;\\quad AB = 18\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 18 \\sqrt{5} = 40{,}25\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{36 \\sin 106^\\circ}{\\sin 51{,}1^\\circ} = 44{,}47\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 81{,}85^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "18",
+   "answer_ac": "18*sqrt(5)",
+   "answer_ak": "18*sqrt(2)",
+   "answer_kac": "1637/20",
+   "answer_kc": "4447/100",
+   "area": 648,
+   "bc": "36",
+   "beta": 106,
+   "kappa": "511/10",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "18*sqrt(5)",
+   "4447/100",
+   "18*sqrt(2)",
+   "1637/20"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6b1068a4847f0a2d",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 106^\\circ$ and $B\\hat{K}C = 51{,}1^\\circ$. The area of $ABCD$ is $648\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 18\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 648 = 2AB^2",
+      "AB^2 = 324;\\quad AB = 18\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 18^2 + 36^2 = 1620",
+      "AC = 18 \\sqrt{5} = 40{,}25\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 106^\\circ} = \\frac{36}{\\sin 51{,}1^\\circ}",
+      "KC = \\frac{36 \\sin 106^\\circ}{\\sin 51{,}1^\\circ} = 44{,}47\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 18^2 + 18^2;\\quad AK = 18 \\sqrt{2} = 25{,}46\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(44{,}47)^2 = (18 \\sqrt{2})^2 + (18 \\sqrt{5})^2 - 2(18 \\sqrt{2})(18 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}1417",
+      "K\\hat{A}C = 81{,}85^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6b1068a4847f0a2d",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 106^\\circ$ and $B\\hat{K}C = 51{,}1^\\circ$. The area of $ABCD$ is $648\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 18\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 324;\\quad AB = 18\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 18 \\sqrt{5} = 40{,}25\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{36 \\sin 106^\\circ}{\\sin 51{,}1^\\circ} = 44{,}47\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 81{,}85^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "18",
+   "answer_ac": "18*sqrt(5)",
+   "answer_ak": "18*sqrt(2)",
+   "answer_kac": "1637/20",
+   "answer_kc": "4447/100",
+   "area": 648,
+   "bc": "36",
+   "beta": 106,
+   "kappa": "511/10",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "12*sqrt(5)",
+   "769/25",
+   "12*sqrt(2)",
+   "8611/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1599b069fb2fecc8",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 113^\\circ$ and $B\\hat{K}C = 45{,}9^\\circ$. The area of $ABCD$ is $288\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 12\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 288 = 2AB^2",
+      "AB^2 = 144;\\quad AB = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 12^2 + 24^2 = 720",
+      "AC = 12 \\sqrt{5} = 26{,}83\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 113^\\circ} = \\frac{24}{\\sin 45{,}9^\\circ}",
+      "KC = \\frac{24 \\sin 113^\\circ}{\\sin 45{,}9^\\circ} = 30{,}76\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 12^2 + 12^2;\\quad AK = 12 \\sqrt{2} = 16{,}97\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(30{,}76)^2 = (12 \\sqrt{2})^2 + (12 \\sqrt{5})^2 - 2(12 \\sqrt{2})(12 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0679",
+      "K\\hat{A}C = 86{,}11^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1599b069fb2fecc8",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 113^\\circ$ and $B\\hat{K}C = 45{,}9^\\circ$. The area of $ABCD$ is $288\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 12\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 144;\\quad AB = 12\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 12 \\sqrt{5} = 26{,}83\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{24 \\sin 113^\\circ}{\\sin 45{,}9^\\circ} = 30{,}76\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 86{,}11^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "12",
+   "answer_ac": "12*sqrt(5)",
+   "answer_ak": "12*sqrt(2)",
+   "answer_kac": "8611/100",
+   "answer_kc": "769/25",
+   "area": 288,
+   "bc": "24",
+   "beta": 113,
+   "kappa": "459/10",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "21*sqrt(10)",
+   "7821/100",
+   "21*sqrt(2)",
+   "10207/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6401fd1d3cb3769f",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 130^\\circ$ and $B\\hat{K}C = 38{,}1^\\circ$. The area of $ABCD$ is $1323\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 21\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 1323 = 3AB^2",
+      "AB^2 = 441;\\quad AB = 21\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 21^2 + 63^2 = 4410",
+      "AC = 21 \\sqrt{10} = 66{,}41\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 130^\\circ} = \\frac{63}{\\sin 38{,}1^\\circ}",
+      "KC = \\frac{63 \\sin 130^\\circ}{\\sin 38{,}1^\\circ} = 78{,}21\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 21^2 + 21^2;\\quad AK = 21 \\sqrt{2} = 29{,}70\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(78{,}21)^2 = (21 \\sqrt{2})^2 + (21 \\sqrt{10})^2 - 2(21 \\sqrt{2})(21 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = -0{,}2091",
+      "K\\hat{A}C = 102{,}07^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6401fd1d3cb3769f",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 130^\\circ$ and $B\\hat{K}C = 38{,}1^\\circ$. The area of $ABCD$ is $1323\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 21\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 441;\\quad AB = 21\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 21 \\sqrt{10} = 66{,}41\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{63 \\sin 130^\\circ}{\\sin 38{,}1^\\circ} = 78{,}21\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 102{,}07^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "21",
+   "answer_ac": "21*sqrt(10)",
+   "answer_ak": "21*sqrt(2)",
+   "answer_kac": "10207/100",
+   "answer_kc": "7821/100",
+   "area": 1323,
+   "bc": "63",
+   "beta": 130,
+   "kappa": "381/10",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "9*sqrt(5)",
+   "588/25",
+   "9*sqrt(2)",
+   "4423/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4c3b6bcceaec26bd",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 117^\\circ$ and $B\\hat{K}C = 43{,}0^\\circ$. The area of $ABCD$ is $162\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 9\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 162 = 2AB^2",
+      "AB^2 = 81;\\quad AB = 9\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 9^2 + 18^2 = 405",
+      "AC = 9 \\sqrt{5} = 20{,}12\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 117^\\circ} = \\frac{18}{\\sin 43{,}0^\\circ}",
+      "KC = \\frac{18 \\sin 117^\\circ}{\\sin 43{,}0^\\circ} = 23{,}52\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 9^2 + 9^2;\\quad AK = 9 \\sqrt{2} = 12{,}73\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(23{,}52)^2 = (9 \\sqrt{2})^2 + (9 \\sqrt{5})^2 - 2(9 \\sqrt{2})(9 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0270",
+      "K\\hat{A}C = 88{,}46^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4c3b6bcceaec26bd",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 117^\\circ$ and $B\\hat{K}C = 43{,}0^\\circ$. The area of $ABCD$ is $162\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 9\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 81;\\quad AB = 9\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 9 \\sqrt{5} = 20{,}12\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{18 \\sin 117^\\circ}{\\sin 43{,}0^\\circ} = 23{,}52\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 88{,}46^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "9",
+   "answer_ac": "9*sqrt(5)",
+   "answer_ak": "9*sqrt(2)",
+   "answer_kac": "4423/50",
+   "answer_kc": "588/25",
+   "area": 162,
+   "bc": "18",
+   "beta": 117,
+   "kappa": "43",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "23*sqrt(5)",
+   "2917/50",
+   "23*sqrt(2)",
+   "8487/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9ebc6e4aadee59ff",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 111^\\circ$ and $B\\hat{K}C = 47{,}4^\\circ$. The area of $ABCD$ is $1058\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 23\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 1058 = 2AB^2",
+      "AB^2 = 529;\\quad AB = 23\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 23^2 + 46^2 = 2645",
+      "AC = 23 \\sqrt{5} = 51{,}43\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 111^\\circ} = \\frac{46}{\\sin 47{,}4^\\circ}",
+      "KC = \\frac{46 \\sin 111^\\circ}{\\sin 47{,}4^\\circ} = 58{,}34\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 23^2 + 23^2;\\quad AK = 23 \\sqrt{2} = 32{,}53\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(58{,}34)^2 = (23 \\sqrt{2})^2 + (23 \\sqrt{5})^2 - 2(23 \\sqrt{2})(23 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0895",
+      "K\\hat{A}C = 84{,}87^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9ebc6e4aadee59ff",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 111^\\circ$ and $B\\hat{K}C = 47{,}4^\\circ$. The area of $ABCD$ is $1058\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 23\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 529;\\quad AB = 23\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 23 \\sqrt{5} = 51{,}43\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{46 \\sin 111^\\circ}{\\sin 47{,}4^\\circ} = 58{,}34\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 84{,}87^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "23",
+   "answer_ac": "23*sqrt(5)",
+   "answer_ak": "23*sqrt(2)",
+   "answer_kac": "8487/100",
+   "answer_kc": "2917/50",
+   "area": 1058,
+   "bc": "46",
+   "beta": 111,
+   "kappa": "237/5",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "13*sqrt(5)",
+   "1649/50",
+   "13*sqrt(2)",
+   "2122/25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "34b552b4459b5362",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 111^\\circ$ and $B\\hat{K}C = 47{,}4^\\circ$. The area of $ABCD$ is $338\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 13\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 338 = 2AB^2",
+      "AB^2 = 169;\\quad AB = 13\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 13^2 + 26^2 = 845",
+      "AC = 13 \\sqrt{5} = 29{,}07\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 111^\\circ} = \\frac{26}{\\sin 47{,}4^\\circ}",
+      "KC = \\frac{26 \\sin 111^\\circ}{\\sin 47{,}4^\\circ} = 32{,}98\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 13^2 + 13^2;\\quad AK = 13 \\sqrt{2} = 18{,}38\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(32{,}98)^2 = (13 \\sqrt{2})^2 + (13 \\sqrt{5})^2 - 2(13 \\sqrt{2})(13 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0892",
+      "K\\hat{A}C = 84{,}88^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "34b552b4459b5362",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 111^\\circ$ and $B\\hat{K}C = 47{,}4^\\circ$. The area of $ABCD$ is $338\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 13\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 169;\\quad AB = 13\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 13 \\sqrt{5} = 29{,}07\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{26 \\sin 111^\\circ}{\\sin 47{,}4^\\circ} = 32{,}98\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 84{,}88^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "13",
+   "answer_ac": "13*sqrt(5)",
+   "answer_ak": "13*sqrt(2)",
+   "answer_kac": "2122/25",
+   "answer_kc": "1649/50",
+   "area": 338,
+   "bc": "26",
+   "beta": 111,
+   "kappa": "237/5",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "13*sqrt(10)",
+   "4379/100",
+   "13*sqrt(2)",
+   "8581/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8af5d7e005171946",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 103^\\circ$ and $B\\hat{K}C = 60{,}2^\\circ$. The area of $ABCD$ is $507\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 13\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 507 = 3AB^2",
+      "AB^2 = 169;\\quad AB = 13\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 13^2 + 39^2 = 1690",
+      "AC = 13 \\sqrt{10} = 41{,}11\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 103^\\circ} = \\frac{39}{\\sin 60{,}2^\\circ}",
+      "KC = \\frac{39 \\sin 103^\\circ}{\\sin 60{,}2^\\circ} = 43{,}79\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 13^2 + 13^2;\\quad AK = 13 \\sqrt{2} = 18{,}38\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(43{,}79)^2 = (13 \\sqrt{2})^2 + (13 \\sqrt{10})^2 - 2(13 \\sqrt{2})(13 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0731",
+      "K\\hat{A}C = 85{,}81^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8af5d7e005171946",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 103^\\circ$ and $B\\hat{K}C = 60{,}2^\\circ$. The area of $ABCD$ is $507\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 13\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 169;\\quad AB = 13\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 13 \\sqrt{10} = 41{,}11\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{39 \\sin 103^\\circ}{\\sin 60{,}2^\\circ} = 43{,}79\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 85{,}81^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "13",
+   "answer_ac": "13*sqrt(10)",
+   "answer_ak": "13*sqrt(2)",
+   "answer_kac": "8581/100",
+   "answer_kc": "4379/100",
+   "area": 507,
+   "bc": "39",
+   "beta": 103,
+   "kappa": "301/5",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "14*sqrt(10)",
+   "1283/25",
+   "14*sqrt(2)",
+   "397/4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4e4dcd1032897c3d",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 125^\\circ$ and $B\\hat{K}C = 42{,}1^\\circ$. The area of $ABCD$ is $588\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 14\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 588 = 3AB^2",
+      "AB^2 = 196;\\quad AB = 14\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 14^2 + 42^2 = 1960",
+      "AC = 14 \\sqrt{10} = 44{,}27\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 125^\\circ} = \\frac{42}{\\sin 42{,}1^\\circ}",
+      "KC = \\frac{42 \\sin 125^\\circ}{\\sin 42{,}1^\\circ} = 51{,}32\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 14^2 + 14^2;\\quad AK = 14 \\sqrt{2} = 19{,}80\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(51{,}32)^2 = (14 \\sqrt{2})^2 + (14 \\sqrt{10})^2 - 2(14 \\sqrt{2})(14 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = -0{,}1607",
+      "K\\hat{A}C = 99{,}25^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4e4dcd1032897c3d",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 125^\\circ$ and $B\\hat{K}C = 42{,}1^\\circ$. The area of $ABCD$ is $588\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 14\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 196;\\quad AB = 14\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 14 \\sqrt{10} = 44{,}27\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{42 \\sin 125^\\circ}{\\sin 42{,}1^\\circ} = 51{,}32\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 99{,}25^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "14",
+   "answer_ac": "14*sqrt(10)",
+   "answer_ak": "14*sqrt(2)",
+   "answer_kac": "397/4",
+   "answer_kc": "1283/25",
+   "area": 588,
+   "bc": "42",
+   "beta": 125,
+   "kappa": "421/10",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "24*sqrt(5)",
+   "6207/100",
+   "24*sqrt(2)",
+   "4359/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6279125db7b11bcf",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 115^\\circ$ and $B\\hat{K}C = 44{,}5^\\circ$. The area of $ABCD$ is $1152\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 24\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 1152 = 2AB^2",
+      "AB^2 = 576;\\quad AB = 24\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 24^2 + 48^2 = 2880",
+      "AC = 24 \\sqrt{5} = 53{,}67\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 115^\\circ} = \\frac{48}{\\sin 44{,}5^\\circ}",
+      "KC = \\frac{48 \\sin 115^\\circ}{\\sin 44{,}5^\\circ} = 62{,}07\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 24^2 + 24^2;\\quad AK = 24 \\sqrt{2} = 33{,}94\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(62{,}07)^2 = (24 \\sqrt{2})^2 + (24 \\sqrt{5})^2 - 2(24 \\sqrt{2})(24 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0492",
+      "K\\hat{A}C = 87{,}18^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6279125db7b11bcf",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 115^\\circ$ and $B\\hat{K}C = 44{,}5^\\circ$. The area of $ABCD$ is $1152\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 24\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 576;\\quad AB = 24\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 24 \\sqrt{5} = 53{,}67\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{48 \\sin 115^\\circ}{\\sin 44{,}5^\\circ} = 62{,}07\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 87{,}18^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "24",
+   "answer_ac": "24*sqrt(5)",
+   "answer_ak": "24*sqrt(2)",
+   "answer_kac": "4359/50",
+   "answer_kc": "6207/100",
+   "area": 1152,
+   "bc": "48",
+   "beta": 115,
+   "kappa": "89/2",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "16*sqrt(5)",
+   "4077/100",
+   "16*sqrt(2)",
+   "427/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "bb5938e05becbf13",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 112^\\circ$ and $B\\hat{K}C = 46{,}7^\\circ$. The area of $ABCD$ is $512\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 16\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 2AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 512 = 2AB^2",
+      "AB^2 = 256;\\quad AB = 16\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 16^2 + 32^2 = 1280",
+      "AC = 16 \\sqrt{5} = 35{,}78\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 112^\\circ} = \\frac{32}{\\sin 46{,}7^\\circ}",
+      "KC = \\frac{32 \\sin 112^\\circ}{\\sin 46{,}7^\\circ} = 40{,}77\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 16^2 + 16^2;\\quad AK = 16 \\sqrt{2} = 22{,}63\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(40{,}77)^2 = (16 \\sqrt{2})^2 + (16 \\sqrt{5})^2 - 2(16 \\sqrt{2})(16 \\sqrt{5})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0802",
+      "K\\hat{A}C = 85{,}40^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "bb5938e05becbf13",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 112^\\circ$ and $B\\hat{K}C = 46{,}7^\\circ$. The area of $ABCD$ is $512\\ \\text{cm}^2$ and $AB : BC = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 16\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 256;\\quad AB = 16\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 16 \\sqrt{5} = 35{,}78\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{32 \\sin 112^\\circ}{\\sin 46{,}7^\\circ} = 40{,}77\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 85{,}40^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "16",
+   "answer_ac": "16*sqrt(5)",
+   "answer_ak": "16*sqrt(2)",
+   "answer_kac": "427/5",
+   "answer_kc": "4077/100",
+   "area": 512,
+   "bc": "32",
+   "beta": 112,
+   "kappa": "467/10",
+   "r": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "13*sqrt(10)",
+   "2421/50",
+   "13*sqrt(2)",
+   "10209/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "24b2044ba2810f10",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 130^\\circ$ and $B\\hat{K}C = 38{,}1^\\circ$. The area of $ABCD$ is $507\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 13\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 507 = 3AB^2",
+      "AB^2 = 169;\\quad AB = 13\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 13^2 + 39^2 = 1690",
+      "AC = 13 \\sqrt{10} = 41{,}11\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 130^\\circ} = \\frac{39}{\\sin 38{,}1^\\circ}",
+      "KC = \\frac{39 \\sin 130^\\circ}{\\sin 38{,}1^\\circ} = 48{,}42\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 13^2 + 13^2;\\quad AK = 13 \\sqrt{2} = 18{,}38\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(48{,}42)^2 = (13 \\sqrt{2})^2 + (13 \\sqrt{10})^2 - 2(13 \\sqrt{2})(13 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = -0{,}2094",
+      "K\\hat{A}C = 102{,}09^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "24b2044ba2810f10",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 130^\\circ$ and $B\\hat{K}C = 38{,}1^\\circ$. The area of $ABCD$ is $507\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 13\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 169;\\quad AB = 13\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 13 \\sqrt{10} = 41{,}11\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{39 \\sin 130^\\circ}{\\sin 38{,}1^\\circ} = 48{,}42\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 102{,}09^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "13",
+   "answer_ac": "13*sqrt(10)",
+   "answer_ak": "13*sqrt(2)",
+   "answer_kac": "10209/100",
+   "answer_kc": "2421/50",
+   "area": 507,
+   "bc": "39",
+   "beta": 130,
+   "kappa": "381/10",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "20*sqrt(10)",
+   "6883/100",
+   "20*sqrt(2)",
+   "89"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "02420dd3809582b6",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 108^\\circ$ and $B\\hat{K}C = 56{,}0^\\circ$. The area of $ABCD$ is $1200\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 20\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "BC = 3AB",
+      "\\text{Area} = AB \\cdot BC:\\quad 1200 = 3AB^2",
+      "AB^2 = 400;\\quad AB = 20\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC^2 = AB^2 + BC^2 = 20^2 + 60^2 = 4000",
+      "AC = 20 \\sqrt{10} = 63{,}25\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{KC}{\\sin K\\hat{B}C} = \\frac{BC}{\\sin B\\hat{K}C}:\\quad \\frac{KC}{\\sin 108^\\circ} = \\frac{60}{\\sin 56{,}0^\\circ}",
+      "KC = \\frac{60 \\sin 108^\\circ}{\\sin 56{,}0^\\circ} = 68{,}83\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "AK^2 = AB^2 + BK^2 = 20^2 + 20^2;\\quad AK = 20 \\sqrt{2} = 28{,}28\\ \\text{cm}",
+      "KC^2 = AK^2 + AC^2 - 2 \\cdot AK \\cdot AC \\cos K\\hat{A}C",
+      "(68{,}83)^2 = (20 \\sqrt{2})^2 + (20 \\sqrt{10})^2 - 2(20 \\sqrt{2})(20 \\sqrt{10})\\cos K\\hat{A}C",
+      "\\cos K\\hat{A}C = 0{,}0175",
+      "K\\hat{A}C = 89{,}00^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "02420dd3809582b6",
+   "instruction": "A stand is a vertical rectangle $ABCD$ on the edge $BC$ of a horizontal base $BKLC$, closed at the sides by the triangles $ABK$ and $DCL$. In the base, $K\\hat{B}C = 108^\\circ$ and $B\\hat{K}C = 56{,}0^\\circ$. The area of $ABCD$ is $1200\\ \\text{cm}^2$ and $AB : BC = 1 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $AB = 20\\ \\text{cm}$.",
+     "marks": 2,
+     "memo_steps": [
+      "AB^2 = 400;\\quad AB = 20\\ \\text{cm}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AC$.",
+     "marks": 2,
+     "memo_steps": [
+      "AC = 20 \\sqrt{10} = 63{,}25\\ \\text{cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $KC$.",
+     "marks": 2,
+     "memo_steps": [
+      "KC = \\frac{60 \\sin 108^\\circ}{\\sin 56{,}0^\\circ} = 68{,}83\\ \\text{cm}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $AB = BK$, calculate the size of $K\\hat{A}C$.",
+     "marks": 4,
+     "memo_steps": [
+      "K\\hat{A}C = 89{,}00^\\circ"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ab": "20",
+   "answer_ac": "20*sqrt(10)",
+   "answer_ak": "20*sqrt(2)",
+   "answer_kac": "89",
+   "answer_kc": "6883/100",
+   "area": 1200,
+   "bc": "60",
+   "beta": 108,
+   "kappa": "56",
+   "r": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ac"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kc",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_ak"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "answer_kac",
+    "tolerance": 0.05
+   }
+  ]
+ }
+}

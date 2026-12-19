@@ -1,0 +1,4442 @@
+{
+ "0": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e489359be7603a70",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{G}_2 = D\\hat{E}F\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{F}_3 = D\\hat{E}F\\quad(\\angle\\text{s opp equal sides; }DE = DF)",
+      "\\therefore \\hat{G}_2 = \\hat{F}_3",
+      "\\hat{G}_3 = \\hat{F}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{F}_1 + \\hat{F}_2 = D\\hat{E}F\\quad(\\text{tan-chord theorem})",
+      "\\hat{G}_3 = D\\hat{E}F\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{G}_3 = \\hat{F}_1 + \\hat{F}_2",
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{G}_2 = \\hat{F}_2 + \\hat{D}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGF)",
+      "\\hat{G}_3 = \\hat{D}_1 + \\hat{P}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGP)",
+      "\\hat{G}_2 = \\hat{G}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{F}_2 + \\hat{D}_2 = \\hat{D}_1 + \\hat{P}_1",
+      "\\hat{D}_1 = \\hat{F}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_2 = \\hat{P}_1",
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e489359be7603a70",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "M": "S",
+    "P": "D",
+    "Q": "E",
+    "R": "F",
+    "S": "G"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 272.9,
+    "scale": 0.913
+   },
+   "pts": {
+    "A": [
+     -2.1942997311650374,
+     -1.0
+    ],
+    "B": [
+     -1.0971498655825191,
+     -1.0
+    ],
+    "C": [
+     -1.34140231274709,
+     -0.01885375525163413
+    ],
+    "M": [
+     -0.44713410424902983,
+     -0.01885375525163402
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.7547095802227721,
+     0.6560590289905072
+    ],
+    "R": [
+     -0.7547095802227721,
+     0.6560590289905072
+    ],
+    "S": [
+     -0.9530108424832548,
+     -0.302936188180543
+    ]
+   },
+   "t": 131,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "1": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6aabea89eda47007",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{Z}_2 = W\\hat{X}Y\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{Y}_3 = W\\hat{X}Y\\quad(\\angle\\text{s opp equal sides; }WX = WY)",
+      "\\therefore \\hat{Z}_2 = \\hat{Y}_3",
+      "\\hat{Z}_3 = \\hat{Y}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Y}_1 + \\hat{Y}_2 = W\\hat{X}Y\\quad(\\text{tan-chord theorem})",
+      "\\hat{Z}_3 = W\\hat{X}Y\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Z}_3 = \\hat{Y}_1 + \\hat{Y}_2",
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{Z}_2 = \\hat{Y}_2 + \\hat{W}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZY)",
+      "\\hat{Z}_3 = \\hat{W}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZT)",
+      "\\hat{Z}_2 = \\hat{Z}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Y}_2 + \\hat{W}_2 = \\hat{W}_1 + \\hat{T}_1",
+      "\\hat{W}_1 = \\hat{Y}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_2 = \\hat{T}_1",
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6aabea89eda47007",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "K",
+    "P": "W",
+    "Q": "X",
+    "R": "Y",
+    "S": "Z"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 305.1,
+    "scale": 0.965
+   },
+   "pts": {
+    "A": [
+     -1.3763819204711734,
+     -1.0
+    ],
+    "B": [
+     -0.6881909602355869,
+     -1.0
+    ],
+    "C": [
+     -1.1978212684017515,
+     -0.4504468207386605
+    ],
+    "M": [
+     -0.39927375613391697,
+     -0.4504468207386604
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.9510565162951536,
+     0.30901699437494734
+    ],
+    "R": [
+     -0.9510565162951536,
+     0.30901699437494734
+    ],
+    "S": [
+     -0.7580289792242925,
+     -0.652220872600822
+    ]
+   },
+   "t": 108,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "10": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a31f6f6400e13717",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{S}_2 = P\\hat{Q}R\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{R}_3 = P\\hat{Q}R\\quad(\\angle\\text{s opp equal sides; }PQ = PR)",
+      "\\therefore \\hat{S}_2 = \\hat{R}_3",
+      "\\hat{S}_3 = \\hat{R}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{R}_1 + \\hat{R}_2 = P\\hat{Q}R\\quad(\\text{tan-chord theorem})",
+      "\\hat{S}_3 = P\\hat{Q}R\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{S}_3 = \\hat{R}_1 + \\hat{R}_2",
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{S}_2 = \\hat{R}_2 + \\hat{P}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSR)",
+      "\\hat{S}_3 = \\hat{P}_1 + \\hat{A}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSA)",
+      "\\hat{S}_2 = \\hat{S}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{R}_2 + \\hat{P}_2 = \\hat{P}_1 + \\hat{A}_1",
+      "\\hat{P}_1 = \\hat{R}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_2 = \\hat{A}_1",
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a31f6f6400e13717",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "M": "M",
+    "P": "P",
+    "Q": "Q",
+    "R": "R",
+    "S": "S"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 154.4,
+    "scale": 0.937
+   },
+   "pts": {
+    "A": [
+     -1.8040477552714236,
+     -1.0
+    ],
+    "B": [
+     -0.9020238776357119,
+     -0.9999999999999999
+    ],
+    "C": [
+     -1.3113054381284424,
+     -0.21144745595639103
+    ],
+    "M": [
+     -0.43710181270948073,
+     -0.21144745595639114
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.8480480961564261,
+     0.5299192642332048
+    ],
+    "R": [
+     -0.8480480961564261,
+     0.5299192642332048
+    ],
+    "S": [
+     -0.8832843881596435,
+     -0.4688375940914341
+    ]
+   },
+   "t": 122,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "11": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ad535b523045f729",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{Z}_2 = W\\hat{X}Y\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{Y}_3 = W\\hat{X}Y\\quad(\\angle\\text{s opp equal sides; }WX = WY)",
+      "\\therefore \\hat{Z}_2 = \\hat{Y}_3",
+      "\\hat{Z}_3 = \\hat{Y}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Y}_1 + \\hat{Y}_2 = W\\hat{X}Y\\quad(\\text{tan-chord theorem})",
+      "\\hat{Z}_3 = W\\hat{X}Y\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Z}_3 = \\hat{Y}_1 + \\hat{Y}_2",
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{Z}_2 = \\hat{Y}_2 + \\hat{W}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZY)",
+      "\\hat{Z}_3 = \\hat{W}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZT)",
+      "\\hat{Z}_2 = \\hat{Z}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Y}_2 + \\hat{W}_2 = \\hat{W}_1 + \\hat{T}_1",
+      "\\hat{W}_1 = \\hat{Y}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_2 = \\hat{T}_1",
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ad535b523045f729",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "K",
+    "P": "W",
+    "Q": "X",
+    "R": "Y",
+    "S": "Z"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 308.5,
+    "scale": 0.967
+   },
+   "pts": {
+    "A": [
+     -1.6642794823505183,
+     -1.0
+    ],
+    "B": [
+     -0.8321397411752591,
+     -0.9999999999999998
+    ],
+    "C": [
+     -1.2851866493551405,
+     -0.28703007616247667
+    ],
+    "M": [
+     -0.42839554978504685,
+     -0.28703007616247656
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.8829475928589269,
+     0.4694715627858909
+    ],
+    "R": [
+     -0.8829475928589269,
+     0.4694715627858909
+    ],
+    "S": [
+     -0.8484132839641078,
+     -0.5293343929816372
+    ]
+   },
+   "t": 118,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "12": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f06589e9d035498d",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{N}_2 = K\\hat{L}M\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{M}_3 = K\\hat{L}M\\quad(\\angle\\text{s opp equal sides; }KL = KM)",
+      "\\therefore \\hat{N}_2 = \\hat{M}_3",
+      "\\hat{N}_3 = \\hat{M}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{M}_1 + \\hat{M}_2 = K\\hat{L}M\\quad(\\text{tan-chord theorem})",
+      "\\hat{N}_3 = K\\hat{L}M\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{N}_3 = \\hat{M}_1 + \\hat{M}_2",
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{N}_2 = \\hat{M}_2 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNM)",
+      "\\hat{N}_3 = \\hat{K}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNT)",
+      "\\hat{N}_2 = \\hat{N}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{M}_2 + \\hat{K}_2 = \\hat{K}_1 + \\hat{T}_1",
+      "\\hat{K}_1 = \\hat{M}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{K}_2 = \\hat{T}_1",
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f06589e9d035498d",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "W",
+    "P": "K",
+    "Q": "L",
+    "R": "M",
+    "S": "N"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 236.7,
+    "scale": 0.95
+   },
+   "pts": {
+    "A": [
+     -1.697663119326089,
+     -1.0
+    ],
+    "B": [
+     -0.8488315596630447,
+     -1.0
+    ],
+    "C": [
+     -1.2922990474234346,
+     -0.26870385601633295
+    ],
+    "M": [
+     -0.43076634914114503,
+     -0.26870385601633273
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.8746197071393959,
+     0.484809620246337
+    ],
+    "R": [
+     -0.8746197071393959,
+     0.484809620246337
+    ],
+    "S": [
+     -0.8572569620722638,
+     -0.5148888239014647
+    ]
+   },
+   "t": 119,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "13": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "908277dadfbbe31a",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{N}_2 = K\\hat{L}M\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{M}_3 = K\\hat{L}M\\quad(\\angle\\text{s opp equal sides; }KL = KM)",
+      "\\therefore \\hat{N}_2 = \\hat{M}_3",
+      "\\hat{N}_3 = \\hat{M}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{M}_1 + \\hat{M}_2 = K\\hat{L}M\\quad(\\text{tan-chord theorem})",
+      "\\hat{N}_3 = K\\hat{L}M\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{N}_3 = \\hat{M}_1 + \\hat{M}_2",
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{N}_2 = \\hat{M}_2 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNM)",
+      "\\hat{N}_3 = \\hat{K}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNT)",
+      "\\hat{N}_2 = \\hat{N}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{M}_2 + \\hat{K}_2 = \\hat{K}_1 + \\hat{T}_1",
+      "\\hat{K}_1 = \\hat{M}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{K}_2 = \\hat{T}_1",
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "908277dadfbbe31a",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "W",
+    "P": "K",
+    "Q": "L",
+    "R": "M",
+    "S": "N"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 246.7,
+    "scale": 0.953
+   },
+   "pts": {
+    "A": [
+     -1.4825609685127403,
+     -1.0
+    ],
+    "B": [
+     -0.74128048425637,
+     -1.0
+    ],
+    "C": [
+     -1.2358129821211672,
+     -0.3892773027752745
+    ],
+    "M": [
+     -0.41193766070705584,
+     -0.38927730277527484
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.9271838545667874,
+     0.37460659341591207
+    ],
+    "R": [
+     -0.9271838545667874,
+     0.37460659341591207
+    ],
+    "S": [
+     -0.7943718626332759,
+     -0.6074317606583801
+    ]
+   },
+   "t": 112,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "14": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "74da30e28697dc1e",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{Z}_2 = W\\hat{X}Y\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{Y}_3 = W\\hat{X}Y\\quad(\\angle\\text{s opp equal sides; }WX = WY)",
+      "\\therefore \\hat{Z}_2 = \\hat{Y}_3",
+      "\\hat{Z}_3 = \\hat{Y}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Y}_1 + \\hat{Y}_2 = W\\hat{X}Y\\quad(\\text{tan-chord theorem})",
+      "\\hat{Z}_3 = W\\hat{X}Y\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Z}_3 = \\hat{Y}_1 + \\hat{Y}_2",
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{Z}_2 = \\hat{Y}_2 + \\hat{W}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZY)",
+      "\\hat{Z}_3 = \\hat{W}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZT)",
+      "\\hat{Z}_2 = \\hat{Z}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Y}_2 + \\hat{W}_2 = \\hat{W}_1 + \\hat{T}_1",
+      "\\hat{W}_1 = \\hat{Y}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_2 = \\hat{T}_1",
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "74da30e28697dc1e",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "K",
+    "P": "W",
+    "Q": "X",
+    "R": "Y",
+    "S": "Z"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 252.9,
+    "scale": 0.948
+   },
+   "pts": {
+    "A": [
+     -1.3514224379458082,
+     -1.0
+    ],
+    "B": [
+     -0.6757112189729038,
+     -1.0
+    ],
+    "C": [
+     -1.1878300132204271,
+     -0.4649132892228163
+    ],
+    "M": [
+     -0.3959433377401422,
+     -0.4649132892228165
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.9563047559630355,
+     0.29237170472273666
+    ],
+    "R": [
+     -0.9563047559630355,
+     0.29237170472273666
+    ],
+    "S": [
+     -0.7489634240231136,
+     -0.6626113411914812
+    ]
+   },
+   "t": 107,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "15": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "370dbf78f79a5c64",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{D}_2 = A\\hat{B}C\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{C}_3 = A\\hat{B}C\\quad(\\angle\\text{s opp equal sides; }AB = AC)",
+      "\\therefore \\hat{D}_2 = \\hat{C}_3",
+      "\\hat{D}_3 = \\hat{C}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{C}_1 + \\hat{C}_2 = A\\hat{B}C\\quad(\\text{tan-chord theorem})",
+      "\\hat{D}_3 = A\\hat{B}C\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{D}_3 = \\hat{C}_1 + \\hat{C}_2",
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{D}_2 = \\hat{C}_2 + \\hat{A}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADC)",
+      "\\hat{D}_3 = \\hat{A}_1 + \\hat{E}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADE)",
+      "\\hat{D}_2 = \\hat{D}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{C}_2 + \\hat{A}_2 = \\hat{A}_1 + \\hat{E}_1",
+      "\\hat{A}_1 = \\hat{C}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{A}_2 = \\hat{E}_1",
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "370dbf78f79a5c64",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "E",
+    "B": "F",
+    "C": "G",
+    "M": "H",
+    "P": "A",
+    "Q": "B",
+    "R": "C",
+    "S": "D"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 4.2,
+    "scale": 0.96
+   },
+   "pts": {
+    "A": [
+     -2.355852365823753,
+     -1.0
+    ],
+    "B": [
+     -1.1779261829118766,
+     -0.9999999999999997
+    ],
+    "C": [
+     -1.3398161239012922,
+     0.05213632842055671
+    ],
+    "M": [
+     -0.4466053746337641,
+     0.05213632842055671
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.7193398003386511,
+     0.6946583704589974
+    ],
+    "R": [
+     -0.7193398003386511,
+     0.6946583704589974
+    ],
+    "S": [
+     -0.9714828162619402,
+     -0.2371099696507286
+    ]
+   },
+   "t": 134,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "16": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "06f0d2b615f14565",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{G}_2 = D\\hat{E}F\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{F}_3 = D\\hat{E}F\\quad(\\angle\\text{s opp equal sides; }DE = DF)",
+      "\\therefore \\hat{G}_2 = \\hat{F}_3",
+      "\\hat{G}_3 = \\hat{F}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{F}_1 + \\hat{F}_2 = D\\hat{E}F\\quad(\\text{tan-chord theorem})",
+      "\\hat{G}_3 = D\\hat{E}F\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{G}_3 = \\hat{F}_1 + \\hat{F}_2",
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{G}_2 = \\hat{F}_2 + \\hat{D}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGF)",
+      "\\hat{G}_3 = \\hat{D}_1 + \\hat{P}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGP)",
+      "\\hat{G}_2 = \\hat{G}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{F}_2 + \\hat{D}_2 = \\hat{D}_1 + \\hat{P}_1",
+      "\\hat{D}_1 = \\hat{F}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_2 = \\hat{P}_1",
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "06f0d2b615f14565",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "M": "S",
+    "P": "D",
+    "Q": "E",
+    "R": "F",
+    "S": "G"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 173.0,
+    "scale": 0.913
+   },
+   "pts": {
+    "A": [
+     -1.5696855771174902,
+     -1.0
+    ],
+    "B": [
+     -0.7848427885587453,
+     -1.0000000000000002
+    ],
+    "C": [
+     -1.2618198659570972,
+     -0.3397798518289401
+    ],
+    "M": [
+     -0.42060662198569904,
+     -0.33977985182894
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.90630778703665,
+     0.42261826174069933
+    ],
+    "R": [
+     -0.90630778703665,
+     0.42261826174069933
+    ],
+    "S": [
+     -0.8215444079144767,
+     -0.5701445306450394
+    ]
+   },
+   "t": 115,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "17": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a37dba5b3770f33f",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{G}_2 = D\\hat{E}F\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{F}_3 = D\\hat{E}F\\quad(\\angle\\text{s opp equal sides; }DE = DF)",
+      "\\therefore \\hat{G}_2 = \\hat{F}_3",
+      "\\hat{G}_3 = \\hat{F}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{F}_1 + \\hat{F}_2 = D\\hat{E}F\\quad(\\text{tan-chord theorem})",
+      "\\hat{G}_3 = D\\hat{E}F\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{G}_3 = \\hat{F}_1 + \\hat{F}_2",
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{G}_2 = \\hat{F}_2 + \\hat{D}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGF)",
+      "\\hat{G}_3 = \\hat{D}_1 + \\hat{P}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGP)",
+      "\\hat{G}_2 = \\hat{G}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{F}_2 + \\hat{D}_2 = \\hat{D}_1 + \\hat{P}_1",
+      "\\hat{D}_1 = \\hat{F}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_2 = \\hat{P}_1",
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a37dba5b3770f33f",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "M": "S",
+    "P": "D",
+    "Q": "E",
+    "R": "F",
+    "S": "G"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 290.4,
+    "scale": 0.994
+   },
+   "pts": {
+    "A": [
+     -1.7320508075688767,
+     -1.0
+    ],
+    "B": [
+     -0.8660254037844384,
+     -1.0
+    ],
+    "C": [
+     -1.299038105676658,
+     -0.2500000000000002
+    ],
+    "M": [
+     -0.43301270189221924,
+     -0.2500000000000002
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.8660254037844387,
+     0.4999999999999998
+    ],
+    "R": [
+     -0.8660254037844387,
+     0.4999999999999998
+    ],
+    "S": [
+     -0.8660254037844385,
+     -0.5000000000000002
+    ]
+   },
+   "t": 120,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "18": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3a81c50b9c207747",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{S}_2 = P\\hat{Q}R\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{R}_3 = P\\hat{Q}R\\quad(\\angle\\text{s opp equal sides; }PQ = PR)",
+      "\\therefore \\hat{S}_2 = \\hat{R}_3",
+      "\\hat{S}_3 = \\hat{R}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{R}_1 + \\hat{R}_2 = P\\hat{Q}R\\quad(\\text{tan-chord theorem})",
+      "\\hat{S}_3 = P\\hat{Q}R\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{S}_3 = \\hat{R}_1 + \\hat{R}_2",
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{S}_2 = \\hat{R}_2 + \\hat{P}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSR)",
+      "\\hat{S}_3 = \\hat{P}_1 + \\hat{A}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSA)",
+      "\\hat{S}_2 = \\hat{S}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{R}_2 + \\hat{P}_2 = \\hat{P}_1 + \\hat{A}_1",
+      "\\hat{P}_1 = \\hat{R}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_2 = \\hat{A}_1",
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3a81c50b9c207747",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "M": "M",
+    "P": "P",
+    "Q": "Q",
+    "R": "R",
+    "S": "S"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 238.1,
+    "scale": 0.9
+   },
+   "pts": {
+    "A": [
+     -1.4019482944763357,
+     -1.0
+    ],
+    "B": [
+     -0.7009741472381679,
+     -1.0
+    ],
+    "C": [
+     -1.207628921832771,
+     -0.4356555642254166
+    ],
+    "M": [
+     -0.402542973944257,
+     -0.43565556422541685
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.9455185755993168,
+     0.32556815445715664
+    ],
+    "R": [
+     -0.9455185755993168,
+     0.32556815445715664
+    ],
+    "S": [
+     -0.7671078566998827,
+     -0.6415181495400673
+    ]
+   },
+   "t": 109,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "19": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b26dfe40546c1571",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{S}_2 = P\\hat{Q}R\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{R}_3 = P\\hat{Q}R\\quad(\\angle\\text{s opp equal sides; }PQ = PR)",
+      "\\therefore \\hat{S}_2 = \\hat{R}_3",
+      "\\hat{S}_3 = \\hat{R}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{R}_1 + \\hat{R}_2 = P\\hat{Q}R\\quad(\\text{tan-chord theorem})",
+      "\\hat{S}_3 = P\\hat{Q}R\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{S}_3 = \\hat{R}_1 + \\hat{R}_2",
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{S}_2 = \\hat{R}_2 + \\hat{P}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSR)",
+      "\\hat{S}_3 = \\hat{P}_1 + \\hat{A}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSA)",
+      "\\hat{S}_2 = \\hat{S}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{R}_2 + \\hat{P}_2 = \\hat{P}_1 + \\hat{A}_1",
+      "\\hat{P}_1 = \\hat{R}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_2 = \\hat{A}_1",
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b26dfe40546c1571",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "M": "M",
+    "P": "P",
+    "Q": "Q",
+    "R": "R",
+    "S": "S"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 282.6,
+    "scale": 0.928
+   },
+   "pts": {
+    "A": [
+     -1.9209821269711662,
+     -1.0
+    ],
+    "B": [
+     -0.960491063485583,
+     -1.0
+    ],
+    "C": [
+     -1.3263134862349901,
+     -0.1507251660605884
+    ],
+    "M": [
+     -0.4421044954116636,
+     -0.1507251660605884
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.8191520442889917,
+     0.5735764363510462
+    ],
+    "R": [
+     -0.8191520442889917,
+     0.5735764363510462
+    ],
+    "S": [
+     -0.9082534468529879,
+     -0.41842045394515126
+    ]
+   },
+   "t": 125,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "2": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e56da312b72751e7",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{S}_2 = P\\hat{Q}R\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{R}_3 = P\\hat{Q}R\\quad(\\angle\\text{s opp equal sides; }PQ = PR)",
+      "\\therefore \\hat{S}_2 = \\hat{R}_3",
+      "\\hat{S}_3 = \\hat{R}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{R}_1 + \\hat{R}_2 = P\\hat{Q}R\\quad(\\text{tan-chord theorem})",
+      "\\hat{S}_3 = P\\hat{Q}R\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{S}_3 = \\hat{R}_1 + \\hat{R}_2",
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{S}_2 = \\hat{R}_2 + \\hat{P}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSR)",
+      "\\hat{S}_3 = \\hat{P}_1 + \\hat{A}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSA)",
+      "\\hat{S}_2 = \\hat{S}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{R}_2 + \\hat{P}_2 = \\hat{P}_1 + \\hat{A}_1",
+      "\\hat{P}_1 = \\hat{R}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_2 = \\hat{A}_1",
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e56da312b72751e7",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "M": "M",
+    "P": "P",
+    "Q": "Q",
+    "R": "R",
+    "S": "S"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 33.0,
+    "scale": 0.904
+   },
+   "pts": {
+    "A": [
+     -2.355852365823753,
+     -1.0
+    ],
+    "B": [
+     -1.1779261829118766,
+     -0.9999999999999997
+    ],
+    "C": [
+     -1.3398161239012922,
+     0.05213632842055671
+    ],
+    "M": [
+     -0.4466053746337641,
+     0.05213632842055671
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.7193398003386511,
+     0.6946583704589974
+    ],
+    "R": [
+     -0.7193398003386511,
+     0.6946583704589974
+    ],
+    "S": [
+     -0.9714828162619402,
+     -0.2371099696507286
+    ]
+   },
+   "t": 134,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "20": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f6f521a450bbf071",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{D}_2 = A\\hat{B}C\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{C}_3 = A\\hat{B}C\\quad(\\angle\\text{s opp equal sides; }AB = AC)",
+      "\\therefore \\hat{D}_2 = \\hat{C}_3",
+      "\\hat{D}_3 = \\hat{C}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{C}_1 + \\hat{C}_2 = A\\hat{B}C\\quad(\\text{tan-chord theorem})",
+      "\\hat{D}_3 = A\\hat{B}C\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{D}_3 = \\hat{C}_1 + \\hat{C}_2",
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{D}_2 = \\hat{C}_2 + \\hat{A}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADC)",
+      "\\hat{D}_3 = \\hat{A}_1 + \\hat{E}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADE)",
+      "\\hat{D}_2 = \\hat{D}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{C}_2 + \\hat{A}_2 = \\hat{A}_1 + \\hat{E}_1",
+      "\\hat{A}_1 = \\hat{C}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{A}_2 = \\hat{E}_1",
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f6f521a450bbf071",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "E",
+    "B": "F",
+    "C": "G",
+    "M": "H",
+    "P": "A",
+    "Q": "B",
+    "R": "C",
+    "S": "D"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 93.5,
+    "scale": 0.945
+   },
+   "pts": {
+    "A": [
+     -2.2460367739042164,
+     -1.0
+    ],
+    "B": [
+     -1.1230183869521082,
+     -1.0
+    ],
+    "C": [
+     -1.3416275129970014,
+     0.004448243690973852
+    ],
+    "M": [
+     -0.4472091709990004,
+     0.004448243690973852
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.7431448254773942,
+     0.6691306063588582
+    ],
+    "R": [
+     -0.7431448254773942,
+     0.6691306063588582
+    ],
+    "S": [
+     -0.9595248522465261,
+     -0.2816239654597644
+    ]
+   },
+   "t": 132,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "21": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "de025c28bab62ac1",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{G}_2 = D\\hat{E}F\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{F}_3 = D\\hat{E}F\\quad(\\angle\\text{s opp equal sides; }DE = DF)",
+      "\\therefore \\hat{G}_2 = \\hat{F}_3",
+      "\\hat{G}_3 = \\hat{F}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{F}_1 + \\hat{F}_2 = D\\hat{E}F\\quad(\\text{tan-chord theorem})",
+      "\\hat{G}_3 = D\\hat{E}F\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{G}_3 = \\hat{F}_1 + \\hat{F}_2",
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{G}_2 = \\hat{F}_2 + \\hat{D}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGF)",
+      "\\hat{G}_3 = \\hat{D}_1 + \\hat{P}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGP)",
+      "\\hat{G}_2 = \\hat{G}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{F}_2 + \\hat{D}_2 = \\hat{D}_1 + \\hat{P}_1",
+      "\\hat{D}_1 = \\hat{F}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_2 = \\hat{P}_1",
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "de025c28bab62ac1",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "M": "S",
+    "P": "D",
+    "Q": "E",
+    "R": "F",
+    "S": "G"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 248.3,
+    "scale": 0.945
+   },
+   "pts": {
+    "A": [
+     -1.4019482944763357,
+     -1.0
+    ],
+    "B": [
+     -0.7009741472381679,
+     -1.0
+    ],
+    "C": [
+     -1.207628921832771,
+     -0.4356555642254166
+    ],
+    "M": [
+     -0.402542973944257,
+     -0.43565556422541685
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.9455185755993168,
+     0.32556815445715664
+    ],
+    "R": [
+     -0.9455185755993168,
+     0.32556815445715664
+    ],
+    "S": [
+     -0.7671078566998827,
+     -0.6415181495400673
+    ]
+   },
+   "t": 109,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "22": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "17488c27db724c20",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{D}_2 = A\\hat{B}C\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{C}_3 = A\\hat{B}C\\quad(\\angle\\text{s opp equal sides; }AB = AC)",
+      "\\therefore \\hat{D}_2 = \\hat{C}_3",
+      "\\hat{D}_3 = \\hat{C}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{C}_1 + \\hat{C}_2 = A\\hat{B}C\\quad(\\text{tan-chord theorem})",
+      "\\hat{D}_3 = A\\hat{B}C\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{D}_3 = \\hat{C}_1 + \\hat{C}_2",
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{D}_2 = \\hat{C}_2 + \\hat{A}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADC)",
+      "\\hat{D}_3 = \\hat{A}_1 + \\hat{E}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADE)",
+      "\\hat{D}_2 = \\hat{D}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{C}_2 + \\hat{A}_2 = \\hat{A}_1 + \\hat{E}_1",
+      "\\hat{A}_1 = \\hat{C}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{A}_2 = \\hat{E}_1",
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "17488c27db724c20",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "E",
+    "B": "F",
+    "C": "G",
+    "M": "H",
+    "P": "A",
+    "Q": "B",
+    "R": "C",
+    "S": "D"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 87.3,
+    "scale": 0.942
+   },
+   "pts": {
+    "A": [
+     -2.355852365823753,
+     -1.0
+    ],
+    "B": [
+     -1.1779261829118766,
+     -0.9999999999999997
+    ],
+    "C": [
+     -1.3398161239012922,
+     0.05213632842055671
+    ],
+    "M": [
+     -0.4466053746337641,
+     0.05213632842055671
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.7193398003386511,
+     0.6946583704589974
+    ],
+    "R": [
+     -0.7193398003386511,
+     0.6946583704589974
+    ],
+    "S": [
+     -0.9714828162619402,
+     -0.2371099696507286
+    ]
+   },
+   "t": 134,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "23": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0d3906d57f255894",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{N}_2 = K\\hat{L}M\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{M}_3 = K\\hat{L}M\\quad(\\angle\\text{s opp equal sides; }KL = KM)",
+      "\\therefore \\hat{N}_2 = \\hat{M}_3",
+      "\\hat{N}_3 = \\hat{M}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{M}_1 + \\hat{M}_2 = K\\hat{L}M\\quad(\\text{tan-chord theorem})",
+      "\\hat{N}_3 = K\\hat{L}M\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{N}_3 = \\hat{M}_1 + \\hat{M}_2",
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{N}_2 = \\hat{M}_2 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNM)",
+      "\\hat{N}_3 = \\hat{K}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNT)",
+      "\\hat{N}_2 = \\hat{N}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{M}_2 + \\hat{K}_2 = \\hat{K}_1 + \\hat{T}_1",
+      "\\hat{K}_1 = \\hat{M}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{K}_2 = \\hat{T}_1",
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0d3906d57f255894",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "W",
+    "P": "K",
+    "Q": "L",
+    "R": "M",
+    "S": "N"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 321.3,
+    "scale": 0.863
+   },
+   "pts": {
+    "A": [
+     -2.2998425472362567,
+     -1.0
+    ],
+    "B": [
+     -1.1499212736181286,
+     -1.0
+    ],
+    "C": [
+     -1.3411104561019866,
+     0.028114295828923552
+    ],
+    "M": [
+     -0.44703681870066225,
+     0.028114295828923774
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.7313537016191706,
+     0.6819983600624984
+    ],
+    "R": [
+     -0.7313537016191706,
+     0.6819983600624984
+    ],
+    "S": [
+     -0.9656931206655183,
+     -0.25968595784002835
+    ]
+   },
+   "t": 133,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "24": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6cf2c28004a61f50",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{G}_2 = D\\hat{E}F\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{F}_3 = D\\hat{E}F\\quad(\\angle\\text{s opp equal sides; }DE = DF)",
+      "\\therefore \\hat{G}_2 = \\hat{F}_3",
+      "\\hat{G}_3 = \\hat{F}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{F}_1 + \\hat{F}_2 = D\\hat{E}F\\quad(\\text{tan-chord theorem})",
+      "\\hat{G}_3 = D\\hat{E}F\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{G}_3 = \\hat{F}_1 + \\hat{F}_2",
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{G}_2 = \\hat{F}_2 + \\hat{D}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGF)",
+      "\\hat{G}_3 = \\hat{D}_1 + \\hat{P}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGP)",
+      "\\hat{G}_2 = \\hat{G}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{F}_2 + \\hat{D}_2 = \\hat{D}_1 + \\hat{P}_1",
+      "\\hat{D}_1 = \\hat{F}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_2 = \\hat{P}_1",
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6cf2c28004a61f50",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "M": "S",
+    "P": "D",
+    "Q": "E",
+    "R": "F",
+    "S": "G"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 302.3,
+    "scale": 0.877
+   },
+   "pts": {
+    "A": [
+     -1.9626105055051504,
+     -1.0
+    ],
+    "B": [
+     -0.981305252752575,
+     -0.9999999999999999
+    ],
+    "C": [
+     -1.3303068105532314,
+     -0.12970862602105904
+    ],
+    "M": [
+     -0.44343560351774386,
+     -0.12970862602105926
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.8090169943749475,
+     0.587785252292473
+    ],
+    "R": [
+     -0.8090169943749475,
+     0.587785252292473
+    ],
+    "S": [
+     -0.9162628103371577,
+     -0.40057766087620683
+    ]
+   },
+   "t": 126,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "25": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e9909c2e1bbd6ca9",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{S}_2 = P\\hat{Q}R\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{R}_3 = P\\hat{Q}R\\quad(\\angle\\text{s opp equal sides; }PQ = PR)",
+      "\\therefore \\hat{S}_2 = \\hat{R}_3",
+      "\\hat{S}_3 = \\hat{R}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{R}_1 + \\hat{R}_2 = P\\hat{Q}R\\quad(\\text{tan-chord theorem})",
+      "\\hat{S}_3 = P\\hat{Q}R\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{S}_3 = \\hat{R}_1 + \\hat{R}_2",
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{S}_2 = \\hat{R}_2 + \\hat{P}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSR)",
+      "\\hat{S}_3 = \\hat{P}_1 + \\hat{A}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSA)",
+      "\\hat{S}_2 = \\hat{S}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{R}_2 + \\hat{P}_2 = \\hat{P}_1 + \\hat{A}_1",
+      "\\hat{P}_1 = \\hat{R}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_2 = \\hat{A}_1",
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e9909c2e1bbd6ca9",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "M": "M",
+    "P": "P",
+    "Q": "Q",
+    "R": "R",
+    "S": "S"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 77.1,
+    "scale": 0.981
+   },
+   "pts": {
+    "A": [
+     -1.6003345290410507,
+     -1.0
+    ],
+    "B": [
+     -0.8001672645205253,
+     -0.9999999999999999
+    ],
+    "C": [
+     -1.269926929143941,
+     -0.32256402864396105
+    ],
+    "M": [
+     -0.4233089763813137,
+     -0.32256402864396116
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.8987940462991669,
+     0.4383711467890775
+    ],
+    "R": [
+     -0.8987940462991669,
+     0.4383711467890775
+    ],
+    "S": [
+     -0.8305465386765819,
+     -0.5569492320601125
+    ]
+   },
+   "t": 116,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "26": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "96b3787cab29c5a9",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{D}_2 = A\\hat{B}C\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{C}_3 = A\\hat{B}C\\quad(\\angle\\text{s opp equal sides; }AB = AC)",
+      "\\therefore \\hat{D}_2 = \\hat{C}_3",
+      "\\hat{D}_3 = \\hat{C}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{C}_1 + \\hat{C}_2 = A\\hat{B}C\\quad(\\text{tan-chord theorem})",
+      "\\hat{D}_3 = A\\hat{B}C\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{D}_3 = \\hat{C}_1 + \\hat{C}_2",
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{D}_2 = \\hat{C}_2 + \\hat{A}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADC)",
+      "\\hat{D}_3 = \\hat{A}_1 + \\hat{E}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADE)",
+      "\\hat{D}_2 = \\hat{D}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{C}_2 + \\hat{A}_2 = \\hat{A}_1 + \\hat{E}_1",
+      "\\hat{A}_1 = \\hat{C}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{A}_2 = \\hat{E}_1",
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "96b3787cab29c5a9",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "E",
+    "B": "F",
+    "C": "G",
+    "M": "H",
+    "P": "A",
+    "Q": "B",
+    "R": "C",
+    "S": "D"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 237.4,
+    "scale": 0.915
+   },
+   "pts": {
+    "A": [
+     -2.00568970825902,
+     -1.0
+    ],
+    "B": [
+     -1.0028448541295103,
+     -1.0
+    ],
+    "C": [
+     -1.333748944760778,
+     -0.1083044893639934
+    ],
+    "M": [
+     -0.44458298158692594,
+     -0.10830448936399306
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.7986355100472927,
+     0.6018150231520484
+    ],
+    "R": [
+     -0.7986355100472927,
+     0.6018150231520484
+    ],
+    "S": [
+     -0.9240828682087382,
+     -0.3821921672184193
+    ]
+   },
+   "t": 127,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "27": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "626e31e58de49b83",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{G}_2 = D\\hat{E}F\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{F}_3 = D\\hat{E}F\\quad(\\angle\\text{s opp equal sides; }DE = DF)",
+      "\\therefore \\hat{G}_2 = \\hat{F}_3",
+      "\\hat{G}_3 = \\hat{F}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{F}_1 + \\hat{F}_2 = D\\hat{E}F\\quad(\\text{tan-chord theorem})",
+      "\\hat{G}_3 = D\\hat{E}F\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{G}_3 = \\hat{F}_1 + \\hat{F}_2",
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{G}_2 = \\hat{F}_2 + \\hat{D}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGF)",
+      "\\hat{G}_3 = \\hat{D}_1 + \\hat{P}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle DGP)",
+      "\\hat{G}_2 = \\hat{G}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{F}_2 + \\hat{D}_2 = \\hat{D}_1 + \\hat{P}_1",
+      "\\hat{D}_1 = \\hat{F}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_2 = \\hat{P}_1",
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "626e31e58de49b83",
+   "instruction": "$DEFG$ is a cyclic quadrilateral with $DE = DF$. The tangents to the circle at $D$ and $F$ meet at $P$, a point on $EG$ produced. $FG$ produced meets $PD$ at $Q$, $DG$ produced meets $PF$ at $R$, and $DF$ cuts $EG$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{G}_2 = \\hat{G}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{G}_2 = \\hat{G}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $GSFR$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore GSFR\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $FD$ is a tangent at $D$ to the circle through $D$, $G$ and $P$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore FD\\text{ is a tangent to circle }DGP\\text{ at }D\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "M": "S",
+    "P": "D",
+    "Q": "E",
+    "R": "F",
+    "S": "G"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 252.5,
+    "scale": 0.994
+   },
+   "pts": {
+    "A": [
+     -1.8807264653463318,
+     -1.0
+    ],
+    "B": [
+     -0.9403632326731654,
+     -1.0
+    ],
+    "C": [
+     -1.3217973837784454,
+     -0.1713535595007779
+    ],
+    "M": [
+     -0.44059912792614864,
+     -0.17135355950077835
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.8290375725550417,
+     0.5591929034707467
+    ],
+    "R": [
+     -0.8290375725550417,
+     0.5591929034707467
+    ],
+    "S": [
+     -0.9000749739546877,
+     -0.4357350585625024
+    ]
+   },
+   "t": 124,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "28": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ead9acadb87ccd36",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{D}_2 = A\\hat{B}C\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{C}_3 = A\\hat{B}C\\quad(\\angle\\text{s opp equal sides; }AB = AC)",
+      "\\therefore \\hat{D}_2 = \\hat{C}_3",
+      "\\hat{D}_3 = \\hat{C}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{C}_1 + \\hat{C}_2 = A\\hat{B}C\\quad(\\text{tan-chord theorem})",
+      "\\hat{D}_3 = A\\hat{B}C\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{D}_3 = \\hat{C}_1 + \\hat{C}_2",
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{D}_2 = \\hat{C}_2 + \\hat{A}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADC)",
+      "\\hat{D}_3 = \\hat{A}_1 + \\hat{E}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADE)",
+      "\\hat{D}_2 = \\hat{D}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{C}_2 + \\hat{A}_2 = \\hat{A}_1 + \\hat{E}_1",
+      "\\hat{A}_1 = \\hat{C}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{A}_2 = \\hat{E}_1",
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ead9acadb87ccd36",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "E",
+    "B": "F",
+    "C": "G",
+    "M": "H",
+    "P": "A",
+    "Q": "B",
+    "R": "C",
+    "S": "D"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 196.4,
+    "scale": 0.957
+   },
+   "pts": {
+    "A": [
+     -1.3514224379458082,
+     -1.0
+    ],
+    "B": [
+     -0.6757112189729038,
+     -1.0
+    ],
+    "C": [
+     -1.1878300132204271,
+     -0.4649132892228163
+    ],
+    "M": [
+     -0.3959433377401422,
+     -0.4649132892228165
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.9563047559630355,
+     0.29237170472273666
+    ],
+    "R": [
+     -0.9563047559630355,
+     0.29237170472273666
+    ],
+    "S": [
+     -0.7489634240231136,
+     -0.6626113411914812
+    ]
+   },
+   "t": 107,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "29": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0fd3701fb639b27e",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{S}_2 = P\\hat{Q}R\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{R}_3 = P\\hat{Q}R\\quad(\\angle\\text{s opp equal sides; }PQ = PR)",
+      "\\therefore \\hat{S}_2 = \\hat{R}_3",
+      "\\hat{S}_3 = \\hat{R}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{R}_1 + \\hat{R}_2 = P\\hat{Q}R\\quad(\\text{tan-chord theorem})",
+      "\\hat{S}_3 = P\\hat{Q}R\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{S}_3 = \\hat{R}_1 + \\hat{R}_2",
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{S}_2 = \\hat{R}_2 + \\hat{P}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSR)",
+      "\\hat{S}_3 = \\hat{P}_1 + \\hat{A}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle PSA)",
+      "\\hat{S}_2 = \\hat{S}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{R}_2 + \\hat{P}_2 = \\hat{P}_1 + \\hat{A}_1",
+      "\\hat{P}_1 = \\hat{R}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_2 = \\hat{A}_1",
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0fd3701fb639b27e",
+   "instruction": "$PQRS$ is a cyclic quadrilateral with $PQ = PR$. The tangents to the circle at $P$ and $R$ meet at $A$, a point on $QS$ produced. $RS$ produced meets $AP$ at $B$, $PS$ produced meets $AR$ at $C$, and $PR$ cuts $QS$ at $M$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{S}_2 = \\hat{S}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{S}_2 = \\hat{S}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $SMRC$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore SMRC\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP$ is a tangent at $P$ to the circle through $P$, $S$ and $A$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore RP\\text{ is a tangent to circle }PSA\\text{ at }P\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "M": "M",
+    "P": "P",
+    "Q": "Q",
+    "R": "R",
+    "S": "S"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 124.5,
+    "scale": 0.977
+   },
+   "pts": {
+    "A": [
+     -1.767494016242891,
+     -1.0
+    ],
+    "B": [
+     -0.8837470081214454,
+     -1.0
+    ],
+    "C": [
+     -1.3053813739406777,
+     -0.2309154108816427
+    ],
+    "M": [
+     -0.4351271246468926,
+     -0.2309154108816428
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.8571673007021123,
+     0.5150380749100543
+    ],
+    "R": [
+     -0.8571673007021123,
+     0.5150380749100543
+    ],
+    "S": [
+     -0.8747058229552613,
+     -0.4846542306512539
+    ]
+   },
+   "t": 121,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "3": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d9b040af422295bd",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{Z}_2 = W\\hat{X}Y\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{Y}_3 = W\\hat{X}Y\\quad(\\angle\\text{s opp equal sides; }WX = WY)",
+      "\\therefore \\hat{Z}_2 = \\hat{Y}_3",
+      "\\hat{Z}_3 = \\hat{Y}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Y}_1 + \\hat{Y}_2 = W\\hat{X}Y\\quad(\\text{tan-chord theorem})",
+      "\\hat{Z}_3 = W\\hat{X}Y\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Z}_3 = \\hat{Y}_1 + \\hat{Y}_2",
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{Z}_2 = \\hat{Y}_2 + \\hat{W}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZY)",
+      "\\hat{Z}_3 = \\hat{W}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZT)",
+      "\\hat{Z}_2 = \\hat{Z}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Y}_2 + \\hat{W}_2 = \\hat{W}_1 + \\hat{T}_1",
+      "\\hat{W}_1 = \\hat{Y}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_2 = \\hat{T}_1",
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d9b040af422295bd",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "K",
+    "P": "W",
+    "Q": "X",
+    "R": "Y",
+    "S": "Z"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 195.9,
+    "scale": 0.905
+   },
+   "pts": {
+    "A": [
+     -1.4550090286724449,
+     -1.0
+    ],
+    "B": [
+     -0.7275045143362227,
+     -0.9999999999999998
+    ],
+    "C": [
+     -1.2266392128602646,
+     -0.40507629012155155
+    ],
+    "M": [
+     -0.4088797376200881,
+     -0.40507629012155155
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.9335804264972017,
+     0.35836794954530027
+    ],
+    "R": [
+     -0.9335804264972017,
+     0.35836794954530027
+    ],
+    "S": [
+     -0.785285050616824,
+     -0.6191343870903412
+    ]
+   },
+   "t": 111,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "4": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "10803223dd452b9e",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{N}_2 = K\\hat{L}M\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{M}_3 = K\\hat{L}M\\quad(\\angle\\text{s opp equal sides; }KL = KM)",
+      "\\therefore \\hat{N}_2 = \\hat{M}_3",
+      "\\hat{N}_3 = \\hat{M}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{M}_1 + \\hat{M}_2 = K\\hat{L}M\\quad(\\text{tan-chord theorem})",
+      "\\hat{N}_3 = K\\hat{L}M\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{N}_3 = \\hat{M}_1 + \\hat{M}_2",
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{N}_2 = \\hat{M}_2 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNM)",
+      "\\hat{N}_3 = \\hat{K}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNT)",
+      "\\hat{N}_2 = \\hat{N}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{M}_2 + \\hat{K}_2 = \\hat{K}_1 + \\hat{T}_1",
+      "\\hat{K}_1 = \\hat{M}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{K}_2 = \\hat{T}_1",
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "10803223dd452b9e",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "W",
+    "P": "K",
+    "Q": "L",
+    "R": "M",
+    "S": "N"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 37.1,
+    "scale": 0.909
+   },
+   "pts": {
+    "A": [
+     -1.4550090286724449,
+     -1.0
+    ],
+    "B": [
+     -0.7275045143362227,
+     -0.9999999999999998
+    ],
+    "C": [
+     -1.2266392128602646,
+     -0.40507629012155155
+    ],
+    "M": [
+     -0.4088797376200881,
+     -0.40507629012155155
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.9335804264972017,
+     0.35836794954530027
+    ],
+    "R": [
+     -0.9335804264972017,
+     0.35836794954530027
+    ],
+    "S": [
+     -0.785285050616824,
+     -0.6191343870903412
+    ]
+   },
+   "t": 111,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "5": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0e52819a7b28fc7b",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{N}_2 = K\\hat{L}M\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{M}_3 = K\\hat{L}M\\quad(\\angle\\text{s opp equal sides; }KL = KM)",
+      "\\therefore \\hat{N}_2 = \\hat{M}_3",
+      "\\hat{N}_3 = \\hat{M}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{M}_1 + \\hat{M}_2 = K\\hat{L}M\\quad(\\text{tan-chord theorem})",
+      "\\hat{N}_3 = K\\hat{L}M\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{N}_3 = \\hat{M}_1 + \\hat{M}_2",
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{N}_2 = \\hat{M}_2 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNM)",
+      "\\hat{N}_3 = \\hat{K}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNT)",
+      "\\hat{N}_2 = \\hat{N}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{M}_2 + \\hat{K}_2 = \\hat{K}_1 + \\hat{T}_1",
+      "\\hat{K}_1 = \\hat{M}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{K}_2 = \\hat{T}_1",
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0e52819a7b28fc7b",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "W",
+    "P": "K",
+    "Q": "L",
+    "R": "M",
+    "S": "N"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 267.0,
+    "scale": 0.969
+   },
+   "pts": {
+    "A": [
+     -1.841770886033458,
+     -1.0
+    ],
+    "B": [
+     -0.9208854430167293,
+     -1.0
+    ],
+    "C": [
+     -1.3167859039938097,
+     -0.19159401962831757
+    ],
+    "M": [
+     -0.43892863466460325,
+     -0.19159401962831768
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.8386705679454239,
+     0.5446390350150271
+    ],
+    "R": [
+     -0.8386705679454239,
+     0.5446390350150271
+    ],
+    "S": [
+     -0.8917461515218218,
+     -0.4525359667982426
+    ]
+   },
+   "t": 123,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "6": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "cf4a5e8635dd1a22",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{Z}_2 = W\\hat{X}Y\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{Y}_3 = W\\hat{X}Y\\quad(\\angle\\text{s opp equal sides; }WX = WY)",
+      "\\therefore \\hat{Z}_2 = \\hat{Y}_3",
+      "\\hat{Z}_3 = \\hat{Y}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Y}_1 + \\hat{Y}_2 = W\\hat{X}Y\\quad(\\text{tan-chord theorem})",
+      "\\hat{Z}_3 = W\\hat{X}Y\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Z}_3 = \\hat{Y}_1 + \\hat{Y}_2",
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{Z}_2 = \\hat{Y}_2 + \\hat{W}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZY)",
+      "\\hat{Z}_3 = \\hat{W}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZT)",
+      "\\hat{Z}_2 = \\hat{Z}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Y}_2 + \\hat{W}_2 = \\hat{W}_1 + \\hat{T}_1",
+      "\\hat{W}_1 = \\hat{Y}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_2 = \\hat{T}_1",
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "cf4a5e8635dd1a22",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "K",
+    "P": "W",
+    "Q": "X",
+    "R": "Y",
+    "S": "Z"
+   },
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 295.9,
+    "scale": 0.923
+   },
+   "pts": {
+    "A": [
+     -2.096543599088174,
+     -1.0
+    ],
+    "B": [
+     -1.0482717995440871,
+     -1.0000000000000002
+    ],
+    "C": [
+     -1.3388609658506219,
+     -0.06433987065895652
+    ],
+    "M": [
+     -0.446286988616874,
+     -0.06433987065895608
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.777145961456971,
+     0.6293203910498373
+    ],
+    "R": [
+     -0.777145961456971,
+     0.6293203910498373
+    ],
+    "S": [
+     -0.9390665694312005,
+     -0.34373533158044245
+    ]
+   },
+   "t": 129,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "7": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "abb9645e70dd32c1",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{D}_2 = A\\hat{B}C\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{C}_3 = A\\hat{B}C\\quad(\\angle\\text{s opp equal sides; }AB = AC)",
+      "\\therefore \\hat{D}_2 = \\hat{C}_3",
+      "\\hat{D}_3 = \\hat{C}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{C}_1 + \\hat{C}_2 = A\\hat{B}C\\quad(\\text{tan-chord theorem})",
+      "\\hat{D}_3 = A\\hat{B}C\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{D}_3 = \\hat{C}_1 + \\hat{C}_2",
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{D}_2 = \\hat{C}_2 + \\hat{A}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADC)",
+      "\\hat{D}_3 = \\hat{A}_1 + \\hat{E}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle ADE)",
+      "\\hat{D}_2 = \\hat{D}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{C}_2 + \\hat{A}_2 = \\hat{A}_1 + \\hat{E}_1",
+      "\\hat{A}_1 = \\hat{C}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{A}_2 = \\hat{E}_1",
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "abb9645e70dd32c1",
+   "instruction": "$ABCD$ is a cyclic quadrilateral with $AB = AC$. The tangents to the circle at $A$ and $C$ meet at $E$, a point on $BD$ produced. $CD$ produced meets $EA$ at $F$, $AD$ produced meets $EC$ at $G$, and $AC$ cuts $BD$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{D}_2 = \\hat{D}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{D}_2 = \\hat{D}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $DHCG$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore DHCG\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $CA$ is a tangent at $A$ to the circle through $A$, $D$ and $E$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore CA\\text{ is a tangent to circle }ADE\\text{ at }A\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "E",
+    "B": "F",
+    "C": "G",
+    "M": "H",
+    "P": "A",
+    "Q": "B",
+    "R": "C",
+    "S": "D"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 142.1,
+    "scale": 0.857
+   },
+   "pts": {
+    "A": [
+     -1.539864963814583,
+     -1.0
+    ],
+    "B": [
+     -0.769932481907292,
+     -0.9999999999999997
+    ],
+    "C": [
+     -1.2534200271004883,
+     -0.35663413844147807
+    ],
+    "M": [
+     -0.4178066757001628,
+     -0.3566341384414776
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.9135454576426009,
+     0.40673664307580026
+    ],
+    "R": [
+     -0.9135454576426009,
+     0.40673664307580026
+    ],
+    "S": [
+     -0.8125090312604907,
+     -0.5829486033263478
+    ]
+   },
+   "t": 114,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "8": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b11336c8449a3859",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{N}_2 = K\\hat{L}M\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{M}_3 = K\\hat{L}M\\quad(\\angle\\text{s opp equal sides; }KL = KM)",
+      "\\therefore \\hat{N}_2 = \\hat{M}_3",
+      "\\hat{N}_3 = \\hat{M}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{M}_1 + \\hat{M}_2 = K\\hat{L}M\\quad(\\text{tan-chord theorem})",
+      "\\hat{N}_3 = K\\hat{L}M\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{N}_3 = \\hat{M}_1 + \\hat{M}_2",
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{N}_2 = \\hat{M}_2 + \\hat{K}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNM)",
+      "\\hat{N}_3 = \\hat{K}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle KNT)",
+      "\\hat{N}_2 = \\hat{N}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{M}_2 + \\hat{K}_2 = \\hat{K}_1 + \\hat{T}_1",
+      "\\hat{K}_1 = \\hat{M}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{K}_2 = \\hat{T}_1",
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b11336c8449a3859",
+   "instruction": "$KLMN$ is a cyclic quadrilateral with $KL = KM$. The tangents to the circle at $K$ and $M$ meet at $T$, a point on $LN$ produced. $MN$ produced meets $TK$ at $U$, $KN$ produced meets $TM$ at $V$, and $KM$ cuts $LN$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{N}_2 = \\hat{N}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{N}_2 = \\hat{N}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $NWMV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore NWMV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $MK$ is a tangent at $K$ to the circle through $K$, $N$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore MK\\text{ is a tangent to circle }KNT\\text{ at }K\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "W",
+    "P": "K",
+    "Q": "L",
+    "R": "M",
+    "S": "N"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 346.4,
+    "scale": 0.869
+   },
+   "pts": {
+    "A": [
+     -1.4550090286724449,
+     -1.0
+    ],
+    "B": [
+     -0.7275045143362227,
+     -0.9999999999999998
+    ],
+    "C": [
+     -1.2266392128602646,
+     -0.40507629012155155
+    ],
+    "M": [
+     -0.4088797376200881,
+     -0.40507629012155155
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.9335804264972017,
+     0.35836794954530027
+    ],
+    "R": [
+     -0.9335804264972017,
+     0.35836794954530027
+    ],
+    "S": [
+     -0.785285050616824,
+     -0.6191343870903412
+    ]
+   },
+   "t": 111,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ },
+ "9": {
+  "canonicals": [],
+  "card": {
+   "display_math": "",
+   "graph_svg": "40292d36e7c8f116",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\hat{Z}_2 = W\\hat{X}Y\\quad(\\text{ext }\\angle\\text{ of cyclic quad})",
+      "\\hat{Y}_3 = W\\hat{X}Y\\quad(\\angle\\text{s opp equal sides; }WX = WY)",
+      "\\therefore \\hat{Z}_2 = \\hat{Y}_3",
+      "\\hat{Z}_3 = \\hat{Y}_3\\quad(\\angle\\text{s in the same segment})",
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Y}_1 + \\hat{Y}_2 = W\\hat{X}Y\\quad(\\text{tan-chord theorem})",
+      "\\hat{Z}_3 = W\\hat{X}Y\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Z}_3 = \\hat{Y}_1 + \\hat{Y}_2",
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\hat{Z}_2 = \\hat{Y}_2 + \\hat{W}_2\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZY)",
+      "\\hat{Z}_3 = \\hat{W}_1 + \\hat{T}_1\\quad(\\text{ext }\\angle\\text{ of }\\triangle WZT)",
+      "\\hat{Z}_2 = \\hat{Z}_3\\quad(\\text{proved in the first part})",
+      "\\therefore \\hat{Y}_2 + \\hat{W}_2 = \\hat{W}_1 + \\hat{T}_1",
+      "\\hat{W}_1 = \\hat{Y}_2\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_2 = \\hat{T}_1",
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "40292d36e7c8f116",
+   "instruction": "$WXYZ$ is a cyclic quadrilateral with $WX = WY$. The tangents to the circle at $W$ and $Y$ meet at $T$, a point on $XZ$ produced. $YZ$ produced meets $TW$ at $U$, $WZ$ produced meets $TY$ at $V$, and $WY$ cuts $XZ$ at $K$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\hat{Z}_2 = \\hat{Z}_3$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore \\hat{Z}_2 = \\hat{Z}_3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $ZKYV$ is a cyclic quadrilateral.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore ZKYV\\text{ is a cyclic quad}\\quad(\\text{converse ext }\\angle\\text{ of cyclic quad})"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $YW$ is a tangent at $W$ to the circle through $W$, $Z$ and $T$.",
+     "marks": 6,
+     "memo_steps": [
+      "\\therefore YW\\text{ is a tangent to circle }WZT\\text{ at }W\\quad(\\text{converse tan-chord theorem})"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "labels": {
+    "A": "T",
+    "B": "U",
+    "C": "V",
+    "M": "K",
+    "P": "W",
+    "Q": "X",
+    "R": "Y",
+    "S": "Z"
+   },
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 134.4,
+    "scale": 0.871
+   },
+   "pts": {
+    "A": [
+     -1.6642794823505183,
+     -1.0
+    ],
+    "B": [
+     -0.8321397411752591,
+     -0.9999999999999998
+    ],
+    "C": [
+     -1.2851866493551405,
+     -0.28703007616247667
+    ],
+    "M": [
+     -0.42839554978504685,
+     -0.28703007616247656
+    ],
+    "P": [
+     0.0,
+     -1.0
+    ],
+    "Q": [
+     0.8829475928589269,
+     0.4694715627858909
+    ],
+    "R": [
+     -0.8829475928589269,
+     0.4694715627858909
+    ],
+    "S": [
+     -0.8484132839641078,
+     -0.5293343929816372
+    ]
+   },
+   "t": 118,
+   "variant": "ictt"
+  },
+  "verifier_steps": []
+ }
+}

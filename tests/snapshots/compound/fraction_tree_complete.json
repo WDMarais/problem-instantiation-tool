@@ -1,0 +1,3542 @@
+{
+ "0": {
+  "canonicals": [
+   "7",
+   "37/70"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5b18d0b50d37f6e9",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{1}{10}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{2}{7}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{5}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 70 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "70 \\times \\tfrac{1}{10} = 7"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not windy: } 1 - \\tfrac{1}{10} = \\tfrac{9}{10}",
+      "\\text{after Windy, No sail: } 1 - \\tfrac{2}{7} = \\tfrac{5}{7}",
+      "\\text{after Not windy, Sails: } \\tfrac{5}{9}\\quad\\text{(given)}",
+      "\\text{after Not windy, No sail: } 1 - \\tfrac{5}{9} = \\tfrac{4}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "cbca35a16fad38ae",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Sails}) = P(\\text{Windy, Sails}) + P(\\text{Not windy, Sails})",
+      "= \\tfrac{1}{10} \\times \\tfrac{2}{7} + \\tfrac{9}{10} \\times \\tfrac{5}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{1}{35} + \\tfrac{1}{2} = \\tfrac{37}{70}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5b18d0b50d37f6e9",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{1}{10}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{2}{7}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{5}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 70 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "70 \\times \\tfrac{1}{10} = 7"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "cbca35a16fad38ae",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{1}{35} + \\tfrac{1}{2} = \\tfrac{37}{70}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "37/70",
+   "context": 0,
+   "expected": "7",
+   "n": 70,
+   "p": "1/10",
+   "p_not": "9/10",
+   "q1": "2/7",
+   "q1_not": "5/7",
+   "q2": "5/9",
+   "q2_not": "4/9",
+   "via_first": "1/35",
+   "via_other": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "84",
+   "49/160"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4f1eb8e14162acbf",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{3}{4}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{3}{8}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{1}{10}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 112 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "112 \\times \\tfrac{3}{4} = 84"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not windy: } 1 - \\tfrac{3}{4} = \\tfrac{1}{4}",
+      "\\text{after Windy, No sail: } 1 - \\tfrac{3}{8} = \\tfrac{5}{8}",
+      "\\text{after Not windy, Sails: } \\tfrac{1}{10}\\quad\\text{(given)}",
+      "\\text{after Not windy, No sail: } 1 - \\tfrac{1}{10} = \\tfrac{9}{10}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "4cde885d7d8c999b",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Sails}) = P(\\text{Windy, Sails}) + P(\\text{Not windy, Sails})",
+      "= \\tfrac{3}{4} \\times \\tfrac{3}{8} + \\tfrac{1}{4} \\times \\tfrac{1}{10}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{9}{32} + \\tfrac{1}{40} = \\tfrac{49}{160}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4f1eb8e14162acbf",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{3}{4}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{3}{8}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{1}{10}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 112 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "112 \\times \\tfrac{3}{4} = 84"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "4cde885d7d8c999b",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{9}{32} + \\tfrac{1}{40} = \\tfrac{49}{160}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "49/160",
+   "context": 0,
+   "expected": "84",
+   "n": 112,
+   "p": "3/4",
+   "p_not": "1/4",
+   "q1": "3/8",
+   "q1_not": "5/8",
+   "q2": "1/10",
+   "q2_not": "9/10",
+   "via_first": "9/32",
+   "via_other": "1/40"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "27",
+   "11/28"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1859e7878b70c67f",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{3}{8}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{1}{3}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{3}{7}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 72 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "72 \\times \\tfrac{3}{8} = 27"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not windy: } 1 - \\tfrac{3}{8} = \\tfrac{5}{8}",
+      "\\text{after Windy, No sail: } 1 - \\tfrac{1}{3} = \\tfrac{2}{3}",
+      "\\text{after Not windy, Sails: } \\tfrac{3}{7}\\quad\\text{(given)}",
+      "\\text{after Not windy, No sail: } 1 - \\tfrac{3}{7} = \\tfrac{4}{7}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "a934f6ac965fd59a",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Sails}) = P(\\text{Windy, Sails}) + P(\\text{Not windy, Sails})",
+      "= \\tfrac{3}{8} \\times \\tfrac{1}{3} + \\tfrac{5}{8} \\times \\tfrac{3}{7}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{1}{8} + \\tfrac{15}{56} = \\tfrac{11}{28}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1859e7878b70c67f",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{3}{8}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{1}{3}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{3}{7}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 72 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "72 \\times \\tfrac{3}{8} = 27"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "a934f6ac965fd59a",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{1}{8} + \\tfrac{15}{56} = \\tfrac{11}{28}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "11/28",
+   "context": 0,
+   "expected": "27",
+   "n": 72,
+   "p": "3/8",
+   "p_not": "5/8",
+   "q1": "1/3",
+   "q1_not": "2/3",
+   "q2": "3/7",
+   "q2_not": "4/7",
+   "via_first": "1/8",
+   "via_other": "15/56"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "64",
+   "31/280"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "42fd1d309ca337d4",
+   "instruction": "On any day, the probability that it is sunny is $\\tfrac{4}{7}$. When it is sunny, the probability that Mei cycles to work is $\\tfrac{1}{10}$. When it is not sunny, the probability that Mei cycles to work is $\\tfrac{1}{8}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 112 days, on how many days would you expect it to be sunny?",
+     "marks": 1,
+     "memo_steps": [
+      "112 \\times \\tfrac{4}{7} = 64"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not sunny: } 1 - \\tfrac{4}{7} = \\tfrac{3}{7}",
+      "\\text{after Sunny, No cycle: } 1 - \\tfrac{1}{10} = \\tfrac{9}{10}",
+      "\\text{after Not sunny, Cycles: } \\tfrac{1}{8}\\quad\\text{(given)}",
+      "\\text{after Not sunny, No cycle: } 1 - \\tfrac{1}{8} = \\tfrac{7}{8}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "11e00488a43b5563",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Mei cycles to work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Cycles}) = P(\\text{Sunny, Cycles}) + P(\\text{Not sunny, Cycles})",
+      "= \\tfrac{4}{7} \\times \\tfrac{1}{10} + \\tfrac{3}{7} \\times \\tfrac{1}{8}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{2}{35} + \\tfrac{3}{56} = \\tfrac{31}{280}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "42fd1d309ca337d4",
+   "instruction": "On any day, the probability that it is sunny is $\\tfrac{4}{7}$. When it is sunny, the probability that Mei cycles to work is $\\tfrac{1}{10}$. When it is not sunny, the probability that Mei cycles to work is $\\tfrac{1}{8}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 112 days, on how many days would you expect it to be sunny?",
+     "marks": 1,
+     "memo_steps": [
+      "112 \\times \\tfrac{4}{7} = 64"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "11e00488a43b5563",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Mei cycles to work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{2}{35} + \\tfrac{3}{56} = \\tfrac{31}{280}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "31/280",
+   "context": 3,
+   "expected": "64",
+   "n": 112,
+   "p": "4/7",
+   "p_not": "3/7",
+   "q1": "1/10",
+   "q1_not": "9/10",
+   "q2": "1/8",
+   "q2_not": "7/8",
+   "via_first": "2/35",
+   "via_other": "3/56"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "65",
+   "38/63"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8839c2fd016fc178",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{5}{7}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{4}{5}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{1}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 91 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "91 \\times \\tfrac{5}{7} = 65"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{On time: } 1 - \\tfrac{5}{7} = \\tfrac{2}{7}",
+      "\\text{after Delayed, Not late: } 1 - \\tfrac{4}{5} = \\tfrac{1}{5}",
+      "\\text{after On time, Late: } \\tfrac{1}{9}\\quad\\text{(given)}",
+      "\\text{after On time, Not late: } 1 - \\tfrac{1}{9} = \\tfrac{8}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "5d57bf32c574e4a6",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Delayed, Late}) + P(\\text{On time, Late})",
+      "= \\tfrac{5}{7} \\times \\tfrac{4}{5} + \\tfrac{2}{7} \\times \\tfrac{1}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{4}{7} + \\tfrac{2}{63} = \\tfrac{38}{63}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8839c2fd016fc178",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{5}{7}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{4}{5}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{1}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 91 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "91 \\times \\tfrac{5}{7} = 65"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "5d57bf32c574e4a6",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{4}{7} + \\tfrac{2}{63} = \\tfrac{38}{63}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "38/63",
+   "context": 1,
+   "expected": "65",
+   "n": 91,
+   "p": "5/7",
+   "p_not": "2/7",
+   "q1": "4/5",
+   "q1_not": "1/5",
+   "q2": "1/9",
+   "q2_not": "8/9",
+   "via_first": "4/7",
+   "via_other": "2/63"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "92",
+   "7/45"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "13f6b4f44464cd9d",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{4}{5}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{1}{6}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{1}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 115 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "115 \\times \\tfrac{4}{5} = 92"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{On time: } 1 - \\tfrac{4}{5} = \\tfrac{1}{5}",
+      "\\text{after Delayed, Not late: } 1 - \\tfrac{1}{6} = \\tfrac{5}{6}",
+      "\\text{after On time, Late: } \\tfrac{1}{9}\\quad\\text{(given)}",
+      "\\text{after On time, Not late: } 1 - \\tfrac{1}{9} = \\tfrac{8}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "e0fc0c9beb788da5",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Delayed, Late}) + P(\\text{On time, Late})",
+      "= \\tfrac{4}{5} \\times \\tfrac{1}{6} + \\tfrac{1}{5} \\times \\tfrac{1}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{2}{15} + \\tfrac{1}{45} = \\tfrac{7}{45}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "13f6b4f44464cd9d",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{4}{5}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{1}{6}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{1}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 115 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "115 \\times \\tfrac{4}{5} = 92"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "e0fc0c9beb788da5",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{2}{15} + \\tfrac{1}{45} = \\tfrac{7}{45}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "7/45",
+   "context": 1,
+   "expected": "92",
+   "n": 115,
+   "p": "4/5",
+   "p_not": "1/5",
+   "q1": "1/6",
+   "q1_not": "5/6",
+   "q2": "1/9",
+   "q2_not": "8/9",
+   "via_first": "2/15",
+   "via_other": "1/45"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "27",
+   "31/96"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "053f2d57172a1232",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{1}{4}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{5}{8}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{2}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 108 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "108 \\times \\tfrac{1}{4} = 27"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{On time: } 1 - \\tfrac{1}{4} = \\tfrac{3}{4}",
+      "\\text{after Delayed, Not late: } 1 - \\tfrac{5}{8} = \\tfrac{3}{8}",
+      "\\text{after On time, Late: } \\tfrac{2}{9}\\quad\\text{(given)}",
+      "\\text{after On time, Not late: } 1 - \\tfrac{2}{9} = \\tfrac{7}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "62f262005d18b914",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Delayed, Late}) + P(\\text{On time, Late})",
+      "= \\tfrac{1}{4} \\times \\tfrac{5}{8} + \\tfrac{3}{4} \\times \\tfrac{2}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{5}{32} + \\tfrac{1}{6} = \\tfrac{31}{96}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "053f2d57172a1232",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{1}{4}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{5}{8}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{2}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 108 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "108 \\times \\tfrac{1}{4} = 27"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "62f262005d18b914",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{5}{32} + \\tfrac{1}{6} = \\tfrac{31}{96}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "31/96",
+   "context": 1,
+   "expected": "27",
+   "n": 108,
+   "p": "1/4",
+   "p_not": "3/4",
+   "q1": "5/8",
+   "q1_not": "3/8",
+   "q2": "2/9",
+   "q2_not": "7/9",
+   "via_first": "5/32",
+   "via_other": "1/6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "81",
+   "41/100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5f9789570d713e35",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{9}{10}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{2}{5}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{1}{2}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 90 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "90 \\times \\tfrac{9}{10} = 81"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not windy: } 1 - \\tfrac{9}{10} = \\tfrac{1}{10}",
+      "\\text{after Windy, No sail: } 1 - \\tfrac{2}{5} = \\tfrac{3}{5}",
+      "\\text{after Not windy, Sails: } \\tfrac{1}{2}\\quad\\text{(given)}",
+      "\\text{after Not windy, No sail: } 1 - \\tfrac{1}{2} = \\tfrac{1}{2}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "c92f5fd5145bf38f",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Sails}) = P(\\text{Windy, Sails}) + P(\\text{Not windy, Sails})",
+      "= \\tfrac{9}{10} \\times \\tfrac{2}{5} + \\tfrac{1}{10} \\times \\tfrac{1}{2}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{9}{25} + \\tfrac{1}{20} = \\tfrac{41}{100}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5f9789570d713e35",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{9}{10}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{2}{5}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{1}{2}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 90 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "90 \\times \\tfrac{9}{10} = 81"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "c92f5fd5145bf38f",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{9}{25} + \\tfrac{1}{20} = \\tfrac{41}{100}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "41/100",
+   "context": 0,
+   "expected": "81",
+   "n": 90,
+   "p": "9/10",
+   "p_not": "1/10",
+   "q1": "2/5",
+   "q1_not": "3/5",
+   "q2": "1/2",
+   "q2_not": "1/2",
+   "via_first": "9/25",
+   "via_other": "1/20"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "11",
+   "5/7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "27a1f574b6acdaf6",
+   "instruction": "On any day, the probability that it is sunny is $\\tfrac{1}{7}$. When it is sunny, the probability that Mei cycles to work is $\\tfrac{5}{7}$. When it is not sunny, the probability that Mei cycles to work is $\\tfrac{5}{7}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 77 days, on how many days would you expect it to be sunny?",
+     "marks": 1,
+     "memo_steps": [
+      "77 \\times \\tfrac{1}{7} = 11"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not sunny: } 1 - \\tfrac{1}{7} = \\tfrac{6}{7}",
+      "\\text{after Sunny, No cycle: } 1 - \\tfrac{5}{7} = \\tfrac{2}{7}",
+      "\\text{after Not sunny, Cycles: } \\tfrac{5}{7}\\quad\\text{(given)}",
+      "\\text{after Not sunny, No cycle: } 1 - \\tfrac{5}{7} = \\tfrac{2}{7}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "b12d4671a2eed8ea",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Mei cycles to work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Cycles}) = P(\\text{Sunny, Cycles}) + P(\\text{Not sunny, Cycles})",
+      "= \\tfrac{1}{7} \\times \\tfrac{5}{7} + \\tfrac{6}{7} \\times \\tfrac{5}{7}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{5}{49} + \\tfrac{30}{49} = \\tfrac{5}{7}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "27a1f574b6acdaf6",
+   "instruction": "On any day, the probability that it is sunny is $\\tfrac{1}{7}$. When it is sunny, the probability that Mei cycles to work is $\\tfrac{5}{7}$. When it is not sunny, the probability that Mei cycles to work is $\\tfrac{5}{7}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 77 days, on how many days would you expect it to be sunny?",
+     "marks": 1,
+     "memo_steps": [
+      "77 \\times \\tfrac{1}{7} = 11"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "b12d4671a2eed8ea",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Mei cycles to work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{5}{49} + \\tfrac{30}{49} = \\tfrac{5}{7}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "5/7",
+   "context": 3,
+   "expected": "11",
+   "n": 77,
+   "p": "1/7",
+   "p_not": "6/7",
+   "q1": "5/7",
+   "q1_not": "2/7",
+   "q2": "5/7",
+   "q2_not": "2/7",
+   "via_first": "5/49",
+   "via_other": "30/49"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "66",
+   "211/441"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "cd88193ff40ae97e",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{6}{7}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{3}{7}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{7}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 77 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "77 \\times \\tfrac{6}{7} = 66"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not fresh: } 1 - \\tfrac{6}{7} = \\tfrac{1}{7}",
+      "\\text{after Fresh, No buy: } 1 - \\tfrac{3}{7} = \\tfrac{4}{7}",
+      "\\text{after Not fresh, Buys: } \\tfrac{7}{9}\\quad\\text{(given)}",
+      "\\text{after Not fresh, No buy: } 1 - \\tfrac{7}{9} = \\tfrac{2}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "449bbca2334d6b80",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Buys}) = P(\\text{Fresh, Buys}) + P(\\text{Not fresh, Buys})",
+      "= \\tfrac{6}{7} \\times \\tfrac{3}{7} + \\tfrac{1}{7} \\times \\tfrac{7}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{18}{49} + \\tfrac{1}{9} = \\tfrac{211}{441}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "cd88193ff40ae97e",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{6}{7}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{3}{7}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{7}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 77 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "77 \\times \\tfrac{6}{7} = 66"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "449bbca2334d6b80",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{18}{49} + \\tfrac{1}{9} = \\tfrac{211}{441}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "211/441",
+   "context": 2,
+   "expected": "66",
+   "n": 77,
+   "p": "6/7",
+   "p_not": "1/7",
+   "q1": "3/7",
+   "q1_not": "4/7",
+   "q2": "7/9",
+   "q2_not": "2/9",
+   "via_first": "18/49",
+   "via_other": "1/9"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "16",
+   "5/36"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0dcc465af9d27afa",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{1}{5}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{1}{4}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{1}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 80 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "80 \\times \\tfrac{1}{5} = 16"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not fresh: } 1 - \\tfrac{1}{5} = \\tfrac{4}{5}",
+      "\\text{after Fresh, No buy: } 1 - \\tfrac{1}{4} = \\tfrac{3}{4}",
+      "\\text{after Not fresh, Buys: } \\tfrac{1}{9}\\quad\\text{(given)}",
+      "\\text{after Not fresh, No buy: } 1 - \\tfrac{1}{9} = \\tfrac{8}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "74de0e0742c9e56e",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Buys}) = P(\\text{Fresh, Buys}) + P(\\text{Not fresh, Buys})",
+      "= \\tfrac{1}{5} \\times \\tfrac{1}{4} + \\tfrac{4}{5} \\times \\tfrac{1}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{1}{20} + \\tfrac{4}{45} = \\tfrac{5}{36}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0dcc465af9d27afa",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{1}{5}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{1}{4}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{1}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 80 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "80 \\times \\tfrac{1}{5} = 16"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "74de0e0742c9e56e",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{1}{20} + \\tfrac{4}{45} = \\tfrac{5}{36}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "5/36",
+   "context": 2,
+   "expected": "16",
+   "n": 80,
+   "p": "1/5",
+   "p_not": "4/5",
+   "q1": "1/4",
+   "q1_not": "3/4",
+   "q2": "1/9",
+   "q2_not": "8/9",
+   "via_first": "1/20",
+   "via_other": "4/45"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "10",
+   "59/81"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "44ffdae7464b44b7",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{1}{9}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{1}{3}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{7}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 90 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "90 \\times \\tfrac{1}{9} = 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not windy: } 1 - \\tfrac{1}{9} = \\tfrac{8}{9}",
+      "\\text{after Windy, No sail: } 1 - \\tfrac{1}{3} = \\tfrac{2}{3}",
+      "\\text{after Not windy, Sails: } \\tfrac{7}{9}\\quad\\text{(given)}",
+      "\\text{after Not windy, No sail: } 1 - \\tfrac{7}{9} = \\tfrac{2}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "2b10706a2c5a4b18",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Sails}) = P(\\text{Windy, Sails}) + P(\\text{Not windy, Sails})",
+      "= \\tfrac{1}{9} \\times \\tfrac{1}{3} + \\tfrac{8}{9} \\times \\tfrac{7}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{1}{27} + \\tfrac{56}{81} = \\tfrac{59}{81}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "44ffdae7464b44b7",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{1}{9}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{1}{3}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{7}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 90 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "90 \\times \\tfrac{1}{9} = 10"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "2b10706a2c5a4b18",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{1}{27} + \\tfrac{56}{81} = \\tfrac{59}{81}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "59/81",
+   "context": 0,
+   "expected": "10",
+   "n": 90,
+   "p": "1/9",
+   "p_not": "8/9",
+   "q1": "1/3",
+   "q1_not": "2/3",
+   "q2": "7/9",
+   "q2_not": "2/9",
+   "via_first": "1/27",
+   "via_other": "56/81"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "9",
+   "9/50"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "97ca2dbee4595f00",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{9}{10}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{1}{10}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{9}{10}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 10 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "10 \\times \\tfrac{9}{10} = 9"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not windy: } 1 - \\tfrac{9}{10} = \\tfrac{1}{10}",
+      "\\text{after Windy, No sail: } 1 - \\tfrac{1}{10} = \\tfrac{9}{10}",
+      "\\text{after Not windy, Sails: } \\tfrac{9}{10}\\quad\\text{(given)}",
+      "\\text{after Not windy, No sail: } 1 - \\tfrac{9}{10} = \\tfrac{1}{10}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "943882ba2807d461",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Sails}) = P(\\text{Windy, Sails}) + P(\\text{Not windy, Sails})",
+      "= \\tfrac{9}{10} \\times \\tfrac{1}{10} + \\tfrac{1}{10} \\times \\tfrac{9}{10}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{9}{100} + \\tfrac{9}{100} = \\tfrac{9}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "97ca2dbee4595f00",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{9}{10}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{1}{10}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{9}{10}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 10 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "10 \\times \\tfrac{9}{10} = 9"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "943882ba2807d461",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{9}{100} + \\tfrac{9}{100} = \\tfrac{9}{50}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "9/50",
+   "context": 0,
+   "expected": "9",
+   "n": 10,
+   "p": "9/10",
+   "p_not": "1/10",
+   "q1": "1/10",
+   "q1_not": "9/10",
+   "q2": "9/10",
+   "q2_not": "1/10",
+   "via_first": "9/100",
+   "via_other": "9/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "9",
+   "19/90"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4333da2d22add384",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{3}{10}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{4}{9}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{1}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 30 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "30 \\times \\tfrac{3}{10} = 9"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not fresh: } 1 - \\tfrac{3}{10} = \\tfrac{7}{10}",
+      "\\text{after Fresh, No buy: } 1 - \\tfrac{4}{9} = \\tfrac{5}{9}",
+      "\\text{after Not fresh, Buys: } \\tfrac{1}{9}\\quad\\text{(given)}",
+      "\\text{after Not fresh, No buy: } 1 - \\tfrac{1}{9} = \\tfrac{8}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "08f818f92e01665b",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Buys}) = P(\\text{Fresh, Buys}) + P(\\text{Not fresh, Buys})",
+      "= \\tfrac{3}{10} \\times \\tfrac{4}{9} + \\tfrac{7}{10} \\times \\tfrac{1}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{2}{15} + \\tfrac{7}{90} = \\tfrac{19}{90}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4333da2d22add384",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{3}{10}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{4}{9}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{1}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 30 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "30 \\times \\tfrac{3}{10} = 9"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "08f818f92e01665b",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{2}{15} + \\tfrac{7}{90} = \\tfrac{19}{90}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "19/90",
+   "context": 2,
+   "expected": "9",
+   "n": 30,
+   "p": "3/10",
+   "p_not": "7/10",
+   "q1": "4/9",
+   "q1_not": "5/9",
+   "q2": "1/9",
+   "q2_not": "8/9",
+   "via_first": "2/15",
+   "via_other": "7/90"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "15",
+   "83/315"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f81c37a6dce24631",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{1}{5}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{3}{7}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{2}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 75 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "75 \\times \\tfrac{1}{5} = 15"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not fresh: } 1 - \\tfrac{1}{5} = \\tfrac{4}{5}",
+      "\\text{after Fresh, No buy: } 1 - \\tfrac{3}{7} = \\tfrac{4}{7}",
+      "\\text{after Not fresh, Buys: } \\tfrac{2}{9}\\quad\\text{(given)}",
+      "\\text{after Not fresh, No buy: } 1 - \\tfrac{2}{9} = \\tfrac{7}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "fc301aae2fb996fb",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Buys}) = P(\\text{Fresh, Buys}) + P(\\text{Not fresh, Buys})",
+      "= \\tfrac{1}{5} \\times \\tfrac{3}{7} + \\tfrac{4}{5} \\times \\tfrac{2}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{3}{35} + \\tfrac{8}{45} = \\tfrac{83}{315}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f81c37a6dce24631",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{1}{5}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{3}{7}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{2}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 75 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "75 \\times \\tfrac{1}{5} = 15"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "fc301aae2fb996fb",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{3}{35} + \\tfrac{8}{45} = \\tfrac{83}{315}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "83/315",
+   "context": 2,
+   "expected": "15",
+   "n": 75,
+   "p": "1/5",
+   "p_not": "4/5",
+   "q1": "3/7",
+   "q1_not": "4/7",
+   "q2": "2/9",
+   "q2_not": "7/9",
+   "via_first": "3/35",
+   "via_other": "8/45"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "36",
+   "141/200"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6dafd8e6bbea4d5d",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{9}{10}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{7}{10}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{3}{4}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 40 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "40 \\times \\tfrac{9}{10} = 36"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not windy: } 1 - \\tfrac{9}{10} = \\tfrac{1}{10}",
+      "\\text{after Windy, No sail: } 1 - \\tfrac{7}{10} = \\tfrac{3}{10}",
+      "\\text{after Not windy, Sails: } \\tfrac{3}{4}\\quad\\text{(given)}",
+      "\\text{after Not windy, No sail: } 1 - \\tfrac{3}{4} = \\tfrac{1}{4}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "e82ed31288fccb1b",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Sails}) = P(\\text{Windy, Sails}) + P(\\text{Not windy, Sails})",
+      "= \\tfrac{9}{10} \\times \\tfrac{7}{10} + \\tfrac{1}{10} \\times \\tfrac{3}{4}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{63}{100} + \\tfrac{3}{40} = \\tfrac{141}{200}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6dafd8e6bbea4d5d",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{9}{10}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{7}{10}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{3}{4}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 40 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "40 \\times \\tfrac{9}{10} = 36"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "e82ed31288fccb1b",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{63}{100} + \\tfrac{3}{40} = \\tfrac{141}{200}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "141/200",
+   "context": 0,
+   "expected": "36",
+   "n": 40,
+   "p": "9/10",
+   "p_not": "1/10",
+   "q1": "7/10",
+   "q1_not": "3/10",
+   "q2": "3/4",
+   "q2_not": "1/4",
+   "via_first": "63/100",
+   "via_other": "3/40"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "35",
+   "593/900"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2d179ad61395f61d",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{7}{10}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{5}{9}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{9}{10}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 50 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "50 \\times \\tfrac{7}{10} = 35"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not windy: } 1 - \\tfrac{7}{10} = \\tfrac{3}{10}",
+      "\\text{after Windy, No sail: } 1 - \\tfrac{5}{9} = \\tfrac{4}{9}",
+      "\\text{after Not windy, Sails: } \\tfrac{9}{10}\\quad\\text{(given)}",
+      "\\text{after Not windy, No sail: } 1 - \\tfrac{9}{10} = \\tfrac{1}{10}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "3cf819b3fc8ef27a",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Sails}) = P(\\text{Windy, Sails}) + P(\\text{Not windy, Sails})",
+      "= \\tfrac{7}{10} \\times \\tfrac{5}{9} + \\tfrac{3}{10} \\times \\tfrac{9}{10}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{7}{18} + \\tfrac{27}{100} = \\tfrac{593}{900}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2d179ad61395f61d",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{7}{10}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{5}{9}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{9}{10}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 50 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "50 \\times \\tfrac{7}{10} = 35"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "3cf819b3fc8ef27a",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{7}{18} + \\tfrac{27}{100} = \\tfrac{593}{900}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "593/900",
+   "context": 0,
+   "expected": "35",
+   "n": 50,
+   "p": "7/10",
+   "p_not": "3/10",
+   "q1": "5/9",
+   "q1_not": "4/9",
+   "q2": "9/10",
+   "q2_not": "1/10",
+   "via_first": "7/18",
+   "via_other": "27/100"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "22",
+   "428/567"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8c1742526bf61071",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{2}{9}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{2}{7}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{8}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 99 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "99 \\times \\tfrac{2}{9} = 22"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{On time: } 1 - \\tfrac{2}{9} = \\tfrac{7}{9}",
+      "\\text{after Delayed, Not late: } 1 - \\tfrac{2}{7} = \\tfrac{5}{7}",
+      "\\text{after On time, Late: } \\tfrac{8}{9}\\quad\\text{(given)}",
+      "\\text{after On time, Not late: } 1 - \\tfrac{8}{9} = \\tfrac{1}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "c19396fa58bacf87",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Delayed, Late}) + P(\\text{On time, Late})",
+      "= \\tfrac{2}{9} \\times \\tfrac{2}{7} + \\tfrac{7}{9} \\times \\tfrac{8}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{4}{63} + \\tfrac{56}{81} = \\tfrac{428}{567}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8c1742526bf61071",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{2}{9}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{2}{7}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{8}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 99 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "99 \\times \\tfrac{2}{9} = 22"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "c19396fa58bacf87",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{4}{63} + \\tfrac{56}{81} = \\tfrac{428}{567}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "428/567",
+   "context": 1,
+   "expected": "22",
+   "n": 99,
+   "p": "2/9",
+   "p_not": "7/9",
+   "q1": "2/7",
+   "q1_not": "5/7",
+   "q2": "8/9",
+   "q2_not": "1/9",
+   "via_first": "4/63",
+   "via_other": "56/81"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "4",
+   "83/126"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6bee345ad48f3db0",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{2}{7}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{5}{9}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{7}{10}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 14 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "14 \\times \\tfrac{2}{7} = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{On time: } 1 - \\tfrac{2}{7} = \\tfrac{5}{7}",
+      "\\text{after Delayed, Not late: } 1 - \\tfrac{5}{9} = \\tfrac{4}{9}",
+      "\\text{after On time, Late: } \\tfrac{7}{10}\\quad\\text{(given)}",
+      "\\text{after On time, Not late: } 1 - \\tfrac{7}{10} = \\tfrac{3}{10}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "45d71867b9e2706d",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Delayed, Late}) + P(\\text{On time, Late})",
+      "= \\tfrac{2}{7} \\times \\tfrac{5}{9} + \\tfrac{5}{7} \\times \\tfrac{7}{10}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{10}{63} + \\tfrac{1}{2} = \\tfrac{83}{126}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6bee345ad48f3db0",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{2}{7}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{5}{9}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{7}{10}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 14 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "14 \\times \\tfrac{2}{7} = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "45d71867b9e2706d",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{10}{63} + \\tfrac{1}{2} = \\tfrac{83}{126}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "83/126",
+   "context": 1,
+   "expected": "4",
+   "n": 14,
+   "p": "2/7",
+   "p_not": "5/7",
+   "q1": "5/9",
+   "q1_not": "4/9",
+   "q2": "7/10",
+   "q2_not": "3/10",
+   "via_first": "10/63",
+   "via_other": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "48",
+   "8/15"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c2b5e0fc99429937",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{4}{9}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{7}{10}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{2}{5}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 108 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "108 \\times \\tfrac{4}{9} = 48"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{On time: } 1 - \\tfrac{4}{9} = \\tfrac{5}{9}",
+      "\\text{after Delayed, Not late: } 1 - \\tfrac{7}{10} = \\tfrac{3}{10}",
+      "\\text{after On time, Late: } \\tfrac{2}{5}\\quad\\text{(given)}",
+      "\\text{after On time, Not late: } 1 - \\tfrac{2}{5} = \\tfrac{3}{5}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "adacbc4cf0997da7",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Delayed, Late}) + P(\\text{On time, Late})",
+      "= \\tfrac{4}{9} \\times \\tfrac{7}{10} + \\tfrac{5}{9} \\times \\tfrac{2}{5}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{14}{45} + \\tfrac{2}{9} = \\tfrac{8}{15}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c2b5e0fc99429937",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{4}{9}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{7}{10}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{2}{5}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 108 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "108 \\times \\tfrac{4}{9} = 48"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "adacbc4cf0997da7",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{14}{45} + \\tfrac{2}{9} = \\tfrac{8}{15}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "8/15",
+   "context": 1,
+   "expected": "48",
+   "n": 108,
+   "p": "4/9",
+   "p_not": "5/9",
+   "q1": "7/10",
+   "q1_not": "3/10",
+   "q2": "2/5",
+   "q2_not": "3/5",
+   "via_first": "14/45",
+   "via_other": "2/9"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "42",
+   "47/72"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ae9d4608c1359118",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{7}{8}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{5}{7}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{2}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 48 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "48 \\times \\tfrac{7}{8} = 42"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not fresh: } 1 - \\tfrac{7}{8} = \\tfrac{1}{8}",
+      "\\text{after Fresh, No buy: } 1 - \\tfrac{5}{7} = \\tfrac{2}{7}",
+      "\\text{after Not fresh, Buys: } \\tfrac{2}{9}\\quad\\text{(given)}",
+      "\\text{after Not fresh, No buy: } 1 - \\tfrac{2}{9} = \\tfrac{7}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "f48b4cd154fc7195",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Buys}) = P(\\text{Fresh, Buys}) + P(\\text{Not fresh, Buys})",
+      "= \\tfrac{7}{8} \\times \\tfrac{5}{7} + \\tfrac{1}{8} \\times \\tfrac{2}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{5}{8} + \\tfrac{1}{36} = \\tfrac{47}{72}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ae9d4608c1359118",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{7}{8}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{5}{7}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{2}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 48 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "48 \\times \\tfrac{7}{8} = 42"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "f48b4cd154fc7195",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{5}{8} + \\tfrac{1}{36} = \\tfrac{47}{72}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "47/72",
+   "context": 2,
+   "expected": "42",
+   "n": 48,
+   "p": "7/8",
+   "p_not": "1/8",
+   "q1": "5/7",
+   "q1_not": "2/7",
+   "q2": "2/9",
+   "q2_not": "7/9",
+   "via_first": "5/8",
+   "via_other": "1/36"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "20",
+   "97/144"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "550b62836206fcf9",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{1}{4}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{4}{9}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{3}{4}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 80 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "80 \\times \\tfrac{1}{4} = 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{On time: } 1 - \\tfrac{1}{4} = \\tfrac{3}{4}",
+      "\\text{after Delayed, Not late: } 1 - \\tfrac{4}{9} = \\tfrac{5}{9}",
+      "\\text{after On time, Late: } \\tfrac{3}{4}\\quad\\text{(given)}",
+      "\\text{after On time, Not late: } 1 - \\tfrac{3}{4} = \\tfrac{1}{4}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "c089e85a5bce7e55",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Delayed, Late}) + P(\\text{On time, Late})",
+      "= \\tfrac{1}{4} \\times \\tfrac{4}{9} + \\tfrac{3}{4} \\times \\tfrac{3}{4}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{1}{9} + \\tfrac{9}{16} = \\tfrac{97}{144}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "550b62836206fcf9",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{1}{4}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{4}{9}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{3}{4}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 80 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "80 \\times \\tfrac{1}{4} = 20"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "c089e85a5bce7e55",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{1}{9} + \\tfrac{9}{16} = \\tfrac{97}{144}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "97/144",
+   "context": 1,
+   "expected": "20",
+   "n": 80,
+   "p": "1/4",
+   "p_not": "3/4",
+   "q1": "4/9",
+   "q1_not": "5/9",
+   "q2": "3/4",
+   "q2_not": "1/4",
+   "via_first": "1/9",
+   "via_other": "9/16"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "11",
+   "5/24"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1b111a9f5883d126",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{1}{8}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{2}{3}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{1}{7}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 88 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "88 \\times \\tfrac{1}{8} = 11"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not fresh: } 1 - \\tfrac{1}{8} = \\tfrac{7}{8}",
+      "\\text{after Fresh, No buy: } 1 - \\tfrac{2}{3} = \\tfrac{1}{3}",
+      "\\text{after Not fresh, Buys: } \\tfrac{1}{7}\\quad\\text{(given)}",
+      "\\text{after Not fresh, No buy: } 1 - \\tfrac{1}{7} = \\tfrac{6}{7}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "2aa9f614f0acd2e9",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Buys}) = P(\\text{Fresh, Buys}) + P(\\text{Not fresh, Buys})",
+      "= \\tfrac{1}{8} \\times \\tfrac{2}{3} + \\tfrac{7}{8} \\times \\tfrac{1}{7}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{1}{12} + \\tfrac{1}{8} = \\tfrac{5}{24}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1b111a9f5883d126",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{1}{8}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{2}{3}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{1}{7}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 88 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "88 \\times \\tfrac{1}{8} = 11"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "2aa9f614f0acd2e9",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{1}{12} + \\tfrac{1}{8} = \\tfrac{5}{24}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "5/24",
+   "context": 2,
+   "expected": "11",
+   "n": 88,
+   "p": "1/8",
+   "p_not": "7/8",
+   "q1": "2/3",
+   "q1_not": "1/3",
+   "q2": "1/7",
+   "q2_not": "6/7",
+   "via_first": "1/12",
+   "via_other": "1/8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "18",
+   "11/40"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e68fea1d779b8a9a",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{3}{5}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{3}{8}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{1}{8}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 30 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "30 \\times \\tfrac{3}{5} = 18"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not fresh: } 1 - \\tfrac{3}{5} = \\tfrac{2}{5}",
+      "\\text{after Fresh, No buy: } 1 - \\tfrac{3}{8} = \\tfrac{5}{8}",
+      "\\text{after Not fresh, Buys: } \\tfrac{1}{8}\\quad\\text{(given)}",
+      "\\text{after Not fresh, No buy: } 1 - \\tfrac{1}{8} = \\tfrac{7}{8}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "f1a438dc8c5cb532",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Buys}) = P(\\text{Fresh, Buys}) + P(\\text{Not fresh, Buys})",
+      "= \\tfrac{3}{5} \\times \\tfrac{3}{8} + \\tfrac{2}{5} \\times \\tfrac{1}{8}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{9}{40} + \\tfrac{1}{20} = \\tfrac{11}{40}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e68fea1d779b8a9a",
+   "instruction": "On any day, the probability that the bakery has fresh rolls is $\\tfrac{3}{5}$. When it has fresh rolls, the probability that Jonas buys his lunch there is $\\tfrac{3}{8}$. When it does not, the probability that Jonas buys his lunch there is $\\tfrac{1}{8}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 30 days, on how many days would you expect the bakery to have fresh rolls?",
+     "marks": 1,
+     "memo_steps": [
+      "30 \\times \\tfrac{3}{5} = 18"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "f1a438dc8c5cb532",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Jonas buys his lunch there.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{9}{40} + \\tfrac{1}{20} = \\tfrac{11}{40}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "11/40",
+   "context": 2,
+   "expected": "18",
+   "n": 30,
+   "p": "3/5",
+   "p_not": "2/5",
+   "q1": "3/8",
+   "q1_not": "5/8",
+   "q2": "1/8",
+   "q2_not": "7/8",
+   "via_first": "9/40",
+   "via_other": "1/20"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "42",
+   "1/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f50bc032e483b2a5",
+   "instruction": "On any day, the probability that it is sunny is $\\tfrac{3}{5}$. When it is sunny, the probability that Mei cycles to work is $\\tfrac{1}{6}$. When it is not sunny, the probability that Mei cycles to work is $\\tfrac{1}{4}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 70 days, on how many days would you expect it to be sunny?",
+     "marks": 1,
+     "memo_steps": [
+      "70 \\times \\tfrac{3}{5} = 42"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not sunny: } 1 - \\tfrac{3}{5} = \\tfrac{2}{5}",
+      "\\text{after Sunny, No cycle: } 1 - \\tfrac{1}{6} = \\tfrac{5}{6}",
+      "\\text{after Not sunny, Cycles: } \\tfrac{1}{4}\\quad\\text{(given)}",
+      "\\text{after Not sunny, No cycle: } 1 - \\tfrac{1}{4} = \\tfrac{3}{4}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "e18a139168e44a81",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Mei cycles to work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Cycles}) = P(\\text{Sunny, Cycles}) + P(\\text{Not sunny, Cycles})",
+      "= \\tfrac{3}{5} \\times \\tfrac{1}{6} + \\tfrac{2}{5} \\times \\tfrac{1}{4}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{1}{10} + \\tfrac{1}{10} = \\tfrac{1}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f50bc032e483b2a5",
+   "instruction": "On any day, the probability that it is sunny is $\\tfrac{3}{5}$. When it is sunny, the probability that Mei cycles to work is $\\tfrac{1}{6}$. When it is not sunny, the probability that Mei cycles to work is $\\tfrac{1}{4}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 70 days, on how many days would you expect it to be sunny?",
+     "marks": 1,
+     "memo_steps": [
+      "70 \\times \\tfrac{3}{5} = 42"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "e18a139168e44a81",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Mei cycles to work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{1}{10} + \\tfrac{1}{10} = \\tfrac{1}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "1/5",
+   "context": 3,
+   "expected": "42",
+   "n": 70,
+   "p": "3/5",
+   "p_not": "2/5",
+   "q1": "1/6",
+   "q1_not": "5/6",
+   "q2": "1/4",
+   "q2_not": "3/4",
+   "via_first": "1/10",
+   "via_other": "1/10"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "35",
+   "2/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "87dc00be16f03632",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{5}{8}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{4}{5}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{4}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 56 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "56 \\times \\tfrac{5}{8} = 35"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not windy: } 1 - \\tfrac{5}{8} = \\tfrac{3}{8}",
+      "\\text{after Windy, No sail: } 1 - \\tfrac{4}{5} = \\tfrac{1}{5}",
+      "\\text{after Not windy, Sails: } \\tfrac{4}{9}\\quad\\text{(given)}",
+      "\\text{after Not windy, No sail: } 1 - \\tfrac{4}{9} = \\tfrac{5}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "d6dc4edae3b16f7c",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Sails}) = P(\\text{Windy, Sails}) + P(\\text{Not windy, Sails})",
+      "= \\tfrac{5}{8} \\times \\tfrac{4}{5} + \\tfrac{3}{8} \\times \\tfrac{4}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{1}{2} + \\tfrac{1}{6} = \\tfrac{2}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "87dc00be16f03632",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{5}{8}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{4}{5}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{4}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 56 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "56 \\times \\tfrac{5}{8} = 35"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "d6dc4edae3b16f7c",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{1}{2} + \\tfrac{1}{6} = \\tfrac{2}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "2/3",
+   "context": 0,
+   "expected": "35",
+   "n": 56,
+   "p": "5/8",
+   "p_not": "3/8",
+   "q1": "4/5",
+   "q1_not": "1/5",
+   "q2": "4/9",
+   "q2_not": "5/9",
+   "via_first": "1/2",
+   "via_other": "1/6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "21",
+   "317/648"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "21724c22fcfa875a",
+   "instruction": "On any day, the probability that it is sunny is $\\tfrac{7}{9}$. When it is sunny, the probability that Mei cycles to work is $\\tfrac{3}{8}$. When it is not sunny, the probability that Mei cycles to work is $\\tfrac{8}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 27 days, on how many days would you expect it to be sunny?",
+     "marks": 1,
+     "memo_steps": [
+      "27 \\times \\tfrac{7}{9} = 21"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not sunny: } 1 - \\tfrac{7}{9} = \\tfrac{2}{9}",
+      "\\text{after Sunny, No cycle: } 1 - \\tfrac{3}{8} = \\tfrac{5}{8}",
+      "\\text{after Not sunny, Cycles: } \\tfrac{8}{9}\\quad\\text{(given)}",
+      "\\text{after Not sunny, No cycle: } 1 - \\tfrac{8}{9} = \\tfrac{1}{9}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "017a9cf0f3292567",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Mei cycles to work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Cycles}) = P(\\text{Sunny, Cycles}) + P(\\text{Not sunny, Cycles})",
+      "= \\tfrac{7}{9} \\times \\tfrac{3}{8} + \\tfrac{2}{9} \\times \\tfrac{8}{9}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{7}{24} + \\tfrac{16}{81} = \\tfrac{317}{648}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "21724c22fcfa875a",
+   "instruction": "On any day, the probability that it is sunny is $\\tfrac{7}{9}$. When it is sunny, the probability that Mei cycles to work is $\\tfrac{3}{8}$. When it is not sunny, the probability that Mei cycles to work is $\\tfrac{8}{9}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 27 days, on how many days would you expect it to be sunny?",
+     "marks": 1,
+     "memo_steps": [
+      "27 \\times \\tfrac{7}{9} = 21"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "017a9cf0f3292567",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Mei cycles to work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{7}{24} + \\tfrac{16}{81} = \\tfrac{317}{648}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "317/648",
+   "context": 3,
+   "expected": "21",
+   "n": 27,
+   "p": "7/9",
+   "p_not": "2/9",
+   "q1": "3/8",
+   "q1_not": "5/8",
+   "q2": "8/9",
+   "q2_not": "1/9",
+   "via_first": "7/24",
+   "via_other": "16/81"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "70",
+   "7/8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2488b81522290186",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{5}{6}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{9}{10}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{3}{4}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 84 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "84 \\times \\tfrac{5}{6} = 70"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Not windy: } 1 - \\tfrac{5}{6} = \\tfrac{1}{6}",
+      "\\text{after Windy, No sail: } 1 - \\tfrac{9}{10} = \\tfrac{1}{10}",
+      "\\text{after Not windy, Sails: } \\tfrac{3}{4}\\quad\\text{(given)}",
+      "\\text{after Not windy, No sail: } 1 - \\tfrac{3}{4} = \\tfrac{1}{4}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "b5d08af0e7b2bfb1",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Sails}) = P(\\text{Windy, Sails}) + P(\\text{Not windy, Sails})",
+      "= \\tfrac{5}{6} \\times \\tfrac{9}{10} + \\tfrac{1}{6} \\times \\tfrac{3}{4}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{3}{4} + \\tfrac{1}{8} = \\tfrac{7}{8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2488b81522290186",
+   "instruction": "On any day, the probability that it is windy is $\\tfrac{5}{6}$. When it is windy, the probability that Tomas goes sailing is $\\tfrac{9}{10}$. When it is not windy, the probability that Tomas goes sailing is $\\tfrac{3}{4}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 84 days, on how many days would you expect it to be windy?",
+     "marks": 1,
+     "memo_steps": [
+      "84 \\times \\tfrac{5}{6} = 70"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "b5d08af0e7b2bfb1",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Tomas goes sailing.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{3}{4} + \\tfrac{1}{8} = \\tfrac{7}{8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "7/8",
+   "context": 0,
+   "expected": "70",
+   "n": 84,
+   "p": "5/6",
+   "p_not": "1/6",
+   "q1": "9/10",
+   "q1_not": "1/10",
+   "q2": "3/4",
+   "q2_not": "1/4",
+   "via_first": "3/4",
+   "via_other": "1/8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "42",
+   "78/175"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ee017c464f057931",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{3}{5}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{1}{7}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{9}{10}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 70 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "70 \\times \\tfrac{3}{5} = 42"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{On time: } 1 - \\tfrac{3}{5} = \\tfrac{2}{5}",
+      "\\text{after Delayed, Not late: } 1 - \\tfrac{1}{7} = \\tfrac{6}{7}",
+      "\\text{after On time, Late: } \\tfrac{9}{10}\\quad\\text{(given)}",
+      "\\text{after On time, Not late: } 1 - \\tfrac{9}{10} = \\tfrac{1}{10}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "6f6b97da6c83b2ff",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Delayed, Late}) + P(\\text{On time, Late})",
+      "= \\tfrac{3}{5} \\times \\tfrac{1}{7} + \\tfrac{2}{5} \\times \\tfrac{9}{10}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{3}{35} + \\tfrac{9}{25} = \\tfrac{78}{175}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ee017c464f057931",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{3}{5}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{1}{7}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{9}{10}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 70 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "70 \\times \\tfrac{3}{5} = 42"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "6f6b97da6c83b2ff",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{3}{35} + \\tfrac{9}{25} = \\tfrac{78}{175}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "78/175",
+   "context": 1,
+   "expected": "42",
+   "n": 70,
+   "p": "3/5",
+   "p_not": "2/5",
+   "q1": "1/7",
+   "q1_not": "6/7",
+   "q2": "9/10",
+   "q2_not": "1/10",
+   "via_first": "3/35",
+   "via_other": "9/25"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "40",
+   "41/98"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "44a987cead8f6b3b",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{4}{7}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{5}{8}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{1}{7}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 70 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "70 \\times \\tfrac{4}{7} = 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{On time: } 1 - \\tfrac{4}{7} = \\tfrac{3}{7}",
+      "\\text{after Delayed, Not late: } 1 - \\tfrac{5}{8} = \\tfrac{3}{8}",
+      "\\text{after On time, Late: } \\tfrac{1}{7}\\quad\\text{(given)}",
+      "\\text{after On time, Not late: } 1 - \\tfrac{1}{7} = \\tfrac{6}{7}",
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "277dfcad100b7429",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "P(\\text{Late}) = P(\\text{Delayed, Late}) + P(\\text{On time, Late})",
+      "= \\tfrac{4}{7} \\times \\tfrac{5}{8} + \\tfrac{3}{7} \\times \\tfrac{1}{7}\\quad\\text{(M1 for one product)}",
+      "= \\tfrac{5}{14} + \\tfrac{3}{49} = \\tfrac{41}{98}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "44a987cead8f6b3b",
+   "instruction": "On any day, the probability that the morning train is delayed is $\\tfrac{4}{7}$. When the train is delayed, the probability that Priya is late for work is $\\tfrac{5}{8}$. When it is not delayed, the probability that Priya is late for work is $\\tfrac{1}{7}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "In a period of 70 days, on how many days would you expect the train to be delayed?",
+     "marks": 1,
+     "memo_steps": [
+      "70 \\times \\tfrac{4}{7} = 40"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Complete the tree diagram.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{M1 for two or three of the four right}"
+     ],
+     "memo_svg": "277dfcad100b7429",
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Find the probability that, on any day, Priya is late for work.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\tfrac{5}{14} + \\tfrac{3}{49} = \\tfrac{41}{98}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer": "41/98",
+   "context": 1,
+   "expected": "40",
+   "n": 70,
+   "p": "4/7",
+   "p_not": "3/7",
+   "q1": "5/8",
+   "q1_not": "3/8",
+   "q2": "1/7",
+   "q2_not": "6/7",
+   "via_first": "5/14",
+   "via_other": "3/49"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "expected"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 3,
+    "param_key": "answer"
+   }
+  ]
+ }
+}

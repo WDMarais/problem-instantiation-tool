@@ -1,0 +1,3032 @@
+{
+ "0": {
+  "canonicals": [
+   "-sin(x)",
+   "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(540^\\circ + x)\\cos(360^\\circ + x)}{\\cos(360^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(540^\\circ + x) = \\sin(180^\\circ + x) = -\\sin x",
+      "\\cos(360^\\circ + x) = \\cos x",
+      "\\cos(360^\\circ + x) = \\cos x",
+      "E = \\dfrac{(-\\sin x)\\cos x}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(540^\\circ + x)\\cos(360^\\circ + x)}{\\cos(360^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\sin x)\\cos x}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 540,
+   "f1_fn": "sin",
+   "f1_sign": 1,
+   "f2_base": 360,
+   "f2_fn": "cos",
+   "f2_sign": 1,
+   "f3_base": 360,
+   "f3_fn": "cos",
+   "f3_sign": 1,
+   "r_f1": "-S",
+   "r_f2": "C",
+   "r_f3": "C",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "-sin(x)",
+   "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(180^\\circ - x)\\cos(90^\\circ + x)}{\\sin(630^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(180^\\circ - x) = -\\cos x",
+      "\\cos(90^\\circ + x) = -\\sin x",
+      "\\sin(630^\\circ + x) = \\sin(270^\\circ + x) = -\\cos x",
+      "E = \\dfrac{(-\\cos x)(-\\sin x)}{(-\\cos x)} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } -\\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(180^\\circ - x)\\cos(90^\\circ + x)}{\\sin(630^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\cos x)(-\\sin x)}{(-\\cos x)} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 180,
+   "f1_fn": "cos",
+   "f1_sign": -1,
+   "f2_base": 90,
+   "f2_fn": "cos",
+   "f2_sign": 1,
+   "f3_base": 630,
+   "f3_fn": "sin",
+   "f3_sign": 1,
+   "r_f1": "-C",
+   "r_f2": "-S",
+   "r_f3": "-C",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-sin(x)",
+   "Interval.open(180, 360)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(450^\\circ - x)\\cos(270^\\circ + x)}{\\sin(-x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(450^\\circ - x) = \\cos(90^\\circ - x) = \\sin x",
+      "\\cos(270^\\circ + x) = \\sin x",
+      "\\sin(-x) = -\\sin x",
+      "E = \\dfrac{\\sin x\\sin x}{(-\\sin x)} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } -\\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in (180^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(450^\\circ - x)\\cos(270^\\circ + x)}{\\sin(-x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x\\sin x}{(-\\sin x)} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (180^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Interval.open(180, 360)",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 450,
+   "f1_fn": "cos",
+   "f1_sign": -1,
+   "f2_base": 270,
+   "f2_fn": "cos",
+   "f2_sign": 1,
+   "f3_base": 0,
+   "f3_fn": "sin",
+   "f3_sign": -1,
+   "r_f1": "S",
+   "r_f2": "S",
+   "r_f3": "-S",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "-sin(x)",
+   "Interval.open(180, 360)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(630^\\circ + x)\\sin(720^\\circ - x)}{\\sin(720^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(630^\\circ + x) = \\cos(270^\\circ + x) = \\sin x",
+      "\\sin(720^\\circ - x) = \\sin(-x) = -\\sin x",
+      "\\sin(720^\\circ + x) = \\sin x",
+      "E = \\dfrac{\\sin x(-\\sin x)}{\\sin x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } \\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in (180^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(630^\\circ + x)\\sin(720^\\circ - x)}{\\sin(720^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x(-\\sin x)}{\\sin x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (180^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Interval.open(180, 360)",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 630,
+   "f1_fn": "cos",
+   "f1_sign": 1,
+   "f2_base": 720,
+   "f2_fn": "sin",
+   "f2_sign": -1,
+   "f3_base": 720,
+   "f3_fn": "sin",
+   "f3_sign": 1,
+   "r_f1": "S",
+   "r_f2": "-S",
+   "r_f3": "S",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "sin(x)",
+   "Interval.open(0, 180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(630^\\circ + x)\\sin(180^\\circ + x)}{\\cos(450^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(630^\\circ + x) = \\cos(270^\\circ + x) = \\sin x",
+      "\\sin(180^\\circ + x) = -\\sin x",
+      "\\cos(450^\\circ + x) = \\cos(90^\\circ + x) = -\\sin x",
+      "E = \\dfrac{\\sin x(-\\sin x)}{(-\\sin x)} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\sin x \\ge 0",
+      "\\sin x \\ge 0:\\ x \\in [0^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}",
+      "E \\text{ is undefined where } -\\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(630^\\circ + x)\\sin(180^\\circ + x)}{\\cos(450^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x(-\\sin x)}{(-\\sin x)} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Interval.open(0, 180)",
+   "answer_simplify": "sin(x)",
+   "f1_base": 630,
+   "f1_fn": "cos",
+   "f1_sign": 1,
+   "f2_base": 180,
+   "f2_fn": "sin",
+   "f2_sign": 1,
+   "f3_base": 450,
+   "f3_fn": "cos",
+   "f3_sign": 1,
+   "r_f1": "S",
+   "r_f2": "-S",
+   "r_f3": "-S",
+   "ratio": "S",
+   "region": "Union({360}, Interval(0, 180))",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-cos(x)",
+   "Interval.open(90, 270)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(720^\\circ - x)\\cos(-x)}{\\cos(180^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(720^\\circ - x) = \\cos(-x) = \\cos x",
+      "\\cos(-x) = \\cos x",
+      "\\cos(180^\\circ - x) = -\\cos x",
+      "E = \\dfrac{\\cos x\\cos x}{(-\\cos x)} = -\\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\cos x \\ge 0",
+      "-\\cos x \\ge 0:\\ x \\in [90^\\circ;\\ 270^\\circ]",
+      "E \\text{ is undefined where } -\\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in (90^\\circ;\\ 270^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(720^\\circ - x)\\cos(-x)}{\\cos(180^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\cos x\\cos x}{(-\\cos x)} = -\\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (90^\\circ;\\ 270^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Interval.open(90, 270)",
+   "answer_simplify": "-cos(x)",
+   "f1_base": 720,
+   "f1_fn": "cos",
+   "f1_sign": -1,
+   "f2_base": 0,
+   "f2_fn": "cos",
+   "f2_sign": -1,
+   "f3_base": 180,
+   "f3_fn": "cos",
+   "f3_sign": -1,
+   "r_f1": "C",
+   "r_f2": "C",
+   "r_f3": "-C",
+   "ratio": "-C",
+   "region": "Interval(90, 270)",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "sin(x)",
+   "Interval.open(0, 180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(90^\\circ - x)\\sin(360^\\circ + x)}{\\cos(630^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(90^\\circ - x) = \\sin x",
+      "\\sin(360^\\circ + x) = \\sin x",
+      "\\cos(630^\\circ + x) = \\cos(270^\\circ + x) = \\sin x",
+      "E = \\dfrac{\\sin x\\sin x}{\\sin x} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\sin x \\ge 0",
+      "\\sin x \\ge 0:\\ x \\in [0^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}",
+      "E \\text{ is undefined where } \\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(90^\\circ - x)\\sin(360^\\circ + x)}{\\cos(630^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x\\sin x}{\\sin x} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Interval.open(0, 180)",
+   "answer_simplify": "sin(x)",
+   "f1_base": 90,
+   "f1_fn": "cos",
+   "f1_sign": -1,
+   "f2_base": 360,
+   "f2_fn": "sin",
+   "f2_sign": 1,
+   "f3_base": 630,
+   "f3_fn": "cos",
+   "f3_sign": 1,
+   "r_f1": "S",
+   "r_f2": "S",
+   "r_f3": "S",
+   "ratio": "S",
+   "region": "Union({360}, Interval(0, 180))",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-sin(x)",
+   "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(450^\\circ - x)\\cos(450^\\circ + x)}{\\cos(360^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(450^\\circ - x) = \\sin(90^\\circ - x) = \\cos x",
+      "\\cos(450^\\circ + x) = \\cos(90^\\circ + x) = -\\sin x",
+      "\\cos(360^\\circ + x) = \\cos x",
+      "E = \\dfrac{\\cos x(-\\sin x)}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(450^\\circ - x)\\cos(450^\\circ + x)}{\\cos(360^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\cos x(-\\sin x)}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 450,
+   "f1_fn": "sin",
+   "f1_sign": -1,
+   "f2_base": 450,
+   "f2_fn": "cos",
+   "f2_sign": 1,
+   "f3_base": 360,
+   "f3_fn": "cos",
+   "f3_sign": 1,
+   "r_f1": "C",
+   "r_f2": "-S",
+   "r_f3": "C",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "sin(x)",
+   "Interval.open(0, 180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(450^\\circ + x)\\sin(360^\\circ + x)}{\\cos(630^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(450^\\circ + x) = \\cos(90^\\circ + x) = -\\sin x",
+      "\\sin(360^\\circ + x) = \\sin x",
+      "\\cos(630^\\circ - x) = \\cos(270^\\circ - x) = -\\sin x",
+      "E = \\dfrac{(-\\sin x)\\sin x}{(-\\sin x)} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\sin x \\ge 0",
+      "\\sin x \\ge 0:\\ x \\in [0^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}",
+      "E \\text{ is undefined where } -\\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(450^\\circ + x)\\sin(360^\\circ + x)}{\\cos(630^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\sin x)\\sin x}{(-\\sin x)} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Interval.open(0, 180)",
+   "answer_simplify": "sin(x)",
+   "f1_base": 450,
+   "f1_fn": "cos",
+   "f1_sign": 1,
+   "f2_base": 360,
+   "f2_fn": "sin",
+   "f2_sign": 1,
+   "f3_base": 630,
+   "f3_fn": "cos",
+   "f3_sign": -1,
+   "r_f1": "-S",
+   "r_f2": "S",
+   "r_f3": "-S",
+   "ratio": "S",
+   "region": "Union({360}, Interval(0, 180))",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "sin(x)",
+   "Union({360}, Interval.Ropen(0, 90), Interval.Lopen(90, 180))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(-x)\\cos(540^\\circ + x)}{\\cos(720^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(-x) = -\\sin x",
+      "\\cos(540^\\circ + x) = \\cos(180^\\circ + x) = -\\cos x",
+      "\\cos(720^\\circ + x) = \\cos x",
+      "E = \\dfrac{(-\\sin x)(-\\cos x)}{\\cos x} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\sin x \\ge 0",
+      "\\sin x \\ge 0:\\ x \\in [0^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}",
+      "E \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (90^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(-x)\\cos(540^\\circ + x)}{\\cos(720^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\sin x)(-\\cos x)}{\\cos x} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (90^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({360}, Interval.Ropen(0, 90), Interval.Lopen(90, 180))",
+   "answer_simplify": "sin(x)",
+   "f1_base": 0,
+   "f1_fn": "sin",
+   "f1_sign": -1,
+   "f2_base": 540,
+   "f2_fn": "cos",
+   "f2_sign": 1,
+   "f3_base": 720,
+   "f3_fn": "cos",
+   "f3_sign": 1,
+   "r_f1": "-S",
+   "r_f2": "-C",
+   "r_f3": "C",
+   "ratio": "S",
+   "region": "Union({360}, Interval(0, 180))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "cos(x)",
+   "Union(Interval.Ropen(0, 90), Interval.Lopen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(180^\\circ - x)\\sin(450^\\circ - x)}{\\sin(630^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(180^\\circ - x) = -\\cos x",
+      "\\sin(450^\\circ - x) = \\sin(90^\\circ - x) = \\cos x",
+      "\\sin(630^\\circ + x) = \\sin(270^\\circ + x) = -\\cos x",
+      "E = \\dfrac{(-\\cos x)\\cos x}{(-\\cos x)} = \\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\cos x \\ge 0",
+      "\\cos x \\ge 0:\\ x \\in [0^\\circ;\\ 90^\\circ] \\cup [270^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } -\\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(180^\\circ - x)\\sin(450^\\circ - x)}{\\sin(630^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\cos x)\\cos x}{(-\\cos x)} = \\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union(Interval.Ropen(0, 90), Interval.Lopen(270, 360))",
+   "answer_simplify": "cos(x)",
+   "f1_base": 180,
+   "f1_fn": "cos",
+   "f1_sign": -1,
+   "f2_base": 450,
+   "f2_fn": "sin",
+   "f2_sign": -1,
+   "f3_base": 630,
+   "f3_fn": "sin",
+   "f3_sign": 1,
+   "r_f1": "-C",
+   "r_f2": "C",
+   "r_f3": "-C",
+   "ratio": "C",
+   "region": "Union(Interval(0, 90), Interval(270, 360))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "-sin(x)",
+   "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(-x)\\cos(720^\\circ - x)}{\\sin(450^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(-x) = -\\sin x",
+      "\\cos(720^\\circ - x) = \\cos(-x) = \\cos x",
+      "\\sin(450^\\circ + x) = \\sin(90^\\circ + x) = \\cos x",
+      "E = \\dfrac{(-\\sin x)\\cos x}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(-x)\\cos(720^\\circ - x)}{\\sin(450^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\sin x)\\cos x}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 0,
+   "f1_fn": "sin",
+   "f1_sign": -1,
+   "f2_base": 720,
+   "f2_fn": "cos",
+   "f2_sign": -1,
+   "f3_base": 450,
+   "f3_fn": "sin",
+   "f3_sign": 1,
+   "r_f1": "-S",
+   "r_f2": "C",
+   "r_f3": "C",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "sin(x)",
+   "Union({360}, Interval.Ropen(0, 90), Interval.Lopen(90, 180))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(-x)\\cos(540^\\circ + x)}{\\cos(720^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(-x) = -\\sin x",
+      "\\cos(540^\\circ + x) = \\cos(180^\\circ + x) = -\\cos x",
+      "\\cos(720^\\circ + x) = \\cos x",
+      "E = \\dfrac{(-\\sin x)(-\\cos x)}{\\cos x} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\sin x \\ge 0",
+      "\\sin x \\ge 0:\\ x \\in [0^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}",
+      "E \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (90^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(-x)\\cos(540^\\circ + x)}{\\cos(720^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\sin x)(-\\cos x)}{\\cos x} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (90^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({360}, Interval.Ropen(0, 90), Interval.Lopen(90, 180))",
+   "answer_simplify": "sin(x)",
+   "f1_base": 0,
+   "f1_fn": "sin",
+   "f1_sign": -1,
+   "f2_base": 540,
+   "f2_fn": "cos",
+   "f2_sign": 1,
+   "f3_base": 720,
+   "f3_fn": "cos",
+   "f3_sign": 1,
+   "r_f1": "-S",
+   "r_f2": "-C",
+   "r_f3": "C",
+   "ratio": "S",
+   "region": "Union({360}, Interval(0, 180))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "cos(x)",
+   "Union(Interval.Lopen(0, 90), Interval.Ropen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(180^\\circ + x)\\sin(450^\\circ - x)}{\\sin(540^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(180^\\circ + x) = -\\sin x",
+      "\\sin(450^\\circ - x) = \\sin(90^\\circ - x) = \\cos x",
+      "\\sin(540^\\circ + x) = \\sin(180^\\circ + x) = -\\sin x",
+      "E = \\dfrac{(-\\sin x)\\cos x}{(-\\sin x)} = \\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\cos x \\ge 0",
+      "\\cos x \\ge 0:\\ x \\in [0^\\circ;\\ 90^\\circ] \\cup [270^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } -\\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in (0^\\circ;\\ 90^\\circ] \\cup [270^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(180^\\circ + x)\\sin(450^\\circ - x)}{\\sin(540^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\sin x)\\cos x}{(-\\sin x)} = \\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (0^\\circ;\\ 90^\\circ] \\cup [270^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union(Interval.Lopen(0, 90), Interval.Ropen(270, 360))",
+   "answer_simplify": "cos(x)",
+   "f1_base": 180,
+   "f1_fn": "sin",
+   "f1_sign": 1,
+   "f2_base": 450,
+   "f2_fn": "sin",
+   "f2_sign": -1,
+   "f3_base": 540,
+   "f3_fn": "sin",
+   "f3_sign": 1,
+   "r_f1": "-S",
+   "r_f2": "C",
+   "r_f3": "-S",
+   "ratio": "C",
+   "region": "Union(Interval(0, 90), Interval(270, 360))",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "sin(x)",
+   "Union({360}, Interval.Ropen(0, 90), Interval.Lopen(90, 180))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(180^\\circ + x)\\sin(360^\\circ + x)}{\\sin(630^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(180^\\circ + x) = -\\cos x",
+      "\\sin(360^\\circ + x) = \\sin x",
+      "\\sin(630^\\circ - x) = \\sin(270^\\circ - x) = -\\cos x",
+      "E = \\dfrac{(-\\cos x)\\sin x}{(-\\cos x)} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\sin x \\ge 0",
+      "\\sin x \\ge 0:\\ x \\in [0^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}",
+      "E \\text{ is undefined where } -\\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (90^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(180^\\circ + x)\\sin(360^\\circ + x)}{\\sin(630^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\cos x)\\sin x}{(-\\cos x)} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (90^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({360}, Interval.Ropen(0, 90), Interval.Lopen(90, 180))",
+   "answer_simplify": "sin(x)",
+   "f1_base": 180,
+   "f1_fn": "cos",
+   "f1_sign": 1,
+   "f2_base": 360,
+   "f2_fn": "sin",
+   "f2_sign": 1,
+   "f3_base": 630,
+   "f3_fn": "sin",
+   "f3_sign": -1,
+   "r_f1": "-C",
+   "r_f2": "S",
+   "r_f3": "-C",
+   "ratio": "S",
+   "region": "Union({360}, Interval(0, 180))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "-sin(x)",
+   "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(180^\\circ - x)\\sin(630^\\circ - x)}{\\sin(450^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(180^\\circ - x) = \\sin x",
+      "\\sin(630^\\circ - x) = \\sin(270^\\circ - x) = -\\cos x",
+      "\\sin(450^\\circ - x) = \\sin(90^\\circ - x) = \\cos x",
+      "E = \\dfrac{\\sin x(-\\cos x)}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(180^\\circ - x)\\sin(630^\\circ - x)}{\\sin(450^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x(-\\cos x)}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 180,
+   "f1_fn": "sin",
+   "f1_sign": -1,
+   "f2_base": 630,
+   "f2_fn": "sin",
+   "f2_sign": -1,
+   "f3_base": 450,
+   "f3_fn": "sin",
+   "f3_sign": -1,
+   "r_f1": "S",
+   "r_f2": "-C",
+   "r_f3": "C",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-cos(x)",
+   "Union(Interval.Ropen(90, 180), Interval.Lopen(180, 270))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(360^\\circ - x)\\cos(360^\\circ + x)}{\\sin(720^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(360^\\circ - x) = \\sin(-x) = -\\sin x",
+      "\\cos(360^\\circ + x) = \\cos x",
+      "\\sin(720^\\circ + x) = \\sin x",
+      "E = \\dfrac{(-\\sin x)\\cos x}{\\sin x} = -\\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\cos x \\ge 0",
+      "-\\cos x \\ge 0:\\ x \\in [90^\\circ;\\ 270^\\circ]",
+      "E \\text{ is undefined where } \\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in [90^\\circ;\\ 180^\\circ) \\cup (180^\\circ;\\ 270^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(360^\\circ - x)\\cos(360^\\circ + x)}{\\sin(720^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\sin x)\\cos x}{\\sin x} = -\\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [90^\\circ;\\ 180^\\circ) \\cup (180^\\circ;\\ 270^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union(Interval.Ropen(90, 180), Interval.Lopen(180, 270))",
+   "answer_simplify": "-cos(x)",
+   "f1_base": 360,
+   "f1_fn": "sin",
+   "f1_sign": -1,
+   "f2_base": 360,
+   "f2_fn": "cos",
+   "f2_sign": 1,
+   "f3_base": 720,
+   "f3_fn": "sin",
+   "f3_sign": 1,
+   "r_f1": "-S",
+   "r_f2": "C",
+   "r_f3": "S",
+   "ratio": "-C",
+   "region": "Interval(90, 270)",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "sin(x)",
+   "Interval.open(0, 180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(540^\\circ - x)\\sin(180^\\circ - x)}{\\cos(90^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(540^\\circ - x) = \\sin(180^\\circ - x) = \\sin x",
+      "\\sin(180^\\circ - x) = \\sin x",
+      "\\cos(90^\\circ - x) = \\sin x",
+      "E = \\dfrac{\\sin x\\sin x}{\\sin x} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\sin x \\ge 0",
+      "\\sin x \\ge 0:\\ x \\in [0^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}",
+      "E \\text{ is undefined where } \\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(540^\\circ - x)\\sin(180^\\circ - x)}{\\cos(90^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x\\sin x}{\\sin x} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Interval.open(0, 180)",
+   "answer_simplify": "sin(x)",
+   "f1_base": 540,
+   "f1_fn": "sin",
+   "f1_sign": -1,
+   "f2_base": 180,
+   "f2_fn": "sin",
+   "f2_sign": -1,
+   "f3_base": 90,
+   "f3_fn": "cos",
+   "f3_sign": -1,
+   "r_f1": "S",
+   "r_f2": "S",
+   "r_f3": "S",
+   "ratio": "S",
+   "region": "Union({360}, Interval(0, 180))",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "-sin(x)",
+   "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(540^\\circ - x)\\sin(270^\\circ + x)}{\\cos(720^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(540^\\circ - x) = \\sin(180^\\circ - x) = \\sin x",
+      "\\sin(270^\\circ + x) = -\\cos x",
+      "\\cos(720^\\circ + x) = \\cos x",
+      "E = \\dfrac{\\sin x(-\\cos x)}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(540^\\circ - x)\\sin(270^\\circ + x)}{\\cos(720^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x(-\\cos x)}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 540,
+   "f1_fn": "sin",
+   "f1_sign": -1,
+   "f2_base": 270,
+   "f2_fn": "sin",
+   "f2_sign": 1,
+   "f3_base": 720,
+   "f3_fn": "cos",
+   "f3_sign": 1,
+   "r_f1": "S",
+   "r_f2": "-C",
+   "r_f3": "C",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "cos(x)",
+   "Union(Interval.Lopen(0, 90), Interval.Ropen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(630^\\circ + x)\\sin(270^\\circ - x)}{\\sin(360^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(630^\\circ + x) = \\cos(270^\\circ + x) = \\sin x",
+      "\\sin(270^\\circ - x) = -\\cos x",
+      "\\sin(360^\\circ - x) = \\sin(-x) = -\\sin x",
+      "E = \\dfrac{\\sin x(-\\cos x)}{(-\\sin x)} = \\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\cos x \\ge 0",
+      "\\cos x \\ge 0:\\ x \\in [0^\\circ;\\ 90^\\circ] \\cup [270^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } -\\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in (0^\\circ;\\ 90^\\circ] \\cup [270^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(630^\\circ + x)\\sin(270^\\circ - x)}{\\sin(360^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x(-\\cos x)}{(-\\sin x)} = \\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (0^\\circ;\\ 90^\\circ] \\cup [270^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union(Interval.Lopen(0, 90), Interval.Ropen(270, 360))",
+   "answer_simplify": "cos(x)",
+   "f1_base": 630,
+   "f1_fn": "cos",
+   "f1_sign": 1,
+   "f2_base": 270,
+   "f2_fn": "sin",
+   "f2_sign": -1,
+   "f3_base": 360,
+   "f3_fn": "sin",
+   "f3_sign": -1,
+   "r_f1": "S",
+   "r_f2": "-C",
+   "r_f3": "-S",
+   "ratio": "C",
+   "region": "Union(Interval(0, 90), Interval(270, 360))",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "-sin(x)",
+   "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(630^\\circ + x)\\sin(270^\\circ - x)}{\\cos(360^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(630^\\circ + x) = \\cos(270^\\circ + x) = \\sin x",
+      "\\sin(270^\\circ - x) = -\\cos x",
+      "\\cos(360^\\circ + x) = \\cos x",
+      "E = \\dfrac{\\sin x(-\\cos x)}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(630^\\circ + x)\\sin(270^\\circ - x)}{\\cos(360^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x(-\\cos x)}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 630,
+   "f1_fn": "cos",
+   "f1_sign": 1,
+   "f2_base": 270,
+   "f2_fn": "sin",
+   "f2_sign": -1,
+   "f3_base": 360,
+   "f3_fn": "cos",
+   "f3_sign": 1,
+   "r_f1": "S",
+   "r_f2": "-C",
+   "r_f3": "C",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-cos(x)",
+   "Union(Interval.Ropen(90, 180), Interval.Lopen(180, 270))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(90^\\circ - x)\\cos(270^\\circ - x)}{\\sin(540^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(90^\\circ - x) = \\cos x",
+      "\\cos(270^\\circ - x) = -\\sin x",
+      "\\sin(540^\\circ - x) = \\sin(180^\\circ - x) = \\sin x",
+      "E = \\dfrac{\\cos x(-\\sin x)}{\\sin x} = -\\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\cos x \\ge 0",
+      "-\\cos x \\ge 0:\\ x \\in [90^\\circ;\\ 270^\\circ]",
+      "E \\text{ is undefined where } \\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in [90^\\circ;\\ 180^\\circ) \\cup (180^\\circ;\\ 270^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(90^\\circ - x)\\cos(270^\\circ - x)}{\\sin(540^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\cos x(-\\sin x)}{\\sin x} = -\\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [90^\\circ;\\ 180^\\circ) \\cup (180^\\circ;\\ 270^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union(Interval.Ropen(90, 180), Interval.Lopen(180, 270))",
+   "answer_simplify": "-cos(x)",
+   "f1_base": 90,
+   "f1_fn": "sin",
+   "f1_sign": -1,
+   "f2_base": 270,
+   "f2_fn": "cos",
+   "f2_sign": -1,
+   "f3_base": 540,
+   "f3_fn": "sin",
+   "f3_sign": -1,
+   "r_f1": "C",
+   "r_f2": "-S",
+   "r_f3": "S",
+   "ratio": "-C",
+   "region": "Interval(90, 270)",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "-sin(x)",
+   "Interval.open(180, 360)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(-x)\\cos(630^\\circ - x)}{\\cos(90^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(-x) = -\\sin x",
+      "\\cos(630^\\circ - x) = \\cos(270^\\circ - x) = -\\sin x",
+      "\\cos(90^\\circ + x) = -\\sin x",
+      "E = \\dfrac{(-\\sin x)(-\\sin x)}{(-\\sin x)} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } -\\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in (180^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(-x)\\cos(630^\\circ - x)}{\\cos(90^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\sin x)(-\\sin x)}{(-\\sin x)} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (180^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Interval.open(180, 360)",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 0,
+   "f1_fn": "sin",
+   "f1_sign": -1,
+   "f2_base": 630,
+   "f2_fn": "cos",
+   "f2_sign": -1,
+   "f3_base": 90,
+   "f3_fn": "cos",
+   "f3_sign": 1,
+   "r_f1": "-S",
+   "r_f2": "-S",
+   "r_f3": "-S",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "-sin(x)",
+   "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(270^\\circ - x)\\sin(630^\\circ - x)}{\\sin(630^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(270^\\circ - x) = -\\sin x",
+      "\\sin(630^\\circ - x) = \\sin(270^\\circ - x) = -\\cos x",
+      "\\sin(630^\\circ + x) = \\sin(270^\\circ + x) = -\\cos x",
+      "E = \\dfrac{(-\\sin x)(-\\cos x)}{(-\\cos x)} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } -\\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(270^\\circ - x)\\sin(630^\\circ - x)}{\\sin(630^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\sin x)(-\\cos x)}{(-\\cos x)} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 270,
+   "f1_fn": "cos",
+   "f1_sign": -1,
+   "f2_base": 630,
+   "f2_fn": "sin",
+   "f2_sign": -1,
+   "f3_base": 630,
+   "f3_fn": "sin",
+   "f3_sign": 1,
+   "r_f1": "-S",
+   "r_f2": "-C",
+   "r_f3": "-C",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "sin(x)",
+   "Union({360}, Interval.Ropen(0, 90), Interval.Lopen(90, 180))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(270^\\circ + x)\\sin(540^\\circ + x)}{\\sin(90^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(270^\\circ + x) = -\\cos x",
+      "\\sin(540^\\circ + x) = \\sin(180^\\circ + x) = -\\sin x",
+      "\\sin(90^\\circ - x) = \\cos x",
+      "E = \\dfrac{(-\\cos x)(-\\sin x)}{\\cos x} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\sin x \\ge 0",
+      "\\sin x \\ge 0:\\ x \\in [0^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}",
+      "E \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (90^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(270^\\circ + x)\\sin(540^\\circ + x)}{\\sin(90^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\cos x)(-\\sin x)}{\\cos x} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (90^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({360}, Interval.Ropen(0, 90), Interval.Lopen(90, 180))",
+   "answer_simplify": "sin(x)",
+   "f1_base": 270,
+   "f1_fn": "sin",
+   "f1_sign": 1,
+   "f2_base": 540,
+   "f2_fn": "sin",
+   "f2_sign": 1,
+   "f3_base": 90,
+   "f3_fn": "sin",
+   "f3_sign": -1,
+   "r_f1": "-C",
+   "r_f2": "-S",
+   "r_f3": "C",
+   "ratio": "S",
+   "region": "Union({360}, Interval(0, 180))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "sin(x)",
+   "Union({360}, Interval.Ropen(0, 90), Interval.Lopen(90, 180))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(360^\\circ + x)\\sin(630^\\circ - x)}{\\cos(180^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(360^\\circ + x) = \\sin x",
+      "\\sin(630^\\circ - x) = \\sin(270^\\circ - x) = -\\cos x",
+      "\\cos(180^\\circ - x) = -\\cos x",
+      "E = \\dfrac{\\sin x(-\\cos x)}{(-\\cos x)} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\sin x \\ge 0",
+      "\\sin x \\ge 0:\\ x \\in [0^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}",
+      "E \\text{ is undefined where } -\\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (90^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(360^\\circ + x)\\sin(630^\\circ - x)}{\\cos(180^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x(-\\cos x)}{(-\\cos x)} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [0^\\circ;\\ 90^\\circ) \\cup (90^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({360}, Interval.Ropen(0, 90), Interval.Lopen(90, 180))",
+   "answer_simplify": "sin(x)",
+   "f1_base": 360,
+   "f1_fn": "sin",
+   "f1_sign": 1,
+   "f2_base": 630,
+   "f2_fn": "sin",
+   "f2_sign": -1,
+   "f3_base": 180,
+   "f3_fn": "cos",
+   "f3_sign": -1,
+   "r_f1": "S",
+   "r_f2": "-C",
+   "r_f3": "-C",
+   "ratio": "S",
+   "region": "Union({360}, Interval(0, 180))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "sin(x)",
+   "Interval.open(0, 180)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(450^\\circ - x)\\cos(630^\\circ - x)}{\\sin(720^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(450^\\circ - x) = \\cos(90^\\circ - x) = \\sin x",
+      "\\cos(630^\\circ - x) = \\cos(270^\\circ - x) = -\\sin x",
+      "\\sin(720^\\circ - x) = \\sin(-x) = -\\sin x",
+      "E = \\dfrac{\\sin x(-\\sin x)}{(-\\sin x)} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = \\sin x \\ge 0",
+      "\\sin x \\ge 0:\\ x \\in [0^\\circ;\\ 180^\\circ] \\cup \\{360^\\circ\\}",
+      "E \\text{ is undefined where } -\\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(450^\\circ - x)\\cos(630^\\circ - x)}{\\sin(720^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x(-\\sin x)}{(-\\sin x)} = \\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (0^\\circ;\\ 180^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Interval.open(0, 180)",
+   "answer_simplify": "sin(x)",
+   "f1_base": 450,
+   "f1_fn": "cos",
+   "f1_sign": -1,
+   "f2_base": 630,
+   "f2_fn": "cos",
+   "f2_sign": -1,
+   "f3_base": 720,
+   "f3_fn": "sin",
+   "f3_sign": -1,
+   "r_f1": "S",
+   "r_f2": "-S",
+   "r_f3": "-S",
+   "ratio": "S",
+   "region": "Union({360}, Interval(0, 180))",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-sin(x)",
+   "Interval.open(180, 360)"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(-x)\\sin(-x)}{\\sin(540^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\sin(-x) = -\\sin x",
+      "\\sin(-x) = -\\sin x",
+      "\\sin(540^\\circ + x) = \\sin(180^\\circ + x) = -\\sin x",
+      "E = \\dfrac{(-\\sin x)(-\\sin x)}{(-\\sin x)} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } -\\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in (180^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\sin(-x)\\sin(-x)}{\\sin(540^\\circ + x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\sin x)(-\\sin x)}{(-\\sin x)} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in (180^\\circ;\\ 360^\\circ)"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Interval.open(180, 360)",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 0,
+   "f1_fn": "sin",
+   "f1_sign": -1,
+   "f2_base": 0,
+   "f2_fn": "sin",
+   "f2_sign": -1,
+   "f3_base": 540,
+   "f3_fn": "sin",
+   "f3_sign": 1,
+   "r_f1": "-S",
+   "r_f2": "-S",
+   "r_f3": "-S",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-sin(x)",
+   "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(630^\\circ - x)\\sin(90^\\circ + x)}{\\cos(-x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(630^\\circ - x) = \\cos(270^\\circ - x) = -\\sin x",
+      "\\sin(90^\\circ + x) = \\cos x",
+      "\\cos(-x) = \\cos x",
+      "E = \\dfrac{(-\\sin x)\\cos x}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\sin x \\ge 0",
+      "-\\sin x \\ge 0:\\ x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 360^\\circ]",
+      "E \\text{ is undefined where } \\cos x = 0:\\ x = 90^\\circ,\\ 270^\\circ",
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(630^\\circ - x)\\sin(90^\\circ + x)}{\\cos(-x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{(-\\sin x)\\cos x}{\\cos x} = -\\sin x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in \\{0^\\circ\\} \\cup [180^\\circ;\\ 270^\\circ) \\cup (270^\\circ;\\ 360^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union({0}, Interval.Ropen(180, 270), Interval.Lopen(270, 360))",
+   "answer_simplify": "-sin(x)",
+   "f1_base": 630,
+   "f1_fn": "cos",
+   "f1_sign": -1,
+   "f2_base": 90,
+   "f2_fn": "sin",
+   "f2_sign": 1,
+   "f3_base": 0,
+   "f3_fn": "cos",
+   "f3_sign": -1,
+   "r_f1": "-S",
+   "r_f2": "C",
+   "r_f3": "C",
+   "ratio": "-S",
+   "region": "Union({0}, Interval(180, 360))",
+   "undefined": "{90, 270}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "-cos(x)",
+   "Union(Interval.Ropen(90, 180), Interval.Lopen(180, 270))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(450^\\circ - x)\\cos(180^\\circ + x)}{\\sin(180^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\cos(450^\\circ - x) = \\cos(90^\\circ - x) = \\sin x",
+      "\\cos(180^\\circ + x) = -\\cos x",
+      "\\sin(180^\\circ - x) = \\sin x",
+      "E = \\dfrac{\\sin x(-\\cos x)}{\\sin x} = -\\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "\\sqrt{E} \\text{ is real where } E = -\\cos x \\ge 0",
+      "-\\cos x \\ge 0:\\ x \\in [90^\\circ;\\ 270^\\circ]",
+      "E \\text{ is undefined where } \\sin x = 0:\\ x = 0^\\circ,\\ 180^\\circ,\\ 360^\\circ",
+      "x \\in [90^\\circ;\\ 180^\\circ) \\cup (180^\\circ;\\ 270^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Given: $E = \\dfrac{\\cos(450^\\circ - x)\\cos(180^\\circ + x)}{\\sin(180^\\circ - x)}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify $E$ to a single trigonometric ratio of $x$.",
+     "marks": 4,
+     "memo_steps": [
+      "E = \\dfrac{\\sin x(-\\cos x)}{\\sin x} = -\\cos x"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "For which values of $x \\in [0^\\circ;\\ 360^\\circ]$ is $\\sqrt{E}$ real?",
+     "marks": 2,
+     "memo_steps": [
+      "x \\in [90^\\circ;\\ 180^\\circ) \\cup (180^\\circ;\\ 270^\\circ]"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_real": "Union(Interval.Ropen(90, 180), Interval.Lopen(180, 270))",
+   "answer_simplify": "-cos(x)",
+   "f1_base": 450,
+   "f1_fn": "cos",
+   "f1_sign": -1,
+   "f2_base": 180,
+   "f2_fn": "cos",
+   "f2_sign": 1,
+   "f3_base": 180,
+   "f3_fn": "sin",
+   "f3_sign": -1,
+   "r_f1": "S",
+   "r_f2": "-C",
+   "r_f3": "S",
+   "ratio": "-C",
+   "region": "Interval(90, 270)",
+   "undefined": "{0, 180, 360}"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_simplify"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "answer_real"
+   }
+  ]
+ }
+}

@@ -1,0 +1,3302 @@
+{
+ "0": {
+  "canonicals": [
+   "-3*a/7 + 3*b/7",
+   "4*a/7 - b/7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b3a90b13dd5190c6",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 3$, and $N$ is on $AB$ with $BN : NA = 4 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{3}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{7}\\mathbf{a} + \\tfrac{3}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{3}{7}\\mathbf{b} + \\tfrac{4}{7}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{4}{7}\\mathbf{a} - \\tfrac{1}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{16}{7}\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{4}{7}\\mathbf{b} + \\tfrac{16}{7}\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{16}{7}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b3a90b13dd5190c6",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 3$, and $N$ is on $AB$ with $BN : NA = 4 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{3}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{7}\\mathbf{a} + \\tfrac{3}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{4}{7}\\mathbf{a} - \\tfrac{1}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{16}{7}\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{16}{7}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 4,
+   "lam": "4",
+   "mb": 3,
+   "mq": "16*a/7 - 4*b/7",
+   "na": 3,
+   "om": 4,
+   "oq": "16*a/7",
+   "route": "4*a/7 - b/7",
+   "side": "-3*a/7 + 3*b/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "-a/4 + b/4",
+   "3*a/4 - 7*b/12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a2e2d5a636da58bc",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 1$, and $N$ is on $AB$ with $BN : NA = 3 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{4}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{4}\\mathbf{a} + \\tfrac{1}{4}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{6}\\mathbf{b} + \\tfrac{3}{4}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{3}{4}\\mathbf{a} - \\tfrac{7}{12}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{15}{14}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{5}{6}\\mathbf{b} + \\tfrac{15}{14}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{15}{14}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a2e2d5a636da58bc",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 1$, and $N$ is on $AB$ with $BN : NA = 3 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{4}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{4}\\mathbf{a} + \\tfrac{1}{4}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{3}{4}\\mathbf{a} - \\tfrac{7}{12}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{15}{14}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{15}{14}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 3,
+   "lam": "10/7",
+   "mb": 1,
+   "mq": "15*a/14 - 5*b/6",
+   "na": 1,
+   "om": 5,
+   "oq": "15*a/14",
+   "route": "3*a/4 - 7*b/12",
+   "side": "-a/4 + b/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-a/6 + b/6",
+   "5*a/6 - 2*b/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9f63067ab7354d31",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 1$, and $N$ is on $AB$ with $BN : NA = 5 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{6}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{6}\\mathbf{a} + \\tfrac{1}{6}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{6}\\mathbf{b} + \\tfrac{5}{6}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{5}{6}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{25}{24}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{5}{6}\\mathbf{b} + \\tfrac{25}{24}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{25}{24}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9f63067ab7354d31",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 1$, and $N$ is on $AB$ with $BN : NA = 5 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{6}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{6}\\mathbf{a} + \\tfrac{1}{6}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{5}{6}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{25}{24}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{25}{24}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 5,
+   "lam": "5/4",
+   "mb": 1,
+   "mq": "25*a/24 - 5*b/6",
+   "na": 1,
+   "om": 5,
+   "oq": "25*a/24",
+   "route": "5*a/6 - 2*b/3",
+   "side": "-a/6 + b/6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "-a/6 + b/6",
+   "5*a/6 - 2*b/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9f63067ab7354d31",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 1$, and $N$ is on $AB$ with $BN : NA = 5 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{6}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{6}\\mathbf{a} + \\tfrac{1}{6}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{6}\\mathbf{b} + \\tfrac{5}{6}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{5}{6}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{25}{24}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{5}{6}\\mathbf{b} + \\tfrac{25}{24}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{25}{24}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9f63067ab7354d31",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 1$, and $N$ is on $AB$ with $BN : NA = 5 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{6}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{6}\\mathbf{a} + \\tfrac{1}{6}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{5}{6}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{25}{24}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{25}{24}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 5,
+   "lam": "5/4",
+   "mb": 1,
+   "mq": "25*a/24 - 5*b/6",
+   "na": 1,
+   "om": 5,
+   "oq": "25*a/24",
+   "route": "5*a/6 - 2*b/3",
+   "side": "-a/6 + b/6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "-3*a/8 + 3*b/8",
+   "5*a/8 - 11*b/56"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4eabcf6638c92c3b",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 3$, and $N$ is on $AB$ with $BN : NA = 5 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{3}{8}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{8}\\mathbf{a} + \\tfrac{3}{8}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{3}{7}\\mathbf{b} + \\tfrac{5}{8}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{5}{8}\\mathbf{a} - \\tfrac{11}{56}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{20}{11}\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{4}{7}\\mathbf{b} + \\tfrac{20}{11}\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{20}{11}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4eabcf6638c92c3b",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 3$, and $N$ is on $AB$ with $BN : NA = 5 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{3}{8}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{8}\\mathbf{a} + \\tfrac{3}{8}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{5}{8}\\mathbf{a} - \\tfrac{11}{56}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{20}{11}\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{20}{11}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 5,
+   "lam": "32/11",
+   "mb": 3,
+   "mq": "20*a/11 - 4*b/7",
+   "na": 3,
+   "om": 4,
+   "oq": "20*a/11",
+   "route": "5*a/8 - 11*b/56",
+   "side": "-3*a/8 + 3*b/8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-5*a/9 + 5*b/9",
+   "4*a/9 - 5*b/72"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8fd1466e4bea4bb6",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 3$, and $N$ is on $AB$ with $BN : NA = 4 : 5$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{5}{9}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{5}{9}\\mathbf{a} + \\tfrac{5}{9}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{3}{8}\\mathbf{b} + \\tfrac{4}{9}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{4}{9}\\mathbf{a} - \\tfrac{5}{72}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 4\\mathbf{a} - \\tfrac{5}{8}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{5}{8}\\mathbf{b} + 4\\mathbf{a} - \\tfrac{5}{8}\\mathbf{b}",
+      "\\overrightarrow{OQ} = 4\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8fd1466e4bea4bb6",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 3$, and $N$ is on $AB$ with $BN : NA = 4 : 5$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{5}{9}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{5}{9}\\mathbf{a} + \\tfrac{5}{9}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{4}{9}\\mathbf{a} - \\tfrac{5}{72}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 4\\mathbf{a} - \\tfrac{5}{8}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = 4\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 4,
+   "lam": "9",
+   "mb": 3,
+   "mq": "4*a - 5*b/8",
+   "na": 5,
+   "om": 5,
+   "oq": "4*a",
+   "route": "4*a/9 - 5*b/72",
+   "side": "-5*a/9 + 5*b/9"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "-3*a/7 + 3*b/7",
+   "4*a/7 - 9*b/28"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "880ec4926b37ef8e",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 3 : 1$, and $N$ is on $AB$ with $BN : NA = 4 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{3}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{7}\\mathbf{a} + \\tfrac{3}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{4}\\mathbf{b} + \\tfrac{4}{7}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{4}{7}\\mathbf{a} - \\tfrac{9}{28}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{4}{3}\\mathbf{a} - \\tfrac{3}{4}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{3}{4}\\mathbf{b} + \\tfrac{4}{3}\\mathbf{a} - \\tfrac{3}{4}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{4}{3}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "880ec4926b37ef8e",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 3 : 1$, and $N$ is on $AB$ with $BN : NA = 4 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{3}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{7}\\mathbf{a} + \\tfrac{3}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{4}{7}\\mathbf{a} - \\tfrac{9}{28}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{4}{3}\\mathbf{a} - \\tfrac{3}{4}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{4}{3}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 4,
+   "lam": "7/3",
+   "mb": 1,
+   "mq": "4*a/3 - 3*b/4",
+   "na": 3,
+   "om": 3,
+   "oq": "4*a/3",
+   "route": "4*a/7 - 9*b/28",
+   "side": "-3*a/7 + 3*b/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-a/6 + b/6",
+   "5*a/6 - b/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3b29d5adeccb0362",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 1$, and $N$ is on $AB$ with $BN : NA = 5 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{6}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{6}\\mathbf{a} + \\tfrac{1}{6}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{3}\\mathbf{b} + \\tfrac{5}{6}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{5}{6}\\mathbf{a} - \\tfrac{1}{2}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{10}{9}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{2}{3}\\mathbf{b} + \\tfrac{10}{9}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{10}{9}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3b29d5adeccb0362",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 1$, and $N$ is on $AB$ with $BN : NA = 5 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{6}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{6}\\mathbf{a} + \\tfrac{1}{6}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{5}{6}\\mathbf{a} - \\tfrac{1}{2}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{10}{9}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{10}{9}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 5,
+   "lam": "4/3",
+   "mb": 1,
+   "mq": "10*a/9 - 2*b/3",
+   "na": 1,
+   "om": 2,
+   "oq": "10*a/9",
+   "route": "5*a/6 - b/2",
+   "side": "-a/6 + b/6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "-3*a/7 + 3*b/7",
+   "4*a/7 - 13*b/35"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "89a7b5dea28eb3c0",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 1$, and $N$ is on $AB$ with $BN : NA = 4 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{3}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{7}\\mathbf{a} + \\tfrac{3}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{5}\\mathbf{b} + \\tfrac{4}{7}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{4}{7}\\mathbf{a} - \\tfrac{13}{35}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{16}{13}\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{4}{5}\\mathbf{b} + \\tfrac{16}{13}\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{16}{13}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "89a7b5dea28eb3c0",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 1$, and $N$ is on $AB$ with $BN : NA = 4 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{3}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{7}\\mathbf{a} + \\tfrac{3}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{4}{7}\\mathbf{a} - \\tfrac{13}{35}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{16}{13}\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{16}{13}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 4,
+   "lam": "28/13",
+   "mb": 1,
+   "mq": "16*a/13 - 4*b/5",
+   "na": 3,
+   "om": 4,
+   "oq": "16*a/13",
+   "route": "4*a/7 - 13*b/35",
+   "side": "-3*a/7 + 3*b/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "-2*a/5 + 2*b/5",
+   "3*a/5 - 7*b/45"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "49899b3921c242c5",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 4$, and $N$ is on $AB$ with $BN : NA = 3 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{2}{5}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{2}{5}\\mathbf{a} + \\tfrac{2}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{4}{9}\\mathbf{b} + \\tfrac{3}{5}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{3}{5}\\mathbf{a} - \\tfrac{7}{45}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{15}{7}\\mathbf{a} - \\tfrac{5}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{5}{9}\\mathbf{b} + \\tfrac{15}{7}\\mathbf{a} - \\tfrac{5}{9}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{15}{7}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "49899b3921c242c5",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 4$, and $N$ is on $AB$ with $BN : NA = 3 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{2}{5}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{2}{5}\\mathbf{a} + \\tfrac{2}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{3}{5}\\mathbf{a} - \\tfrac{7}{45}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{15}{7}\\mathbf{a} - \\tfrac{5}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{15}{7}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 3,
+   "lam": "25/7",
+   "mb": 4,
+   "mq": "15*a/7 - 5*b/9",
+   "na": 2,
+   "om": 5,
+   "oq": "15*a/7",
+   "route": "3*a/5 - 7*b/45",
+   "side": "-2*a/5 + 2*b/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-3*a/7 + 3*b/7",
+   "4*a/7 - 5*b/21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "47e081a5f9685c52",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 1$, and $N$ is on $AB$ with $BN : NA = 4 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{3}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{7}\\mathbf{a} + \\tfrac{3}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{3}\\mathbf{b} + \\tfrac{4}{7}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{4}{7}\\mathbf{a} - \\tfrac{5}{21}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{8}{5}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{2}{3}\\mathbf{b} + \\tfrac{8}{5}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{8}{5}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "47e081a5f9685c52",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 1$, and $N$ is on $AB$ with $BN : NA = 4 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{3}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{7}\\mathbf{a} + \\tfrac{3}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{4}{7}\\mathbf{a} - \\tfrac{5}{21}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{8}{5}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{8}{5}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 4,
+   "lam": "14/5",
+   "mb": 1,
+   "mq": "8*a/5 - 2*b/3",
+   "na": 3,
+   "om": 2,
+   "oq": "8*a/5",
+   "route": "4*a/7 - 5*b/21",
+   "side": "-3*a/7 + 3*b/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "-a/4 + b/4",
+   "3*a/4 - b/28"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "02eedd07f1acc60f",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 5$, and $N$ is on $AB$ with $BN : NA = 3 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{4}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{4}\\mathbf{a} + \\tfrac{1}{4}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{5}{7}\\mathbf{b} + \\tfrac{3}{4}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{3}{4}\\mathbf{a} - \\tfrac{1}{28}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 6\\mathbf{a} - \\tfrac{2}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{2}{7}\\mathbf{b} + 6\\mathbf{a} - \\tfrac{2}{7}\\mathbf{b}",
+      "\\overrightarrow{OQ} = 6\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "02eedd07f1acc60f",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 5$, and $N$ is on $AB$ with $BN : NA = 3 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{4}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{4}\\mathbf{a} + \\tfrac{1}{4}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{3}{4}\\mathbf{a} - \\tfrac{1}{28}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 6\\mathbf{a} - \\tfrac{2}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = 6\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 3,
+   "lam": "8",
+   "mb": 5,
+   "mq": "6*a - 2*b/7",
+   "na": 1,
+   "om": 2,
+   "oq": "6*a",
+   "route": "3*a/4 - b/28",
+   "side": "-a/4 + b/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-a/4 + b/4",
+   "3*a/4 - 7*b/36"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1231b4d75a0f1838",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 5$, and $N$ is on $AB$ with $BN : NA = 3 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{4}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{4}\\mathbf{a} + \\tfrac{1}{4}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{5}{9}\\mathbf{b} + \\tfrac{3}{4}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{3}{4}\\mathbf{a} - \\tfrac{7}{36}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{12}{7}\\mathbf{a} - \\tfrac{4}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{4}{9}\\mathbf{b} + \\tfrac{12}{7}\\mathbf{a} - \\tfrac{4}{9}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{12}{7}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1231b4d75a0f1838",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 5$, and $N$ is on $AB$ with $BN : NA = 3 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{4}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{4}\\mathbf{a} + \\tfrac{1}{4}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{3}{4}\\mathbf{a} - \\tfrac{7}{36}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{12}{7}\\mathbf{a} - \\tfrac{4}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{12}{7}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 3,
+   "lam": "16/7",
+   "mb": 5,
+   "mq": "12*a/7 - 4*b/9",
+   "na": 1,
+   "om": 4,
+   "oq": "12*a/7",
+   "route": "3*a/4 - 7*b/36",
+   "side": "-a/4 + b/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-2*a/3 + 2*b/3",
+   "a/3 - 2*b/15"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "69bba6ec40f38c1c",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 1$, and $N$ is on $AB$ with $BN : NA = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{2}{3}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{2}{3}\\mathbf{a} + \\tfrac{2}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{5}\\mathbf{b} + \\tfrac{1}{3}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{1}{3}\\mathbf{a} - \\tfrac{2}{15}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 2\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{4}{5}\\mathbf{b} + 2\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}",
+      "\\overrightarrow{OQ} = 2\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "69bba6ec40f38c1c",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 1$, and $N$ is on $AB$ with $BN : NA = 1 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{2}{3}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{2}{3}\\mathbf{a} + \\tfrac{2}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{1}{3}\\mathbf{a} - \\tfrac{2}{15}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 2\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = 2\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 1,
+   "lam": "6",
+   "mb": 1,
+   "mq": "2*a - 4*b/5",
+   "na": 2,
+   "om": 4,
+   "oq": "2*a",
+   "route": "a/3 - 2*b/15",
+   "side": "-2*a/3 + 2*b/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "-5*a/9 + 5*b/9",
+   "4*a/9 - b/63"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a5e441919d8dad1b",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 3$, and $N$ is on $AB$ with $BN : NA = 4 : 5$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{5}{9}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{5}{9}\\mathbf{a} + \\tfrac{5}{9}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{3}{7}\\mathbf{b} + \\tfrac{4}{9}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{4}{9}\\mathbf{a} - \\tfrac{1}{63}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 16\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{4}{7}\\mathbf{b} + 16\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}",
+      "\\overrightarrow{OQ} = 16\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a5e441919d8dad1b",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 3$, and $N$ is on $AB$ with $BN : NA = 4 : 5$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{5}{9}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{5}{9}\\mathbf{a} + \\tfrac{5}{9}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{4}{9}\\mathbf{a} - \\tfrac{1}{63}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 16\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = 16\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 4,
+   "lam": "36",
+   "mb": 3,
+   "mq": "16*a - 4*b/7",
+   "na": 5,
+   "om": 4,
+   "oq": "16*a",
+   "route": "4*a/9 - b/63",
+   "side": "-5*a/9 + 5*b/9"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "-a/4 + b/4",
+   "3*a/4 - b/12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e91f65614351bed8",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 1 : 2$, and $N$ is on $AB$ with $BN : NA = 3 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{4}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{4}\\mathbf{a} + \\tfrac{1}{4}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{2}{3}\\mathbf{b} + \\tfrac{3}{4}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{3}{4}\\mathbf{a} - \\tfrac{1}{12}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 3\\mathbf{a} - \\tfrac{1}{3}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{1}{3}\\mathbf{b} + 3\\mathbf{a} - \\tfrac{1}{3}\\mathbf{b}",
+      "\\overrightarrow{OQ} = 3\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e91f65614351bed8",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 1 : 2$, and $N$ is on $AB$ with $BN : NA = 3 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{4}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{4}\\mathbf{a} + \\tfrac{1}{4}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{3}{4}\\mathbf{a} - \\tfrac{1}{12}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 3\\mathbf{a} - \\tfrac{1}{3}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = 3\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 3,
+   "lam": "4",
+   "mb": 2,
+   "mq": "3*a - b/3",
+   "na": 1,
+   "om": 1,
+   "oq": "3*a",
+   "route": "3*a/4 - b/12",
+   "side": "-a/4 + b/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-5*a/7 + 5*b/7",
+   "2*a/7 - 3*b/35"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c44a357f2727a345",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 1$, and $N$ is on $AB$ with $BN : NA = 2 : 5$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{5}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{5}{7}\\mathbf{a} + \\tfrac{5}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{5}\\mathbf{b} + \\tfrac{2}{7}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{2}{7}\\mathbf{a} - \\tfrac{3}{35}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{8}{3}\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{4}{5}\\mathbf{b} + \\tfrac{8}{3}\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{8}{3}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c44a357f2727a345",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 1$, and $N$ is on $AB$ with $BN : NA = 2 : 5$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{5}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{5}{7}\\mathbf{a} + \\tfrac{5}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{2}{7}\\mathbf{a} - \\tfrac{3}{35}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{8}{3}\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{8}{3}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 2,
+   "lam": "28/3",
+   "mb": 1,
+   "mq": "8*a/3 - 4*b/5",
+   "na": 5,
+   "om": 4,
+   "oq": "8*a/3",
+   "route": "2*a/7 - 3*b/35",
+   "side": "-5*a/7 + 5*b/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "-a/3 + b/3",
+   "2*a/3 - b/9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e5fef5d3acda4173",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 5$, and $N$ is on $AB$ with $BN : NA = 2 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{3}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{3}\\mathbf{a} + \\tfrac{1}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{5}{9}\\mathbf{b} + \\tfrac{2}{3}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{2}{3}\\mathbf{a} - \\tfrac{1}{9}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{8}{3}\\mathbf{a} - \\tfrac{4}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{4}{9}\\mathbf{b} + \\tfrac{8}{3}\\mathbf{a} - \\tfrac{4}{9}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{8}{3}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e5fef5d3acda4173",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 5$, and $N$ is on $AB$ with $BN : NA = 2 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{3}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{3}\\mathbf{a} + \\tfrac{1}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{2}{3}\\mathbf{a} - \\tfrac{1}{9}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{8}{3}\\mathbf{a} - \\tfrac{4}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{8}{3}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 2,
+   "lam": "4",
+   "mb": 5,
+   "mq": "8*a/3 - 4*b/9",
+   "na": 1,
+   "om": 4,
+   "oq": "8*a/3",
+   "route": "2*a/3 - b/9",
+   "side": "-a/3 + b/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "-3*a/5 + 3*b/5",
+   "2*a/5 - b/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ffd3b25ccdec89e2",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 1$, and $N$ is on $AB$ with $BN : NA = 2 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{3}{5}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{5}\\mathbf{a} + \\tfrac{3}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{5}\\mathbf{b} + \\tfrac{2}{5}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{2}{5}\\mathbf{a} - \\tfrac{1}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{8}{5}\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{4}{5}\\mathbf{b} + \\tfrac{8}{5}\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{8}{5}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ffd3b25ccdec89e2",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 1$, and $N$ is on $AB$ with $BN : NA = 2 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{3}{5}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{5}\\mathbf{a} + \\tfrac{3}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{2}{5}\\mathbf{a} - \\tfrac{1}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{8}{5}\\mathbf{a} - \\tfrac{4}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{8}{5}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 2,
+   "lam": "4",
+   "mb": 1,
+   "mq": "8*a/5 - 4*b/5",
+   "na": 3,
+   "om": 4,
+   "oq": "8*a/5",
+   "route": "2*a/5 - b/5",
+   "side": "-3*a/5 + 3*b/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "-a/6 + b/6",
+   "5*a/6 - 5*b/18"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a5d9f50981de0bda",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 5$, and $N$ is on $AB$ with $BN : NA = 5 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{6}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{6}\\mathbf{a} + \\tfrac{1}{6}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{5}{9}\\mathbf{b} + \\tfrac{5}{6}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{5}{6}\\mathbf{a} - \\tfrac{5}{18}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{4}{3}\\mathbf{a} - \\tfrac{4}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{4}{9}\\mathbf{b} + \\tfrac{4}{3}\\mathbf{a} - \\tfrac{4}{9}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{4}{3}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a5d9f50981de0bda",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 5$, and $N$ is on $AB$ with $BN : NA = 5 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{6}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{6}\\mathbf{a} + \\tfrac{1}{6}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{5}{6}\\mathbf{a} - \\tfrac{5}{18}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{4}{3}\\mathbf{a} - \\tfrac{4}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{4}{3}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 5,
+   "lam": "8/5",
+   "mb": 5,
+   "mq": "4*a/3 - 4*b/9",
+   "na": 1,
+   "om": 4,
+   "oq": "4*a/3",
+   "route": "5*a/6 - 5*b/18",
+   "side": "-a/6 + b/6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "-2*a/5 + 2*b/5",
+   "3*a/5 - 6*b/35"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2470544d83531334",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 3$, and $N$ is on $AB$ with $BN : NA = 3 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{2}{5}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{2}{5}\\mathbf{a} + \\tfrac{2}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{3}{7}\\mathbf{b} + \\tfrac{3}{5}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{3}{5}\\mathbf{a} - \\tfrac{6}{35}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 2\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{4}{7}\\mathbf{b} + 2\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}",
+      "\\overrightarrow{OQ} = 2\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2470544d83531334",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 4 : 3$, and $N$ is on $AB$ with $BN : NA = 3 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{2}{5}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{2}{5}\\mathbf{a} + \\tfrac{2}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{3}{5}\\mathbf{a} - \\tfrac{6}{35}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 2\\mathbf{a} - \\tfrac{4}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = 2\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 3,
+   "lam": "10/3",
+   "mb": 3,
+   "mq": "2*a - 4*b/7",
+   "na": 2,
+   "om": 4,
+   "oq": "2*a",
+   "route": "3*a/5 - 6*b/35",
+   "side": "-2*a/5 + 2*b/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-a/3 + b/3",
+   "2*a/3 - 8*b/21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "dea1b17474feeda8",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 2$, and $N$ is on $AB$ with $BN : NA = 2 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{3}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{3}\\mathbf{a} + \\tfrac{1}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{2}{7}\\mathbf{b} + \\tfrac{2}{3}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{2}{3}\\mathbf{a} - \\tfrac{8}{21}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{5}{4}\\mathbf{a} - \\tfrac{5}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{5}{7}\\mathbf{b} + \\tfrac{5}{4}\\mathbf{a} - \\tfrac{5}{7}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{5}{4}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "dea1b17474feeda8",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 2$, and $N$ is on $AB$ with $BN : NA = 2 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{3}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{3}\\mathbf{a} + \\tfrac{1}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{2}{3}\\mathbf{a} - \\tfrac{8}{21}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{5}{4}\\mathbf{a} - \\tfrac{5}{7}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{5}{4}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 2,
+   "lam": "15/8",
+   "mb": 2,
+   "mq": "5*a/4 - 5*b/7",
+   "na": 1,
+   "om": 5,
+   "oq": "5*a/4",
+   "route": "2*a/3 - 8*b/21",
+   "side": "-a/3 + b/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "-5*a/8 + 5*b/8",
+   "3*a/8 - 5*b/24"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "078ea03296353ea4",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 1$, and $N$ is on $AB$ with $BN : NA = 3 : 5$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{5}{8}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{5}{8}\\mathbf{a} + \\tfrac{5}{8}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{6}\\mathbf{b} + \\tfrac{3}{8}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{3}{8}\\mathbf{a} - \\tfrac{5}{24}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{3}{2}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{5}{6}\\mathbf{b} + \\tfrac{3}{2}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{3}{2}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "078ea03296353ea4",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 1$, and $N$ is on $AB$ with $BN : NA = 3 : 5$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{5}{8}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{5}{8}\\mathbf{a} + \\tfrac{5}{8}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{3}{8}\\mathbf{a} - \\tfrac{5}{24}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{3}{2}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{3}{2}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 3,
+   "lam": "4",
+   "mb": 1,
+   "mq": "3*a/2 - 5*b/6",
+   "na": 5,
+   "om": 5,
+   "oq": "3*a/2",
+   "route": "3*a/8 - 5*b/24",
+   "side": "-5*a/8 + 5*b/8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "-4*a/9 + 4*b/9",
+   "5*a/9 - b/9"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e4633eb24c44fb80",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 4$, and $N$ is on $AB$ with $BN : NA = 5 : 4$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{4}{9}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{4}{9}\\mathbf{a} + \\tfrac{4}{9}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{4}{9}\\mathbf{b} + \\tfrac{5}{9}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{5}{9}\\mathbf{a} - \\tfrac{1}{9}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{25}{9}\\mathbf{a} - \\tfrac{5}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{5}{9}\\mathbf{b} + \\tfrac{25}{9}\\mathbf{a} - \\tfrac{5}{9}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{25}{9}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e4633eb24c44fb80",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 4$, and $N$ is on $AB$ with $BN : NA = 5 : 4$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{4}{9}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{4}{9}\\mathbf{a} + \\tfrac{4}{9}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{5}{9}\\mathbf{a} - \\tfrac{1}{9}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{25}{9}\\mathbf{a} - \\tfrac{5}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{25}{9}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 5,
+   "lam": "5",
+   "mb": 4,
+   "mq": "25*a/9 - 5*b/9",
+   "na": 4,
+   "om": 5,
+   "oq": "25*a/9",
+   "route": "5*a/9 - b/9",
+   "side": "-4*a/9 + 4*b/9"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-2*a/5 + 2*b/5",
+   "3*a/5 - 4*b/15"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c382286ac4fd8274",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 1$, and $N$ is on $AB$ with $BN : NA = 3 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{2}{5}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{2}{5}\\mathbf{a} + \\tfrac{2}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{3}\\mathbf{b} + \\tfrac{3}{5}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{3}{5}\\mathbf{a} - \\tfrac{4}{15}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{3}{2}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{2}{3}\\mathbf{b} + \\tfrac{3}{2}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{3}{2}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c382286ac4fd8274",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 1$, and $N$ is on $AB$ with $BN : NA = 3 : 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{2}{5}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{2}{5}\\mathbf{a} + \\tfrac{2}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{3}{5}\\mathbf{a} - \\tfrac{4}{15}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{3}{2}\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{3}{2}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 3,
+   "lam": "5/2",
+   "mb": 1,
+   "mq": "3*a/2 - 2*b/3",
+   "na": 2,
+   "om": 2,
+   "oq": "3*a/2",
+   "route": "3*a/5 - 4*b/15",
+   "side": "-2*a/5 + 2*b/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "-4*a/7 + 4*b/7",
+   "3*a/7 - 2*b/21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e79288883b03a07d",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 1$, and $N$ is on $AB$ with $BN : NA = 3 : 4$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{4}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{4}{7}\\mathbf{a} + \\tfrac{4}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{3}\\mathbf{b} + \\tfrac{3}{7}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{3}{7}\\mathbf{a} - \\tfrac{2}{21}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 3\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{2}{3}\\mathbf{b} + 3\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}",
+      "\\overrightarrow{OQ} = 3\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e79288883b03a07d",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 1$, and $N$ is on $AB$ with $BN : NA = 3 : 4$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{4}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{4}{7}\\mathbf{a} + \\tfrac{4}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{3}{7}\\mathbf{a} - \\tfrac{2}{21}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 3\\mathbf{a} - \\tfrac{2}{3}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = 3\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 3,
+   "lam": "7",
+   "mb": 1,
+   "mq": "3*a - 2*b/3",
+   "na": 4,
+   "om": 2,
+   "oq": "3*a",
+   "route": "3*a/7 - 2*b/21",
+   "side": "-4*a/7 + 4*b/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "-3*a/7 + 3*b/7",
+   "4*a/7 - 17*b/42"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "517c56cc1a7208f7",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 1$, and $N$ is on $AB$ with $BN : NA = 4 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{3}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{7}\\mathbf{a} + \\tfrac{3}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{1}{6}\\mathbf{b} + \\tfrac{4}{7}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{4}{7}\\mathbf{a} - \\tfrac{17}{42}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{20}{17}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{5}{6}\\mathbf{b} + \\tfrac{20}{17}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{20}{17}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "517c56cc1a7208f7",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 1$, and $N$ is on $AB$ with $BN : NA = 4 : 3$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{3}{7}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{3}{7}\\mathbf{a} + \\tfrac{3}{7}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{4}{7}\\mathbf{a} - \\tfrac{17}{42}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{20}{17}\\mathbf{a} - \\tfrac{5}{6}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{20}{17}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 4,
+   "lam": "35/17",
+   "mb": 1,
+   "mq": "20*a/17 - 5*b/6",
+   "na": 3,
+   "om": 5,
+   "oq": "20*a/17",
+   "route": "4*a/7 - 17*b/42",
+   "side": "-3*a/7 + 3*b/7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-a/5 + b/5",
+   "4*a/5 - 2*b/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9cf4ede1f35fbb34",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 3 : 2$, and $N$ is on $AB$ with $BN : NA = 4 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{5}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{5}\\mathbf{a} + \\tfrac{1}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{2}{5}\\mathbf{b} + \\tfrac{4}{5}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{4}{5}\\mathbf{a} - \\tfrac{2}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{6}{5}\\mathbf{a} - \\tfrac{3}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{3}{5}\\mathbf{b} + \\tfrac{6}{5}\\mathbf{a} - \\tfrac{3}{5}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{6}{5}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9cf4ede1f35fbb34",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 3 : 2$, and $N$ is on $AB$ with $BN : NA = 4 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{5}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{5}\\mathbf{a} + \\tfrac{1}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{4}{5}\\mathbf{a} - \\tfrac{2}{5}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{6}{5}\\mathbf{a} - \\tfrac{3}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{6}{5}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 4,
+   "lam": "3/2",
+   "mb": 2,
+   "mq": "6*a/5 - 3*b/5",
+   "na": 1,
+   "om": 3,
+   "oq": "6*a/5",
+   "route": "4*a/5 - 2*b/5",
+   "side": "-a/5 + b/5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-a/3 + b/3",
+   "2*a/3 - b/15"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8c3d15f82216f11e",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 3$, and $N$ is on $AB$ with $BN : NA = 2 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{3}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{3}\\mathbf{a} + \\tfrac{1}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{3}{5}\\mathbf{b} + \\tfrac{2}{3}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{2}{3}\\mathbf{a} - \\tfrac{1}{15}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 4\\mathbf{a} - \\tfrac{2}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{2}{5}\\mathbf{b} + 4\\mathbf{a} - \\tfrac{2}{5}\\mathbf{b}",
+      "\\overrightarrow{OQ} = 4\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8c3d15f82216f11e",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 2 : 3$, and $N$ is on $AB$ with $BN : NA = 2 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{3}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{3}\\mathbf{a} + \\tfrac{1}{3}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{2}{3}\\mathbf{a} - \\tfrac{1}{15}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = 4\\mathbf{a} - \\tfrac{2}{5}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = 4\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 2,
+   "lam": "6",
+   "mb": 3,
+   "mq": "4*a - 2*b/5",
+   "na": 1,
+   "om": 2,
+   "oq": "4*a",
+   "route": "2*a/3 - b/15",
+   "side": "-a/3 + b/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "-a/6 + b/6",
+   "5*a/6 - 7*b/18"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a9751443b399dbd4",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 4$, and $N$ is on $AB$ with $BN : NA = 5 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AB} = \\mathbf{b} - \\mathbf{a}",
+      "\\overrightarrow{AN} = \\tfrac{1}{6}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{6}\\mathbf{a} + \\tfrac{1}{6}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BN} = \\tfrac{4}{9}\\mathbf{b} + \\tfrac{5}{6}(\\mathbf{a} - \\mathbf{b})",
+      "= \\tfrac{5}{6}\\mathbf{a} - \\tfrac{7}{18}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{25}{21}\\mathbf{a} - \\tfrac{5}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\overrightarrow{OM} + \\overrightarrow{MQ} = \\tfrac{5}{9}\\mathbf{b} + \\tfrac{25}{21}\\mathbf{a} - \\tfrac{5}{9}\\mathbf{b}",
+      "\\overrightarrow{OQ} = \\tfrac{25}{21}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a9751443b399dbd4",
+   "instruction": "In triangle $OAB$, $\\overrightarrow{OA} = \\mathbf{a}$ and $\\overrightarrow{OB} = \\mathbf{b}$. $M$ is on $OB$ with $OM : MB = 5 : 4$, and $N$ is on $AB$ with $BN : NA = 5 : 1$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{AN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{AN} = \\tfrac{1}{6}(\\mathbf{b} - \\mathbf{a}) = -\\tfrac{1}{6}\\mathbf{a} + \\tfrac{1}{6}\\mathbf{b}"
+     ],
+     "suffix": "(a)(i)"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Find $\\overrightarrow{MN}$ in terms of $\\mathbf{a}$ and $\\mathbf{b}$, in its simplest form.",
+     "marks": 2,
+     "memo_steps": [
+      "= \\tfrac{5}{6}\\mathbf{a} - \\tfrac{7}{18}\\mathbf{b}"
+     ],
+     "suffix": "(a)(ii)"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$MN$ is extended to the point $Q$, where $\\overrightarrow{MQ} = \\tfrac{25}{21}\\mathbf{a} - \\tfrac{5}{9}\\mathbf{b}$. Show that $Q$ lies on $OA$ extended.",
+     "marks": 2,
+     "memo_steps": [
+      "\\overrightarrow{OQ} = \\tfrac{25}{21}\\mathbf{a}, \\text{ a multiple of } \\overrightarrow{OA}, \\text{ so } Q \\text{ is on } OA\\text{ extended}"
+     ],
+     "suffix": "(b)"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "bn": 5,
+   "lam": "10/7",
+   "mb": 4,
+   "mq": "25*a/21 - 5*b/9",
+   "na": 1,
+   "om": 5,
+   "oq": "25*a/21",
+   "route": "5*a/6 - 7*b/18",
+   "side": "-a/6 + b/6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "side"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "route"
+   }
+  ]
+ }
+}

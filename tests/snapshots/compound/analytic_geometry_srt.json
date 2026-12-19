@@ -1,0 +1,6242 @@
+{
+ "0": {
+  "canonicals": [
+   "-3",
+   "3*sqrt(2)",
+   "-6",
+   "-3",
+   "-9",
+   "63/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "dd5f756a0b33e207",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $x - y + 3 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 3 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;3)",
+      "RT = \\sqrt{(-3)^2 + (3)^2} = \\sqrt{18} = 3 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "5(RT)^2 = 9(SR)^2:\\ 5(18) = 9(SR)^2 \\Rightarrow (SR)^2 = 10",
+      "(m - (-3))^2 + 1^2 = 10 \\Rightarrow (m - (-3))^2 = 9",
+      "m = -6 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{3 - 1}{0 - (-6)} = \\frac{1}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -3",
+      "0 = (-3)(-3) + c \\Rightarrow y = -3x - 9"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{18}{5};\\frac{9}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{3}x + 3",
+      "\\frac{1}{3}x + 3 = -3x - 9 \\Rightarrow V = (- \\frac{18}{5};\\frac{9}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (3;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{63}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "dd5f756a0b33e207",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $x - y + 3 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 3 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-3)^2 + (3)^2} = \\sqrt{18} = 3 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -6 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-3)(-3) + c \\Rightarrow y = -3x - 9"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{18}{5};\\frac{9}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{3}x + 3 = -3x - 9 \\Rightarrow V = (- \\frac{18}{5};\\frac{9}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{63}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "3*sqrt(2)",
+   "answer_R_x": "-3",
+   "answer_VR_gradient": "-3",
+   "answer_VR_intercept": "-9",
+   "answer_Vx": "-18/5",
+   "answer_Vy": "9/5",
+   "answer_area": "63/5",
+   "answer_m": "-6",
+   "grad_st": "1/3",
+   "k": 1,
+   "m": -6,
+   "p_coef": 9,
+   "q_coef": 5,
+   "r": -3,
+   "r_refl": 3,
+   "rt2": 18,
+   "s_y": 1,
+   "sr2": 10,
+   "t": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "-6",
+   "6*sqrt(10)",
+   "-12",
+   "-3/4",
+   "-9/2",
+   "162"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c3a839c05ac23061",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $3x - y + 18 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 18 = 0 \\Rightarrow x = -6 \\Rightarrow R = (-6;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;18)",
+      "RT = \\sqrt{(-6)^2 + (18)^2} = \\sqrt{360} = 6 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 9(SR)^2:\\ 360 = 9(SR)^2 \\Rightarrow (SR)^2 = 40",
+      "(m - (-6))^2 + 2^2 = 40 \\Rightarrow (m - (-6))^2 = 36",
+      "m = -12 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{18 - 2}{0 - (-12)} = \\frac{4}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = - \\frac{3}{4}",
+      "0 = (- \\frac{3}{4})(-6) + c \\Rightarrow y = - \\frac{3}{4}x - \\frac{9}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{54}{5};\\frac{18}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{4}{3}x + 18",
+      "\\frac{4}{3}x + 18 = - \\frac{3}{4}x - \\frac{9}{2} \\Rightarrow V = (- \\frac{54}{5};\\frac{18}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (6;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 162"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c3a839c05ac23061",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $3x - y + 18 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 18 = 0 \\Rightarrow x = -6 \\Rightarrow R = (-6;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-6)^2 + (18)^2} = \\sqrt{360} = 6 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -12 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -12"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (- \\frac{3}{4})(-6) + c \\Rightarrow y = - \\frac{3}{4}x - \\frac{9}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{54}{5};\\frac{18}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{4}{3}x + 18 = - \\frac{3}{4}x - \\frac{9}{2} \\Rightarrow V = (- \\frac{54}{5};\\frac{18}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 162"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "6*sqrt(10)",
+   "answer_R_x": "-6",
+   "answer_VR_gradient": "-3/4",
+   "answer_VR_intercept": "-9/2",
+   "answer_Vx": "-54/5",
+   "answer_Vy": "18/5",
+   "answer_area": "162",
+   "answer_m": "-12",
+   "grad_st": "4/3",
+   "k": 3,
+   "m": -12,
+   "p_coef": 9,
+   "q_coef": 1,
+   "r": -6,
+   "r_refl": 6,
+   "rt2": 360,
+   "s_y": 2,
+   "sr2": 40,
+   "t": 18
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-12",
+   "12*sqrt(2)",
+   "-27",
+   "-3",
+   "-36",
+   "1008/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "28d4496507b22552",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $x - y + 12 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 12 = 0 \\Rightarrow x = -12 \\Rightarrow R = (-12;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;12)",
+      "RT = \\sqrt{(-12)^2 + (12)^2} = \\sqrt{288} = 12 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 16(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "13(RT)^2 = 16(SR)^2:\\ 13(288) = 16(SR)^2 \\Rightarrow (SR)^2 = 234",
+      "(m - (-12))^2 + 3^2 = 234 \\Rightarrow (m - (-12))^2 = 225",
+      "m = -27 \\text{ or } m = 3;\\ S \\text{ left of } R \\Rightarrow m = -27"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{12 - 3}{0 - (-27)} = \\frac{1}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -3",
+      "0 = (-3)(-12) + c \\Rightarrow y = -3x - 36"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{72}{5};\\frac{36}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{3}x + 12",
+      "\\frac{1}{3}x + 12 = -3x - 36 \\Rightarrow V = (- \\frac{72}{5};\\frac{36}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (12;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{1008}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "28d4496507b22552",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $x - y + 12 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 12 = 0 \\Rightarrow x = -12 \\Rightarrow R = (-12;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-12)^2 + (12)^2} = \\sqrt{288} = 12 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 16(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -27 \\text{ or } m = 3;\\ S \\text{ left of } R \\Rightarrow m = -27"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-3)(-12) + c \\Rightarrow y = -3x - 36"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{72}{5};\\frac{36}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{3}x + 12 = -3x - 36 \\Rightarrow V = (- \\frac{72}{5};\\frac{36}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{1008}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "12*sqrt(2)",
+   "answer_R_x": "-12",
+   "answer_VR_gradient": "-3",
+   "answer_VR_intercept": "-36",
+   "answer_Vx": "-72/5",
+   "answer_Vy": "36/5",
+   "answer_area": "1008/5",
+   "answer_m": "-27",
+   "grad_st": "1/3",
+   "k": 1,
+   "m": -27,
+   "p_coef": 16,
+   "q_coef": 13,
+   "r": -12,
+   "r_refl": 12,
+   "rt2": 288,
+   "s_y": 3,
+   "sr2": 234,
+   "t": 12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "-10",
+   "10*sqrt(17)",
+   "-19",
+   "-1/2",
+   "-5",
+   "580"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a2ad9deb2f0b9676",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $4x - y + 40 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 4x + 40 = 0 \\Rightarrow x = -10 \\Rightarrow R = (-10;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;40)",
+      "RT = \\sqrt{(-10)^2 + (40)^2} = \\sqrt{1700} = 10 \\sqrt{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 20(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 20(SR)^2:\\ 1700 = 20(SR)^2 \\Rightarrow (SR)^2 = 85",
+      "(m - (-10))^2 + 2^2 = 85 \\Rightarrow (m - (-10))^2 = 81",
+      "m = -19 \\text{ or } m = -1;\\ S \\text{ left of } R \\Rightarrow m = -19"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{40 - 2}{0 - (-19)} = 2",
+      "m_{VR} = -\\frac{1}{m_{ST}} = - \\frac{1}{2}",
+      "0 = (- \\frac{1}{2})(-10) + c \\Rightarrow y = - \\frac{1}{2}x - 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-18;4)$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = 2x + 40",
+      "2x + 40 = - \\frac{1}{2}x - 5 \\Rightarrow V = (-18;4)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (10;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 580"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a2ad9deb2f0b9676",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $4x - y + 40 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 4x + 40 = 0 \\Rightarrow x = -10 \\Rightarrow R = (-10;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-10)^2 + (40)^2} = \\sqrt{1700} = 10 \\sqrt{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 20(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -19 \\text{ or } m = -1;\\ S \\text{ left of } R \\Rightarrow m = -19"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (- \\frac{1}{2})(-10) + c \\Rightarrow y = - \\frac{1}{2}x - 5"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-18;4)$.",
+     "marks": 2,
+     "memo_steps": [
+      "2x + 40 = - \\frac{1}{2}x - 5 \\Rightarrow V = (-18;4)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 580"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "10*sqrt(17)",
+   "answer_R_x": "-10",
+   "answer_VR_gradient": "-1/2",
+   "answer_VR_intercept": "-5",
+   "answer_Vx": "-18",
+   "answer_Vy": "4",
+   "answer_area": "580",
+   "answer_m": "-19",
+   "grad_st": "2",
+   "k": 4,
+   "m": -19,
+   "p_coef": 20,
+   "q_coef": 1,
+   "r": -10,
+   "r_refl": 10,
+   "rt2": 1700,
+   "s_y": 2,
+   "sr2": 85,
+   "t": 40
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "-8",
+   "8*sqrt(10)",
+   "-22",
+   "-1",
+   "-8",
+   "320"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "198ea7f6f0b2ab8f",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $3x - y + 24 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 24 = 0 \\Rightarrow x = -8 \\Rightarrow R = (-8;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;24)",
+      "RT = \\sqrt{(-8)^2 + (24)^2} = \\sqrt{640} = 8 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 16(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "5(RT)^2 = 16(SR)^2:\\ 5(640) = 16(SR)^2 \\Rightarrow (SR)^2 = 200",
+      "(m - (-8))^2 + 2^2 = 200 \\Rightarrow (m - (-8))^2 = 196",
+      "m = -22 \\text{ or } m = 6;\\ S \\text{ left of } R \\Rightarrow m = -22"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{24 - 2}{0 - (-22)} = 1",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -1",
+      "0 = (-1)(-8) + c \\Rightarrow y = -x - 8"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-16;8)$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = x + 24",
+      "x + 24 = -x - 8 \\Rightarrow V = (-16;8)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (8;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 320"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "198ea7f6f0b2ab8f",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $3x - y + 24 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 24 = 0 \\Rightarrow x = -8 \\Rightarrow R = (-8;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-8)^2 + (24)^2} = \\sqrt{640} = 8 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 16(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -22 \\text{ or } m = 6;\\ S \\text{ left of } R \\Rightarrow m = -22"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-1)(-8) + c \\Rightarrow y = -x - 8"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-16;8)$.",
+     "marks": 2,
+     "memo_steps": [
+      "x + 24 = -x - 8 \\Rightarrow V = (-16;8)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 320"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "8*sqrt(10)",
+   "answer_R_x": "-8",
+   "answer_VR_gradient": "-1",
+   "answer_VR_intercept": "-8",
+   "answer_Vx": "-16",
+   "answer_Vy": "8",
+   "answer_area": "320",
+   "answer_m": "-22",
+   "grad_st": "1",
+   "k": 3,
+   "m": -22,
+   "p_coef": 16,
+   "q_coef": 5,
+   "r": -8,
+   "r_refl": 8,
+   "rt2": 640,
+   "s_y": 2,
+   "sr2": 200,
+   "t": 24
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-2",
+   "2*sqrt(5)",
+   "-4",
+   "-2",
+   "-4",
+   "64/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f04698043c506c6e",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $2x - y + 4 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 2x + 4 = 0 \\Rightarrow x = -2 \\Rightarrow R = (-2;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;4)",
+      "RT = \\sqrt{(-2)^2 + (4)^2} = \\sqrt{20} = 2 \\sqrt{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $2(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "2(RT)^2 = 5(SR)^2:\\ 2(20) = 5(SR)^2 \\Rightarrow (SR)^2 = 8",
+      "(m - (-2))^2 + 2^2 = 8 \\Rightarrow (m - (-2))^2 = 4",
+      "m = -4 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{4 - 2}{0 - (-4)} = \\frac{1}{2}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -2",
+      "0 = (-2)(-2) + c \\Rightarrow y = -2x - 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{16}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{2}x + 4",
+      "\\frac{1}{2}x + 4 = -2x - 4 \\Rightarrow V = (- \\frac{16}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (2;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{64}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f04698043c506c6e",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $2x - y + 4 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 2x + 4 = 0 \\Rightarrow x = -2 \\Rightarrow R = (-2;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-2)^2 + (4)^2} = \\sqrt{20} = 2 \\sqrt{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $2(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -4 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-2)(-2) + c \\Rightarrow y = -2x - 4"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{16}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{2}x + 4 = -2x - 4 \\Rightarrow V = (- \\frac{16}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{64}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "2*sqrt(5)",
+   "answer_R_x": "-2",
+   "answer_VR_gradient": "-2",
+   "answer_VR_intercept": "-4",
+   "answer_Vx": "-16/5",
+   "answer_Vy": "12/5",
+   "answer_area": "64/5",
+   "answer_m": "-4",
+   "grad_st": "1/2",
+   "k": 2,
+   "m": -4,
+   "p_coef": 5,
+   "q_coef": 2,
+   "r": -2,
+   "r_refl": 2,
+   "rt2": 20,
+   "s_y": 2,
+   "sr2": 8,
+   "t": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "-9",
+   "9*sqrt(10)",
+   "-18",
+   "-3/4",
+   "-27/4",
+   "729/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c3a839c05ac23061",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $3x - y + 27 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 27 = 0 \\Rightarrow x = -9 \\Rightarrow R = (-9;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;27)",
+      "RT = \\sqrt{(-9)^2 + (27)^2} = \\sqrt{810} = 9 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 9(SR)^2:\\ 810 = 9(SR)^2 \\Rightarrow (SR)^2 = 90",
+      "(m - (-9))^2 + 3^2 = 90 \\Rightarrow (m - (-9))^2 = 81",
+      "m = -18 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{27 - 3}{0 - (-18)} = \\frac{4}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = - \\frac{3}{4}",
+      "0 = (- \\frac{3}{4})(-9) + c \\Rightarrow y = - \\frac{3}{4}x - \\frac{27}{4}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{81}{5};\\frac{27}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{4}{3}x + 27",
+      "\\frac{4}{3}x + 27 = - \\frac{3}{4}x - \\frac{27}{4} \\Rightarrow V = (- \\frac{81}{5};\\frac{27}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (9;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{729}{2}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c3a839c05ac23061",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $3x - y + 27 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 27 = 0 \\Rightarrow x = -9 \\Rightarrow R = (-9;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-9)^2 + (27)^2} = \\sqrt{810} = 9 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -18 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (- \\frac{3}{4})(-9) + c \\Rightarrow y = - \\frac{3}{4}x - \\frac{27}{4}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{81}{5};\\frac{27}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{4}{3}x + 27 = - \\frac{3}{4}x - \\frac{27}{4} \\Rightarrow V = (- \\frac{81}{5};\\frac{27}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{729}{2}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "9*sqrt(10)",
+   "answer_R_x": "-9",
+   "answer_VR_gradient": "-3/4",
+   "answer_VR_intercept": "-27/4",
+   "answer_Vx": "-81/5",
+   "answer_Vy": "27/5",
+   "answer_area": "729/2",
+   "answer_m": "-18",
+   "grad_st": "4/3",
+   "k": 3,
+   "m": -18,
+   "p_coef": 9,
+   "q_coef": 1,
+   "r": -9,
+   "r_refl": 9,
+   "rt2": 810,
+   "s_y": 3,
+   "sr2": 90,
+   "t": 27
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-6",
+   "6*sqrt(2)",
+   "-8",
+   "-2",
+   "-12",
+   "234/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "38ce17858a84138d",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $x - y + 6 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 6 = 0 \\Rightarrow x = -6 \\Rightarrow R = (-6;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;6)",
+      "RT = \\sqrt{(-6)^2 + (6)^2} = \\sqrt{72} = 6 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 9(SR)^2:\\ 72 = 9(SR)^2 \\Rightarrow (SR)^2 = 8",
+      "(m - (-6))^2 + 2^2 = 8 \\Rightarrow (m - (-6))^2 = 4",
+      "m = -8 \\text{ or } m = -4;\\ S \\text{ left of } R \\Rightarrow m = -8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{6 - 2}{0 - (-8)} = \\frac{1}{2}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -2",
+      "0 = (-2)(-6) + c \\Rightarrow y = -2x - 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{36}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{2}x + 6",
+      "\\frac{1}{2}x + 6 = -2x - 12 \\Rightarrow V = (- \\frac{36}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (6;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{234}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "38ce17858a84138d",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $x - y + 6 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 6 = 0 \\Rightarrow x = -6 \\Rightarrow R = (-6;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-6)^2 + (6)^2} = \\sqrt{72} = 6 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -8 \\text{ or } m = -4;\\ S \\text{ left of } R \\Rightarrow m = -8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-2)(-6) + c \\Rightarrow y = -2x - 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{36}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{2}x + 6 = -2x - 12 \\Rightarrow V = (- \\frac{36}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{234}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "6*sqrt(2)",
+   "answer_R_x": "-6",
+   "answer_VR_gradient": "-2",
+   "answer_VR_intercept": "-12",
+   "answer_Vx": "-36/5",
+   "answer_Vy": "12/5",
+   "answer_area": "234/5",
+   "answer_m": "-8",
+   "grad_st": "1/2",
+   "k": 1,
+   "m": -8,
+   "p_coef": 9,
+   "q_coef": 1,
+   "r": -6,
+   "r_refl": 6,
+   "rt2": 72,
+   "s_y": 2,
+   "sr2": 8,
+   "t": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "-4",
+   "4*sqrt(2)",
+   "-9",
+   "-3",
+   "-12",
+   "112/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "28d4496507b22552",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $x - y + 4 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 4 = 0 \\Rightarrow x = -4 \\Rightarrow R = (-4;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;4)",
+      "RT = \\sqrt{(-4)^2 + (4)^2} = \\sqrt{32} = 4 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 16(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "13(RT)^2 = 16(SR)^2:\\ 13(32) = 16(SR)^2 \\Rightarrow (SR)^2 = 26",
+      "(m - (-4))^2 + 1^2 = 26 \\Rightarrow (m - (-4))^2 = 25",
+      "m = -9 \\text{ or } m = 1;\\ S \\text{ left of } R \\Rightarrow m = -9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{4 - 1}{0 - (-9)} = \\frac{1}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -3",
+      "0 = (-3)(-4) + c \\Rightarrow y = -3x - 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{24}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{3}x + 4",
+      "\\frac{1}{3}x + 4 = -3x - 12 \\Rightarrow V = (- \\frac{24}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (4;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{112}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "28d4496507b22552",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $x - y + 4 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 4 = 0 \\Rightarrow x = -4 \\Rightarrow R = (-4;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-4)^2 + (4)^2} = \\sqrt{32} = 4 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 16(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -9 \\text{ or } m = 1;\\ S \\text{ left of } R \\Rightarrow m = -9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-3)(-4) + c \\Rightarrow y = -3x - 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{24}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{3}x + 4 = -3x - 12 \\Rightarrow V = (- \\frac{24}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{112}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "4*sqrt(2)",
+   "answer_R_x": "-4",
+   "answer_VR_gradient": "-3",
+   "answer_VR_intercept": "-12",
+   "answer_Vx": "-24/5",
+   "answer_Vy": "12/5",
+   "answer_area": "112/5",
+   "answer_m": "-9",
+   "grad_st": "1/3",
+   "k": 1,
+   "m": -9,
+   "p_coef": 16,
+   "q_coef": 13,
+   "r": -4,
+   "r_refl": 4,
+   "rt2": 32,
+   "s_y": 1,
+   "sr2": 26,
+   "t": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "-12",
+   "12*sqrt(5)",
+   "-21",
+   "-1",
+   "-12",
+   "396"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "7804906326aef781",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $2x - y + 24 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 2x + 24 = 0 \\Rightarrow x = -12 \\Rightarrow R = (-12;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;24)",
+      "RT = \\sqrt{(-12)^2 + (24)^2} = \\sqrt{720} = 12 \\sqrt{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 8(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 8(SR)^2:\\ 720 = 8(SR)^2 \\Rightarrow (SR)^2 = 90",
+      "(m - (-12))^2 + 3^2 = 90 \\Rightarrow (m - (-12))^2 = 81",
+      "m = -21 \\text{ or } m = -3;\\ S \\text{ left of } R \\Rightarrow m = -21"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{24 - 3}{0 - (-21)} = 1",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -1",
+      "0 = (-1)(-12) + c \\Rightarrow y = -x - 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-18;6)$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = x + 24",
+      "x + 24 = -x - 12 \\Rightarrow V = (-18;6)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (12;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 396"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "7804906326aef781",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $2x - y + 24 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 2x + 24 = 0 \\Rightarrow x = -12 \\Rightarrow R = (-12;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-12)^2 + (24)^2} = \\sqrt{720} = 12 \\sqrt{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 8(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -21 \\text{ or } m = -3;\\ S \\text{ left of } R \\Rightarrow m = -21"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-1)(-12) + c \\Rightarrow y = -x - 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-18;6)$.",
+     "marks": 2,
+     "memo_steps": [
+      "x + 24 = -x - 12 \\Rightarrow V = (-18;6)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 396"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "12*sqrt(5)",
+   "answer_R_x": "-12",
+   "answer_VR_gradient": "-1",
+   "answer_VR_intercept": "-12",
+   "answer_Vx": "-18",
+   "answer_Vy": "6",
+   "answer_area": "396",
+   "answer_m": "-21",
+   "grad_st": "1",
+   "k": 2,
+   "m": -21,
+   "p_coef": 8,
+   "q_coef": 1,
+   "r": -12,
+   "r_refl": 12,
+   "rt2": 720,
+   "s_y": 3,
+   "sr2": 90,
+   "t": 24
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-4",
+   "4*sqrt(2)",
+   "-6",
+   "-3",
+   "-12",
+   "112/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b4c2213bbc63000f",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $x - y + 4 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 4 = 0 \\Rightarrow x = -4 \\Rightarrow R = (-4;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;4)",
+      "RT = \\sqrt{(-4)^2 + (4)^2} = \\sqrt{32} = 4 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 4(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 4(SR)^2:\\ 32 = 4(SR)^2 \\Rightarrow (SR)^2 = 8",
+      "(m - (-4))^2 + 2^2 = 8 \\Rightarrow (m - (-4))^2 = 4",
+      "m = -6 \\text{ or } m = -2;\\ S \\text{ left of } R \\Rightarrow m = -6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{4 - 2}{0 - (-6)} = \\frac{1}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -3",
+      "0 = (-3)(-4) + c \\Rightarrow y = -3x - 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{24}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{3}x + 4",
+      "\\frac{1}{3}x + 4 = -3x - 12 \\Rightarrow V = (- \\frac{24}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (4;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{112}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b4c2213bbc63000f",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $x - y + 4 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 4 = 0 \\Rightarrow x = -4 \\Rightarrow R = (-4;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-4)^2 + (4)^2} = \\sqrt{32} = 4 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 4(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -6 \\text{ or } m = -2;\\ S \\text{ left of } R \\Rightarrow m = -6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-3)(-4) + c \\Rightarrow y = -3x - 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{24}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{3}x + 4 = -3x - 12 \\Rightarrow V = (- \\frac{24}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{112}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "4*sqrt(2)",
+   "answer_R_x": "-4",
+   "answer_VR_gradient": "-3",
+   "answer_VR_intercept": "-12",
+   "answer_Vx": "-24/5",
+   "answer_Vy": "12/5",
+   "answer_area": "112/5",
+   "answer_m": "-6",
+   "grad_st": "1/3",
+   "k": 1,
+   "m": -6,
+   "p_coef": 4,
+   "q_coef": 1,
+   "r": -4,
+   "r_refl": 4,
+   "rt2": 32,
+   "s_y": 2,
+   "sr2": 8,
+   "t": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "-3",
+   "3*sqrt(5)",
+   "-10",
+   "-2",
+   "-6",
+   "144/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "806d00c01e02adab",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $2x - y + 6 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 2x + 6 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;6)",
+      "RT = \\sqrt{(-3)^2 + (6)^2} = \\sqrt{45} = 3 \\sqrt{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $10(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "10(RT)^2 = 9(SR)^2:\\ 10(45) = 9(SR)^2 \\Rightarrow (SR)^2 = 50",
+      "(m - (-3))^2 + 1^2 = 50 \\Rightarrow (m - (-3))^2 = 49",
+      "m = -10 \\text{ or } m = 4;\\ S \\text{ left of } R \\Rightarrow m = -10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{6 - 1}{0 - (-10)} = \\frac{1}{2}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -2",
+      "0 = (-2)(-3) + c \\Rightarrow y = -2x - 6"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{24}{5};\\frac{18}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{2}x + 6",
+      "\\frac{1}{2}x + 6 = -2x - 6 \\Rightarrow V = (- \\frac{24}{5};\\frac{18}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (3;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{144}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "806d00c01e02adab",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $2x - y + 6 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 2x + 6 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-3)^2 + (6)^2} = \\sqrt{45} = 3 \\sqrt{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $10(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -10 \\text{ or } m = 4;\\ S \\text{ left of } R \\Rightarrow m = -10"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-2)(-3) + c \\Rightarrow y = -2x - 6"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{24}{5};\\frac{18}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{2}x + 6 = -2x - 6 \\Rightarrow V = (- \\frac{24}{5};\\frac{18}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{144}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "3*sqrt(5)",
+   "answer_R_x": "-3",
+   "answer_VR_gradient": "-2",
+   "answer_VR_intercept": "-6",
+   "answer_Vx": "-24/5",
+   "answer_Vy": "18/5",
+   "answer_area": "144/5",
+   "answer_m": "-10",
+   "grad_st": "1/2",
+   "k": 2,
+   "m": -10,
+   "p_coef": 9,
+   "q_coef": 10,
+   "r": -3,
+   "r_refl": 3,
+   "rt2": 45,
+   "s_y": 1,
+   "sr2": 50,
+   "t": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-5",
+   "5*sqrt(2)",
+   "-8",
+   "-2",
+   "-10",
+   "65/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c6dbb75c9e586f8d",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $x - y + 5 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 5 = 0 \\Rightarrow x = -5 \\Rightarrow R = (-5;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;5)",
+      "RT = \\sqrt{(-5)^2 + (5)^2} = \\sqrt{50} = 5 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 5(SR)^2:\\ 50 = 5(SR)^2 \\Rightarrow (SR)^2 = 10",
+      "(m - (-5))^2 + 1^2 = 10 \\Rightarrow (m - (-5))^2 = 9",
+      "m = -8 \\text{ or } m = -2;\\ S \\text{ left of } R \\Rightarrow m = -8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{5 - 1}{0 - (-8)} = \\frac{1}{2}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -2",
+      "0 = (-2)(-5) + c \\Rightarrow y = -2x - 10"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-6;2)$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{2}x + 5",
+      "\\frac{1}{2}x + 5 = -2x - 10 \\Rightarrow V = (-6;2)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (5;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{65}{2}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c6dbb75c9e586f8d",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $x - y + 5 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 5 = 0 \\Rightarrow x = -5 \\Rightarrow R = (-5;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-5)^2 + (5)^2} = \\sqrt{50} = 5 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -8 \\text{ or } m = -2;\\ S \\text{ left of } R \\Rightarrow m = -8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-2)(-5) + c \\Rightarrow y = -2x - 10"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-6;2)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{2}x + 5 = -2x - 10 \\Rightarrow V = (-6;2)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{65}{2}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "5*sqrt(2)",
+   "answer_R_x": "-5",
+   "answer_VR_gradient": "-2",
+   "answer_VR_intercept": "-10",
+   "answer_Vx": "-6",
+   "answer_Vy": "2",
+   "answer_area": "65/2",
+   "answer_m": "-8",
+   "grad_st": "1/2",
+   "k": 1,
+   "m": -8,
+   "p_coef": 5,
+   "q_coef": 1,
+   "r": -5,
+   "r_refl": 5,
+   "rt2": 50,
+   "s_y": 1,
+   "sr2": 10,
+   "t": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-3",
+   "3*sqrt(17)",
+   "-9",
+   "-1",
+   "-3",
+   "279/4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6e3081977ff85eb5",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $4x - y + 12 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 4x + 12 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;12)",
+      "RT = \\sqrt{(-3)^2 + (12)^2} = \\sqrt{153} = 3 \\sqrt{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 17(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "5(RT)^2 = 17(SR)^2:\\ 5(153) = 17(SR)^2 \\Rightarrow (SR)^2 = 45",
+      "(m - (-3))^2 + 3^2 = 45 \\Rightarrow (m - (-3))^2 = 36",
+      "m = -9 \\text{ or } m = 3;\\ S \\text{ left of } R \\Rightarrow m = -9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{12 - 3}{0 - (-9)} = 1",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -1",
+      "0 = (-1)(-3) + c \\Rightarrow y = -x - 3"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{15}{2};\\frac{9}{2})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = x + 12",
+      "x + 12 = -x - 3 \\Rightarrow V = (- \\frac{15}{2};\\frac{9}{2})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (3;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{279}{4}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6e3081977ff85eb5",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $4x - y + 12 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 4x + 12 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-3)^2 + (12)^2} = \\sqrt{153} = 3 \\sqrt{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 17(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -9 \\text{ or } m = 3;\\ S \\text{ left of } R \\Rightarrow m = -9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-1)(-3) + c \\Rightarrow y = -x - 3"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{15}{2};\\frac{9}{2})$.",
+     "marks": 2,
+     "memo_steps": [
+      "x + 12 = -x - 3 \\Rightarrow V = (- \\frac{15}{2};\\frac{9}{2})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{279}{4}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "3*sqrt(17)",
+   "answer_R_x": "-3",
+   "answer_VR_gradient": "-1",
+   "answer_VR_intercept": "-3",
+   "answer_Vx": "-15/2",
+   "answer_Vy": "9/2",
+   "answer_area": "279/4",
+   "answer_m": "-9",
+   "grad_st": "1",
+   "k": 4,
+   "m": -9,
+   "p_coef": 17,
+   "q_coef": 5,
+   "r": -3,
+   "r_refl": 3,
+   "rt2": 153,
+   "s_y": 3,
+   "sr2": 45,
+   "t": 12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "-4",
+   "4*sqrt(10)",
+   "-20",
+   "-2",
+   "-8",
+   "88"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "709ca9398e711fa6",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $3x - y + 12 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 12 = 0 \\Rightarrow x = -4 \\Rightarrow R = (-4;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;12)",
+      "RT = \\sqrt{(-4)^2 + (12)^2} = \\sqrt{160} = 4 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 8(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "13(RT)^2 = 8(SR)^2:\\ 13(160) = 8(SR)^2 \\Rightarrow (SR)^2 = 260",
+      "(m - (-4))^2 + 2^2 = 260 \\Rightarrow (m - (-4))^2 = 256",
+      "m = -20 \\text{ or } m = 12;\\ S \\text{ left of } R \\Rightarrow m = -20"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{12 - 2}{0 - (-20)} = \\frac{1}{2}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -2",
+      "0 = (-2)(-4) + c \\Rightarrow y = -2x - 8"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-8;8)$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{2}x + 12",
+      "\\frac{1}{2}x + 12 = -2x - 8 \\Rightarrow V = (-8;8)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (4;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 88"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "709ca9398e711fa6",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $3x - y + 12 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 12 = 0 \\Rightarrow x = -4 \\Rightarrow R = (-4;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-4)^2 + (12)^2} = \\sqrt{160} = 4 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 8(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -20 \\text{ or } m = 12;\\ S \\text{ left of } R \\Rightarrow m = -20"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-2)(-4) + c \\Rightarrow y = -2x - 8"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-8;8)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{2}x + 12 = -2x - 8 \\Rightarrow V = (-8;8)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 88"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "4*sqrt(10)",
+   "answer_R_x": "-4",
+   "answer_VR_gradient": "-2",
+   "answer_VR_intercept": "-8",
+   "answer_Vx": "-8",
+   "answer_Vy": "8",
+   "answer_area": "88",
+   "answer_m": "-20",
+   "grad_st": "1/2",
+   "k": 3,
+   "m": -20,
+   "p_coef": 8,
+   "q_coef": 13,
+   "r": -4,
+   "r_refl": 4,
+   "rt2": 160,
+   "s_y": 2,
+   "sr2": 260,
+   "t": 12
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "-6",
+   "6*sqrt(2)",
+   "-8",
+   "-2",
+   "-12",
+   "234/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "38ce17858a84138d",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $x - y + 6 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 6 = 0 \\Rightarrow x = -6 \\Rightarrow R = (-6;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;6)",
+      "RT = \\sqrt{(-6)^2 + (6)^2} = \\sqrt{72} = 6 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 9(SR)^2:\\ 72 = 9(SR)^2 \\Rightarrow (SR)^2 = 8",
+      "(m - (-6))^2 + 2^2 = 8 \\Rightarrow (m - (-6))^2 = 4",
+      "m = -8 \\text{ or } m = -4;\\ S \\text{ left of } R \\Rightarrow m = -8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{6 - 2}{0 - (-8)} = \\frac{1}{2}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -2",
+      "0 = (-2)(-6) + c \\Rightarrow y = -2x - 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{36}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{2}x + 6",
+      "\\frac{1}{2}x + 6 = -2x - 12 \\Rightarrow V = (- \\frac{36}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (6;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{234}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "38ce17858a84138d",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $x - y + 6 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 6 = 0 \\Rightarrow x = -6 \\Rightarrow R = (-6;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-6)^2 + (6)^2} = \\sqrt{72} = 6 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -8 \\text{ or } m = -4;\\ S \\text{ left of } R \\Rightarrow m = -8"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-2)(-6) + c \\Rightarrow y = -2x - 12"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{36}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{2}x + 6 = -2x - 12 \\Rightarrow V = (- \\frac{36}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{234}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "6*sqrt(2)",
+   "answer_R_x": "-6",
+   "answer_VR_gradient": "-2",
+   "answer_VR_intercept": "-12",
+   "answer_Vx": "-36/5",
+   "answer_Vy": "12/5",
+   "answer_area": "234/5",
+   "answer_m": "-8",
+   "grad_st": "1/2",
+   "k": 1,
+   "m": -8,
+   "p_coef": 9,
+   "q_coef": 1,
+   "r": -6,
+   "r_refl": 6,
+   "rt2": 72,
+   "s_y": 2,
+   "sr2": 8,
+   "t": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-8",
+   "8*sqrt(5)",
+   "-14",
+   "-1",
+   "-8",
+   "176"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "7804906326aef781",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $2x - y + 16 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 2x + 16 = 0 \\Rightarrow x = -8 \\Rightarrow R = (-8;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;16)",
+      "RT = \\sqrt{(-8)^2 + (16)^2} = \\sqrt{320} = 8 \\sqrt{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 8(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 8(SR)^2:\\ 320 = 8(SR)^2 \\Rightarrow (SR)^2 = 40",
+      "(m - (-8))^2 + 2^2 = 40 \\Rightarrow (m - (-8))^2 = 36",
+      "m = -14 \\text{ or } m = -2;\\ S \\text{ left of } R \\Rightarrow m = -14"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{16 - 2}{0 - (-14)} = 1",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -1",
+      "0 = (-1)(-8) + c \\Rightarrow y = -x - 8"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-12;4)$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = x + 16",
+      "x + 16 = -x - 8 \\Rightarrow V = (-12;4)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (8;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 176"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "7804906326aef781",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $2x - y + 16 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 2x + 16 = 0 \\Rightarrow x = -8 \\Rightarrow R = (-8;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-8)^2 + (16)^2} = \\sqrt{320} = 8 \\sqrt{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 8(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -14 \\text{ or } m = -2;\\ S \\text{ left of } R \\Rightarrow m = -14"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-1)(-8) + c \\Rightarrow y = -x - 8"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-12;4)$.",
+     "marks": 2,
+     "memo_steps": [
+      "x + 16 = -x - 8 \\Rightarrow V = (-12;4)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 176"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "8*sqrt(5)",
+   "answer_R_x": "-8",
+   "answer_VR_gradient": "-1",
+   "answer_VR_intercept": "-8",
+   "answer_Vx": "-12",
+   "answer_Vy": "4",
+   "answer_area": "176",
+   "answer_m": "-14",
+   "grad_st": "1",
+   "k": 2,
+   "m": -14,
+   "p_coef": 8,
+   "q_coef": 1,
+   "r": -8,
+   "r_refl": 8,
+   "rt2": 320,
+   "s_y": 2,
+   "sr2": 40,
+   "t": 16
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "-2",
+   "2*sqrt(2)",
+   "-3",
+   "-3",
+   "-6",
+   "28/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f9597410965af4be",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $x - y + 2 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 2 = 0 \\Rightarrow x = -2 \\Rightarrow R = (-2;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;2)",
+      "RT = \\sqrt{(-2)^2 + (2)^2} = \\sqrt{8} = 2 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 4(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 4(SR)^2:\\ 8 = 4(SR)^2 \\Rightarrow (SR)^2 = 2",
+      "(m - (-2))^2 + 1^2 = 2 \\Rightarrow (m - (-2))^2 = 1",
+      "m = -3 \\text{ or } m = -1;\\ S \\text{ left of } R \\Rightarrow m = -3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{2 - 1}{0 - (-3)} = \\frac{1}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -3",
+      "0 = (-3)(-2) + c \\Rightarrow y = -3x - 6"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{12}{5};\\frac{6}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{3}x + 2",
+      "\\frac{1}{3}x + 2 = -3x - 6 \\Rightarrow V = (- \\frac{12}{5};\\frac{6}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (2;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{28}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f9597410965af4be",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $x - y + 2 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 2 = 0 \\Rightarrow x = -2 \\Rightarrow R = (-2;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-2)^2 + (2)^2} = \\sqrt{8} = 2 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 4(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -3 \\text{ or } m = -1;\\ S \\text{ left of } R \\Rightarrow m = -3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-3)(-2) + c \\Rightarrow y = -3x - 6"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{12}{5};\\frac{6}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{3}x + 2 = -3x - 6 \\Rightarrow V = (- \\frac{12}{5};\\frac{6}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{28}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "2*sqrt(2)",
+   "answer_R_x": "-2",
+   "answer_VR_gradient": "-3",
+   "answer_VR_intercept": "-6",
+   "answer_Vx": "-12/5",
+   "answer_Vy": "6/5",
+   "answer_area": "28/5",
+   "answer_m": "-3",
+   "grad_st": "1/3",
+   "k": 1,
+   "m": -3,
+   "p_coef": 4,
+   "q_coef": 1,
+   "r": -2,
+   "r_refl": 2,
+   "rt2": 8,
+   "s_y": 1,
+   "sr2": 2,
+   "t": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "-8",
+   "8*sqrt(10)",
+   "-22",
+   "-1",
+   "-8",
+   "320"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "198ea7f6f0b2ab8f",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $3x - y + 24 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 24 = 0 \\Rightarrow x = -8 \\Rightarrow R = (-8;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;24)",
+      "RT = \\sqrt{(-8)^2 + (24)^2} = \\sqrt{640} = 8 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 16(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "5(RT)^2 = 16(SR)^2:\\ 5(640) = 16(SR)^2 \\Rightarrow (SR)^2 = 200",
+      "(m - (-8))^2 + 2^2 = 200 \\Rightarrow (m - (-8))^2 = 196",
+      "m = -22 \\text{ or } m = 6;\\ S \\text{ left of } R \\Rightarrow m = -22"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{24 - 2}{0 - (-22)} = 1",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -1",
+      "0 = (-1)(-8) + c \\Rightarrow y = -x - 8"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-16;8)$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = x + 24",
+      "x + 24 = -x - 8 \\Rightarrow V = (-16;8)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (8;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 320"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "198ea7f6f0b2ab8f",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $3x - y + 24 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 24 = 0 \\Rightarrow x = -8 \\Rightarrow R = (-8;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-8)^2 + (24)^2} = \\sqrt{640} = 8 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 16(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -22 \\text{ or } m = 6;\\ S \\text{ left of } R \\Rightarrow m = -22"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-1)(-8) + c \\Rightarrow y = -x - 8"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-16;8)$.",
+     "marks": 2,
+     "memo_steps": [
+      "x + 24 = -x - 8 \\Rightarrow V = (-16;8)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 320"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "8*sqrt(10)",
+   "answer_R_x": "-8",
+   "answer_VR_gradient": "-1",
+   "answer_VR_intercept": "-8",
+   "answer_Vx": "-16",
+   "answer_Vy": "8",
+   "answer_area": "320",
+   "answer_m": "-22",
+   "grad_st": "1",
+   "k": 3,
+   "m": -22,
+   "p_coef": 16,
+   "q_coef": 5,
+   "r": -8,
+   "r_refl": 8,
+   "rt2": 640,
+   "s_y": 2,
+   "sr2": 200,
+   "t": 24
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "-9",
+   "9*sqrt(10)",
+   "-18",
+   "-3/4",
+   "-27/4",
+   "729/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c3a839c05ac23061",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $3x - y + 27 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 27 = 0 \\Rightarrow x = -9 \\Rightarrow R = (-9;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;27)",
+      "RT = \\sqrt{(-9)^2 + (27)^2} = \\sqrt{810} = 9 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 9(SR)^2:\\ 810 = 9(SR)^2 \\Rightarrow (SR)^2 = 90",
+      "(m - (-9))^2 + 3^2 = 90 \\Rightarrow (m - (-9))^2 = 81",
+      "m = -18 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{27 - 3}{0 - (-18)} = \\frac{4}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = - \\frac{3}{4}",
+      "0 = (- \\frac{3}{4})(-9) + c \\Rightarrow y = - \\frac{3}{4}x - \\frac{27}{4}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{81}{5};\\frac{27}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{4}{3}x + 27",
+      "\\frac{4}{3}x + 27 = - \\frac{3}{4}x - \\frac{27}{4} \\Rightarrow V = (- \\frac{81}{5};\\frac{27}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (9;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{729}{2}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c3a839c05ac23061",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $3x - y + 27 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 27 = 0 \\Rightarrow x = -9 \\Rightarrow R = (-9;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-9)^2 + (27)^2} = \\sqrt{810} = 9 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -18 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (- \\frac{3}{4})(-9) + c \\Rightarrow y = - \\frac{3}{4}x - \\frac{27}{4}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{81}{5};\\frac{27}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{4}{3}x + 27 = - \\frac{3}{4}x - \\frac{27}{4} \\Rightarrow V = (- \\frac{81}{5};\\frac{27}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{729}{2}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "9*sqrt(10)",
+   "answer_R_x": "-9",
+   "answer_VR_gradient": "-3/4",
+   "answer_VR_intercept": "-27/4",
+   "answer_Vx": "-81/5",
+   "answer_Vy": "27/5",
+   "answer_area": "729/2",
+   "answer_m": "-18",
+   "grad_st": "4/3",
+   "k": 3,
+   "m": -18,
+   "p_coef": 9,
+   "q_coef": 1,
+   "r": -9,
+   "r_refl": 9,
+   "rt2": 810,
+   "s_y": 3,
+   "sr2": 90,
+   "t": 27
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "-2",
+   "2*sqrt(2)",
+   "-3",
+   "3",
+   "6",
+   "28/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "feb6992efdb091ca",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $x - y + 2 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 2 = 0 \\Rightarrow x = -2 \\Rightarrow R = (-2;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;2)",
+      "RT = \\sqrt{(-2)^2 + (2)^2} = \\sqrt{8} = 2 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 4(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "5(RT)^2 = 4(SR)^2:\\ 5(8) = 4(SR)^2 \\Rightarrow (SR)^2 = 10",
+      "(m - (-2))^2 + 3^2 = 10 \\Rightarrow (m - (-2))^2 = 1",
+      "m = -3 \\text{ or } m = -1;\\ S \\text{ left of } R \\Rightarrow m = -3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{2 - 3}{0 - (-3)} = - \\frac{1}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = 3",
+      "0 = (3)(-2) + c \\Rightarrow y = 3x + 6"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{6}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = - \\frac{1}{3}x + 2",
+      "- \\frac{1}{3}x + 2 = 3x + 6 \\Rightarrow V = (- \\frac{6}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (2;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{28}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "feb6992efdb091ca",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $x - y + 2 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 2 = 0 \\Rightarrow x = -2 \\Rightarrow R = (-2;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-2)^2 + (2)^2} = \\sqrt{8} = 2 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 4(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -3 \\text{ or } m = -1;\\ S \\text{ left of } R \\Rightarrow m = -3"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (3)(-2) + c \\Rightarrow y = 3x + 6"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{6}{5};\\frac{12}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "- \\frac{1}{3}x + 2 = 3x + 6 \\Rightarrow V = (- \\frac{6}{5};\\frac{12}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{28}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "2*sqrt(2)",
+   "answer_R_x": "-2",
+   "answer_VR_gradient": "3",
+   "answer_VR_intercept": "6",
+   "answer_Vx": "-6/5",
+   "answer_Vy": "12/5",
+   "answer_area": "28/5",
+   "answer_m": "-3",
+   "grad_st": "-1/3",
+   "k": 1,
+   "m": -3,
+   "p_coef": 4,
+   "q_coef": 5,
+   "r": -2,
+   "r_refl": 2,
+   "rt2": 8,
+   "s_y": 3,
+   "sr2": 10,
+   "t": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-3",
+   "3*sqrt(10)",
+   "-16",
+   "-2",
+   "-6",
+   "99/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d61ae051ed377c98",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $3x - y + 9 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 9 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;9)",
+      "RT = \\sqrt{(-3)^2 + (9)^2} = \\sqrt{90} = 3 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $17(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "17(RT)^2 = 9(SR)^2:\\ 17(90) = 9(SR)^2 \\Rightarrow (SR)^2 = 170",
+      "(m - (-3))^2 + 1^2 = 170 \\Rightarrow (m - (-3))^2 = 169",
+      "m = -16 \\text{ or } m = 10;\\ S \\text{ left of } R \\Rightarrow m = -16"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{9 - 1}{0 - (-16)} = \\frac{1}{2}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -2",
+      "0 = (-2)(-3) + c \\Rightarrow y = -2x - 6"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-6;6)$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{2}x + 9",
+      "\\frac{1}{2}x + 9 = -2x - 6 \\Rightarrow V = (-6;6)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (3;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{99}{2}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d61ae051ed377c98",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $3x - y + 9 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 9 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-3)^2 + (9)^2} = \\sqrt{90} = 3 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $17(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -16 \\text{ or } m = 10;\\ S \\text{ left of } R \\Rightarrow m = -16"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-2)(-3) + c \\Rightarrow y = -2x - 6"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-6;6)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{2}x + 9 = -2x - 6 \\Rightarrow V = (-6;6)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{99}{2}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "3*sqrt(10)",
+   "answer_R_x": "-3",
+   "answer_VR_gradient": "-2",
+   "answer_VR_intercept": "-6",
+   "answer_Vx": "-6",
+   "answer_Vy": "6",
+   "answer_area": "99/2",
+   "answer_m": "-16",
+   "grad_st": "1/2",
+   "k": 3,
+   "m": -16,
+   "p_coef": 9,
+   "q_coef": 17,
+   "r": -3,
+   "r_refl": 3,
+   "rt2": 90,
+   "s_y": 1,
+   "sr2": 170,
+   "t": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "-3",
+   "3*sqrt(10)",
+   "-18",
+   "-3",
+   "-9",
+   "243/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5211a9941cf4bff1",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $3x - y + 9 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 9 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;9)",
+      "RT = \\sqrt{(-3)^2 + (9)^2} = \\sqrt{90} = 3 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "13(RT)^2 = 5(SR)^2:\\ 13(90) = 5(SR)^2 \\Rightarrow (SR)^2 = 234",
+      "(m - (-3))^2 + 3^2 = 234 \\Rightarrow (m - (-3))^2 = 225",
+      "m = -18 \\text{ or } m = 12;\\ S \\text{ left of } R \\Rightarrow m = -18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{9 - 3}{0 - (-18)} = \\frac{1}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -3",
+      "0 = (-3)(-3) + c \\Rightarrow y = -3x - 9"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{27}{5};\\frac{36}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{3}x + 9",
+      "\\frac{1}{3}x + 9 = -3x - 9 \\Rightarrow V = (- \\frac{27}{5};\\frac{36}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (3;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{243}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5211a9941cf4bff1",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $3x - y + 9 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 9 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-3)^2 + (9)^2} = \\sqrt{90} = 3 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -18 \\text{ or } m = 12;\\ S \\text{ left of } R \\Rightarrow m = -18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-3)(-3) + c \\Rightarrow y = -3x - 9"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{27}{5};\\frac{36}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{3}x + 9 = -3x - 9 \\Rightarrow V = (- \\frac{27}{5};\\frac{36}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{243}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "3*sqrt(10)",
+   "answer_R_x": "-3",
+   "answer_VR_gradient": "-3",
+   "answer_VR_intercept": "-9",
+   "answer_Vx": "-27/5",
+   "answer_Vy": "36/5",
+   "answer_area": "243/5",
+   "answer_m": "-18",
+   "grad_st": "1/3",
+   "k": 3,
+   "m": -18,
+   "p_coef": 5,
+   "q_coef": 13,
+   "r": -3,
+   "r_refl": 3,
+   "rt2": 90,
+   "s_y": 3,
+   "sr2": 234,
+   "t": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "-5",
+   "5*sqrt(2)",
+   "-9",
+   "-3",
+   "-15",
+   "35"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "02b25b438fbd5f2b",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $x - y + 5 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 5 = 0 \\Rightarrow x = -5 \\Rightarrow R = (-5;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;5)",
+      "RT = \\sqrt{(-5)^2 + (5)^2} = \\sqrt{50} = 5 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $2(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "2(RT)^2 = 5(SR)^2:\\ 2(50) = 5(SR)^2 \\Rightarrow (SR)^2 = 20",
+      "(m - (-5))^2 + 2^2 = 20 \\Rightarrow (m - (-5))^2 = 16",
+      "m = -9 \\text{ or } m = -1;\\ S \\text{ left of } R \\Rightarrow m = -9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{5 - 2}{0 - (-9)} = \\frac{1}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -3",
+      "0 = (-3)(-5) + c \\Rightarrow y = -3x - 15"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-6;3)$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{3}x + 5",
+      "\\frac{1}{3}x + 5 = -3x - 15 \\Rightarrow V = (-6;3)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (5;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 35"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "02b25b438fbd5f2b",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $x - y + 5 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 5 = 0 \\Rightarrow x = -5 \\Rightarrow R = (-5;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-5)^2 + (5)^2} = \\sqrt{50} = 5 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $2(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -9 \\text{ or } m = -1;\\ S \\text{ left of } R \\Rightarrow m = -9"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-3)(-5) + c \\Rightarrow y = -3x - 15"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-6;3)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{3}x + 5 = -3x - 15 \\Rightarrow V = (-6;3)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 35"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "5*sqrt(2)",
+   "answer_R_x": "-5",
+   "answer_VR_gradient": "-3",
+   "answer_VR_intercept": "-15",
+   "answer_Vx": "-6",
+   "answer_Vy": "3",
+   "answer_area": "35",
+   "answer_m": "-9",
+   "grad_st": "1/3",
+   "k": 1,
+   "m": -9,
+   "p_coef": 5,
+   "q_coef": 2,
+   "r": -5,
+   "r_refl": 5,
+   "rt2": 50,
+   "s_y": 2,
+   "sr2": 20,
+   "t": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-10",
+   "10*sqrt(2)",
+   "-16",
+   "-2",
+   "-20",
+   "130"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8cf4a6cc09f1e128",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $x - y + 10 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 10 = 0 \\Rightarrow x = -10 \\Rightarrow R = (-10;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;10)",
+      "RT = \\sqrt{(-10)^2 + (10)^2} = \\sqrt{200} = 10 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 5(SR)^2:\\ 200 = 5(SR)^2 \\Rightarrow (SR)^2 = 40",
+      "(m - (-10))^2 + 2^2 = 40 \\Rightarrow (m - (-10))^2 = 36",
+      "m = -16 \\text{ or } m = -4;\\ S \\text{ left of } R \\Rightarrow m = -16"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{10 - 2}{0 - (-16)} = \\frac{1}{2}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -2",
+      "0 = (-2)(-10) + c \\Rightarrow y = -2x - 20"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-12;4)$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{2}x + 10",
+      "\\frac{1}{2}x + 10 = -2x - 20 \\Rightarrow V = (-12;4)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (10;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 130"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8cf4a6cc09f1e128",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $x - y + 10 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 10 = 0 \\Rightarrow x = -10 \\Rightarrow R = (-10;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-10)^2 + (10)^2} = \\sqrt{200} = 10 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -16 \\text{ or } m = -4;\\ S \\text{ left of } R \\Rightarrow m = -16"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-2)(-10) + c \\Rightarrow y = -2x - 20"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-12;4)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{2}x + 10 = -2x - 20 \\Rightarrow V = (-12;4)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 130"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "10*sqrt(2)",
+   "answer_R_x": "-10",
+   "answer_VR_gradient": "-2",
+   "answer_VR_intercept": "-20",
+   "answer_Vx": "-12",
+   "answer_Vy": "4",
+   "answer_area": "130",
+   "answer_m": "-16",
+   "grad_st": "1/2",
+   "k": 1,
+   "m": -16,
+   "p_coef": 5,
+   "q_coef": 1,
+   "r": -10,
+   "r_refl": 10,
+   "rt2": 200,
+   "s_y": 2,
+   "sr2": 40,
+   "t": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "-3",
+   "3*sqrt(10)",
+   "-18",
+   "-3",
+   "-9",
+   "243/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5211a9941cf4bff1",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $3x - y + 9 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 9 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;9)",
+      "RT = \\sqrt{(-3)^2 + (9)^2} = \\sqrt{90} = 3 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "13(RT)^2 = 5(SR)^2:\\ 13(90) = 5(SR)^2 \\Rightarrow (SR)^2 = 234",
+      "(m - (-3))^2 + 3^2 = 234 \\Rightarrow (m - (-3))^2 = 225",
+      "m = -18 \\text{ or } m = 12;\\ S \\text{ left of } R \\Rightarrow m = -18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{9 - 3}{0 - (-18)} = \\frac{1}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -3",
+      "0 = (-3)(-3) + c \\Rightarrow y = -3x - 9"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{27}{5};\\frac{36}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{3}x + 9",
+      "\\frac{1}{3}x + 9 = -3x - 9 \\Rightarrow V = (- \\frac{27}{5};\\frac{36}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (3;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{243}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5211a9941cf4bff1",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $3x - y + 9 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 9 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-3)^2 + (9)^2} = \\sqrt{90} = 3 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -18 \\text{ or } m = 12;\\ S \\text{ left of } R \\Rightarrow m = -18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-3)(-3) + c \\Rightarrow y = -3x - 9"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{27}{5};\\frac{36}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{3}x + 9 = -3x - 9 \\Rightarrow V = (- \\frac{27}{5};\\frac{36}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{243}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "3*sqrt(10)",
+   "answer_R_x": "-3",
+   "answer_VR_gradient": "-3",
+   "answer_VR_intercept": "-9",
+   "answer_Vx": "-27/5",
+   "answer_Vy": "36/5",
+   "answer_area": "243/5",
+   "answer_m": "-18",
+   "grad_st": "1/3",
+   "k": 3,
+   "m": -18,
+   "p_coef": 5,
+   "q_coef": 13,
+   "r": -3,
+   "r_refl": 3,
+   "rt2": 90,
+   "s_y": 3,
+   "sr2": 234,
+   "t": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "-10",
+   "10*sqrt(10)",
+   "-21",
+   "-3/4",
+   "-15/2",
+   "450"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8f273e2159848f86",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $3x - y + 30 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 30 = 0 \\Rightarrow x = -10 \\Rightarrow R = (-10;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;30)",
+      "RT = \\sqrt{(-10)^2 + (30)^2} = \\sqrt{1000} = 10 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 8(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 8(SR)^2:\\ 1000 = 8(SR)^2 \\Rightarrow (SR)^2 = 125",
+      "(m - (-10))^2 + 2^2 = 125 \\Rightarrow (m - (-10))^2 = 121",
+      "m = -21 \\text{ or } m = 1;\\ S \\text{ left of } R \\Rightarrow m = -21"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{30 - 2}{0 - (-21)} = \\frac{4}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = - \\frac{3}{4}",
+      "0 = (- \\frac{3}{4})(-10) + c \\Rightarrow y = - \\frac{3}{4}x - \\frac{15}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-18;6)$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{4}{3}x + 30",
+      "\\frac{4}{3}x + 30 = - \\frac{3}{4}x - \\frac{15}{2} \\Rightarrow V = (-18;6)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (10;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 450"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8f273e2159848f86",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;2)$. The equation of $RT$ is $3x - y + 30 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 30 = 0 \\Rightarrow x = -10 \\Rightarrow R = (-10;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-10)^2 + (30)^2} = \\sqrt{1000} = 10 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 8(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -21 \\text{ or } m = 1;\\ S \\text{ left of } R \\Rightarrow m = -21"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (- \\frac{3}{4})(-10) + c \\Rightarrow y = - \\frac{3}{4}x - \\frac{15}{2}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(-18;6)$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{4}{3}x + 30 = - \\frac{3}{4}x - \\frac{15}{2} \\Rightarrow V = (-18;6)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 450"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "10*sqrt(10)",
+   "answer_R_x": "-10",
+   "answer_VR_gradient": "-3/4",
+   "answer_VR_intercept": "-15/2",
+   "answer_Vx": "-18",
+   "answer_Vy": "6",
+   "answer_area": "450",
+   "answer_m": "-21",
+   "grad_st": "4/3",
+   "k": 3,
+   "m": -21,
+   "p_coef": 8,
+   "q_coef": 1,
+   "r": -10,
+   "r_refl": 10,
+   "rt2": 1000,
+   "s_y": 2,
+   "sr2": 125,
+   "t": 30
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-3",
+   "3*sqrt(2)",
+   "-6",
+   "-3",
+   "-9",
+   "63/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "dd5f756a0b33e207",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $x - y + 3 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 3 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;3)",
+      "RT = \\sqrt{(-3)^2 + (3)^2} = \\sqrt{18} = 3 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "5(RT)^2 = 9(SR)^2:\\ 5(18) = 9(SR)^2 \\Rightarrow (SR)^2 = 10",
+      "(m - (-3))^2 + 1^2 = 10 \\Rightarrow (m - (-3))^2 = 9",
+      "m = -6 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{3 - 1}{0 - (-6)} = \\frac{1}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -3",
+      "0 = (-3)(-3) + c \\Rightarrow y = -3x - 9"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{18}{5};\\frac{9}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{3}x + 3",
+      "\\frac{1}{3}x + 3 = -3x - 9 \\Rightarrow V = (- \\frac{18}{5};\\frac{9}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (3;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{63}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "dd5f756a0b33e207",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $x - y + 3 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ x + 3 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-3)^2 + (3)^2} = \\sqrt{18} = 3 \\sqrt{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $5(RT)^2 = 9(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -6 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -6"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-3)(-3) + c \\Rightarrow y = -3x - 9"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{18}{5};\\frac{9}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{3}x + 3 = -3x - 9 \\Rightarrow V = (- \\frac{18}{5};\\frac{9}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{63}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "3*sqrt(2)",
+   "answer_R_x": "-3",
+   "answer_VR_gradient": "-3",
+   "answer_VR_intercept": "-9",
+   "answer_Vx": "-18/5",
+   "answer_Vy": "9/5",
+   "answer_area": "63/5",
+   "answer_m": "-6",
+   "grad_st": "1/3",
+   "k": 1,
+   "m": -6,
+   "p_coef": 9,
+   "q_coef": 5,
+   "r": -3,
+   "r_refl": 3,
+   "rt2": 18,
+   "s_y": 1,
+   "sr2": 10,
+   "t": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-3",
+   "3*sqrt(10)",
+   "-18",
+   "-3",
+   "-9",
+   "243/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5211a9941cf4bff1",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $3x - y + 9 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 9 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;9)",
+      "RT = \\sqrt{(-3)^2 + (9)^2} = \\sqrt{90} = 3 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "13(RT)^2 = 5(SR)^2:\\ 13(90) = 5(SR)^2 \\Rightarrow (SR)^2 = 234",
+      "(m - (-3))^2 + 3^2 = 234 \\Rightarrow (m - (-3))^2 = 225",
+      "m = -18 \\text{ or } m = 12;\\ S \\text{ left of } R \\Rightarrow m = -18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{9 - 3}{0 - (-18)} = \\frac{1}{3}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = -3",
+      "0 = (-3)(-3) + c \\Rightarrow y = -3x - 9"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{27}{5};\\frac{36}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{1}{3}x + 9",
+      "\\frac{1}{3}x + 9 = -3x - 9 \\Rightarrow V = (- \\frac{27}{5};\\frac{36}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (3;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{243}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5211a9941cf4bff1",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;3)$. The equation of $RT$ is $3x - y + 9 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 3x + 9 = 0 \\Rightarrow x = -3 \\Rightarrow R = (-3;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-3)^2 + (9)^2} = \\sqrt{90} = 3 \\sqrt{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $13(RT)^2 = 5(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -18 \\text{ or } m = 12;\\ S \\text{ left of } R \\Rightarrow m = -18"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (-3)(-3) + c \\Rightarrow y = -3x - 9"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{27}{5};\\frac{36}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{1}{3}x + 9 = -3x - 9 \\Rightarrow V = (- \\frac{27}{5};\\frac{36}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = \\frac{243}{5}"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "3*sqrt(10)",
+   "answer_R_x": "-3",
+   "answer_VR_gradient": "-3",
+   "answer_VR_intercept": "-9",
+   "answer_Vx": "-27/5",
+   "answer_Vy": "36/5",
+   "answer_area": "243/5",
+   "answer_m": "-18",
+   "grad_st": "1/3",
+   "k": 3,
+   "m": -18,
+   "p_coef": 5,
+   "q_coef": 13,
+   "r": -3,
+   "r_refl": 3,
+   "rt2": 90,
+   "s_y": 3,
+   "sr2": 234,
+   "t": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "-2",
+   "2*sqrt(5)",
+   "-4",
+   "-4/3",
+   "-8/3",
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "37eb4f9038ae6683",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $2x - y + 4 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 2x + 4 = 0 \\Rightarrow x = -2 \\Rightarrow R = (-2;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "T = (0;4)",
+      "RT = \\sqrt{(-2)^2 + (4)^2} = \\sqrt{20} = 2 \\sqrt{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 4(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "(RT)^2 = 4(SR)^2:\\ 20 = 4(SR)^2 \\Rightarrow (SR)^2 = 5",
+      "(m - (-2))^2 + 1^2 = 5 \\Rightarrow (m - (-2))^2 = 4",
+      "m = -4 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "m_{ST} = \\frac{4 - 1}{0 - (-4)} = \\frac{3}{4}",
+      "m_{VR} = -\\frac{1}{m_{ST}} = - \\frac{4}{3}",
+      "0 = (- \\frac{4}{3})(-2) + c \\Rightarrow y = - \\frac{4}{3}x - \\frac{8}{3}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{16}{5};\\frac{8}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "ST:\\ y = \\frac{3}{4}x + 4",
+      "\\frac{3}{4}x + 4 = - \\frac{4}{3}x - \\frac{8}{3} \\Rightarrow V = (- \\frac{16}{5};\\frac{8}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "R' = (2;0)",
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 12"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "37eb4f9038ae6683",
+   "instruction": "In $\\triangle SRT$, $R$ lies on the $x$-axis and $S$ lies to the left of $R$. $T$ lies on the $y$-axis and $S = (m;1)$. The equation of $RT$ is $2x - y + 4 = 0$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $R$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 0:\\ 2x + 4 = 0 \\Rightarrow x = -2 \\Rightarrow R = (-2;0)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the length of $RT$. Leave your answer in surd form.",
+     "marks": 3,
+     "memo_steps": [
+      "RT = \\sqrt{(-2)^2 + (4)^2} = \\sqrt{20} = 2 \\sqrt{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If it is also given that $(RT)^2 = 4(SR)^2$, calculate the value of $m$.",
+     "marks": 4,
+     "memo_steps": [
+      "m = -4 \\text{ or } m = 0;\\ S \\text{ left of } R \\Rightarrow m = -4"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "$V$ lies on $ST$ such that $VR \\perp ST$. Determine the equation of $VR$ in the form $y = mx + c$.",
+     "marks": 5,
+     "memo_steps": [
+      "0 = (- \\frac{4}{3})(-2) + c \\Rightarrow y = - \\frac{4}{3}x - \\frac{8}{3}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Hence, show that the coordinates of $V$ are $(- \\frac{16}{5};\\frac{8}{5})$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{3}{4}x + 4 = - \\frac{4}{3}x - \\frac{8}{3} \\Rightarrow V = (- \\frac{16}{5};\\frac{8}{5})"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "If $R'$ is the reflection of $R$ about the line $x = 0$, calculate the area of $RVTR'$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{area} = \\tfrac12\\left|\\,x_R(y_V - y_{R'}) + \\cdots\\,\\right| = 12"
+     ],
+     "suffix": "6"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "answer_RT": "2*sqrt(5)",
+   "answer_R_x": "-2",
+   "answer_VR_gradient": "-4/3",
+   "answer_VR_intercept": "-8/3",
+   "answer_Vx": "-16/5",
+   "answer_Vy": "8/5",
+   "answer_area": "12",
+   "answer_m": "-4",
+   "grad_st": "3/4",
+   "k": 2,
+   "m": -4,
+   "p_coef": 4,
+   "q_coef": 1,
+   "r": -2,
+   "r_refl": 2,
+   "rt2": 20,
+   "s_y": 1,
+   "sr2": 5,
+   "t": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_R_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_RT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_m"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_gradient"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_VR_intercept"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_area"
+   }
+  ]
+ }
+}

@@ -1,0 +1,5642 @@
+{
+ "0": {
+  "canonicals": [
+   "1680",
+   "1440",
+   "1/140"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ pink} & 2\\text{ brown} & 1\\text{ blue} \\\\ 8\\text{ white} & 1\\text{ blue} & 3\\text{ pink} \\\\ 4\\text{ blue} & 1\\text{ grey} & 4\\text{ white} \\\\  & 2\\text{ green} & 5\\text{ purple} \\\\  &  & 1\\text{ yellow}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 20,\\ \\text{trousers } 6,\\ \\text{shirts } 14",
+      "20 \\times 6 \\times 14 = 1680"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if pink and purple are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{pink with purple: a pink tie and a purple shirt: } 8 \\times 6 \\times 5 = 240",
+      "1680 - 240 = 1440"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only blue and green items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{blue or green: ties } 4,\\ \\text{trousers } 3,\\ \\text{shirts } 1",
+      "P = \\dfrac{4 \\times 3 \\times 1}{1680} = \\dfrac{1}{140} \\approx 0{,}0071"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ pink} & 2\\text{ brown} & 1\\text{ blue} \\\\ 8\\text{ white} & 1\\text{ blue} & 3\\text{ pink} \\\\ 4\\text{ blue} & 1\\text{ grey} & 4\\text{ white} \\\\  & 2\\text{ green} & 5\\text{ purple} \\\\  &  & 1\\text{ yellow}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "20 \\times 6 \\times 14 = 1680"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if pink and purple are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1680 - 240 = 1440"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only blue and green items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{4 \\times 3 \\times 1}{1680} = \\dfrac{1}{140} \\approx 0{,}0071"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "pink",
+   "c1_ties": 8,
+   "c2": "purple",
+   "c2_shirts": 5,
+   "forbidden": 240,
+   "only": {
+    "shirts": 1,
+    "ties": 4,
+    "trousers": 3
+   },
+   "only_count": 12,
+   "only_prob": "1/140",
+   "pair": [
+    "pink",
+    "purple"
+   ],
+   "restricted": 1440,
+   "s": [
+    "blue",
+    "green"
+   ],
+   "shirts": [
+    [
+     "blue",
+     1
+    ],
+    [
+     "pink",
+     3
+    ],
+    [
+     "white",
+     4
+    ],
+    [
+     "purple",
+     5
+    ],
+    [
+     "yellow",
+     1
+    ]
+   ],
+   "sizes": {
+    "shirts": 14,
+    "ties": 20,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "pink",
+     8
+    ],
+    [
+     "white",
+     8
+    ],
+    [
+     "blue",
+     4
+    ]
+   ],
+   "total": 1680,
+   "trousers": [
+    [
+     "brown",
+     2
+    ],
+    [
+     "blue",
+     1
+    ],
+    [
+     "grey",
+     1
+    ],
+    [
+     "green",
+     2
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "1680",
+   "1435",
+   "1/70"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 7\\text{ green} & 2\\text{ grey} & 1\\text{ brown} \\\\ 5\\text{ white} & 1\\text{ blue} & 1\\text{ purple} \\\\ 8\\text{ brown} & 2\\text{ brown} & 5\\text{ red} \\\\  & 2\\text{ black} & 1\\text{ green} \\\\  &  & 4\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 20,\\ \\text{trousers } 7,\\ \\text{shirts } 12",
+      "20 \\times 7 \\times 12 = 1680"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if red and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{green with red: a green tie and a red shirt: } 7 \\times 7 \\times 5 = 245",
+      "1680 - 245 = 1435"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only brown and blue items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{brown or blue: ties } 8,\\ \\text{trousers } 3,\\ \\text{shirts } 1",
+      "P = \\dfrac{8 \\times 3 \\times 1}{1680} = \\dfrac{1}{70} \\approx 0{,}0143"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 7\\text{ green} & 2\\text{ grey} & 1\\text{ brown} \\\\ 5\\text{ white} & 1\\text{ blue} & 1\\text{ purple} \\\\ 8\\text{ brown} & 2\\text{ brown} & 5\\text{ red} \\\\  & 2\\text{ black} & 1\\text{ green} \\\\  &  & 4\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "20 \\times 7 \\times 12 = 1680"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if red and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1680 - 245 = 1435"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only brown and blue items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{8 \\times 3 \\times 1}{1680} = \\dfrac{1}{70} \\approx 0{,}0143"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "green",
+   "c1_ties": 7,
+   "c2": "red",
+   "c2_shirts": 5,
+   "forbidden": 245,
+   "only": {
+    "shirts": 1,
+    "ties": 8,
+    "trousers": 3
+   },
+   "only_count": 24,
+   "only_prob": "1/70",
+   "pair": [
+    "red",
+    "green"
+   ],
+   "restricted": 1435,
+   "s": [
+    "brown",
+    "blue"
+   ],
+   "shirts": [
+    [
+     "brown",
+     1
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "red",
+     5
+    ],
+    [
+     "green",
+     1
+    ],
+    [
+     "grey",
+     4
+    ]
+   ],
+   "sizes": {
+    "shirts": 12,
+    "ties": 20,
+    "trousers": 7
+   },
+   "ties": [
+    [
+     "green",
+     7
+    ],
+    [
+     "white",
+     5
+    ],
+    [
+     "brown",
+     8
+    ]
+   ],
+   "total": 1680,
+   "trousers": [
+    [
+     "grey",
+     2
+    ],
+    [
+     "blue",
+     1
+    ],
+    [
+     "brown",
+     2
+    ],
+    [
+     "black",
+     2
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "1620",
+   "1530",
+   "1/54"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 5\\text{ pink} & 2\\text{ green} & 3\\text{ purple} \\\\ 8\\text{ white} & 1\\text{ black} & 3\\text{ red} \\\\ 5\\text{ purple} & 1\\text{ brown} & 4\\text{ grey} \\\\  & 2\\text{ pink} & 2\\text{ pink} \\\\  &  & 3\\text{ blue}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 18,\\ \\text{trousers } 6,\\ \\text{shirts } 15",
+      "18 \\times 6 \\times 15 = 1620"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if blue and purple are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{purple with blue: a purple tie and a blue shirt: } 5 \\times 6 \\times 3 = 90",
+      "1620 - 90 = 1530"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only pink and black items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{pink or black: ties } 5,\\ \\text{trousers } 3,\\ \\text{shirts } 2",
+      "P = \\dfrac{5 \\times 3 \\times 2}{1620} = \\dfrac{1}{54} \\approx 0{,}0185"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 5\\text{ pink} & 2\\text{ green} & 3\\text{ purple} \\\\ 8\\text{ white} & 1\\text{ black} & 3\\text{ red} \\\\ 5\\text{ purple} & 1\\text{ brown} & 4\\text{ grey} \\\\  & 2\\text{ pink} & 2\\text{ pink} \\\\  &  & 3\\text{ blue}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "18 \\times 6 \\times 15 = 1620"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if blue and purple are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1620 - 90 = 1530"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only pink and black items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{5 \\times 3 \\times 2}{1620} = \\dfrac{1}{54} \\approx 0{,}0185"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "purple",
+   "c1_ties": 5,
+   "c2": "blue",
+   "c2_shirts": 3,
+   "forbidden": 90,
+   "only": {
+    "shirts": 2,
+    "ties": 5,
+    "trousers": 3
+   },
+   "only_count": 30,
+   "only_prob": "1/54",
+   "pair": [
+    "blue",
+    "purple"
+   ],
+   "restricted": 1530,
+   "s": [
+    "pink",
+    "black"
+   ],
+   "shirts": [
+    [
+     "purple",
+     3
+    ],
+    [
+     "red",
+     3
+    ],
+    [
+     "grey",
+     4
+    ],
+    [
+     "pink",
+     2
+    ],
+    [
+     "blue",
+     3
+    ]
+   ],
+   "sizes": {
+    "shirts": 15,
+    "ties": 18,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "pink",
+     5
+    ],
+    [
+     "white",
+     8
+    ],
+    [
+     "purple",
+     5
+    ]
+   ],
+   "total": 1620,
+   "trousers": [
+    [
+     "green",
+     2
+    ],
+    [
+     "black",
+     1
+    ],
+    [
+     "brown",
+     1
+    ],
+    [
+     "pink",
+     2
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "850",
+   "810",
+   "3/425"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 3\\text{ purple} & 2\\text{ brown} & 5\\text{ brown} \\\\ 8\\text{ white} & 1\\text{ grey} & 1\\text{ white} \\\\ 6\\text{ grey} & 1\\text{ purple} & 1\\text{ purple} \\\\  & 1\\text{ black} & 1\\text{ yellow} \\\\  &  & 2\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 17,\\ \\text{trousers } 5,\\ \\text{shirts } 10",
+      "17 \\times 5 \\times 10 = 850"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if yellow and white are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{white with yellow: a white tie and a yellow shirt: } 8 \\times 5 \\times 1 = 40",
+      "850 - 40 = 810"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only purple and black items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{purple or black: ties } 3,\\ \\text{trousers } 2,\\ \\text{shirts } 1",
+      "P = \\dfrac{3 \\times 2 \\times 1}{850} = \\dfrac{3}{425} \\approx 0{,}0071"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 3\\text{ purple} & 2\\text{ brown} & 5\\text{ brown} \\\\ 8\\text{ white} & 1\\text{ grey} & 1\\text{ white} \\\\ 6\\text{ grey} & 1\\text{ purple} & 1\\text{ purple} \\\\  & 1\\text{ black} & 1\\text{ yellow} \\\\  &  & 2\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "17 \\times 5 \\times 10 = 850"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if yellow and white are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "850 - 40 = 810"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only purple and black items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{3 \\times 2 \\times 1}{850} = \\dfrac{3}{425} \\approx 0{,}0071"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "white",
+   "c1_ties": 8,
+   "c2": "yellow",
+   "c2_shirts": 1,
+   "forbidden": 40,
+   "only": {
+    "shirts": 1,
+    "ties": 3,
+    "trousers": 2
+   },
+   "only_count": 6,
+   "only_prob": "3/425",
+   "pair": [
+    "yellow",
+    "white"
+   ],
+   "restricted": 810,
+   "s": [
+    "purple",
+    "black"
+   ],
+   "shirts": [
+    [
+     "brown",
+     5
+    ],
+    [
+     "white",
+     1
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "yellow",
+     1
+    ],
+    [
+     "grey",
+     2
+    ]
+   ],
+   "sizes": {
+    "shirts": 10,
+    "ties": 17,
+    "trousers": 5
+   },
+   "ties": [
+    [
+     "purple",
+     3
+    ],
+    [
+     "white",
+     8
+    ],
+    [
+     "grey",
+     6
+    ]
+   ],
+   "total": 850,
+   "trousers": [
+    [
+     "brown",
+     2
+    ],
+    [
+     "grey",
+     1
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "black",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "1152",
+   "1110",
+   "1/24"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 5\\text{ pink} & 1\\text{ yellow} & 4\\text{ grey} \\\\ 4\\text{ grey} & 2\\text{ grey} & 1\\text{ black} \\\\ 7\\text{ white} & 2\\text{ pink} & 1\\text{ green} \\\\  & 1\\text{ red} & 1\\text{ brown} \\\\  &  & 5\\text{ white}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 16,\\ \\text{trousers } 6,\\ \\text{shirts } 12",
+      "16 \\times 6 \\times 12 = 1152"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if white and brown are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{white with brown: a white tie and a brown shirt: } 7 \\times 6 \\times 1 = 42",
+      "1152 - 42 = 1110"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only grey and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{grey or red: ties } 4,\\ \\text{trousers } 3,\\ \\text{shirts } 4",
+      "P = \\dfrac{4 \\times 3 \\times 4}{1152} = \\dfrac{1}{24} \\approx 0{,}0417"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 5\\text{ pink} & 1\\text{ yellow} & 4\\text{ grey} \\\\ 4\\text{ grey} & 2\\text{ grey} & 1\\text{ black} \\\\ 7\\text{ white} & 2\\text{ pink} & 1\\text{ green} \\\\  & 1\\text{ red} & 1\\text{ brown} \\\\  &  & 5\\text{ white}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "16 \\times 6 \\times 12 = 1152"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if white and brown are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1152 - 42 = 1110"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only grey and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{4 \\times 3 \\times 4}{1152} = \\dfrac{1}{24} \\approx 0{,}0417"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "white",
+   "c1_ties": 7,
+   "c2": "brown",
+   "c2_shirts": 1,
+   "forbidden": 42,
+   "only": {
+    "shirts": 4,
+    "ties": 4,
+    "trousers": 3
+   },
+   "only_count": 48,
+   "only_prob": "1/24",
+   "pair": [
+    "white",
+    "brown"
+   ],
+   "restricted": 1110,
+   "s": [
+    "grey",
+    "red"
+   ],
+   "shirts": [
+    [
+     "grey",
+     4
+    ],
+    [
+     "black",
+     1
+    ],
+    [
+     "green",
+     1
+    ],
+    [
+     "brown",
+     1
+    ],
+    [
+     "white",
+     5
+    ]
+   ],
+   "sizes": {
+    "shirts": 12,
+    "ties": 16,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "pink",
+     5
+    ],
+    [
+     "grey",
+     4
+    ],
+    [
+     "white",
+     7
+    ]
+   ],
+   "total": 1152,
+   "trousers": [
+    [
+     "yellow",
+     1
+    ],
+    [
+     "grey",
+     2
+    ],
+    [
+     "pink",
+     2
+    ],
+    [
+     "red",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "1512",
+   "1440",
+   "4/63"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ green} & 2\\text{ red} & 1\\text{ green} \\\\ 3\\text{ brown} & 1\\text{ yellow} & 3\\text{ grey} \\\\ 7\\text{ red} & 2\\text{ green} & 4\\text{ purple} \\\\  & 1\\text{ grey} & 4\\text{ brown} \\\\  &  & 2\\text{ yellow}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 18,\\ \\text{trousers } 6,\\ \\text{shirts } 14",
+      "18 \\times 6 \\times 14 = 1512"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if purple and brown are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{brown with purple: a brown tie and a purple shirt: } 3 \\times 6 \\times 4 = 72",
+      "1512 - 72 = 1440"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only green and grey items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{green or grey: ties } 8,\\ \\text{trousers } 3,\\ \\text{shirts } 4",
+      "P = \\dfrac{8 \\times 3 \\times 4}{1512} = \\dfrac{4}{63} \\approx 0{,}0635"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ green} & 2\\text{ red} & 1\\text{ green} \\\\ 3\\text{ brown} & 1\\text{ yellow} & 3\\text{ grey} \\\\ 7\\text{ red} & 2\\text{ green} & 4\\text{ purple} \\\\  & 1\\text{ grey} & 4\\text{ brown} \\\\  &  & 2\\text{ yellow}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "18 \\times 6 \\times 14 = 1512"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if purple and brown are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1512 - 72 = 1440"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only green and grey items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{8 \\times 3 \\times 4}{1512} = \\dfrac{4}{63} \\approx 0{,}0635"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "brown",
+   "c1_ties": 3,
+   "c2": "purple",
+   "c2_shirts": 4,
+   "forbidden": 72,
+   "only": {
+    "shirts": 4,
+    "ties": 8,
+    "trousers": 3
+   },
+   "only_count": 96,
+   "only_prob": "4/63",
+   "pair": [
+    "purple",
+    "brown"
+   ],
+   "restricted": 1440,
+   "s": [
+    "green",
+    "grey"
+   ],
+   "shirts": [
+    [
+     "green",
+     1
+    ],
+    [
+     "grey",
+     3
+    ],
+    [
+     "purple",
+     4
+    ],
+    [
+     "brown",
+     4
+    ],
+    [
+     "yellow",
+     2
+    ]
+   ],
+   "sizes": {
+    "shirts": 14,
+    "ties": 18,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "green",
+     8
+    ],
+    [
+     "brown",
+     3
+    ],
+    [
+     "red",
+     7
+    ]
+   ],
+   "total": 1512,
+   "trousers": [
+    [
+     "red",
+     2
+    ],
+    [
+     "yellow",
+     1
+    ],
+    [
+     "green",
+     2
+    ],
+    [
+     "grey",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "1248",
+   "1122",
+   "21/416"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 7\\text{ red} & 2\\text{ black} & 2\\text{ green} \\\\ 2\\text{ purple} & 1\\text{ green} & 5\\text{ red} \\\\ 7\\text{ black} & 2\\text{ pink} & 3\\text{ yellow} \\\\  & 1\\text{ grey} & 2\\text{ grey} \\\\  &  & 1\\text{ black}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 16,\\ \\text{trousers } 6,\\ \\text{shirts } 13",
+      "16 \\times 6 \\times 13 = 1248"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if yellow and red are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{red with yellow: a red tie and a yellow shirt: } 7 \\times 6 \\times 3 = 126",
+      "1248 - 126 = 1122"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only black and green items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{black or green: ties } 7,\\ \\text{trousers } 3,\\ \\text{shirts } 3",
+      "P = \\dfrac{7 \\times 3 \\times 3}{1248} = \\dfrac{21}{416} \\approx 0{,}0505"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 7\\text{ red} & 2\\text{ black} & 2\\text{ green} \\\\ 2\\text{ purple} & 1\\text{ green} & 5\\text{ red} \\\\ 7\\text{ black} & 2\\text{ pink} & 3\\text{ yellow} \\\\  & 1\\text{ grey} & 2\\text{ grey} \\\\  &  & 1\\text{ black}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "16 \\times 6 \\times 13 = 1248"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if yellow and red are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1248 - 126 = 1122"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only black and green items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{7 \\times 3 \\times 3}{1248} = \\dfrac{21}{416} \\approx 0{,}0505"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "red",
+   "c1_ties": 7,
+   "c2": "yellow",
+   "c2_shirts": 3,
+   "forbidden": 126,
+   "only": {
+    "shirts": 3,
+    "ties": 7,
+    "trousers": 3
+   },
+   "only_count": 63,
+   "only_prob": "21/416",
+   "pair": [
+    "yellow",
+    "red"
+   ],
+   "restricted": 1122,
+   "s": [
+    "black",
+    "green"
+   ],
+   "shirts": [
+    [
+     "green",
+     2
+    ],
+    [
+     "red",
+     5
+    ],
+    [
+     "yellow",
+     3
+    ],
+    [
+     "grey",
+     2
+    ],
+    [
+     "black",
+     1
+    ]
+   ],
+   "sizes": {
+    "shirts": 13,
+    "ties": 16,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "red",
+     7
+    ],
+    [
+     "purple",
+     2
+    ],
+    [
+     "black",
+     7
+    ]
+   ],
+   "total": 1248,
+   "trousers": [
+    [
+     "black",
+     2
+    ],
+    [
+     "green",
+     1
+    ],
+    [
+     "pink",
+     2
+    ],
+    [
+     "grey",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "2304",
+   "2256",
+   "7/72"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ yellow} & 2\\text{ purple} & 2\\text{ black} \\\\ 7\\text{ brown} & 2\\text{ grey} & 3\\text{ yellow} \\\\ 3\\text{ black} & 2\\text{ yellow} & 5\\text{ grey} \\\\  & 2\\text{ red} & 4\\text{ red} \\\\  &  & 2\\text{ blue}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 18,\\ \\text{trousers } 8,\\ \\text{shirts } 16",
+      "18 \\times 8 \\times 16 = 2304"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if blue and black are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{black with blue: a black tie and a blue shirt: } 3 \\times 8 \\times 2 = 48",
+      "2304 - 48 = 2256"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{yellow or red: ties } 8,\\ \\text{trousers } 4,\\ \\text{shirts } 7",
+      "P = \\dfrac{8 \\times 4 \\times 7}{2304} = \\dfrac{7}{72} \\approx 0{,}0972"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ yellow} & 2\\text{ purple} & 2\\text{ black} \\\\ 7\\text{ brown} & 2\\text{ grey} & 3\\text{ yellow} \\\\ 3\\text{ black} & 2\\text{ yellow} & 5\\text{ grey} \\\\  & 2\\text{ red} & 4\\text{ red} \\\\  &  & 2\\text{ blue}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "18 \\times 8 \\times 16 = 2304"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if blue and black are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "2304 - 48 = 2256"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{8 \\times 4 \\times 7}{2304} = \\dfrac{7}{72} \\approx 0{,}0972"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "black",
+   "c1_ties": 3,
+   "c2": "blue",
+   "c2_shirts": 2,
+   "forbidden": 48,
+   "only": {
+    "shirts": 7,
+    "ties": 8,
+    "trousers": 4
+   },
+   "only_count": 224,
+   "only_prob": "7/72",
+   "pair": [
+    "blue",
+    "black"
+   ],
+   "restricted": 2256,
+   "s": [
+    "yellow",
+    "red"
+   ],
+   "shirts": [
+    [
+     "black",
+     2
+    ],
+    [
+     "yellow",
+     3
+    ],
+    [
+     "grey",
+     5
+    ],
+    [
+     "red",
+     4
+    ],
+    [
+     "blue",
+     2
+    ]
+   ],
+   "sizes": {
+    "shirts": 16,
+    "ties": 18,
+    "trousers": 8
+   },
+   "ties": [
+    [
+     "yellow",
+     8
+    ],
+    [
+     "brown",
+     7
+    ],
+    [
+     "black",
+     3
+    ]
+   ],
+   "total": 2304,
+   "trousers": [
+    [
+     "purple",
+     2
+    ],
+    [
+     "grey",
+     2
+    ],
+    [
+     "yellow",
+     2
+    ],
+    [
+     "red",
+     2
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "1680",
+   "1400",
+   "1/42"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ brown} & 1\\text{ black} & 5\\text{ white} \\\\ 5\\text{ yellow} & 2\\text{ yellow} & 3\\text{ purple} \\\\ 8\\text{ grey} & 2\\text{ purple} & 1\\text{ grey} \\\\  & 2\\text{ green} & 2\\text{ yellow} \\\\  &  & 5\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 15,\\ \\text{trousers } 7,\\ \\text{shirts } 16",
+      "15 \\times 7 \\times 16 = 1680"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if white and grey are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{grey with white: a grey tie and a white shirt: } 8 \\times 7 \\times 5 = 280",
+      "1680 - 280 = 1400"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and green items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{yellow or green: ties } 5,\\ \\text{trousers } 4,\\ \\text{shirts } 2",
+      "P = \\dfrac{5 \\times 4 \\times 2}{1680} = \\dfrac{1}{42} \\approx 0{,}0238"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ brown} & 1\\text{ black} & 5\\text{ white} \\\\ 5\\text{ yellow} & 2\\text{ yellow} & 3\\text{ purple} \\\\ 8\\text{ grey} & 2\\text{ purple} & 1\\text{ grey} \\\\  & 2\\text{ green} & 2\\text{ yellow} \\\\  &  & 5\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "15 \\times 7 \\times 16 = 1680"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if white and grey are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1680 - 280 = 1400"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and green items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{5 \\times 4 \\times 2}{1680} = \\dfrac{1}{42} \\approx 0{,}0238"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "grey",
+   "c1_ties": 8,
+   "c2": "white",
+   "c2_shirts": 5,
+   "forbidden": 280,
+   "only": {
+    "shirts": 2,
+    "ties": 5,
+    "trousers": 4
+   },
+   "only_count": 40,
+   "only_prob": "1/42",
+   "pair": [
+    "white",
+    "grey"
+   ],
+   "restricted": 1400,
+   "s": [
+    "yellow",
+    "green"
+   ],
+   "shirts": [
+    [
+     "white",
+     5
+    ],
+    [
+     "purple",
+     3
+    ],
+    [
+     "grey",
+     1
+    ],
+    [
+     "yellow",
+     2
+    ],
+    [
+     "red",
+     5
+    ]
+   ],
+   "sizes": {
+    "shirts": 16,
+    "ties": 15,
+    "trousers": 7
+   },
+   "ties": [
+    [
+     "brown",
+     2
+    ],
+    [
+     "yellow",
+     5
+    ],
+    [
+     "grey",
+     8
+    ]
+   ],
+   "total": 1680,
+   "trousers": [
+    [
+     "black",
+     1
+    ],
+    [
+     "yellow",
+     2
+    ],
+    [
+     "purple",
+     2
+    ],
+    [
+     "green",
+     2
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "490",
+   "415",
+   "3/49"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ black} & 2\\text{ brown} & 1\\text{ brown} \\\\ 2\\text{ brown} & 1\\text{ green} & 3\\text{ yellow} \\\\ 3\\text{ yellow} & 1\\text{ purple} & 4\\text{ green} \\\\  & 1\\text{ grey} & 1\\text{ red} \\\\  &  & 5\\text{ pink}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 7,\\ \\text{trousers } 5,\\ \\text{shirts } 14",
+      "7 \\times 5 \\times 14 = 490"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if pink and yellow are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{yellow with pink: a yellow tie and a pink shirt: } 3 \\times 5 \\times 5 = 75",
+      "490 - 75 = 415"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only brown and green items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{brown or green: ties } 2,\\ \\text{trousers } 3,\\ \\text{shirts } 5",
+      "P = \\dfrac{2 \\times 3 \\times 5}{490} = \\dfrac{3}{49} \\approx 0{,}0612"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ black} & 2\\text{ brown} & 1\\text{ brown} \\\\ 2\\text{ brown} & 1\\text{ green} & 3\\text{ yellow} \\\\ 3\\text{ yellow} & 1\\text{ purple} & 4\\text{ green} \\\\  & 1\\text{ grey} & 1\\text{ red} \\\\  &  & 5\\text{ pink}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "7 \\times 5 \\times 14 = 490"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if pink and yellow are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "490 - 75 = 415"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only brown and green items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{2 \\times 3 \\times 5}{490} = \\dfrac{3}{49} \\approx 0{,}0612"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "yellow",
+   "c1_ties": 3,
+   "c2": "pink",
+   "c2_shirts": 5,
+   "forbidden": 75,
+   "only": {
+    "shirts": 5,
+    "ties": 2,
+    "trousers": 3
+   },
+   "only_count": 30,
+   "only_prob": "3/49",
+   "pair": [
+    "pink",
+    "yellow"
+   ],
+   "restricted": 415,
+   "s": [
+    "brown",
+    "green"
+   ],
+   "shirts": [
+    [
+     "brown",
+     1
+    ],
+    [
+     "yellow",
+     3
+    ],
+    [
+     "green",
+     4
+    ],
+    [
+     "red",
+     1
+    ],
+    [
+     "pink",
+     5
+    ]
+   ],
+   "sizes": {
+    "shirts": 14,
+    "ties": 7,
+    "trousers": 5
+   },
+   "ties": [
+    [
+     "black",
+     2
+    ],
+    [
+     "brown",
+     2
+    ],
+    [
+     "yellow",
+     3
+    ]
+   ],
+   "total": 490,
+   "trousers": [
+    [
+     "brown",
+     2
+    ],
+    [
+     "green",
+     1
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "grey",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "1620",
+   "1584",
+   "5/54"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 7\\text{ black} & 2\\text{ grey} & 5\\text{ white} \\\\ 5\\text{ white} & 1\\text{ white} & 5\\text{ purple} \\\\ 3\\text{ green} & 2\\text{ purple} & 2\\text{ green} \\\\  & 1\\text{ brown} & 4\\text{ black} \\\\  &  & 2\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 15,\\ \\text{trousers } 6,\\ \\text{shirts } 18",
+      "15 \\times 6 \\times 18 = 1620"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if red and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{green with red: a green tie and a red shirt: } 3 \\times 6 \\times 2 = 36",
+      "1620 - 36 = 1584"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only white and purple items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{white or purple: ties } 5,\\ \\text{trousers } 3,\\ \\text{shirts } 10",
+      "P = \\dfrac{5 \\times 3 \\times 10}{1620} = \\dfrac{5}{54} \\approx 0{,}0926"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 7\\text{ black} & 2\\text{ grey} & 5\\text{ white} \\\\ 5\\text{ white} & 1\\text{ white} & 5\\text{ purple} \\\\ 3\\text{ green} & 2\\text{ purple} & 2\\text{ green} \\\\  & 1\\text{ brown} & 4\\text{ black} \\\\  &  & 2\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "15 \\times 6 \\times 18 = 1620"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if red and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1620 - 36 = 1584"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only white and purple items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{5 \\times 3 \\times 10}{1620} = \\dfrac{5}{54} \\approx 0{,}0926"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "green",
+   "c1_ties": 3,
+   "c2": "red",
+   "c2_shirts": 2,
+   "forbidden": 36,
+   "only": {
+    "shirts": 10,
+    "ties": 5,
+    "trousers": 3
+   },
+   "only_count": 150,
+   "only_prob": "5/54",
+   "pair": [
+    "red",
+    "green"
+   ],
+   "restricted": 1584,
+   "s": [
+    "white",
+    "purple"
+   ],
+   "shirts": [
+    [
+     "white",
+     5
+    ],
+    [
+     "purple",
+     5
+    ],
+    [
+     "green",
+     2
+    ],
+    [
+     "black",
+     4
+    ],
+    [
+     "red",
+     2
+    ]
+   ],
+   "sizes": {
+    "shirts": 18,
+    "ties": 15,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "black",
+     7
+    ],
+    [
+     "white",
+     5
+    ],
+    [
+     "green",
+     3
+    ]
+   ],
+   "total": 1620,
+   "trousers": [
+    [
+     "grey",
+     2
+    ],
+    [
+     "white",
+     1
+    ],
+    [
+     "purple",
+     2
+    ],
+    [
+     "brown",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "1456",
+   "1414",
+   "9/91"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 6\\text{ blue} & 2\\text{ white} & 1\\text{ yellow} \\\\ 4\\text{ black} & 2\\text{ brown} & 2\\text{ brown} \\\\ 6\\text{ red} & 2\\text{ red} & 1\\text{ grey} \\\\  & 1\\text{ black} & 5\\text{ blue} \\\\  &  & 4\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 16,\\ \\text{trousers } 7,\\ \\text{shirts } 13",
+      "16 \\times 7 \\times 13 = 1456"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if blue and yellow are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{blue with yellow: a blue tie and a yellow shirt: } 6 \\times 7 \\times 1 = 42",
+      "1456 - 42 = 1414"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only red and brown items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{red or brown: ties } 6,\\ \\text{trousers } 4,\\ \\text{shirts } 6",
+      "P = \\dfrac{6 \\times 4 \\times 6}{1456} = \\dfrac{9}{91} \\approx 0{,}0989"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 6\\text{ blue} & 2\\text{ white} & 1\\text{ yellow} \\\\ 4\\text{ black} & 2\\text{ brown} & 2\\text{ brown} \\\\ 6\\text{ red} & 2\\text{ red} & 1\\text{ grey} \\\\  & 1\\text{ black} & 5\\text{ blue} \\\\  &  & 4\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "16 \\times 7 \\times 13 = 1456"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if blue and yellow are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1456 - 42 = 1414"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only red and brown items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{6 \\times 4 \\times 6}{1456} = \\dfrac{9}{91} \\approx 0{,}0989"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "blue",
+   "c1_ties": 6,
+   "c2": "yellow",
+   "c2_shirts": 1,
+   "forbidden": 42,
+   "only": {
+    "shirts": 6,
+    "ties": 6,
+    "trousers": 4
+   },
+   "only_count": 144,
+   "only_prob": "9/91",
+   "pair": [
+    "blue",
+    "yellow"
+   ],
+   "restricted": 1414,
+   "s": [
+    "red",
+    "brown"
+   ],
+   "shirts": [
+    [
+     "yellow",
+     1
+    ],
+    [
+     "brown",
+     2
+    ],
+    [
+     "grey",
+     1
+    ],
+    [
+     "blue",
+     5
+    ],
+    [
+     "red",
+     4
+    ]
+   ],
+   "sizes": {
+    "shirts": 13,
+    "ties": 16,
+    "trousers": 7
+   },
+   "ties": [
+    [
+     "blue",
+     6
+    ],
+    [
+     "black",
+     4
+    ],
+    [
+     "red",
+     6
+    ]
+   ],
+   "total": 1456,
+   "trousers": [
+    [
+     "white",
+     2
+    ],
+    [
+     "brown",
+     2
+    ],
+    [
+     "red",
+     2
+    ],
+    [
+     "black",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "1638",
+   "1596",
+   "5/39"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 4\\text{ green} & 2\\text{ yellow} & 4\\text{ blue} \\\\ 6\\text{ yellow} & 2\\text{ white} & 5\\text{ black} \\\\ 3\\text{ blue} & 2\\text{ black} & 2\\text{ red} \\\\  & 1\\text{ green} & 5\\text{ green} \\\\  &  & 2\\text{ yellow}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 13,\\ \\text{trousers } 7,\\ \\text{shirts } 18",
+      "13 \\times 7 \\times 18 = 1638"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if blue and red are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{blue with red: a blue tie and a red shirt: } 3 \\times 7 \\times 2 = 42",
+      "1638 - 42 = 1596"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and green items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{yellow or green: ties } 10,\\ \\text{trousers } 3,\\ \\text{shirts } 7",
+      "P = \\dfrac{10 \\times 3 \\times 7}{1638} = \\dfrac{5}{39} \\approx 0{,}1282"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 4\\text{ green} & 2\\text{ yellow} & 4\\text{ blue} \\\\ 6\\text{ yellow} & 2\\text{ white} & 5\\text{ black} \\\\ 3\\text{ blue} & 2\\text{ black} & 2\\text{ red} \\\\  & 1\\text{ green} & 5\\text{ green} \\\\  &  & 2\\text{ yellow}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "13 \\times 7 \\times 18 = 1638"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if blue and red are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1638 - 42 = 1596"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and green items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{10 \\times 3 \\times 7}{1638} = \\dfrac{5}{39} \\approx 0{,}1282"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "blue",
+   "c1_ties": 3,
+   "c2": "red",
+   "c2_shirts": 2,
+   "forbidden": 42,
+   "only": {
+    "shirts": 7,
+    "ties": 10,
+    "trousers": 3
+   },
+   "only_count": 210,
+   "only_prob": "5/39",
+   "pair": [
+    "blue",
+    "red"
+   ],
+   "restricted": 1596,
+   "s": [
+    "yellow",
+    "green"
+   ],
+   "shirts": [
+    [
+     "blue",
+     4
+    ],
+    [
+     "black",
+     5
+    ],
+    [
+     "red",
+     2
+    ],
+    [
+     "green",
+     5
+    ],
+    [
+     "yellow",
+     2
+    ]
+   ],
+   "sizes": {
+    "shirts": 18,
+    "ties": 13,
+    "trousers": 7
+   },
+   "ties": [
+    [
+     "green",
+     4
+    ],
+    [
+     "yellow",
+     6
+    ],
+    [
+     "blue",
+     3
+    ]
+   ],
+   "total": 1638,
+   "trousers": [
+    [
+     "yellow",
+     2
+    ],
+    [
+     "white",
+     2
+    ],
+    [
+     "black",
+     2
+    ],
+    [
+     "green",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "1152",
+   "1032",
+   "1/96"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ red} & 2\\text{ red} & 5\\text{ grey} \\\\ 5\\text{ green} & 2\\text{ blue} & 4\\text{ green} \\\\ 5\\text{ grey} & 1\\text{ purple} & 4\\text{ brown} \\\\  & 1\\text{ pink} & 1\\text{ purple} \\\\  &  & 2\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 12,\\ \\text{trousers } 6,\\ \\text{shirts } 16",
+      "12 \\times 6 \\times 16 = 1152"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if brown and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{green with brown: a green tie and a brown shirt: } 5 \\times 6 \\times 4 = 120",
+      "1152 - 120 = 1032"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only red and pink items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{red or pink: ties } 2,\\ \\text{trousers } 3,\\ \\text{shirts } 2",
+      "P = \\dfrac{2 \\times 3 \\times 2}{1152} = \\dfrac{1}{96} \\approx 0{,}0104"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ red} & 2\\text{ red} & 5\\text{ grey} \\\\ 5\\text{ green} & 2\\text{ blue} & 4\\text{ green} \\\\ 5\\text{ grey} & 1\\text{ purple} & 4\\text{ brown} \\\\  & 1\\text{ pink} & 1\\text{ purple} \\\\  &  & 2\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "12 \\times 6 \\times 16 = 1152"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if brown and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1152 - 120 = 1032"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only red and pink items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{2 \\times 3 \\times 2}{1152} = \\dfrac{1}{96} \\approx 0{,}0104"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "green",
+   "c1_ties": 5,
+   "c2": "brown",
+   "c2_shirts": 4,
+   "forbidden": 120,
+   "only": {
+    "shirts": 2,
+    "ties": 2,
+    "trousers": 3
+   },
+   "only_count": 12,
+   "only_prob": "1/96",
+   "pair": [
+    "brown",
+    "green"
+   ],
+   "restricted": 1032,
+   "s": [
+    "red",
+    "pink"
+   ],
+   "shirts": [
+    [
+     "grey",
+     5
+    ],
+    [
+     "green",
+     4
+    ],
+    [
+     "brown",
+     4
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "red",
+     2
+    ]
+   ],
+   "sizes": {
+    "shirts": 16,
+    "ties": 12,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "red",
+     2
+    ],
+    [
+     "green",
+     5
+    ],
+    [
+     "grey",
+     5
+    ]
+   ],
+   "total": 1152,
+   "trousers": [
+    [
+     "red",
+     2
+    ],
+    [
+     "blue",
+     2
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "pink",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "2268",
+   "2118",
+   "4/63"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ black} & 2\\text{ red} & 5\\text{ grey} \\\\ 5\\text{ green} & 2\\text{ white} & 4\\text{ yellow} \\\\ 8\\text{ yellow} & 1\\text{ yellow} & 1\\text{ red} \\\\  & 1\\text{ grey} & 3\\text{ green} \\\\  &  & 5\\text{ pink}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 21,\\ \\text{trousers } 6,\\ \\text{shirts } 18",
+      "21 \\times 6 \\times 18 = 2268"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if green and pink are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{green with pink: a green tie and a pink shirt: } 5 \\times 6 \\times 5 = 150",
+      "2268 - 150 = 2118"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and grey items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{yellow or grey: ties } 8,\\ \\text{trousers } 2,\\ \\text{shirts } 9",
+      "P = \\dfrac{8 \\times 2 \\times 9}{2268} = \\dfrac{4}{63} \\approx 0{,}0635"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ black} & 2\\text{ red} & 5\\text{ grey} \\\\ 5\\text{ green} & 2\\text{ white} & 4\\text{ yellow} \\\\ 8\\text{ yellow} & 1\\text{ yellow} & 1\\text{ red} \\\\  & 1\\text{ grey} & 3\\text{ green} \\\\  &  & 5\\text{ pink}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "21 \\times 6 \\times 18 = 2268"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if green and pink are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "2268 - 150 = 2118"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and grey items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{8 \\times 2 \\times 9}{2268} = \\dfrac{4}{63} \\approx 0{,}0635"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "green",
+   "c1_ties": 5,
+   "c2": "pink",
+   "c2_shirts": 5,
+   "forbidden": 150,
+   "only": {
+    "shirts": 9,
+    "ties": 8,
+    "trousers": 2
+   },
+   "only_count": 144,
+   "only_prob": "4/63",
+   "pair": [
+    "green",
+    "pink"
+   ],
+   "restricted": 2118,
+   "s": [
+    "yellow",
+    "grey"
+   ],
+   "shirts": [
+    [
+     "grey",
+     5
+    ],
+    [
+     "yellow",
+     4
+    ],
+    [
+     "red",
+     1
+    ],
+    [
+     "green",
+     3
+    ],
+    [
+     "pink",
+     5
+    ]
+   ],
+   "sizes": {
+    "shirts": 18,
+    "ties": 21,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "black",
+     8
+    ],
+    [
+     "green",
+     5
+    ],
+    [
+     "yellow",
+     8
+    ]
+   ],
+   "total": 2268,
+   "trousers": [
+    [
+     "red",
+     2
+    ],
+    [
+     "white",
+     2
+    ],
+    [
+     "yellow",
+     1
+    ],
+    [
+     "grey",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "1530",
+   "1510",
+   "7/510"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 7\\text{ blue} & 1\\text{ grey} & 1\\text{ black} \\\\ 7\\text{ white} & 2\\text{ brown} & 5\\text{ pink} \\\\ 4\\text{ green} & 1\\text{ blue} & 5\\text{ green} \\\\  & 1\\text{ red} & 5\\text{ yellow} \\\\  &  & 1\\text{ blue}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 18,\\ \\text{trousers } 5,\\ \\text{shirts } 17",
+      "18 \\times 5 \\times 17 = 1530"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if black and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{green with black: a green tie and a black shirt: } 4 \\times 5 \\times 1 = 20",
+      "1530 - 20 = 1510"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only blue and brown items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{blue or brown: ties } 7,\\ \\text{trousers } 3,\\ \\text{shirts } 1",
+      "P = \\dfrac{7 \\times 3 \\times 1}{1530} = \\dfrac{7}{510} \\approx 0{,}0137"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 7\\text{ blue} & 1\\text{ grey} & 1\\text{ black} \\\\ 7\\text{ white} & 2\\text{ brown} & 5\\text{ pink} \\\\ 4\\text{ green} & 1\\text{ blue} & 5\\text{ green} \\\\  & 1\\text{ red} & 5\\text{ yellow} \\\\  &  & 1\\text{ blue}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "18 \\times 5 \\times 17 = 1530"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if black and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1530 - 20 = 1510"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only blue and brown items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{7 \\times 3 \\times 1}{1530} = \\dfrac{7}{510} \\approx 0{,}0137"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "green",
+   "c1_ties": 4,
+   "c2": "black",
+   "c2_shirts": 1,
+   "forbidden": 20,
+   "only": {
+    "shirts": 1,
+    "ties": 7,
+    "trousers": 3
+   },
+   "only_count": 21,
+   "only_prob": "7/510",
+   "pair": [
+    "black",
+    "green"
+   ],
+   "restricted": 1510,
+   "s": [
+    "blue",
+    "brown"
+   ],
+   "shirts": [
+    [
+     "black",
+     1
+    ],
+    [
+     "pink",
+     5
+    ],
+    [
+     "green",
+     5
+    ],
+    [
+     "yellow",
+     5
+    ],
+    [
+     "blue",
+     1
+    ]
+   ],
+   "sizes": {
+    "shirts": 17,
+    "ties": 18,
+    "trousers": 5
+   },
+   "ties": [
+    [
+     "blue",
+     7
+    ],
+    [
+     "white",
+     7
+    ],
+    [
+     "green",
+     4
+    ]
+   ],
+   "total": 1530,
+   "trousers": [
+    [
+     "grey",
+     1
+    ],
+    [
+     "brown",
+     2
+    ],
+    [
+     "blue",
+     1
+    ],
+    [
+     "red",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "780",
+   "750",
+   "9/260"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 6\\text{ brown} & 1\\text{ black} & 3\\text{ blue} \\\\ 4\\text{ grey} & 2\\text{ blue} & 1\\text{ red} \\\\ 3\\text{ blue} & 1\\text{ purple} & 2\\text{ brown} \\\\  & 1\\text{ yellow} & 1\\text{ yellow} \\\\  &  & 5\\text{ green}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 13,\\ \\text{trousers } 5,\\ \\text{shirts } 12",
+      "13 \\times 5 \\times 12 = 780"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if brown and red are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{brown with red: a brown tie and a red shirt: } 6 \\times 5 \\times 1 = 30",
+      "780 - 30 = 750"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only blue and purple items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{blue or purple: ties } 3,\\ \\text{trousers } 3,\\ \\text{shirts } 3",
+      "P = \\dfrac{3 \\times 3 \\times 3}{780} = \\dfrac{9}{260} \\approx 0{,}0346"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 6\\text{ brown} & 1\\text{ black} & 3\\text{ blue} \\\\ 4\\text{ grey} & 2\\text{ blue} & 1\\text{ red} \\\\ 3\\text{ blue} & 1\\text{ purple} & 2\\text{ brown} \\\\  & 1\\text{ yellow} & 1\\text{ yellow} \\\\  &  & 5\\text{ green}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "13 \\times 5 \\times 12 = 780"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if brown and red are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "780 - 30 = 750"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only blue and purple items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{3 \\times 3 \\times 3}{780} = \\dfrac{9}{260} \\approx 0{,}0346"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "brown",
+   "c1_ties": 6,
+   "c2": "red",
+   "c2_shirts": 1,
+   "forbidden": 30,
+   "only": {
+    "shirts": 3,
+    "ties": 3,
+    "trousers": 3
+   },
+   "only_count": 27,
+   "only_prob": "9/260",
+   "pair": [
+    "brown",
+    "red"
+   ],
+   "restricted": 750,
+   "s": [
+    "blue",
+    "purple"
+   ],
+   "shirts": [
+    [
+     "blue",
+     3
+    ],
+    [
+     "red",
+     1
+    ],
+    [
+     "brown",
+     2
+    ],
+    [
+     "yellow",
+     1
+    ],
+    [
+     "green",
+     5
+    ]
+   ],
+   "sizes": {
+    "shirts": 12,
+    "ties": 13,
+    "trousers": 5
+   },
+   "ties": [
+    [
+     "brown",
+     6
+    ],
+    [
+     "grey",
+     4
+    ],
+    [
+     "blue",
+     3
+    ]
+   ],
+   "total": 780,
+   "trousers": [
+    [
+     "black",
+     1
+    ],
+    [
+     "blue",
+     2
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "yellow",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "1260",
+   "1230",
+   "1/60"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 7\\text{ black} & 1\\text{ grey} & 5\\text{ white} \\\\ 8\\text{ brown} & 1\\text{ purple} & 2\\text{ green} \\\\ 3\\text{ pink} & 1\\text{ red} & 3\\text{ pink} \\\\  & 2\\text{ black} & 3\\text{ purple} \\\\  &  & 1\\text{ black}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 18,\\ \\text{trousers } 5,\\ \\text{shirts } 14",
+      "18 \\times 5 \\times 14 = 1260"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if green and pink are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{pink with green: a pink tie and a green shirt: } 3 \\times 5 \\times 2 = 30",
+      "1260 - 30 = 1230"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only black and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{black or red: ties } 7,\\ \\text{trousers } 3,\\ \\text{shirts } 1",
+      "P = \\dfrac{7 \\times 3 \\times 1}{1260} = \\dfrac{1}{60} \\approx 0{,}0167"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 7\\text{ black} & 1\\text{ grey} & 5\\text{ white} \\\\ 8\\text{ brown} & 1\\text{ purple} & 2\\text{ green} \\\\ 3\\text{ pink} & 1\\text{ red} & 3\\text{ pink} \\\\  & 2\\text{ black} & 3\\text{ purple} \\\\  &  & 1\\text{ black}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "18 \\times 5 \\times 14 = 1260"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if green and pink are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1260 - 30 = 1230"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only black and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{7 \\times 3 \\times 1}{1260} = \\dfrac{1}{60} \\approx 0{,}0167"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "pink",
+   "c1_ties": 3,
+   "c2": "green",
+   "c2_shirts": 2,
+   "forbidden": 30,
+   "only": {
+    "shirts": 1,
+    "ties": 7,
+    "trousers": 3
+   },
+   "only_count": 21,
+   "only_prob": "1/60",
+   "pair": [
+    "green",
+    "pink"
+   ],
+   "restricted": 1230,
+   "s": [
+    "black",
+    "red"
+   ],
+   "shirts": [
+    [
+     "white",
+     5
+    ],
+    [
+     "green",
+     2
+    ],
+    [
+     "pink",
+     3
+    ],
+    [
+     "purple",
+     3
+    ],
+    [
+     "black",
+     1
+    ]
+   ],
+   "sizes": {
+    "shirts": 14,
+    "ties": 18,
+    "trousers": 5
+   },
+   "ties": [
+    [
+     "black",
+     7
+    ],
+    [
+     "brown",
+     8
+    ],
+    [
+     "pink",
+     3
+    ]
+   ],
+   "total": 1260,
+   "trousers": [
+    [
+     "grey",
+     1
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "red",
+     1
+    ],
+    [
+     "black",
+     2
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "1530",
+   "1520",
+   "16/255"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ pink} & 1\\text{ black} & 5\\text{ pink} \\\\ 8\\text{ black} & 1\\text{ purple} & 1\\text{ blue} \\\\ 8\\text{ brown} & 1\\text{ red} & 1\\text{ purple} \\\\  & 2\\text{ brown} & 5\\text{ black} \\\\  &  & 5\\text{ green}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 18,\\ \\text{trousers } 5,\\ \\text{shirts } 17",
+      "18 \\times 5 \\times 17 = 1530"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if pink and blue are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{pink with blue: a pink tie and a blue shirt: } 2 \\times 5 \\times 1 = 10",
+      "1530 - 10 = 1520"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only black and purple items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{black or purple: ties } 8,\\ \\text{trousers } 2,\\ \\text{shirts } 6",
+      "P = \\dfrac{8 \\times 2 \\times 6}{1530} = \\dfrac{16}{255} \\approx 0{,}0627"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ pink} & 1\\text{ black} & 5\\text{ pink} \\\\ 8\\text{ black} & 1\\text{ purple} & 1\\text{ blue} \\\\ 8\\text{ brown} & 1\\text{ red} & 1\\text{ purple} \\\\  & 2\\text{ brown} & 5\\text{ black} \\\\  &  & 5\\text{ green}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "18 \\times 5 \\times 17 = 1530"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if pink and blue are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1530 - 10 = 1520"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only black and purple items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{8 \\times 2 \\times 6}{1530} = \\dfrac{16}{255} \\approx 0{,}0627"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "pink",
+   "c1_ties": 2,
+   "c2": "blue",
+   "c2_shirts": 1,
+   "forbidden": 10,
+   "only": {
+    "shirts": 6,
+    "ties": 8,
+    "trousers": 2
+   },
+   "only_count": 96,
+   "only_prob": "16/255",
+   "pair": [
+    "pink",
+    "blue"
+   ],
+   "restricted": 1520,
+   "s": [
+    "black",
+    "purple"
+   ],
+   "shirts": [
+    [
+     "pink",
+     5
+    ],
+    [
+     "blue",
+     1
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "black",
+     5
+    ],
+    [
+     "green",
+     5
+    ]
+   ],
+   "sizes": {
+    "shirts": 17,
+    "ties": 18,
+    "trousers": 5
+   },
+   "ties": [
+    [
+     "pink",
+     2
+    ],
+    [
+     "black",
+     8
+    ],
+    [
+     "brown",
+     8
+    ]
+   ],
+   "total": 1530,
+   "trousers": [
+    [
+     "black",
+     1
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "red",
+     1
+    ],
+    [
+     "brown",
+     2
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "1575",
+   "1550",
+   "64/1575"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ pink} & 1\\text{ pink} & 4\\text{ pink} \\\\ 8\\text{ white} & 2\\text{ white} & 3\\text{ yellow} \\\\ 5\\text{ black} & 1\\text{ blue} & 2\\text{ black} \\\\  & 1\\text{ brown} & 5\\text{ red} \\\\  &  & 1\\text{ purple}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 21,\\ \\text{trousers } 5,\\ \\text{shirts } 15",
+      "21 \\times 5 \\times 15 = 1575"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if black and purple are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{black with purple: a black tie and a purple shirt: } 5 \\times 5 \\times 1 = 25",
+      "1575 - 25 = 1550"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only pink and brown items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{pink or brown: ties } 8,\\ \\text{trousers } 2,\\ \\text{shirts } 4",
+      "P = \\dfrac{8 \\times 2 \\times 4}{1575} = \\dfrac{64}{1575} \\approx 0{,}0406"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ pink} & 1\\text{ pink} & 4\\text{ pink} \\\\ 8\\text{ white} & 2\\text{ white} & 3\\text{ yellow} \\\\ 5\\text{ black} & 1\\text{ blue} & 2\\text{ black} \\\\  & 1\\text{ brown} & 5\\text{ red} \\\\  &  & 1\\text{ purple}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "21 \\times 5 \\times 15 = 1575"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if black and purple are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1575 - 25 = 1550"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only pink and brown items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{8 \\times 2 \\times 4}{1575} = \\dfrac{64}{1575} \\approx 0{,}0406"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "black",
+   "c1_ties": 5,
+   "c2": "purple",
+   "c2_shirts": 1,
+   "forbidden": 25,
+   "only": {
+    "shirts": 4,
+    "ties": 8,
+    "trousers": 2
+   },
+   "only_count": 64,
+   "only_prob": "64/1575",
+   "pair": [
+    "black",
+    "purple"
+   ],
+   "restricted": 1550,
+   "s": [
+    "pink",
+    "brown"
+   ],
+   "shirts": [
+    [
+     "pink",
+     4
+    ],
+    [
+     "yellow",
+     3
+    ],
+    [
+     "black",
+     2
+    ],
+    [
+     "red",
+     5
+    ],
+    [
+     "purple",
+     1
+    ]
+   ],
+   "sizes": {
+    "shirts": 15,
+    "ties": 21,
+    "trousers": 5
+   },
+   "ties": [
+    [
+     "pink",
+     8
+    ],
+    [
+     "white",
+     8
+    ],
+    [
+     "black",
+     5
+    ]
+   ],
+   "total": 1575,
+   "trousers": [
+    [
+     "pink",
+     1
+    ],
+    [
+     "white",
+     2
+    ],
+    [
+     "blue",
+     1
+    ],
+    [
+     "brown",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "1170",
+   "1150",
+   "8/195"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ blue} & 1\\text{ red} & 3\\text{ grey} \\\\ 6\\text{ yellow} & 2\\text{ black} & 1\\text{ brown} \\\\ 4\\text{ white} & 1\\text{ yellow} & 4\\text{ yellow} \\\\  & 1\\text{ purple} & 3\\text{ white} \\\\  &  & 2\\text{ pink}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 18,\\ \\text{trousers } 5,\\ \\text{shirts } 13",
+      "18 \\times 5 \\times 13 = 1170"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if brown and white are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{white with brown: a white tie and a brown shirt: } 4 \\times 5 \\times 1 = 20",
+      "1170 - 20 = 1150"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{yellow or red: ties } 6,\\ \\text{trousers } 2,\\ \\text{shirts } 4",
+      "P = \\dfrac{6 \\times 2 \\times 4}{1170} = \\dfrac{8}{195} \\approx 0{,}0410"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ blue} & 1\\text{ red} & 3\\text{ grey} \\\\ 6\\text{ yellow} & 2\\text{ black} & 1\\text{ brown} \\\\ 4\\text{ white} & 1\\text{ yellow} & 4\\text{ yellow} \\\\  & 1\\text{ purple} & 3\\text{ white} \\\\  &  & 2\\text{ pink}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "18 \\times 5 \\times 13 = 1170"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if brown and white are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1170 - 20 = 1150"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{6 \\times 2 \\times 4}{1170} = \\dfrac{8}{195} \\approx 0{,}0410"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "white",
+   "c1_ties": 4,
+   "c2": "brown",
+   "c2_shirts": 1,
+   "forbidden": 20,
+   "only": {
+    "shirts": 4,
+    "ties": 6,
+    "trousers": 2
+   },
+   "only_count": 48,
+   "only_prob": "8/195",
+   "pair": [
+    "brown",
+    "white"
+   ],
+   "restricted": 1150,
+   "s": [
+    "yellow",
+    "red"
+   ],
+   "shirts": [
+    [
+     "grey",
+     3
+    ],
+    [
+     "brown",
+     1
+    ],
+    [
+     "yellow",
+     4
+    ],
+    [
+     "white",
+     3
+    ],
+    [
+     "pink",
+     2
+    ]
+   ],
+   "sizes": {
+    "shirts": 13,
+    "ties": 18,
+    "trousers": 5
+   },
+   "ties": [
+    [
+     "blue",
+     8
+    ],
+    [
+     "yellow",
+     6
+    ],
+    [
+     "white",
+     4
+    ]
+   ],
+   "total": 1170,
+   "trousers": [
+    [
+     "red",
+     1
+    ],
+    [
+     "black",
+     2
+    ],
+    [
+     "yellow",
+     1
+    ],
+    [
+     "purple",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "1600",
+   "1400",
+   "1/80"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ red} & 1\\text{ purple} & 2\\text{ yellow} \\\\ 5\\text{ yellow} & 1\\text{ black} & 5\\text{ blue} \\\\ 3\\text{ black} & 1\\text{ yellow} & 5\\text{ green} \\\\  & 2\\text{ white} & 3\\text{ black} \\\\  &  & 5\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 16,\\ \\text{trousers } 5,\\ \\text{shirts } 20",
+      "16 \\times 5 \\times 20 = 1600"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if red and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{red with green: a red tie and a green shirt: } 8 \\times 5 \\times 5 = 200",
+      "1600 - 200 = 1400"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and purple items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{yellow or purple: ties } 5,\\ \\text{trousers } 2,\\ \\text{shirts } 2",
+      "P = \\dfrac{5 \\times 2 \\times 2}{1600} = \\dfrac{1}{80} = 0{,}0125"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ red} & 1\\text{ purple} & 2\\text{ yellow} \\\\ 5\\text{ yellow} & 1\\text{ black} & 5\\text{ blue} \\\\ 3\\text{ black} & 1\\text{ yellow} & 5\\text{ green} \\\\  & 2\\text{ white} & 3\\text{ black} \\\\  &  & 5\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "16 \\times 5 \\times 20 = 1600"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if red and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1600 - 200 = 1400"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only yellow and purple items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{5 \\times 2 \\times 2}{1600} = \\dfrac{1}{80} = 0{,}0125"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "red",
+   "c1_ties": 8,
+   "c2": "green",
+   "c2_shirts": 5,
+   "forbidden": 200,
+   "only": {
+    "shirts": 2,
+    "ties": 5,
+    "trousers": 2
+   },
+   "only_count": 20,
+   "only_prob": "1/80",
+   "pair": [
+    "red",
+    "green"
+   ],
+   "restricted": 1400,
+   "s": [
+    "yellow",
+    "purple"
+   ],
+   "shirts": [
+    [
+     "yellow",
+     2
+    ],
+    [
+     "blue",
+     5
+    ],
+    [
+     "green",
+     5
+    ],
+    [
+     "black",
+     3
+    ],
+    [
+     "red",
+     5
+    ]
+   ],
+   "sizes": {
+    "shirts": 20,
+    "ties": 16,
+    "trousers": 5
+   },
+   "ties": [
+    [
+     "red",
+     8
+    ],
+    [
+     "yellow",
+     5
+    ],
+    [
+     "black",
+     3
+    ]
+   ],
+   "total": 1600,
+   "trousers": [
+    [
+     "purple",
+     1
+    ],
+    [
+     "black",
+     1
+    ],
+    [
+     "yellow",
+     1
+    ],
+    [
+     "white",
+     2
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "1152",
+   "1104",
+   "5/96"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ yellow} & 2\\text{ brown} & 4\\text{ red} \\\\ 6\\text{ grey} & 1\\text{ pink} & 2\\text{ yellow} \\\\ 4\\text{ brown} & 2\\text{ purple} & 2\\text{ grey} \\\\  & 1\\text{ grey} & 4\\text{ pink} \\\\  &  & 4\\text{ black}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 12,\\ \\text{trousers } 6,\\ \\text{shirts } 16",
+      "12 \\times 6 \\times 16 = 1152"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if red and yellow are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{yellow with red: a yellow tie and a red shirt: } 2 \\times 6 \\times 4 = 48",
+      "1152 - 48 = 1104"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only grey and brown items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{grey or brown: ties } 10,\\ \\text{trousers } 3,\\ \\text{shirts } 2",
+      "P = \\dfrac{10 \\times 3 \\times 2}{1152} = \\dfrac{5}{96} \\approx 0{,}0521"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ yellow} & 2\\text{ brown} & 4\\text{ red} \\\\ 6\\text{ grey} & 1\\text{ pink} & 2\\text{ yellow} \\\\ 4\\text{ brown} & 2\\text{ purple} & 2\\text{ grey} \\\\  & 1\\text{ grey} & 4\\text{ pink} \\\\  &  & 4\\text{ black}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "12 \\times 6 \\times 16 = 1152"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if red and yellow are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1152 - 48 = 1104"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only grey and brown items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{10 \\times 3 \\times 2}{1152} = \\dfrac{5}{96} \\approx 0{,}0521"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "yellow",
+   "c1_ties": 2,
+   "c2": "red",
+   "c2_shirts": 4,
+   "forbidden": 48,
+   "only": {
+    "shirts": 2,
+    "ties": 10,
+    "trousers": 3
+   },
+   "only_count": 60,
+   "only_prob": "5/96",
+   "pair": [
+    "red",
+    "yellow"
+   ],
+   "restricted": 1104,
+   "s": [
+    "grey",
+    "brown"
+   ],
+   "shirts": [
+    [
+     "red",
+     4
+    ],
+    [
+     "yellow",
+     2
+    ],
+    [
+     "grey",
+     2
+    ],
+    [
+     "pink",
+     4
+    ],
+    [
+     "black",
+     4
+    ]
+   ],
+   "sizes": {
+    "shirts": 16,
+    "ties": 12,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "yellow",
+     2
+    ],
+    [
+     "grey",
+     6
+    ],
+    [
+     "brown",
+     4
+    ]
+   ],
+   "total": 1152,
+   "trousers": [
+    [
+     "brown",
+     2
+    ],
+    [
+     "pink",
+     1
+    ],
+    [
+     "purple",
+     2
+    ],
+    [
+     "grey",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "1152",
+   "1140",
+   "5/72"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 6\\text{ pink} & 2\\text{ grey} & 1\\text{ yellow} \\\\ 2\\text{ black} & 2\\text{ brown} & 2\\text{ black} \\\\ 8\\text{ green} & 1\\text{ green} & 5\\text{ green} \\\\  & 1\\text{ white} & 1\\text{ purple} \\\\  &  & 3\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 16,\\ \\text{trousers } 6,\\ \\text{shirts } 12",
+      "16 \\times 6 \\times 12 = 1152"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if yellow and black are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{black with yellow: a black tie and a yellow shirt: } 2 \\times 6 \\times 1 = 12",
+      "1152 - 12 = 1140"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only green and white items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{green or white: ties } 8,\\ \\text{trousers } 2,\\ \\text{shirts } 5",
+      "P = \\dfrac{8 \\times 2 \\times 5}{1152} = \\dfrac{5}{72} \\approx 0{,}0694"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 6\\text{ pink} & 2\\text{ grey} & 1\\text{ yellow} \\\\ 2\\text{ black} & 2\\text{ brown} & 2\\text{ black} \\\\ 8\\text{ green} & 1\\text{ green} & 5\\text{ green} \\\\  & 1\\text{ white} & 1\\text{ purple} \\\\  &  & 3\\text{ red}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "16 \\times 6 \\times 12 = 1152"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if yellow and black are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1152 - 12 = 1140"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only green and white items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{8 \\times 2 \\times 5}{1152} = \\dfrac{5}{72} \\approx 0{,}0694"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "black",
+   "c1_ties": 2,
+   "c2": "yellow",
+   "c2_shirts": 1,
+   "forbidden": 12,
+   "only": {
+    "shirts": 5,
+    "ties": 8,
+    "trousers": 2
+   },
+   "only_count": 80,
+   "only_prob": "5/72",
+   "pair": [
+    "yellow",
+    "black"
+   ],
+   "restricted": 1140,
+   "s": [
+    "green",
+    "white"
+   ],
+   "shirts": [
+    [
+     "yellow",
+     1
+    ],
+    [
+     "black",
+     2
+    ],
+    [
+     "green",
+     5
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "red",
+     3
+    ]
+   ],
+   "sizes": {
+    "shirts": 12,
+    "ties": 16,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "pink",
+     6
+    ],
+    [
+     "black",
+     2
+    ],
+    [
+     "green",
+     8
+    ]
+   ],
+   "total": 1152,
+   "trousers": [
+    [
+     "grey",
+     2
+    ],
+    [
+     "brown",
+     2
+    ],
+    [
+     "green",
+     1
+    ],
+    [
+     "white",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "432",
+   "396",
+   "1/24"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ white} & 2\\text{ grey} & 2\\text{ pink} \\\\ 2\\text{ black} & 2\\text{ yellow} & 3\\text{ green} \\\\ 2\\text{ red} & 1\\text{ red} & 3\\text{ brown} \\\\  & 1\\text{ white} & 3\\text{ red} \\\\  &  & 1\\text{ black}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 6,\\ \\text{trousers } 6,\\ \\text{shirts } 12",
+      "6 \\times 6 \\times 12 = 432"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if brown and black are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{black with brown: a black tie and a brown shirt: } 2 \\times 6 \\times 3 = 36",
+      "432 - 36 = 396"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only red and grey items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{red or grey: ties } 2,\\ \\text{trousers } 3,\\ \\text{shirts } 3",
+      "P = \\dfrac{2 \\times 3 \\times 3}{432} = \\dfrac{1}{24} \\approx 0{,}0417"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ white} & 2\\text{ grey} & 2\\text{ pink} \\\\ 2\\text{ black} & 2\\text{ yellow} & 3\\text{ green} \\\\ 2\\text{ red} & 1\\text{ red} & 3\\text{ brown} \\\\  & 1\\text{ white} & 3\\text{ red} \\\\  &  & 1\\text{ black}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "6 \\times 6 \\times 12 = 432"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if brown and black are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "432 - 36 = 396"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only red and grey items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{2 \\times 3 \\times 3}{432} = \\dfrac{1}{24} \\approx 0{,}0417"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "black",
+   "c1_ties": 2,
+   "c2": "brown",
+   "c2_shirts": 3,
+   "forbidden": 36,
+   "only": {
+    "shirts": 3,
+    "ties": 2,
+    "trousers": 3
+   },
+   "only_count": 18,
+   "only_prob": "1/24",
+   "pair": [
+    "brown",
+    "black"
+   ],
+   "restricted": 396,
+   "s": [
+    "red",
+    "grey"
+   ],
+   "shirts": [
+    [
+     "pink",
+     2
+    ],
+    [
+     "green",
+     3
+    ],
+    [
+     "brown",
+     3
+    ],
+    [
+     "red",
+     3
+    ],
+    [
+     "black",
+     1
+    ]
+   ],
+   "sizes": {
+    "shirts": 12,
+    "ties": 6,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "white",
+     2
+    ],
+    [
+     "black",
+     2
+    ],
+    [
+     "red",
+     2
+    ]
+   ],
+   "total": 432,
+   "trousers": [
+    [
+     "grey",
+     2
+    ],
+    [
+     "yellow",
+     2
+    ],
+    [
+     "red",
+     1
+    ],
+    [
+     "white",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "1386",
+   "1356",
+   "16/231"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ grey} & 2\\text{ red} & 2\\text{ red} \\\\ 5\\text{ purple} & 1\\text{ blue} & 4\\text{ grey} \\\\ 8\\text{ yellow} & 2\\text{ grey} & 2\\text{ white} \\\\  & 1\\text{ pink} & 1\\text{ brown} \\\\  &  & 2\\text{ purple}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 21,\\ \\text{trousers } 6,\\ \\text{shirts } 11",
+      "21 \\times 6 \\times 11 = 1386"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if brown and purple are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{purple with brown: a purple tie and a brown shirt: } 5 \\times 6 \\times 1 = 30",
+      "1386 - 30 = 1356"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only grey and pink items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{grey or pink: ties } 8,\\ \\text{trousers } 3,\\ \\text{shirts } 4",
+      "P = \\dfrac{8 \\times 3 \\times 4}{1386} = \\dfrac{16}{231} \\approx 0{,}0693"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 8\\text{ grey} & 2\\text{ red} & 2\\text{ red} \\\\ 5\\text{ purple} & 1\\text{ blue} & 4\\text{ grey} \\\\ 8\\text{ yellow} & 2\\text{ grey} & 2\\text{ white} \\\\  & 1\\text{ pink} & 1\\text{ brown} \\\\  &  & 2\\text{ purple}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "21 \\times 6 \\times 11 = 1386"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if brown and purple are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1386 - 30 = 1356"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only grey and pink items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{8 \\times 3 \\times 4}{1386} = \\dfrac{16}{231} \\approx 0{,}0693"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "purple",
+   "c1_ties": 5,
+   "c2": "brown",
+   "c2_shirts": 1,
+   "forbidden": 30,
+   "only": {
+    "shirts": 4,
+    "ties": 8,
+    "trousers": 3
+   },
+   "only_count": 96,
+   "only_prob": "16/231",
+   "pair": [
+    "brown",
+    "purple"
+   ],
+   "restricted": 1356,
+   "s": [
+    "grey",
+    "pink"
+   ],
+   "shirts": [
+    [
+     "red",
+     2
+    ],
+    [
+     "grey",
+     4
+    ],
+    [
+     "white",
+     2
+    ],
+    [
+     "brown",
+     1
+    ],
+    [
+     "purple",
+     2
+    ]
+   ],
+   "sizes": {
+    "shirts": 11,
+    "ties": 21,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "grey",
+     8
+    ],
+    [
+     "purple",
+     5
+    ],
+    [
+     "yellow",
+     8
+    ]
+   ],
+   "total": 1386,
+   "trousers": [
+    [
+     "red",
+     2
+    ],
+    [
+     "blue",
+     1
+    ],
+    [
+     "grey",
+     2
+    ],
+    [
+     "pink",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "1440",
+   "1296",
+   "3/160"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 3\\text{ white} & 2\\text{ black} & 4\\text{ red} \\\\ 7\\text{ black} & 1\\text{ pink} & 3\\text{ purple} \\\\ 6\\text{ purple} & 2\\text{ white} & 1\\text{ green} \\\\  & 1\\text{ brown} & 3\\text{ white} \\\\  &  & 4\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 16,\\ \\text{trousers } 6,\\ \\text{shirts } 15",
+      "16 \\times 6 \\times 15 = 1440"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if red and purple are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{purple with red: a purple tie and a red shirt: } 6 \\times 6 \\times 4 = 144",
+      "1440 - 144 = 1296"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only white and pink items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{white or pink: ties } 3,\\ \\text{trousers } 3,\\ \\text{shirts } 3",
+      "P = \\dfrac{3 \\times 3 \\times 3}{1440} = \\dfrac{3}{160} \\approx 0{,}0188"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 3\\text{ white} & 2\\text{ black} & 4\\text{ red} \\\\ 7\\text{ black} & 1\\text{ pink} & 3\\text{ purple} \\\\ 6\\text{ purple} & 2\\text{ white} & 1\\text{ green} \\\\  & 1\\text{ brown} & 3\\text{ white} \\\\  &  & 4\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "16 \\times 6 \\times 15 = 1440"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if red and purple are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1440 - 144 = 1296"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only white and pink items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{3 \\times 3 \\times 3}{1440} = \\dfrac{3}{160} \\approx 0{,}0188"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "purple",
+   "c1_ties": 6,
+   "c2": "red",
+   "c2_shirts": 4,
+   "forbidden": 144,
+   "only": {
+    "shirts": 3,
+    "ties": 3,
+    "trousers": 3
+   },
+   "only_count": 27,
+   "only_prob": "3/160",
+   "pair": [
+    "red",
+    "purple"
+   ],
+   "restricted": 1296,
+   "s": [
+    "white",
+    "pink"
+   ],
+   "shirts": [
+    [
+     "red",
+     4
+    ],
+    [
+     "purple",
+     3
+    ],
+    [
+     "green",
+     1
+    ],
+    [
+     "white",
+     3
+    ],
+    [
+     "grey",
+     4
+    ]
+   ],
+   "sizes": {
+    "shirts": 15,
+    "ties": 16,
+    "trousers": 6
+   },
+   "ties": [
+    [
+     "white",
+     3
+    ],
+    [
+     "black",
+     7
+    ],
+    [
+     "purple",
+     6
+    ]
+   ],
+   "total": 1440,
+   "trousers": [
+    [
+     "black",
+     2
+    ],
+    [
+     "pink",
+     1
+    ],
+    [
+     "white",
+     2
+    ],
+    [
+     "brown",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "1020",
+   "970",
+   "2/51"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 4\\text{ pink} & 2\\text{ white} & 5\\text{ green} \\\\ 6\\text{ blue} & 1\\text{ purple} & 5\\text{ pink} \\\\ 2\\text{ grey} & 1\\text{ red} & 4\\text{ white} \\\\  & 1\\text{ pink} & 1\\text{ brown} \\\\  &  & 2\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 12,\\ \\text{trousers } 5,\\ \\text{shirts } 17",
+      "12 \\times 5 \\times 17 = 1020"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if grey and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{grey with green: a grey tie and a green shirt: } 2 \\times 5 \\times 5 = 50",
+      "1020 - 50 = 970"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only pink and purple items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{pink or purple: ties } 4,\\ \\text{trousers } 2,\\ \\text{shirts } 5",
+      "P = \\dfrac{4 \\times 2 \\times 5}{1020} = \\dfrac{2}{51} \\approx 0{,}0392"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 4\\text{ pink} & 2\\text{ white} & 5\\text{ green} \\\\ 6\\text{ blue} & 1\\text{ purple} & 5\\text{ pink} \\\\ 2\\text{ grey} & 1\\text{ red} & 4\\text{ white} \\\\  & 1\\text{ pink} & 1\\text{ brown} \\\\  &  & 2\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "12 \\times 5 \\times 17 = 1020"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if grey and green are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1020 - 50 = 970"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only pink and purple items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{4 \\times 2 \\times 5}{1020} = \\dfrac{2}{51} \\approx 0{,}0392"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "grey",
+   "c1_ties": 2,
+   "c2": "green",
+   "c2_shirts": 5,
+   "forbidden": 50,
+   "only": {
+    "shirts": 5,
+    "ties": 4,
+    "trousers": 2
+   },
+   "only_count": 40,
+   "only_prob": "2/51",
+   "pair": [
+    "grey",
+    "green"
+   ],
+   "restricted": 970,
+   "s": [
+    "pink",
+    "purple"
+   ],
+   "shirts": [
+    [
+     "green",
+     5
+    ],
+    [
+     "pink",
+     5
+    ],
+    [
+     "white",
+     4
+    ],
+    [
+     "brown",
+     1
+    ],
+    [
+     "grey",
+     2
+    ]
+   ],
+   "sizes": {
+    "shirts": 17,
+    "ties": 12,
+    "trousers": 5
+   },
+   "ties": [
+    [
+     "pink",
+     4
+    ],
+    [
+     "blue",
+     6
+    ],
+    [
+     "grey",
+     2
+    ]
+   ],
+   "total": 1020,
+   "trousers": [
+    [
+     "white",
+     2
+    ],
+    [
+     "purple",
+     1
+    ],
+    [
+     "red",
+     1
+    ],
+    [
+     "pink",
+     1
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "960",
+   "864",
+   "1/60"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ pink} & 2\\text{ red} & 2\\text{ pink} \\\\ 3\\text{ black} & 2\\text{ pink} & 1\\text{ yellow} \\\\ 3\\text{ green} & 2\\text{ yellow} & 3\\text{ black} \\\\  & 2\\text{ green} & 5\\text{ white} \\\\  &  & 4\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 8,\\ \\text{trousers } 8,\\ \\text{shirts } 15",
+      "8 \\times 8 \\times 15 = 960"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if black and grey are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{black with grey: a black tie and a grey shirt: } 3 \\times 8 \\times 4 = 96",
+      "960 - 96 = 864"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only pink and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{pink or red: ties } 2,\\ \\text{trousers } 4,\\ \\text{shirts } 2",
+      "P = \\dfrac{2 \\times 4 \\times 2}{960} = \\dfrac{1}{60} \\approx 0{,}0167"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 2\\text{ pink} & 2\\text{ red} & 2\\text{ pink} \\\\ 3\\text{ black} & 2\\text{ pink} & 1\\text{ yellow} \\\\ 3\\text{ green} & 2\\text{ yellow} & 3\\text{ black} \\\\  & 2\\text{ green} & 5\\text{ white} \\\\  &  & 4\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "8 \\times 8 \\times 15 = 960"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if black and grey are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "960 - 96 = 864"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only pink and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{2 \\times 4 \\times 2}{960} = \\dfrac{1}{60} \\approx 0{,}0167"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "black",
+   "c1_ties": 3,
+   "c2": "grey",
+   "c2_shirts": 4,
+   "forbidden": 96,
+   "only": {
+    "shirts": 2,
+    "ties": 2,
+    "trousers": 4
+   },
+   "only_count": 16,
+   "only_prob": "1/60",
+   "pair": [
+    "black",
+    "grey"
+   ],
+   "restricted": 864,
+   "s": [
+    "pink",
+    "red"
+   ],
+   "shirts": [
+    [
+     "pink",
+     2
+    ],
+    [
+     "yellow",
+     1
+    ],
+    [
+     "black",
+     3
+    ],
+    [
+     "white",
+     5
+    ],
+    [
+     "grey",
+     4
+    ]
+   ],
+   "sizes": {
+    "shirts": 15,
+    "ties": 8,
+    "trousers": 8
+   },
+   "ties": [
+    [
+     "pink",
+     2
+    ],
+    [
+     "black",
+     3
+    ],
+    [
+     "green",
+     3
+    ]
+   ],
+   "total": 960,
+   "trousers": [
+    [
+     "red",
+     2
+    ],
+    [
+     "pink",
+     2
+    ],
+    [
+     "yellow",
+     2
+    ],
+    [
+     "green",
+     2
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "1680",
+   "1638",
+   "1/14"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 4\\text{ brown} & 2\\text{ red} & 5\\text{ red} \\\\ 6\\text{ white} & 1\\text{ brown} & 5\\text{ brown} \\\\ 5\\text{ green} & 2\\text{ blue} & 1\\text{ green} \\\\  & 2\\text{ yellow} & 4\\text{ white} \\\\  &  & 1\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{ties } 15,\\ \\text{trousers } 7,\\ \\text{shirts } 16",
+      "15 \\times 7 \\times 16 = 1680"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if grey and white are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{white with grey: a white tie and a grey shirt: } 6 \\times 7 \\times 1 = 42",
+      "1680 - 42 = 1638"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only brown and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{brown or red: ties } 4,\\ \\text{trousers } 3,\\ \\text{shirts } 10",
+      "P = \\dfrac{4 \\times 3 \\times 10}{1680} = \\dfrac{1}{14} \\approx 0{,}0714"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{lll}\\textbf{Ties} & \\textbf{Trousers} & \\textbf{Shirts} \\\\ \\hline 4\\text{ brown} & 2\\text{ red} & 5\\text{ red} \\\\ 6\\text{ white} & 1\\text{ brown} & 5\\text{ brown} \\\\ 5\\text{ green} & 2\\text{ blue} & 1\\text{ green} \\\\  & 2\\text{ yellow} & 4\\text{ white} \\\\  &  & 1\\text{ grey}\\end{array}",
+   "graph_svg": null,
+   "instruction": "A wardrobe holds the ties, trousers and shirts below, listed by colour. An outfit is one tie, one pair of trousers and one shirt.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits can be made from this wardrobe?",
+     "marks": 1,
+     "memo_steps": [
+      "15 \\times 7 \\times 16 = 1680"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many different outfits are possible if grey and white are never worn together?",
+     "marks": 2,
+     "memo_steps": [
+      "1680 - 42 = 1638"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "An outfit is chosen at random. Calculate the probability that it uses only brown and red items.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\dfrac{4 \\times 3 \\times 10}{1680} = \\dfrac{1}{14} \\approx 0{,}0714"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "c1": "white",
+   "c1_ties": 6,
+   "c2": "grey",
+   "c2_shirts": 1,
+   "forbidden": 42,
+   "only": {
+    "shirts": 10,
+    "ties": 4,
+    "trousers": 3
+   },
+   "only_count": 120,
+   "only_prob": "1/14",
+   "pair": [
+    "grey",
+    "white"
+   ],
+   "restricted": 1638,
+   "s": [
+    "brown",
+    "red"
+   ],
+   "shirts": [
+    [
+     "red",
+     5
+    ],
+    [
+     "brown",
+     5
+    ],
+    [
+     "green",
+     1
+    ],
+    [
+     "white",
+     4
+    ],
+    [
+     "grey",
+     1
+    ]
+   ],
+   "sizes": {
+    "shirts": 16,
+    "ties": 15,
+    "trousers": 7
+   },
+   "ties": [
+    [
+     "brown",
+     4
+    ],
+    [
+     "white",
+     6
+    ],
+    [
+     "green",
+     5
+    ]
+   ],
+   "total": 1680,
+   "trousers": [
+    [
+     "red",
+     2
+    ],
+    [
+     "brown",
+     1
+    ],
+    [
+     "blue",
+     2
+    ],
+    [
+     "yellow",
+     2
+    ]
+   ]
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "restricted"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "only_prob"
+   }
+  ]
+ }
+}

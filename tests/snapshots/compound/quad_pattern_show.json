@@ -1,0 +1,3782 @@
+{
+ "0": {
+  "canonicals": [
+   "18",
+   "n + 25/2",
+   "-25/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -18$, $T_2 - T_1 = 14$ and $T_3 - T_2 = 15$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 62$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 15 - 14 = 1",
+      "\\text{first differences: } {14};\\ {15};\\ {16};\\ {17};\\ {18}",
+      "T_{6} = (-18) + 14 + 15 + 16 + 17 + 18 = 62"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{n^{2}}{2} + \\frac{25 n}{2} - 31$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 1 \\Rightarrow a = \\frac{1}{2}",
+      "3a + b = 14 \\Rightarrow 3\\left(\\frac{1}{2}\\right) + b = 14 \\Rightarrow b = \\frac{25}{2}",
+      "a + b + c = -18 \\Rightarrow \\frac{1}{2} + \\frac{25}{2} + c = -18 \\Rightarrow c = -31",
+      "T_n = \\frac{n^{2}}{2} + \\frac{25 n}{2} - 31"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = n + \\frac{25}{2} > 0",
+      "n > - \\frac{25}{2}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{25}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -18$, $T_2 - T_1 = 14$ and $T_3 - T_2 = 15$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 62$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = (-18) + 14 + 15 + 16 + 17 + 18 = 62"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{n^{2}}{2} + \\frac{25 n}{2} - 31$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = \\frac{n^{2}}{2} + \\frac{25 n}{2} - 31"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{25}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 62,
+   "a": "1/2",
+   "b": "25/2",
+   "c": -31,
+   "claimed_T_p": 62,
+   "claimed_general": "n**2/2 + 25*n/2 - 31",
+   "dT": "n + 25/2",
+   "f1": 14,
+   "f_last": 18,
+   "general_term": "n**2/2 + 25*n/2 - 31",
+   "n_bound": "-25/2",
+   "p": 6,
+   "s": 1,
+   "s_drawn": 1,
+   "t1": -18
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "-38",
+   "6 - 8*n",
+   "3/4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -16$, $T_2 - T_1 = -6$ and $T_3 - T_2 = -14$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = -126$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-14) - (-6) = -8",
+      "\\text{first differences: } {-6};\\ {-14};\\ {-22};\\ {-30};\\ {-38}",
+      "T_{6} = (-16) + (-6) + (-14) + (-22) + (-30) + (-38) = -126"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - 4 n^{2} + 6 n - 18$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -8 \\Rightarrow a = -4",
+      "3a + b = -6 \\Rightarrow 3\\left(-4\\right) + b = -6 \\Rightarrow b = 6",
+      "a + b + c = -16 \\Rightarrow -4 + 6 + c = -16 \\Rightarrow c = -18",
+      "T_n = - 4 n^{2} + 6 n - 18"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 6 - 8 n < 0",
+      "n > \\frac{3}{4}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{3}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -16$, $T_2 - T_1 = -6$ and $T_3 - T_2 = -14$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = -126$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = (-16) + (-6) + (-14) + (-22) + (-30) + (-38) = -126"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - 4 n^{2} + 6 n - 18$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 4 n^{2} + 6 n - 18"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{3}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -126,
+   "a": -4,
+   "b": 6,
+   "c": -18,
+   "claimed_T_p": -126,
+   "claimed_general": "-4*n**2 + 6*n - 18",
+   "dT": "6 - 8*n",
+   "f1": -6,
+   "f_last": -38,
+   "general_term": "-4*n**2 + 6*n - 18",
+   "n_bound": "3/4",
+   "p": 6,
+   "s": -8,
+   "s_drawn": -8,
+   "t1": -16
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "40",
+   "7*n - 11/2",
+   "11/14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 7$, $T_2 - T_1 = 5$ and $T_3 - T_2 = 12$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{7} = 142$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 12 - 5 = 7",
+      "\\text{first differences: } {5};\\ {12};\\ {19};\\ {26};\\ {33};\\ {40}",
+      "T_{7} = 7 + 5 + 12 + 19 + 26 + 33 + 40 = 142"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{7 n^{2}}{2} - \\frac{11 n}{2} + 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 7 \\Rightarrow a = \\frac{7}{2}",
+      "3a + b = 5 \\Rightarrow 3\\left(\\frac{7}{2}\\right) + b = 5 \\Rightarrow b = - \\frac{11}{2}",
+      "a + b + c = 7 \\Rightarrow \\frac{7}{2} + \\left(- \\frac{11}{2}\\right) + c = 7 \\Rightarrow c = 9",
+      "T_n = \\frac{7 n^{2}}{2} - \\frac{11 n}{2} + 9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 7 n - \\frac{11}{2} > 0",
+      "n > \\frac{11}{14}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{11}{14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 7$, $T_2 - T_1 = 5$ and $T_3 - T_2 = 12$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{7} = 142$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{7} = 7 + 5 + 12 + 19 + 26 + 33 + 40 = 142"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{7 n^{2}}{2} - \\frac{11 n}{2} + 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = \\frac{7 n^{2}}{2} - \\frac{11 n}{2} + 9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{11}{14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 142,
+   "a": "7/2",
+   "b": "-11/2",
+   "c": 9,
+   "claimed_T_p": 142,
+   "claimed_general": "7*n**2/2 - 11*n/2 + 9",
+   "dT": "7*n - 11/2",
+   "f1": 5,
+   "f_last": 40,
+   "general_term": "7*n**2/2 - 11*n/2 + 9",
+   "n_bound": "11/14",
+   "p": 7,
+   "s": 7,
+   "s_drawn": 7,
+   "t1": 7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "34",
+   "3*n + 29/2",
+   "-29/6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 9$, $T_2 - T_1 = 19$ and $T_3 - T_2 = 22$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{7} = 168$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 22 - 19 = 3",
+      "\\text{first differences: } {19};\\ {22};\\ {25};\\ {28};\\ {31};\\ {34}",
+      "T_{7} = 9 + 19 + 22 + 25 + 28 + 31 + 34 = 168"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{3 n^{2}}{2} + \\frac{29 n}{2} - 7$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 3 \\Rightarrow a = \\frac{3}{2}",
+      "3a + b = 19 \\Rightarrow 3\\left(\\frac{3}{2}\\right) + b = 19 \\Rightarrow b = \\frac{29}{2}",
+      "a + b + c = 9 \\Rightarrow \\frac{3}{2} + \\frac{29}{2} + c = 9 \\Rightarrow c = -7",
+      "T_n = \\frac{3 n^{2}}{2} + \\frac{29 n}{2} - 7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 3 n + \\frac{29}{2} > 0",
+      "n > - \\frac{29}{6}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{29}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 9$, $T_2 - T_1 = 19$ and $T_3 - T_2 = 22$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{7} = 168$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{7} = 9 + 19 + 22 + 25 + 28 + 31 + 34 = 168"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{3 n^{2}}{2} + \\frac{29 n}{2} - 7$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = \\frac{3 n^{2}}{2} + \\frac{29 n}{2} - 7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{29}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 168,
+   "a": "3/2",
+   "b": "29/2",
+   "c": -7,
+   "claimed_T_p": 168,
+   "claimed_general": "3*n**2/2 + 29*n/2 - 7",
+   "dT": "3*n + 29/2",
+   "f1": 19,
+   "f_last": 34,
+   "general_term": "3*n**2/2 + 29*n/2 - 7",
+   "n_bound": "-29/6",
+   "p": 7,
+   "s": 3,
+   "s_drawn": 3,
+   "t1": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "27",
+   "4*n + 5",
+   "-5/4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 13$, $T_2 - T_1 = 11$ and $T_3 - T_2 = 15$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 108$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 15 - 11 = 4",
+      "\\text{first differences: } {11};\\ {15};\\ {19};\\ {23};\\ {27}",
+      "T_{6} = 13 + 11 + 15 + 19 + 23 + 27 = 108"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 2 n^{2} + 5 n + 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 4 \\Rightarrow a = 2",
+      "3a + b = 11 \\Rightarrow 3\\left(2\\right) + b = 11 \\Rightarrow b = 5",
+      "a + b + c = 13 \\Rightarrow 2 + 5 + c = 13 \\Rightarrow c = 6",
+      "T_n = 2 n^{2} + 5 n + 6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 4 n + 5 > 0",
+      "n > - \\frac{5}{4}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{5}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 13$, $T_2 - T_1 = 11$ and $T_3 - T_2 = 15$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 108$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 13 + 11 + 15 + 19 + 23 + 27 = 108"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 2 n^{2} + 5 n + 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = 2 n^{2} + 5 n + 6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{5}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 108,
+   "a": 2,
+   "b": 5,
+   "c": 6,
+   "claimed_T_p": 108,
+   "claimed_general": "2*n**2 + 5*n + 6",
+   "dT": "4*n + 5",
+   "f1": 11,
+   "f_last": 27,
+   "general_term": "2*n**2 + 5*n + 6",
+   "n_bound": "-5/4",
+   "p": 6,
+   "s": 4,
+   "s_drawn": 4,
+   "t1": 13
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-25",
+   "-4*n - 7",
+   "-7/4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -9$, $T_2 - T_1 = -13$ and $T_3 - T_2 = -17$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{5} = -85$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-17) - (-13) = -4",
+      "\\text{first differences: } {-13};\\ {-17};\\ {-21};\\ {-25}",
+      "T_{5} = (-9) + (-13) + (-17) + (-21) + (-25) = -85"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - 2 n^{2} - 7 n$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -4 \\Rightarrow a = -2",
+      "3a + b = -13 \\Rightarrow 3\\left(-2\\right) + b = -13 \\Rightarrow b = -7",
+      "a + b + c = -9 \\Rightarrow -2 + \\left(-7\\right) + c = -9 \\Rightarrow c = 0",
+      "T_n = - 2 n^{2} - 7 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = - 4 n - 7 < 0",
+      "n > - \\frac{7}{4}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{7}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -9$, $T_2 - T_1 = -13$ and $T_3 - T_2 = -17$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{5} = -85$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = (-9) + (-13) + (-17) + (-21) + (-25) = -85"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - 2 n^{2} - 7 n$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 2 n^{2} - 7 n"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{7}{4}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -85,
+   "a": -2,
+   "b": -7,
+   "c": 0,
+   "claimed_T_p": -85,
+   "claimed_general": "-2*n**2 - 7*n",
+   "dT": "-4*n - 7",
+   "f1": -13,
+   "f_last": -25,
+   "general_term": "-2*n**2 - 7*n",
+   "n_bound": "-7/4",
+   "p": 5,
+   "s": -4,
+   "s_drawn": -4,
+   "t1": -9
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "-32",
+   "17/2 - 9*n",
+   "17/18"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 13$, $T_2 - T_1 = -5$ and $T_3 - T_2 = -14$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{5} = -61$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-14) - (-5) = -9",
+      "\\text{first differences: } {-5};\\ {-14};\\ {-23};\\ {-32}",
+      "T_{5} = 13 + (-5) + (-14) + (-23) + (-32) = -61"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{9 n^{2}}{2} + \\frac{17 n}{2} + 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -9 \\Rightarrow a = - \\frac{9}{2}",
+      "3a + b = -5 \\Rightarrow 3\\left(- \\frac{9}{2}\\right) + b = -5 \\Rightarrow b = \\frac{17}{2}",
+      "a + b + c = 13 \\Rightarrow - \\frac{9}{2} + \\frac{17}{2} + c = 13 \\Rightarrow c = 9",
+      "T_n = - \\frac{9 n^{2}}{2} + \\frac{17 n}{2} + 9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = \\frac{17}{2} - 9 n < 0",
+      "n > \\frac{17}{18}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{17}{18}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 13$, $T_2 - T_1 = -5$ and $T_3 - T_2 = -14$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{5} = -61$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 13 + (-5) + (-14) + (-23) + (-32) = -61"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{9 n^{2}}{2} + \\frac{17 n}{2} + 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - \\frac{9 n^{2}}{2} + \\frac{17 n}{2} + 9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{17}{18}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -61,
+   "a": "-9/2",
+   "b": "17/2",
+   "c": 9,
+   "claimed_T_p": -61,
+   "claimed_general": "-9*n**2/2 + 17*n/2 + 9",
+   "dT": "17/2 - 9*n",
+   "f1": -5,
+   "f_last": -32,
+   "general_term": "-9*n**2/2 + 17*n/2 + 9",
+   "n_bound": "17/18",
+   "p": 5,
+   "s": -9,
+   "s_drawn": -9,
+   "t1": 13
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-35",
+   "-6*n - 14",
+   "-7/3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 13$, $T_2 - T_1 = -23$ and $T_3 - T_2 = -29$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{4} = -74$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-29) - (-23) = -6",
+      "\\text{first differences: } {-23};\\ {-29};\\ {-35}",
+      "T_{4} = 13 + (-23) + (-29) + (-35) = -74"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - 3 n^{2} - 14 n + 30$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -6 \\Rightarrow a = -3",
+      "3a + b = -23 \\Rightarrow 3\\left(-3\\right) + b = -23 \\Rightarrow b = -14",
+      "a + b + c = 13 \\Rightarrow -3 + \\left(-14\\right) + c = 13 \\Rightarrow c = 30",
+      "T_n = - 3 n^{2} - 14 n + 30"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = - 6 n - 14 < 0",
+      "n > - \\frac{7}{3}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{7}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 13$, $T_2 - T_1 = -23$ and $T_3 - T_2 = -29$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{4} = -74$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = 13 + (-23) + (-29) + (-35) = -74"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - 3 n^{2} - 14 n + 30$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 3 n^{2} - 14 n + 30"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{7}{3}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -74,
+   "a": -3,
+   "b": -14,
+   "c": 30,
+   "claimed_T_p": -74,
+   "claimed_general": "-3*n**2 - 14*n + 30",
+   "dT": "-6*n - 14",
+   "f1": -23,
+   "f_last": -35,
+   "general_term": "-3*n**2 - 14*n + 30",
+   "n_bound": "-7/3",
+   "p": 4,
+   "s": -6,
+   "s_drawn": -6,
+   "t1": 13
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "-9",
+   "-n - 7/2",
+   "-7/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 10$, $T_2 - T_1 = -5$ and $T_3 - T_2 = -6$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = -25$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-6) - (-5) = -1",
+      "\\text{first differences: } {-5};\\ {-6};\\ {-7};\\ {-8};\\ {-9}",
+      "T_{6} = 10 + (-5) + (-6) + (-7) + (-8) + (-9) = -25"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{n^{2}}{2} - \\frac{7 n}{2} + 14$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -1 \\Rightarrow a = - \\frac{1}{2}",
+      "3a + b = -5 \\Rightarrow 3\\left(- \\frac{1}{2}\\right) + b = -5 \\Rightarrow b = - \\frac{7}{2}",
+      "a + b + c = 10 \\Rightarrow - \\frac{1}{2} + \\left(- \\frac{7}{2}\\right) + c = 10 \\Rightarrow c = 14",
+      "T_n = - \\frac{n^{2}}{2} - \\frac{7 n}{2} + 14"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = - n - \\frac{7}{2} < 0",
+      "n > - \\frac{7}{2}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{7}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 10$, $T_2 - T_1 = -5$ and $T_3 - T_2 = -6$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = -25$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 10 + (-5) + (-6) + (-7) + (-8) + (-9) = -25"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{n^{2}}{2} - \\frac{7 n}{2} + 14$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - \\frac{n^{2}}{2} - \\frac{7 n}{2} + 14"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{7}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -25,
+   "a": "-1/2",
+   "b": "-7/2",
+   "c": 14,
+   "claimed_T_p": -25,
+   "claimed_general": "-n**2/2 - 7*n/2 + 14",
+   "dT": "-n - 7/2",
+   "f1": -5,
+   "f_last": -9,
+   "general_term": "-n**2/2 - 7*n/2 + 14",
+   "n_bound": "-7/2",
+   "p": 6,
+   "s": -1,
+   "s_drawn": -1,
+   "t1": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "36",
+   "5*n + 17/2",
+   "-17/10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -1$, $T_2 - T_1 = 16$ and $T_3 - T_2 = 21$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 129$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 21 - 16 = 5",
+      "\\text{first differences: } {16};\\ {21};\\ {26};\\ {31};\\ {36}",
+      "T_{6} = (-1) + 16 + 21 + 26 + 31 + 36 = 129"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{5 n^{2}}{2} + \\frac{17 n}{2} - 12$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 5 \\Rightarrow a = \\frac{5}{2}",
+      "3a + b = 16 \\Rightarrow 3\\left(\\frac{5}{2}\\right) + b = 16 \\Rightarrow b = \\frac{17}{2}",
+      "a + b + c = -1 \\Rightarrow \\frac{5}{2} + \\frac{17}{2} + c = -1 \\Rightarrow c = -12",
+      "T_n = \\frac{5 n^{2}}{2} + \\frac{17 n}{2} - 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 5 n + \\frac{17}{2} > 0",
+      "n > - \\frac{17}{10}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{17}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -1$, $T_2 - T_1 = 16$ and $T_3 - T_2 = 21$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 129$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = (-1) + 16 + 21 + 26 + 31 + 36 = 129"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{5 n^{2}}{2} + \\frac{17 n}{2} - 12$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = \\frac{5 n^{2}}{2} + \\frac{17 n}{2} - 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{17}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 129,
+   "a": "5/2",
+   "b": "17/2",
+   "c": -12,
+   "claimed_T_p": 129,
+   "claimed_general": "5*n**2/2 + 17*n/2 - 12",
+   "dT": "5*n + 17/2",
+   "f1": 16,
+   "f_last": 36,
+   "general_term": "5*n**2/2 + 17*n/2 - 12",
+   "n_bound": "-17/10",
+   "p": 6,
+   "s": 5,
+   "s_drawn": 5,
+   "t1": -1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-48",
+   "-7*n - 19/2",
+   "-19/14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 8$, $T_2 - T_1 = -20$ and $T_3 - T_2 = -27$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = -162$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-27) - (-20) = -7",
+      "\\text{first differences: } {-20};\\ {-27};\\ {-34};\\ {-41};\\ {-48}",
+      "T_{6} = 8 + (-20) + (-27) + (-34) + (-41) + (-48) = -162"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{7 n^{2}}{2} - \\frac{19 n}{2} + 21$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -7 \\Rightarrow a = - \\frac{7}{2}",
+      "3a + b = -20 \\Rightarrow 3\\left(- \\frac{7}{2}\\right) + b = -20 \\Rightarrow b = - \\frac{19}{2}",
+      "a + b + c = 8 \\Rightarrow - \\frac{7}{2} + \\left(- \\frac{19}{2}\\right) + c = 8 \\Rightarrow c = 21",
+      "T_n = - \\frac{7 n^{2}}{2} - \\frac{19 n}{2} + 21"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = - 7 n - \\frac{19}{2} < 0",
+      "n > - \\frac{19}{14}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{19}{14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 8$, $T_2 - T_1 = -20$ and $T_3 - T_2 = -27$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = -162$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 8 + (-20) + (-27) + (-34) + (-41) + (-48) = -162"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{7 n^{2}}{2} - \\frac{19 n}{2} + 21$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - \\frac{7 n^{2}}{2} - \\frac{19 n}{2} + 21"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{19}{14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -162,
+   "a": "-7/2",
+   "b": "-19/2",
+   "c": 21,
+   "claimed_T_p": -162,
+   "claimed_general": "-7*n**2/2 - 19*n/2 + 21",
+   "dT": "-7*n - 19/2",
+   "f1": -20,
+   "f_last": -48,
+   "general_term": "-7*n**2/2 - 19*n/2 + 21",
+   "n_bound": "-19/14",
+   "p": 6,
+   "s": -7,
+   "s_drawn": -7,
+   "t1": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "27",
+   "10*n - 8",
+   "4/5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 13$, $T_2 - T_1 = 7$ and $T_3 - T_2 = 17$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{4} = 64$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 17 - 7 = 10",
+      "\\text{first differences: } {7};\\ {17};\\ {27}",
+      "T_{4} = 13 + 7 + 17 + 27 = 64"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 5 n^{2} - 8 n + 16$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 10 \\Rightarrow a = 5",
+      "3a + b = 7 \\Rightarrow 3\\left(5\\right) + b = 7 \\Rightarrow b = -8",
+      "a + b + c = 13 \\Rightarrow 5 + \\left(-8\\right) + c = 13 \\Rightarrow c = 16",
+      "T_n = 5 n^{2} - 8 n + 16"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 10 n - 8 > 0",
+      "n > \\frac{4}{5}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{4}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 13$, $T_2 - T_1 = 7$ and $T_3 - T_2 = 17$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{4} = 64$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = 13 + 7 + 17 + 27 = 64"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 5 n^{2} - 8 n + 16$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = 5 n^{2} - 8 n + 16"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{4}{5}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 64,
+   "a": 5,
+   "b": -8,
+   "c": 16,
+   "claimed_T_p": 64,
+   "claimed_general": "5*n**2 - 8*n + 16",
+   "dT": "10*n - 8",
+   "f1": 7,
+   "f_last": 27,
+   "general_term": "5*n**2 - 8*n + 16",
+   "n_bound": "4/5",
+   "p": 4,
+   "s": 10,
+   "s_drawn": 10,
+   "t1": 13
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-67",
+   "-11*n - 13/2",
+   "-13/22"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -15$, $T_2 - T_1 = -23$ and $T_3 - T_2 = -34$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = -240$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-34) - (-23) = -11",
+      "\\text{first differences: } {-23};\\ {-34};\\ {-45};\\ {-56};\\ {-67}",
+      "T_{6} = (-15) + (-23) + (-34) + (-45) + (-56) + (-67) = -240"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{11 n^{2}}{2} - \\frac{13 n}{2} - 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -11 \\Rightarrow a = - \\frac{11}{2}",
+      "3a + b = -23 \\Rightarrow 3\\left(- \\frac{11}{2}\\right) + b = -23 \\Rightarrow b = - \\frac{13}{2}",
+      "a + b + c = -15 \\Rightarrow - \\frac{11}{2} + \\left(- \\frac{13}{2}\\right) + c = -15 \\Rightarrow c = -3",
+      "T_n = - \\frac{11 n^{2}}{2} - \\frac{13 n}{2} - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = - 11 n - \\frac{13}{2} < 0",
+      "n > - \\frac{13}{22}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{13}{22}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -15$, $T_2 - T_1 = -23$ and $T_3 - T_2 = -34$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = -240$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = (-15) + (-23) + (-34) + (-45) + (-56) + (-67) = -240"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{11 n^{2}}{2} - \\frac{13 n}{2} - 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - \\frac{11 n^{2}}{2} - \\frac{13 n}{2} - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{13}{22}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -240,
+   "a": "-11/2",
+   "b": "-13/2",
+   "c": -3,
+   "claimed_T_p": -240,
+   "claimed_general": "-11*n**2/2 - 13*n/2 - 3",
+   "dT": "-11*n - 13/2",
+   "f1": -23,
+   "f_last": -67,
+   "general_term": "-11*n**2/2 - 13*n/2 - 3",
+   "n_bound": "-13/22",
+   "p": 6,
+   "s": -11,
+   "s_drawn": -11,
+   "t1": -15
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "35",
+   "12*n - 7",
+   "7/12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -4$, $T_2 - T_1 = 11$ and $T_3 - T_2 = 23$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{4} = 65$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 23 - 11 = 12",
+      "\\text{first differences: } {11};\\ {23};\\ {35}",
+      "T_{4} = (-4) + 11 + 23 + 35 = 65"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 6 n^{2} - 7 n - 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 12 \\Rightarrow a = 6",
+      "3a + b = 11 \\Rightarrow 3\\left(6\\right) + b = 11 \\Rightarrow b = -7",
+      "a + b + c = -4 \\Rightarrow 6 + \\left(-7\\right) + c = -4 \\Rightarrow c = -3",
+      "T_n = 6 n^{2} - 7 n - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 12 n - 7 > 0",
+      "n > \\frac{7}{12}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{7}{12}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -4$, $T_2 - T_1 = 11$ and $T_3 - T_2 = 23$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{4} = 65$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = (-4) + 11 + 23 + 35 = 65"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 6 n^{2} - 7 n - 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = 6 n^{2} - 7 n - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{7}{12}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 65,
+   "a": 6,
+   "b": -7,
+   "c": -3,
+   "claimed_T_p": 65,
+   "claimed_general": "6*n**2 - 7*n - 3",
+   "dT": "12*n - 7",
+   "f1": 11,
+   "f_last": 35,
+   "general_term": "6*n**2 - 7*n - 3",
+   "n_bound": "7/12",
+   "p": 4,
+   "s": 12,
+   "s_drawn": 12,
+   "t1": -4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "-38",
+   "1/2 - 7*n",
+   "1/14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 6$, $T_2 - T_1 = -10$ and $T_3 - T_2 = -17$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = -114$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-17) - (-10) = -7",
+      "\\text{first differences: } {-10};\\ {-17};\\ {-24};\\ {-31};\\ {-38}",
+      "T_{6} = 6 + (-10) + (-17) + (-24) + (-31) + (-38) = -114"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{7 n^{2}}{2} + \\frac{n}{2} + 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -7 \\Rightarrow a = - \\frac{7}{2}",
+      "3a + b = -10 \\Rightarrow 3\\left(- \\frac{7}{2}\\right) + b = -10 \\Rightarrow b = \\frac{1}{2}",
+      "a + b + c = 6 \\Rightarrow - \\frac{7}{2} + \\frac{1}{2} + c = 6 \\Rightarrow c = 9",
+      "T_n = - \\frac{7 n^{2}}{2} + \\frac{n}{2} + 9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = \\frac{1}{2} - 7 n < 0",
+      "n > \\frac{1}{14}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{1}{14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 6$, $T_2 - T_1 = -10$ and $T_3 - T_2 = -17$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = -114$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 6 + (-10) + (-17) + (-24) + (-31) + (-38) = -114"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{7 n^{2}}{2} + \\frac{n}{2} + 9$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - \\frac{7 n^{2}}{2} + \\frac{n}{2} + 9"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{1}{14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -114,
+   "a": "-7/2",
+   "b": "1/2",
+   "c": 9,
+   "claimed_T_p": -114,
+   "claimed_general": "-7*n**2/2 + n/2 + 9",
+   "dT": "1/2 - 7*n",
+   "f1": -10,
+   "f_last": -38,
+   "general_term": "-7*n**2/2 + n/2 + 9",
+   "n_bound": "1/14",
+   "p": 6,
+   "s": -7,
+   "s_drawn": -7,
+   "t1": 6
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "-65",
+   "-8*n - 5",
+   "-5/8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -19$, $T_2 - T_1 = -17$ and $T_3 - T_2 = -25$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{8} = -306$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-25) - (-17) = -8",
+      "\\text{first differences: } {-17};\\ {-25};\\ {-33};\\ {-41};\\ {-49};\\ {-57};\\ {-65}",
+      "T_{8} = (-19) + (-17) + (-25) + (-33) + (-41) + (-49) + (-57) + (-65) = -306"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - 4 n^{2} - 5 n - 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -8 \\Rightarrow a = -4",
+      "3a + b = -17 \\Rightarrow 3\\left(-4\\right) + b = -17 \\Rightarrow b = -5",
+      "a + b + c = -19 \\Rightarrow -4 + \\left(-5\\right) + c = -19 \\Rightarrow c = -10",
+      "T_n = - 4 n^{2} - 5 n - 10"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = - 8 n - 5 < 0",
+      "n > - \\frac{5}{8}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{5}{8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -19$, $T_2 - T_1 = -17$ and $T_3 - T_2 = -25$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{8} = -306$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{8} = (-19) + (-17) + (-25) + (-33) + (-41) + (-49) + (-57) + (-65) = -306"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - 4 n^{2} - 5 n - 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - 4 n^{2} - 5 n - 10"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{5}{8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -306,
+   "a": -4,
+   "b": -5,
+   "c": -10,
+   "claimed_T_p": -306,
+   "claimed_general": "-4*n**2 - 5*n - 10",
+   "dT": "-8*n - 5",
+   "f1": -17,
+   "f_last": -65,
+   "general_term": "-4*n**2 - 5*n - 10",
+   "n_bound": "-5/8",
+   "p": 8,
+   "s": -8,
+   "s_drawn": -8,
+   "t1": -19
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-37",
+   "-3*n - 29/2",
+   "-29/6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -19$, $T_2 - T_1 = -19$ and $T_3 - T_2 = -22$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{8} = -215$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-22) - (-19) = -3",
+      "\\text{first differences: } {-19};\\ {-22};\\ {-25};\\ {-28};\\ {-31};\\ {-34};\\ {-37}",
+      "T_{8} = (-19) + (-19) + (-22) + (-25) + (-28) + (-31) + (-34) + (-37) = -215"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{3 n^{2}}{2} - \\frac{29 n}{2} - 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -3 \\Rightarrow a = - \\frac{3}{2}",
+      "3a + b = -19 \\Rightarrow 3\\left(- \\frac{3}{2}\\right) + b = -19 \\Rightarrow b = - \\frac{29}{2}",
+      "a + b + c = -19 \\Rightarrow - \\frac{3}{2} + \\left(- \\frac{29}{2}\\right) + c = -19 \\Rightarrow c = -3",
+      "T_n = - \\frac{3 n^{2}}{2} - \\frac{29 n}{2} - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = - 3 n - \\frac{29}{2} < 0",
+      "n > - \\frac{29}{6}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{29}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -19$, $T_2 - T_1 = -19$ and $T_3 - T_2 = -22$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{8} = -215$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{8} = (-19) + (-19) + (-22) + (-25) + (-28) + (-31) + (-34) + (-37) = -215"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{3 n^{2}}{2} - \\frac{29 n}{2} - 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - \\frac{3 n^{2}}{2} - \\frac{29 n}{2} - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{29}{6}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -215,
+   "a": "-3/2",
+   "b": "-29/2",
+   "c": -3,
+   "claimed_T_p": -215,
+   "claimed_general": "-3*n**2/2 - 29*n/2 - 3",
+   "dT": "-3*n - 29/2",
+   "f1": -19,
+   "f_last": -37,
+   "general_term": "-3*n**2/2 - 29*n/2 - 3",
+   "n_bound": "-29/6",
+   "p": 8,
+   "s": -3,
+   "s_drawn": -3,
+   "t1": -19
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "51",
+   "11*n + 3/2",
+   "-3/22"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 17$, $T_2 - T_1 = 18$ and $T_3 - T_2 = 29$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{5} = 155$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 29 - 18 = 11",
+      "\\text{first differences: } {18};\\ {29};\\ {40};\\ {51}",
+      "T_{5} = 17 + 18 + 29 + 40 + 51 = 155"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{11 n^{2}}{2} + \\frac{3 n}{2} + 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 11 \\Rightarrow a = \\frac{11}{2}",
+      "3a + b = 18 \\Rightarrow 3\\left(\\frac{11}{2}\\right) + b = 18 \\Rightarrow b = \\frac{3}{2}",
+      "a + b + c = 17 \\Rightarrow \\frac{11}{2} + \\frac{3}{2} + c = 17 \\Rightarrow c = 10",
+      "T_n = \\frac{11 n^{2}}{2} + \\frac{3 n}{2} + 10"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 11 n + \\frac{3}{2} > 0",
+      "n > - \\frac{3}{22}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{3}{22}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 17$, $T_2 - T_1 = 18$ and $T_3 - T_2 = 29$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{5} = 155$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 17 + 18 + 29 + 40 + 51 = 155"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{11 n^{2}}{2} + \\frac{3 n}{2} + 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = \\frac{11 n^{2}}{2} + \\frac{3 n}{2} + 10"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{3}{22}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 155,
+   "a": "11/2",
+   "b": "3/2",
+   "c": 10,
+   "claimed_T_p": 155,
+   "claimed_general": "11*n**2/2 + 3*n/2 + 10",
+   "dT": "11*n + 3/2",
+   "f1": 18,
+   "f_last": 51,
+   "general_term": "11*n**2/2 + 3*n/2 + 10",
+   "n_bound": "-3/22",
+   "p": 5,
+   "s": 11,
+   "s_drawn": 11,
+   "t1": 17
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "5",
+   "n - 1/2",
+   "1/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -7$, $T_2 - T_1 = 1$ and $T_3 - T_2 = 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 8$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 2 - 1 = 1",
+      "\\text{first differences: } {1};\\ {2};\\ {3};\\ {4};\\ {5}",
+      "T_{6} = (-7) + 1 + 2 + 3 + 4 + 5 = 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{n^{2}}{2} - \\frac{n}{2} - 7$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 1 \\Rightarrow a = \\frac{1}{2}",
+      "3a + b = 1 \\Rightarrow 3\\left(\\frac{1}{2}\\right) + b = 1 \\Rightarrow b = - \\frac{1}{2}",
+      "a + b + c = -7 \\Rightarrow \\frac{1}{2} + \\left(- \\frac{1}{2}\\right) + c = -7 \\Rightarrow c = -7",
+      "T_n = \\frac{n^{2}}{2} - \\frac{n}{2} - 7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = n - \\frac{1}{2} > 0",
+      "n > \\frac{1}{2}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{1}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -7$, $T_2 - T_1 = 1$ and $T_3 - T_2 = 2$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 8$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = (-7) + 1 + 2 + 3 + 4 + 5 = 8"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{n^{2}}{2} - \\frac{n}{2} - 7$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = \\frac{n^{2}}{2} - \\frac{n}{2} - 7"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{1}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 8,
+   "a": "1/2",
+   "b": "-1/2",
+   "c": -7,
+   "claimed_T_p": 8,
+   "claimed_general": "n**2/2 - n/2 - 7",
+   "dT": "n - 1/2",
+   "f1": 1,
+   "f_last": 5,
+   "general_term": "n**2/2 - n/2 - 7",
+   "n_bound": "1/2",
+   "p": 6,
+   "s": 1,
+   "s_drawn": 1,
+   "t1": -7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "73",
+   "12*n - 5",
+   "5/12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -7$, $T_2 - T_1 = 13$ and $T_3 - T_2 = 25$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{7} = 251$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 25 - 13 = 12",
+      "\\text{first differences: } {13};\\ {25};\\ {37};\\ {49};\\ {61};\\ {73}",
+      "T_{7} = (-7) + 13 + 25 + 37 + 49 + 61 + 73 = 251"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 6 n^{2} - 5 n - 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 12 \\Rightarrow a = 6",
+      "3a + b = 13 \\Rightarrow 3\\left(6\\right) + b = 13 \\Rightarrow b = -5",
+      "a + b + c = -7 \\Rightarrow 6 + \\left(-5\\right) + c = -7 \\Rightarrow c = -8",
+      "T_n = 6 n^{2} - 5 n - 8"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 12 n - 5 > 0",
+      "n > \\frac{5}{12}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{5}{12}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -7$, $T_2 - T_1 = 13$ and $T_3 - T_2 = 25$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{7} = 251$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{7} = (-7) + 13 + 25 + 37 + 49 + 61 + 73 = 251"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 6 n^{2} - 5 n - 8$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = 6 n^{2} - 5 n - 8"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{5}{12}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 251,
+   "a": 6,
+   "b": -5,
+   "c": -8,
+   "claimed_T_p": 251,
+   "claimed_general": "6*n**2 - 5*n - 8",
+   "dT": "12*n - 5",
+   "f1": 13,
+   "f_last": 73,
+   "general_term": "6*n**2 - 5*n - 8",
+   "n_bound": "5/12",
+   "p": 7,
+   "s": 12,
+   "s_drawn": 12,
+   "t1": -7
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "56",
+   "9*n + 13/2",
+   "-13/18"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -3$, $T_2 - T_1 = 20$ and $T_3 - T_2 = 29$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 187$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 29 - 20 = 9",
+      "\\text{first differences: } {20};\\ {29};\\ {38};\\ {47};\\ {56}",
+      "T_{6} = (-3) + 20 + 29 + 38 + 47 + 56 = 187"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{9 n^{2}}{2} + \\frac{13 n}{2} - 14$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 9 \\Rightarrow a = \\frac{9}{2}",
+      "3a + b = 20 \\Rightarrow 3\\left(\\frac{9}{2}\\right) + b = 20 \\Rightarrow b = \\frac{13}{2}",
+      "a + b + c = -3 \\Rightarrow \\frac{9}{2} + \\frac{13}{2} + c = -3 \\Rightarrow c = -14",
+      "T_n = \\frac{9 n^{2}}{2} + \\frac{13 n}{2} - 14"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 9 n + \\frac{13}{2} > 0",
+      "n > - \\frac{13}{18}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{13}{18}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -3$, $T_2 - T_1 = 20$ and $T_3 - T_2 = 29$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 187$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = (-3) + 20 + 29 + 38 + 47 + 56 = 187"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{9 n^{2}}{2} + \\frac{13 n}{2} - 14$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = \\frac{9 n^{2}}{2} + \\frac{13 n}{2} - 14"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{13}{18}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 187,
+   "a": "9/2",
+   "b": "13/2",
+   "c": -14,
+   "claimed_T_p": 187,
+   "claimed_general": "9*n**2/2 + 13*n/2 - 14",
+   "dT": "9*n + 13/2",
+   "f1": 20,
+   "f_last": 56,
+   "general_term": "9*n**2/2 + 13*n/2 - 14",
+   "n_bound": "-13/18",
+   "p": 6,
+   "s": 9,
+   "s_drawn": 9,
+   "t1": -3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-74",
+   "-9*n - 13/2",
+   "-13/18"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 14$, $T_2 - T_1 = -20$ and $T_3 - T_2 = -29$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{8} = -315$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-29) - (-20) = -9",
+      "\\text{first differences: } {-20};\\ {-29};\\ {-38};\\ {-47};\\ {-56};\\ {-65};\\ {-74}",
+      "T_{8} = 14 + (-20) + (-29) + (-38) + (-47) + (-56) + (-65) + (-74) = -315"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{9 n^{2}}{2} - \\frac{13 n}{2} + 25$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -9 \\Rightarrow a = - \\frac{9}{2}",
+      "3a + b = -20 \\Rightarrow 3\\left(- \\frac{9}{2}\\right) + b = -20 \\Rightarrow b = - \\frac{13}{2}",
+      "a + b + c = 14 \\Rightarrow - \\frac{9}{2} + \\left(- \\frac{13}{2}\\right) + c = 14 \\Rightarrow c = 25",
+      "T_n = - \\frac{9 n^{2}}{2} - \\frac{13 n}{2} + 25"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = - 9 n - \\frac{13}{2} < 0",
+      "n > - \\frac{13}{18}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{13}{18}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 14$, $T_2 - T_1 = -20$ and $T_3 - T_2 = -29$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{8} = -315$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{8} = 14 + (-20) + (-29) + (-38) + (-47) + (-56) + (-65) + (-74) = -315"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{9 n^{2}}{2} - \\frac{13 n}{2} + 25$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - \\frac{9 n^{2}}{2} - \\frac{13 n}{2} + 25"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{13}{18}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -315,
+   "a": "-9/2",
+   "b": "-13/2",
+   "c": 25,
+   "claimed_T_p": -315,
+   "claimed_general": "-9*n**2/2 - 13*n/2 + 25",
+   "dT": "-9*n - 13/2",
+   "f1": -20,
+   "f_last": -74,
+   "general_term": "-9*n**2/2 - 13*n/2 + 25",
+   "n_bound": "-13/18",
+   "p": 8,
+   "s": -9,
+   "s_drawn": -9,
+   "t1": 14
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "42",
+   "6*n - 3",
+   "1/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 2$, $T_2 - T_1 = 6$ and $T_3 - T_2 = 12$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{8} = 170$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 12 - 6 = 6",
+      "\\text{first differences: } {6};\\ {12};\\ {18};\\ {24};\\ {30};\\ {36};\\ {42}",
+      "T_{8} = 2 + 6 + 12 + 18 + 24 + 30 + 36 + 42 = 170"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 3 n^{2} - 3 n + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 6 \\Rightarrow a = 3",
+      "3a + b = 6 \\Rightarrow 3\\left(3\\right) + b = 6 \\Rightarrow b = -3",
+      "a + b + c = 2 \\Rightarrow 3 + \\left(-3\\right) + c = 2 \\Rightarrow c = 2",
+      "T_n = 3 n^{2} - 3 n + 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 6 n - 3 > 0",
+      "n > \\frac{1}{2}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{1}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 2$, $T_2 - T_1 = 6$ and $T_3 - T_2 = 12$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{8} = 170$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{8} = 2 + 6 + 12 + 18 + 24 + 30 + 36 + 42 = 170"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 3 n^{2} - 3 n + 2$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = 3 n^{2} - 3 n + 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{1}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 170,
+   "a": 3,
+   "b": -3,
+   "c": 2,
+   "claimed_T_p": 170,
+   "claimed_general": "3*n**2 - 3*n + 2",
+   "dT": "6*n - 3",
+   "f1": 6,
+   "f_last": 42,
+   "general_term": "3*n**2 - 3*n + 2",
+   "n_bound": "1/2",
+   "p": 8,
+   "s": 6,
+   "s_drawn": 6,
+   "t1": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "-19",
+   "7/2 - 5*n",
+   "7/10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 14$, $T_2 - T_1 = -4$ and $T_3 - T_2 = -9$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{5} = -32$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-9) - (-4) = -5",
+      "\\text{first differences: } {-4};\\ {-9};\\ {-14};\\ {-19}",
+      "T_{5} = 14 + (-4) + (-9) + (-14) + (-19) = -32"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{5 n^{2}}{2} + \\frac{7 n}{2} + 13$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -5 \\Rightarrow a = - \\frac{5}{2}",
+      "3a + b = -4 \\Rightarrow 3\\left(- \\frac{5}{2}\\right) + b = -4 \\Rightarrow b = \\frac{7}{2}",
+      "a + b + c = 14 \\Rightarrow - \\frac{5}{2} + \\frac{7}{2} + c = 14 \\Rightarrow c = 13",
+      "T_n = - \\frac{5 n^{2}}{2} + \\frac{7 n}{2} + 13"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = \\frac{7}{2} - 5 n < 0",
+      "n > \\frac{7}{10}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{7}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 14$, $T_2 - T_1 = -4$ and $T_3 - T_2 = -9$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{5} = -32$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 14 + (-4) + (-9) + (-14) + (-19) = -32"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{5 n^{2}}{2} + \\frac{7 n}{2} + 13$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - \\frac{5 n^{2}}{2} + \\frac{7 n}{2} + 13"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{7}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -32,
+   "a": "-5/2",
+   "b": "7/2",
+   "c": 13,
+   "claimed_T_p": -32,
+   "claimed_general": "-5*n**2/2 + 7*n/2 + 13",
+   "dT": "7/2 - 5*n",
+   "f1": -4,
+   "f_last": -19,
+   "general_term": "-5*n**2/2 + 7*n/2 + 13",
+   "n_bound": "7/10",
+   "p": 5,
+   "s": -5,
+   "s_drawn": -5,
+   "t1": 14
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-38",
+   "-5*n - 11/2",
+   "-11/10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -14$, $T_2 - T_1 = -13$ and $T_3 - T_2 = -18$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{7} = -167$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-18) - (-13) = -5",
+      "\\text{first differences: } {-13};\\ {-18};\\ {-23};\\ {-28};\\ {-33};\\ {-38}",
+      "T_{7} = (-14) + (-13) + (-18) + (-23) + (-28) + (-33) + (-38) = -167"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{5 n^{2}}{2} - \\frac{11 n}{2} - 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -5 \\Rightarrow a = - \\frac{5}{2}",
+      "3a + b = -13 \\Rightarrow 3\\left(- \\frac{5}{2}\\right) + b = -13 \\Rightarrow b = - \\frac{11}{2}",
+      "a + b + c = -14 \\Rightarrow - \\frac{5}{2} + \\left(- \\frac{11}{2}\\right) + c = -14 \\Rightarrow c = -6",
+      "T_n = - \\frac{5 n^{2}}{2} - \\frac{11 n}{2} - 6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = - 5 n - \\frac{11}{2} < 0",
+      "n > - \\frac{11}{10}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{11}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = -14$, $T_2 - T_1 = -13$ and $T_3 - T_2 = -18$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{7} = -167$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{7} = (-14) + (-13) + (-18) + (-23) + (-28) + (-33) + (-38) = -167"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{5 n^{2}}{2} - \\frac{11 n}{2} - 6$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - \\frac{5 n^{2}}{2} - \\frac{11 n}{2} - 6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{11}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -167,
+   "a": "-5/2",
+   "b": "-11/2",
+   "c": -6,
+   "claimed_T_p": -167,
+   "claimed_general": "-5*n**2/2 - 11*n/2 - 6",
+   "dT": "-5*n - 11/2",
+   "f1": -13,
+   "f_last": -38,
+   "general_term": "-5*n**2/2 - 11*n/2 - 6",
+   "n_bound": "-11/10",
+   "p": 7,
+   "s": -5,
+   "s_drawn": -5,
+   "t1": -14
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "61",
+   "8*n + 1",
+   "-1/8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 2$, $T_2 - T_1 = 13$ and $T_3 - T_2 = 21$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{8} = 261$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 21 - 13 = 8",
+      "\\text{first differences: } {13};\\ {21};\\ {29};\\ {37};\\ {45};\\ {53};\\ {61}",
+      "T_{8} = 2 + 13 + 21 + 29 + 37 + 45 + 53 + 61 = 261"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 4 n^{2} + n - 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 8 \\Rightarrow a = 4",
+      "3a + b = 13 \\Rightarrow 3\\left(4\\right) + b = 13 \\Rightarrow b = 1",
+      "a + b + c = 2 \\Rightarrow 4 + 1 + c = 2 \\Rightarrow c = -3",
+      "T_n = 4 n^{2} + n - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 8 n + 1 > 0",
+      "n > - \\frac{1}{8}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{1}{8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 2$, $T_2 - T_1 = 13$ and $T_3 - T_2 = 21$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{8} = 261$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{8} = 2 + 13 + 21 + 29 + 37 + 45 + 53 + 61 = 261"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = 4 n^{2} + n - 3$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = 4 n^{2} + n - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{1}{8}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 261,
+   "a": 4,
+   "b": 1,
+   "c": -3,
+   "claimed_T_p": 261,
+   "claimed_general": "4*n**2 + n - 3",
+   "dT": "8*n + 1",
+   "f1": 13,
+   "f_last": 61,
+   "general_term": "4*n**2 + n - 3",
+   "n_bound": "-1/8",
+   "p": 8,
+   "s": 8,
+   "s_drawn": 8,
+   "t1": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "34",
+   "7*n - 9/2",
+   "9/14"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 11$, $T_2 - T_1 = 6$ and $T_3 - T_2 = 13$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 111$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 13 - 6 = 7",
+      "\\text{first differences: } {6};\\ {13};\\ {20};\\ {27};\\ {34}",
+      "T_{6} = 11 + 6 + 13 + 20 + 27 + 34 = 111"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{7 n^{2}}{2} - \\frac{9 n}{2} + 12$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 7 \\Rightarrow a = \\frac{7}{2}",
+      "3a + b = 6 \\Rightarrow 3\\left(\\frac{7}{2}\\right) + b = 6 \\Rightarrow b = - \\frac{9}{2}",
+      "a + b + c = 11 \\Rightarrow \\frac{7}{2} + \\left(- \\frac{9}{2}\\right) + c = 11 \\Rightarrow c = 12",
+      "T_n = \\frac{7 n^{2}}{2} - \\frac{9 n}{2} + 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 7 n - \\frac{9}{2} > 0",
+      "n > \\frac{9}{14}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{9}{14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 11$, $T_2 - T_1 = 6$ and $T_3 - T_2 = 13$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 111$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 11 + 6 + 13 + 20 + 27 + 34 = 111"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{7 n^{2}}{2} - \\frac{9 n}{2} + 12$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = \\frac{7 n^{2}}{2} - \\frac{9 n}{2} + 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > \\frac{9}{14}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 111,
+   "a": "7/2",
+   "b": "-9/2",
+   "c": 12,
+   "claimed_T_p": 111,
+   "claimed_general": "7*n**2/2 - 9*n/2 + 12",
+   "dT": "7*n - 9/2",
+   "f1": 6,
+   "f_last": 34,
+   "general_term": "7*n**2/2 - 9*n/2 + 12",
+   "n_bound": "9/14",
+   "p": 6,
+   "s": 7,
+   "s_drawn": 7,
+   "t1": 11
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-21",
+   "-2*n - 14",
+   "-7"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 5$, $T_2 - T_1 = -17$ and $T_3 - T_2 = -19$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{4} = -52$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-19) - (-17) = -2",
+      "\\text{first differences: } {-17};\\ {-19};\\ {-21}",
+      "T_{4} = 5 + (-17) + (-19) + (-21) = -52"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - n^{2} - 14 n + 20$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -2 \\Rightarrow a = -1",
+      "3a + b = -17 \\Rightarrow 3\\left(-1\\right) + b = -17 \\Rightarrow b = -14",
+      "a + b + c = 5 \\Rightarrow -1 + \\left(-14\\right) + c = 5 \\Rightarrow c = 20",
+      "T_n = - n^{2} - 14 n + 20"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = - 2 n - 14 < 0",
+      "n > -7",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > -7"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 5$, $T_2 - T_1 = -17$ and $T_3 - T_2 = -19$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{4} = -52$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{4} = 5 + (-17) + (-19) + (-21) = -52"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - n^{2} - 14 n + 20$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - n^{2} - 14 n + 20"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > -7"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -52,
+   "a": -1,
+   "b": -14,
+   "c": 20,
+   "claimed_T_p": -52,
+   "claimed_general": "-n**2 - 14*n + 20",
+   "dT": "-2*n - 14",
+   "f1": -17,
+   "f_last": -21,
+   "general_term": "-n**2 - 14*n + 20",
+   "n_bound": -7,
+   "p": 4,
+   "s": -2,
+   "s_drawn": -2,
+   "t1": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-26",
+   "-5*n - 7/2",
+   "-7/10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 4$, $T_2 - T_1 = -11$ and $T_3 - T_2 = -16$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{5} = -70$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = (-16) - (-11) = -5",
+      "\\text{first differences: } {-11};\\ {-16};\\ {-21};\\ {-26}",
+      "T_{5} = 4 + (-11) + (-16) + (-21) + (-26) = -70"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{5 n^{2}}{2} - \\frac{7 n}{2} + 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = -5 \\Rightarrow a = - \\frac{5}{2}",
+      "3a + b = -11 \\Rightarrow 3\\left(- \\frac{5}{2}\\right) + b = -11 \\Rightarrow b = - \\frac{7}{2}",
+      "a + b + c = 4 \\Rightarrow - \\frac{5}{2} + \\left(- \\frac{7}{2}\\right) + c = 4 \\Rightarrow c = 10",
+      "T_n = - \\frac{5 n^{2}}{2} - \\frac{7 n}{2} + 10"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = - 5 n - \\frac{7}{2} < 0",
+      "n > - \\frac{7}{10}",
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{7}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 4$, $T_2 - T_1 = -11$ and $T_3 - T_2 = -16$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{5} = -70$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{5} = 4 + (-11) + (-16) + (-21) + (-26) = -70"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = - \\frac{5 n^{2}}{2} - \\frac{7 n}{2} + 10$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = - \\frac{5 n^{2}}{2} - \\frac{7 n}{2} + 10"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is decreasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is decreasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{7}{10}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": -70,
+   "a": "-5/2",
+   "b": "-7/2",
+   "c": 10,
+   "claimed_T_p": -70,
+   "claimed_general": "-5*n**2/2 - 7*n/2 + 10",
+   "dT": "-5*n - 7/2",
+   "f1": -11,
+   "f_last": -26,
+   "general_term": "-5*n**2/2 - 7*n/2 + 10",
+   "n_bound": "-7/10",
+   "p": 5,
+   "s": -5,
+   "s_drawn": -5,
+   "t1": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "33",
+   "3*n + 33/2",
+   "-11/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 3$, $T_2 - T_1 = 21$ and $T_3 - T_2 = 24$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 138$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{second difference} = 24 - 21 = 3",
+      "\\text{first differences: } {21};\\ {24};\\ {27};\\ {30};\\ {33}",
+      "T_{6} = 3 + 21 + 24 + 27 + 30 + 33 = 138"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{3 n^{2}}{2} + \\frac{33 n}{2} - 15$.",
+     "marks": 3,
+     "memo_steps": [
+      "2a = 3 \\Rightarrow a = \\frac{3}{2}",
+      "3a + b = 21 \\Rightarrow 3\\left(\\frac{3}{2}\\right) + b = 21 \\Rightarrow b = \\frac{33}{2}",
+      "a + b + c = 3 \\Rightarrow \\frac{3}{2} + \\frac{33}{2} + c = 3 \\Rightarrow c = -15",
+      "T_n = \\frac{3 n^{2}}{2} + \\frac{33 n}{2} - 15"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n' = 3 n + \\frac{33}{2} > 0",
+      "n > - \\frac{11}{2}",
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{11}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A quadratic pattern has $T_1 = 3$, $T_2 - T_1 = 21$ and $T_3 - T_2 = 24$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Show that $T_{6} = 138$.",
+     "marks": 2,
+     "memo_steps": [
+      "T_{6} = 3 + 21 + 24 + 27 + 30 + 33 = 138"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Show that $T_n = \\frac{3 n^{2}}{2} + \\frac{33 n}{2} - 15$.",
+     "marks": 3,
+     "memo_steps": [
+      "T_n = \\frac{3 n^{2}}{2} + \\frac{33 n}{2} - 15"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Show that the pattern is increasing for all $n \\in \\mathbb{N}$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\therefore T_n \\text{ is increasing for all } n \\in \\mathbb{N}\\text{, since every } n \\geq 1 > - \\frac{11}{2}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "T_p": 138,
+   "a": "3/2",
+   "b": "33/2",
+   "c": -15,
+   "claimed_T_p": 138,
+   "claimed_general": "3*n**2/2 + 33*n/2 - 15",
+   "dT": "3*n + 33/2",
+   "f1": 21,
+   "f_last": 33,
+   "general_term": "3*n**2/2 + 33*n/2 - 15",
+   "n_bound": "-11/2",
+   "p": 6,
+   "s": 3,
+   "s_drawn": 3,
+   "t1": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_last"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "dT"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_bound"
+   }
+  ]
+ }
+}

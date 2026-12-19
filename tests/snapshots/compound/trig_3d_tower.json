@@ -1,0 +1,3332 @@
+{
+ "0": {
+  "canonicals": [
+   "36.36",
+   "18.52"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "14d9f49bf82dadd3",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 36$ m. $F\\hat{A}B = 59^\\circ$, $F\\hat{B}A = 61^\\circ$ and the angle of elevation of $T$ from $A$ is $27^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 59^\\circ - 61^\\circ = 60^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{36\\sin 61^\\circ}{\\sin 60^\\circ} = 36{,}36\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 27^\\circ = 36{,}36\\tan 27^\\circ = 18{,}52\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "14d9f49bf82dadd3",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 36$ m. $F\\hat{A}B = 59^\\circ$, $F\\hat{B}A = 61^\\circ$ and the angle of elevation of $T$ from $A$ is $27^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{36\\sin 61^\\circ}{\\sin 60^\\circ} = 36{,}36\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 27^\\circ = 36{,}36\\tan 27^\\circ = 18{,}52\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 59,
+   "angle_F": 60,
+   "answer_AF": 36.36,
+   "answer_BF": 35.63,
+   "answer_TF": 18.52,
+   "beta": 61,
+   "d": 36,
+   "theta": 27
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "17.16",
+   "14.92"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "550f7f39db397fbb",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 27$ m. $F\\hat{A}B = 43^\\circ$, $F\\hat{B}A = 39^\\circ$ and the angle of elevation of $T$ from $A$ is $41^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 43^\\circ - 39^\\circ = 98^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{27\\sin 39^\\circ}{\\sin 98^\\circ} = 17{,}16\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 41^\\circ = 17{,}16\\tan 41^\\circ = 14{,}92\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "550f7f39db397fbb",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 27$ m. $F\\hat{A}B = 43^\\circ$, $F\\hat{B}A = 39^\\circ$ and the angle of elevation of $T$ from $A$ is $41^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{27\\sin 39^\\circ}{\\sin 98^\\circ} = 17{,}16\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 41^\\circ = 17{,}16\\tan 41^\\circ = 14{,}92\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 43,
+   "angle_F": 98,
+   "answer_AF": 17.16,
+   "answer_BF": 18.59,
+   "answer_TF": 14.92,
+   "beta": 39,
+   "d": 27,
+   "theta": 41
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "50.06",
+   "71.5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "36a37ab563bb21b6",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 56$ m. $F\\hat{A}B = 37^\\circ$, $F\\hat{B}A = 62^\\circ$ and the angle of elevation of $T$ from $A$ is $55^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 37^\\circ - 62^\\circ = 81^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{56\\sin 62^\\circ}{\\sin 81^\\circ} = 50{,}06\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 55^\\circ = 50{,}06\\tan 55^\\circ = 71{,}50\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "36a37ab563bb21b6",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 56$ m. $F\\hat{A}B = 37^\\circ$, $F\\hat{B}A = 62^\\circ$ and the angle of elevation of $T$ from $A$ is $55^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{56\\sin 62^\\circ}{\\sin 81^\\circ} = 50{,}06\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 55^\\circ = 50{,}06\\tan 55^\\circ = 71{,}50\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 37,
+   "angle_F": 81,
+   "answer_AF": 50.06,
+   "answer_BF": 34.12,
+   "answer_TF": 71.5,
+   "beta": 62,
+   "d": 56,
+   "theta": 55
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "61.67",
+   "84.89"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ec9871d9533a1919",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 48$ m. $F\\hat{A}B = 63^\\circ$, $F\\hat{B}A = 70^\\circ$ and the angle of elevation of $T$ from $A$ is $54^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 63^\\circ - 70^\\circ = 47^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{48\\sin 70^\\circ}{\\sin 47^\\circ} = 61{,}67\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 54^\\circ = 61{,}67\\tan 54^\\circ = 84{,}89\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ec9871d9533a1919",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 48$ m. $F\\hat{A}B = 63^\\circ$, $F\\hat{B}A = 70^\\circ$ and the angle of elevation of $T$ from $A$ is $54^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{48\\sin 70^\\circ}{\\sin 47^\\circ} = 61{,}67\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 54^\\circ = 61{,}67\\tan 54^\\circ = 84{,}89\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 63,
+   "angle_F": 47,
+   "answer_AF": 61.67,
+   "answer_BF": 58.48,
+   "answer_TF": 84.89,
+   "beta": 70,
+   "d": 48,
+   "theta": 54
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "54.83",
+   "87.75"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "285a9178c441711a",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 62$ m. $F\\hat{A}B = 65^\\circ$, $F\\hat{B}A = 52^\\circ$ and the angle of elevation of $T$ from $A$ is $58^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 65^\\circ - 52^\\circ = 63^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{62\\sin 52^\\circ}{\\sin 63^\\circ} = 54{,}83\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 58^\\circ = 54{,}83\\tan 58^\\circ = 87{,}75\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "285a9178c441711a",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 62$ m. $F\\hat{A}B = 65^\\circ$, $F\\hat{B}A = 52^\\circ$ and the angle of elevation of $T$ from $A$ is $58^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{62\\sin 52^\\circ}{\\sin 63^\\circ} = 54{,}83\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 58^\\circ = 54{,}83\\tan 58^\\circ = 87{,}75\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 65,
+   "angle_F": 63,
+   "answer_AF": 54.83,
+   "answer_BF": 63.06,
+   "answer_TF": 87.75,
+   "beta": 52,
+   "d": 62,
+   "theta": 58
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "50.21",
+   "36.48"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "db66256a326a4055",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 61$ m. $F\\hat{A}B = 51^\\circ$, $F\\hat{B}A = 53^\\circ$ and the angle of elevation of $T$ from $A$ is $36^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 51^\\circ - 53^\\circ = 76^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{61\\sin 53^\\circ}{\\sin 76^\\circ} = 50{,}21\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 36^\\circ = 50{,}21\\tan 36^\\circ = 36{,}48\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "db66256a326a4055",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 61$ m. $F\\hat{A}B = 51^\\circ$, $F\\hat{B}A = 53^\\circ$ and the angle of elevation of $T$ from $A$ is $36^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{61\\sin 53^\\circ}{\\sin 76^\\circ} = 50{,}21\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 36^\\circ = 50{,}21\\tan 36^\\circ = 36{,}48\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 51,
+   "angle_F": 76,
+   "answer_AF": 50.21,
+   "answer_BF": 48.86,
+   "answer_TF": 36.48,
+   "beta": 53,
+   "d": 61,
+   "theta": 36
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "36.28",
+   "30.44"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d87a1bca6b82c1bf",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 37$ m. $F\\hat{A}B = 41^\\circ$, $F\\hat{B}A = 68^\\circ$ and the angle of elevation of $T$ from $A$ is $40^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 41^\\circ - 68^\\circ = 71^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{37\\sin 68^\\circ}{\\sin 71^\\circ} = 36{,}28\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 40^\\circ = 36{,}28\\tan 40^\\circ = 30{,}44\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d87a1bca6b82c1bf",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 37$ m. $F\\hat{A}B = 41^\\circ$, $F\\hat{B}A = 68^\\circ$ and the angle of elevation of $T$ from $A$ is $40^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{37\\sin 68^\\circ}{\\sin 71^\\circ} = 36{,}28\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 40^\\circ = 36{,}28\\tan 40^\\circ = 30{,}44\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 41,
+   "angle_F": 71,
+   "answer_AF": 36.28,
+   "answer_BF": 25.67,
+   "answer_TF": 30.44,
+   "beta": 68,
+   "d": 37,
+   "theta": 40
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "38.72",
+   "61.96"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "044b74287d0ec455",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 67$ m. $F\\hat{A}B = 48^\\circ$, $F\\hat{B}A = 35^\\circ$ and the angle of elevation of $T$ from $A$ is $58^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 48^\\circ - 35^\\circ = 97^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{67\\sin 35^\\circ}{\\sin 97^\\circ} = 38{,}72\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 58^\\circ = 38{,}72\\tan 58^\\circ = 61{,}96\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "044b74287d0ec455",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 67$ m. $F\\hat{A}B = 48^\\circ$, $F\\hat{B}A = 35^\\circ$ and the angle of elevation of $T$ from $A$ is $58^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{67\\sin 35^\\circ}{\\sin 97^\\circ} = 38{,}72\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 58^\\circ = 38{,}72\\tan 58^\\circ = 61{,}96\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 48,
+   "angle_F": 97,
+   "answer_AF": 38.72,
+   "answer_BF": 50.16,
+   "answer_TF": 61.96,
+   "beta": 35,
+   "d": 67,
+   "theta": 58
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "41.06",
+   "58.65"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5b7604d1ac4e3c4d",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 38$ m. $F\\hat{A}B = 58^\\circ$, $F\\hat{B}A = 65^\\circ$ and the angle of elevation of $T$ from $A$ is $55^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 58^\\circ - 65^\\circ = 57^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{38\\sin 65^\\circ}{\\sin 57^\\circ} = 41{,}06\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 55^\\circ = 41{,}06\\tan 55^\\circ = 58{,}65\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5b7604d1ac4e3c4d",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 38$ m. $F\\hat{A}B = 58^\\circ$, $F\\hat{B}A = 65^\\circ$ and the angle of elevation of $T$ from $A$ is $55^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{38\\sin 65^\\circ}{\\sin 57^\\circ} = 41{,}06\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 55^\\circ = 41{,}06\\tan 55^\\circ = 58{,}65\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 58,
+   "angle_F": 57,
+   "answer_AF": 41.06,
+   "answer_BF": 38.42,
+   "answer_TF": 58.65,
+   "beta": 65,
+   "d": 38,
+   "theta": 55
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "48.39",
+   "46.73"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a337cc4bba193509",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 43$ m. $F\\hat{A}B = 68^\\circ$, $F\\hat{B}A = 61^\\circ$ and the angle of elevation of $T$ from $A$ is $44^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 68^\\circ - 61^\\circ = 51^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{43\\sin 61^\\circ}{\\sin 51^\\circ} = 48{,}39\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 44^\\circ = 48{,}39\\tan 44^\\circ = 46{,}73\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a337cc4bba193509",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 43$ m. $F\\hat{A}B = 68^\\circ$, $F\\hat{B}A = 61^\\circ$ and the angle of elevation of $T$ from $A$ is $44^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{43\\sin 61^\\circ}{\\sin 51^\\circ} = 48{,}39\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 44^\\circ = 48{,}39\\tan 44^\\circ = 46{,}73\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 68,
+   "angle_F": 51,
+   "answer_AF": 48.39,
+   "answer_BF": 51.3,
+   "answer_TF": 46.73,
+   "beta": 61,
+   "d": 43,
+   "theta": 44
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "27.45",
+   "36.43"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3a4f86efb304a6d0",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 41$ m. $F\\hat{A}B = 46^\\circ$, $F\\hat{B}A = 42^\\circ$ and the angle of elevation of $T$ from $A$ is $53^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 46^\\circ - 42^\\circ = 92^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{41\\sin 42^\\circ}{\\sin 92^\\circ} = 27{,}45\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 53^\\circ = 27{,}45\\tan 53^\\circ = 36{,}43\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3a4f86efb304a6d0",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 41$ m. $F\\hat{A}B = 46^\\circ$, $F\\hat{B}A = 42^\\circ$ and the angle of elevation of $T$ from $A$ is $53^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{41\\sin 42^\\circ}{\\sin 92^\\circ} = 27{,}45\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 53^\\circ = 27{,}45\\tan 53^\\circ = 36{,}43\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 46,
+   "angle_F": 92,
+   "answer_AF": 27.45,
+   "answer_BF": 29.51,
+   "answer_TF": 36.43,
+   "beta": 42,
+   "d": 41,
+   "theta": 53
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "49.91",
+   "31.19"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0d33e9248cba37af",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 52$ m. $F\\hat{A}B = 37^\\circ$, $F\\hat{B}A = 68^\\circ$ and the angle of elevation of $T$ from $A$ is $32^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 37^\\circ - 68^\\circ = 75^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{52\\sin 68^\\circ}{\\sin 75^\\circ} = 49{,}91\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 32^\\circ = 49{,}91\\tan 32^\\circ = 31{,}19\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0d33e9248cba37af",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 52$ m. $F\\hat{A}B = 37^\\circ$, $F\\hat{B}A = 68^\\circ$ and the angle of elevation of $T$ from $A$ is $32^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{52\\sin 68^\\circ}{\\sin 75^\\circ} = 49{,}91\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 32^\\circ = 49{,}91\\tan 32^\\circ = 31{,}19\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 37,
+   "angle_F": 75,
+   "answer_AF": 49.91,
+   "answer_BF": 32.4,
+   "answer_TF": 31.19,
+   "beta": 68,
+   "d": 52,
+   "theta": 32
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "28.26",
+   "16.31"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5aa092cdbb7621ee",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 43$ m. $F\\hat{A}B = 38^\\circ$, $F\\hat{B}A = 40^\\circ$ and the angle of elevation of $T$ from $A$ is $30^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 38^\\circ - 40^\\circ = 102^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{43\\sin 40^\\circ}{\\sin 102^\\circ} = 28{,}26\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 30^\\circ = 28{,}26\\tan 30^\\circ = 16{,}31\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5aa092cdbb7621ee",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 43$ m. $F\\hat{A}B = 38^\\circ$, $F\\hat{B}A = 40^\\circ$ and the angle of elevation of $T$ from $A$ is $30^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{43\\sin 40^\\circ}{\\sin 102^\\circ} = 28{,}26\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 30^\\circ = 28{,}26\\tan 30^\\circ = 16{,}31\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 38,
+   "angle_F": 102,
+   "answer_AF": 28.26,
+   "answer_BF": 27.06,
+   "answer_TF": 16.31,
+   "beta": 40,
+   "d": 43,
+   "theta": 30
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "31.2",
+   "18.75"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "88d90bc4e083d21a",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 40$ m. $F\\hat{A}B = 44^\\circ$, $F\\hat{B}A = 51^\\circ$ and the angle of elevation of $T$ from $A$ is $31^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 44^\\circ - 51^\\circ = 85^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{40\\sin 51^\\circ}{\\sin 85^\\circ} = 31{,}20\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 31^\\circ = 31{,}20\\tan 31^\\circ = 18{,}75\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "88d90bc4e083d21a",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 40$ m. $F\\hat{A}B = 44^\\circ$, $F\\hat{B}A = 51^\\circ$ and the angle of elevation of $T$ from $A$ is $31^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{40\\sin 51^\\circ}{\\sin 85^\\circ} = 31{,}20\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 31^\\circ = 31{,}20\\tan 31^\\circ = 18{,}75\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 44,
+   "angle_F": 85,
+   "answer_AF": 31.2,
+   "answer_BF": 27.89,
+   "answer_TF": 18.75,
+   "beta": 51,
+   "d": 40,
+   "theta": 31
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "54.59",
+   "67.42"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "9c4d482bca03e1fe",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 60$ m. $F\\hat{A}B = 45^\\circ$, $F\\hat{B}A = 61^\\circ$ and the angle of elevation of $T$ from $A$ is $51^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 45^\\circ - 61^\\circ = 74^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{60\\sin 61^\\circ}{\\sin 74^\\circ} = 54{,}59\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 51^\\circ = 54{,}59\\tan 51^\\circ = 67{,}42\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "9c4d482bca03e1fe",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 60$ m. $F\\hat{A}B = 45^\\circ$, $F\\hat{B}A = 61^\\circ$ and the angle of elevation of $T$ from $A$ is $51^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{60\\sin 61^\\circ}{\\sin 74^\\circ} = 54{,}59\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 51^\\circ = 54{,}59\\tan 51^\\circ = 67{,}42\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "angle_F": 74,
+   "answer_AF": 54.59,
+   "answer_BF": 44.14,
+   "answer_TF": 67.42,
+   "beta": 61,
+   "d": 60,
+   "theta": 51
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "45.26",
+   "22.07"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "bfff6b2cb1d2a6a4",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 59$ m. $F\\hat{A}B = 43^\\circ$, $F\\hat{B}A = 50^\\circ$ and the angle of elevation of $T$ from $A$ is $26^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 43^\\circ - 50^\\circ = 87^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{59\\sin 50^\\circ}{\\sin 87^\\circ} = 45{,}26\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 26^\\circ = 45{,}26\\tan 26^\\circ = 22{,}07\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "bfff6b2cb1d2a6a4",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 59$ m. $F\\hat{A}B = 43^\\circ$, $F\\hat{B}A = 50^\\circ$ and the angle of elevation of $T$ from $A$ is $26^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{59\\sin 50^\\circ}{\\sin 87^\\circ} = 45{,}26\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 26^\\circ = 45{,}26\\tan 26^\\circ = 22{,}07\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 43,
+   "angle_F": 87,
+   "answer_AF": 45.26,
+   "answer_BF": 40.29,
+   "answer_TF": 22.07,
+   "beta": 50,
+   "d": 59,
+   "theta": 26
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "36.69",
+   "17.89"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d6e863549e184f31",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 57$ m. $F\\hat{A}B = 53^\\circ$, $F\\hat{B}A = 40^\\circ$ and the angle of elevation of $T$ from $A$ is $26^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 53^\\circ - 40^\\circ = 87^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{57\\sin 40^\\circ}{\\sin 87^\\circ} = 36{,}69\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 26^\\circ = 36{,}69\\tan 26^\\circ = 17{,}89\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d6e863549e184f31",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 57$ m. $F\\hat{A}B = 53^\\circ$, $F\\hat{B}A = 40^\\circ$ and the angle of elevation of $T$ from $A$ is $26^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{57\\sin 40^\\circ}{\\sin 87^\\circ} = 36{,}69\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 26^\\circ = 36{,}69\\tan 26^\\circ = 17{,}89\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 53,
+   "angle_F": 87,
+   "answer_AF": 36.69,
+   "answer_BF": 45.58,
+   "answer_TF": 17.89,
+   "beta": 40,
+   "d": 57,
+   "theta": 26
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "22.34",
+   "17.46"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "bf6971d722f52393",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 30$ m. $F\\hat{A}B = 59^\\circ$, $F\\hat{B}A = 46^\\circ$ and the angle of elevation of $T$ from $A$ is $38^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 59^\\circ - 46^\\circ = 75^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{30\\sin 46^\\circ}{\\sin 75^\\circ} = 22{,}34\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 38^\\circ = 22{,}34\\tan 38^\\circ = 17{,}46\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "bf6971d722f52393",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 30$ m. $F\\hat{A}B = 59^\\circ$, $F\\hat{B}A = 46^\\circ$ and the angle of elevation of $T$ from $A$ is $38^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{30\\sin 46^\\circ}{\\sin 75^\\circ} = 22{,}34\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 38^\\circ = 22{,}34\\tan 38^\\circ = 17{,}46\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 59,
+   "angle_F": 75,
+   "answer_AF": 22.34,
+   "answer_BF": 26.62,
+   "answer_TF": 17.46,
+   "beta": 46,
+   "d": 30,
+   "theta": 38
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "22.42",
+   "17.52"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e39147c056b68f41",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 39$ m. $F\\hat{A}B = 59^\\circ$, $F\\hat{B}A = 35^\\circ$ and the angle of elevation of $T$ from $A$ is $38^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 59^\\circ - 35^\\circ = 86^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{39\\sin 35^\\circ}{\\sin 86^\\circ} = 22{,}42\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 38^\\circ = 22{,}42\\tan 38^\\circ = 17{,}52\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e39147c056b68f41",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 39$ m. $F\\hat{A}B = 59^\\circ$, $F\\hat{B}A = 35^\\circ$ and the angle of elevation of $T$ from $A$ is $38^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{39\\sin 35^\\circ}{\\sin 86^\\circ} = 22{,}42\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 38^\\circ = 22{,}42\\tan 38^\\circ = 17{,}52\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 59,
+   "angle_F": 86,
+   "answer_AF": 22.42,
+   "answer_BF": 33.51,
+   "answer_TF": 17.52,
+   "beta": 35,
+   "d": 39,
+   "theta": 38
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "43.27",
+   "55.38"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "322e25683710481b",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 58$ m. $F\\hat{A}B = 47^\\circ$, $F\\hat{B}A = 48^\\circ$ and the angle of elevation of $T$ from $A$ is $52^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 47^\\circ - 48^\\circ = 85^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{58\\sin 48^\\circ}{\\sin 85^\\circ} = 43{,}27\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 52^\\circ = 43{,}27\\tan 52^\\circ = 55{,}38\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "322e25683710481b",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 58$ m. $F\\hat{A}B = 47^\\circ$, $F\\hat{B}A = 48^\\circ$ and the angle of elevation of $T$ from $A$ is $52^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{58\\sin 48^\\circ}{\\sin 85^\\circ} = 43{,}27\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 52^\\circ = 43{,}27\\tan 52^\\circ = 55{,}38\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 47,
+   "angle_F": 85,
+   "answer_AF": 43.27,
+   "answer_BF": 42.58,
+   "answer_TF": 55.38,
+   "beta": 48,
+   "d": 58,
+   "theta": 52
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "28.3",
+   "26.39"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4e2889ff33ad5428",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 32$ m. $F\\hat{A}B = 65^\\circ$, $F\\hat{B}A = 52^\\circ$ and the angle of elevation of $T$ from $A$ is $43^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 65^\\circ - 52^\\circ = 63^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{32\\sin 52^\\circ}{\\sin 63^\\circ} = 28{,}30\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 43^\\circ = 28{,}30\\tan 43^\\circ = 26{,}39\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4e2889ff33ad5428",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 32$ m. $F\\hat{A}B = 65^\\circ$, $F\\hat{B}A = 52^\\circ$ and the angle of elevation of $T$ from $A$ is $43^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{32\\sin 52^\\circ}{\\sin 63^\\circ} = 28{,}30\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 43^\\circ = 28{,}30\\tan 43^\\circ = 26{,}39\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 65,
+   "angle_F": 63,
+   "answer_AF": 28.3,
+   "answer_BF": 32.55,
+   "answer_TF": 26.39,
+   "beta": 52,
+   "d": 32,
+   "theta": 43
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "39.71",
+   "66.08"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0b42c4fadf16ccd5",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 58$ m. $F\\hat{A}B = 42^\\circ$, $F\\hat{B}A = 43^\\circ$ and the angle of elevation of $T$ from $A$ is $59^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 42^\\circ - 43^\\circ = 95^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{58\\sin 43^\\circ}{\\sin 95^\\circ} = 39{,}71\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 59^\\circ = 39{,}71\\tan 59^\\circ = 66{,}08\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0b42c4fadf16ccd5",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 58$ m. $F\\hat{A}B = 42^\\circ$, $F\\hat{B}A = 43^\\circ$ and the angle of elevation of $T$ from $A$ is $59^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{58\\sin 43^\\circ}{\\sin 95^\\circ} = 39{,}71\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 59^\\circ = 39{,}71\\tan 59^\\circ = 66{,}08\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 42,
+   "angle_F": 95,
+   "answer_AF": 39.71,
+   "answer_BF": 38.96,
+   "answer_TF": 66.08,
+   "beta": 43,
+   "d": 58,
+   "theta": 59
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "38.6",
+   "41.4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "34d3b9728ed55a36",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 58$ m. $F\\hat{A}B = 70^\\circ$, $F\\hat{B}A = 39^\\circ$ and the angle of elevation of $T$ from $A$ is $47^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 70^\\circ - 39^\\circ = 71^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{58\\sin 39^\\circ}{\\sin 71^\\circ} = 38{,}60\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 47^\\circ = 38{,}60\\tan 47^\\circ = 41{,}40\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "34d3b9728ed55a36",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 58$ m. $F\\hat{A}B = 70^\\circ$, $F\\hat{B}A = 39^\\circ$ and the angle of elevation of $T$ from $A$ is $47^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{58\\sin 39^\\circ}{\\sin 71^\\circ} = 38{,}60\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 47^\\circ = 38{,}60\\tan 47^\\circ = 41{,}40\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 70,
+   "angle_F": 71,
+   "answer_AF": 38.6,
+   "answer_BF": 57.64,
+   "answer_TF": 41.4,
+   "beta": 39,
+   "d": 58,
+   "theta": 47
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "45.9",
+   "29.81"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4d2d70dfb60f3636",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 43$ m. $F\\hat{A}B = 50^\\circ$, $F\\hat{B}A = 69^\\circ$ and the angle of elevation of $T$ from $A$ is $33^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 50^\\circ - 69^\\circ = 61^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{43\\sin 69^\\circ}{\\sin 61^\\circ} = 45{,}90\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 33^\\circ = 45{,}90\\tan 33^\\circ = 29{,}81\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4d2d70dfb60f3636",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 43$ m. $F\\hat{A}B = 50^\\circ$, $F\\hat{B}A = 69^\\circ$ and the angle of elevation of $T$ from $A$ is $33^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{43\\sin 69^\\circ}{\\sin 61^\\circ} = 45{,}90\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 33^\\circ = 45{,}90\\tan 33^\\circ = 29{,}81\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 50,
+   "angle_F": 61,
+   "answer_AF": 45.9,
+   "answer_BF": 37.66,
+   "answer_TF": 29.81,
+   "beta": 69,
+   "d": 43,
+   "theta": 33
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "55.03",
+   "33.07"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "a9ea7605305425eb",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 66$ m. $F\\hat{A}B = 50^\\circ$, $F\\hat{B}A = 54^\\circ$ and the angle of elevation of $T$ from $A$ is $31^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 50^\\circ - 54^\\circ = 76^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{66\\sin 54^\\circ}{\\sin 76^\\circ} = 55{,}03\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 31^\\circ = 55{,}03\\tan 31^\\circ = 33{,}07\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "a9ea7605305425eb",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 66$ m. $F\\hat{A}B = 50^\\circ$, $F\\hat{B}A = 54^\\circ$ and the angle of elevation of $T$ from $A$ is $31^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{66\\sin 54^\\circ}{\\sin 76^\\circ} = 55{,}03\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 31^\\circ = 55{,}03\\tan 31^\\circ = 33{,}07\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 50,
+   "angle_F": 76,
+   "answer_AF": 55.03,
+   "answer_BF": 52.11,
+   "answer_TF": 33.07,
+   "beta": 54,
+   "d": 66,
+   "theta": 31
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "18.52",
+   "29.64"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "418d9eb31f4072b7",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 21$ m. $F\\hat{A}B = 51^\\circ$, $F\\hat{B}A = 57^\\circ$ and the angle of elevation of $T$ from $A$ is $58^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 51^\\circ - 57^\\circ = 72^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{21\\sin 57^\\circ}{\\sin 72^\\circ} = 18{,}52\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 58^\\circ = 18{,}52\\tan 58^\\circ = 29{,}64\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "418d9eb31f4072b7",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 21$ m. $F\\hat{A}B = 51^\\circ$, $F\\hat{B}A = 57^\\circ$ and the angle of elevation of $T$ from $A$ is $58^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{21\\sin 57^\\circ}{\\sin 72^\\circ} = 18{,}52\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 58^\\circ = 18{,}52\\tan 58^\\circ = 29{,}64\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 51,
+   "angle_F": 72,
+   "answer_AF": 18.52,
+   "answer_BF": 17.16,
+   "answer_TF": 29.64,
+   "beta": 57,
+   "d": 21,
+   "theta": 58
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "20.91",
+   "18.17"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3fa875cdb372a0d7",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 22$ m. $F\\hat{A}B = 40^\\circ$, $F\\hat{B}A = 66^\\circ$ and the angle of elevation of $T$ from $A$ is $41^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 40^\\circ - 66^\\circ = 74^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{22\\sin 66^\\circ}{\\sin 74^\\circ} = 20{,}91\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 41^\\circ = 20{,}91\\tan 41^\\circ = 18{,}17\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3fa875cdb372a0d7",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 22$ m. $F\\hat{A}B = 40^\\circ$, $F\\hat{B}A = 66^\\circ$ and the angle of elevation of $T$ from $A$ is $41^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{22\\sin 66^\\circ}{\\sin 74^\\circ} = 20{,}91\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 41^\\circ = 20{,}91\\tan 41^\\circ = 18{,}17\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 40,
+   "angle_F": 74,
+   "answer_AF": 20.91,
+   "answer_BF": 14.71,
+   "answer_TF": 18.17,
+   "beta": 66,
+   "d": 22,
+   "theta": 41
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "42.9",
+   "51.13"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ef05299f92d7a661",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 61$ m. $F\\hat{A}B = 55^\\circ$, $F\\hat{B}A = 44^\\circ$ and the angle of elevation of $T$ from $A$ is $50^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 55^\\circ - 44^\\circ = 81^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{61\\sin 44^\\circ}{\\sin 81^\\circ} = 42{,}90\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 50^\\circ = 42{,}90\\tan 50^\\circ = 51{,}13\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ef05299f92d7a661",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 61$ m. $F\\hat{A}B = 55^\\circ$, $F\\hat{B}A = 44^\\circ$ and the angle of elevation of $T$ from $A$ is $50^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{61\\sin 44^\\circ}{\\sin 81^\\circ} = 42{,}90\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 50^\\circ = 42{,}90\\tan 50^\\circ = 51{,}13\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 55,
+   "angle_F": 81,
+   "answer_AF": 42.9,
+   "answer_BF": 50.59,
+   "answer_TF": 51.13,
+   "beta": 44,
+   "d": 61,
+   "theta": 50
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "24.83",
+   "28.56"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5f70edc247139c73",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 28$ m. $F\\hat{A}B = 49^\\circ$, $F\\hat{B}A = 58^\\circ$ and the angle of elevation of $T$ from $A$ is $49^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 49^\\circ - 58^\\circ = 73^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{28\\sin 58^\\circ}{\\sin 73^\\circ} = 24{,}83\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 49^\\circ = 24{,}83\\tan 49^\\circ = 28{,}56\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5f70edc247139c73",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 28$ m. $F\\hat{A}B = 49^\\circ$, $F\\hat{B}A = 58^\\circ$ and the angle of elevation of $T$ from $A$ is $49^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{28\\sin 58^\\circ}{\\sin 73^\\circ} = 24{,}83\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 49^\\circ = 24{,}83\\tan 49^\\circ = 28{,}56\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 49,
+   "angle_F": 73,
+   "answer_AF": 24.83,
+   "answer_BF": 22.1,
+   "answer_TF": 28.56,
+   "beta": 58,
+   "d": 28,
+   "theta": 49
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "28.0",
+   "25.21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "bc429c36729804ea",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 28$ m. $F\\hat{A}B = 64^\\circ$, $F\\hat{B}A = 58^\\circ$ and the angle of elevation of $T$ from $A$ is $42^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\hat{F} = 180^\\circ - 64^\\circ - 58^\\circ = 58^\\circ",
+      "\\frac{AF}{\\sin\\hat{B}} = \\frac{AB}{\\sin\\hat{F}}\\quad(\\text{sine rule in } \\triangle AFB)",
+      "AF = \\frac{28\\sin 58^\\circ}{\\sin 58^\\circ} = 28{,}00\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "FT \\perp \\text{ horizontal plane} \\Rightarrow \\hat{TFA} = 90^\\circ",
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 42^\\circ = 28{,}00\\tan 42^\\circ = 25{,}21\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "bc429c36729804ea",
+   "instruction": "$F$ is the foot of a vertical tower $FT$. $A$ and $B$ are two points in the same horizontal plane as $F$, with $AB = 28$ m. $F\\hat{A}B = 64^\\circ$, $F\\hat{B}A = 58^\\circ$ and the angle of elevation of $T$ from $A$ is $42^\\circ$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate the length of $AF$.",
+     "marks": 3,
+     "memo_steps": [
+      "AF = \\frac{28\\sin 58^\\circ}{\\sin 58^\\circ} = 28{,}00\\text{ m}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "$FT$ is vertical. Show that $TF = AF\\tan\\theta$, where $\\theta$ is the angle of elevation of $T$ from $A$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\tan\\theta = \\frac{TF}{AF} \\Rightarrow TF = AF\\tan\\theta"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Hence calculate the height $TF$ of the tower.",
+     "marks": 3,
+     "memo_steps": [
+      "TF = AF\\tan 42^\\circ = 28{,}00\\tan 42^\\circ = 25{,}21\\text{ m}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 64,
+   "angle_F": 58,
+   "answer_AF": 28.0,
+   "answer_BF": 29.68,
+   "answer_TF": 25.21,
+   "beta": 58,
+   "d": 28,
+   "theta": 42
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_AF",
+    "tolerance": 0.5
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 3,
+    "param_key": "answer_TF",
+    "tolerance": 0.5
+   }
+  ]
+ }
+}

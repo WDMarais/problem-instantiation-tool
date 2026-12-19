@@ -1,0 +1,7338 @@
+{
+ "0": {
+  "canonicals": [
+   "44",
+   "32",
+   "negatively skewed",
+   "12",
+   "5.7927",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 5 \\\\ 0 < t \\le 30 & 12 \\\\ 0 < t \\le 45 & 20 \\\\ 0 < t \\le 60 & 29 \\\\ 0 < t \\le 75 & 44\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 44"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 75 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 44 - 12",
+      "= 32"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "5;\\ 12 - 5 = 7;\\ 20 - 12 = 8",
+      "29 - 20 = 9;\\ 44 - 29 = 15",
+      "\\text{bars on }0 < t \\le 15,\\ 15 < t \\le 30,\\ 30 < t \\le 45,\\ \\ldots",
+      "\\text{heights }5;\\ 7;\\ 8;\\ 9;\\ 15\\text{, no gaps}"
+     ],
+     "memo_svg": "261d71b3bbde514b",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the left}",
+      "\\text{mean} \\approx 45{,}00 < \\text{median} \\approx 48{,}33",
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 11 points. The scores of 8 of the learners are: 20; 9; 9; 6; 19; 16; 4; 4. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{20 + 9 + 9 + 6 + 19 + 16 + 4 + 4 + x}{9} = 11",
+      "x + 87 = 99\\;\\Rightarrow\\; x = 12",
+      "\\sigma = 5{,}79",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (5{,}21;\\ 16{,}79)",
+      "\\text{outside: }4;\\ 4;\\ 19;\\ 20",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 5 \\\\ 0 < t \\le 30 & 12 \\\\ 0 < t \\le 45 & 20 \\\\ 0 < t \\le 60 & 29 \\\\ 0 < t \\le 75 & 44\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 44"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 75 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 32"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }5;\\ 7;\\ 8;\\ 9;\\ 15\\text{, no gaps}"
+     ],
+     "memo_svg": "261d71b3bbde514b",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 11 points. The scores of 8 of the learners are: 20; 9; 9; 6; 19; 16; 4; 4. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 32,
+   "between_hi": 75,
+   "between_lo": 30,
+   "bounds": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "context": "learners spent on a homework task",
+   "cum": [
+    5,
+    12,
+    20,
+    29,
+    44
+   ],
+   "direction": "outside",
+   "freqs": [
+    5,
+    7,
+    8,
+    9,
+    15
+   ],
+   "mean_given": 11,
+   "missing": "12",
+   "n_scores": 9,
+   "outside": "4",
+   "scores": [
+    20,
+    9,
+    9,
+    6,
+    19,
+    16,
+    4,
+    4,
+    "12"
+   ],
+   "sd": 5.7927,
+   "shown": [
+    20,
+    9,
+    9,
+    6,
+    19,
+    16,
+    4,
+    4
+   ],
+   "skew": "negatively skewed",
+   "total": 44,
+   "uppers": [
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "variance": "302/9",
+   "width": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "135",
+   "83",
+   "symmetric",
+   "13",
+   "4.9244",
+   "2"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 26 \\\\ 0 < t \\le 20 & 53 \\\\ 0 < t \\le 30 & 82 \\\\ 0 < t \\le 40 & 109 \\\\ 0 < t \\le 50 & 135\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 135"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 10 minutes and up to 40 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 109 - 26",
+      "= 83"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "26;\\ 53 - 26 = 27;\\ 82 - 53 = 29",
+      "109 - 82 = 27;\\ 135 - 109 = 26",
+      "\\text{bars on }0 < t \\le 10,\\ 10 < t \\le 20,\\ 20 < t \\le 30,\\ \\ldots",
+      "\\text{heights }26;\\ 27;\\ 29;\\ 27;\\ 26\\text{, no gaps}"
+     ],
+     "memo_svg": "0b6001ba140a68bd",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the frequencies mirror about the middle class: }26;\\ 27;\\ 29;\\ 27;\\ 26",
+      "\\text{mean} = \\text{median} = 25",
+      "\\text{symmetric}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 10 points. The scores of 7 of the learners are: 21; 7; 11; 4; 7; 7; 10. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{21 + 7 + 11 + 4 + 7 + 7 + 10 + x}{8} = 10",
+      "x + 67 = 80\\;\\Rightarrow\\; x = 13",
+      "\\sigma = 4{,}92",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (5{,}08;\\ 14{,}92)",
+      "\\text{outside: }4;\\ 21",
+      "\\text{number of scores} = 2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 26 \\\\ 0 < t \\le 20 & 53 \\\\ 0 < t \\le 30 & 82 \\\\ 0 < t \\le 40 & 109 \\\\ 0 < t \\le 50 & 135\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 135"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 10 minutes and up to 40 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 83"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }26;\\ 27;\\ 29;\\ 27;\\ 26\\text{, no gaps}"
+     ],
+     "memo_svg": "0b6001ba140a68bd",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{symmetric}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 10 points. The scores of 7 of the learners are: 21; 7; 11; 4; 7; 7; 10. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 83,
+   "between_hi": 40,
+   "between_lo": 10,
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    26,
+    53,
+    82,
+    109,
+    135
+   ],
+   "direction": "outside",
+   "freqs": [
+    26,
+    27,
+    29,
+    27,
+    26
+   ],
+   "mean_given": 10,
+   "missing": "13",
+   "n_scores": 8,
+   "outside": "2",
+   "scores": [
+    21,
+    7,
+    11,
+    4,
+    7,
+    7,
+    10,
+    "13"
+   ],
+   "sd": 4.9244,
+   "shown": [
+    21,
+    7,
+    11,
+    4,
+    7,
+    7,
+    10
+   ],
+   "skew": "symmetric",
+   "total": 135,
+   "uppers": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "variance": "97/4",
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "66",
+   "22",
+   "positively skewed",
+   "7",
+   "6.377",
+   "3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 27 \\\\ 0 < t \\le 40 & 43 \\\\ 0 < t \\le 60 & 58 \\\\ 0 < t \\le 80 & 65 \\\\ 0 < t \\le 100 & 66\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 66"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 40 minutes and up to 80 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 65 - 43",
+      "= 22"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "27;\\ 43 - 27 = 16;\\ 58 - 43 = 15",
+      "65 - 58 = 7;\\ 66 - 65 = 1",
+      "\\text{bars on }0 < t \\le 20,\\ 20 < t \\le 40,\\ 40 < t \\le 60,\\ \\ldots",
+      "\\text{heights }27;\\ 16;\\ 15;\\ 7;\\ 1\\text{, no gaps}"
+     ],
+     "memo_svg": "7a127cacea718074",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 31{,}52 > \\text{median} \\approx 27{,}50",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 12 points. The scores of 8 of the learners are: 5; 10; 16; 11; 7; 23; 22; 7. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{5 + 10 + 16 + 11 + 7 + 23 + 22 + 7 + x}{9} = 12",
+      "x + 101 = 108\\;\\Rightarrow\\; x = 7",
+      "\\sigma = 6{,}38",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (5{,}62;\\ 18{,}38)",
+      "\\text{outside: }5;\\ 22;\\ 23",
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 27 \\\\ 0 < t \\le 40 & 43 \\\\ 0 < t \\le 60 & 58 \\\\ 0 < t \\le 80 & 65 \\\\ 0 < t \\le 100 & 66\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 66"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 40 minutes and up to 80 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 22"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }27;\\ 16;\\ 15;\\ 7;\\ 1\\text{, no gaps}"
+     ],
+     "memo_svg": "7a127cacea718074",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 12 points. The scores of 8 of the learners are: 5; 10; 16; 11; 7; 23; 22; 7. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 22,
+   "between_hi": 80,
+   "between_lo": 40,
+   "bounds": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "context": "learners spent on a homework task",
+   "cum": [
+    27,
+    43,
+    58,
+    65,
+    66
+   ],
+   "direction": "outside",
+   "freqs": [
+    27,
+    16,
+    15,
+    7,
+    1
+   ],
+   "mean_given": 12,
+   "missing": "7",
+   "n_scores": 9,
+   "outside": "3",
+   "scores": [
+    5,
+    10,
+    16,
+    11,
+    7,
+    23,
+    22,
+    7,
+    "7"
+   ],
+   "sd": 6.377,
+   "shown": [
+    5,
+    10,
+    16,
+    11,
+    7,
+    23,
+    22,
+    7
+   ],
+   "skew": "positively skewed",
+   "total": 66,
+   "uppers": [
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "variance": "122/3",
+   "width": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "113",
+   "55",
+   "symmetric",
+   "2",
+   "5.7966",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 16 \\\\ 0 < t \\le 30 & 42 \\\\ 0 < t \\le 45 & 71 \\\\ 0 < t \\le 60 & 97 \\\\ 0 < t \\le 75 & 113\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 113"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 60 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 97 - 42",
+      "= 55"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "16;\\ 42 - 16 = 26;\\ 71 - 42 = 29",
+      "97 - 71 = 26;\\ 113 - 97 = 16",
+      "\\text{bars on }0 < t \\le 15,\\ 15 < t \\le 30,\\ 30 < t \\le 45,\\ \\ldots",
+      "\\text{heights }16;\\ 26;\\ 29;\\ 26;\\ 16\\text{, no gaps}"
+     ],
+     "memo_svg": "b368fc3b4e106fb6",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the frequencies mirror about the middle class: }16;\\ 26;\\ 29;\\ 26;\\ 16",
+      "\\text{mean} = \\text{median} = 37{,}5",
+      "\\text{symmetric}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 10 points. The scores of 9 of the learners are: 12; 9; 18; 11; 4; 20; 5; 14; 5. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{12 + 9 + 18 + 11 + 4 + 20 + 5 + 14 + 5 + x}{10} = 10",
+      "x + 98 = 100\\;\\Rightarrow\\; x = 2",
+      "\\sigma = 5{,}80",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (4{,}20;\\ 15{,}80)",
+      "\\text{outside: }2;\\ 4;\\ 18;\\ 20",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 16 \\\\ 0 < t \\le 30 & 42 \\\\ 0 < t \\le 45 & 71 \\\\ 0 < t \\le 60 & 97 \\\\ 0 < t \\le 75 & 113\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 113"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 60 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 55"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }16;\\ 26;\\ 29;\\ 26;\\ 16\\text{, no gaps}"
+     ],
+     "memo_svg": "b368fc3b4e106fb6",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{symmetric}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 10 points. The scores of 9 of the learners are: 12; 9; 18; 11; 4; 20; 5; 14; 5. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 55,
+   "between_hi": 60,
+   "between_lo": 30,
+   "bounds": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "context": "learners spent on a homework task",
+   "cum": [
+    16,
+    42,
+    71,
+    97,
+    113
+   ],
+   "direction": "outside",
+   "freqs": [
+    16,
+    26,
+    29,
+    26,
+    16
+   ],
+   "mean_given": 10,
+   "missing": "2",
+   "n_scores": 10,
+   "outside": "4",
+   "scores": [
+    12,
+    9,
+    18,
+    11,
+    4,
+    20,
+    5,
+    14,
+    5,
+    "2"
+   ],
+   "sd": 5.7966,
+   "shown": [
+    12,
+    9,
+    18,
+    11,
+    4,
+    20,
+    5,
+    14,
+    5
+   ],
+   "skew": "symmetric",
+   "total": 113,
+   "uppers": [
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "variance": "168/5",
+   "width": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "93",
+   "82",
+   "negatively skewed",
+   "7",
+   "6.5422",
+   "3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 1 \\\\ 0 < t \\le 30 & 11 \\\\ 0 < t \\le 45 & 36 \\\\ 0 < t \\le 60 & 71 \\\\ 0 < t \\le 75 & 93\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 93"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 75 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 93 - 11",
+      "= 82"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "1;\\ 11 - 1 = 10;\\ 36 - 11 = 25",
+      "71 - 36 = 35;\\ 93 - 71 = 22",
+      "\\text{bars on }0 < t \\le 15,\\ 15 < t \\le 30,\\ 30 < t \\le 45,\\ \\ldots",
+      "\\text{heights }1;\\ 10;\\ 25;\\ 35;\\ 22\\text{, no gaps}"
+     ],
+     "memo_svg": "b345c42c2cf56247",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the left}",
+      "\\text{mean} \\approx 48{,}31 < \\text{median} \\approx 49{,}50",
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 11 points. The scores of 9 of the learners are: 8; 25; 9; 21; 2; 10; 12; 7; 9. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{8 + 25 + 9 + 21 + 2 + 10 + 12 + 7 + 9 + x}{10} = 11",
+      "x + 103 = 110\\;\\Rightarrow\\; x = 7",
+      "\\sigma = 6{,}54",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (4{,}46;\\ 17{,}54)",
+      "\\text{outside: }2;\\ 21;\\ 25",
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 1 \\\\ 0 < t \\le 30 & 11 \\\\ 0 < t \\le 45 & 36 \\\\ 0 < t \\le 60 & 71 \\\\ 0 < t \\le 75 & 93\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 93"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 75 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 82"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }1;\\ 10;\\ 25;\\ 35;\\ 22\\text{, no gaps}"
+     ],
+     "memo_svg": "b345c42c2cf56247",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 11 points. The scores of 9 of the learners are: 8; 25; 9; 21; 2; 10; 12; 7; 9. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 82,
+   "between_hi": 75,
+   "between_lo": 30,
+   "bounds": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    1,
+    11,
+    36,
+    71,
+    93
+   ],
+   "direction": "outside",
+   "freqs": [
+    1,
+    10,
+    25,
+    35,
+    22
+   ],
+   "mean_given": 11,
+   "missing": "7",
+   "n_scores": 10,
+   "outside": "3",
+   "scores": [
+    8,
+    25,
+    9,
+    21,
+    2,
+    10,
+    12,
+    7,
+    9,
+    "7"
+   ],
+   "sd": 6.5422,
+   "shown": [
+    8,
+    25,
+    9,
+    21,
+    2,
+    10,
+    12,
+    7,
+    9
+   ],
+   "skew": "negatively skewed",
+   "total": 93,
+   "uppers": [
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "variance": "214/5",
+   "width": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "88",
+   "27",
+   "negatively skewed",
+   "13",
+   "5.8878",
+   "3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 10 \\\\ 0 < t \\le 30 & 22 \\\\ 0 < t \\le 45 & 37 \\\\ 0 < t \\le 60 & 72 \\\\ 0 < t \\le 75 & 88\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 88"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 15 minutes and up to 45 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 37 - 10",
+      "= 27"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "10;\\ 22 - 10 = 12;\\ 37 - 22 = 15",
+      "72 - 37 = 35;\\ 88 - 72 = 16",
+      "\\text{bars on }0 < t \\le 15,\\ 15 < t \\le 30,\\ 30 < t \\le 45,\\ \\ldots",
+      "\\text{heights }10;\\ 12;\\ 15;\\ 35;\\ 16\\text{, no gaps}"
+     ],
+     "memo_svg": "376932fa2b460ee3",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the left}",
+      "\\text{mean} \\approx 43{,}47 < \\text{median} \\approx 48{,}00",
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 12 points. The scores of 8 of the learners are: 4; 10; 16; 25; 15; 6; 10; 9. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{4 + 10 + 16 + 25 + 15 + 6 + 10 + 9 + x}{9} = 12",
+      "x + 95 = 108\\;\\Rightarrow\\; x = 13",
+      "\\sigma = 5{,}89",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (6{,}11;\\ 17{,}89)",
+      "\\text{outside: }4;\\ 6;\\ 25",
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 10 \\\\ 0 < t \\le 30 & 22 \\\\ 0 < t \\le 45 & 37 \\\\ 0 < t \\le 60 & 72 \\\\ 0 < t \\le 75 & 88\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 88"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 15 minutes and up to 45 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 27"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }10;\\ 12;\\ 15;\\ 35;\\ 16\\text{, no gaps}"
+     ],
+     "memo_svg": "376932fa2b460ee3",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 12 points. The scores of 8 of the learners are: 4; 10; 16; 25; 15; 6; 10; 9. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 27,
+   "between_hi": 45,
+   "between_lo": 15,
+   "bounds": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    10,
+    22,
+    37,
+    72,
+    88
+   ],
+   "direction": "outside",
+   "freqs": [
+    10,
+    12,
+    15,
+    35,
+    16
+   ],
+   "mean_given": 12,
+   "missing": "13",
+   "n_scores": 9,
+   "outside": "3",
+   "scores": [
+    4,
+    10,
+    16,
+    25,
+    15,
+    6,
+    10,
+    9,
+    "13"
+   ],
+   "sd": 5.8878,
+   "shown": [
+    4,
+    10,
+    16,
+    25,
+    15,
+    6,
+    10,
+    9
+   ],
+   "skew": "negatively skewed",
+   "total": 88,
+   "uppers": [
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "variance": "104/3",
+   "width": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "118",
+   "46",
+   "symmetric",
+   "19",
+   "8.165",
+   "5"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 22 \\\\ 0 < t \\le 20 & 46 \\\\ 0 < t \\le 30 & 72 \\\\ 0 < t \\le 40 & 96 \\\\ 0 < t \\le 50 & 118\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 118"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 118 - 72",
+      "= 46"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "22;\\ 46 - 22 = 24;\\ 72 - 46 = 26",
+      "96 - 72 = 24;\\ 118 - 96 = 22",
+      "\\text{bars on }0 < t \\le 10,\\ 10 < t \\le 20,\\ 20 < t \\le 30,\\ \\ldots",
+      "\\text{heights }22;\\ 24;\\ 26;\\ 24;\\ 22\\text{, no gaps}"
+     ],
+     "memo_svg": "3d8de53080ea4b39",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the frequencies mirror about the middle class: }22;\\ 24;\\ 26;\\ 24;\\ 22",
+      "\\text{mean} = \\text{median} = 25",
+      "\\text{symmetric}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 13 points. The scores of 8 of the learners are: 7; 23; 23; 10; 7; 2; 22; 4. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{7 + 23 + 23 + 10 + 7 + 2 + 22 + 4 + x}{9} = 13",
+      "x + 98 = 117\\;\\Rightarrow\\; x = 19",
+      "\\sigma = 8{,}17",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (4{,}83;\\ 21{,}17)",
+      "\\text{outside: }2;\\ 4;\\ 22;\\ 23;\\ 23",
+      "\\text{number of scores} = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 22 \\\\ 0 < t \\le 20 & 46 \\\\ 0 < t \\le 30 & 72 \\\\ 0 < t \\le 40 & 96 \\\\ 0 < t \\le 50 & 118\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 118"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 46"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }22;\\ 24;\\ 26;\\ 24;\\ 22\\text{, no gaps}"
+     ],
+     "memo_svg": "3d8de53080ea4b39",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{symmetric}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 13 points. The scores of 8 of the learners are: 7; 23; 23; 10; 7; 2; 22; 4. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 46,
+   "between_hi": 50,
+   "between_lo": 30,
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    22,
+    46,
+    72,
+    96,
+    118
+   ],
+   "direction": "outside",
+   "freqs": [
+    22,
+    24,
+    26,
+    24,
+    22
+   ],
+   "mean_given": 13,
+   "missing": "19",
+   "n_scores": 9,
+   "outside": "5",
+   "scores": [
+    7,
+    23,
+    23,
+    10,
+    7,
+    2,
+    22,
+    4,
+    "19"
+   ],
+   "sd": 8.165,
+   "shown": [
+    7,
+    23,
+    23,
+    10,
+    7,
+    2,
+    22,
+    4
+   ],
+   "skew": "symmetric",
+   "total": 118,
+   "uppers": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "variance": "200/3",
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "56",
+   "3",
+   "positively skewed",
+   "17",
+   "6.5366",
+   "5"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 15 \\\\ 0 < t \\le 20 & 45 \\\\ 0 < t \\le 30 & 53 \\\\ 0 < t \\le 40 & 55 \\\\ 0 < t \\le 50 & 56\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 56"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 56 - 53",
+      "= 3"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "15;\\ 45 - 15 = 30;\\ 53 - 45 = 8",
+      "55 - 53 = 2;\\ 56 - 55 = 1",
+      "\\text{bars on }0 < t \\le 10,\\ 10 < t \\le 20,\\ 20 < t \\le 30,\\ \\ldots",
+      "\\text{heights }15;\\ 30;\\ 8;\\ 2;\\ 1\\text{, no gaps}"
+     ],
+     "memo_svg": "0ada38c5825b0814",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 15{,}00 > \\text{median} \\approx 14{,}33",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 11 learners took part in a quiz. On average, each learner scored 13 points. The scores of 10 of the learners are: 17; 3; 18; 3; 4; 20; 16; 9; 20; 16. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{17 + 3 + 18 + 3 + 4 + 20 + 16 + 9 + 20 + 16 + x}{11} = 13",
+      "x + 126 = 143\\;\\Rightarrow\\; x = 17",
+      "\\sigma = 6{,}54",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (6{,}46;\\ 19{,}54)",
+      "\\text{outside: }3;\\ 3;\\ 4;\\ 20;\\ 20",
+      "\\text{number of scores} = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 15 \\\\ 0 < t \\le 20 & 45 \\\\ 0 < t \\le 30 & 53 \\\\ 0 < t \\le 40 & 55 \\\\ 0 < t \\le 50 & 56\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 56"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 3"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }15;\\ 30;\\ 8;\\ 2;\\ 1\\text{, no gaps}"
+     ],
+     "memo_svg": "0ada38c5825b0814",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 11 learners took part in a quiz. On average, each learner scored 13 points. The scores of 10 of the learners are: 17; 3; 18; 3; 4; 20; 16; 9; 20; 16. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 3,
+   "between_hi": 50,
+   "between_lo": 30,
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    15,
+    45,
+    53,
+    55,
+    56
+   ],
+   "direction": "outside",
+   "freqs": [
+    15,
+    30,
+    8,
+    2,
+    1
+   ],
+   "mean_given": 13,
+   "missing": "17",
+   "n_scores": 11,
+   "outside": "5",
+   "scores": [
+    17,
+    3,
+    18,
+    3,
+    4,
+    20,
+    16,
+    9,
+    20,
+    16,
+    "17"
+   ],
+   "sd": 6.5366,
+   "shown": [
+    17,
+    3,
+    18,
+    3,
+    4,
+    20,
+    16,
+    9,
+    20,
+    16
+   ],
+   "skew": "positively skewed",
+   "total": 56,
+   "uppers": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "variance": "470/11",
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "67",
+   "44",
+   "negatively skewed",
+   "14",
+   "6.6521",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 1 \\\\ 0 < t \\le 30 & 9 \\\\ 0 < t \\le 45 & 23 \\\\ 0 < t \\le 60 & 38 \\\\ 0 < t \\le 75 & 67\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 67"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 45 minutes and up to 75 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 67 - 23",
+      "= 44"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "1;\\ 9 - 1 = 8;\\ 23 - 9 = 14",
+      "38 - 23 = 15;\\ 67 - 38 = 29",
+      "\\text{bars on }0 < t \\le 15,\\ 15 < t \\le 30,\\ 30 < t \\le 45,\\ \\ldots",
+      "\\text{heights }1;\\ 8;\\ 14;\\ 15;\\ 29\\text{, no gaps}"
+     ],
+     "memo_svg": "08690768ea3fd76f",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the left}",
+      "\\text{mean} \\approx 51{,}60 < \\text{median} \\approx 55{,}50",
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 14 points. The scores of 7 of the learners are: 6; 22; 24; 10; 9; 7; 20. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{6 + 22 + 24 + 10 + 9 + 7 + 20 + x}{8} = 14",
+      "x + 98 = 112\\;\\Rightarrow\\; x = 14",
+      "\\sigma = 6{,}65",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (7{,}35;\\ 20{,}65)",
+      "\\text{outside: }6;\\ 7;\\ 22;\\ 24",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 1 \\\\ 0 < t \\le 30 & 9 \\\\ 0 < t \\le 45 & 23 \\\\ 0 < t \\le 60 & 38 \\\\ 0 < t \\le 75 & 67\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 67"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 45 minutes and up to 75 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 44"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }1;\\ 8;\\ 14;\\ 15;\\ 29\\text{, no gaps}"
+     ],
+     "memo_svg": "08690768ea3fd76f",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 14 points. The scores of 7 of the learners are: 6; 22; 24; 10; 9; 7; 20. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 44,
+   "between_hi": 75,
+   "between_lo": 45,
+   "bounds": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "context": "patients waited at a clinic on one day",
+   "cum": [
+    1,
+    9,
+    23,
+    38,
+    67
+   ],
+   "direction": "outside",
+   "freqs": [
+    1,
+    8,
+    14,
+    15,
+    29
+   ],
+   "mean_given": 14,
+   "missing": "14",
+   "n_scores": 8,
+   "outside": "4",
+   "scores": [
+    6,
+    22,
+    24,
+    10,
+    9,
+    7,
+    20,
+    "14"
+   ],
+   "sd": 6.6521,
+   "shown": [
+    6,
+    22,
+    24,
+    10,
+    9,
+    7,
+    20
+   ],
+   "skew": "negatively skewed",
+   "total": 67,
+   "uppers": [
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "variance": "177/4",
+   "width": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "58",
+   "49",
+   "negatively skewed",
+   "20",
+   "6.229",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 1 \\\\ 0 < t \\le 40 & 9 \\\\ 0 < t \\le 60 & 22 \\\\ 0 < t \\le 80 & 36 \\\\ 0 < t \\le 100 & 58\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 58"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 40 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 58 - 9",
+      "= 49"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "1;\\ 9 - 1 = 8;\\ 22 - 9 = 13",
+      "36 - 22 = 14;\\ 58 - 36 = 22",
+      "\\text{bars on }0 < t \\le 20,\\ 20 < t \\le 40,\\ 40 < t \\le 60,\\ \\ldots",
+      "\\text{heights }1;\\ 8;\\ 13;\\ 14;\\ 22\\text{, no gaps}"
+     ],
+     "memo_svg": "30be113b654745bc",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the left}",
+      "\\text{mean} \\approx 66{,}55 < \\text{median} \\approx 70{,}00",
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 11 points. The scores of 9 of the learners are: 3; 17; 13; 2; 14; 9; 5; 19; 8. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{3 + 17 + 13 + 2 + 14 + 9 + 5 + 19 + 8 + x}{10} = 11",
+      "x + 90 = 110\\;\\Rightarrow\\; x = 20",
+      "\\sigma = 6{,}23",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (4{,}77;\\ 17{,}23)",
+      "\\text{outside: }2;\\ 3;\\ 19;\\ 20",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 1 \\\\ 0 < t \\le 40 & 9 \\\\ 0 < t \\le 60 & 22 \\\\ 0 < t \\le 80 & 36 \\\\ 0 < t \\le 100 & 58\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 58"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 40 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 49"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }1;\\ 8;\\ 13;\\ 14;\\ 22\\text{, no gaps}"
+     ],
+     "memo_svg": "30be113b654745bc",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 11 points. The scores of 9 of the learners are: 3; 17; 13; 2; 14; 9; 5; 19; 8. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 49,
+   "between_hi": 100,
+   "between_lo": 40,
+   "bounds": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    1,
+    9,
+    22,
+    36,
+    58
+   ],
+   "direction": "outside",
+   "freqs": [
+    1,
+    8,
+    13,
+    14,
+    22
+   ],
+   "mean_given": 11,
+   "missing": "20",
+   "n_scores": 10,
+   "outside": "4",
+   "scores": [
+    3,
+    17,
+    13,
+    2,
+    14,
+    9,
+    5,
+    19,
+    8,
+    "20"
+   ],
+   "sd": 6.229,
+   "shown": [
+    3,
+    17,
+    13,
+    2,
+    14,
+    9,
+    5,
+    19,
+    8
+   ],
+   "skew": "negatively skewed",
+   "total": 58,
+   "uppers": [
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "variance": "194/5",
+   "width": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "108",
+   "41",
+   "positively skewed",
+   "4",
+   "6.7823",
+   "5"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 35 \\\\ 0 < t \\le 20 & 67 \\\\ 0 < t \\le 30 & 83 \\\\ 0 < t \\le 40 & 96 \\\\ 0 < t \\le 50 & 108\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 108"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 20 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 108 - 67",
+      "= 41"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "35;\\ 67 - 35 = 32;\\ 83 - 67 = 16",
+      "96 - 83 = 13;\\ 108 - 96 = 12",
+      "\\text{bars on }0 < t \\le 10,\\ 10 < t \\le 20,\\ 20 < t \\le 30,\\ \\ldots",
+      "\\text{heights }35;\\ 32;\\ 16;\\ 13;\\ 12\\text{, no gaps}"
+     ],
+     "memo_svg": "65196b75b2dcc1d8",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 18{,}98 > \\text{median} \\approx 15{,}94",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 13 points. The scores of 9 of the learners are: 23; 19; 17; 17; 6; 17; 6; 17; 4. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{23 + 19 + 17 + 17 + 6 + 17 + 6 + 17 + 4 + x}{10} = 13",
+      "x + 126 = 130\\;\\Rightarrow\\; x = 4",
+      "\\sigma = 6{,}78",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (6{,}22;\\ 19{,}78)",
+      "\\text{outside: }4;\\ 4;\\ 6;\\ 6;\\ 23",
+      "\\text{number of scores} = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 35 \\\\ 0 < t \\le 20 & 67 \\\\ 0 < t \\le 30 & 83 \\\\ 0 < t \\le 40 & 96 \\\\ 0 < t \\le 50 & 108\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 108"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 20 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 41"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }35;\\ 32;\\ 16;\\ 13;\\ 12\\text{, no gaps}"
+     ],
+     "memo_svg": "65196b75b2dcc1d8",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 13 points. The scores of 9 of the learners are: 23; 19; 17; 17; 6; 17; 6; 17; 4. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 41,
+   "between_hi": 50,
+   "between_lo": 20,
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    35,
+    67,
+    83,
+    96,
+    108
+   ],
+   "direction": "outside",
+   "freqs": [
+    35,
+    32,
+    16,
+    13,
+    12
+   ],
+   "mean_given": 13,
+   "missing": "4",
+   "n_scores": 10,
+   "outside": "5",
+   "scores": [
+    23,
+    19,
+    17,
+    17,
+    6,
+    17,
+    6,
+    17,
+    4,
+    "4"
+   ],
+   "sd": 6.7823,
+   "shown": [
+    23,
+    19,
+    17,
+    17,
+    6,
+    17,
+    6,
+    17,
+    4
+   ],
+   "skew": "positively skewed",
+   "total": 108,
+   "uppers": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "variance": "46",
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "79",
+   "25",
+   "positively skewed",
+   "16",
+   "7.7889",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 30 \\\\ 0 < t \\le 40 & 47 \\\\ 0 < t \\le 60 & 60 \\\\ 0 < t \\le 80 & 72 \\\\ 0 < t \\le 100 & 79\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 79"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 40 minutes and up to 80 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 72 - 47",
+      "= 25"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "30;\\ 47 - 30 = 17;\\ 60 - 47 = 13",
+      "72 - 60 = 12;\\ 79 - 72 = 7",
+      "\\text{bars on }0 < t \\le 20,\\ 20 < t \\le 40,\\ 40 < t \\le 60,\\ \\ldots",
+      "\\text{heights }30;\\ 17;\\ 13;\\ 12;\\ 7\\text{, no gaps}"
+     ],
+     "memo_svg": "b82028e208fdb2d2",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 37{,}09 > \\text{median} \\approx 31{,}18",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 13 points. The scores of 8 of the learners are: 6; 6; 22; 17; 5; 19; 24; 2. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{6 + 6 + 22 + 17 + 5 + 19 + 24 + 2 + x}{9} = 13",
+      "x + 101 = 117\\;\\Rightarrow\\; x = 16",
+      "\\sigma = 7{,}79",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (5{,}21;\\ 20{,}79)",
+      "\\text{outside: }2;\\ 5;\\ 22;\\ 24",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 30 \\\\ 0 < t \\le 40 & 47 \\\\ 0 < t \\le 60 & 60 \\\\ 0 < t \\le 80 & 72 \\\\ 0 < t \\le 100 & 79\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 79"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 40 minutes and up to 80 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 25"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }30;\\ 17;\\ 13;\\ 12;\\ 7\\text{, no gaps}"
+     ],
+     "memo_svg": "b82028e208fdb2d2",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 13 points. The scores of 8 of the learners are: 6; 6; 22; 17; 5; 19; 24; 2. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 25,
+   "between_hi": 80,
+   "between_lo": 40,
+   "bounds": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "context": "learners spent on a homework task",
+   "cum": [
+    30,
+    47,
+    60,
+    72,
+    79
+   ],
+   "direction": "outside",
+   "freqs": [
+    30,
+    17,
+    13,
+    12,
+    7
+   ],
+   "mean_given": 13,
+   "missing": "16",
+   "n_scores": 9,
+   "outside": "4",
+   "scores": [
+    6,
+    6,
+    22,
+    17,
+    5,
+    19,
+    24,
+    2,
+    "16"
+   ],
+   "sd": 7.7889,
+   "shown": [
+    6,
+    6,
+    22,
+    17,
+    5,
+    19,
+    24,
+    2
+   ],
+   "skew": "positively skewed",
+   "total": 79,
+   "uppers": [
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "variance": "182/3",
+   "width": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "55",
+   "26",
+   "positively skewed",
+   "3",
+   "8.3964",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 16 \\\\ 0 < t \\le 20 & 29 \\\\ 0 < t \\le 30 & 41 \\\\ 0 < t \\le 40 & 52 \\\\ 0 < t \\le 50 & 55\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 55"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 20 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 55 - 29",
+      "= 26"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "16;\\ 29 - 16 = 13;\\ 41 - 29 = 12",
+      "52 - 41 = 11;\\ 55 - 52 = 3",
+      "\\text{bars on }0 < t \\le 10,\\ 10 < t \\le 20,\\ 20 < t \\le 30,\\ \\ldots",
+      "\\text{heights }16;\\ 13;\\ 12;\\ 11;\\ 3\\text{, no gaps}"
+     ],
+     "memo_svg": "f9ebc098551a8e9b",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 19{,}91 > \\text{median} \\approx 18{,}85",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 12 points. The scores of 7 of the learners are: 8; 25; 5; 20; 22; 3; 10. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{8 + 25 + 5 + 20 + 22 + 3 + 10 + x}{8} = 12",
+      "x + 93 = 96\\;\\Rightarrow\\; x = 3",
+      "\\sigma = 8{,}40",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (3{,}60;\\ 20{,}40)",
+      "\\text{outside: }3;\\ 3;\\ 22;\\ 25",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 16 \\\\ 0 < t \\le 20 & 29 \\\\ 0 < t \\le 30 & 41 \\\\ 0 < t \\le 40 & 52 \\\\ 0 < t \\le 50 & 55\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 55"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 20 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 26"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }16;\\ 13;\\ 12;\\ 11;\\ 3\\text{, no gaps}"
+     ],
+     "memo_svg": "f9ebc098551a8e9b",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 12 points. The scores of 7 of the learners are: 8; 25; 5; 20; 22; 3; 10. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 26,
+   "between_hi": 50,
+   "between_lo": 20,
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    16,
+    29,
+    41,
+    52,
+    55
+   ],
+   "direction": "outside",
+   "freqs": [
+    16,
+    13,
+    12,
+    11,
+    3
+   ],
+   "mean_given": 12,
+   "missing": "3",
+   "n_scores": 8,
+   "outside": "4",
+   "scores": [
+    8,
+    25,
+    5,
+    20,
+    22,
+    3,
+    10,
+    "3"
+   ],
+   "sd": 8.3964,
+   "shown": [
+    8,
+    25,
+    5,
+    20,
+    22,
+    3,
+    10
+   ],
+   "skew": "positively skewed",
+   "total": 55,
+   "uppers": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "variance": "141/2",
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "76",
+   "41",
+   "positively skewed",
+   "7",
+   "7.2111",
+   "3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 20 \\\\ 0 < t \\le 40 & 42 \\\\ 0 < t \\le 60 & 61 \\\\ 0 < t \\le 80 & 72 \\\\ 0 < t \\le 100 & 76\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 76"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 20 minutes and up to 60 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 61 - 20",
+      "= 41"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "20;\\ 42 - 20 = 22;\\ 61 - 42 = 19",
+      "72 - 61 = 11;\\ 76 - 72 = 4",
+      "\\text{bars on }0 < t \\le 20,\\ 20 < t \\le 40,\\ 40 < t \\le 60,\\ \\ldots",
+      "\\text{heights }20;\\ 22;\\ 19;\\ 11;\\ 4\\text{, no gaps}"
+     ],
+     "memo_svg": "0746ce35d2bb2e77",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 38{,}68 > \\text{median} \\approx 36{,}36",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 11 points. The scores of 7 of the learners are: 23; 5; 16; 19; 12; 2; 4. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{23 + 5 + 16 + 19 + 12 + 2 + 4 + x}{8} = 11",
+      "x + 81 = 88\\;\\Rightarrow\\; x = 7",
+      "\\sigma = 7{,}21",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (3{,}79;\\ 18{,}21)",
+      "\\text{outside: }2;\\ 19;\\ 23",
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 20 \\\\ 0 < t \\le 40 & 42 \\\\ 0 < t \\le 60 & 61 \\\\ 0 < t \\le 80 & 72 \\\\ 0 < t \\le 100 & 76\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 76"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 20 minutes and up to 60 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 41"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }20;\\ 22;\\ 19;\\ 11;\\ 4\\text{, no gaps}"
+     ],
+     "memo_svg": "0746ce35d2bb2e77",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 11 points. The scores of 7 of the learners are: 23; 5; 16; 19; 12; 2; 4. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 41,
+   "between_hi": 60,
+   "between_lo": 20,
+   "bounds": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "context": "patients waited at a clinic on one day",
+   "cum": [
+    20,
+    42,
+    61,
+    72,
+    76
+   ],
+   "direction": "outside",
+   "freqs": [
+    20,
+    22,
+    19,
+    11,
+    4
+   ],
+   "mean_given": 11,
+   "missing": "7",
+   "n_scores": 8,
+   "outside": "3",
+   "scores": [
+    23,
+    5,
+    16,
+    19,
+    12,
+    2,
+    4,
+    "7"
+   ],
+   "sd": 7.2111,
+   "shown": [
+    23,
+    5,
+    16,
+    19,
+    12,
+    2,
+    4
+   ],
+   "skew": "positively skewed",
+   "total": 76,
+   "uppers": [
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "variance": "52",
+   "width": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "100",
+   "51",
+   "negatively skewed",
+   "23",
+   "7.2572",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 7 \\\\ 0 < t \\le 20 & 23 \\\\ 0 < t \\le 30 & 49 \\\\ 0 < t \\le 40 & 76 \\\\ 0 < t \\le 50 & 100\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 100"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 100 - 49",
+      "= 51"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "7;\\ 23 - 7 = 16;\\ 49 - 23 = 26",
+      "76 - 49 = 27;\\ 100 - 76 = 24",
+      "\\text{bars on }0 < t \\le 10,\\ 10 < t \\le 20,\\ 20 < t \\le 30,\\ \\ldots",
+      "\\text{heights }7;\\ 16;\\ 26;\\ 27;\\ 24\\text{, no gaps}"
+     ],
+     "memo_svg": "bd70d7e2e10e9c8f",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the left}",
+      "\\text{mean} \\approx 29{,}50 < \\text{median} \\approx 30{,}37",
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 14 points. The scores of 8 of the learners are: 19; 25; 12; 14; 17; 6; 7; 3. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{19 + 25 + 12 + 14 + 17 + 6 + 7 + 3 + x}{9} = 14",
+      "x + 103 = 126\\;\\Rightarrow\\; x = 23",
+      "\\sigma = 7{,}26",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (6{,}74;\\ 21{,}26)",
+      "\\text{outside: }3;\\ 6;\\ 23;\\ 25",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 7 \\\\ 0 < t \\le 20 & 23 \\\\ 0 < t \\le 30 & 49 \\\\ 0 < t \\le 40 & 76 \\\\ 0 < t \\le 50 & 100\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 100"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 51"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }7;\\ 16;\\ 26;\\ 27;\\ 24\\text{, no gaps}"
+     ],
+     "memo_svg": "bd70d7e2e10e9c8f",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 14 points. The scores of 8 of the learners are: 19; 25; 12; 14; 17; 6; 7; 3. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 51,
+   "between_hi": 50,
+   "between_lo": 30,
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "context": "patients waited at a clinic on one day",
+   "cum": [
+    7,
+    23,
+    49,
+    76,
+    100
+   ],
+   "direction": "outside",
+   "freqs": [
+    7,
+    16,
+    26,
+    27,
+    24
+   ],
+   "mean_given": 14,
+   "missing": "23",
+   "n_scores": 9,
+   "outside": "4",
+   "scores": [
+    19,
+    25,
+    12,
+    14,
+    17,
+    6,
+    7,
+    3,
+    "23"
+   ],
+   "sd": 7.2572,
+   "shown": [
+    19,
+    25,
+    12,
+    14,
+    17,
+    6,
+    7,
+    3
+   ],
+   "skew": "negatively skewed",
+   "total": 100,
+   "uppers": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "variance": "158/3",
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "42",
+   "5",
+   "positively skewed",
+   "19",
+   "6.7268",
+   "3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 11 \\\\ 0 < t \\le 20 & 25 \\\\ 0 < t \\le 30 & 37 \\\\ 0 < t \\le 40 & 40 \\\\ 0 < t \\le 50 & 42\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 42"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 42 - 37",
+      "= 5"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "11;\\ 25 - 11 = 14;\\ 37 - 25 = 12",
+      "40 - 37 = 3;\\ 42 - 40 = 2",
+      "\\text{bars on }0 < t \\le 10,\\ 10 < t \\le 20,\\ 20 < t \\le 30,\\ \\ldots",
+      "\\text{heights }11;\\ 14;\\ 12;\\ 3;\\ 2\\text{, no gaps}"
+     ],
+     "memo_svg": "85da0aacd8604f4d",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 18{,}10 > \\text{median} \\approx 17{,}14",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 13 points. The scores of 7 of the learners are: 9; 10; 3; 12; 21; 7; 23. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{9 + 10 + 3 + 12 + 21 + 7 + 23 + x}{8} = 13",
+      "x + 85 = 104\\;\\Rightarrow\\; x = 19",
+      "\\sigma = 6{,}73",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (6{,}27;\\ 19{,}73)",
+      "\\text{outside: }3;\\ 21;\\ 23",
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 11 \\\\ 0 < t \\le 20 & 25 \\\\ 0 < t \\le 30 & 37 \\\\ 0 < t \\le 40 & 40 \\\\ 0 < t \\le 50 & 42\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 42"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 5"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }11;\\ 14;\\ 12;\\ 3;\\ 2\\text{, no gaps}"
+     ],
+     "memo_svg": "85da0aacd8604f4d",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 13 points. The scores of 7 of the learners are: 9; 10; 3; 12; 21; 7; 23. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 5,
+   "between_hi": 50,
+   "between_lo": 30,
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    11,
+    25,
+    37,
+    40,
+    42
+   ],
+   "direction": "outside",
+   "freqs": [
+    11,
+    14,
+    12,
+    3,
+    2
+   ],
+   "mean_given": 13,
+   "missing": "19",
+   "n_scores": 8,
+   "outside": "3",
+   "scores": [
+    9,
+    10,
+    3,
+    12,
+    21,
+    7,
+    23,
+    "19"
+   ],
+   "sd": 6.7268,
+   "shown": [
+    9,
+    10,
+    3,
+    12,
+    21,
+    7,
+    23
+   ],
+   "skew": "positively skewed",
+   "total": 42,
+   "uppers": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "variance": "181/4",
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "46",
+   "23",
+   "positively skewed",
+   "17",
+   "6.3087",
+   "3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 10 \\\\ 0 < t \\le 30 & 24 \\\\ 0 < t \\le 45 & 33 \\\\ 0 < t \\le 60 & 40 \\\\ 0 < t \\le 75 & 46\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 46"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 15 minutes and up to 45 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 33 - 10",
+      "= 23"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "10;\\ 24 - 10 = 14;\\ 33 - 24 = 9",
+      "40 - 33 = 7;\\ 46 - 40 = 6",
+      "\\text{bars on }0 < t \\le 15,\\ 15 < t \\le 30,\\ 30 < t \\le 45,\\ \\ldots",
+      "\\text{heights }10;\\ 14;\\ 9;\\ 7;\\ 6\\text{, no gaps}"
+     ],
+     "memo_svg": "b7b7fdb479a24bd4",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 32{,}61 > \\text{median} \\approx 28{,}93",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 17 points. The scores of 9 of the learners are: 20; 4; 7; 24; 17; 20; 16; 23; 22. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{20 + 4 + 7 + 24 + 17 + 20 + 16 + 23 + 22 + x}{10} = 17",
+      "x + 153 = 170\\;\\Rightarrow\\; x = 17",
+      "\\sigma = 6{,}31",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (10{,}69;\\ 23{,}31)",
+      "\\text{outside: }4;\\ 7;\\ 24",
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 10 \\\\ 0 < t \\le 30 & 24 \\\\ 0 < t \\le 45 & 33 \\\\ 0 < t \\le 60 & 40 \\\\ 0 < t \\le 75 & 46\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 46"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 15 minutes and up to 45 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 23"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }10;\\ 14;\\ 9;\\ 7;\\ 6\\text{, no gaps}"
+     ],
+     "memo_svg": "b7b7fdb479a24bd4",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 17 points. The scores of 9 of the learners are: 20; 4; 7; 24; 17; 20; 16; 23; 22. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 23,
+   "between_hi": 45,
+   "between_lo": 15,
+   "bounds": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "context": "patients waited at a clinic on one day",
+   "cum": [
+    10,
+    24,
+    33,
+    40,
+    46
+   ],
+   "direction": "outside",
+   "freqs": [
+    10,
+    14,
+    9,
+    7,
+    6
+   ],
+   "mean_given": 17,
+   "missing": "17",
+   "n_scores": 10,
+   "outside": "3",
+   "scores": [
+    20,
+    4,
+    7,
+    24,
+    17,
+    20,
+    16,
+    23,
+    22,
+    "17"
+   ],
+   "sd": 6.3087,
+   "shown": [
+    20,
+    4,
+    7,
+    24,
+    17,
+    20,
+    16,
+    23,
+    22
+   ],
+   "skew": "positively skewed",
+   "total": 46,
+   "uppers": [
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "variance": "199/5",
+   "width": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "70",
+   "54",
+   "negatively skewed",
+   "19",
+   "6.8799",
+   "5"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 3 \\\\ 0 < t \\le 40 & 9 \\\\ 0 < t \\le 60 & 16 \\\\ 0 < t \\le 80 & 38 \\\\ 0 < t \\le 100 & 70\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 70"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 60 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 70 - 16",
+      "= 54"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "3;\\ 9 - 3 = 6;\\ 16 - 9 = 7",
+      "38 - 16 = 22;\\ 70 - 38 = 32",
+      "\\text{bars on }0 < t \\le 20,\\ 20 < t \\le 40,\\ 40 < t \\le 60,\\ \\ldots",
+      "\\text{heights }3;\\ 6;\\ 7;\\ 22;\\ 32\\text{, no gaps}"
+     ],
+     "memo_svg": "b5dd043bdb2f5393",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the left}",
+      "\\text{mean} \\approx 71{,}14 < \\text{median} \\approx 77{,}27",
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 14 points. The scores of 8 of the learners are: 4; 22; 6; 10; 12; 22; 22; 9. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{4 + 22 + 6 + 10 + 12 + 22 + 22 + 9 + x}{9} = 14",
+      "x + 107 = 126\\;\\Rightarrow\\; x = 19",
+      "\\sigma = 6{,}88",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (7{,}12;\\ 20{,}88)",
+      "\\text{outside: }4;\\ 6;\\ 22;\\ 22;\\ 22",
+      "\\text{number of scores} = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 3 \\\\ 0 < t \\le 40 & 9 \\\\ 0 < t \\le 60 & 16 \\\\ 0 < t \\le 80 & 38 \\\\ 0 < t \\le 100 & 70\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 70"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 60 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 54"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }3;\\ 6;\\ 7;\\ 22;\\ 32\\text{, no gaps}"
+     ],
+     "memo_svg": "b5dd043bdb2f5393",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 14 points. The scores of 8 of the learners are: 4; 22; 6; 10; 12; 22; 22; 9. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 54,
+   "between_hi": 100,
+   "between_lo": 60,
+   "bounds": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "context": "patients waited at a clinic on one day",
+   "cum": [
+    3,
+    9,
+    16,
+    38,
+    70
+   ],
+   "direction": "outside",
+   "freqs": [
+    3,
+    6,
+    7,
+    22,
+    32
+   ],
+   "mean_given": 14,
+   "missing": "19",
+   "n_scores": 9,
+   "outside": "5",
+   "scores": [
+    4,
+    22,
+    6,
+    10,
+    12,
+    22,
+    22,
+    9,
+    "19"
+   ],
+   "sd": 6.8799,
+   "shown": [
+    4,
+    22,
+    6,
+    10,
+    12,
+    22,
+    22,
+    9
+   ],
+   "skew": "negatively skewed",
+   "total": 70,
+   "uppers": [
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "variance": "142/3",
+   "width": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "57",
+   "45",
+   "positively skewed",
+   "21",
+   "5.2068",
+   "3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 10 \\\\ 0 < t \\le 30 & 30 \\\\ 0 < t \\le 45 & 46 \\\\ 0 < t \\le 60 & 55 \\\\ 0 < t \\le 75 & 57\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 57"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 15 minutes and up to 60 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 55 - 10",
+      "= 45"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "10;\\ 30 - 10 = 20;\\ 46 - 30 = 16",
+      "55 - 46 = 9;\\ 57 - 55 = 2",
+      "\\text{bars on }0 < t \\le 15,\\ 15 < t \\le 30,\\ 30 < t \\le 45,\\ \\ldots",
+      "\\text{heights }10;\\ 20;\\ 16;\\ 9;\\ 2\\text{, no gaps}"
+     ],
+     "memo_svg": "7068834cacf72866",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 30{,}39 > \\text{median} \\approx 28{,}88",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 16 points. The scores of 8 of the learners are: 13; 8; 7; 22; 20; 19; 18; 16. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{13 + 8 + 7 + 22 + 20 + 19 + 18 + 16 + x}{9} = 16",
+      "x + 123 = 144\\;\\Rightarrow\\; x = 21",
+      "\\sigma = 5{,}21",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (10{,}79;\\ 21{,}21)",
+      "\\text{outside: }7;\\ 8;\\ 22",
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 10 \\\\ 0 < t \\le 30 & 30 \\\\ 0 < t \\le 45 & 46 \\\\ 0 < t \\le 60 & 55 \\\\ 0 < t \\le 75 & 57\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 57"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 15 minutes and up to 60 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 45"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }10;\\ 20;\\ 16;\\ 9;\\ 2\\text{, no gaps}"
+     ],
+     "memo_svg": "7068834cacf72866",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 16 points. The scores of 8 of the learners are: 13; 8; 7; 22; 20; 19; 18; 16. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 45,
+   "between_hi": 60,
+   "between_lo": 15,
+   "bounds": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "context": "learners spent on a homework task",
+   "cum": [
+    10,
+    30,
+    46,
+    55,
+    57
+   ],
+   "direction": "outside",
+   "freqs": [
+    10,
+    20,
+    16,
+    9,
+    2
+   ],
+   "mean_given": 16,
+   "missing": "21",
+   "n_scores": 9,
+   "outside": "3",
+   "scores": [
+    13,
+    8,
+    7,
+    22,
+    20,
+    19,
+    18,
+    16,
+    "21"
+   ],
+   "sd": 5.2068,
+   "shown": [
+    13,
+    8,
+    7,
+    22,
+    20,
+    19,
+    18,
+    16
+   ],
+   "skew": "positively skewed",
+   "total": 57,
+   "uppers": [
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "variance": "244/9",
+   "width": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "82",
+   "7",
+   "positively skewed",
+   "13",
+   "6.0663",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 35 \\\\ 0 < t \\le 40 & 66 \\\\ 0 < t \\le 60 & 75 \\\\ 0 < t \\le 80 & 79 \\\\ 0 < t \\le 100 & 82\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 82"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 60 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 82 - 75",
+      "= 7"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "35;\\ 66 - 35 = 31;\\ 75 - 66 = 9",
+      "79 - 75 = 4;\\ 82 - 79 = 3",
+      "\\text{bars on }0 < t \\le 20,\\ 20 < t \\le 40,\\ 40 < t \\le 60,\\ \\ldots",
+      "\\text{heights }35;\\ 31;\\ 9;\\ 4;\\ 3\\text{, no gaps}"
+     ],
+     "memo_svg": "a42cf441640b6c6d",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 27{,}80 > \\text{median} \\approx 23{,}87",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 15 points. The scores of 9 of the learners are: 23; 22; 9; 20; 16; 5; 7; 20; 15. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{23 + 22 + 9 + 20 + 16 + 5 + 7 + 20 + 15 + x}{10} = 15",
+      "x + 137 = 150\\;\\Rightarrow\\; x = 13",
+      "\\sigma = 6{,}07",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (8{,}93;\\ 21{,}07)",
+      "\\text{outside: }5;\\ 7;\\ 22;\\ 23",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 35 \\\\ 0 < t \\le 40 & 66 \\\\ 0 < t \\le 60 & 75 \\\\ 0 < t \\le 80 & 79 \\\\ 0 < t \\le 100 & 82\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 82"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 60 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 7"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }35;\\ 31;\\ 9;\\ 4;\\ 3\\text{, no gaps}"
+     ],
+     "memo_svg": "a42cf441640b6c6d",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 15 points. The scores of 9 of the learners are: 23; 22; 9; 20; 16; 5; 7; 20; 15. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 7,
+   "between_hi": 100,
+   "between_lo": 60,
+   "bounds": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "context": "learners spent on a homework task",
+   "cum": [
+    35,
+    66,
+    75,
+    79,
+    82
+   ],
+   "direction": "outside",
+   "freqs": [
+    35,
+    31,
+    9,
+    4,
+    3
+   ],
+   "mean_given": 15,
+   "missing": "13",
+   "n_scores": 10,
+   "outside": "4",
+   "scores": [
+    23,
+    22,
+    9,
+    20,
+    16,
+    5,
+    7,
+    20,
+    15,
+    "13"
+   ],
+   "sd": 6.0663,
+   "shown": [
+    23,
+    22,
+    9,
+    20,
+    16,
+    5,
+    7,
+    20,
+    15
+   ],
+   "skew": "positively skewed",
+   "total": 82,
+   "uppers": [
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "variance": "184/5",
+   "width": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "65",
+   "32",
+   "negatively skewed",
+   "14",
+   "6.5574",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 3 \\\\ 0 < t \\le 40 & 12 \\\\ 0 < t \\le 60 & 33 \\\\ 0 < t \\le 80 & 55 \\\\ 0 < t \\le 100 & 65\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 65"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 60 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 65 - 33",
+      "= 32"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "3;\\ 12 - 3 = 9;\\ 33 - 12 = 21",
+      "55 - 33 = 22;\\ 65 - 55 = 10",
+      "\\text{bars on }0 < t \\le 20,\\ 20 < t \\le 40,\\ 40 < t \\le 60,\\ \\ldots",
+      "\\text{heights }3;\\ 9;\\ 21;\\ 22;\\ 10\\text{, no gaps}"
+     ],
+     "memo_svg": "ea21a3d57696de77",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the left}",
+      "\\text{mean} \\approx 58{,}31 < \\text{median} \\approx 59{,}52",
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 14 points. The scores of 9 of the learners are: 13; 7; 9; 9; 17; 4; 25; 22; 20. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{13 + 7 + 9 + 9 + 17 + 4 + 25 + 22 + 20 + x}{10} = 14",
+      "x + 126 = 140\\;\\Rightarrow\\; x = 14",
+      "\\sigma = 6{,}56",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (7{,}44;\\ 20{,}56)",
+      "\\text{outside: }4;\\ 7;\\ 22;\\ 25",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 3 \\\\ 0 < t \\le 40 & 12 \\\\ 0 < t \\le 60 & 33 \\\\ 0 < t \\le 80 & 55 \\\\ 0 < t \\le 100 & 65\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 65"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 60 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 32"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }3;\\ 9;\\ 21;\\ 22;\\ 10\\text{, no gaps}"
+     ],
+     "memo_svg": "ea21a3d57696de77",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 14 points. The scores of 9 of the learners are: 13; 7; 9; 9; 17; 4; 25; 22; 20. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 32,
+   "between_hi": 100,
+   "between_lo": 60,
+   "bounds": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    3,
+    12,
+    33,
+    55,
+    65
+   ],
+   "direction": "outside",
+   "freqs": [
+    3,
+    9,
+    21,
+    22,
+    10
+   ],
+   "mean_given": 14,
+   "missing": "14",
+   "n_scores": 10,
+   "outside": "4",
+   "scores": [
+    13,
+    7,
+    9,
+    9,
+    17,
+    4,
+    25,
+    22,
+    20,
+    "14"
+   ],
+   "sd": 6.5574,
+   "shown": [
+    13,
+    7,
+    9,
+    9,
+    17,
+    4,
+    25,
+    22,
+    20
+   ],
+   "skew": "negatively skewed",
+   "total": 65,
+   "uppers": [
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "variance": "43",
+   "width": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "80",
+   "34",
+   "positively skewed",
+   "9",
+   "5.4439",
+   "3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 15 \\\\ 0 < t \\le 20 & 46 \\\\ 0 < t \\le 30 & 67 \\\\ 0 < t \\le 40 & 75 \\\\ 0 < t \\le 50 & 80\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 80"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 20 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 80 - 46",
+      "= 34"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "15;\\ 46 - 15 = 31;\\ 67 - 46 = 21",
+      "75 - 67 = 8;\\ 80 - 75 = 5",
+      "\\text{bars on }0 < t \\le 10,\\ 10 < t \\le 20,\\ 20 < t \\le 30,\\ \\ldots",
+      "\\text{heights }15;\\ 31;\\ 21;\\ 8;\\ 5\\text{, no gaps}"
+     ],
+     "memo_svg": "5933b77cf703cee5",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 19{,}63 > \\text{median} \\approx 18{,}06",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 11 learners took part in a quiz. On average, each learner scored 15 points. The scores of 10 of the learners are: 14; 14; 24; 4; 12; 18; 12; 20; 20; 18. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{14 + 14 + 24 + 4 + 12 + 18 + 12 + 20 + 20 + 18 + x}{11} = 15",
+      "x + 156 = 165\\;\\Rightarrow\\; x = 9",
+      "\\sigma = 5{,}44",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (9{,}56;\\ 20{,}44)",
+      "\\text{outside: }4;\\ 9;\\ 24",
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 15 \\\\ 0 < t \\le 20 & 46 \\\\ 0 < t \\le 30 & 67 \\\\ 0 < t \\le 40 & 75 \\\\ 0 < t \\le 50 & 80\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 80"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 20 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 34"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }15;\\ 31;\\ 21;\\ 8;\\ 5\\text{, no gaps}"
+     ],
+     "memo_svg": "5933b77cf703cee5",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 11 learners took part in a quiz. On average, each learner scored 15 points. The scores of 10 of the learners are: 14; 14; 24; 4; 12; 18; 12; 20; 20; 18. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 34,
+   "between_hi": 50,
+   "between_lo": 20,
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    15,
+    46,
+    67,
+    75,
+    80
+   ],
+   "direction": "outside",
+   "freqs": [
+    15,
+    31,
+    21,
+    8,
+    5
+   ],
+   "mean_given": 15,
+   "missing": "9",
+   "n_scores": 11,
+   "outside": "3",
+   "scores": [
+    14,
+    14,
+    24,
+    4,
+    12,
+    18,
+    12,
+    20,
+    20,
+    18,
+    "9"
+   ],
+   "sd": 5.4439,
+   "shown": [
+    14,
+    14,
+    24,
+    4,
+    12,
+    18,
+    12,
+    20,
+    20,
+    18
+   ],
+   "skew": "positively skewed",
+   "total": 80,
+   "uppers": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "variance": "326/11",
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "74",
+   "32",
+   "positively skewed",
+   "15",
+   "5.4955",
+   "5"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 17 \\\\ 0 < t \\le 40 & 42 \\\\ 0 < t \\le 60 & 59 \\\\ 0 < t \\le 80 & 71 \\\\ 0 < t \\le 100 & 74\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 74"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 40 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 74 - 42",
+      "= 32"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "17;\\ 42 - 17 = 25;\\ 59 - 42 = 17",
+      "71 - 59 = 12;\\ 74 - 71 = 3",
+      "\\text{bars on }0 < t \\le 20,\\ 20 < t \\le 40,\\ 40 < t \\le 60,\\ \\ldots",
+      "\\text{heights }17;\\ 25;\\ 17;\\ 12;\\ 3\\text{, no gaps}"
+     ],
+     "memo_svg": "22f0c872f98d6b43",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 38{,}92 > \\text{median} \\approx 36{,}00",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 15 points. The scores of 9 of the learners are: 21; 19; 15; 25; 8; 16; 7; 9; 15. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{21 + 19 + 15 + 25 + 8 + 16 + 7 + 9 + 15 + x}{10} = 15",
+      "x + 135 = 150\\;\\Rightarrow\\; x = 15",
+      "\\sigma = 5{,}50",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (9{,}50;\\ 20{,}50)",
+      "\\text{outside: }7;\\ 8;\\ 9;\\ 21;\\ 25",
+      "\\text{number of scores} = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 17 \\\\ 0 < t \\le 40 & 42 \\\\ 0 < t \\le 60 & 59 \\\\ 0 < t \\le 80 & 71 \\\\ 0 < t \\le 100 & 74\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 74"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 40 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 32"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }17;\\ 25;\\ 17;\\ 12;\\ 3\\text{, no gaps}"
+     ],
+     "memo_svg": "22f0c872f98d6b43",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 15 points. The scores of 9 of the learners are: 21; 19; 15; 25; 8; 16; 7; 9; 15. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 5"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 32,
+   "between_hi": 100,
+   "between_lo": 40,
+   "bounds": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    17,
+    42,
+    59,
+    71,
+    74
+   ],
+   "direction": "outside",
+   "freqs": [
+    17,
+    25,
+    17,
+    12,
+    3
+   ],
+   "mean_given": 15,
+   "missing": "15",
+   "n_scores": 10,
+   "outside": "5",
+   "scores": [
+    21,
+    19,
+    15,
+    25,
+    8,
+    16,
+    7,
+    9,
+    15,
+    "15"
+   ],
+   "sd": 5.4955,
+   "shown": [
+    21,
+    19,
+    15,
+    25,
+    8,
+    16,
+    7,
+    9,
+    15
+   ],
+   "skew": "positively skewed",
+   "total": 74,
+   "uppers": [
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "variance": "151/5",
+   "width": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "57",
+   "19",
+   "symmetric",
+   "10",
+   "7.3144",
+   "3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 6 \\\\ 0 < t \\le 20 & 19 \\\\ 0 < t \\le 30 & 38 \\\\ 0 < t \\le 40 & 51 \\\\ 0 < t \\le 50 & 57\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 57"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 57 - 38",
+      "= 19"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "6;\\ 19 - 6 = 13;\\ 38 - 19 = 19",
+      "51 - 38 = 13;\\ 57 - 51 = 6",
+      "\\text{bars on }0 < t \\le 10,\\ 10 < t \\le 20,\\ 20 < t \\le 30,\\ \\ldots",
+      "\\text{heights }6;\\ 13;\\ 19;\\ 13;\\ 6\\text{, no gaps}"
+     ],
+     "memo_svg": "43c0be10ca2edf65",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the frequencies mirror about the middle class: }6;\\ 13;\\ 19;\\ 13;\\ 6",
+      "\\text{mean} = \\text{median} = 25",
+      "\\text{symmetric}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 10 points. The scores of 7 of the learners are: 23; 4; 7; 20; 3; 11; 2. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{23 + 4 + 7 + 20 + 3 + 11 + 2 + x}{8} = 10",
+      "x + 70 = 80\\;\\Rightarrow\\; x = 10",
+      "\\sigma = 7{,}31",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (2{,}69;\\ 17{,}31)",
+      "\\text{outside: }2;\\ 20;\\ 23",
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 6 \\\\ 0 < t \\le 20 & 19 \\\\ 0 < t \\le 30 & 38 \\\\ 0 < t \\le 40 & 51 \\\\ 0 < t \\le 50 & 57\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 57"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 30 minutes and up to 50 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 19"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }6;\\ 13;\\ 19;\\ 13;\\ 6\\text{, no gaps}"
+     ],
+     "memo_svg": "43c0be10ca2edf65",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{symmetric}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 10 points. The scores of 7 of the learners are: 23; 4; 7; 20; 3; 11; 2. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 19,
+   "between_hi": 50,
+   "between_lo": 30,
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    6,
+    19,
+    38,
+    51,
+    57
+   ],
+   "direction": "outside",
+   "freqs": [
+    6,
+    13,
+    19,
+    13,
+    6
+   ],
+   "mean_given": 10,
+   "missing": "10",
+   "n_scores": 8,
+   "outside": "3",
+   "scores": [
+    23,
+    4,
+    7,
+    20,
+    3,
+    11,
+    2,
+    "10"
+   ],
+   "sd": 7.3144,
+   "shown": [
+    23,
+    4,
+    7,
+    20,
+    3,
+    11,
+    2
+   ],
+   "skew": "symmetric",
+   "total": 57,
+   "uppers": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "variance": "107/2",
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "51",
+   "37",
+   "negatively skewed",
+   "3",
+   "4.8734",
+   "3"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 2 \\\\ 0 < t \\le 20 & 7 \\\\ 0 < t \\le 30 & 22 \\\\ 0 < t \\le 40 & 39 \\\\ 0 < t \\le 50 & 51\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 51"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 10 minutes and up to 40 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 39 - 2",
+      "= 37"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "2;\\ 7 - 2 = 5;\\ 22 - 7 = 15",
+      "39 - 22 = 17;\\ 51 - 39 = 12",
+      "\\text{bars on }0 < t \\le 10,\\ 10 < t \\le 20,\\ 20 < t \\le 30,\\ \\ldots",
+      "\\text{heights }2;\\ 5;\\ 15;\\ 17;\\ 12\\text{, no gaps}"
+     ],
+     "memo_svg": "fb8d28553faa770f",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the left}",
+      "\\text{mean} \\approx 31{,}27 < \\text{median} \\approx 32{,}06",
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 12 points. The scores of 7 of the learners are: 13; 16; 7; 13; 13; 11; 20. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{13 + 16 + 7 + 13 + 13 + 11 + 20 + x}{8} = 12",
+      "x + 93 = 96\\;\\Rightarrow\\; x = 3",
+      "\\sigma = 4{,}87",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (7{,}13;\\ 16{,}87)",
+      "\\text{outside: }3;\\ 7;\\ 20",
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 2 \\\\ 0 < t \\le 20 & 7 \\\\ 0 < t \\le 30 & 22 \\\\ 0 < t \\le 40 & 39 \\\\ 0 < t \\le 50 & 51\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 51"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 10 minutes and up to 40 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 37"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }2;\\ 5;\\ 15;\\ 17;\\ 12\\text{, no gaps}"
+     ],
+     "memo_svg": "fb8d28553faa770f",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 12 points. The scores of 7 of the learners are: 13; 16; 7; 13; 13; 11; 20. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 3"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 37,
+   "between_hi": 40,
+   "between_lo": 10,
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "context": "learners spent on a homework task",
+   "cum": [
+    2,
+    7,
+    22,
+    39,
+    51
+   ],
+   "direction": "outside",
+   "freqs": [
+    2,
+    5,
+    15,
+    17,
+    12
+   ],
+   "mean_given": 12,
+   "missing": "3",
+   "n_scores": 8,
+   "outside": "3",
+   "scores": [
+    13,
+    16,
+    7,
+    13,
+    13,
+    11,
+    20,
+    "3"
+   ],
+   "sd": 4.8734,
+   "shown": [
+    13,
+    16,
+    7,
+    13,
+    13,
+    11,
+    20
+   ],
+   "skew": "negatively skewed",
+   "total": 51,
+   "uppers": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "variance": "95/4",
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "77",
+   "36",
+   "negatively skewed",
+   "16",
+   "7.0396",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 8 \\\\ 0 < t \\le 40 & 23 \\\\ 0 < t \\le 60 & 44 \\\\ 0 < t \\le 80 & 69 \\\\ 0 < t \\le 100 & 77\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 77"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 20 minutes and up to 60 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 44 - 8",
+      "= 36"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "8;\\ 23 - 8 = 15;\\ 44 - 23 = 21",
+      "69 - 44 = 25;\\ 77 - 69 = 8",
+      "\\text{bars on }0 < t \\le 20,\\ 20 < t \\le 40,\\ 40 < t \\le 60,\\ \\ldots",
+      "\\text{heights }8;\\ 15;\\ 21;\\ 25;\\ 8\\text{, no gaps}"
+     ],
+     "memo_svg": "22c9e4007582ca8d",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the left}",
+      "\\text{mean} \\approx 52{,}60 < \\text{median} \\approx 54{,}76",
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 10 points. The scores of 8 of the learners are: 21; 21; 6; 6; 2; 2; 8; 8. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{21 + 21 + 6 + 6 + 2 + 2 + 8 + 8 + x}{9} = 10",
+      "x + 74 = 90\\;\\Rightarrow\\; x = 16",
+      "\\sigma = 7{,}04",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (2{,}96;\\ 17{,}04)",
+      "\\text{outside: }2;\\ 2;\\ 21;\\ 21",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 8 \\\\ 0 < t \\le 40 & 23 \\\\ 0 < t \\le 60 & 44 \\\\ 0 < t \\le 80 & 69 \\\\ 0 < t \\le 100 & 77\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 77"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 20 minutes and up to 60 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 36"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }8;\\ 15;\\ 21;\\ 25;\\ 8\\text{, no gaps}"
+     ],
+     "memo_svg": "22c9e4007582ca8d",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 9 learners took part in a quiz. On average, each learner scored 10 points. The scores of 8 of the learners are: 21; 21; 6; 6; 2; 2; 8; 8. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 36,
+   "between_hi": 60,
+   "between_lo": 20,
+   "bounds": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "context": "patients waited at a clinic on one day",
+   "cum": [
+    8,
+    23,
+    44,
+    69,
+    77
+   ],
+   "direction": "outside",
+   "freqs": [
+    8,
+    15,
+    21,
+    25,
+    8
+   ],
+   "mean_given": 10,
+   "missing": "16",
+   "n_scores": 9,
+   "outside": "4",
+   "scores": [
+    21,
+    21,
+    6,
+    6,
+    2,
+    2,
+    8,
+    8,
+    "16"
+   ],
+   "sd": 7.0396,
+   "shown": [
+    21,
+    21,
+    6,
+    6,
+    2,
+    2,
+    8,
+    8
+   ],
+   "skew": "negatively skewed",
+   "total": 77,
+   "uppers": [
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "variance": "446/9",
+   "width": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "67",
+   "6",
+   "positively skewed",
+   "2",
+   "6.7231",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 10 \\\\ 0 < t \\le 40 & 39 \\\\ 0 < t \\le 60 & 61 \\\\ 0 < t \\le 80 & 66 \\\\ 0 < t \\le 100 & 67\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 67"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 60 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 67 - 61",
+      "= 6"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "10;\\ 39 - 10 = 29;\\ 61 - 39 = 22",
+      "66 - 61 = 5;\\ 67 - 66 = 1",
+      "\\text{bars on }0 < t \\le 20,\\ 20 < t \\le 40,\\ 40 < t \\le 60,\\ \\ldots",
+      "\\text{heights }10;\\ 29;\\ 22;\\ 5;\\ 1\\text{, no gaps}"
+     ],
+     "memo_svg": "157e2a50ac40a8cf",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 37{,}46 > \\text{median} \\approx 36{,}21",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 15 points. The scores of 9 of the learners are: 12; 10; 17; 8; 25; 15; 19; 19; 23. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{12 + 10 + 17 + 8 + 25 + 15 + 19 + 19 + 23 + x}{10} = 15",
+      "x + 148 = 150\\;\\Rightarrow\\; x = 2",
+      "\\sigma = 6{,}72",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (8{,}28;\\ 21{,}72)",
+      "\\text{outside: }2;\\ 8;\\ 23;\\ 25",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 20 & 10 \\\\ 0 < t \\le 40 & 39 \\\\ 0 < t \\le 60 & 61 \\\\ 0 < t \\le 80 & 66 \\\\ 0 < t \\le 100 & 67\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of patients waited at a clinic on one day.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 67"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 60 minutes and up to 100 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 6"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }10;\\ 29;\\ 22;\\ 5;\\ 1\\text{, no gaps}"
+     ],
+     "memo_svg": "157e2a50ac40a8cf",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 15 points. The scores of 9 of the learners are: 12; 10; 17; 8; 25; 15; 19; 19; 23. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 6,
+   "between_hi": 100,
+   "between_lo": 60,
+   "bounds": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "context": "patients waited at a clinic on one day",
+   "cum": [
+    10,
+    39,
+    61,
+    66,
+    67
+   ],
+   "direction": "outside",
+   "freqs": [
+    10,
+    29,
+    22,
+    5,
+    1
+   ],
+   "mean_given": 15,
+   "missing": "2",
+   "n_scores": 10,
+   "outside": "4",
+   "scores": [
+    12,
+    10,
+    17,
+    8,
+    25,
+    15,
+    19,
+    19,
+    23,
+    "2"
+   ],
+   "sd": 6.7231,
+   "shown": [
+    12,
+    10,
+    17,
+    8,
+    25,
+    15,
+    19,
+    19,
+    23
+   ],
+   "skew": "positively skewed",
+   "total": 67,
+   "uppers": [
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "variance": "226/5",
+   "width": 20
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "70",
+   "16",
+   "positively skewed",
+   "22",
+   "7.1414",
+   "1"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 10 \\\\ 0 < t \\le 30 & 36 \\\\ 0 < t \\le 45 & 54 \\\\ 0 < t \\le 60 & 66 \\\\ 0 < t \\le 75 & 70\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 70"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 45 minutes and up to 75 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 70 - 54",
+      "= 16"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "10;\\ 36 - 10 = 26;\\ 54 - 36 = 18",
+      "66 - 54 = 12;\\ 70 - 66 = 4",
+      "\\text{bars on }0 < t \\le 15,\\ 15 < t \\le 30,\\ 30 < t \\le 45,\\ \\ldots",
+      "\\text{heights }10;\\ 26;\\ 18;\\ 12;\\ 4\\text{, no gaps}"
+     ],
+     "memo_svg": "f0918ab36428db6a",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the right}",
+      "\\text{mean} \\approx 31{,}93 > \\text{median} \\approx 29{,}42",
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 18 points. The scores of 7 of the learners are: 3; 25; 24; 11; 20; 23; 16. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{3 + 25 + 24 + 11 + 20 + 23 + 16 + x}{8} = 18",
+      "x + 122 = 144\\;\\Rightarrow\\; x = 22",
+      "\\sigma = 7{,}14",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (10{,}86;\\ 25{,}14)",
+      "\\text{outside: }3",
+      "\\text{number of scores} = 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 10 \\\\ 0 < t \\le 30 & 36 \\\\ 0 < t \\le 45 & 54 \\\\ 0 < t \\le 60 & 66 \\\\ 0 < t \\le 75 & 70\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 70"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 45 minutes and up to 75 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 16"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }10;\\ 26;\\ 18;\\ 12;\\ 4\\text{, no gaps}"
+     ],
+     "memo_svg": "f0918ab36428db6a",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{positively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 8 learners took part in a quiz. On average, each learner scored 18 points. The scores of 7 of the learners are: 3; 25; 24; 11; 20; 23; 16. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 16,
+   "between_hi": 75,
+   "between_lo": 45,
+   "bounds": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    10,
+    36,
+    54,
+    66,
+    70
+   ],
+   "direction": "outside",
+   "freqs": [
+    10,
+    26,
+    18,
+    12,
+    4
+   ],
+   "mean_given": 18,
+   "missing": "22",
+   "n_scores": 8,
+   "outside": "1",
+   "scores": [
+    3,
+    25,
+    24,
+    11,
+    20,
+    23,
+    16,
+    "22"
+   ],
+   "sd": 7.1414,
+   "shown": [
+    3,
+    25,
+    24,
+    11,
+    20,
+    23,
+    16
+   ],
+   "skew": "positively skewed",
+   "total": 70,
+   "uppers": [
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "variance": "51",
+   "width": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "59",
+   "8",
+   "negatively skewed",
+   "4",
+   "6.7231",
+   "4"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 2 \\\\ 0 < t \\le 20 & 5 \\\\ 0 < t \\le 30 & 10 \\\\ 0 < t \\le 40 & 33 \\\\ 0 < t \\le 50 & 59\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 59"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 10 minutes and up to 30 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 10 - 2",
+      "= 8"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "2;\\ 5 - 2 = 3;\\ 10 - 5 = 5",
+      "33 - 10 = 23;\\ 59 - 33 = 26",
+      "\\text{bars on }0 < t \\le 10,\\ 10 < t \\le 20,\\ 20 < t \\le 30,\\ \\ldots",
+      "\\text{heights }2;\\ 3;\\ 5;\\ 23;\\ 26\\text{, no gaps}"
+     ],
+     "memo_svg": "8a69a0a84c65f55d",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the bars tail off to the left}",
+      "\\text{mean} \\approx 36{,}53 < \\text{median} \\approx 38{,}48",
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 11 points. The scores of 9 of the learners are: 5; 14; 21; 14; 5; 23; 3; 12; 9. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{5 + 14 + 21 + 14 + 5 + 23 + 3 + 12 + 9 + x}{10} = 11",
+      "x + 106 = 110\\;\\Rightarrow\\; x = 4",
+      "\\sigma = 6{,}72",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (4{,}28;\\ 17{,}72)",
+      "\\text{outside: }3;\\ 4;\\ 21;\\ 23",
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 10 & 2 \\\\ 0 < t \\le 20 & 5 \\\\ 0 < t \\le 30 & 10 \\\\ 0 < t \\le 40 & 33 \\\\ 0 < t \\le 50 & 59\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of learners spent on a homework task.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 59"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 10 minutes and up to 30 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 8"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }2;\\ 3;\\ 5;\\ 23;\\ 26\\text{, no gaps}"
+     ],
+     "memo_svg": "8a69a0a84c65f55d",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{negatively skewed}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 10 learners took part in a quiz. On average, each learner scored 11 points. The scores of 9 of the learners are: 5; 14; 21; 14; 5; 23; 3; 12; 9. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 4"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 8,
+   "between_hi": 30,
+   "between_lo": 10,
+   "bounds": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "context": "learners spent on a homework task",
+   "cum": [
+    2,
+    5,
+    10,
+    33,
+    59
+   ],
+   "direction": "outside",
+   "freqs": [
+    2,
+    3,
+    5,
+    23,
+    26
+   ],
+   "mean_given": 11,
+   "missing": "4",
+   "n_scores": 10,
+   "outside": "4",
+   "scores": [
+    5,
+    14,
+    21,
+    14,
+    5,
+    23,
+    3,
+    12,
+    9,
+    "4"
+   ],
+   "sd": 6.7231,
+   "shown": [
+    5,
+    14,
+    21,
+    14,
+    5,
+    23,
+    3,
+    12,
+    9
+   ],
+   "skew": "negatively skewed",
+   "total": 59,
+   "uppers": [
+    10,
+    20,
+    30,
+    40,
+    50
+   ],
+   "variance": "226/5",
+   "width": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "45",
+   "23",
+   "symmetric",
+   "20",
+   "8.7905",
+   "6"
+  ],
+  "card": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 6 \\\\ 0 < t \\le 30 & 16 \\\\ 0 < t \\le 45 & 29 \\\\ 0 < t \\le 60 & 39 \\\\ 0 < t \\le 75 & 45\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 45"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 15 minutes and up to 45 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{number} = 29 - 6",
+      "= 23"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{frequencies: differences of the running totals}",
+      "6;\\ 16 - 6 = 10;\\ 29 - 16 = 13",
+      "39 - 29 = 10;\\ 45 - 39 = 6",
+      "\\text{bars on }0 < t \\le 15,\\ 15 < t \\le 30,\\ 30 < t \\le 45,\\ \\ldots",
+      "\\text{heights }6;\\ 10;\\ 13;\\ 10;\\ 6\\text{, no gaps}"
+     ],
+     "memo_svg": "c8daed4e6ea7ba5f",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the frequencies mirror about the middle class: }6;\\ 10;\\ 13;\\ 10;\\ 6",
+      "\\text{mean} = \\text{median} = 37{,}5",
+      "\\text{symmetric}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 11 learners took part in a quiz. On average, each learner scored 13 points. The scores of 10 of the learners are: 8; 22; 4; 24; 6; 7; 21; 25; 3; 3. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\dfrac{8 + 22 + 4 + 24 + 6 + 7 + 21 + 25 + 3 + 3 + x}{11} = 13",
+      "x + 123 = 143\\;\\Rightarrow\\; x = 20",
+      "\\sigma = 8{,}79",
+      "(\\bar{x} - \\sigma;\\ \\bar{x} + \\sigma) = (4{,}21;\\ 21{,}79)",
+      "\\text{outside: }3;\\ 3;\\ 4;\\ 22;\\ 24;\\ 25",
+      "\\text{number of scores} = 6"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\begin{array}{c|c}\\text{time } t\\text{ (minutes)} & \\text{cumulative frequency} \\\\ \\hline 0 < t \\le 15 & 6 \\\\ 0 < t \\le 30 & 16 \\\\ 0 < t \\le 45 & 29 \\\\ 0 < t \\le 60 & 39 \\\\ 0 < t \\le 75 & 45\\end{array}",
+   "graph_svg": null,
+   "instruction": "The cumulative frequency table below shows the time (in minutes) that a group of commuters spent travelling to work one morning.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many people are represented in the table?",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{the last running total: } n = 45"
+     ],
+     "suffix": "1.1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "How many of them took more than 15 minutes and up to 45 minutes?",
+     "marks": 2,
+     "memo_steps": [
+      "= 23"
+     ],
+     "suffix": "1.2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a histogram to represent the information in the table.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{heights }6;\\ 10;\\ 13;\\ 10;\\ 6\\text{, no gaps}"
+     ],
+     "memo_svg": "c8daed4e6ea7ba5f",
+     "suffix": "1.3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Comment on the skewness of the data. (Answer positively skewed, negatively skewed or symmetric.)",
+     "marks": 1,
+     "memo_steps": [
+      "\\text{symmetric}"
+     ],
+     "suffix": "1.4"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "A team of 11 learners took part in a quiz. On average, each learner scored 13 points. The scores of 10 of the learners are: 8; 22; 4; 24; 6; 7; 21; 25; 3; 3. How many of the learners' scores lie outside one standard deviation of the mean?",
+     "marks": 5,
+     "memo_steps": [
+      "\\text{number of scores} = 6"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "between": 23,
+   "between_hi": 45,
+   "between_lo": 15,
+   "bounds": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "context": "commuters spent travelling to work one morning",
+   "cum": [
+    6,
+    16,
+    29,
+    39,
+    45
+   ],
+   "direction": "outside",
+   "freqs": [
+    6,
+    10,
+    13,
+    10,
+    6
+   ],
+   "mean_given": 13,
+   "missing": "20",
+   "n_scores": 11,
+   "outside": "6",
+   "scores": [
+    8,
+    22,
+    4,
+    24,
+    6,
+    7,
+    21,
+    25,
+    3,
+    3,
+    "20"
+   ],
+   "sd": 8.7905,
+   "shown": [
+    8,
+    22,
+    4,
+    24,
+    6,
+    7,
+    21,
+    25,
+    3,
+    3
+   ],
+   "skew": "symmetric",
+   "total": 45,
+   "uppers": [
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "variance": "850/11",
+   "width": 15
+  },
+  "verifier_steps": [
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "total"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "between"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "normalize": [
+     "whitespace"
+    ],
+    "param_key": "skew"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "missing"
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "sd",
+    "tolerance": 0.01
+   },
+   {
+    "kind": "numeric_equality",
+    "marks_possible": 1,
+    "param_key": "outside"
+   }
+  ]
+ }
+}

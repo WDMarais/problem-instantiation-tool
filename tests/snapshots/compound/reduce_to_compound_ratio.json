@@ -1,0 +1,3816 @@
+{
+ "0": {
+  "canonicals": [
+   "sin(pi/18)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\sin 390^\\circ.\\cos 380^\\circ-\\sin 380^\\circ.\\cos 330^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 390^\\circ=\\sin 30^\\circ,\\quad \\cos 380^\\circ=\\cos 20^\\circ",
+      "\\sin 380^\\circ=\\sin 20^\\circ,\\quad \\cos 330^\\circ=\\cos 30^\\circ",
+      "\\text{so the expression}=\\sin 30^\\circ.\\cos 20^\\circ-\\sin 20^\\circ.\\cos 30^\\circ",
+      "=\\sin 30^\\circ\\cos 20^\\circ-\\cos 30^\\circ\\sin 20^\\circ",
+      "=\\sin(30^\\circ-20^\\circ)=\\sin 10^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 20^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin 10^\\circ=p,\\ 10^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 10^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 20^\\circ=2\\sin 10^\\circ\\cos 10^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\sin 390^\\circ.\\cos 380^\\circ-\\sin 380^\\circ.\\cos 330^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(30^\\circ-20^\\circ)=\\sin 10^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 20^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 30,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "sin(pi/18)",
+   "answer_reduce_latex": "\\sin 10^\\circ",
+   "beta": 20,
+   "expr_latex": "\\sin 390^\\circ.\\cos 380^\\circ-\\sin 380^\\circ.\\cos 330^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "sin",
+     390
+    ],
+    [
+     "cos",
+     380
+    ],
+    [
+     "sin",
+     380
+    ],
+    [
+     "cos",
+     330
+    ]
+   ],
+   "hence_steps": [
+    "\\sin 10^\\circ=p,\\ 10^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 10^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 20^\\circ=2\\sin 10^\\circ\\cos 10^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": -1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\sin 390^\\circ=\\sin 30^\\circ,\\quad \\cos 380^\\circ=\\cos 20^\\circ",
+    "\\sin 380^\\circ=\\sin 20^\\circ,\\quad \\cos 330^\\circ=\\cos 30^\\circ",
+    "\\text{so the expression}=\\sin 30^\\circ.\\cos 20^\\circ-\\sin 20^\\circ.\\cos 30^\\circ",
+    "=\\sin 30^\\circ\\cos 20^\\circ-\\cos 30^\\circ\\sin 20^\\circ",
+    "=\\sin(30^\\circ-20^\\circ)=\\sin 10^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 20^\\circ",
+   "theta": 10,
+   "variant": "rcr:sin:-1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "cos(5*pi/18)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 365^\\circ.\\cos 405^\\circ-\\sin 405^\\circ.\\sin 365^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 365^\\circ=\\cos 5^\\circ,\\quad \\cos 405^\\circ=\\cos 45^\\circ",
+      "\\sin 405^\\circ=\\sin 45^\\circ,\\quad \\sin 365^\\circ=\\sin 5^\\circ",
+      "\\text{so the expression}=\\cos 5^\\circ.\\cos 45^\\circ-\\sin 45^\\circ.\\sin 5^\\circ",
+      "=\\cos 45^\\circ\\cos 5^\\circ-\\sin 45^\\circ\\sin 5^\\circ",
+      "=\\cos(45^\\circ+5^\\circ)=\\cos 50^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 100^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 50^\\circ=p,\\ 50^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 50^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 100^\\circ=2\\sin 50^\\circ\\cos 50^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 365^\\circ.\\cos 405^\\circ-\\sin 405^\\circ.\\sin 365^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(45^\\circ+5^\\circ)=\\cos 50^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 100^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "cos(5*pi/18)",
+   "answer_reduce_latex": "\\cos 50^\\circ",
+   "beta": 5,
+   "expr_latex": "\\cos 365^\\circ.\\cos 405^\\circ-\\sin 405^\\circ.\\sin 365^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     365
+    ],
+    [
+     "cos",
+     405
+    ],
+    [
+     "sin",
+     405
+    ],
+    [
+     "sin",
+     365
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 50^\\circ=p,\\ 50^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 50^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 100^\\circ=2\\sin 50^\\circ\\cos 50^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": 1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 365^\\circ=\\cos 5^\\circ,\\quad \\cos 405^\\circ=\\cos 45^\\circ",
+    "\\sin 405^\\circ=\\sin 45^\\circ,\\quad \\sin 365^\\circ=\\sin 5^\\circ",
+    "\\text{so the expression}=\\cos 5^\\circ.\\cos 45^\\circ-\\sin 45^\\circ.\\sin 5^\\circ",
+    "=\\cos 45^\\circ\\cos 5^\\circ-\\sin 45^\\circ\\sin 5^\\circ",
+    "=\\cos(45^\\circ+5^\\circ)=\\cos 50^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 100^\\circ",
+   "theta": 50,
+   "variant": "rcr:cos:1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "cos(pi/18)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 215^\\circ.\\cos 135^\\circ+\\sin 395^\\circ.\\sin 405^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 215^\\circ=-\\cos 35^\\circ,\\quad \\cos 135^\\circ=-\\cos 45^\\circ",
+      "\\sin 395^\\circ=\\sin 35^\\circ,\\quad \\sin 405^\\circ=\\sin 45^\\circ",
+      "\\text{so the expression}=(-\\cos 35^\\circ).(-\\cos 45^\\circ)+\\sin 35^\\circ.\\sin 45^\\circ",
+      "=\\cos 45^\\circ\\cos 35^\\circ+\\sin 45^\\circ\\sin 35^\\circ",
+      "=\\cos(45^\\circ-35^\\circ)=\\cos 10^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 20^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 10^\\circ=p,\\ 10^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 10^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 20^\\circ=2\\sin 10^\\circ\\cos 10^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 215^\\circ.\\cos 135^\\circ+\\sin 395^\\circ.\\sin 405^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(45^\\circ-35^\\circ)=\\cos 10^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 20^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "cos(pi/18)",
+   "answer_reduce_latex": "\\cos 10^\\circ",
+   "beta": 35,
+   "expr_latex": "\\cos 215^\\circ.\\cos 135^\\circ+\\sin 395^\\circ.\\sin 405^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     215
+    ],
+    [
+     "cos",
+     135
+    ],
+    [
+     "sin",
+     395
+    ],
+    [
+     "sin",
+     405
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 10^\\circ=p,\\ 10^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 10^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 20^\\circ=2\\sin 10^\\circ\\cos 10^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": -1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\cos 215^\\circ=-\\cos 35^\\circ,\\quad \\cos 135^\\circ=-\\cos 45^\\circ",
+    "\\sin 395^\\circ=\\sin 35^\\circ,\\quad \\sin 405^\\circ=\\sin 45^\\circ",
+    "\\text{so the expression}=(-\\cos 35^\\circ).(-\\cos 45^\\circ)+\\sin 35^\\circ.\\sin 45^\\circ",
+    "=\\cos 45^\\circ\\cos 35^\\circ+\\sin 45^\\circ\\sin 35^\\circ",
+    "=\\cos(45^\\circ-35^\\circ)=\\cos 10^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 20^\\circ",
+   "theta": 10,
+   "variant": "rcr:cos:-1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "sin(pi/18)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\sin 225^\\circ.\\cos 215^\\circ+\\cos 405^\\circ.\\sin 215^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 225^\\circ=-\\sin 45^\\circ,\\quad \\cos 215^\\circ=-\\cos 35^\\circ",
+      "\\cos 405^\\circ=\\cos 45^\\circ,\\quad \\sin 215^\\circ=-\\sin 35^\\circ",
+      "\\text{so the expression}=(-\\sin 45^\\circ).(-\\cos 35^\\circ)+\\cos 45^\\circ.(-\\sin 35^\\circ)",
+      "=\\sin 45^\\circ\\cos 35^\\circ-\\cos 45^\\circ\\sin 35^\\circ",
+      "=\\sin(45^\\circ-35^\\circ)=\\sin 10^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 20^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin 10^\\circ=p,\\ 10^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 10^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 20^\\circ=2\\sin 10^\\circ\\cos 10^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\sin 225^\\circ.\\cos 215^\\circ+\\cos 405^\\circ.\\sin 215^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(45^\\circ-35^\\circ)=\\sin 10^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 20^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "sin(pi/18)",
+   "answer_reduce_latex": "\\sin 10^\\circ",
+   "beta": 35,
+   "expr_latex": "\\sin 225^\\circ.\\cos 215^\\circ+\\cos 405^\\circ.\\sin 215^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "sin",
+     225
+    ],
+    [
+     "cos",
+     215
+    ],
+    [
+     "cos",
+     405
+    ],
+    [
+     "sin",
+     215
+    ]
+   ],
+   "hence_steps": [
+    "\\sin 10^\\circ=p,\\ 10^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 10^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 20^\\circ=2\\sin 10^\\circ\\cos 10^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": -1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\sin 225^\\circ=-\\sin 45^\\circ,\\quad \\cos 215^\\circ=-\\cos 35^\\circ",
+    "\\cos 405^\\circ=\\cos 45^\\circ,\\quad \\sin 215^\\circ=-\\sin 35^\\circ",
+    "\\text{so the expression}=(-\\sin 45^\\circ).(-\\cos 35^\\circ)+\\cos 45^\\circ.(-\\sin 35^\\circ)",
+    "=\\sin 45^\\circ\\cos 35^\\circ-\\cos 45^\\circ\\sin 35^\\circ",
+    "=\\sin(45^\\circ-35^\\circ)=\\sin 10^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 20^\\circ",
+   "theta": 10,
+   "variant": "rcr:sin:-1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "sin(5*pi/36)",
+   "1 - 2*p**2"
+  ],
+  "card": {
+   "display_math": "\\cos 215^\\circ.\\sin 300^\\circ-\\cos 420^\\circ.\\sin 145^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 215^\\circ=-\\cos 35^\\circ,\\quad \\sin 300^\\circ=-\\sin 60^\\circ",
+      "\\cos 420^\\circ=\\cos 60^\\circ,\\quad \\sin 145^\\circ=\\sin 35^\\circ",
+      "\\text{so the expression}=(-\\cos 35^\\circ).(-\\sin 60^\\circ)-\\cos 60^\\circ.\\sin 35^\\circ",
+      "=\\sin 60^\\circ\\cos 35^\\circ-\\cos 60^\\circ\\sin 35^\\circ",
+      "=\\sin(60^\\circ-35^\\circ)=\\sin 25^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 50^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 50^\\circ=1-2\\sin^2 25^\\circ",
+      "=1-2p^2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 215^\\circ.\\sin 300^\\circ-\\cos 420^\\circ.\\sin 145^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(60^\\circ-35^\\circ)=\\sin 25^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 50^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=1-2p^2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 60,
+   "answer_hence": "1 - 2*p**2",
+   "answer_reduce": "sin(5*pi/36)",
+   "answer_reduce_latex": "\\sin 25^\\circ",
+   "beta": 35,
+   "expr_latex": "\\cos 215^\\circ.\\sin 300^\\circ-\\cos 420^\\circ.\\sin 145^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "cos",
+     215
+    ],
+    [
+     "sin",
+     300
+    ],
+    [
+     "cos",
+     420
+    ],
+    [
+     "sin",
+     145
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 50^\\circ=1-2\\sin^2 25^\\circ",
+    "=1-2p^2"
+   ],
+   "op": -1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 215^\\circ=-\\cos 35^\\circ,\\quad \\sin 300^\\circ=-\\sin 60^\\circ",
+    "\\cos 420^\\circ=\\cos 60^\\circ,\\quad \\sin 145^\\circ=\\sin 35^\\circ",
+    "\\text{so the expression}=(-\\cos 35^\\circ).(-\\sin 60^\\circ)-\\cos 60^\\circ.\\sin 35^\\circ",
+    "=\\sin 60^\\circ\\cos 35^\\circ-\\cos 60^\\circ\\sin 35^\\circ",
+    "=\\sin(60^\\circ-35^\\circ)=\\sin 25^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 50^\\circ",
+   "theta": 25,
+   "variant": "rcr:sin:-1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "sin(pi/9)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 220^\\circ.\\sin 240^\\circ-\\cos 240^\\circ.\\sin 220^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 220^\\circ=-\\cos 40^\\circ,\\quad \\sin 240^\\circ=-\\sin 60^\\circ",
+      "\\cos 240^\\circ=-\\cos 60^\\circ,\\quad \\sin 220^\\circ=-\\sin 40^\\circ",
+      "\\text{so the expression}=(-\\cos 40^\\circ).(-\\sin 60^\\circ)-(-\\cos 60^\\circ).(-\\sin 40^\\circ)",
+      "=\\sin 60^\\circ\\cos 40^\\circ-\\cos 60^\\circ\\sin 40^\\circ",
+      "=\\sin(60^\\circ-40^\\circ)=\\sin 20^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 40^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin 20^\\circ=p,\\ 20^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 20^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 40^\\circ=2\\sin 20^\\circ\\cos 20^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 220^\\circ.\\sin 240^\\circ-\\cos 240^\\circ.\\sin 220^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(60^\\circ-40^\\circ)=\\sin 20^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 40^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 60,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "sin(pi/9)",
+   "answer_reduce_latex": "\\sin 20^\\circ",
+   "beta": 40,
+   "expr_latex": "\\cos 220^\\circ.\\sin 240^\\circ-\\cos 240^\\circ.\\sin 220^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "cos",
+     220
+    ],
+    [
+     "sin",
+     240
+    ],
+    [
+     "cos",
+     240
+    ],
+    [
+     "sin",
+     220
+    ]
+   ],
+   "hence_steps": [
+    "\\sin 20^\\circ=p,\\ 20^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 20^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 40^\\circ=2\\sin 20^\\circ\\cos 20^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": -1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 220^\\circ=-\\cos 40^\\circ,\\quad \\sin 240^\\circ=-\\sin 60^\\circ",
+    "\\cos 240^\\circ=-\\cos 60^\\circ,\\quad \\sin 220^\\circ=-\\sin 40^\\circ",
+    "\\text{so the expression}=(-\\cos 40^\\circ).(-\\sin 60^\\circ)-(-\\cos 60^\\circ).(-\\sin 40^\\circ)",
+    "=\\sin 60^\\circ\\cos 40^\\circ-\\cos 60^\\circ\\sin 40^\\circ",
+    "=\\sin(60^\\circ-40^\\circ)=\\sin 20^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 40^\\circ",
+   "theta": 20,
+   "variant": "rcr:sin:-1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "cos(17*pi/36)",
+   "2*p**2 - 1"
+  ],
+  "card": {
+   "display_math": "\\cos 315^\\circ.\\cos 320^\\circ-\\sin 400^\\circ.\\sin 135^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 315^\\circ=\\cos 45^\\circ,\\quad \\cos 320^\\circ=\\cos 40^\\circ",
+      "\\sin 400^\\circ=\\sin 40^\\circ,\\quad \\sin 135^\\circ=\\sin 45^\\circ",
+      "\\text{so the expression}=\\cos 45^\\circ.\\cos 40^\\circ-\\sin 40^\\circ.\\sin 45^\\circ",
+      "=\\cos 45^\\circ\\cos 40^\\circ-\\sin 45^\\circ\\sin 40^\\circ",
+      "=\\cos(45^\\circ+40^\\circ)=\\cos 85^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 170^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 170^\\circ=2\\cos^2 85^\\circ-1",
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 315^\\circ.\\cos 320^\\circ-\\sin 400^\\circ.\\sin 135^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(45^\\circ+40^\\circ)=\\cos 85^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 170^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p**2 - 1",
+   "answer_reduce": "cos(17*pi/36)",
+   "answer_reduce_latex": "\\cos 85^\\circ",
+   "beta": 40,
+   "expr_latex": "\\cos 315^\\circ.\\cos 320^\\circ-\\sin 400^\\circ.\\sin 135^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     315
+    ],
+    [
+     "cos",
+     320
+    ],
+    [
+     "sin",
+     400
+    ],
+    [
+     "sin",
+     135
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 170^\\circ=2\\cos^2 85^\\circ-1",
+    "=2p^2-1"
+   ],
+   "op": 1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 315^\\circ=\\cos 45^\\circ,\\quad \\cos 320^\\circ=\\cos 40^\\circ",
+    "\\sin 400^\\circ=\\sin 40^\\circ,\\quad \\sin 135^\\circ=\\sin 45^\\circ",
+    "\\text{so the expression}=\\cos 45^\\circ.\\cos 40^\\circ-\\sin 40^\\circ.\\sin 45^\\circ",
+    "=\\cos 45^\\circ\\cos 40^\\circ-\\sin 45^\\circ\\sin 40^\\circ",
+    "=\\cos(45^\\circ+40^\\circ)=\\cos 85^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 170^\\circ",
+   "theta": 85,
+   "variant": "rcr:cos:1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "cos(13*pi/36)",
+   "2*p**2 - 1"
+  ],
+  "card": {
+   "display_math": "\\cos 185^\\circ.\\cos 240^\\circ-\\sin 175^\\circ.\\sin 120^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 185^\\circ=-\\cos 5^\\circ,\\quad \\cos 240^\\circ=-\\cos 60^\\circ",
+      "\\sin 175^\\circ=\\sin 5^\\circ,\\quad \\sin 120^\\circ=\\sin 60^\\circ",
+      "\\text{so the expression}=(-\\cos 5^\\circ).(-\\cos 60^\\circ)-\\sin 5^\\circ.\\sin 60^\\circ",
+      "=\\cos 60^\\circ\\cos 5^\\circ-\\sin 60^\\circ\\sin 5^\\circ",
+      "=\\cos(60^\\circ+5^\\circ)=\\cos 65^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 130^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 130^\\circ=2\\cos^2 65^\\circ-1",
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 185^\\circ.\\cos 240^\\circ-\\sin 175^\\circ.\\sin 120^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(60^\\circ+5^\\circ)=\\cos 65^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 130^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 60,
+   "answer_hence": "2*p**2 - 1",
+   "answer_reduce": "cos(13*pi/36)",
+   "answer_reduce_latex": "\\cos 65^\\circ",
+   "beta": 5,
+   "expr_latex": "\\cos 185^\\circ.\\cos 240^\\circ-\\sin 175^\\circ.\\sin 120^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     185
+    ],
+    [
+     "cos",
+     240
+    ],
+    [
+     "sin",
+     175
+    ],
+    [
+     "sin",
+     120
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 130^\\circ=2\\cos^2 65^\\circ-1",
+    "=2p^2-1"
+   ],
+   "op": 1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 185^\\circ=-\\cos 5^\\circ,\\quad \\cos 240^\\circ=-\\cos 60^\\circ",
+    "\\sin 175^\\circ=\\sin 5^\\circ,\\quad \\sin 120^\\circ=\\sin 60^\\circ",
+    "\\text{so the expression}=(-\\cos 5^\\circ).(-\\cos 60^\\circ)-\\sin 5^\\circ.\\sin 60^\\circ",
+    "=\\cos 60^\\circ\\cos 5^\\circ-\\sin 60^\\circ\\sin 5^\\circ",
+    "=\\cos(60^\\circ+5^\\circ)=\\cos 65^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 130^\\circ",
+   "theta": 65,
+   "variant": "rcr:cos:1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "sin(5*pi/36)",
+   "1 - 2*p**2"
+  ],
+  "card": {
+   "display_math": "\\sin 405^\\circ.\\cos 340^\\circ-\\cos 225^\\circ.\\sin 200^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 405^\\circ=\\sin 45^\\circ,\\quad \\cos 340^\\circ=\\cos 20^\\circ",
+      "\\cos 225^\\circ=-\\cos 45^\\circ,\\quad \\sin 200^\\circ=-\\sin 20^\\circ",
+      "\\text{so the expression}=\\sin 45^\\circ.\\cos 20^\\circ-(-\\cos 45^\\circ).(-\\sin 20^\\circ)",
+      "=\\sin 45^\\circ\\cos 20^\\circ-\\cos 45^\\circ\\sin 20^\\circ",
+      "=\\sin(45^\\circ-20^\\circ)=\\sin 25^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 50^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 50^\\circ=1-2\\sin^2 25^\\circ",
+      "=1-2p^2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\sin 405^\\circ.\\cos 340^\\circ-\\cos 225^\\circ.\\sin 200^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(45^\\circ-20^\\circ)=\\sin 25^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 50^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=1-2p^2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "1 - 2*p**2",
+   "answer_reduce": "sin(5*pi/36)",
+   "answer_reduce_latex": "\\sin 25^\\circ",
+   "beta": 20,
+   "expr_latex": "\\sin 405^\\circ.\\cos 340^\\circ-\\cos 225^\\circ.\\sin 200^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "sin",
+     405
+    ],
+    [
+     "cos",
+     340
+    ],
+    [
+     "cos",
+     225
+    ],
+    [
+     "sin",
+     200
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 50^\\circ=1-2\\sin^2 25^\\circ",
+    "=1-2p^2"
+   ],
+   "op": -1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\sin 405^\\circ=\\sin 45^\\circ,\\quad \\cos 340^\\circ=\\cos 20^\\circ",
+    "\\cos 225^\\circ=-\\cos 45^\\circ,\\quad \\sin 200^\\circ=-\\sin 20^\\circ",
+    "\\text{so the expression}=\\sin 45^\\circ.\\cos 20^\\circ-(-\\cos 45^\\circ).(-\\sin 20^\\circ)",
+    "=\\sin 45^\\circ\\cos 20^\\circ-\\cos 45^\\circ\\sin 20^\\circ",
+    "=\\sin(45^\\circ-20^\\circ)=\\sin 25^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 50^\\circ",
+   "theta": 25,
+   "variant": "rcr:sin:-1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "sin(5*pi/36)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\sin 405^\\circ.\\cos 340^\\circ-\\sin 380^\\circ.\\cos 315^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 405^\\circ=\\sin 45^\\circ,\\quad \\cos 340^\\circ=\\cos 20^\\circ",
+      "\\sin 380^\\circ=\\sin 20^\\circ,\\quad \\cos 315^\\circ=\\cos 45^\\circ",
+      "\\text{so the expression}=\\sin 45^\\circ.\\cos 20^\\circ-\\sin 20^\\circ.\\cos 45^\\circ",
+      "=\\sin 45^\\circ\\cos 20^\\circ-\\cos 45^\\circ\\sin 20^\\circ",
+      "=\\sin(45^\\circ-20^\\circ)=\\sin 25^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 50^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin 25^\\circ=p,\\ 25^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 25^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 50^\\circ=2\\sin 25^\\circ\\cos 25^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\sin 405^\\circ.\\cos 340^\\circ-\\sin 380^\\circ.\\cos 315^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(45^\\circ-20^\\circ)=\\sin 25^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 50^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "sin(5*pi/36)",
+   "answer_reduce_latex": "\\sin 25^\\circ",
+   "beta": 20,
+   "expr_latex": "\\sin 405^\\circ.\\cos 340^\\circ-\\sin 380^\\circ.\\cos 315^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "sin",
+     405
+    ],
+    [
+     "cos",
+     340
+    ],
+    [
+     "sin",
+     380
+    ],
+    [
+     "cos",
+     315
+    ]
+   ],
+   "hence_steps": [
+    "\\sin 25^\\circ=p,\\ 25^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 25^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 50^\\circ=2\\sin 25^\\circ\\cos 25^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": -1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\sin 405^\\circ=\\sin 45^\\circ,\\quad \\cos 340^\\circ=\\cos 20^\\circ",
+    "\\sin 380^\\circ=\\sin 20^\\circ,\\quad \\cos 315^\\circ=\\cos 45^\\circ",
+    "\\text{so the expression}=\\sin 45^\\circ.\\cos 20^\\circ-\\sin 20^\\circ.\\cos 45^\\circ",
+    "=\\sin 45^\\circ\\cos 20^\\circ-\\cos 45^\\circ\\sin 20^\\circ",
+    "=\\sin(45^\\circ-20^\\circ)=\\sin 25^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 50^\\circ",
+   "theta": 25,
+   "variant": "rcr:sin:-1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "cos(17*pi/36)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 420^\\circ.\\cos 335^\\circ+\\sin 335^\\circ.\\sin 420^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 420^\\circ=\\cos 60^\\circ,\\quad \\cos 335^\\circ=\\cos 25^\\circ",
+      "\\sin 335^\\circ=-\\sin 25^\\circ,\\quad \\sin 420^\\circ=\\sin 60^\\circ",
+      "\\text{so the expression}=\\cos 60^\\circ.\\cos 25^\\circ+(-\\sin 25^\\circ).\\sin 60^\\circ",
+      "=\\cos 60^\\circ\\cos 25^\\circ-\\sin 60^\\circ\\sin 25^\\circ",
+      "=\\cos(60^\\circ+25^\\circ)=\\cos 85^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 170^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 85^\\circ=p,\\ 85^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 85^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 170^\\circ=2\\sin 85^\\circ\\cos 85^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 420^\\circ.\\cos 335^\\circ+\\sin 335^\\circ.\\sin 420^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(60^\\circ+25^\\circ)=\\cos 85^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 170^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 60,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "cos(17*pi/36)",
+   "answer_reduce_latex": "\\cos 85^\\circ",
+   "beta": 25,
+   "expr_latex": "\\cos 420^\\circ.\\cos 335^\\circ+\\sin 335^\\circ.\\sin 420^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     420
+    ],
+    [
+     "cos",
+     335
+    ],
+    [
+     "sin",
+     335
+    ],
+    [
+     "sin",
+     420
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 85^\\circ=p,\\ 85^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 85^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 170^\\circ=2\\sin 85^\\circ\\cos 85^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": 1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\cos 420^\\circ=\\cos 60^\\circ,\\quad \\cos 335^\\circ=\\cos 25^\\circ",
+    "\\sin 335^\\circ=-\\sin 25^\\circ,\\quad \\sin 420^\\circ=\\sin 60^\\circ",
+    "\\text{so the expression}=\\cos 60^\\circ.\\cos 25^\\circ+(-\\sin 25^\\circ).\\sin 60^\\circ",
+    "=\\cos 60^\\circ\\cos 25^\\circ-\\sin 60^\\circ\\sin 25^\\circ",
+    "=\\cos(60^\\circ+25^\\circ)=\\cos 85^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 170^\\circ",
+   "theta": 85,
+   "variant": "rcr:cos:1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "cos(7*pi/18)",
+   "2*p**2 - 1"
+  ],
+  "card": {
+   "display_math": "\\cos 350^\\circ.\\cos 420^\\circ-\\sin 300^\\circ.\\sin 190^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 350^\\circ=\\cos 10^\\circ,\\quad \\cos 420^\\circ=\\cos 60^\\circ",
+      "\\sin 300^\\circ=-\\sin 60^\\circ,\\quad \\sin 190^\\circ=-\\sin 10^\\circ",
+      "\\text{so the expression}=\\cos 10^\\circ.\\cos 60^\\circ-(-\\sin 60^\\circ).(-\\sin 10^\\circ)",
+      "=\\cos 60^\\circ\\cos 10^\\circ-\\sin 60^\\circ\\sin 10^\\circ",
+      "=\\cos(60^\\circ+10^\\circ)=\\cos 70^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 140^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 140^\\circ=2\\cos^2 70^\\circ-1",
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 350^\\circ.\\cos 420^\\circ-\\sin 300^\\circ.\\sin 190^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(60^\\circ+10^\\circ)=\\cos 70^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 140^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 60,
+   "answer_hence": "2*p**2 - 1",
+   "answer_reduce": "cos(7*pi/18)",
+   "answer_reduce_latex": "\\cos 70^\\circ",
+   "beta": 10,
+   "expr_latex": "\\cos 350^\\circ.\\cos 420^\\circ-\\sin 300^\\circ.\\sin 190^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     350
+    ],
+    [
+     "cos",
+     420
+    ],
+    [
+     "sin",
+     300
+    ],
+    [
+     "sin",
+     190
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 140^\\circ=2\\cos^2 70^\\circ-1",
+    "=2p^2-1"
+   ],
+   "op": 1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 350^\\circ=\\cos 10^\\circ,\\quad \\cos 420^\\circ=\\cos 60^\\circ",
+    "\\sin 300^\\circ=-\\sin 60^\\circ,\\quad \\sin 190^\\circ=-\\sin 10^\\circ",
+    "\\text{so the expression}=\\cos 10^\\circ.\\cos 60^\\circ-(-\\sin 60^\\circ).(-\\sin 10^\\circ)",
+    "=\\cos 60^\\circ\\cos 10^\\circ-\\sin 60^\\circ\\sin 10^\\circ",
+    "=\\cos(60^\\circ+10^\\circ)=\\cos 70^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 140^\\circ",
+   "theta": 70,
+   "variant": "rcr:cos:1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "cos(5*pi/18)",
+   "2*p**2 - 1"
+  ],
+  "card": {
+   "display_math": "\\cos 200^\\circ.\\cos 150^\\circ-\\sin 380^\\circ.\\sin 390^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 200^\\circ=-\\cos 20^\\circ,\\quad \\cos 150^\\circ=-\\cos 30^\\circ",
+      "\\sin 380^\\circ=\\sin 20^\\circ,\\quad \\sin 390^\\circ=\\sin 30^\\circ",
+      "\\text{so the expression}=(-\\cos 20^\\circ).(-\\cos 30^\\circ)-\\sin 20^\\circ.\\sin 30^\\circ",
+      "=\\cos 30^\\circ\\cos 20^\\circ-\\sin 30^\\circ\\sin 20^\\circ",
+      "=\\cos(30^\\circ+20^\\circ)=\\cos 50^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 100^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 100^\\circ=2\\cos^2 50^\\circ-1",
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 200^\\circ.\\cos 150^\\circ-\\sin 380^\\circ.\\sin 390^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(30^\\circ+20^\\circ)=\\cos 50^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 100^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 30,
+   "answer_hence": "2*p**2 - 1",
+   "answer_reduce": "cos(5*pi/18)",
+   "answer_reduce_latex": "\\cos 50^\\circ",
+   "beta": 20,
+   "expr_latex": "\\cos 200^\\circ.\\cos 150^\\circ-\\sin 380^\\circ.\\sin 390^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     200
+    ],
+    [
+     "cos",
+     150
+    ],
+    [
+     "sin",
+     380
+    ],
+    [
+     "sin",
+     390
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 100^\\circ=2\\cos^2 50^\\circ-1",
+    "=2p^2-1"
+   ],
+   "op": 1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 200^\\circ=-\\cos 20^\\circ,\\quad \\cos 150^\\circ=-\\cos 30^\\circ",
+    "\\sin 380^\\circ=\\sin 20^\\circ,\\quad \\sin 390^\\circ=\\sin 30^\\circ",
+    "\\text{so the expression}=(-\\cos 20^\\circ).(-\\cos 30^\\circ)-\\sin 20^\\circ.\\sin 30^\\circ",
+    "=\\cos 30^\\circ\\cos 20^\\circ-\\sin 30^\\circ\\sin 20^\\circ",
+    "=\\cos(30^\\circ+20^\\circ)=\\cos 50^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 100^\\circ",
+   "theta": 50,
+   "variant": "rcr:cos:1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "cos(pi/9)",
+   "2*p**2 - 1"
+  ],
+  "card": {
+   "display_math": "\\cos 140^\\circ.\\cos 240^\\circ+\\sin 420^\\circ.\\sin 400^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 140^\\circ=-\\cos 40^\\circ,\\quad \\cos 240^\\circ=-\\cos 60^\\circ",
+      "\\sin 420^\\circ=\\sin 60^\\circ,\\quad \\sin 400^\\circ=\\sin 40^\\circ",
+      "\\text{so the expression}=(-\\cos 40^\\circ).(-\\cos 60^\\circ)+\\sin 60^\\circ.\\sin 40^\\circ",
+      "=\\cos 60^\\circ\\cos 40^\\circ+\\sin 60^\\circ\\sin 40^\\circ",
+      "=\\cos(60^\\circ-40^\\circ)=\\cos 20^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 40^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 40^\\circ=2\\cos^2 20^\\circ-1",
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 140^\\circ.\\cos 240^\\circ+\\sin 420^\\circ.\\sin 400^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(60^\\circ-40^\\circ)=\\cos 20^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 40^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 60,
+   "answer_hence": "2*p**2 - 1",
+   "answer_reduce": "cos(pi/9)",
+   "answer_reduce_latex": "\\cos 20^\\circ",
+   "beta": 40,
+   "expr_latex": "\\cos 140^\\circ.\\cos 240^\\circ+\\sin 420^\\circ.\\sin 400^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     140
+    ],
+    [
+     "cos",
+     240
+    ],
+    [
+     "sin",
+     420
+    ],
+    [
+     "sin",
+     400
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 40^\\circ=2\\cos^2 20^\\circ-1",
+    "=2p^2-1"
+   ],
+   "op": -1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\cos 140^\\circ=-\\cos 40^\\circ,\\quad \\cos 240^\\circ=-\\cos 60^\\circ",
+    "\\sin 420^\\circ=\\sin 60^\\circ,\\quad \\sin 400^\\circ=\\sin 40^\\circ",
+    "\\text{so the expression}=(-\\cos 40^\\circ).(-\\cos 60^\\circ)+\\sin 60^\\circ.\\sin 40^\\circ",
+    "=\\cos 60^\\circ\\cos 40^\\circ+\\sin 60^\\circ\\sin 40^\\circ",
+    "=\\cos(60^\\circ-40^\\circ)=\\cos 20^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 40^\\circ",
+   "theta": 20,
+   "variant": "rcr:cos:-1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "cos(7*pi/36)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 385^\\circ.\\cos 300^\\circ-\\sin 385^\\circ.\\sin 240^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 385^\\circ=\\cos 25^\\circ,\\quad \\cos 300^\\circ=\\cos 60^\\circ",
+      "\\sin 385^\\circ=\\sin 25^\\circ,\\quad \\sin 240^\\circ=-\\sin 60^\\circ",
+      "\\text{so the expression}=\\cos 25^\\circ.\\cos 60^\\circ-\\sin 25^\\circ.(-\\sin 60^\\circ)",
+      "=\\cos 60^\\circ\\cos 25^\\circ+\\sin 60^\\circ\\sin 25^\\circ",
+      "=\\cos(60^\\circ-25^\\circ)=\\cos 35^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 70^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 35^\\circ=p,\\ 35^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 35^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 70^\\circ=2\\sin 35^\\circ\\cos 35^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 385^\\circ.\\cos 300^\\circ-\\sin 385^\\circ.\\sin 240^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(60^\\circ-25^\\circ)=\\cos 35^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 70^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 60,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "cos(7*pi/36)",
+   "answer_reduce_latex": "\\cos 35^\\circ",
+   "beta": 25,
+   "expr_latex": "\\cos 385^\\circ.\\cos 300^\\circ-\\sin 385^\\circ.\\sin 240^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     385
+    ],
+    [
+     "cos",
+     300
+    ],
+    [
+     "sin",
+     385
+    ],
+    [
+     "sin",
+     240
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 35^\\circ=p,\\ 35^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 35^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 70^\\circ=2\\sin 35^\\circ\\cos 35^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": -1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 385^\\circ=\\cos 25^\\circ,\\quad \\cos 300^\\circ=\\cos 60^\\circ",
+    "\\sin 385^\\circ=\\sin 25^\\circ,\\quad \\sin 240^\\circ=-\\sin 60^\\circ",
+    "\\text{so the expression}=\\cos 25^\\circ.\\cos 60^\\circ-\\sin 25^\\circ.(-\\sin 60^\\circ)",
+    "=\\cos 60^\\circ\\cos 25^\\circ+\\sin 60^\\circ\\sin 25^\\circ",
+    "=\\cos(60^\\circ-25^\\circ)=\\cos 35^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 70^\\circ",
+   "theta": 35,
+   "variant": "rcr:cos:-1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "cos(13*pi/36)",
+   "2*p**2 - 1"
+  ],
+  "card": {
+   "display_math": "\\cos 150^\\circ.\\cos 215^\\circ+\\sin 145^\\circ.\\sin 330^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 150^\\circ=-\\cos 30^\\circ,\\quad \\cos 215^\\circ=-\\cos 35^\\circ",
+      "\\sin 145^\\circ=\\sin 35^\\circ,\\quad \\sin 330^\\circ=-\\sin 30^\\circ",
+      "\\text{so the expression}=(-\\cos 30^\\circ).(-\\cos 35^\\circ)+\\sin 35^\\circ.(-\\sin 30^\\circ)",
+      "=\\cos 30^\\circ\\cos 35^\\circ-\\sin 30^\\circ\\sin 35^\\circ",
+      "=\\cos(30^\\circ+35^\\circ)=\\cos 65^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 130^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 130^\\circ=2\\cos^2 65^\\circ-1",
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 150^\\circ.\\cos 215^\\circ+\\sin 145^\\circ.\\sin 330^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(30^\\circ+35^\\circ)=\\cos 65^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 130^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 30,
+   "answer_hence": "2*p**2 - 1",
+   "answer_reduce": "cos(13*pi/36)",
+   "answer_reduce_latex": "\\cos 65^\\circ",
+   "beta": 35,
+   "expr_latex": "\\cos 150^\\circ.\\cos 215^\\circ+\\sin 145^\\circ.\\sin 330^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     150
+    ],
+    [
+     "cos",
+     215
+    ],
+    [
+     "sin",
+     145
+    ],
+    [
+     "sin",
+     330
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 130^\\circ=2\\cos^2 65^\\circ-1",
+    "=2p^2-1"
+   ],
+   "op": 1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\cos 150^\\circ=-\\cos 30^\\circ,\\quad \\cos 215^\\circ=-\\cos 35^\\circ",
+    "\\sin 145^\\circ=\\sin 35^\\circ,\\quad \\sin 330^\\circ=-\\sin 30^\\circ",
+    "\\text{so the expression}=(-\\cos 30^\\circ).(-\\cos 35^\\circ)+\\sin 35^\\circ.(-\\sin 30^\\circ)",
+    "=\\cos 30^\\circ\\cos 35^\\circ-\\sin 30^\\circ\\sin 35^\\circ",
+    "=\\cos(30^\\circ+35^\\circ)=\\cos 65^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 130^\\circ",
+   "theta": 65,
+   "variant": "rcr:cos:1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "sin(13*pi/36)",
+   "1 - 2*p**2"
+  ],
+  "card": {
+   "display_math": "\\sin 390^\\circ.\\cos 325^\\circ+\\cos 210^\\circ.\\sin 215^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 390^\\circ=\\sin 30^\\circ,\\quad \\cos 325^\\circ=\\cos 35^\\circ",
+      "\\cos 210^\\circ=-\\cos 30^\\circ,\\quad \\sin 215^\\circ=-\\sin 35^\\circ",
+      "\\text{so the expression}=\\sin 30^\\circ.\\cos 35^\\circ+(-\\cos 30^\\circ).(-\\sin 35^\\circ)",
+      "=\\sin 30^\\circ\\cos 35^\\circ+\\cos 30^\\circ\\sin 35^\\circ",
+      "=\\sin(30^\\circ+35^\\circ)=\\sin 65^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 130^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 130^\\circ=1-2\\sin^2 65^\\circ",
+      "=1-2p^2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\sin 390^\\circ.\\cos 325^\\circ+\\cos 210^\\circ.\\sin 215^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(30^\\circ+35^\\circ)=\\sin 65^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 130^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=1-2p^2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 30,
+   "answer_hence": "1 - 2*p**2",
+   "answer_reduce": "sin(13*pi/36)",
+   "answer_reduce_latex": "\\sin 65^\\circ",
+   "beta": 35,
+   "expr_latex": "\\sin 390^\\circ.\\cos 325^\\circ+\\cos 210^\\circ.\\sin 215^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "sin",
+     390
+    ],
+    [
+     "cos",
+     325
+    ],
+    [
+     "cos",
+     210
+    ],
+    [
+     "sin",
+     215
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 130^\\circ=1-2\\sin^2 65^\\circ",
+    "=1-2p^2"
+   ],
+   "op": 1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\sin 390^\\circ=\\sin 30^\\circ,\\quad \\cos 325^\\circ=\\cos 35^\\circ",
+    "\\cos 210^\\circ=-\\cos 30^\\circ,\\quad \\sin 215^\\circ=-\\sin 35^\\circ",
+    "\\text{so the expression}=\\sin 30^\\circ.\\cos 35^\\circ+(-\\cos 30^\\circ).(-\\sin 35^\\circ)",
+    "=\\sin 30^\\circ\\cos 35^\\circ+\\cos 30^\\circ\\sin 35^\\circ",
+    "=\\sin(30^\\circ+35^\\circ)=\\sin 65^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 130^\\circ",
+   "theta": 65,
+   "variant": "rcr:sin:1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "sin(2*pi/9)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 190^\\circ.\\sin 210^\\circ+\\cos 150^\\circ.\\sin 190^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 190^\\circ=-\\cos 10^\\circ,\\quad \\sin 210^\\circ=-\\sin 30^\\circ",
+      "\\cos 150^\\circ=-\\cos 30^\\circ,\\quad \\sin 190^\\circ=-\\sin 10^\\circ",
+      "\\text{so the expression}=(-\\cos 10^\\circ).(-\\sin 30^\\circ)+(-\\cos 30^\\circ).(-\\sin 10^\\circ)",
+      "=\\sin 30^\\circ\\cos 10^\\circ+\\cos 30^\\circ\\sin 10^\\circ",
+      "=\\sin(30^\\circ+10^\\circ)=\\sin 40^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 80^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin 40^\\circ=p,\\ 40^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 40^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 80^\\circ=2\\sin 40^\\circ\\cos 40^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 190^\\circ.\\sin 210^\\circ+\\cos 150^\\circ.\\sin 190^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(30^\\circ+10^\\circ)=\\sin 40^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 80^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 30,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "sin(2*pi/9)",
+   "answer_reduce_latex": "\\sin 40^\\circ",
+   "beta": 10,
+   "expr_latex": "\\cos 190^\\circ.\\sin 210^\\circ+\\cos 150^\\circ.\\sin 190^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "cos",
+     190
+    ],
+    [
+     "sin",
+     210
+    ],
+    [
+     "cos",
+     150
+    ],
+    [
+     "sin",
+     190
+    ]
+   ],
+   "hence_steps": [
+    "\\sin 40^\\circ=p,\\ 40^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 40^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 80^\\circ=2\\sin 40^\\circ\\cos 40^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": 1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\cos 190^\\circ=-\\cos 10^\\circ,\\quad \\sin 210^\\circ=-\\sin 30^\\circ",
+    "\\cos 150^\\circ=-\\cos 30^\\circ,\\quad \\sin 190^\\circ=-\\sin 10^\\circ",
+    "\\text{so the expression}=(-\\cos 10^\\circ).(-\\sin 30^\\circ)+(-\\cos 30^\\circ).(-\\sin 10^\\circ)",
+    "=\\sin 30^\\circ\\cos 10^\\circ+\\cos 30^\\circ\\sin 10^\\circ",
+    "=\\sin(30^\\circ+10^\\circ)=\\sin 40^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 80^\\circ",
+   "theta": 40,
+   "variant": "rcr:sin:1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "sin(5*pi/18)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\sin 330^\\circ.\\cos 160^\\circ+\\sin 380^\\circ.\\cos 330^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 330^\\circ=-\\sin 30^\\circ,\\quad \\cos 160^\\circ=-\\cos 20^\\circ",
+      "\\sin 380^\\circ=\\sin 20^\\circ,\\quad \\cos 330^\\circ=\\cos 30^\\circ",
+      "\\text{so the expression}=(-\\sin 30^\\circ).(-\\cos 20^\\circ)+\\sin 20^\\circ.\\cos 30^\\circ",
+      "=\\sin 30^\\circ\\cos 20^\\circ+\\cos 30^\\circ\\sin 20^\\circ",
+      "=\\sin(30^\\circ+20^\\circ)=\\sin 50^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 100^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin 50^\\circ=p,\\ 50^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 50^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 100^\\circ=2\\sin 50^\\circ\\cos 50^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\sin 330^\\circ.\\cos 160^\\circ+\\sin 380^\\circ.\\cos 330^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(30^\\circ+20^\\circ)=\\sin 50^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 100^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 30,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "sin(5*pi/18)",
+   "answer_reduce_latex": "\\sin 50^\\circ",
+   "beta": 20,
+   "expr_latex": "\\sin 330^\\circ.\\cos 160^\\circ+\\sin 380^\\circ.\\cos 330^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "sin",
+     330
+    ],
+    [
+     "cos",
+     160
+    ],
+    [
+     "sin",
+     380
+    ],
+    [
+     "cos",
+     330
+    ]
+   ],
+   "hence_steps": [
+    "\\sin 50^\\circ=p,\\ 50^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 50^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 100^\\circ=2\\sin 50^\\circ\\cos 50^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": 1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\sin 330^\\circ=-\\sin 30^\\circ,\\quad \\cos 160^\\circ=-\\cos 20^\\circ",
+    "\\sin 380^\\circ=\\sin 20^\\circ,\\quad \\cos 330^\\circ=\\cos 30^\\circ",
+    "\\text{so the expression}=(-\\sin 30^\\circ).(-\\cos 20^\\circ)+\\sin 20^\\circ.\\cos 30^\\circ",
+    "=\\sin 30^\\circ\\cos 20^\\circ+\\cos 30^\\circ\\sin 20^\\circ",
+    "=\\sin(30^\\circ+20^\\circ)=\\sin 50^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 100^\\circ",
+   "theta": 50,
+   "variant": "rcr:sin:1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "cos(4*pi/9)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 215^\\circ.\\cos 135^\\circ-\\sin 145^\\circ.\\sin 405^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 215^\\circ=-\\cos 35^\\circ,\\quad \\cos 135^\\circ=-\\cos 45^\\circ",
+      "\\sin 145^\\circ=\\sin 35^\\circ,\\quad \\sin 405^\\circ=\\sin 45^\\circ",
+      "\\text{so the expression}=(-\\cos 35^\\circ).(-\\cos 45^\\circ)-\\sin 35^\\circ.\\sin 45^\\circ",
+      "=\\cos 45^\\circ\\cos 35^\\circ-\\sin 45^\\circ\\sin 35^\\circ",
+      "=\\cos(45^\\circ+35^\\circ)=\\cos 80^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 160^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 80^\\circ=p,\\ 80^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 80^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 160^\\circ=2\\sin 80^\\circ\\cos 80^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 215^\\circ.\\cos 135^\\circ-\\sin 145^\\circ.\\sin 405^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(45^\\circ+35^\\circ)=\\cos 80^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 160^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "cos(4*pi/9)",
+   "answer_reduce_latex": "\\cos 80^\\circ",
+   "beta": 35,
+   "expr_latex": "\\cos 215^\\circ.\\cos 135^\\circ-\\sin 145^\\circ.\\sin 405^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     215
+    ],
+    [
+     "cos",
+     135
+    ],
+    [
+     "sin",
+     145
+    ],
+    [
+     "sin",
+     405
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 80^\\circ=p,\\ 80^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 80^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 160^\\circ=2\\sin 80^\\circ\\cos 80^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": 1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 215^\\circ=-\\cos 35^\\circ,\\quad \\cos 135^\\circ=-\\cos 45^\\circ",
+    "\\sin 145^\\circ=\\sin 35^\\circ,\\quad \\sin 405^\\circ=\\sin 45^\\circ",
+    "\\text{so the expression}=(-\\cos 35^\\circ).(-\\cos 45^\\circ)-\\sin 35^\\circ.\\sin 45^\\circ",
+    "=\\cos 45^\\circ\\cos 35^\\circ-\\sin 45^\\circ\\sin 35^\\circ",
+    "=\\cos(45^\\circ+35^\\circ)=\\cos 80^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 160^\\circ",
+   "theta": 80,
+   "variant": "rcr:cos:1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "sin(7*pi/36)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 190^\\circ.\\sin 225^\\circ-\\sin 170^\\circ.\\cos 405^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 190^\\circ=-\\cos 10^\\circ,\\quad \\sin 225^\\circ=-\\sin 45^\\circ",
+      "\\sin 170^\\circ=\\sin 10^\\circ,\\quad \\cos 405^\\circ=\\cos 45^\\circ",
+      "\\text{so the expression}=(-\\cos 10^\\circ).(-\\sin 45^\\circ)-\\sin 10^\\circ.\\cos 45^\\circ",
+      "=\\sin 45^\\circ\\cos 10^\\circ-\\cos 45^\\circ\\sin 10^\\circ",
+      "=\\sin(45^\\circ-10^\\circ)=\\sin 35^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 70^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin 35^\\circ=p,\\ 35^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 35^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 70^\\circ=2\\sin 35^\\circ\\cos 35^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 190^\\circ.\\sin 225^\\circ-\\sin 170^\\circ.\\cos 405^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(45^\\circ-10^\\circ)=\\sin 35^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 70^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "sin(7*pi/36)",
+   "answer_reduce_latex": "\\sin 35^\\circ",
+   "beta": 10,
+   "expr_latex": "\\cos 190^\\circ.\\sin 225^\\circ-\\sin 170^\\circ.\\cos 405^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "cos",
+     190
+    ],
+    [
+     "sin",
+     225
+    ],
+    [
+     "sin",
+     170
+    ],
+    [
+     "cos",
+     405
+    ]
+   ],
+   "hence_steps": [
+    "\\sin 35^\\circ=p,\\ 35^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 35^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 70^\\circ=2\\sin 35^\\circ\\cos 35^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": -1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 190^\\circ=-\\cos 10^\\circ,\\quad \\sin 225^\\circ=-\\sin 45^\\circ",
+    "\\sin 170^\\circ=\\sin 10^\\circ,\\quad \\cos 405^\\circ=\\cos 45^\\circ",
+    "\\text{so the expression}=(-\\cos 10^\\circ).(-\\sin 45^\\circ)-\\sin 10^\\circ.\\cos 45^\\circ",
+    "=\\sin 45^\\circ\\cos 10^\\circ-\\cos 45^\\circ\\sin 10^\\circ",
+    "=\\sin(45^\\circ-10^\\circ)=\\sin 35^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 70^\\circ",
+   "theta": 35,
+   "variant": "rcr:sin:-1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "cos(7*pi/18)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 240^\\circ.\\cos 190^\\circ-\\sin 420^\\circ.\\sin 370^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 240^\\circ=-\\cos 60^\\circ,\\quad \\cos 190^\\circ=-\\cos 10^\\circ",
+      "\\sin 420^\\circ=\\sin 60^\\circ,\\quad \\sin 370^\\circ=\\sin 10^\\circ",
+      "\\text{so the expression}=(-\\cos 60^\\circ).(-\\cos 10^\\circ)-\\sin 60^\\circ.\\sin 10^\\circ",
+      "=\\cos 60^\\circ\\cos 10^\\circ-\\sin 60^\\circ\\sin 10^\\circ",
+      "=\\cos(60^\\circ+10^\\circ)=\\cos 70^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 140^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 70^\\circ=p,\\ 70^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 70^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 140^\\circ=2\\sin 70^\\circ\\cos 70^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 240^\\circ.\\cos 190^\\circ-\\sin 420^\\circ.\\sin 370^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(60^\\circ+10^\\circ)=\\cos 70^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 140^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 60,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "cos(7*pi/18)",
+   "answer_reduce_latex": "\\cos 70^\\circ",
+   "beta": 10,
+   "expr_latex": "\\cos 240^\\circ.\\cos 190^\\circ-\\sin 420^\\circ.\\sin 370^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     240
+    ],
+    [
+     "cos",
+     190
+    ],
+    [
+     "sin",
+     420
+    ],
+    [
+     "sin",
+     370
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 70^\\circ=p,\\ 70^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 70^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 140^\\circ=2\\sin 70^\\circ\\cos 70^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": 1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 240^\\circ=-\\cos 60^\\circ,\\quad \\cos 190^\\circ=-\\cos 10^\\circ",
+    "\\sin 420^\\circ=\\sin 60^\\circ,\\quad \\sin 370^\\circ=\\sin 10^\\circ",
+    "\\text{so the expression}=(-\\cos 60^\\circ).(-\\cos 10^\\circ)-\\sin 60^\\circ.\\sin 10^\\circ",
+    "=\\cos 60^\\circ\\cos 10^\\circ-\\sin 60^\\circ\\sin 10^\\circ",
+    "=\\cos(60^\\circ+10^\\circ)=\\cos 70^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 140^\\circ",
+   "theta": 70,
+   "variant": "rcr:cos:1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "cos(5*pi/36)",
+   "2*p**2 - 1"
+  ],
+  "card": {
+   "display_math": "\\cos 395^\\circ.\\cos 300^\\circ+\\sin 420^\\circ.\\sin 145^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 395^\\circ=\\cos 35^\\circ,\\quad \\cos 300^\\circ=\\cos 60^\\circ",
+      "\\sin 420^\\circ=\\sin 60^\\circ,\\quad \\sin 145^\\circ=\\sin 35^\\circ",
+      "\\text{so the expression}=\\cos 35^\\circ.\\cos 60^\\circ+\\sin 60^\\circ.\\sin 35^\\circ",
+      "=\\cos 60^\\circ\\cos 35^\\circ+\\sin 60^\\circ\\sin 35^\\circ",
+      "=\\cos(60^\\circ-35^\\circ)=\\cos 25^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 50^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 50^\\circ=2\\cos^2 25^\\circ-1",
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 395^\\circ.\\cos 300^\\circ+\\sin 420^\\circ.\\sin 145^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(60^\\circ-35^\\circ)=\\cos 25^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 50^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 60,
+   "answer_hence": "2*p**2 - 1",
+   "answer_reduce": "cos(5*pi/36)",
+   "answer_reduce_latex": "\\cos 25^\\circ",
+   "beta": 35,
+   "expr_latex": "\\cos 395^\\circ.\\cos 300^\\circ+\\sin 420^\\circ.\\sin 145^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     395
+    ],
+    [
+     "cos",
+     300
+    ],
+    [
+     "sin",
+     420
+    ],
+    [
+     "sin",
+     145
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 50^\\circ=2\\cos^2 25^\\circ-1",
+    "=2p^2-1"
+   ],
+   "op": -1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\cos 395^\\circ=\\cos 35^\\circ,\\quad \\cos 300^\\circ=\\cos 60^\\circ",
+    "\\sin 420^\\circ=\\sin 60^\\circ,\\quad \\sin 145^\\circ=\\sin 35^\\circ",
+    "\\text{so the expression}=\\cos 35^\\circ.\\cos 60^\\circ+\\sin 60^\\circ.\\sin 35^\\circ",
+    "=\\cos 60^\\circ\\cos 35^\\circ+\\sin 60^\\circ\\sin 35^\\circ",
+    "=\\cos(60^\\circ-35^\\circ)=\\cos 25^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 50^\\circ",
+   "theta": 25,
+   "variant": "rcr:cos:-1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "cos(4*pi/9)",
+   "2*p**2 - 1"
+  ],
+  "card": {
+   "display_math": "\\cos 395^\\circ.\\cos 405^\\circ-\\sin 215^\\circ.\\sin 225^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 395^\\circ=\\cos 35^\\circ,\\quad \\cos 405^\\circ=\\cos 45^\\circ",
+      "\\sin 215^\\circ=-\\sin 35^\\circ,\\quad \\sin 225^\\circ=-\\sin 45^\\circ",
+      "\\text{so the expression}=\\cos 35^\\circ.\\cos 45^\\circ-(-\\sin 35^\\circ).(-\\sin 45^\\circ)",
+      "=\\cos 45^\\circ\\cos 35^\\circ-\\sin 45^\\circ\\sin 35^\\circ",
+      "=\\cos(45^\\circ+35^\\circ)=\\cos 80^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 160^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 160^\\circ=2\\cos^2 80^\\circ-1",
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 395^\\circ.\\cos 405^\\circ-\\sin 215^\\circ.\\sin 225^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(45^\\circ+35^\\circ)=\\cos 80^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 160^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p**2 - 1",
+   "answer_reduce": "cos(4*pi/9)",
+   "answer_reduce_latex": "\\cos 80^\\circ",
+   "beta": 35,
+   "expr_latex": "\\cos 395^\\circ.\\cos 405^\\circ-\\sin 215^\\circ.\\sin 225^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     395
+    ],
+    [
+     "cos",
+     405
+    ],
+    [
+     "sin",
+     215
+    ],
+    [
+     "sin",
+     225
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 160^\\circ=2\\cos^2 80^\\circ-1",
+    "=2p^2-1"
+   ],
+   "op": 1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 395^\\circ=\\cos 35^\\circ,\\quad \\cos 405^\\circ=\\cos 45^\\circ",
+    "\\sin 215^\\circ=-\\sin 35^\\circ,\\quad \\sin 225^\\circ=-\\sin 45^\\circ",
+    "\\text{so the expression}=\\cos 35^\\circ.\\cos 45^\\circ-(-\\sin 35^\\circ).(-\\sin 45^\\circ)",
+    "=\\cos 45^\\circ\\cos 35^\\circ-\\sin 45^\\circ\\sin 35^\\circ",
+    "=\\cos(45^\\circ+35^\\circ)=\\cos 80^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 160^\\circ",
+   "theta": 80,
+   "variant": "rcr:cos:1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "cos(pi/36)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 155^\\circ.\\cos 150^\\circ+\\sin 150^\\circ.\\sin 385^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 155^\\circ=-\\cos 25^\\circ,\\quad \\cos 150^\\circ=-\\cos 30^\\circ",
+      "\\sin 150^\\circ=\\sin 30^\\circ,\\quad \\sin 385^\\circ=\\sin 25^\\circ",
+      "\\text{so the expression}=(-\\cos 25^\\circ).(-\\cos 30^\\circ)+\\sin 30^\\circ.\\sin 25^\\circ",
+      "=\\cos 30^\\circ\\cos 25^\\circ+\\sin 30^\\circ\\sin 25^\\circ",
+      "=\\cos(30^\\circ-25^\\circ)=\\cos 5^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 10^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 5^\\circ=p,\\ 5^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 5^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 10^\\circ=2\\sin 5^\\circ\\cos 5^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 155^\\circ.\\cos 150^\\circ+\\sin 150^\\circ.\\sin 385^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(30^\\circ-25^\\circ)=\\cos 5^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 10^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 30,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "cos(pi/36)",
+   "answer_reduce_latex": "\\cos 5^\\circ",
+   "beta": 25,
+   "expr_latex": "\\cos 155^\\circ.\\cos 150^\\circ+\\sin 150^\\circ.\\sin 385^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     155
+    ],
+    [
+     "cos",
+     150
+    ],
+    [
+     "sin",
+     150
+    ],
+    [
+     "sin",
+     385
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 5^\\circ=p,\\ 5^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 5^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 10^\\circ=2\\sin 5^\\circ\\cos 5^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": -1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\cos 155^\\circ=-\\cos 25^\\circ,\\quad \\cos 150^\\circ=-\\cos 30^\\circ",
+    "\\sin 150^\\circ=\\sin 30^\\circ,\\quad \\sin 385^\\circ=\\sin 25^\\circ",
+    "\\text{so the expression}=(-\\cos 25^\\circ).(-\\cos 30^\\circ)+\\sin 30^\\circ.\\sin 25^\\circ",
+    "=\\cos 30^\\circ\\cos 25^\\circ+\\sin 30^\\circ\\sin 25^\\circ",
+    "=\\cos(30^\\circ-25^\\circ)=\\cos 5^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 10^\\circ",
+   "theta": 5,
+   "variant": "rcr:cos:-1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "sin(pi/9)",
+   "1 - 2*p**2"
+  ],
+  "card": {
+   "display_math": "\\cos 400^\\circ.\\sin 120^\\circ+\\cos 240^\\circ.\\sin 140^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 400^\\circ=\\cos 40^\\circ,\\quad \\sin 120^\\circ=\\sin 60^\\circ",
+      "\\cos 240^\\circ=-\\cos 60^\\circ,\\quad \\sin 140^\\circ=\\sin 40^\\circ",
+      "\\text{so the expression}=\\cos 40^\\circ.\\sin 60^\\circ+(-\\cos 60^\\circ).\\sin 40^\\circ",
+      "=\\sin 60^\\circ\\cos 40^\\circ-\\cos 60^\\circ\\sin 40^\\circ",
+      "=\\sin(60^\\circ-40^\\circ)=\\sin 20^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 40^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 40^\\circ=1-2\\sin^2 20^\\circ",
+      "=1-2p^2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 400^\\circ.\\sin 120^\\circ+\\cos 240^\\circ.\\sin 140^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(60^\\circ-40^\\circ)=\\sin 20^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 40^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=1-2p^2"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 60,
+   "answer_hence": "1 - 2*p**2",
+   "answer_reduce": "sin(pi/9)",
+   "answer_reduce_latex": "\\sin 20^\\circ",
+   "beta": 40,
+   "expr_latex": "\\cos 400^\\circ.\\sin 120^\\circ+\\cos 240^\\circ.\\sin 140^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "cos",
+     400
+    ],
+    [
+     "sin",
+     120
+    ],
+    [
+     "cos",
+     240
+    ],
+    [
+     "sin",
+     140
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 40^\\circ=1-2\\sin^2 20^\\circ",
+    "=1-2p^2"
+   ],
+   "op": -1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\cos 400^\\circ=\\cos 40^\\circ,\\quad \\sin 120^\\circ=\\sin 60^\\circ",
+    "\\cos 240^\\circ=-\\cos 60^\\circ,\\quad \\sin 140^\\circ=\\sin 40^\\circ",
+    "\\text{so the expression}=\\cos 40^\\circ.\\sin 60^\\circ+(-\\cos 60^\\circ).\\sin 40^\\circ",
+    "=\\sin 60^\\circ\\cos 40^\\circ-\\cos 60^\\circ\\sin 40^\\circ",
+    "=\\sin(60^\\circ-40^\\circ)=\\sin 20^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 40^\\circ",
+   "theta": 20,
+   "variant": "rcr:sin:-1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "cos(2*pi/9)",
+   "2*p**2 - 1"
+  ],
+  "card": {
+   "display_math": "\\cos 135^\\circ.\\cos 185^\\circ-\\sin 405^\\circ.\\sin 355^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 135^\\circ=-\\cos 45^\\circ,\\quad \\cos 185^\\circ=-\\cos 5^\\circ",
+      "\\sin 405^\\circ=\\sin 45^\\circ,\\quad \\sin 355^\\circ=-\\sin 5^\\circ",
+      "\\text{so the expression}=(-\\cos 45^\\circ).(-\\cos 5^\\circ)-\\sin 45^\\circ.(-\\sin 5^\\circ)",
+      "=\\cos 45^\\circ\\cos 5^\\circ+\\sin 45^\\circ\\sin 5^\\circ",
+      "=\\cos(45^\\circ-5^\\circ)=\\cos 40^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 80^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 80^\\circ=2\\cos^2 40^\\circ-1",
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 135^\\circ.\\cos 185^\\circ-\\sin 405^\\circ.\\sin 355^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(45^\\circ-5^\\circ)=\\cos 40^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\cos 80^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p^2-1"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p**2 - 1",
+   "answer_reduce": "cos(2*pi/9)",
+   "answer_reduce_latex": "\\cos 40^\\circ",
+   "beta": 5,
+   "expr_latex": "\\cos 135^\\circ.\\cos 185^\\circ-\\sin 405^\\circ.\\sin 355^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     135
+    ],
+    [
+     "cos",
+     185
+    ],
+    [
+     "sin",
+     405
+    ],
+    [
+     "sin",
+     355
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 80^\\circ=2\\cos^2 40^\\circ-1",
+    "=2p^2-1"
+   ],
+   "op": -1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 135^\\circ=-\\cos 45^\\circ,\\quad \\cos 185^\\circ=-\\cos 5^\\circ",
+    "\\sin 405^\\circ=\\sin 45^\\circ,\\quad \\sin 355^\\circ=-\\sin 5^\\circ",
+    "\\text{so the expression}=(-\\cos 45^\\circ).(-\\cos 5^\\circ)-\\sin 45^\\circ.(-\\sin 5^\\circ)",
+    "=\\cos 45^\\circ\\cos 5^\\circ+\\sin 45^\\circ\\sin 5^\\circ",
+    "=\\cos(45^\\circ-5^\\circ)=\\cos 40^\\circ"
+   ],
+   "target": "cos",
+   "target_latex": "\\cos 80^\\circ",
+   "theta": 40,
+   "variant": "rcr:cos:-1:cos"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "sin(17*pi/36)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\sin 135^\\circ.\\cos 320^\\circ+\\cos 135^\\circ.\\sin 220^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\sin 135^\\circ=\\sin 45^\\circ,\\quad \\cos 320^\\circ=\\cos 40^\\circ",
+      "\\cos 135^\\circ=-\\cos 45^\\circ,\\quad \\sin 220^\\circ=-\\sin 40^\\circ",
+      "\\text{so the expression}=\\sin 45^\\circ.\\cos 40^\\circ+(-\\cos 45^\\circ).(-\\sin 40^\\circ)",
+      "=\\sin 45^\\circ\\cos 40^\\circ+\\cos 45^\\circ\\sin 40^\\circ",
+      "=\\sin(45^\\circ+40^\\circ)=\\sin 85^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 170^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin 85^\\circ=p,\\ 85^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 85^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 170^\\circ=2\\sin 85^\\circ\\cos 85^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\sin 135^\\circ.\\cos 320^\\circ+\\cos 135^\\circ.\\sin 220^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(45^\\circ+40^\\circ)=\\sin 85^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 170^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "sin(17*pi/36)",
+   "answer_reduce_latex": "\\sin 85^\\circ",
+   "beta": 40,
+   "expr_latex": "\\sin 135^\\circ.\\cos 320^\\circ+\\cos 135^\\circ.\\sin 220^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "sin",
+     135
+    ],
+    [
+     "cos",
+     320
+    ],
+    [
+     "cos",
+     135
+    ],
+    [
+     "sin",
+     220
+    ]
+   ],
+   "hence_steps": [
+    "\\sin 85^\\circ=p,\\ 85^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 85^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 170^\\circ=2\\sin 85^\\circ\\cos 85^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": 1,
+   "printed_sign": 1,
+   "reduce_steps": [
+    "\\sin 135^\\circ=\\sin 45^\\circ,\\quad \\cos 320^\\circ=\\cos 40^\\circ",
+    "\\cos 135^\\circ=-\\cos 45^\\circ,\\quad \\sin 220^\\circ=-\\sin 40^\\circ",
+    "\\text{so the expression}=\\sin 45^\\circ.\\cos 40^\\circ+(-\\cos 45^\\circ).(-\\sin 40^\\circ)",
+    "=\\sin 45^\\circ\\cos 40^\\circ+\\cos 45^\\circ\\sin 40^\\circ",
+    "=\\sin(45^\\circ+40^\\circ)=\\sin 85^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 170^\\circ",
+   "theta": 85,
+   "variant": "rcr:sin:1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "cos(7*pi/36)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 225^\\circ.\\cos 170^\\circ-\\sin 190^\\circ.\\sin 135^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 225^\\circ=-\\cos 45^\\circ,\\quad \\cos 170^\\circ=-\\cos 10^\\circ",
+      "\\sin 190^\\circ=-\\sin 10^\\circ,\\quad \\sin 135^\\circ=\\sin 45^\\circ",
+      "\\text{so the expression}=(-\\cos 45^\\circ).(-\\cos 10^\\circ)-(-\\sin 10^\\circ).\\sin 45^\\circ",
+      "=\\cos 45^\\circ\\cos 10^\\circ+\\sin 45^\\circ\\sin 10^\\circ",
+      "=\\cos(45^\\circ-10^\\circ)=\\cos 35^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 70^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\cos 35^\\circ=p,\\ 35^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 35^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 70^\\circ=2\\sin 35^\\circ\\cos 35^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 225^\\circ.\\cos 170^\\circ-\\sin 190^\\circ.\\sin 135^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\cos(45^\\circ-10^\\circ)=\\cos 35^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 70^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "cos(7*pi/36)",
+   "answer_reduce_latex": "\\cos 35^\\circ",
+   "beta": 10,
+   "expr_latex": "\\cos 225^\\circ.\\cos 170^\\circ-\\sin 190^\\circ.\\sin 135^\\circ",
+   "f": "cos",
+   "factors": [
+    [
+     "cos",
+     225
+    ],
+    [
+     "cos",
+     170
+    ],
+    [
+     "sin",
+     190
+    ],
+    [
+     "sin",
+     135
+    ]
+   ],
+   "hence_steps": [
+    "\\cos 35^\\circ=p,\\ 35^\\circ\\text{ acute}\\ \\Rightarrow\\ \\sin 35^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 70^\\circ=2\\sin 35^\\circ\\cos 35^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": -1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 225^\\circ=-\\cos 45^\\circ,\\quad \\cos 170^\\circ=-\\cos 10^\\circ",
+    "\\sin 190^\\circ=-\\sin 10^\\circ,\\quad \\sin 135^\\circ=\\sin 45^\\circ",
+    "\\text{so the expression}=(-\\cos 45^\\circ).(-\\cos 10^\\circ)-(-\\sin 10^\\circ).\\sin 45^\\circ",
+    "=\\cos 45^\\circ\\cos 10^\\circ+\\sin 45^\\circ\\sin 10^\\circ",
+    "=\\cos(45^\\circ-10^\\circ)=\\cos 35^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 70^\\circ",
+   "theta": 35,
+   "variant": "rcr:cos:-1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "sin(7*pi/36)",
+   "2*p*sqrt(1 - p**2)"
+  ],
+  "card": {
+   "display_math": "\\cos 170^\\circ.\\sin 225^\\circ-\\cos 315^\\circ.\\sin 370^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "\\cos 170^\\circ=-\\cos 10^\\circ,\\quad \\sin 225^\\circ=-\\sin 45^\\circ",
+      "\\cos 315^\\circ=\\cos 45^\\circ,\\quad \\sin 370^\\circ=\\sin 10^\\circ",
+      "\\text{so the expression}=(-\\cos 10^\\circ).(-\\sin 45^\\circ)-\\cos 45^\\circ.\\sin 10^\\circ",
+      "=\\sin 45^\\circ\\cos 10^\\circ-\\cos 45^\\circ\\sin 10^\\circ",
+      "=\\sin(45^\\circ-10^\\circ)=\\sin 35^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 70^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\sin 35^\\circ=p,\\ 35^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 35^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+      "\\sin 70^\\circ=2\\sin 35^\\circ\\cos 35^\\circ",
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "\\cos 170^\\circ.\\sin 225^\\circ-\\cos 315^\\circ.\\sin 370^\\circ",
+   "graph_svg": null,
+   "instruction": "Given:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Without using a calculator, simplify the expression above to a single trigonometric ratio.",
+     "marks": 5,
+     "memo_steps": [
+      "=\\sin(45^\\circ-10^\\circ)=\\sin 35^\\circ"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Hence, if the expression above equals $p$, determine $\\sin 70^\\circ$ in terms of $p$.",
+     "marks": 3,
+     "memo_steps": [
+      "=2p\\sqrt{1-p^2}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "alpha": 45,
+   "answer_hence": "2*p*sqrt(1 - p**2)",
+   "answer_reduce": "sin(7*pi/36)",
+   "answer_reduce_latex": "\\sin 35^\\circ",
+   "beta": 10,
+   "expr_latex": "\\cos 170^\\circ.\\sin 225^\\circ-\\cos 315^\\circ.\\sin 370^\\circ",
+   "f": "sin",
+   "factors": [
+    [
+     "cos",
+     170
+    ],
+    [
+     "sin",
+     225
+    ],
+    [
+     "cos",
+     315
+    ],
+    [
+     "sin",
+     370
+    ]
+   ],
+   "hence_steps": [
+    "\\sin 35^\\circ=p,\\ 35^\\circ\\text{ acute}\\ \\Rightarrow\\ \\cos 35^\\circ=\\sqrt{1-p^2}\\quad\\text{(the triangle with hypotenuse }1\\text{)}",
+    "\\sin 70^\\circ=2\\sin 35^\\circ\\cos 35^\\circ",
+    "=2p\\sqrt{1-p^2}"
+   ],
+   "op": -1,
+   "printed_sign": -1,
+   "reduce_steps": [
+    "\\cos 170^\\circ=-\\cos 10^\\circ,\\quad \\sin 225^\\circ=-\\sin 45^\\circ",
+    "\\cos 315^\\circ=\\cos 45^\\circ,\\quad \\sin 370^\\circ=\\sin 10^\\circ",
+    "\\text{so the expression}=(-\\cos 10^\\circ).(-\\sin 45^\\circ)-\\cos 45^\\circ.\\sin 10^\\circ",
+    "=\\sin 45^\\circ\\cos 10^\\circ-\\cos 45^\\circ\\sin 10^\\circ",
+    "=\\sin(45^\\circ-10^\\circ)=\\sin 35^\\circ"
+   ],
+   "target": "sin",
+   "target_latex": "\\sin 70^\\circ",
+   "theta": 35,
+   "variant": "rcr:sin:-1:sin"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_reduce",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "answer_hence"
+   }
+  ]
+ }
+}

@@ -1,0 +1,4772 @@
+{
+ "0": {
+  "canonicals": [
+   "8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2d6aedd05c0579f4",
+   "instruction": "Two circles touch internally at $G$, and $MG$ is a tangent to both at $G$. The chords $GH$ and $GJ$ of the larger circle cut the smaller circle at $K$ and $L$, and $HJ$ is drawn. The tangent to the larger circle at $J$ meets $MG$ produced at $N$, and $KL$ produced meets $NJ$ at $P$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle GKL\\ |||\\ \\triangle GHJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle GKL\\text{ and }\\triangle GHJ:",
+      "\\hat{G}_2 = \\hat{G}_2\\quad(\\text{common})",
+      "\\hat{G}_1 = \\hat{L}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{G}_1 = \\hat{J}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{L}_1 = \\hat{J}_1",
+      "\\hat{G}_3 = \\hat{K}_1\\text{ and }\\hat{G}_3 = \\hat{H}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{K}_1 = \\hat{H}",
+      "\\therefore \\triangle GKL\\ |||\\ \\triangle GHJ\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $GK : GH = 2 : 3$ and $LJ = 4\\text{ cm}$. Calculate the length of $GL$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{K}_1 = \\hat{H}\\quad(\\text{proved})",
+      "\\therefore KL \\parallel HJ\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{GK}{KH} = \\frac{GL}{LJ}\\quad(\\text{prop theorem; }KL \\parallel HJ)",
+      "2 = \\frac{GL}{4}",
+      "GL = 4 \\times 2 = 8\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LP \\cdot JH = LJ \\cdot JG$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle LJP\\text{ and }\\triangle JHG:",
+      "\\hat{L}_3 = \\hat{J}_1\\quad(\\text{alt }\\angle\\text{s; }KL \\parallel HJ)",
+      "\\hat{J}_2 = \\hat{H}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_1 = \\hat{G}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle LJP\\ |||\\ \\triangle JHG\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{LP}{JG} = \\frac{LJ}{JH}",
+      "\\therefore LP \\cdot JH = LJ \\cdot JG"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{3\\,GK}$.",
+     "marks": 5,
+     "memo_steps": [
+      "LJ = \\frac{LP \\cdot JH}{JG}\\quad(\\text{from the previous part})",
+      "\\frac{LJ}{GJ} = \\frac{KH}{GH}\\quad(\\text{prop theorem; }KL \\parallel HJ)",
+      "\\therefore LJ = \\frac{GJ \\cdot KH}{GH}",
+      "LJ^2 = \\frac{LP \\cdot JH}{JG} \\times \\frac{GJ \\cdot KH}{GH} = \\frac{LP \\cdot JH \\cdot KH}{GH}",
+      "GH = \\frac{3}{2}\\,GK\\quad(GK : GH = 2 : 3)",
+      "\\therefore LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{3\\,GK}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2d6aedd05c0579f4",
+   "instruction": "Two circles touch internally at $G$, and $MG$ is a tangent to both at $G$. The chords $GH$ and $GJ$ of the larger circle cut the smaller circle at $K$ and $L$, and $HJ$ is drawn. The tangent to the larger circle at $J$ meets $MG$ produced at $N$, and $KL$ produced meets $NJ$ at $P$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle GKL\\ |||\\ \\triangle GHJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle GKL\\ |||\\ \\triangle GHJ\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $GK : GH = 2 : 3$ and $LJ = 4\\text{ cm}$. Calculate the length of $GL$.",
+     "marks": 4,
+     "memo_steps": [
+      "GL = 4 \\times 2 = 8\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LP \\cdot JH = LJ \\cdot JG$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore LP \\cdot JH = LJ \\cdot JG"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{3\\,GK}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{3\\,GK}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 8,
+   "answer_length": "8",
+   "ec": 4,
+   "given": "ec",
+   "labels": {
+    "A": "G",
+    "B": "H",
+    "C": "J",
+    "D": "K",
+    "E": "L",
+    "F": "M",
+    "G": "N",
+    "H": "P"
+   },
+   "m": 2,
+   "n": 3,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 348.4,
+    "scale": 0.904
+   },
+   "ratio_form": "product",
+   "tb": 148,
+   "tc": -25,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "46506f2785925c8e",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PST\\text{ and }\\triangle PQR:",
+      "\\hat{P}_2 = \\hat{P}_2\\quad(\\text{common})",
+      "\\hat{P}_1 = \\hat{T}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{T}_1 = \\hat{R}_1",
+      "\\hat{P}_3 = \\hat{S}_1\\text{ and }\\hat{P}_3 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{S}_1 = \\hat{Q}",
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 1 : 3$ and $TR = 10\\text{ cm}$. Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = \\hat{Q}\\quad(\\text{proved})",
+      "\\therefore ST \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PS}{SQ} = \\frac{PT}{TR}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\frac{1}{2} = \\frac{PT}{10}",
+      "PT = 10 \\times \\frac{1}{2} = 5\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{TW}{TR} = \\frac{RP}{RQ}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRW\\text{ and }\\triangle RQP:",
+      "\\hat{T}_3 = \\hat{R}_1\\quad(\\text{alt }\\angle\\text{s; }ST \\parallel QR)",
+      "\\hat{R}_2 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_1 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle TRW\\ |||\\ \\triangle RQP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{TW}{RP} = \\frac{TR}{RQ}",
+      "\\therefore \\frac{TW}{TR} = \\frac{RP}{RQ}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "TR = \\frac{TW \\cdot RQ}{RP}\\quad(\\text{from the previous part})",
+      "\\frac{TR}{PR} = \\frac{SQ}{PQ}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\therefore TR = \\frac{PR \\cdot SQ}{PQ}",
+      "TR^2 = \\frac{TW \\cdot RQ}{RP} \\times \\frac{PR \\cdot SQ}{PQ} = \\frac{TW \\cdot RQ \\cdot SQ}{PQ}",
+      "PQ = 3\\,PS\\quad(PS : PQ = 1 : 3)",
+      "\\therefore TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "46506f2785925c8e",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 1 : 3$ and $TR = 10\\text{ cm}$. Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "PT = 10 \\times \\frac{1}{2} = 5\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{TW}{TR} = \\frac{RP}{RQ}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{TW}{TR} = \\frac{RP}{RQ}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 5,
+   "answer_length": "5",
+   "ec": 10,
+   "given": "ec",
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V",
+    "H": "W"
+   },
+   "m": 1,
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 175.6,
+    "scale": 0.984
+   },
+   "ratio_form": "quotient",
+   "tb": 158,
+   "tc": 27,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "081abf337b6731a1",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ADE\\text{ and }\\triangle ABC:",
+      "\\hat{A}_2 = \\hat{A}_2\\quad(\\text{common})",
+      "\\hat{A}_1 = \\hat{E}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{A}_1 = \\hat{C}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{E}_1 = \\hat{C}_1",
+      "\\hat{A}_3 = \\hat{D}_1\\text{ and }\\hat{A}_3 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_1 = \\hat{B}",
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 4$ and $AE = 4\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = \\hat{B}\\quad(\\text{proved})",
+      "\\therefore DE \\parallel BC\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AD}{DB} = \\frac{AE}{EC}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\frac{1}{3} = \\frac{4}{EC}",
+      "EC = 4 \\times 3 = 12\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EH \\cdot CB = EC \\cdot CA$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ECH\\text{ and }\\triangle CBA:",
+      "\\hat{E}_3 = \\hat{C}_1\\quad(\\text{alt }\\angle\\text{s; }DE \\parallel BC)",
+      "\\hat{C}_2 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{H}_1 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle ECH\\ |||\\ \\triangle CBA\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{EH}{CA} = \\frac{EC}{CB}",
+      "\\therefore EH \\cdot CB = EC \\cdot CA"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "EC = \\frac{EH \\cdot CB}{CA}\\quad(\\text{from the previous part})",
+      "\\frac{EC}{AC} = \\frac{DB}{AB}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\therefore EC = \\frac{AC \\cdot DB}{AB}",
+      "EC^2 = \\frac{EH \\cdot CB}{CA} \\times \\frac{AC \\cdot DB}{AB} = \\frac{EH \\cdot CB \\cdot DB}{AB}",
+      "AB = 4\\,AD\\quad(AD : AB = 1 : 4)",
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "081abf337b6731a1",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 4$ and $AE = 4\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "EC = 4 \\times 3 = 12\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EH \\cdot CB = EC \\cdot CA$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore EH \\cdot CB = EC \\cdot CA"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 4,
+   "answer_length": "12",
+   "ec": 12,
+   "given": "ae",
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "H": "H"
+   },
+   "m": 1,
+   "n": 4,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 118.0,
+    "scale": 0.887
+   },
+   "ratio_form": "product",
+   "tb": 154,
+   "tc": 32,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "09187a41b908600e",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PST\\text{ and }\\triangle PQR:",
+      "\\hat{P}_2 = \\hat{P}_2\\quad(\\text{common})",
+      "\\hat{P}_1 = \\hat{T}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{T}_1 = \\hat{R}_1",
+      "\\hat{P}_3 = \\hat{S}_1\\text{ and }\\hat{P}_3 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{S}_1 = \\hat{Q}",
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 2 : 3$ and $PT = 10\\text{ cm}$. Calculate the length of $TR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = \\hat{Q}\\quad(\\text{proved})",
+      "\\therefore ST \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PS}{SQ} = \\frac{PT}{TR}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "2 = \\frac{10}{TR}",
+      "TR = 10 \\times \\frac{1}{2} = 5\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TW \\cdot RQ = TR \\cdot RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRW\\text{ and }\\triangle RQP:",
+      "\\hat{T}_3 = \\hat{R}_1\\quad(\\text{alt }\\angle\\text{s; }ST \\parallel QR)",
+      "\\hat{R}_2 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_1 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle TRW\\ |||\\ \\triangle RQP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{TW}{RP} = \\frac{TR}{RQ}",
+      "\\therefore TW \\cdot RQ = TR \\cdot RP"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{3\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "TR = \\frac{TW \\cdot RQ}{RP}\\quad(\\text{from the previous part})",
+      "\\frac{TR}{PR} = \\frac{SQ}{PQ}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\therefore TR = \\frac{PR \\cdot SQ}{PQ}",
+      "TR^2 = \\frac{TW \\cdot RQ}{RP} \\times \\frac{PR \\cdot SQ}{PQ} = \\frac{TW \\cdot RQ \\cdot SQ}{PQ}",
+      "PQ = \\frac{3}{2}\\,PS\\quad(PS : PQ = 2 : 3)",
+      "\\therefore TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{3\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "09187a41b908600e",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 2 : 3$ and $PT = 10\\text{ cm}$. Calculate the length of $TR$.",
+     "marks": 4,
+     "memo_steps": [
+      "TR = 10 \\times \\frac{1}{2} = 5\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TW \\cdot RQ = TR \\cdot RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore TW \\cdot RQ = TR \\cdot RP"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{3\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{3\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 10,
+   "answer_length": "5",
+   "ec": 5,
+   "given": "ae",
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V",
+    "H": "W"
+   },
+   "m": 2,
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 226.8,
+    "scale": 0.969
+   },
+   "ratio_form": "product",
+   "tb": 166,
+   "tc": 29,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "569722a44d02059f",
+   "instruction": "Two circles touch internally at $G$, and $MG$ is a tangent to both at $G$. The chords $GH$ and $GJ$ of the larger circle cut the smaller circle at $K$ and $L$, and $HJ$ is drawn. The tangent to the larger circle at $J$ meets $MG$ produced at $N$, and $KL$ produced meets $NJ$ at $P$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle GKL\\ |||\\ \\triangle GHJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle GKL\\text{ and }\\triangle GHJ:",
+      "\\hat{G}_2 = \\hat{G}_2\\quad(\\text{common})",
+      "\\hat{G}_1 = \\hat{L}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{G}_1 = \\hat{J}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{L}_1 = \\hat{J}_1",
+      "\\hat{G}_3 = \\hat{K}_1\\text{ and }\\hat{G}_3 = \\hat{H}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{K}_1 = \\hat{H}",
+      "\\therefore \\triangle GKL\\ |||\\ \\triangle GHJ\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $GK : GH = 2 : 3$ and $GL = 8\\text{ cm}$. Calculate the length of $LJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{K}_1 = \\hat{H}\\quad(\\text{proved})",
+      "\\therefore KL \\parallel HJ\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{GK}{KH} = \\frac{GL}{LJ}\\quad(\\text{prop theorem; }KL \\parallel HJ)",
+      "2 = \\frac{8}{LJ}",
+      "LJ = 8 \\times \\frac{1}{2} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{LP}{LJ} = \\frac{JG}{JH}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle LJP\\text{ and }\\triangle JHG:",
+      "\\hat{L}_3 = \\hat{J}_1\\quad(\\text{alt }\\angle\\text{s; }KL \\parallel HJ)",
+      "\\hat{J}_2 = \\hat{H}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_1 = \\hat{G}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle LJP\\ |||\\ \\triangle JHG\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{LP}{JG} = \\frac{LJ}{JH}",
+      "\\therefore \\frac{LP}{LJ} = \\frac{JG}{JH}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{3\\,GK}$.",
+     "marks": 5,
+     "memo_steps": [
+      "LJ = \\frac{LP \\cdot JH}{JG}\\quad(\\text{from the previous part})",
+      "\\frac{LJ}{GJ} = \\frac{KH}{GH}\\quad(\\text{prop theorem; }KL \\parallel HJ)",
+      "\\therefore LJ = \\frac{GJ \\cdot KH}{GH}",
+      "LJ^2 = \\frac{LP \\cdot JH}{JG} \\times \\frac{GJ \\cdot KH}{GH} = \\frac{LP \\cdot JH \\cdot KH}{GH}",
+      "GH = \\frac{3}{2}\\,GK\\quad(GK : GH = 2 : 3)",
+      "\\therefore LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{3\\,GK}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "569722a44d02059f",
+   "instruction": "Two circles touch internally at $G$, and $MG$ is a tangent to both at $G$. The chords $GH$ and $GJ$ of the larger circle cut the smaller circle at $K$ and $L$, and $HJ$ is drawn. The tangent to the larger circle at $J$ meets $MG$ produced at $N$, and $KL$ produced meets $NJ$ at $P$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle GKL\\ |||\\ \\triangle GHJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle GKL\\ |||\\ \\triangle GHJ\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $GK : GH = 2 : 3$ and $GL = 8\\text{ cm}$. Calculate the length of $LJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "LJ = 8 \\times \\frac{1}{2} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{LP}{LJ} = \\frac{JG}{JH}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{LP}{LJ} = \\frac{JG}{JH}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{3\\,GK}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{3\\,GK}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 8,
+   "answer_length": "4",
+   "ec": 4,
+   "given": "ae",
+   "labels": {
+    "A": "G",
+    "B": "H",
+    "C": "J",
+    "D": "K",
+    "E": "L",
+    "F": "M",
+    "G": "N",
+    "H": "P"
+   },
+   "m": 2,
+   "n": 3,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 358.8,
+    "scale": 0.922
+   },
+   "ratio_form": "quotient",
+   "tb": 129,
+   "tc": 37,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "12"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "bf1fa31501138a03",
+   "instruction": "Two circles touch internally at $G$, and $MG$ is a tangent to both at $G$. The chords $GH$ and $GJ$ of the larger circle cut the smaller circle at $K$ and $L$, and $HJ$ is drawn. The tangent to the larger circle at $J$ meets $MG$ produced at $N$, and $KL$ produced meets $NJ$ at $P$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle GKL\\ |||\\ \\triangle GHJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle GKL\\text{ and }\\triangle GHJ:",
+      "\\hat{G}_2 = \\hat{G}_2\\quad(\\text{common})",
+      "\\hat{G}_1 = \\hat{L}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{G}_1 = \\hat{J}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{L}_1 = \\hat{J}_1",
+      "\\hat{G}_3 = \\hat{K}_1\\text{ and }\\hat{G}_3 = \\hat{H}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{K}_1 = \\hat{H}",
+      "\\therefore \\triangle GKL\\ |||\\ \\triangle GHJ\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $GK : GH = 2 : 5$ and $GL = 8\\text{ cm}$. Calculate the length of $LJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{K}_1 = \\hat{H}\\quad(\\text{proved})",
+      "\\therefore KL \\parallel HJ\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{GK}{KH} = \\frac{GL}{LJ}\\quad(\\text{prop theorem; }KL \\parallel HJ)",
+      "\\frac{2}{3} = \\frac{8}{LJ}",
+      "LJ = 8 \\times \\frac{3}{2} = 12\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{LP}{LJ} = \\frac{JG}{JH}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle LJP\\text{ and }\\triangle JHG:",
+      "\\hat{L}_3 = \\hat{J}_1\\quad(\\text{alt }\\angle\\text{s; }KL \\parallel HJ)",
+      "\\hat{J}_2 = \\hat{H}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_1 = \\hat{G}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle LJP\\ |||\\ \\triangle JHG\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{LP}{JG} = \\frac{LJ}{JH}",
+      "\\therefore \\frac{LP}{LJ} = \\frac{JG}{JH}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{5\\,GK}$.",
+     "marks": 5,
+     "memo_steps": [
+      "LJ = \\frac{LP \\cdot JH}{JG}\\quad(\\text{from the previous part})",
+      "\\frac{LJ}{GJ} = \\frac{KH}{GH}\\quad(\\text{prop theorem; }KL \\parallel HJ)",
+      "\\therefore LJ = \\frac{GJ \\cdot KH}{GH}",
+      "LJ^2 = \\frac{LP \\cdot JH}{JG} \\times \\frac{GJ \\cdot KH}{GH} = \\frac{LP \\cdot JH \\cdot KH}{GH}",
+      "GH = \\frac{5}{2}\\,GK\\quad(GK : GH = 2 : 5)",
+      "\\therefore LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{5\\,GK}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "bf1fa31501138a03",
+   "instruction": "Two circles touch internally at $G$, and $MG$ is a tangent to both at $G$. The chords $GH$ and $GJ$ of the larger circle cut the smaller circle at $K$ and $L$, and $HJ$ is drawn. The tangent to the larger circle at $J$ meets $MG$ produced at $N$, and $KL$ produced meets $NJ$ at $P$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle GKL\\ |||\\ \\triangle GHJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle GKL\\ |||\\ \\triangle GHJ\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $GK : GH = 2 : 5$ and $GL = 8\\text{ cm}$. Calculate the length of $LJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "LJ = 8 \\times \\frac{3}{2} = 12\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{LP}{LJ} = \\frac{JG}{JH}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{LP}{LJ} = \\frac{JG}{JH}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{5\\,GK}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore LJ^2 = \\frac{2\\,LP \\cdot JH \\cdot KH}{5\\,GK}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 8,
+   "answer_length": "12",
+   "ec": 12,
+   "given": "ae",
+   "labels": {
+    "A": "G",
+    "B": "H",
+    "C": "J",
+    "D": "K",
+    "E": "L",
+    "F": "M",
+    "G": "N",
+    "H": "P"
+   },
+   "m": 2,
+   "n": 5,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 301.6,
+    "scale": 0.941
+   },
+   "ratio_form": "quotient",
+   "tb": 163,
+   "tc": -3,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e66fa7113ac1db2f",
+   "instruction": "Two circles touch internally at $K$, and $QK$ is a tangent to both at $K$. The chords $KL$ and $KM$ of the larger circle cut the smaller circle at $N$ and $P$, and $LM$ is drawn. The tangent to the larger circle at $M$ meets $QK$ produced at $R$, and $NP$ produced meets $RM$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KNP\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle KNP\\text{ and }\\triangle KLM:",
+      "\\hat{K}_2 = \\hat{K}_2\\quad(\\text{common})",
+      "\\hat{K}_1 = \\hat{P}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{K}_1 = \\hat{M}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_1 = \\hat{M}_1",
+      "\\hat{K}_3 = \\hat{N}_1\\text{ and }\\hat{K}_3 = \\hat{L}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{N}_1 = \\hat{L}",
+      "\\therefore \\triangle KNP\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $KN : KL = 1 : 2$ and $PM = 4\\text{ cm}$. Calculate the length of $KP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{N}_1 = \\hat{L}\\quad(\\text{proved})",
+      "\\therefore NP \\parallel LM\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{KN}{NL} = \\frac{KP}{PM}\\quad(\\text{prop theorem; }NP \\parallel LM)",
+      "1 = \\frac{KP}{4}",
+      "KP = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PS}{PM} = \\frac{MK}{ML}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PMS\\text{ and }\\triangle MLK:",
+      "\\hat{P}_3 = \\hat{M}_1\\quad(\\text{alt }\\angle\\text{s; }NP \\parallel LM)",
+      "\\hat{M}_2 = \\hat{L}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{S}_1 = \\hat{K}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle PMS\\ |||\\ \\triangle MLK\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{PS}{MK} = \\frac{PM}{ML}",
+      "\\therefore \\frac{PS}{PM} = \\frac{MK}{ML}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PM^2 = \\frac{PS \\cdot ML \\cdot NL}{2\\,KN}$.",
+     "marks": 5,
+     "memo_steps": [
+      "PM = \\frac{PS \\cdot ML}{MK}\\quad(\\text{from the previous part})",
+      "\\frac{PM}{KM} = \\frac{NL}{KL}\\quad(\\text{prop theorem; }NP \\parallel LM)",
+      "\\therefore PM = \\frac{KM \\cdot NL}{KL}",
+      "PM^2 = \\frac{PS \\cdot ML}{MK} \\times \\frac{KM \\cdot NL}{KL} = \\frac{PS \\cdot ML \\cdot NL}{KL}",
+      "KL = 2\\,KN\\quad(KN : KL = 1 : 2)",
+      "\\therefore PM^2 = \\frac{PS \\cdot ML \\cdot NL}{2\\,KN}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e66fa7113ac1db2f",
+   "instruction": "Two circles touch internally at $K$, and $QK$ is a tangent to both at $K$. The chords $KL$ and $KM$ of the larger circle cut the smaller circle at $N$ and $P$, and $LM$ is drawn. The tangent to the larger circle at $M$ meets $QK$ produced at $R$, and $NP$ produced meets $RM$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KNP\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle KNP\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $KN : KL = 1 : 2$ and $PM = 4\\text{ cm}$. Calculate the length of $KP$.",
+     "marks": 4,
+     "memo_steps": [
+      "KP = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{PS}{PM} = \\frac{MK}{ML}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{PS}{PM} = \\frac{MK}{ML}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PM^2 = \\frac{PS \\cdot ML \\cdot NL}{2\\,KN}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore PM^2 = \\frac{PS \\cdot ML \\cdot NL}{2\\,KN}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 4,
+   "answer_length": "4",
+   "ec": 4,
+   "given": "ec",
+   "labels": {
+    "A": "K",
+    "B": "L",
+    "C": "M",
+    "D": "N",
+    "E": "P",
+    "F": "Q",
+    "G": "R",
+    "H": "S"
+   },
+   "m": 1,
+   "n": 2,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 237.0,
+    "scale": 0.895
+   },
+   "ratio_form": "quotient",
+   "tb": 162,
+   "tc": 1,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "06c0bb67d18e122a",
+   "instruction": "Two circles touch internally at $K$, and $QK$ is a tangent to both at $K$. The chords $KL$ and $KM$ of the larger circle cut the smaller circle at $N$ and $P$, and $LM$ is drawn. The tangent to the larger circle at $M$ meets $QK$ produced at $R$, and $NP$ produced meets $RM$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KNP\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle KNP\\text{ and }\\triangle KLM:",
+      "\\hat{K}_2 = \\hat{K}_2\\quad(\\text{common})",
+      "\\hat{K}_1 = \\hat{P}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{K}_1 = \\hat{M}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_1 = \\hat{M}_1",
+      "\\hat{K}_3 = \\hat{N}_1\\text{ and }\\hat{K}_3 = \\hat{L}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{N}_1 = \\hat{L}",
+      "\\therefore \\triangle KNP\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $KN : KL = 1 : 3$ and $PM = 8\\text{ cm}$. Calculate the length of $KP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{N}_1 = \\hat{L}\\quad(\\text{proved})",
+      "\\therefore NP \\parallel LM\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{KN}{NL} = \\frac{KP}{PM}\\quad(\\text{prop theorem; }NP \\parallel LM)",
+      "\\frac{1}{2} = \\frac{KP}{8}",
+      "KP = 8 \\times \\frac{1}{2} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PS \\cdot ML = PM \\cdot MK$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PMS\\text{ and }\\triangle MLK:",
+      "\\hat{P}_3 = \\hat{M}_1\\quad(\\text{alt }\\angle\\text{s; }NP \\parallel LM)",
+      "\\hat{M}_2 = \\hat{L}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{S}_1 = \\hat{K}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle PMS\\ |||\\ \\triangle MLK\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{PS}{MK} = \\frac{PM}{ML}",
+      "\\therefore PS \\cdot ML = PM \\cdot MK"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PM^2 = \\frac{PS \\cdot ML \\cdot NL}{3\\,KN}$.",
+     "marks": 5,
+     "memo_steps": [
+      "PM = \\frac{PS \\cdot ML}{MK}\\quad(\\text{from the previous part})",
+      "\\frac{PM}{KM} = \\frac{NL}{KL}\\quad(\\text{prop theorem; }NP \\parallel LM)",
+      "\\therefore PM = \\frac{KM \\cdot NL}{KL}",
+      "PM^2 = \\frac{PS \\cdot ML}{MK} \\times \\frac{KM \\cdot NL}{KL} = \\frac{PS \\cdot ML \\cdot NL}{KL}",
+      "KL = 3\\,KN\\quad(KN : KL = 1 : 3)",
+      "\\therefore PM^2 = \\frac{PS \\cdot ML \\cdot NL}{3\\,KN}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "06c0bb67d18e122a",
+   "instruction": "Two circles touch internally at $K$, and $QK$ is a tangent to both at $K$. The chords $KL$ and $KM$ of the larger circle cut the smaller circle at $N$ and $P$, and $LM$ is drawn. The tangent to the larger circle at $M$ meets $QK$ produced at $R$, and $NP$ produced meets $RM$ at $S$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle KNP\\ |||\\ \\triangle KLM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle KNP\\ |||\\ \\triangle KLM\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $KN : KL = 1 : 3$ and $PM = 8\\text{ cm}$. Calculate the length of $KP$.",
+     "marks": 4,
+     "memo_steps": [
+      "KP = 8 \\times \\frac{1}{2} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PS \\cdot ML = PM \\cdot MK$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore PS \\cdot ML = PM \\cdot MK"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $PM^2 = \\frac{PS \\cdot ML \\cdot NL}{3\\,KN}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore PM^2 = \\frac{PS \\cdot ML \\cdot NL}{3\\,KN}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 4,
+   "answer_length": "4",
+   "ec": 8,
+   "given": "ec",
+   "labels": {
+    "A": "K",
+    "B": "L",
+    "C": "M",
+    "D": "N",
+    "E": "P",
+    "F": "Q",
+    "G": "R",
+    "H": "S"
+   },
+   "m": 1,
+   "n": 3,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 82.3,
+    "scale": 0.979
+   },
+   "ratio_form": "product",
+   "tb": 154,
+   "tc": 15,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "7bafe1000d690851",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PST\\text{ and }\\triangle PQR:",
+      "\\hat{P}_2 = \\hat{P}_2\\quad(\\text{common})",
+      "\\hat{P}_1 = \\hat{T}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{T}_1 = \\hat{R}_1",
+      "\\hat{P}_3 = \\hat{S}_1\\text{ and }\\hat{P}_3 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{S}_1 = \\hat{Q}",
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 2 : 5$ and $TR = 12\\text{ cm}$. Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = \\hat{Q}\\quad(\\text{proved})",
+      "\\therefore ST \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PS}{SQ} = \\frac{PT}{TR}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\frac{2}{3} = \\frac{PT}{12}",
+      "PT = 12 \\times \\frac{2}{3} = 8\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TW \\cdot RQ = TR \\cdot RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRW\\text{ and }\\triangle RQP:",
+      "\\hat{T}_3 = \\hat{R}_1\\quad(\\text{alt }\\angle\\text{s; }ST \\parallel QR)",
+      "\\hat{R}_2 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_1 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle TRW\\ |||\\ \\triangle RQP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{TW}{RP} = \\frac{TR}{RQ}",
+      "\\therefore TW \\cdot RQ = TR \\cdot RP"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "TR = \\frac{TW \\cdot RQ}{RP}\\quad(\\text{from the previous part})",
+      "\\frac{TR}{PR} = \\frac{SQ}{PQ}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\therefore TR = \\frac{PR \\cdot SQ}{PQ}",
+      "TR^2 = \\frac{TW \\cdot RQ}{RP} \\times \\frac{PR \\cdot SQ}{PQ} = \\frac{TW \\cdot RQ \\cdot SQ}{PQ}",
+      "PQ = \\frac{5}{2}\\,PS\\quad(PS : PQ = 2 : 5)",
+      "\\therefore TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "7bafe1000d690851",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 2 : 5$ and $TR = 12\\text{ cm}$. Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "PT = 12 \\times \\frac{2}{3} = 8\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TW \\cdot RQ = TR \\cdot RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore TW \\cdot RQ = TR \\cdot RP"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 8,
+   "answer_length": "8",
+   "ec": 12,
+   "given": "ec",
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V",
+    "H": "W"
+   },
+   "m": 2,
+   "n": 5,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 2.1,
+    "scale": 0.978
+   },
+   "ratio_form": "product",
+   "tb": 155,
+   "tc": 31,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ee1cd2f9113958f3",
+   "instruction": "Two circles touch internally at $G$, and $MG$ is a tangent to both at $G$. The chords $GH$ and $GJ$ of the larger circle cut the smaller circle at $K$ and $L$, and $HJ$ is drawn. The tangent to the larger circle at $J$ meets $MG$ produced at $N$, and $KL$ produced meets $NJ$ at $P$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle GKL\\ |||\\ \\triangle GHJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle GKL\\text{ and }\\triangle GHJ:",
+      "\\hat{G}_2 = \\hat{G}_2\\quad(\\text{common})",
+      "\\hat{G}_1 = \\hat{L}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{G}_1 = \\hat{J}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{L}_1 = \\hat{J}_1",
+      "\\hat{G}_3 = \\hat{K}_1\\text{ and }\\hat{G}_3 = \\hat{H}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{K}_1 = \\hat{H}",
+      "\\therefore \\triangle GKL\\ |||\\ \\triangle GHJ\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $GK : GH = 1 : 4$ and $LJ = 12\\text{ cm}$. Calculate the length of $GL$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{K}_1 = \\hat{H}\\quad(\\text{proved})",
+      "\\therefore KL \\parallel HJ\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{GK}{KH} = \\frac{GL}{LJ}\\quad(\\text{prop theorem; }KL \\parallel HJ)",
+      "\\frac{1}{3} = \\frac{GL}{12}",
+      "GL = 12 \\times \\frac{1}{3} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{LP}{LJ} = \\frac{JG}{JH}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle LJP\\text{ and }\\triangle JHG:",
+      "\\hat{L}_3 = \\hat{J}_1\\quad(\\text{alt }\\angle\\text{s; }KL \\parallel HJ)",
+      "\\hat{J}_2 = \\hat{H}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_1 = \\hat{G}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle LJP\\ |||\\ \\triangle JHG\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{LP}{JG} = \\frac{LJ}{JH}",
+      "\\therefore \\frac{LP}{LJ} = \\frac{JG}{JH}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LJ^2 = \\frac{LP \\cdot JH \\cdot KH}{4\\,GK}$.",
+     "marks": 5,
+     "memo_steps": [
+      "LJ = \\frac{LP \\cdot JH}{JG}\\quad(\\text{from the previous part})",
+      "\\frac{LJ}{GJ} = \\frac{KH}{GH}\\quad(\\text{prop theorem; }KL \\parallel HJ)",
+      "\\therefore LJ = \\frac{GJ \\cdot KH}{GH}",
+      "LJ^2 = \\frac{LP \\cdot JH}{JG} \\times \\frac{GJ \\cdot KH}{GH} = \\frac{LP \\cdot JH \\cdot KH}{GH}",
+      "GH = 4\\,GK\\quad(GK : GH = 1 : 4)",
+      "\\therefore LJ^2 = \\frac{LP \\cdot JH \\cdot KH}{4\\,GK}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ee1cd2f9113958f3",
+   "instruction": "Two circles touch internally at $G$, and $MG$ is a tangent to both at $G$. The chords $GH$ and $GJ$ of the larger circle cut the smaller circle at $K$ and $L$, and $HJ$ is drawn. The tangent to the larger circle at $J$ meets $MG$ produced at $N$, and $KL$ produced meets $NJ$ at $P$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle GKL\\ |||\\ \\triangle GHJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle GKL\\ |||\\ \\triangle GHJ\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $GK : GH = 1 : 4$ and $LJ = 12\\text{ cm}$. Calculate the length of $GL$.",
+     "marks": 4,
+     "memo_steps": [
+      "GL = 12 \\times \\frac{1}{3} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{LP}{LJ} = \\frac{JG}{JH}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{LP}{LJ} = \\frac{JG}{JH}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LJ^2 = \\frac{LP \\cdot JH \\cdot KH}{4\\,GK}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore LJ^2 = \\frac{LP \\cdot JH \\cdot KH}{4\\,GK}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 4,
+   "answer_length": "4",
+   "ec": 12,
+   "given": "ec",
+   "labels": {
+    "A": "G",
+    "B": "H",
+    "C": "J",
+    "D": "K",
+    "E": "L",
+    "F": "M",
+    "G": "N",
+    "H": "P"
+   },
+   "m": 1,
+   "n": 4,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 359.4,
+    "scale": 0.859
+   },
+   "ratio_form": "quotient",
+   "tb": 144,
+   "tc": 23,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1951b7e274e9461d",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PST\\text{ and }\\triangle PQR:",
+      "\\hat{P}_2 = \\hat{P}_2\\quad(\\text{common})",
+      "\\hat{P}_1 = \\hat{T}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{T}_1 = \\hat{R}_1",
+      "\\hat{P}_3 = \\hat{S}_1\\text{ and }\\hat{P}_3 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{S}_1 = \\hat{Q}",
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 1 : 3$ and $TR = 10\\text{ cm}$. Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = \\hat{Q}\\quad(\\text{proved})",
+      "\\therefore ST \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PS}{SQ} = \\frac{PT}{TR}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\frac{1}{2} = \\frac{PT}{10}",
+      "PT = 10 \\times \\frac{1}{2} = 5\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TW \\cdot RQ = TR \\cdot RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRW\\text{ and }\\triangle RQP:",
+      "\\hat{T}_3 = \\hat{R}_1\\quad(\\text{alt }\\angle\\text{s; }ST \\parallel QR)",
+      "\\hat{R}_2 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_1 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle TRW\\ |||\\ \\triangle RQP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{TW}{RP} = \\frac{TR}{RQ}",
+      "\\therefore TW \\cdot RQ = TR \\cdot RP"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "TR = \\frac{TW \\cdot RQ}{RP}\\quad(\\text{from the previous part})",
+      "\\frac{TR}{PR} = \\frac{SQ}{PQ}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\therefore TR = \\frac{PR \\cdot SQ}{PQ}",
+      "TR^2 = \\frac{TW \\cdot RQ}{RP} \\times \\frac{PR \\cdot SQ}{PQ} = \\frac{TW \\cdot RQ \\cdot SQ}{PQ}",
+      "PQ = 3\\,PS\\quad(PS : PQ = 1 : 3)",
+      "\\therefore TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1951b7e274e9461d",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 1 : 3$ and $TR = 10\\text{ cm}$. Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "PT = 10 \\times \\frac{1}{2} = 5\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TW \\cdot RQ = TR \\cdot RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore TW \\cdot RQ = TR \\cdot RP"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 5,
+   "answer_length": "5",
+   "ec": 10,
+   "given": "ec",
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V",
+    "H": "W"
+   },
+   "m": 1,
+   "n": 3,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 323.7,
+    "scale": 0.868
+   },
+   "ratio_form": "product",
+   "tb": 156,
+   "tc": 7,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6b591545cd01db88",
+   "instruction": "Two circles touch internally at $G$, and $MG$ is a tangent to both at $G$. The chords $GH$ and $GJ$ of the larger circle cut the smaller circle at $K$ and $L$, and $HJ$ is drawn. The tangent to the larger circle at $J$ meets $MG$ produced at $N$, and $KL$ produced meets $NJ$ at $P$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle GKL\\ |||\\ \\triangle GHJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle GKL\\text{ and }\\triangle GHJ:",
+      "\\hat{G}_2 = \\hat{G}_2\\quad(\\text{common})",
+      "\\hat{G}_1 = \\hat{L}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{G}_1 = \\hat{J}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{L}_1 = \\hat{J}_1",
+      "\\hat{G}_3 = \\hat{K}_1\\text{ and }\\hat{G}_3 = \\hat{H}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{K}_1 = \\hat{H}",
+      "\\therefore \\triangle GKL\\ |||\\ \\triangle GHJ\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $GK : GH = 3 : 5$ and $GL = 6\\text{ cm}$. Calculate the length of $LJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{K}_1 = \\hat{H}\\quad(\\text{proved})",
+      "\\therefore KL \\parallel HJ\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{GK}{KH} = \\frac{GL}{LJ}\\quad(\\text{prop theorem; }KL \\parallel HJ)",
+      "\\frac{3}{2} = \\frac{6}{LJ}",
+      "LJ = 6 \\times \\frac{2}{3} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LP \\cdot JH = LJ \\cdot JG$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle LJP\\text{ and }\\triangle JHG:",
+      "\\hat{L}_3 = \\hat{J}_1\\quad(\\text{alt }\\angle\\text{s; }KL \\parallel HJ)",
+      "\\hat{J}_2 = \\hat{H}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{P}_1 = \\hat{G}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle LJP\\ |||\\ \\triangle JHG\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{LP}{JG} = \\frac{LJ}{JH}",
+      "\\therefore LP \\cdot JH = LJ \\cdot JG"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LJ^2 = \\frac{3\\,LP \\cdot JH \\cdot KH}{5\\,GK}$.",
+     "marks": 5,
+     "memo_steps": [
+      "LJ = \\frac{LP \\cdot JH}{JG}\\quad(\\text{from the previous part})",
+      "\\frac{LJ}{GJ} = \\frac{KH}{GH}\\quad(\\text{prop theorem; }KL \\parallel HJ)",
+      "\\therefore LJ = \\frac{GJ \\cdot KH}{GH}",
+      "LJ^2 = \\frac{LP \\cdot JH}{JG} \\times \\frac{GJ \\cdot KH}{GH} = \\frac{LP \\cdot JH \\cdot KH}{GH}",
+      "GH = \\frac{5}{3}\\,GK\\quad(GK : GH = 3 : 5)",
+      "\\therefore LJ^2 = \\frac{3\\,LP \\cdot JH \\cdot KH}{5\\,GK}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6b591545cd01db88",
+   "instruction": "Two circles touch internally at $G$, and $MG$ is a tangent to both at $G$. The chords $GH$ and $GJ$ of the larger circle cut the smaller circle at $K$ and $L$, and $HJ$ is drawn. The tangent to the larger circle at $J$ meets $MG$ produced at $N$, and $KL$ produced meets $NJ$ at $P$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle GKL\\ |||\\ \\triangle GHJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle GKL\\ |||\\ \\triangle GHJ\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $GK : GH = 3 : 5$ and $GL = 6\\text{ cm}$. Calculate the length of $LJ$.",
+     "marks": 4,
+     "memo_steps": [
+      "LJ = 6 \\times \\frac{2}{3} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LP \\cdot JH = LJ \\cdot JG$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore LP \\cdot JH = LJ \\cdot JG"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $LJ^2 = \\frac{3\\,LP \\cdot JH \\cdot KH}{5\\,GK}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore LJ^2 = \\frac{3\\,LP \\cdot JH \\cdot KH}{5\\,GK}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 6,
+   "answer_length": "4",
+   "ec": 4,
+   "given": "ae",
+   "labels": {
+    "A": "G",
+    "B": "H",
+    "C": "J",
+    "D": "K",
+    "E": "L",
+    "F": "M",
+    "G": "N",
+    "H": "P"
+   },
+   "m": 3,
+   "n": 5,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 358.9,
+    "scale": 0.893
+   },
+   "ratio_form": "product",
+   "tb": 100,
+   "tc": 36,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "cbba342a147d7b95",
+   "instruction": "Two circles touch internally at $M$, and $SM$ is a tangent to both at $M$. The chords $MN$ and $MP$ of the larger circle cut the smaller circle at $Q$ and $R$, and $NP$ is drawn. The tangent to the larger circle at $P$ meets $SM$ produced at $T$, and $QR$ produced meets $TP$ at $U$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MQR\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle MQR\\text{ and }\\triangle MNP:",
+      "\\hat{M}_2 = \\hat{M}_2\\quad(\\text{common})",
+      "\\hat{M}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_1 = \\hat{P}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{R}_1 = \\hat{P}_1",
+      "\\hat{M}_3 = \\hat{Q}_1\\text{ and }\\hat{M}_3 = \\hat{N}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{Q}_1 = \\hat{N}",
+      "\\therefore \\triangle MQR\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $MQ : MN = 1 : 2$ and $RP = 4\\text{ cm}$. Calculate the length of $MR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Q}_1 = \\hat{N}\\quad(\\text{proved})",
+      "\\therefore QR \\parallel NP\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{MQ}{QN} = \\frac{MR}{RP}\\quad(\\text{prop theorem; }QR \\parallel NP)",
+      "1 = \\frac{MR}{4}",
+      "MR = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{RU}{RP} = \\frac{PM}{PN}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle RPU\\text{ and }\\triangle PNM:",
+      "\\hat{R}_3 = \\hat{P}_1\\quad(\\text{alt }\\angle\\text{s; }QR \\parallel NP)",
+      "\\hat{P}_2 = \\hat{N}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{U}_1 = \\hat{M}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle RPU\\ |||\\ \\triangle PNM\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{RU}{PM} = \\frac{RP}{PN}",
+      "\\therefore \\frac{RU}{RP} = \\frac{PM}{PN}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP^2 = \\frac{RU \\cdot PN \\cdot QN}{2\\,MQ}$.",
+     "marks": 5,
+     "memo_steps": [
+      "RP = \\frac{RU \\cdot PN}{PM}\\quad(\\text{from the previous part})",
+      "\\frac{RP}{MP} = \\frac{QN}{MN}\\quad(\\text{prop theorem; }QR \\parallel NP)",
+      "\\therefore RP = \\frac{MP \\cdot QN}{MN}",
+      "RP^2 = \\frac{RU \\cdot PN}{PM} \\times \\frac{MP \\cdot QN}{MN} = \\frac{RU \\cdot PN \\cdot QN}{MN}",
+      "MN = 2\\,MQ\\quad(MQ : MN = 1 : 2)",
+      "\\therefore RP^2 = \\frac{RU \\cdot PN \\cdot QN}{2\\,MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "cbba342a147d7b95",
+   "instruction": "Two circles touch internally at $M$, and $SM$ is a tangent to both at $M$. The chords $MN$ and $MP$ of the larger circle cut the smaller circle at $Q$ and $R$, and $NP$ is drawn. The tangent to the larger circle at $P$ meets $SM$ produced at $T$, and $QR$ produced meets $TP$ at $U$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MQR\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle MQR\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $MQ : MN = 1 : 2$ and $RP = 4\\text{ cm}$. Calculate the length of $MR$.",
+     "marks": 4,
+     "memo_steps": [
+      "MR = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{RU}{RP} = \\frac{PM}{PN}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{RU}{RP} = \\frac{PM}{PN}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP^2 = \\frac{RU \\cdot PN \\cdot QN}{2\\,MQ}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore RP^2 = \\frac{RU \\cdot PN \\cdot QN}{2\\,MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 4,
+   "answer_length": "4",
+   "ec": 4,
+   "given": "ec",
+   "labels": {
+    "A": "M",
+    "B": "N",
+    "C": "P",
+    "D": "Q",
+    "E": "R",
+    "F": "S",
+    "G": "T",
+    "H": "U"
+   },
+   "m": 1,
+   "n": 2,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 218.4,
+    "scale": 0.937
+   },
+   "ratio_form": "quotient",
+   "tb": 141,
+   "tc": -9,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "4b8093196bfac9e6",
+   "instruction": "Two circles touch internally at $M$, and $SM$ is a tangent to both at $M$. The chords $MN$ and $MP$ of the larger circle cut the smaller circle at $Q$ and $R$, and $NP$ is drawn. The tangent to the larger circle at $P$ meets $SM$ produced at $T$, and $QR$ produced meets $TP$ at $U$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MQR\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle MQR\\text{ and }\\triangle MNP:",
+      "\\hat{M}_2 = \\hat{M}_2\\quad(\\text{common})",
+      "\\hat{M}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_1 = \\hat{P}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{R}_1 = \\hat{P}_1",
+      "\\hat{M}_3 = \\hat{Q}_1\\text{ and }\\hat{M}_3 = \\hat{N}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{Q}_1 = \\hat{N}",
+      "\\therefore \\triangle MQR\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $MQ : MN = 3 : 5$ and $RP = 4\\text{ cm}$. Calculate the length of $MR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Q}_1 = \\hat{N}\\quad(\\text{proved})",
+      "\\therefore QR \\parallel NP\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{MQ}{QN} = \\frac{MR}{RP}\\quad(\\text{prop theorem; }QR \\parallel NP)",
+      "\\frac{3}{2} = \\frac{MR}{4}",
+      "MR = 4 \\times \\frac{3}{2} = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{RU}{RP} = \\frac{PM}{PN}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle RPU\\text{ and }\\triangle PNM:",
+      "\\hat{R}_3 = \\hat{P}_1\\quad(\\text{alt }\\angle\\text{s; }QR \\parallel NP)",
+      "\\hat{P}_2 = \\hat{N}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{U}_1 = \\hat{M}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle RPU\\ |||\\ \\triangle PNM\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{RU}{PM} = \\frac{RP}{PN}",
+      "\\therefore \\frac{RU}{RP} = \\frac{PM}{PN}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP^2 = \\frac{3\\,RU \\cdot PN \\cdot QN}{5\\,MQ}$.",
+     "marks": 5,
+     "memo_steps": [
+      "RP = \\frac{RU \\cdot PN}{PM}\\quad(\\text{from the previous part})",
+      "\\frac{RP}{MP} = \\frac{QN}{MN}\\quad(\\text{prop theorem; }QR \\parallel NP)",
+      "\\therefore RP = \\frac{MP \\cdot QN}{MN}",
+      "RP^2 = \\frac{RU \\cdot PN}{PM} \\times \\frac{MP \\cdot QN}{MN} = \\frac{RU \\cdot PN \\cdot QN}{MN}",
+      "MN = \\frac{5}{3}\\,MQ\\quad(MQ : MN = 3 : 5)",
+      "\\therefore RP^2 = \\frac{3\\,RU \\cdot PN \\cdot QN}{5\\,MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "4b8093196bfac9e6",
+   "instruction": "Two circles touch internally at $M$, and $SM$ is a tangent to both at $M$. The chords $MN$ and $MP$ of the larger circle cut the smaller circle at $Q$ and $R$, and $NP$ is drawn. The tangent to the larger circle at $P$ meets $SM$ produced at $T$, and $QR$ produced meets $TP$ at $U$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MQR\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle MQR\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $MQ : MN = 3 : 5$ and $RP = 4\\text{ cm}$. Calculate the length of $MR$.",
+     "marks": 4,
+     "memo_steps": [
+      "MR = 4 \\times \\frac{3}{2} = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{RU}{RP} = \\frac{PM}{PN}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{RU}{RP} = \\frac{PM}{PN}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP^2 = \\frac{3\\,RU \\cdot PN \\cdot QN}{5\\,MQ}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore RP^2 = \\frac{3\\,RU \\cdot PN \\cdot QN}{5\\,MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 6,
+   "answer_length": "6",
+   "ec": 4,
+   "given": "ec",
+   "labels": {
+    "A": "M",
+    "B": "N",
+    "C": "P",
+    "D": "Q",
+    "E": "R",
+    "F": "S",
+    "G": "T",
+    "H": "U"
+   },
+   "m": 3,
+   "n": 5,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 9.7,
+    "scale": 0.911
+   },
+   "ratio_form": "quotient",
+   "tb": 114,
+   "tc": 3,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0f8bcfec8aa1bf69",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PST\\text{ and }\\triangle PQR:",
+      "\\hat{P}_2 = \\hat{P}_2\\quad(\\text{common})",
+      "\\hat{P}_1 = \\hat{T}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{T}_1 = \\hat{R}_1",
+      "\\hat{P}_3 = \\hat{S}_1\\text{ and }\\hat{P}_3 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{S}_1 = \\hat{Q}",
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 1 : 3$ and $TR = 8\\text{ cm}$. Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = \\hat{Q}\\quad(\\text{proved})",
+      "\\therefore ST \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PS}{SQ} = \\frac{PT}{TR}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\frac{1}{2} = \\frac{PT}{8}",
+      "PT = 8 \\times \\frac{1}{2} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TW \\cdot RQ = TR \\cdot RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRW\\text{ and }\\triangle RQP:",
+      "\\hat{T}_3 = \\hat{R}_1\\quad(\\text{alt }\\angle\\text{s; }ST \\parallel QR)",
+      "\\hat{R}_2 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_1 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle TRW\\ |||\\ \\triangle RQP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{TW}{RP} = \\frac{TR}{RQ}",
+      "\\therefore TW \\cdot RQ = TR \\cdot RP"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "TR = \\frac{TW \\cdot RQ}{RP}\\quad(\\text{from the previous part})",
+      "\\frac{TR}{PR} = \\frac{SQ}{PQ}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\therefore TR = \\frac{PR \\cdot SQ}{PQ}",
+      "TR^2 = \\frac{TW \\cdot RQ}{RP} \\times \\frac{PR \\cdot SQ}{PQ} = \\frac{TW \\cdot RQ \\cdot SQ}{PQ}",
+      "PQ = 3\\,PS\\quad(PS : PQ = 1 : 3)",
+      "\\therefore TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0f8bcfec8aa1bf69",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 1 : 3$ and $TR = 8\\text{ cm}$. Calculate the length of $PT$.",
+     "marks": 4,
+     "memo_steps": [
+      "PT = 8 \\times \\frac{1}{2} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TW \\cdot RQ = TR \\cdot RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore TW \\cdot RQ = TR \\cdot RP"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{3\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 4,
+   "answer_length": "4",
+   "ec": 8,
+   "given": "ec",
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V",
+    "H": "W"
+   },
+   "m": 1,
+   "n": 3,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 290.8,
+    "scale": 0.927
+   },
+   "ratio_form": "product",
+   "tb": 148,
+   "tc": 23,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "0453519a201b4980",
+   "instruction": "Two circles touch internally at $M$, and $SM$ is a tangent to both at $M$. The chords $MN$ and $MP$ of the larger circle cut the smaller circle at $Q$ and $R$, and $NP$ is drawn. The tangent to the larger circle at $P$ meets $SM$ produced at $T$, and $QR$ produced meets $TP$ at $U$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MQR\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle MQR\\text{ and }\\triangle MNP:",
+      "\\hat{M}_2 = \\hat{M}_2\\quad(\\text{common})",
+      "\\hat{M}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_1 = \\hat{P}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{R}_1 = \\hat{P}_1",
+      "\\hat{M}_3 = \\hat{Q}_1\\text{ and }\\hat{M}_3 = \\hat{N}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{Q}_1 = \\hat{N}",
+      "\\therefore \\triangle MQR\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $MQ : MN = 1 : 3$ and $MR = 5\\text{ cm}$. Calculate the length of $RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Q}_1 = \\hat{N}\\quad(\\text{proved})",
+      "\\therefore QR \\parallel NP\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{MQ}{QN} = \\frac{MR}{RP}\\quad(\\text{prop theorem; }QR \\parallel NP)",
+      "\\frac{1}{2} = \\frac{5}{RP}",
+      "RP = 5 \\times 2 = 10\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{RU}{RP} = \\frac{PM}{PN}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle RPU\\text{ and }\\triangle PNM:",
+      "\\hat{R}_3 = \\hat{P}_1\\quad(\\text{alt }\\angle\\text{s; }QR \\parallel NP)",
+      "\\hat{P}_2 = \\hat{N}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{U}_1 = \\hat{M}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle RPU\\ |||\\ \\triangle PNM\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{RU}{PM} = \\frac{RP}{PN}",
+      "\\therefore \\frac{RU}{RP} = \\frac{PM}{PN}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP^2 = \\frac{RU \\cdot PN \\cdot QN}{3\\,MQ}$.",
+     "marks": 5,
+     "memo_steps": [
+      "RP = \\frac{RU \\cdot PN}{PM}\\quad(\\text{from the previous part})",
+      "\\frac{RP}{MP} = \\frac{QN}{MN}\\quad(\\text{prop theorem; }QR \\parallel NP)",
+      "\\therefore RP = \\frac{MP \\cdot QN}{MN}",
+      "RP^2 = \\frac{RU \\cdot PN}{PM} \\times \\frac{MP \\cdot QN}{MN} = \\frac{RU \\cdot PN \\cdot QN}{MN}",
+      "MN = 3\\,MQ\\quad(MQ : MN = 1 : 3)",
+      "\\therefore RP^2 = \\frac{RU \\cdot PN \\cdot QN}{3\\,MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "0453519a201b4980",
+   "instruction": "Two circles touch internally at $M$, and $SM$ is a tangent to both at $M$. The chords $MN$ and $MP$ of the larger circle cut the smaller circle at $Q$ and $R$, and $NP$ is drawn. The tangent to the larger circle at $P$ meets $SM$ produced at $T$, and $QR$ produced meets $TP$ at $U$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MQR\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle MQR\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $MQ : MN = 1 : 3$ and $MR = 5\\text{ cm}$. Calculate the length of $RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "RP = 5 \\times 2 = 10\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{RU}{RP} = \\frac{PM}{PN}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{RU}{RP} = \\frac{PM}{PN}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP^2 = \\frac{RU \\cdot PN \\cdot QN}{3\\,MQ}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore RP^2 = \\frac{RU \\cdot PN \\cdot QN}{3\\,MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 5,
+   "answer_length": "10",
+   "ec": 10,
+   "given": "ae",
+   "labels": {
+    "A": "M",
+    "B": "N",
+    "C": "P",
+    "D": "Q",
+    "E": "R",
+    "F": "S",
+    "G": "T",
+    "H": "U"
+   },
+   "m": 1,
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 212.2,
+    "scale": 0.897
+   },
+   "ratio_form": "quotient",
+   "tb": 117,
+   "tc": 40,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "41c9bab5491dd97f",
+   "instruction": "Two circles touch internally at $M$, and $SM$ is a tangent to both at $M$. The chords $MN$ and $MP$ of the larger circle cut the smaller circle at $Q$ and $R$, and $NP$ is drawn. The tangent to the larger circle at $P$ meets $SM$ produced at $T$, and $QR$ produced meets $TP$ at $U$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MQR\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle MQR\\text{ and }\\triangle MNP:",
+      "\\hat{M}_2 = \\hat{M}_2\\quad(\\text{common})",
+      "\\hat{M}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_1 = \\hat{P}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{R}_1 = \\hat{P}_1",
+      "\\hat{M}_3 = \\hat{Q}_1\\text{ and }\\hat{M}_3 = \\hat{N}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{Q}_1 = \\hat{N}",
+      "\\therefore \\triangle MQR\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $MQ : MN = 2 : 5$ and $RP = 15\\text{ cm}$. Calculate the length of $MR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Q}_1 = \\hat{N}\\quad(\\text{proved})",
+      "\\therefore QR \\parallel NP\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{MQ}{QN} = \\frac{MR}{RP}\\quad(\\text{prop theorem; }QR \\parallel NP)",
+      "\\frac{2}{3} = \\frac{MR}{15}",
+      "MR = 15 \\times \\frac{2}{3} = 10\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RU \\cdot PN = RP \\cdot PM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle RPU\\text{ and }\\triangle PNM:",
+      "\\hat{R}_3 = \\hat{P}_1\\quad(\\text{alt }\\angle\\text{s; }QR \\parallel NP)",
+      "\\hat{P}_2 = \\hat{N}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{U}_1 = \\hat{M}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle RPU\\ |||\\ \\triangle PNM\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{RU}{PM} = \\frac{RP}{PN}",
+      "\\therefore RU \\cdot PN = RP \\cdot PM"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP^2 = \\frac{2\\,RU \\cdot PN \\cdot QN}{5\\,MQ}$.",
+     "marks": 5,
+     "memo_steps": [
+      "RP = \\frac{RU \\cdot PN}{PM}\\quad(\\text{from the previous part})",
+      "\\frac{RP}{MP} = \\frac{QN}{MN}\\quad(\\text{prop theorem; }QR \\parallel NP)",
+      "\\therefore RP = \\frac{MP \\cdot QN}{MN}",
+      "RP^2 = \\frac{RU \\cdot PN}{PM} \\times \\frac{MP \\cdot QN}{MN} = \\frac{RU \\cdot PN \\cdot QN}{MN}",
+      "MN = \\frac{5}{2}\\,MQ\\quad(MQ : MN = 2 : 5)",
+      "\\therefore RP^2 = \\frac{2\\,RU \\cdot PN \\cdot QN}{5\\,MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "41c9bab5491dd97f",
+   "instruction": "Two circles touch internally at $M$, and $SM$ is a tangent to both at $M$. The chords $MN$ and $MP$ of the larger circle cut the smaller circle at $Q$ and $R$, and $NP$ is drawn. The tangent to the larger circle at $P$ meets $SM$ produced at $T$, and $QR$ produced meets $TP$ at $U$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MQR\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle MQR\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $MQ : MN = 2 : 5$ and $RP = 15\\text{ cm}$. Calculate the length of $MR$.",
+     "marks": 4,
+     "memo_steps": [
+      "MR = 15 \\times \\frac{2}{3} = 10\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RU \\cdot PN = RP \\cdot PM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore RU \\cdot PN = RP \\cdot PM"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP^2 = \\frac{2\\,RU \\cdot PN \\cdot QN}{5\\,MQ}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore RP^2 = \\frac{2\\,RU \\cdot PN \\cdot QN}{5\\,MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 10,
+   "answer_length": "10",
+   "ec": 15,
+   "given": "ec",
+   "labels": {
+    "A": "M",
+    "B": "N",
+    "C": "P",
+    "D": "Q",
+    "E": "R",
+    "F": "S",
+    "G": "T",
+    "H": "U"
+   },
+   "m": 2,
+   "n": 5,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 46.9,
+    "scale": 0.879
+   },
+   "ratio_form": "product",
+   "tb": 170,
+   "tc": 9,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "da2ec1428f7770f4",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PST\\text{ and }\\triangle PQR:",
+      "\\hat{P}_2 = \\hat{P}_2\\quad(\\text{common})",
+      "\\hat{P}_1 = \\hat{T}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{T}_1 = \\hat{R}_1",
+      "\\hat{P}_3 = \\hat{S}_1\\text{ and }\\hat{P}_3 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{S}_1 = \\hat{Q}",
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 3 : 5$ and $PT = 9\\text{ cm}$. Calculate the length of $TR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = \\hat{Q}\\quad(\\text{proved})",
+      "\\therefore ST \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PS}{SQ} = \\frac{PT}{TR}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\frac{3}{2} = \\frac{9}{TR}",
+      "TR = 9 \\times \\frac{2}{3} = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{TW}{TR} = \\frac{RP}{RQ}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRW\\text{ and }\\triangle RQP:",
+      "\\hat{T}_3 = \\hat{R}_1\\quad(\\text{alt }\\angle\\text{s; }ST \\parallel QR)",
+      "\\hat{R}_2 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_1 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle TRW\\ |||\\ \\triangle RQP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{TW}{RP} = \\frac{TR}{RQ}",
+      "\\therefore \\frac{TW}{TR} = \\frac{RP}{RQ}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{3\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "TR = \\frac{TW \\cdot RQ}{RP}\\quad(\\text{from the previous part})",
+      "\\frac{TR}{PR} = \\frac{SQ}{PQ}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\therefore TR = \\frac{PR \\cdot SQ}{PQ}",
+      "TR^2 = \\frac{TW \\cdot RQ}{RP} \\times \\frac{PR \\cdot SQ}{PQ} = \\frac{TW \\cdot RQ \\cdot SQ}{PQ}",
+      "PQ = \\frac{5}{3}\\,PS\\quad(PS : PQ = 3 : 5)",
+      "\\therefore TR^2 = \\frac{3\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "da2ec1428f7770f4",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 3 : 5$ and $PT = 9\\text{ cm}$. Calculate the length of $TR$.",
+     "marks": 4,
+     "memo_steps": [
+      "TR = 9 \\times \\frac{2}{3} = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{TW}{TR} = \\frac{RP}{RQ}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{TW}{TR} = \\frac{RP}{RQ}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{3\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore TR^2 = \\frac{3\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 9,
+   "answer_length": "6",
+   "ec": 6,
+   "given": "ae",
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V",
+    "H": "W"
+   },
+   "m": 3,
+   "n": 5,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 254.1,
+    "scale": 1.0
+   },
+   "ratio_form": "quotient",
+   "tb": 118,
+   "tc": -3,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "79e3ad3d63e1ceb2",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ADE\\text{ and }\\triangle ABC:",
+      "\\hat{A}_2 = \\hat{A}_2\\quad(\\text{common})",
+      "\\hat{A}_1 = \\hat{E}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{A}_1 = \\hat{C}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{E}_1 = \\hat{C}_1",
+      "\\hat{A}_3 = \\hat{D}_1\\text{ and }\\hat{A}_3 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_1 = \\hat{B}",
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 2 : 3$ and $EC = 4\\text{ cm}$. Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = \\hat{B}\\quad(\\text{proved})",
+      "\\therefore DE \\parallel BC\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AD}{DB} = \\frac{AE}{EC}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "2 = \\frac{AE}{4}",
+      "AE = 4 \\times 2 = 8\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EH \\cdot CB = EC \\cdot CA$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ECH\\text{ and }\\triangle CBA:",
+      "\\hat{E}_3 = \\hat{C}_1\\quad(\\text{alt }\\angle\\text{s; }DE \\parallel BC)",
+      "\\hat{C}_2 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{H}_1 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle ECH\\ |||\\ \\triangle CBA\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{EH}{CA} = \\frac{EC}{CB}",
+      "\\therefore EH \\cdot CB = EC \\cdot CA"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{2\\,EH \\cdot CB \\cdot DB}{3\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "EC = \\frac{EH \\cdot CB}{CA}\\quad(\\text{from the previous part})",
+      "\\frac{EC}{AC} = \\frac{DB}{AB}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\therefore EC = \\frac{AC \\cdot DB}{AB}",
+      "EC^2 = \\frac{EH \\cdot CB}{CA} \\times \\frac{AC \\cdot DB}{AB} = \\frac{EH \\cdot CB \\cdot DB}{AB}",
+      "AB = \\frac{3}{2}\\,AD\\quad(AD : AB = 2 : 3)",
+      "\\therefore EC^2 = \\frac{2\\,EH \\cdot CB \\cdot DB}{3\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "79e3ad3d63e1ceb2",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 2 : 3$ and $EC = 4\\text{ cm}$. Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "AE = 4 \\times 2 = 8\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EH \\cdot CB = EC \\cdot CA$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore EH \\cdot CB = EC \\cdot CA"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{2\\,EH \\cdot CB \\cdot DB}{3\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore EC^2 = \\frac{2\\,EH \\cdot CB \\cdot DB}{3\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 8,
+   "answer_length": "8",
+   "ec": 4,
+   "given": "ec",
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "H": "H"
+   },
+   "m": 2,
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 12.5,
+    "scale": 0.935
+   },
+   "ratio_form": "product",
+   "tb": 96,
+   "tc": -3,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "10"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "78700f3f91fcd9c7",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PST\\text{ and }\\triangle PQR:",
+      "\\hat{P}_2 = \\hat{P}_2\\quad(\\text{common})",
+      "\\hat{P}_1 = \\hat{T}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{T}_1 = \\hat{R}_1",
+      "\\hat{P}_3 = \\hat{S}_1\\text{ and }\\hat{P}_3 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{S}_1 = \\hat{Q}",
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 3 : 5$ and $PT = 15\\text{ cm}$. Calculate the length of $TR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = \\hat{Q}\\quad(\\text{proved})",
+      "\\therefore ST \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PS}{SQ} = \\frac{PT}{TR}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\frac{3}{2} = \\frac{15}{TR}",
+      "TR = 15 \\times \\frac{2}{3} = 10\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TW \\cdot RQ = TR \\cdot RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRW\\text{ and }\\triangle RQP:",
+      "\\hat{T}_3 = \\hat{R}_1\\quad(\\text{alt }\\angle\\text{s; }ST \\parallel QR)",
+      "\\hat{R}_2 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_1 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle TRW\\ |||\\ \\triangle RQP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{TW}{RP} = \\frac{TR}{RQ}",
+      "\\therefore TW \\cdot RQ = TR \\cdot RP"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{3\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "TR = \\frac{TW \\cdot RQ}{RP}\\quad(\\text{from the previous part})",
+      "\\frac{TR}{PR} = \\frac{SQ}{PQ}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\therefore TR = \\frac{PR \\cdot SQ}{PQ}",
+      "TR^2 = \\frac{TW \\cdot RQ}{RP} \\times \\frac{PR \\cdot SQ}{PQ} = \\frac{TW \\cdot RQ \\cdot SQ}{PQ}",
+      "PQ = \\frac{5}{3}\\,PS\\quad(PS : PQ = 3 : 5)",
+      "\\therefore TR^2 = \\frac{3\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "78700f3f91fcd9c7",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 3 : 5$ and $PT = 15\\text{ cm}$. Calculate the length of $TR$.",
+     "marks": 4,
+     "memo_steps": [
+      "TR = 15 \\times \\frac{2}{3} = 10\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TW \\cdot RQ = TR \\cdot RP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore TW \\cdot RQ = TR \\cdot RP"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{3\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore TR^2 = \\frac{3\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 15,
+   "answer_length": "10",
+   "ec": 10,
+   "given": "ae",
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V",
+    "H": "W"
+   },
+   "m": 3,
+   "n": 5,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 15.0,
+    "scale": 0.953
+   },
+   "ratio_form": "product",
+   "tb": 120,
+   "tc": -4,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "8"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c10b616f93b9d6b6",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ADE\\text{ and }\\triangle ABC:",
+      "\\hat{A}_2 = \\hat{A}_2\\quad(\\text{common})",
+      "\\hat{A}_1 = \\hat{E}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{A}_1 = \\hat{C}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{E}_1 = \\hat{C}_1",
+      "\\hat{A}_3 = \\hat{D}_1\\text{ and }\\hat{A}_3 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_1 = \\hat{B}",
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 3 : 5$ and $AE = 12\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = \\hat{B}\\quad(\\text{proved})",
+      "\\therefore DE \\parallel BC\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AD}{DB} = \\frac{AE}{EC}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\frac{3}{2} = \\frac{12}{EC}",
+      "EC = 12 \\times \\frac{2}{3} = 8\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{EH}{EC} = \\frac{CA}{CB}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ECH\\text{ and }\\triangle CBA:",
+      "\\hat{E}_3 = \\hat{C}_1\\quad(\\text{alt }\\angle\\text{s; }DE \\parallel BC)",
+      "\\hat{C}_2 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{H}_1 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle ECH\\ |||\\ \\triangle CBA\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{EH}{CA} = \\frac{EC}{CB}",
+      "\\therefore \\frac{EH}{EC} = \\frac{CA}{CB}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{3\\,EH \\cdot CB \\cdot DB}{5\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "EC = \\frac{EH \\cdot CB}{CA}\\quad(\\text{from the previous part})",
+      "\\frac{EC}{AC} = \\frac{DB}{AB}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\therefore EC = \\frac{AC \\cdot DB}{AB}",
+      "EC^2 = \\frac{EH \\cdot CB}{CA} \\times \\frac{AC \\cdot DB}{AB} = \\frac{EH \\cdot CB \\cdot DB}{AB}",
+      "AB = \\frac{5}{3}\\,AD\\quad(AD : AB = 3 : 5)",
+      "\\therefore EC^2 = \\frac{3\\,EH \\cdot CB \\cdot DB}{5\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c10b616f93b9d6b6",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 3 : 5$ and $AE = 12\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "EC = 12 \\times \\frac{2}{3} = 8\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{EH}{EC} = \\frac{CA}{CB}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{EH}{EC} = \\frac{CA}{CB}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{3\\,EH \\cdot CB \\cdot DB}{5\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore EC^2 = \\frac{3\\,EH \\cdot CB \\cdot DB}{5\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 12,
+   "answer_length": "8",
+   "ec": 8,
+   "given": "ae",
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "H": "H"
+   },
+   "m": 3,
+   "n": 5,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 91.6,
+    "scale": 0.931
+   },
+   "ratio_form": "quotient",
+   "tb": 156,
+   "tc": 5,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "2d43e642e27a0774",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PST\\text{ and }\\triangle PQR:",
+      "\\hat{P}_2 = \\hat{P}_2\\quad(\\text{common})",
+      "\\hat{P}_1 = \\hat{T}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{T}_1 = \\hat{R}_1",
+      "\\hat{P}_3 = \\hat{S}_1\\text{ and }\\hat{P}_3 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{S}_1 = \\hat{Q}",
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 1 : 2$ and $PT = 6\\text{ cm}$. Calculate the length of $TR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = \\hat{Q}\\quad(\\text{proved})",
+      "\\therefore ST \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PS}{SQ} = \\frac{PT}{TR}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "1 = \\frac{6}{TR}",
+      "TR = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{TW}{TR} = \\frac{RP}{RQ}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRW\\text{ and }\\triangle RQP:",
+      "\\hat{T}_3 = \\hat{R}_1\\quad(\\text{alt }\\angle\\text{s; }ST \\parallel QR)",
+      "\\hat{R}_2 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_1 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle TRW\\ |||\\ \\triangle RQP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{TW}{RP} = \\frac{TR}{RQ}",
+      "\\therefore \\frac{TW}{TR} = \\frac{RP}{RQ}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{2\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "TR = \\frac{TW \\cdot RQ}{RP}\\quad(\\text{from the previous part})",
+      "\\frac{TR}{PR} = \\frac{SQ}{PQ}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\therefore TR = \\frac{PR \\cdot SQ}{PQ}",
+      "TR^2 = \\frac{TW \\cdot RQ}{RP} \\times \\frac{PR \\cdot SQ}{PQ} = \\frac{TW \\cdot RQ \\cdot SQ}{PQ}",
+      "PQ = 2\\,PS\\quad(PS : PQ = 1 : 2)",
+      "\\therefore TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{2\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "2d43e642e27a0774",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 1 : 2$ and $PT = 6\\text{ cm}$. Calculate the length of $TR$.",
+     "marks": 4,
+     "memo_steps": [
+      "TR = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{TW}{TR} = \\frac{RP}{RQ}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{TW}{TR} = \\frac{RP}{RQ}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{2\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore TR^2 = \\frac{TW \\cdot RQ \\cdot SQ}{2\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 6,
+   "answer_length": "6",
+   "ec": 6,
+   "given": "ae",
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V",
+    "H": "W"
+   },
+   "m": 1,
+   "n": 2,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 229.7,
+    "scale": 0.965
+   },
+   "ratio_form": "quotient",
+   "tb": 111,
+   "tc": 39,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "81fced377ecd5c32",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ADE\\text{ and }\\triangle ABC:",
+      "\\hat{A}_2 = \\hat{A}_2\\quad(\\text{common})",
+      "\\hat{A}_1 = \\hat{E}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{A}_1 = \\hat{C}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{E}_1 = \\hat{C}_1",
+      "\\hat{A}_3 = \\hat{D}_1\\text{ and }\\hat{A}_3 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_1 = \\hat{B}",
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 4$ and $EC = 15\\text{ cm}$. Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = \\hat{B}\\quad(\\text{proved})",
+      "\\therefore DE \\parallel BC\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AD}{DB} = \\frac{AE}{EC}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\frac{1}{3} = \\frac{AE}{15}",
+      "AE = 15 \\times \\frac{1}{3} = 5\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{EH}{EC} = \\frac{CA}{CB}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ECH\\text{ and }\\triangle CBA:",
+      "\\hat{E}_3 = \\hat{C}_1\\quad(\\text{alt }\\angle\\text{s; }DE \\parallel BC)",
+      "\\hat{C}_2 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{H}_1 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle ECH\\ |||\\ \\triangle CBA\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{EH}{CA} = \\frac{EC}{CB}",
+      "\\therefore \\frac{EH}{EC} = \\frac{CA}{CB}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "EC = \\frac{EH \\cdot CB}{CA}\\quad(\\text{from the previous part})",
+      "\\frac{EC}{AC} = \\frac{DB}{AB}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\therefore EC = \\frac{AC \\cdot DB}{AB}",
+      "EC^2 = \\frac{EH \\cdot CB}{CA} \\times \\frac{AC \\cdot DB}{AB} = \\frac{EH \\cdot CB \\cdot DB}{AB}",
+      "AB = 4\\,AD\\quad(AD : AB = 1 : 4)",
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "81fced377ecd5c32",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 4$ and $EC = 15\\text{ cm}$. Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "AE = 15 \\times \\frac{1}{3} = 5\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{EH}{EC} = \\frac{CA}{CB}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{EH}{EC} = \\frac{CA}{CB}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 5,
+   "answer_length": "5",
+   "ec": 15,
+   "given": "ec",
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "H": "H"
+   },
+   "m": 1,
+   "n": 4,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 37.3,
+    "scale": 0.917
+   },
+   "ratio_form": "quotient",
+   "tb": 160,
+   "tc": 14,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "dc4d2bcfbbb7d6ce",
+   "instruction": "Two circles touch internally at $M$, and $SM$ is a tangent to both at $M$. The chords $MN$ and $MP$ of the larger circle cut the smaller circle at $Q$ and $R$, and $NP$ is drawn. The tangent to the larger circle at $P$ meets $SM$ produced at $T$, and $QR$ produced meets $TP$ at $U$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MQR\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle MQR\\text{ and }\\triangle MNP:",
+      "\\hat{M}_2 = \\hat{M}_2\\quad(\\text{common})",
+      "\\hat{M}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{M}_1 = \\hat{P}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{R}_1 = \\hat{P}_1",
+      "\\hat{M}_3 = \\hat{Q}_1\\text{ and }\\hat{M}_3 = \\hat{N}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{Q}_1 = \\hat{N}",
+      "\\therefore \\triangle MQR\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $MQ : MN = 1 : 3$ and $RP = 6\\text{ cm}$. Calculate the length of $MR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{Q}_1 = \\hat{N}\\quad(\\text{proved})",
+      "\\therefore QR \\parallel NP\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{MQ}{QN} = \\frac{MR}{RP}\\quad(\\text{prop theorem; }QR \\parallel NP)",
+      "\\frac{1}{2} = \\frac{MR}{6}",
+      "MR = 6 \\times \\frac{1}{2} = 3\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RU \\cdot PN = RP \\cdot PM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle RPU\\text{ and }\\triangle PNM:",
+      "\\hat{R}_3 = \\hat{P}_1\\quad(\\text{alt }\\angle\\text{s; }QR \\parallel NP)",
+      "\\hat{P}_2 = \\hat{N}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{U}_1 = \\hat{M}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle RPU\\ |||\\ \\triangle PNM\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{RU}{PM} = \\frac{RP}{PN}",
+      "\\therefore RU \\cdot PN = RP \\cdot PM"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP^2 = \\frac{RU \\cdot PN \\cdot QN}{3\\,MQ}$.",
+     "marks": 5,
+     "memo_steps": [
+      "RP = \\frac{RU \\cdot PN}{PM}\\quad(\\text{from the previous part})",
+      "\\frac{RP}{MP} = \\frac{QN}{MN}\\quad(\\text{prop theorem; }QR \\parallel NP)",
+      "\\therefore RP = \\frac{MP \\cdot QN}{MN}",
+      "RP^2 = \\frac{RU \\cdot PN}{PM} \\times \\frac{MP \\cdot QN}{MN} = \\frac{RU \\cdot PN \\cdot QN}{MN}",
+      "MN = 3\\,MQ\\quad(MQ : MN = 1 : 3)",
+      "\\therefore RP^2 = \\frac{RU \\cdot PN \\cdot QN}{3\\,MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "dc4d2bcfbbb7d6ce",
+   "instruction": "Two circles touch internally at $M$, and $SM$ is a tangent to both at $M$. The chords $MN$ and $MP$ of the larger circle cut the smaller circle at $Q$ and $R$, and $NP$ is drawn. The tangent to the larger circle at $P$ meets $SM$ produced at $T$, and $QR$ produced meets $TP$ at $U$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle MQR\\ |||\\ \\triangle MNP$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle MQR\\ |||\\ \\triangle MNP\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $MQ : MN = 1 : 3$ and $RP = 6\\text{ cm}$. Calculate the length of $MR$.",
+     "marks": 4,
+     "memo_steps": [
+      "MR = 6 \\times \\frac{1}{2} = 3\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RU \\cdot PN = RP \\cdot PM$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore RU \\cdot PN = RP \\cdot PM"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $RP^2 = \\frac{RU \\cdot PN \\cdot QN}{3\\,MQ}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore RP^2 = \\frac{RU \\cdot PN \\cdot QN}{3\\,MQ}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 3,
+   "answer_length": "3",
+   "ec": 6,
+   "given": "ec",
+   "labels": {
+    "A": "M",
+    "B": "N",
+    "C": "P",
+    "D": "Q",
+    "E": "R",
+    "F": "S",
+    "G": "T",
+    "H": "U"
+   },
+   "m": 1,
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 225.3,
+    "scale": 0.86
+   },
+   "ratio_form": "product",
+   "tb": 170,
+   "tc": 39,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8433090223b28676",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ADE\\text{ and }\\triangle ABC:",
+      "\\hat{A}_2 = \\hat{A}_2\\quad(\\text{common})",
+      "\\hat{A}_1 = \\hat{E}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{A}_1 = \\hat{C}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{E}_1 = \\hat{C}_1",
+      "\\hat{A}_3 = \\hat{D}_1\\text{ and }\\hat{A}_3 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_1 = \\hat{B}",
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 3$ and $AE = 3\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = \\hat{B}\\quad(\\text{proved})",
+      "\\therefore DE \\parallel BC\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AD}{DB} = \\frac{AE}{EC}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\frac{1}{2} = \\frac{3}{EC}",
+      "EC = 3 \\times 2 = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{EH}{EC} = \\frac{CA}{CB}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ECH\\text{ and }\\triangle CBA:",
+      "\\hat{E}_3 = \\hat{C}_1\\quad(\\text{alt }\\angle\\text{s; }DE \\parallel BC)",
+      "\\hat{C}_2 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{H}_1 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle ECH\\ |||\\ \\triangle CBA\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{EH}{CA} = \\frac{EC}{CB}",
+      "\\therefore \\frac{EH}{EC} = \\frac{CA}{CB}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{3\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "EC = \\frac{EH \\cdot CB}{CA}\\quad(\\text{from the previous part})",
+      "\\frac{EC}{AC} = \\frac{DB}{AB}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\therefore EC = \\frac{AC \\cdot DB}{AB}",
+      "EC^2 = \\frac{EH \\cdot CB}{CA} \\times \\frac{AC \\cdot DB}{AB} = \\frac{EH \\cdot CB \\cdot DB}{AB}",
+      "AB = 3\\,AD\\quad(AD : AB = 1 : 3)",
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{3\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8433090223b28676",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 3$ and $AE = 3\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "EC = 3 \\times 2 = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{EH}{EC} = \\frac{CA}{CB}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{EH}{EC} = \\frac{CA}{CB}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{3\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{3\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 3,
+   "answer_length": "6",
+   "ec": 6,
+   "given": "ae",
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "H": "H"
+   },
+   "m": 1,
+   "n": 3,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 144.6,
+    "scale": 0.988
+   },
+   "ratio_form": "quotient",
+   "tb": 145,
+   "tc": 31,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "88b742cbc3532c62",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ADE\\text{ and }\\triangle ABC:",
+      "\\hat{A}_2 = \\hat{A}_2\\quad(\\text{common})",
+      "\\hat{A}_1 = \\hat{E}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{A}_1 = \\hat{C}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{E}_1 = \\hat{C}_1",
+      "\\hat{A}_3 = \\hat{D}_1\\text{ and }\\hat{A}_3 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_1 = \\hat{B}",
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 4$ and $AE = 2\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = \\hat{B}\\quad(\\text{proved})",
+      "\\therefore DE \\parallel BC\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AD}{DB} = \\frac{AE}{EC}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\frac{1}{3} = \\frac{2}{EC}",
+      "EC = 2 \\times 3 = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{EH}{EC} = \\frac{CA}{CB}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ECH\\text{ and }\\triangle CBA:",
+      "\\hat{E}_3 = \\hat{C}_1\\quad(\\text{alt }\\angle\\text{s; }DE \\parallel BC)",
+      "\\hat{C}_2 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{H}_1 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle ECH\\ |||\\ \\triangle CBA\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{EH}{CA} = \\frac{EC}{CB}",
+      "\\therefore \\frac{EH}{EC} = \\frac{CA}{CB}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "EC = \\frac{EH \\cdot CB}{CA}\\quad(\\text{from the previous part})",
+      "\\frac{EC}{AC} = \\frac{DB}{AB}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\therefore EC = \\frac{AC \\cdot DB}{AB}",
+      "EC^2 = \\frac{EH \\cdot CB}{CA} \\times \\frac{AC \\cdot DB}{AB} = \\frac{EH \\cdot CB \\cdot DB}{AB}",
+      "AB = 4\\,AD\\quad(AD : AB = 1 : 4)",
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "88b742cbc3532c62",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 4$ and $AE = 2\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "EC = 2 \\times 3 = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{EH}{EC} = \\frac{CA}{CB}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{EH}{EC} = \\frac{CA}{CB}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 2,
+   "answer_length": "6",
+   "ec": 6,
+   "given": "ae",
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "H": "H"
+   },
+   "m": 1,
+   "n": 4,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 146.9,
+    "scale": 0.877
+   },
+   "ratio_form": "quotient",
+   "tb": 143,
+   "tc": 39,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "4"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c44f0493ddf3878d",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ADE\\text{ and }\\triangle ABC:",
+      "\\hat{A}_2 = \\hat{A}_2\\quad(\\text{common})",
+      "\\hat{A}_1 = \\hat{E}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{A}_1 = \\hat{C}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{E}_1 = \\hat{C}_1",
+      "\\hat{A}_3 = \\hat{D}_1\\text{ and }\\hat{A}_3 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_1 = \\hat{B}",
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 4$ and $EC = 12\\text{ cm}$. Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = \\hat{B}\\quad(\\text{proved})",
+      "\\therefore DE \\parallel BC\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AD}{DB} = \\frac{AE}{EC}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\frac{1}{3} = \\frac{AE}{12}",
+      "AE = 12 \\times \\frac{1}{3} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EH \\cdot CB = EC \\cdot CA$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ECH\\text{ and }\\triangle CBA:",
+      "\\hat{E}_3 = \\hat{C}_1\\quad(\\text{alt }\\angle\\text{s; }DE \\parallel BC)",
+      "\\hat{C}_2 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{H}_1 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle ECH\\ |||\\ \\triangle CBA\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{EH}{CA} = \\frac{EC}{CB}",
+      "\\therefore EH \\cdot CB = EC \\cdot CA"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "EC = \\frac{EH \\cdot CB}{CA}\\quad(\\text{from the previous part})",
+      "\\frac{EC}{AC} = \\frac{DB}{AB}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\therefore EC = \\frac{AC \\cdot DB}{AB}",
+      "EC^2 = \\frac{EH \\cdot CB}{CA} \\times \\frac{AC \\cdot DB}{AB} = \\frac{EH \\cdot CB \\cdot DB}{AB}",
+      "AB = 4\\,AD\\quad(AD : AB = 1 : 4)",
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c44f0493ddf3878d",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 4$ and $EC = 12\\text{ cm}$. Calculate the length of $AE$.",
+     "marks": 4,
+     "memo_steps": [
+      "AE = 12 \\times \\frac{1}{3} = 4\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EH \\cdot CB = EC \\cdot CA$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore EH \\cdot CB = EC \\cdot CA"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{4\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 4,
+   "answer_length": "4",
+   "ec": 12,
+   "given": "ec",
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "H": "H"
+   },
+   "m": 1,
+   "n": 4,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 176.0,
+    "scale": 0.88
+   },
+   "ratio_form": "product",
+   "tb": 170,
+   "tc": 30,
+   "variant": "tcs-ec"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d4a7b411a13f6408",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle PST\\text{ and }\\triangle PQR:",
+      "\\hat{P}_2 = \\hat{P}_2\\quad(\\text{common})",
+      "\\hat{P}_1 = \\hat{T}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{P}_1 = \\hat{R}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{T}_1 = \\hat{R}_1",
+      "\\hat{P}_3 = \\hat{S}_1\\text{ and }\\hat{P}_3 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{S}_1 = \\hat{Q}",
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 2 : 5$ and $PT = 4\\text{ cm}$. Calculate the length of $TR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{S}_1 = \\hat{Q}\\quad(\\text{proved})",
+      "\\therefore ST \\parallel QR\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{PS}{SQ} = \\frac{PT}{TR}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\frac{2}{3} = \\frac{4}{TR}",
+      "TR = 4 \\times \\frac{3}{2} = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{TW}{TR} = \\frac{RP}{RQ}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle TRW\\text{ and }\\triangle RQP:",
+      "\\hat{T}_3 = \\hat{R}_1\\quad(\\text{alt }\\angle\\text{s; }ST \\parallel QR)",
+      "\\hat{R}_2 = \\hat{Q}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{W}_1 = \\hat{P}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle TRW\\ |||\\ \\triangle RQP\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{TW}{RP} = \\frac{TR}{RQ}",
+      "\\therefore \\frac{TW}{TR} = \\frac{RP}{RQ}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "TR = \\frac{TW \\cdot RQ}{RP}\\quad(\\text{from the previous part})",
+      "\\frac{TR}{PR} = \\frac{SQ}{PQ}\\quad(\\text{prop theorem; }ST \\parallel QR)",
+      "\\therefore TR = \\frac{PR \\cdot SQ}{PQ}",
+      "TR^2 = \\frac{TW \\cdot RQ}{RP} \\times \\frac{PR \\cdot SQ}{PQ} = \\frac{TW \\cdot RQ \\cdot SQ}{PQ}",
+      "PQ = \\frac{5}{2}\\,PS\\quad(PS : PQ = 2 : 5)",
+      "\\therefore TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d4a7b411a13f6408",
+   "instruction": "Two circles touch internally at $P$, and $UP$ is a tangent to both at $P$. The chords $PQ$ and $PR$ of the larger circle cut the smaller circle at $S$ and $T$, and $QR$ is drawn. The tangent to the larger circle at $R$ meets $UP$ produced at $V$, and $ST$ produced meets $VR$ at $W$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle PST\\ |||\\ \\triangle PQR$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle PST\\ |||\\ \\triangle PQR\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $PS : PQ = 2 : 5$ and $PT = 4\\text{ cm}$. Calculate the length of $TR$.",
+     "marks": 4,
+     "memo_steps": [
+      "TR = 4 \\times \\frac{3}{2} = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{TW}{TR} = \\frac{RP}{RQ}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{TW}{TR} = \\frac{RP}{RQ}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore TR^2 = \\frac{2\\,TW \\cdot RQ \\cdot SQ}{5\\,PS}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 4,
+   "answer_length": "6",
+   "ec": 6,
+   "given": "ae",
+   "labels": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "S",
+    "E": "T",
+    "F": "U",
+    "G": "V",
+    "H": "W"
+   },
+   "m": 2,
+   "n": 5,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 207.8,
+    "scale": 0.91
+   },
+   "ratio_form": "quotient",
+   "tb": 165,
+   "tc": 24,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "6"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "13234d25ed2b5402",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ADE\\text{ and }\\triangle ABC:",
+      "\\hat{A}_2 = \\hat{A}_2\\quad(\\text{common})",
+      "\\hat{A}_1 = \\hat{E}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{A}_1 = \\hat{C}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{E}_1 = \\hat{C}_1",
+      "\\hat{A}_3 = \\hat{D}_1\\text{ and }\\hat{A}_3 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_1 = \\hat{B}",
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 3$ and $AE = 3\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = \\hat{B}\\quad(\\text{proved})",
+      "\\therefore DE \\parallel BC\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AD}{DB} = \\frac{AE}{EC}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\frac{1}{2} = \\frac{3}{EC}",
+      "EC = 3 \\times 2 = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{EH}{EC} = \\frac{CA}{CB}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ECH\\text{ and }\\triangle CBA:",
+      "\\hat{E}_3 = \\hat{C}_1\\quad(\\text{alt }\\angle\\text{s; }DE \\parallel BC)",
+      "\\hat{C}_2 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{H}_1 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle ECH\\ |||\\ \\triangle CBA\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{EH}{CA} = \\frac{EC}{CB}",
+      "\\therefore \\frac{EH}{EC} = \\frac{CA}{CB}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{3\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "EC = \\frac{EH \\cdot CB}{CA}\\quad(\\text{from the previous part})",
+      "\\frac{EC}{AC} = \\frac{DB}{AB}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\therefore EC = \\frac{AC \\cdot DB}{AB}",
+      "EC^2 = \\frac{EH \\cdot CB}{CA} \\times \\frac{AC \\cdot DB}{AB} = \\frac{EH \\cdot CB \\cdot DB}{AB}",
+      "AB = 3\\,AD\\quad(AD : AB = 1 : 3)",
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{3\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "13234d25ed2b5402",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 1 : 3$ and $AE = 3\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "EC = 3 \\times 2 = 6\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\frac{EH}{EC} = \\frac{CA}{CB}$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\frac{EH}{EC} = \\frac{CA}{CB}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{EH \\cdot CB \\cdot DB}{3\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore EC^2 = \\frac{EH \\cdot CB \\cdot DB}{3\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 3,
+   "answer_length": "6",
+   "ec": 6,
+   "given": "ae",
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "H": "H"
+   },
+   "m": 1,
+   "n": 3,
+   "pose": {
+    "reflect": false,
+    "rotate_deg": 49.3,
+    "scale": 0.972
+   },
+   "ratio_form": "quotient",
+   "tb": 142,
+   "tc": 18,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "3"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c1b6c6f2b5de74ee",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ADE\\text{ and }\\triangle ABC:",
+      "\\hat{A}_2 = \\hat{A}_2\\quad(\\text{common})",
+      "\\hat{A}_1 = \\hat{E}_1\\quad(\\text{tan-chord theorem})",
+      "\\hat{A}_1 = \\hat{C}_1\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{E}_1 = \\hat{C}_1",
+      "\\hat{A}_3 = \\hat{D}_1\\text{ and }\\hat{A}_3 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{D}_1 = \\hat{B}",
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 2 : 3$ and $AE = 6\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\hat{D}_1 = \\hat{B}\\quad(\\text{proved})",
+      "\\therefore DE \\parallel BC\\quad(\\text{corresp }\\angle\\text{s equal})",
+      "\\frac{AD}{DB} = \\frac{AE}{EC}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "2 = \\frac{6}{EC}",
+      "EC = 6 \\times \\frac{1}{2} = 3\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EH \\cdot CB = EC \\cdot CA$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\text{In }\\triangle ECH\\text{ and }\\triangle CBA:",
+      "\\hat{E}_3 = \\hat{C}_1\\quad(\\text{alt }\\angle\\text{s; }DE \\parallel BC)",
+      "\\hat{C}_2 = \\hat{B}\\quad(\\text{tan-chord theorem})",
+      "\\therefore \\hat{H}_1 = \\hat{A}_2\\quad(\\angle\\text{s of }\\triangle)",
+      "\\therefore \\triangle ECH\\ |||\\ \\triangle CBA\\quad(\\angle\\angle\\angle)",
+      "\\therefore \\frac{EH}{CA} = \\frac{EC}{CB}",
+      "\\therefore EH \\cdot CB = EC \\cdot CA"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{2\\,EH \\cdot CB \\cdot DB}{3\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "EC = \\frac{EH \\cdot CB}{CA}\\quad(\\text{from the previous part})",
+      "\\frac{EC}{AC} = \\frac{DB}{AB}\\quad(\\text{prop theorem; }DE \\parallel BC)",
+      "\\therefore EC = \\frac{AC \\cdot DB}{AB}",
+      "EC^2 = \\frac{EH \\cdot CB}{CA} \\times \\frac{AC \\cdot DB}{AB} = \\frac{EH \\cdot CB \\cdot DB}{AB}",
+      "AB = \\frac{3}{2}\\,AD\\quad(AD : AB = 2 : 3)",
+      "\\therefore EC^2 = \\frac{2\\,EH \\cdot CB \\cdot DB}{3\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c1b6c6f2b5de74ee",
+   "instruction": "Two circles touch internally at $A$, and $FA$ is a tangent to both at $A$. The chords $AB$ and $AC$ of the larger circle cut the smaller circle at $D$ and $E$, and $BC$ is drawn. The tangent to the larger circle at $C$ meets $FA$ produced at $G$, and $DE$ produced meets $GC$ at $H$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $\\triangle ADE\\ |||\\ \\triangle ABC$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore \\triangle ADE\\ |||\\ \\triangle ABC\\quad(\\angle\\angle\\angle)"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "It is further given that $AD : AB = 2 : 3$ and $AE = 6\\text{ cm}$. Calculate the length of $EC$.",
+     "marks": 4,
+     "memo_steps": [
+      "EC = 6 \\times \\frac{1}{2} = 3\\text{ cm}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EH \\cdot CB = EC \\cdot CA$.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore EH \\cdot CB = EC \\cdot CA"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Prove that $EC^2 = \\frac{2\\,EH \\cdot CB \\cdot DB}{3\\,AD}$.",
+     "marks": 5,
+     "memo_steps": [
+      "\\therefore EC^2 = \\frac{2\\,EH \\cdot CB \\cdot DB}{3\\,AD}"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "ae": 6,
+   "answer_length": "3",
+   "ec": 3,
+   "given": "ae",
+   "labels": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D",
+    "E": "E",
+    "F": "F",
+    "G": "G",
+    "H": "H"
+   },
+   "m": 2,
+   "n": 3,
+   "pose": {
+    "reflect": true,
+    "rotate_deg": 181.0,
+    "scale": 0.985
+   },
+   "ratio_form": "product",
+   "tb": 142,
+   "tc": 4,
+   "variant": "tcs-ae"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "answer_length"
+   }
+  ]
+ }
+}

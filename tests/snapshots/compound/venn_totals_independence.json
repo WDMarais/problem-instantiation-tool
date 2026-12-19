@@ -1,0 +1,5222 @@
+{
+ "0": {
+  "canonicals": [
+   "5",
+   "(2, 4, 4)",
+   "14",
+   "24",
+   "1/4",
+   "1/4",
+   "independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>8 members play A.</li><li>17 members play B.</li><li>18 members play C.</li><li>No member plays A and B only.</li><li>1 member plays A and C only.</li><li>8 members play B and C only.</li><li>4 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 0",
+      "\\text{A and C only: } 1",
+      "\\text{B and C only: } 8",
+      "\\text{all three: } 17 - 4 - 0 - 8 = 5",
+      "\\text{A only: } 8 - 0 - 1 - 5 = 2",
+      "\\text{C only: } 18 - 1 - 8 - 5 = 4"
+     ],
+     "memo_svg": "d595fc497e4b7b8d",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 2 + 4 + 4 + 0 + 1 + 8 + 5 = 24",
+      "P(\\text{at least two}) = \\dfrac{0 + 1 + 8 + 5}{24} = \\dfrac{14}{24} = \\dfrac{7}{12}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(C) = \\dfrac{8}{24} \\times \\dfrac{18}{24} = \\dfrac{1}{4}",
+      "P(A \\text{ and } C) = \\dfrac{1 + 5}{24} = \\dfrac{1}{4}",
+      "P(A \\text{ and } C) = P(A) \\times P(C)",
+      "\\therefore\\ A \\text{ and } C \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>8 members play A.</li><li>17 members play B.</li><li>18 members play C.</li><li>No member plays A and B only.</li><li>1 member plays A and C only.</li><li>8 members play B and C only.</li><li>4 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 18 - 1 - 8 - 5 = 4"
+     ],
+     "memo_svg": "d595fc497e4b7b8d",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{0 + 1 + 8 + 5}{24} = \\dfrac{14}{24} = \\dfrac{7}{12}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } C \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 2,
+   "ab_only": 0,
+   "abc": 5,
+   "ac_only": 1,
+   "b_only": 4,
+   "bc_only": 8,
+   "c_only": 4,
+   "key": "b",
+   "n_a": 8,
+   "n_b": 17,
+   "n_c": 18,
+   "n_total": 24,
+   "n_two": 14,
+   "n_xy": 6,
+   "onlys": [
+    2,
+    4,
+    4
+   ],
+   "p_two": "7/12",
+   "p_x": "1/3",
+   "p_xy": "1/4",
+   "p_y": "3/4",
+   "pair": "ac",
+   "product": "1/4",
+   "true_regions": {
+    "a_only": 2,
+    "ab_only": 0,
+    "abc": 5,
+    "ac_only": 1,
+    "b_only": 4,
+    "bc_only": 8,
+    "c_only": 4
+   },
+   "verdict": "independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "5",
+   "(2, 8, 3)",
+   "26",
+   "39",
+   "66/169",
+   "4/13",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>21 members play A.</li><li>27 members play B.</li><li>22 members play C.</li><li>7 members play A and B only.</li><li>7 members play A and C only.</li><li>7 members play B and C only.</li><li>2 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 7",
+      "\\text{A and C only: } 7",
+      "\\text{B and C only: } 7",
+      "\\text{all three: } 21 - 2 - 7 - 7 = 5",
+      "\\text{B only: } 27 - 7 - 7 - 5 = 8",
+      "\\text{C only: } 22 - 7 - 7 - 5 = 3"
+     ],
+     "memo_svg": "3373829eaa7cfc2e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 2 + 8 + 3 + 7 + 7 + 7 + 5 = 39",
+      "P(\\text{at least two}) = \\dfrac{7 + 7 + 7 + 5}{39} = \\dfrac{26}{39} = \\dfrac{2}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(B) \\times P(C) = \\dfrac{27}{39} \\times \\dfrac{22}{39} = \\dfrac{66}{169}",
+      "P(B \\text{ and } C) = \\dfrac{7 + 5}{39} = \\dfrac{4}{13}",
+      "P(B \\text{ and } C) \\neq P(B) \\times P(C)",
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>21 members play A.</li><li>27 members play B.</li><li>22 members play C.</li><li>7 members play A and B only.</li><li>7 members play A and C only.</li><li>7 members play B and C only.</li><li>2 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 22 - 7 - 7 - 5 = 3"
+     ],
+     "memo_svg": "3373829eaa7cfc2e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{7 + 7 + 7 + 5}{39} = \\dfrac{26}{39} = \\dfrac{2}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 2,
+   "ab_only": 7,
+   "abc": 5,
+   "ac_only": 7,
+   "b_only": 8,
+   "bc_only": 7,
+   "c_only": 3,
+   "key": "a",
+   "n_a": 21,
+   "n_b": 27,
+   "n_c": 22,
+   "n_total": 39,
+   "n_two": 26,
+   "n_xy": 12,
+   "onlys": [
+    2,
+    8,
+    3
+   ],
+   "p_two": "2/3",
+   "p_x": "9/13",
+   "p_xy": "4/13",
+   "p_y": "22/39",
+   "pair": "bc",
+   "product": "66/169",
+   "true_regions": {
+    "a_only": 2,
+    "ab_only": 7,
+    "abc": 5,
+    "ac_only": 7,
+    "b_only": 8,
+    "bc_only": 7,
+    "c_only": 3
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "0",
+   "(0, 6, 14)",
+   "13",
+   "33",
+   "5/33",
+   "7/33",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>11 members play A.</li><li>15 members play B.</li><li>20 members play C.</li><li>7 members play A and B only.</li><li>4 members play A and C only.</li><li>2 members play B and C only.</li><li>14 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 7",
+      "\\text{A and C only: } 4",
+      "\\text{B and C only: } 2",
+      "\\text{all three: } 20 - 14 - 4 - 2 = 0",
+      "\\text{A only: } 11 - 7 - 4 - 0 = 0",
+      "\\text{B only: } 15 - 7 - 2 - 0 = 6"
+     ],
+     "memo_svg": "3d68963bac046597",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 0 + 6 + 14 + 7 + 4 + 2 + 0 = 33",
+      "P(\\text{at least two}) = \\dfrac{7 + 4 + 2 + 0}{33} = \\dfrac{13}{33} = \\dfrac{13}{33}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{11}{33} \\times \\dfrac{15}{33} = \\dfrac{5}{33}",
+      "P(A \\text{ and } B) = \\dfrac{7 + 0}{33} = \\dfrac{7}{33}",
+      "P(A \\text{ and } B) \\neq P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>11 members play A.</li><li>15 members play B.</li><li>20 members play C.</li><li>7 members play A and B only.</li><li>4 members play A and C only.</li><li>2 members play B and C only.</li><li>14 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{B only: } 15 - 7 - 2 - 0 = 6"
+     ],
+     "memo_svg": "3d68963bac046597",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{7 + 4 + 2 + 0}{33} = \\dfrac{13}{33} = \\dfrac{13}{33}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 0,
+   "ab_only": 7,
+   "abc": 0,
+   "ac_only": 4,
+   "b_only": 6,
+   "bc_only": 2,
+   "c_only": 14,
+   "key": "c",
+   "n_a": 11,
+   "n_b": 15,
+   "n_c": 20,
+   "n_total": 33,
+   "n_two": 13,
+   "n_xy": 7,
+   "onlys": [
+    0,
+    6,
+    14
+   ],
+   "p_two": "13/33",
+   "p_x": "1/3",
+   "p_xy": "7/33",
+   "p_y": "5/11",
+   "pair": "ab",
+   "product": "5/33",
+   "true_regions": {
+    "a_only": 0,
+    "ab_only": 7,
+    "abc": 0,
+    "ac_only": 4,
+    "b_only": 6,
+    "bc_only": 2,
+    "c_only": 14
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "5",
+   "(14, 14, 6)",
+   "22",
+   "56",
+   "13/56",
+   "3/14",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>29 members play A.</li><li>28 members play B.</li><li>26 members play C.</li><li>2 members play A and B only.</li><li>8 members play A and C only.</li><li>7 members play B and C only.</li><li>14 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 2",
+      "\\text{A and C only: } 8",
+      "\\text{B and C only: } 7",
+      "\\text{all three: } 28 - 14 - 2 - 7 = 5",
+      "\\text{A only: } 29 - 2 - 8 - 5 = 14",
+      "\\text{C only: } 26 - 8 - 7 - 5 = 6"
+     ],
+     "memo_svg": "8dd743f5a47acbdc",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 14 + 14 + 6 + 2 + 8 + 7 + 5 = 56",
+      "P(\\text{at least two}) = \\dfrac{2 + 8 + 7 + 5}{56} = \\dfrac{22}{56} = \\dfrac{11}{28}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(B) \\times P(C) = \\dfrac{28}{56} \\times \\dfrac{26}{56} = \\dfrac{13}{56}",
+      "P(B \\text{ and } C) = \\dfrac{7 + 5}{56} = \\dfrac{3}{14}",
+      "P(B \\text{ and } C) \\neq P(B) \\times P(C)",
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>29 members play A.</li><li>28 members play B.</li><li>26 members play C.</li><li>2 members play A and B only.</li><li>8 members play A and C only.</li><li>7 members play B and C only.</li><li>14 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 26 - 8 - 7 - 5 = 6"
+     ],
+     "memo_svg": "8dd743f5a47acbdc",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{2 + 8 + 7 + 5}{56} = \\dfrac{22}{56} = \\dfrac{11}{28}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 14,
+   "ab_only": 2,
+   "abc": 5,
+   "ac_only": 8,
+   "b_only": 14,
+   "bc_only": 7,
+   "c_only": 6,
+   "key": "b",
+   "n_a": 29,
+   "n_b": 28,
+   "n_c": 26,
+   "n_total": 56,
+   "n_two": 22,
+   "n_xy": 12,
+   "onlys": [
+    14,
+    14,
+    6
+   ],
+   "p_two": "11/28",
+   "p_x": "1/2",
+   "p_xy": "3/14",
+   "p_y": "13/28",
+   "pair": "bc",
+   "product": "13/56",
+   "true_regions": {
+    "a_only": 14,
+    "ab_only": 2,
+    "abc": 5,
+    "ac_only": 8,
+    "b_only": 14,
+    "bc_only": 7,
+    "c_only": 6
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "2",
+   "(11, 4, 12)",
+   "14",
+   "41",
+   "468/1681",
+   "7/41",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>18 members play A.</li><li>13 members play B.</li><li>26 members play C.</li><li>No member plays A and B only.</li><li>5 members play A and C only.</li><li>7 members play B and C only.</li><li>4 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 0",
+      "\\text{A and C only: } 5",
+      "\\text{B and C only: } 7",
+      "\\text{all three: } 13 - 4 - 0 - 7 = 2",
+      "\\text{A only: } 18 - 0 - 5 - 2 = 11",
+      "\\text{C only: } 26 - 5 - 7 - 2 = 12"
+     ],
+     "memo_svg": "8bd7831d1b08279a",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 11 + 4 + 12 + 0 + 5 + 7 + 2 = 41",
+      "P(\\text{at least two}) = \\dfrac{0 + 5 + 7 + 2}{41} = \\dfrac{14}{41} = \\dfrac{14}{41}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(C) = \\dfrac{18}{41} \\times \\dfrac{26}{41} = \\dfrac{468}{1681}",
+      "P(A \\text{ and } C) = \\dfrac{5 + 2}{41} = \\dfrac{7}{41}",
+      "P(A \\text{ and } C) \\neq P(A) \\times P(C)",
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>18 members play A.</li><li>13 members play B.</li><li>26 members play C.</li><li>No member plays A and B only.</li><li>5 members play A and C only.</li><li>7 members play B and C only.</li><li>4 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 26 - 5 - 7 - 2 = 12"
+     ],
+     "memo_svg": "8bd7831d1b08279a",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{0 + 5 + 7 + 2}{41} = \\dfrac{14}{41} = \\dfrac{14}{41}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 11,
+   "ab_only": 0,
+   "abc": 2,
+   "ac_only": 5,
+   "b_only": 4,
+   "bc_only": 7,
+   "c_only": 12,
+   "key": "b",
+   "n_a": 18,
+   "n_b": 13,
+   "n_c": 26,
+   "n_total": 41,
+   "n_two": 14,
+   "n_xy": 7,
+   "onlys": [
+    11,
+    4,
+    12
+   ],
+   "p_two": "14/41",
+   "p_x": "18/41",
+   "p_xy": "7/41",
+   "p_y": "26/41",
+   "pair": "ac",
+   "product": "468/1681",
+   "true_regions": {
+    "a_only": 11,
+    "ab_only": 0,
+    "abc": 2,
+    "ac_only": 5,
+    "b_only": 4,
+    "bc_only": 7,
+    "c_only": 12
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "0",
+   "(5, 7, 4)",
+   "7",
+   "23",
+   "80/529",
+   "2/23",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>10 members play A.</li><li>12 members play B.</li><li>8 members play C.</li><li>3 members play A and B only.</li><li>2 members play A and C only.</li><li>2 members play B and C only.</li><li>7 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 3",
+      "\\text{A and C only: } 2",
+      "\\text{B and C only: } 2",
+      "\\text{all three: } 12 - 7 - 3 - 2 = 0",
+      "\\text{A only: } 10 - 3 - 2 - 0 = 5",
+      "\\text{C only: } 8 - 2 - 2 - 0 = 4"
+     ],
+     "memo_svg": "ce31d4ea30134972",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 5 + 7 + 4 + 3 + 2 + 2 + 0 = 23",
+      "P(\\text{at least two}) = \\dfrac{3 + 2 + 2 + 0}{23} = \\dfrac{7}{23} = \\dfrac{7}{23}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(C) = \\dfrac{10}{23} \\times \\dfrac{8}{23} = \\dfrac{80}{529}",
+      "P(A \\text{ and } C) = \\dfrac{2 + 0}{23} = \\dfrac{2}{23}",
+      "P(A \\text{ and } C) \\neq P(A) \\times P(C)",
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>10 members play A.</li><li>12 members play B.</li><li>8 members play C.</li><li>3 members play A and B only.</li><li>2 members play A and C only.</li><li>2 members play B and C only.</li><li>7 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 8 - 2 - 2 - 0 = 4"
+     ],
+     "memo_svg": "ce31d4ea30134972",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{3 + 2 + 2 + 0}{23} = \\dfrac{7}{23} = \\dfrac{7}{23}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 5,
+   "ab_only": 3,
+   "abc": 0,
+   "ac_only": 2,
+   "b_only": 7,
+   "bc_only": 2,
+   "c_only": 4,
+   "key": "b",
+   "n_a": 10,
+   "n_b": 12,
+   "n_c": 8,
+   "n_total": 23,
+   "n_two": 7,
+   "n_xy": 2,
+   "onlys": [
+    5,
+    7,
+    4
+   ],
+   "p_two": "7/23",
+   "p_x": "10/23",
+   "p_xy": "2/23",
+   "p_y": "8/23",
+   "pair": "ac",
+   "product": "80/529",
+   "true_regions": {
+    "a_only": 5,
+    "ab_only": 3,
+    "abc": 0,
+    "ac_only": 2,
+    "b_only": 7,
+    "bc_only": 2,
+    "c_only": 4
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "2",
+   "(7, 8, 8)",
+   "14",
+   "37",
+   "378/1369",
+   "9/37",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>14 members play A.</li><li>21 members play B.</li><li>18 members play C.</li><li>4 members play A and B only.</li><li>1 member plays A and C only.</li><li>7 members play B and C only.</li><li>7 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 4",
+      "\\text{A and C only: } 1",
+      "\\text{B and C only: } 7",
+      "\\text{all three: } 14 - 7 - 4 - 1 = 2",
+      "\\text{B only: } 21 - 4 - 7 - 2 = 8",
+      "\\text{C only: } 18 - 1 - 7 - 2 = 8"
+     ],
+     "memo_svg": "41dd636a877db2fa",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 7 + 8 + 8 + 4 + 1 + 7 + 2 = 37",
+      "P(\\text{at least two}) = \\dfrac{4 + 1 + 7 + 2}{37} = \\dfrac{14}{37} = \\dfrac{14}{37}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(B) \\times P(C) = \\dfrac{21}{37} \\times \\dfrac{18}{37} = \\dfrac{378}{1369}",
+      "P(B \\text{ and } C) = \\dfrac{7 + 2}{37} = \\dfrac{9}{37}",
+      "P(B \\text{ and } C) \\neq P(B) \\times P(C)",
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>14 members play A.</li><li>21 members play B.</li><li>18 members play C.</li><li>4 members play A and B only.</li><li>1 member plays A and C only.</li><li>7 members play B and C only.</li><li>7 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 18 - 1 - 7 - 2 = 8"
+     ],
+     "memo_svg": "41dd636a877db2fa",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{4 + 1 + 7 + 2}{37} = \\dfrac{14}{37} = \\dfrac{14}{37}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 7,
+   "ab_only": 4,
+   "abc": 2,
+   "ac_only": 1,
+   "b_only": 8,
+   "bc_only": 7,
+   "c_only": 8,
+   "key": "a",
+   "n_a": 14,
+   "n_b": 21,
+   "n_c": 18,
+   "n_total": 37,
+   "n_two": 14,
+   "n_xy": 9,
+   "onlys": [
+    7,
+    8,
+    8
+   ],
+   "p_two": "14/37",
+   "p_x": "21/37",
+   "p_xy": "9/37",
+   "p_y": "18/37",
+   "pair": "bc",
+   "product": "378/1369",
+   "true_regions": {
+    "a_only": 7,
+    "ab_only": 4,
+    "abc": 2,
+    "ac_only": 1,
+    "b_only": 8,
+    "bc_only": 7,
+    "c_only": 8
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "6",
+   "(1, 5, 7)",
+   "8",
+   "21",
+   "13/63",
+   "2/7",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>7 members play A.</li><li>13 members play B.</li><li>15 members play C.</li><li>No member plays A and B only.</li><li>No member plays A and C only.</li><li>2 members play B and C only.</li><li>1 member plays A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 0",
+      "\\text{A and C only: } 0",
+      "\\text{B and C only: } 2",
+      "\\text{all three: } 7 - 1 - 0 - 0 = 6",
+      "\\text{B only: } 13 - 0 - 2 - 6 = 5",
+      "\\text{C only: } 15 - 0 - 2 - 6 = 7"
+     ],
+     "memo_svg": "44ba4fe72a7a23e5",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 1 + 5 + 7 + 0 + 0 + 2 + 6 = 21",
+      "P(\\text{at least two}) = \\dfrac{0 + 0 + 2 + 6}{21} = \\dfrac{8}{21} = \\dfrac{8}{21}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{7}{21} \\times \\dfrac{13}{21} = \\dfrac{13}{63}",
+      "P(A \\text{ and } B) = \\dfrac{0 + 6}{21} = \\dfrac{2}{7}",
+      "P(A \\text{ and } B) \\neq P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>7 members play A.</li><li>13 members play B.</li><li>15 members play C.</li><li>No member plays A and B only.</li><li>No member plays A and C only.</li><li>2 members play B and C only.</li><li>1 member plays A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 15 - 0 - 2 - 6 = 7"
+     ],
+     "memo_svg": "44ba4fe72a7a23e5",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{0 + 0 + 2 + 6}{21} = \\dfrac{8}{21} = \\dfrac{8}{21}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 1,
+   "ab_only": 0,
+   "abc": 6,
+   "ac_only": 0,
+   "b_only": 5,
+   "bc_only": 2,
+   "c_only": 7,
+   "key": "a",
+   "n_a": 7,
+   "n_b": 13,
+   "n_c": 15,
+   "n_total": 21,
+   "n_two": 8,
+   "n_xy": 6,
+   "onlys": [
+    1,
+    5,
+    7
+   ],
+   "p_two": "8/21",
+   "p_x": "1/3",
+   "p_xy": "2/7",
+   "p_y": "13/21",
+   "pair": "ab",
+   "product": "13/63",
+   "true_regions": {
+    "a_only": 1,
+    "ab_only": 0,
+    "abc": 6,
+    "ac_only": 0,
+    "b_only": 5,
+    "bc_only": 2,
+    "c_only": 7
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "1",
+   "(13, 7, 14)",
+   "11",
+   "45",
+   "20/81",
+   "7/45",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>20 members play A.</li><li>12 members play B.</li><li>25 members play C.</li><li>No member plays A and B only.</li><li>6 members play A and C only.</li><li>4 members play B and C only.</li><li>7 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 0",
+      "\\text{A and C only: } 6",
+      "\\text{B and C only: } 4",
+      "\\text{all three: } 12 - 7 - 0 - 4 = 1",
+      "\\text{A only: } 20 - 0 - 6 - 1 = 13",
+      "\\text{C only: } 25 - 6 - 4 - 1 = 14"
+     ],
+     "memo_svg": "e806714e10ce8611",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 13 + 7 + 14 + 0 + 6 + 4 + 1 = 45",
+      "P(\\text{at least two}) = \\dfrac{0 + 6 + 4 + 1}{45} = \\dfrac{11}{45} = \\dfrac{11}{45}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(C) = \\dfrac{20}{45} \\times \\dfrac{25}{45} = \\dfrac{20}{81}",
+      "P(A \\text{ and } C) = \\dfrac{6 + 1}{45} = \\dfrac{7}{45}",
+      "P(A \\text{ and } C) \\neq P(A) \\times P(C)",
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>20 members play A.</li><li>12 members play B.</li><li>25 members play C.</li><li>No member plays A and B only.</li><li>6 members play A and C only.</li><li>4 members play B and C only.</li><li>7 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 25 - 6 - 4 - 1 = 14"
+     ],
+     "memo_svg": "e806714e10ce8611",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{0 + 6 + 4 + 1}{45} = \\dfrac{11}{45} = \\dfrac{11}{45}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 13,
+   "ab_only": 0,
+   "abc": 1,
+   "ac_only": 6,
+   "b_only": 7,
+   "bc_only": 4,
+   "c_only": 14,
+   "key": "b",
+   "n_a": 20,
+   "n_b": 12,
+   "n_c": 25,
+   "n_total": 45,
+   "n_two": 11,
+   "n_xy": 7,
+   "onlys": [
+    13,
+    7,
+    14
+   ],
+   "p_two": "11/45",
+   "p_x": "4/9",
+   "p_xy": "7/45",
+   "p_y": "5/9",
+   "pair": "ac",
+   "product": "20/81",
+   "true_regions": {
+    "a_only": 13,
+    "ab_only": 0,
+    "abc": 1,
+    "ac_only": 6,
+    "b_only": 7,
+    "bc_only": 4,
+    "c_only": 14
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "0",
+   "(11, 9, 5)",
+   "13",
+   "38",
+   "115/722",
+   "2/19",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>23 members play A.</li><li>18 members play B.</li><li>10 members play C.</li><li>8 members play A and B only.</li><li>4 members play A and C only.</li><li>1 member plays B and C only.</li><li>5 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 8",
+      "\\text{A and C only: } 4",
+      "\\text{B and C only: } 1",
+      "\\text{all three: } 10 - 5 - 4 - 1 = 0",
+      "\\text{A only: } 23 - 8 - 4 - 0 = 11",
+      "\\text{B only: } 18 - 8 - 1 - 0 = 9"
+     ],
+     "memo_svg": "aed20b34d62d7984",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 11 + 9 + 5 + 8 + 4 + 1 + 0 = 38",
+      "P(\\text{at least two}) = \\dfrac{8 + 4 + 1 + 0}{38} = \\dfrac{13}{38} = \\dfrac{13}{38}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(C) = \\dfrac{23}{38} \\times \\dfrac{10}{38} = \\dfrac{115}{722}",
+      "P(A \\text{ and } C) = \\dfrac{4 + 0}{38} = \\dfrac{2}{19}",
+      "P(A \\text{ and } C) \\neq P(A) \\times P(C)",
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>23 members play A.</li><li>18 members play B.</li><li>10 members play C.</li><li>8 members play A and B only.</li><li>4 members play A and C only.</li><li>1 member plays B and C only.</li><li>5 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{B only: } 18 - 8 - 1 - 0 = 9"
+     ],
+     "memo_svg": "aed20b34d62d7984",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{8 + 4 + 1 + 0}{38} = \\dfrac{13}{38} = \\dfrac{13}{38}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 11,
+   "ab_only": 8,
+   "abc": 0,
+   "ac_only": 4,
+   "b_only": 9,
+   "bc_only": 1,
+   "c_only": 5,
+   "key": "c",
+   "n_a": 23,
+   "n_b": 18,
+   "n_c": 10,
+   "n_total": 38,
+   "n_two": 13,
+   "n_xy": 4,
+   "onlys": [
+    11,
+    9,
+    5
+   ],
+   "p_two": "13/38",
+   "p_x": "23/38",
+   "p_xy": "2/19",
+   "p_y": "5/19",
+   "pair": "ac",
+   "product": "115/722",
+   "true_regions": {
+    "a_only": 11,
+    "ab_only": 8,
+    "abc": 0,
+    "ac_only": 4,
+    "b_only": 9,
+    "bc_only": 1,
+    "c_only": 5
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "3",
+   "(10, 7, 6)",
+   "19",
+   "42",
+   "57/196",
+   "5/21",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>27 members play A.</li><li>19 members play B.</li><li>18 members play C.</li><li>7 members play A and B only.</li><li>7 members play A and C only.</li><li>2 members play B and C only.</li><li>10 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 7",
+      "\\text{A and C only: } 7",
+      "\\text{B and C only: } 2",
+      "\\text{all three: } 27 - 10 - 7 - 7 = 3",
+      "\\text{B only: } 19 - 7 - 2 - 3 = 7",
+      "\\text{C only: } 18 - 7 - 2 - 3 = 6"
+     ],
+     "memo_svg": "854c3451b5f1d73e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 10 + 7 + 6 + 7 + 7 + 2 + 3 = 42",
+      "P(\\text{at least two}) = \\dfrac{7 + 7 + 2 + 3}{42} = \\dfrac{19}{42} = \\dfrac{19}{42}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{27}{42} \\times \\dfrac{19}{42} = \\dfrac{57}{196}",
+      "P(A \\text{ and } B) = \\dfrac{7 + 3}{42} = \\dfrac{5}{21}",
+      "P(A \\text{ and } B) \\neq P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>27 members play A.</li><li>19 members play B.</li><li>18 members play C.</li><li>7 members play A and B only.</li><li>7 members play A and C only.</li><li>2 members play B and C only.</li><li>10 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 18 - 7 - 2 - 3 = 6"
+     ],
+     "memo_svg": "854c3451b5f1d73e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{7 + 7 + 2 + 3}{42} = \\dfrac{19}{42} = \\dfrac{19}{42}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 10,
+   "ab_only": 7,
+   "abc": 3,
+   "ac_only": 7,
+   "b_only": 7,
+   "bc_only": 2,
+   "c_only": 6,
+   "key": "a",
+   "n_a": 27,
+   "n_b": 19,
+   "n_c": 18,
+   "n_total": 42,
+   "n_two": 19,
+   "n_xy": 10,
+   "onlys": [
+    10,
+    7,
+    6
+   ],
+   "p_two": "19/42",
+   "p_x": "9/14",
+   "p_xy": "5/21",
+   "p_y": "19/42",
+   "pair": "ab",
+   "product": "57/196",
+   "true_regions": {
+    "a_only": 10,
+    "ab_only": 7,
+    "abc": 3,
+    "ac_only": 7,
+    "b_only": 7,
+    "bc_only": 2,
+    "c_only": 6
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "4",
+   "(3, 6, 12)",
+   "21",
+   "42",
+   "95/441",
+   "3/14",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>20 members play A.</li><li>19 members play B.</li><li>28 members play C.</li><li>5 members play A and B only.</li><li>8 members play A and C only.</li><li>4 members play B and C only.</li><li>12 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 5",
+      "\\text{A and C only: } 8",
+      "\\text{B and C only: } 4",
+      "\\text{all three: } 28 - 12 - 8 - 4 = 4",
+      "\\text{A only: } 20 - 5 - 8 - 4 = 3",
+      "\\text{B only: } 19 - 5 - 4 - 4 = 6"
+     ],
+     "memo_svg": "bc98eb734a79e09a",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 3 + 6 + 12 + 5 + 8 + 4 + 4 = 42",
+      "P(\\text{at least two}) = \\dfrac{5 + 8 + 4 + 4}{42} = \\dfrac{21}{42} = \\dfrac{1}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{20}{42} \\times \\dfrac{19}{42} = \\dfrac{95}{441}",
+      "P(A \\text{ and } B) = \\dfrac{5 + 4}{42} = \\dfrac{3}{14}",
+      "P(A \\text{ and } B) \\neq P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>20 members play A.</li><li>19 members play B.</li><li>28 members play C.</li><li>5 members play A and B only.</li><li>8 members play A and C only.</li><li>4 members play B and C only.</li><li>12 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{B only: } 19 - 5 - 4 - 4 = 6"
+     ],
+     "memo_svg": "bc98eb734a79e09a",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{5 + 8 + 4 + 4}{42} = \\dfrac{21}{42} = \\dfrac{1}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 3,
+   "ab_only": 5,
+   "abc": 4,
+   "ac_only": 8,
+   "b_only": 6,
+   "bc_only": 4,
+   "c_only": 12,
+   "key": "c",
+   "n_a": 20,
+   "n_b": 19,
+   "n_c": 28,
+   "n_total": 42,
+   "n_two": 21,
+   "n_xy": 9,
+   "onlys": [
+    3,
+    6,
+    12
+   ],
+   "p_two": "1/2",
+   "p_x": "10/21",
+   "p_xy": "3/14",
+   "p_y": "19/42",
+   "pair": "ab",
+   "product": "95/441",
+   "true_regions": {
+    "a_only": 3,
+    "ab_only": 5,
+    "abc": 4,
+    "ac_only": 8,
+    "b_only": 6,
+    "bc_only": 4,
+    "c_only": 12
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "2",
+   "(5, 5, 7)",
+   "7",
+   "24",
+   "5/24",
+   "5/24",
+   "independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>10 members play A.</li><li>12 members play B.</li><li>11 members play C.</li><li>3 members play A and B only.</li><li>No member plays A and C only.</li><li>2 members play B and C only.</li><li>5 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 3",
+      "\\text{A and C only: } 0",
+      "\\text{B and C only: } 2",
+      "\\text{all three: } 10 - 5 - 3 - 0 = 2",
+      "\\text{B only: } 12 - 3 - 2 - 2 = 5",
+      "\\text{C only: } 11 - 0 - 2 - 2 = 7"
+     ],
+     "memo_svg": "2bf1d3e0d9d6ede9",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 5 + 5 + 7 + 3 + 0 + 2 + 2 = 24",
+      "P(\\text{at least two}) = \\dfrac{3 + 0 + 2 + 2}{24} = \\dfrac{7}{24} = \\dfrac{7}{24}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{10}{24} \\times \\dfrac{12}{24} = \\dfrac{5}{24}",
+      "P(A \\text{ and } B) = \\dfrac{3 + 2}{24} = \\dfrac{5}{24}",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>10 members play A.</li><li>12 members play B.</li><li>11 members play C.</li><li>3 members play A and B only.</li><li>No member plays A and C only.</li><li>2 members play B and C only.</li><li>5 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 11 - 0 - 2 - 2 = 7"
+     ],
+     "memo_svg": "2bf1d3e0d9d6ede9",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{3 + 0 + 2 + 2}{24} = \\dfrac{7}{24} = \\dfrac{7}{24}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 5,
+   "ab_only": 3,
+   "abc": 2,
+   "ac_only": 0,
+   "b_only": 5,
+   "bc_only": 2,
+   "c_only": 7,
+   "key": "a",
+   "n_a": 10,
+   "n_b": 12,
+   "n_c": 11,
+   "n_total": 24,
+   "n_two": 7,
+   "n_xy": 5,
+   "onlys": [
+    5,
+    5,
+    7
+   ],
+   "p_two": "7/24",
+   "p_x": "5/12",
+   "p_xy": "5/24",
+   "p_y": "1/2",
+   "pair": "ab",
+   "product": "5/24",
+   "true_regions": {
+    "a_only": 5,
+    "ab_only": 3,
+    "abc": 2,
+    "ac_only": 0,
+    "b_only": 5,
+    "bc_only": 2,
+    "c_only": 7
+   },
+   "verdict": "independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "3",
+   "(4, 8, 3)",
+   "10",
+   "25",
+   "128/625",
+   "3/25",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>14 members play A.</li><li>16 members play B.</li><li>8 members play C.</li><li>5 members play A and B only.</li><li>2 members play A and C only.</li><li>No member plays B and C only.</li><li>3 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 5",
+      "\\text{A and C only: } 2",
+      "\\text{B and C only: } 0",
+      "\\text{all three: } 8 - 3 - 2 - 0 = 3",
+      "\\text{A only: } 14 - 5 - 2 - 3 = 4",
+      "\\text{B only: } 16 - 5 - 0 - 3 = 8"
+     ],
+     "memo_svg": "43ee4b1bc70387d2",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 4 + 8 + 3 + 5 + 2 + 0 + 3 = 25",
+      "P(\\text{at least two}) = \\dfrac{5 + 2 + 0 + 3}{25} = \\dfrac{10}{25} = \\dfrac{2}{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(B) \\times P(C) = \\dfrac{16}{25} \\times \\dfrac{8}{25} = \\dfrac{128}{625}",
+      "P(B \\text{ and } C) = \\dfrac{0 + 3}{25} = \\dfrac{3}{25}",
+      "P(B \\text{ and } C) \\neq P(B) \\times P(C)",
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>14 members play A.</li><li>16 members play B.</li><li>8 members play C.</li><li>5 members play A and B only.</li><li>2 members play A and C only.</li><li>No member plays B and C only.</li><li>3 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{B only: } 16 - 5 - 0 - 3 = 8"
+     ],
+     "memo_svg": "43ee4b1bc70387d2",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{5 + 2 + 0 + 3}{25} = \\dfrac{10}{25} = \\dfrac{2}{5}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 4,
+   "ab_only": 5,
+   "abc": 3,
+   "ac_only": 2,
+   "b_only": 8,
+   "bc_only": 0,
+   "c_only": 3,
+   "key": "c",
+   "n_a": 14,
+   "n_b": 16,
+   "n_c": 8,
+   "n_total": 25,
+   "n_two": 10,
+   "n_xy": 3,
+   "onlys": [
+    4,
+    8,
+    3
+   ],
+   "p_two": "2/5",
+   "p_x": "16/25",
+   "p_xy": "3/25",
+   "p_y": "8/25",
+   "pair": "bc",
+   "product": "128/625",
+   "true_regions": {
+    "a_only": 4,
+    "ab_only": 5,
+    "abc": 3,
+    "ac_only": 2,
+    "b_only": 8,
+    "bc_only": 0,
+    "c_only": 3
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "4",
+   "(9, 15, 6)",
+   "21",
+   "51",
+   "560/2601",
+   "4/17",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>28 members play A.</li><li>28 members play B.</li><li>20 members play C.</li><li>7 members play A and B only.</li><li>8 members play A and C only.</li><li>2 members play B and C only.</li><li>9 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 7",
+      "\\text{A and C only: } 8",
+      "\\text{B and C only: } 2",
+      "\\text{all three: } 28 - 9 - 7 - 8 = 4",
+      "\\text{B only: } 28 - 7 - 2 - 4 = 15",
+      "\\text{C only: } 20 - 8 - 2 - 4 = 6"
+     ],
+     "memo_svg": "eb1dc7023f4b09b4",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 9 + 15 + 6 + 7 + 8 + 2 + 4 = 51",
+      "P(\\text{at least two}) = \\dfrac{7 + 8 + 2 + 4}{51} = \\dfrac{21}{51} = \\dfrac{7}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(C) = \\dfrac{28}{51} \\times \\dfrac{20}{51} = \\dfrac{560}{2601}",
+      "P(A \\text{ and } C) = \\dfrac{8 + 4}{51} = \\dfrac{4}{17}",
+      "P(A \\text{ and } C) \\neq P(A) \\times P(C)",
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>28 members play A.</li><li>28 members play B.</li><li>20 members play C.</li><li>7 members play A and B only.</li><li>8 members play A and C only.</li><li>2 members play B and C only.</li><li>9 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 20 - 8 - 2 - 4 = 6"
+     ],
+     "memo_svg": "eb1dc7023f4b09b4",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{7 + 8 + 2 + 4}{51} = \\dfrac{21}{51} = \\dfrac{7}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 9,
+   "ab_only": 7,
+   "abc": 4,
+   "ac_only": 8,
+   "b_only": 15,
+   "bc_only": 2,
+   "c_only": 6,
+   "key": "a",
+   "n_a": 28,
+   "n_b": 28,
+   "n_c": 20,
+   "n_total": 51,
+   "n_two": 21,
+   "n_xy": 12,
+   "onlys": [
+    9,
+    15,
+    6
+   ],
+   "p_two": "7/17",
+   "p_x": "28/51",
+   "p_xy": "4/17",
+   "p_y": "20/51",
+   "pair": "ac",
+   "product": "560/2601",
+   "true_regions": {
+    "a_only": 9,
+    "ab_only": 7,
+    "abc": 4,
+    "ac_only": 8,
+    "b_only": 15,
+    "bc_only": 2,
+    "c_only": 6
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "5",
+   "(4, 3, 9)",
+   "18",
+   "34",
+   "4/17",
+   "4/17",
+   "independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>17 members play A.</li><li>16 members play B.</li><li>24 members play C.</li><li>3 members play A and B only.</li><li>5 members play A and C only.</li><li>5 members play B and C only.</li><li>4 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 3",
+      "\\text{A and C only: } 5",
+      "\\text{B and C only: } 5",
+      "\\text{all three: } 17 - 4 - 3 - 5 = 5",
+      "\\text{B only: } 16 - 3 - 5 - 5 = 3",
+      "\\text{C only: } 24 - 5 - 5 - 5 = 9"
+     ],
+     "memo_svg": "54bdd3db3a93920c",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 4 + 3 + 9 + 3 + 5 + 5 + 5 = 34",
+      "P(\\text{at least two}) = \\dfrac{3 + 5 + 5 + 5}{34} = \\dfrac{18}{34} = \\dfrac{9}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{17}{34} \\times \\dfrac{16}{34} = \\dfrac{4}{17}",
+      "P(A \\text{ and } B) = \\dfrac{3 + 5}{34} = \\dfrac{4}{17}",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>17 members play A.</li><li>16 members play B.</li><li>24 members play C.</li><li>3 members play A and B only.</li><li>5 members play A and C only.</li><li>5 members play B and C only.</li><li>4 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 24 - 5 - 5 - 5 = 9"
+     ],
+     "memo_svg": "54bdd3db3a93920c",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{3 + 5 + 5 + 5}{34} = \\dfrac{18}{34} = \\dfrac{9}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 4,
+   "ab_only": 3,
+   "abc": 5,
+   "ac_only": 5,
+   "b_only": 3,
+   "bc_only": 5,
+   "c_only": 9,
+   "key": "a",
+   "n_a": 17,
+   "n_b": 16,
+   "n_c": 24,
+   "n_total": 34,
+   "n_two": 18,
+   "n_xy": 8,
+   "onlys": [
+    4,
+    3,
+    9
+   ],
+   "p_two": "9/17",
+   "p_x": "1/2",
+   "p_xy": "4/17",
+   "p_y": "8/17",
+   "pair": "ab",
+   "product": "4/17",
+   "true_regions": {
+    "a_only": 4,
+    "ab_only": 3,
+    "abc": 5,
+    "ac_only": 5,
+    "b_only": 3,
+    "bc_only": 5,
+    "c_only": 9
+   },
+   "verdict": "independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "4",
+   "(5, 6, 11)",
+   "18",
+   "40",
+   "9/40",
+   "9/40",
+   "independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>18 members play A.</li><li>20 members play B.</li><li>24 members play C.</li><li>5 members play A and B only.</li><li>4 members play A and C only.</li><li>5 members play B and C only.</li><li>6 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 5",
+      "\\text{A and C only: } 4",
+      "\\text{B and C only: } 5",
+      "\\text{all three: } 20 - 6 - 5 - 5 = 4",
+      "\\text{A only: } 18 - 5 - 4 - 4 = 5",
+      "\\text{C only: } 24 - 4 - 5 - 4 = 11"
+     ],
+     "memo_svg": "300701f7a041cf54",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 5 + 6 + 11 + 5 + 4 + 5 + 4 = 40",
+      "P(\\text{at least two}) = \\dfrac{5 + 4 + 5 + 4}{40} = \\dfrac{18}{40} = \\dfrac{9}{20}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{18}{40} \\times \\dfrac{20}{40} = \\dfrac{9}{40}",
+      "P(A \\text{ and } B) = \\dfrac{5 + 4}{40} = \\dfrac{9}{40}",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>18 members play A.</li><li>20 members play B.</li><li>24 members play C.</li><li>5 members play A and B only.</li><li>4 members play A and C only.</li><li>5 members play B and C only.</li><li>6 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 24 - 4 - 5 - 4 = 11"
+     ],
+     "memo_svg": "300701f7a041cf54",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{5 + 4 + 5 + 4}{40} = \\dfrac{18}{40} = \\dfrac{9}{20}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 5,
+   "ab_only": 5,
+   "abc": 4,
+   "ac_only": 4,
+   "b_only": 6,
+   "bc_only": 5,
+   "c_only": 11,
+   "key": "b",
+   "n_a": 18,
+   "n_b": 20,
+   "n_c": 24,
+   "n_total": 40,
+   "n_two": 18,
+   "n_xy": 9,
+   "onlys": [
+    5,
+    6,
+    11
+   ],
+   "p_two": "9/20",
+   "p_x": "9/20",
+   "p_xy": "9/40",
+   "p_y": "1/2",
+   "pair": "ab",
+   "product": "9/40",
+   "true_regions": {
+    "a_only": 5,
+    "ab_only": 5,
+    "abc": 4,
+    "ac_only": 4,
+    "b_only": 6,
+    "bc_only": 5,
+    "c_only": 11
+   },
+   "verdict": "independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "5",
+   "(5, 6, 5)",
+   "11",
+   "27",
+   "65/243",
+   "7/27",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>15 members play A.</li><li>15 members play B.</li><li>13 members play C.</li><li>3 members play A and B only.</li><li>2 members play A and C only.</li><li>1 member plays B and C only.</li><li>5 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 3",
+      "\\text{A and C only: } 2",
+      "\\text{B and C only: } 1",
+      "\\text{all three: } 13 - 5 - 2 - 1 = 5",
+      "\\text{A only: } 15 - 3 - 2 - 5 = 5",
+      "\\text{B only: } 15 - 3 - 1 - 5 = 6"
+     ],
+     "memo_svg": "1754468781790eb3",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 5 + 6 + 5 + 3 + 2 + 1 + 5 = 27",
+      "P(\\text{at least two}) = \\dfrac{3 + 2 + 1 + 5}{27} = \\dfrac{11}{27} = \\dfrac{11}{27}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(C) = \\dfrac{15}{27} \\times \\dfrac{13}{27} = \\dfrac{65}{243}",
+      "P(A \\text{ and } C) = \\dfrac{2 + 5}{27} = \\dfrac{7}{27}",
+      "P(A \\text{ and } C) \\neq P(A) \\times P(C)",
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>15 members play A.</li><li>15 members play B.</li><li>13 members play C.</li><li>3 members play A and B only.</li><li>2 members play A and C only.</li><li>1 member plays B and C only.</li><li>5 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{B only: } 15 - 3 - 1 - 5 = 6"
+     ],
+     "memo_svg": "1754468781790eb3",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{3 + 2 + 1 + 5}{27} = \\dfrac{11}{27} = \\dfrac{11}{27}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 5,
+   "ab_only": 3,
+   "abc": 5,
+   "ac_only": 2,
+   "b_only": 6,
+   "bc_only": 1,
+   "c_only": 5,
+   "key": "c",
+   "n_a": 15,
+   "n_b": 15,
+   "n_c": 13,
+   "n_total": 27,
+   "n_two": 11,
+   "n_xy": 7,
+   "onlys": [
+    5,
+    6,
+    5
+   ],
+   "p_two": "11/27",
+   "p_x": "5/9",
+   "p_xy": "7/27",
+   "p_y": "13/27",
+   "pair": "ac",
+   "product": "65/243",
+   "true_regions": {
+    "a_only": 5,
+    "ab_only": 3,
+    "abc": 5,
+    "ac_only": 2,
+    "b_only": 6,
+    "bc_only": 1,
+    "c_only": 5
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "1",
+   "(13, 5, 15)",
+   "15",
+   "48",
+   "7/48",
+   "7/48",
+   "independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>28 members play A.</li><li>12 members play B.</li><li>24 members play C.</li><li>6 members play A and B only.</li><li>8 members play A and C only.</li><li>No member plays B and C only.</li><li>5 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 6",
+      "\\text{A and C only: } 8",
+      "\\text{B and C only: } 0",
+      "\\text{all three: } 12 - 5 - 6 - 0 = 1",
+      "\\text{A only: } 28 - 6 - 8 - 1 = 13",
+      "\\text{C only: } 24 - 8 - 0 - 1 = 15"
+     ],
+     "memo_svg": "6382b748b543aa8e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 13 + 5 + 15 + 6 + 8 + 0 + 1 = 48",
+      "P(\\text{at least two}) = \\dfrac{6 + 8 + 0 + 1}{48} = \\dfrac{15}{48} = \\dfrac{5}{16}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{28}{48} \\times \\dfrac{12}{48} = \\dfrac{7}{48}",
+      "P(A \\text{ and } B) = \\dfrac{6 + 1}{48} = \\dfrac{7}{48}",
+      "P(A \\text{ and } B) = P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>28 members play A.</li><li>12 members play B.</li><li>24 members play C.</li><li>6 members play A and B only.</li><li>8 members play A and C only.</li><li>No member plays B and C only.</li><li>5 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 24 - 8 - 0 - 1 = 15"
+     ],
+     "memo_svg": "6382b748b543aa8e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{6 + 8 + 0 + 1}{48} = \\dfrac{15}{48} = \\dfrac{5}{16}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 13,
+   "ab_only": 6,
+   "abc": 1,
+   "ac_only": 8,
+   "b_only": 5,
+   "bc_only": 0,
+   "c_only": 15,
+   "key": "b",
+   "n_a": 28,
+   "n_b": 12,
+   "n_c": 24,
+   "n_total": 48,
+   "n_two": 15,
+   "n_xy": 7,
+   "onlys": [
+    13,
+    5,
+    15
+   ],
+   "p_two": "5/16",
+   "p_x": "7/12",
+   "p_xy": "7/48",
+   "p_y": "1/4",
+   "pair": "ab",
+   "product": "7/48",
+   "true_regions": {
+    "a_only": 13,
+    "ab_only": 6,
+    "abc": 1,
+    "ac_only": 8,
+    "b_only": 5,
+    "bc_only": 0,
+    "c_only": 15
+   },
+   "verdict": "independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "1",
+   "(13, 1, 4)",
+   "16",
+   "34",
+   "21/68",
+   "4/17",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>21 members play A.</li><li>17 members play B.</li><li>13 members play C.</li><li>7 members play A and B only.</li><li>No member plays A and C only.</li><li>8 members play B and C only.</li><li>4 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 7",
+      "\\text{A and C only: } 0",
+      "\\text{B and C only: } 8",
+      "\\text{all three: } 13 - 4 - 0 - 8 = 1",
+      "\\text{A only: } 21 - 7 - 0 - 1 = 13",
+      "\\text{B only: } 17 - 7 - 8 - 1 = 1"
+     ],
+     "memo_svg": "3f7e8601264a49a9",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 13 + 1 + 4 + 7 + 0 + 8 + 1 = 34",
+      "P(\\text{at least two}) = \\dfrac{7 + 0 + 8 + 1}{34} = \\dfrac{16}{34} = \\dfrac{8}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{21}{34} \\times \\dfrac{17}{34} = \\dfrac{21}{68}",
+      "P(A \\text{ and } B) = \\dfrac{7 + 1}{34} = \\dfrac{4}{17}",
+      "P(A \\text{ and } B) \\neq P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>21 members play A.</li><li>17 members play B.</li><li>13 members play C.</li><li>7 members play A and B only.</li><li>No member plays A and C only.</li><li>8 members play B and C only.</li><li>4 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{B only: } 17 - 7 - 8 - 1 = 1"
+     ],
+     "memo_svg": "3f7e8601264a49a9",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{7 + 0 + 8 + 1}{34} = \\dfrac{16}{34} = \\dfrac{8}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 13,
+   "ab_only": 7,
+   "abc": 1,
+   "ac_only": 0,
+   "b_only": 1,
+   "bc_only": 8,
+   "c_only": 4,
+   "key": "c",
+   "n_a": 21,
+   "n_b": 17,
+   "n_c": 13,
+   "n_total": 34,
+   "n_two": 16,
+   "n_xy": 8,
+   "onlys": [
+    13,
+    1,
+    4
+   ],
+   "p_two": "8/17",
+   "p_x": "21/34",
+   "p_xy": "4/17",
+   "p_y": "1/2",
+   "pair": "ab",
+   "product": "21/68",
+   "true_regions": {
+    "a_only": 13,
+    "ab_only": 7,
+    "abc": 1,
+    "ac_only": 0,
+    "b_only": 1,
+    "bc_only": 8,
+    "c_only": 4
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "2",
+   "(9, 6, 2)",
+   "15",
+   "32",
+   "1/4",
+   "3/16",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>16 members play A.</li><li>17 members play B.</li><li>16 members play C.</li><li>1 member plays A and B only.</li><li>4 members play A and C only.</li><li>8 members play B and C only.</li><li>2 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 1",
+      "\\text{A and C only: } 4",
+      "\\text{B and C only: } 8",
+      "\\text{all three: } 16 - 2 - 4 - 8 = 2",
+      "\\text{A only: } 16 - 1 - 4 - 2 = 9",
+      "\\text{B only: } 17 - 1 - 8 - 2 = 6"
+     ],
+     "memo_svg": "2fba57465b227e08",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 9 + 6 + 2 + 1 + 4 + 8 + 2 = 32",
+      "P(\\text{at least two}) = \\dfrac{1 + 4 + 8 + 2}{32} = \\dfrac{15}{32} = \\dfrac{15}{32}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(C) = \\dfrac{16}{32} \\times \\dfrac{16}{32} = \\dfrac{1}{4}",
+      "P(A \\text{ and } C) = \\dfrac{4 + 2}{32} = \\dfrac{3}{16}",
+      "P(A \\text{ and } C) \\neq P(A) \\times P(C)",
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>16 members play A.</li><li>17 members play B.</li><li>16 members play C.</li><li>1 member plays A and B only.</li><li>4 members play A and C only.</li><li>8 members play B and C only.</li><li>2 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{B only: } 17 - 1 - 8 - 2 = 6"
+     ],
+     "memo_svg": "2fba57465b227e08",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{1 + 4 + 8 + 2}{32} = \\dfrac{15}{32} = \\dfrac{15}{32}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 9,
+   "ab_only": 1,
+   "abc": 2,
+   "ac_only": 4,
+   "b_only": 6,
+   "bc_only": 8,
+   "c_only": 2,
+   "key": "c",
+   "n_a": 16,
+   "n_b": 17,
+   "n_c": 16,
+   "n_total": 32,
+   "n_two": 15,
+   "n_xy": 6,
+   "onlys": [
+    9,
+    6,
+    2
+   ],
+   "p_two": "15/32",
+   "p_x": "1/2",
+   "p_xy": "3/16",
+   "p_y": "1/2",
+   "pair": "ac",
+   "product": "1/4",
+   "true_regions": {
+    "a_only": 9,
+    "ab_only": 1,
+    "abc": 2,
+    "ac_only": 4,
+    "b_only": 6,
+    "bc_only": 8,
+    "c_only": 2
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "2",
+   "(14, 3, 7)",
+   "9",
+   "33",
+   "4/33",
+   "4/33",
+   "independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>21 members play A.</li><li>12 members play B.</li><li>11 members play C.</li><li>5 members play A and B only.</li><li>No member plays A and C only.</li><li>2 members play B and C only.</li><li>14 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 5",
+      "\\text{A and C only: } 0",
+      "\\text{B and C only: } 2",
+      "\\text{all three: } 21 - 14 - 5 - 0 = 2",
+      "\\text{B only: } 12 - 5 - 2 - 2 = 3",
+      "\\text{C only: } 11 - 0 - 2 - 2 = 7"
+     ],
+     "memo_svg": "d5a3e44c4ccaf24f",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 14 + 3 + 7 + 5 + 0 + 2 + 2 = 33",
+      "P(\\text{at least two}) = \\dfrac{5 + 0 + 2 + 2}{33} = \\dfrac{9}{33} = \\dfrac{3}{11}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(B) \\times P(C) = \\dfrac{12}{33} \\times \\dfrac{11}{33} = \\dfrac{4}{33}",
+      "P(B \\text{ and } C) = \\dfrac{2 + 2}{33} = \\dfrac{4}{33}",
+      "P(B \\text{ and } C) = P(B) \\times P(C)",
+      "\\therefore\\ B \\text{ and } C \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>21 members play A.</li><li>12 members play B.</li><li>11 members play C.</li><li>5 members play A and B only.</li><li>No member plays A and C only.</li><li>2 members play B and C only.</li><li>14 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 11 - 0 - 2 - 2 = 7"
+     ],
+     "memo_svg": "d5a3e44c4ccaf24f",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{5 + 0 + 2 + 2}{33} = \\dfrac{9}{33} = \\dfrac{3}{11}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ B \\text{ and } C \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 14,
+   "ab_only": 5,
+   "abc": 2,
+   "ac_only": 0,
+   "b_only": 3,
+   "bc_only": 2,
+   "c_only": 7,
+   "key": "a",
+   "n_a": 21,
+   "n_b": 12,
+   "n_c": 11,
+   "n_total": 33,
+   "n_two": 9,
+   "n_xy": 4,
+   "onlys": [
+    14,
+    3,
+    7
+   ],
+   "p_two": "3/11",
+   "p_x": "4/11",
+   "p_xy": "4/33",
+   "p_y": "1/3",
+   "pair": "bc",
+   "product": "4/33",
+   "true_regions": {
+    "a_only": 14,
+    "ab_only": 5,
+    "abc": 2,
+    "ac_only": 0,
+    "b_only": 3,
+    "bc_only": 2,
+    "c_only": 7
+   },
+   "verdict": "independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "0",
+   "(9, 2, 11)",
+   "12",
+   "34",
+   "42/289",
+   "3/17",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>21 members play A.</li><li>8 members play B.</li><li>17 members play C.</li><li>6 members play A and B only.</li><li>6 members play A and C only.</li><li>No member plays B and C only.</li><li>11 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 6",
+      "\\text{A and C only: } 6",
+      "\\text{B and C only: } 0",
+      "\\text{all three: } 17 - 11 - 6 - 0 = 0",
+      "\\text{A only: } 21 - 6 - 6 - 0 = 9",
+      "\\text{B only: } 8 - 6 - 0 - 0 = 2"
+     ],
+     "memo_svg": "7404aaeb5820a6a1",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 9 + 2 + 11 + 6 + 6 + 0 + 0 = 34",
+      "P(\\text{at least two}) = \\dfrac{6 + 6 + 0 + 0}{34} = \\dfrac{12}{34} = \\dfrac{6}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{21}{34} \\times \\dfrac{8}{34} = \\dfrac{42}{289}",
+      "P(A \\text{ and } B) = \\dfrac{6 + 0}{34} = \\dfrac{3}{17}",
+      "P(A \\text{ and } B) \\neq P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>21 members play A.</li><li>8 members play B.</li><li>17 members play C.</li><li>6 members play A and B only.</li><li>6 members play A and C only.</li><li>No member plays B and C only.</li><li>11 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{B only: } 8 - 6 - 0 - 0 = 2"
+     ],
+     "memo_svg": "7404aaeb5820a6a1",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{6 + 6 + 0 + 0}{34} = \\dfrac{12}{34} = \\dfrac{6}{17}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 9,
+   "ab_only": 6,
+   "abc": 0,
+   "ac_only": 6,
+   "b_only": 2,
+   "bc_only": 0,
+   "c_only": 11,
+   "key": "c",
+   "n_a": 21,
+   "n_b": 8,
+   "n_c": 17,
+   "n_total": 34,
+   "n_two": 12,
+   "n_xy": 6,
+   "onlys": [
+    9,
+    2,
+    11
+   ],
+   "p_two": "6/17",
+   "p_x": "21/34",
+   "p_xy": "3/17",
+   "p_y": "4/17",
+   "pair": "ab",
+   "product": "42/289",
+   "true_regions": {
+    "a_only": 9,
+    "ab_only": 6,
+    "abc": 0,
+    "ac_only": 6,
+    "b_only": 2,
+    "bc_only": 0,
+    "c_only": 11
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "4",
+   "(11, 15, 2)",
+   "15",
+   "43",
+   "391/1849",
+   "8/43",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>22 members play A.</li><li>23 members play B.</li><li>17 members play C.</li><li>No member plays A and B only.</li><li>7 members play A and C only.</li><li>4 members play B and C only.</li><li>11 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 0",
+      "\\text{A and C only: } 7",
+      "\\text{B and C only: } 4",
+      "\\text{all three: } 22 - 11 - 0 - 7 = 4",
+      "\\text{B only: } 23 - 0 - 4 - 4 = 15",
+      "\\text{C only: } 17 - 7 - 4 - 4 = 2"
+     ],
+     "memo_svg": "018bca688072e0db",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 11 + 15 + 2 + 0 + 7 + 4 + 4 = 43",
+      "P(\\text{at least two}) = \\dfrac{0 + 7 + 4 + 4}{43} = \\dfrac{15}{43} = \\dfrac{15}{43}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(B) \\times P(C) = \\dfrac{23}{43} \\times \\dfrac{17}{43} = \\dfrac{391}{1849}",
+      "P(B \\text{ and } C) = \\dfrac{4 + 4}{43} = \\dfrac{8}{43}",
+      "P(B \\text{ and } C) \\neq P(B) \\times P(C)",
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>22 members play A.</li><li>23 members play B.</li><li>17 members play C.</li><li>No member plays A and B only.</li><li>7 members play A and C only.</li><li>4 members play B and C only.</li><li>11 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 17 - 7 - 4 - 4 = 2"
+     ],
+     "memo_svg": "018bca688072e0db",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{0 + 7 + 4 + 4}{43} = \\dfrac{15}{43} = \\dfrac{15}{43}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 11,
+   "ab_only": 0,
+   "abc": 4,
+   "ac_only": 7,
+   "b_only": 15,
+   "bc_only": 4,
+   "c_only": 2,
+   "key": "a",
+   "n_a": 22,
+   "n_b": 23,
+   "n_c": 17,
+   "n_total": 43,
+   "n_two": 15,
+   "n_xy": 8,
+   "onlys": [
+    11,
+    15,
+    2
+   ],
+   "p_two": "15/43",
+   "p_x": "23/43",
+   "p_xy": "8/43",
+   "p_y": "17/43",
+   "pair": "bc",
+   "product": "391/1849",
+   "true_regions": {
+    "a_only": 11,
+    "ab_only": 0,
+    "abc": 4,
+    "ac_only": 7,
+    "b_only": 15,
+    "bc_only": 4,
+    "c_only": 2
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "2",
+   "(5, 6, 2)",
+   "3",
+   "16",
+   "1/8",
+   "1/8",
+   "independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>8 members play A.</li><li>9 members play B.</li><li>4 members play C.</li><li>1 member plays A and B only.</li><li>No member plays A and C only.</li><li>No member plays B and C only.</li><li>5 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 1",
+      "\\text{A and C only: } 0",
+      "\\text{B and C only: } 0",
+      "\\text{all three: } 8 - 5 - 1 - 0 = 2",
+      "\\text{B only: } 9 - 1 - 0 - 2 = 6",
+      "\\text{C only: } 4 - 0 - 0 - 2 = 2"
+     ],
+     "memo_svg": "4ccf685214b08725",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 5 + 6 + 2 + 1 + 0 + 0 + 2 = 16",
+      "P(\\text{at least two}) = \\dfrac{1 + 0 + 0 + 2}{16} = \\dfrac{3}{16} = \\dfrac{3}{16}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(C) = \\dfrac{8}{16} \\times \\dfrac{4}{16} = \\dfrac{1}{8}",
+      "P(A \\text{ and } C) = \\dfrac{0 + 2}{16} = \\dfrac{1}{8}",
+      "P(A \\text{ and } C) = P(A) \\times P(C)",
+      "\\therefore\\ A \\text{ and } C \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>8 members play A.</li><li>9 members play B.</li><li>4 members play C.</li><li>1 member plays A and B only.</li><li>No member plays A and C only.</li><li>No member plays B and C only.</li><li>5 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 4 - 0 - 0 - 2 = 2"
+     ],
+     "memo_svg": "4ccf685214b08725",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{1 + 0 + 0 + 2}{16} = \\dfrac{3}{16} = \\dfrac{3}{16}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } C \\text{ are independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 5,
+   "ab_only": 1,
+   "abc": 2,
+   "ac_only": 0,
+   "b_only": 6,
+   "bc_only": 0,
+   "c_only": 2,
+   "key": "a",
+   "n_a": 8,
+   "n_b": 9,
+   "n_c": 4,
+   "n_total": 16,
+   "n_two": 3,
+   "n_xy": 2,
+   "onlys": [
+    5,
+    6,
+    2
+   ],
+   "p_two": "3/16",
+   "p_x": "1/2",
+   "p_xy": "1/8",
+   "p_y": "1/4",
+   "pair": "ac",
+   "product": "1/8",
+   "true_regions": {
+    "a_only": 5,
+    "ab_only": 1,
+    "abc": 2,
+    "ac_only": 0,
+    "b_only": 6,
+    "bc_only": 0,
+    "c_only": 2
+   },
+   "verdict": "independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "2",
+   "(0, 14, 7)",
+   "5",
+   "26",
+   "12/169",
+   "2/13",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>4 members play A.</li><li>17 members play B.</li><li>12 members play C.</li><li>No member plays A and B only.</li><li>2 members play A and C only.</li><li>1 member plays B and C only.</li><li>7 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 0",
+      "\\text{A and C only: } 2",
+      "\\text{B and C only: } 1",
+      "\\text{all three: } 12 - 7 - 2 - 1 = 2",
+      "\\text{A only: } 4 - 0 - 2 - 2 = 0",
+      "\\text{B only: } 17 - 0 - 1 - 2 = 14"
+     ],
+     "memo_svg": "434440fcb7b0cdea",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 0 + 14 + 7 + 0 + 2 + 1 + 2 = 26",
+      "P(\\text{at least two}) = \\dfrac{0 + 2 + 1 + 2}{26} = \\dfrac{5}{26} = \\dfrac{5}{26}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(C) = \\dfrac{4}{26} \\times \\dfrac{12}{26} = \\dfrac{12}{169}",
+      "P(A \\text{ and } C) = \\dfrac{2 + 2}{26} = \\dfrac{2}{13}",
+      "P(A \\text{ and } C) \\neq P(A) \\times P(C)",
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>4 members play A.</li><li>17 members play B.</li><li>12 members play C.</li><li>No member plays A and B only.</li><li>2 members play A and C only.</li><li>1 member plays B and C only.</li><li>7 members play C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{B only: } 17 - 0 - 1 - 2 = 14"
+     ],
+     "memo_svg": "434440fcb7b0cdea",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{0 + 2 + 1 + 2}{26} = \\dfrac{5}{26} = \\dfrac{5}{26}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 0,
+   "ab_only": 0,
+   "abc": 2,
+   "ac_only": 2,
+   "b_only": 14,
+   "bc_only": 1,
+   "c_only": 7,
+   "key": "c",
+   "n_a": 4,
+   "n_b": 17,
+   "n_c": 12,
+   "n_total": 26,
+   "n_two": 5,
+   "n_xy": 4,
+   "onlys": [
+    0,
+    14,
+    7
+   ],
+   "p_two": "5/26",
+   "p_x": "2/13",
+   "p_xy": "2/13",
+   "p_y": "6/13",
+   "pair": "ac",
+   "product": "12/169",
+   "true_regions": {
+    "a_only": 0,
+    "ab_only": 0,
+    "abc": 2,
+    "ac_only": 2,
+    "b_only": 14,
+    "bc_only": 1,
+    "c_only": 7
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "2",
+   "(8, 1, 0)",
+   "16",
+   "25",
+   "38/125",
+   "4/25",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>19 members play A.</li><li>10 members play B.</li><li>14 members play C.</li><li>2 members play A and B only.</li><li>7 members play A and C only.</li><li>5 members play B and C only.</li><li>No member plays C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 2",
+      "\\text{A and C only: } 7",
+      "\\text{B and C only: } 5",
+      "\\text{all three: } 14 - 0 - 7 - 5 = 2",
+      "\\text{A only: } 19 - 2 - 7 - 2 = 8",
+      "\\text{B only: } 10 - 2 - 5 - 2 = 1"
+     ],
+     "memo_svg": "82b647dc6f8f4bd6",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 8 + 1 + 0 + 2 + 7 + 5 + 2 = 25",
+      "P(\\text{at least two}) = \\dfrac{2 + 7 + 5 + 2}{25} = \\dfrac{16}{25} = \\dfrac{16}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{19}{25} \\times \\dfrac{10}{25} = \\dfrac{38}{125}",
+      "P(A \\text{ and } B) = \\dfrac{2 + 2}{25} = \\dfrac{4}{25}",
+      "P(A \\text{ and } B) \\neq P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>19 members play A.</li><li>10 members play B.</li><li>14 members play C.</li><li>2 members play A and B only.</li><li>7 members play A and C only.</li><li>5 members play B and C only.</li><li>No member plays C only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{B only: } 10 - 2 - 5 - 2 = 1"
+     ],
+     "memo_svg": "82b647dc6f8f4bd6",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{2 + 7 + 5 + 2}{25} = \\dfrac{16}{25} = \\dfrac{16}{25}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 8,
+   "ab_only": 2,
+   "abc": 2,
+   "ac_only": 7,
+   "b_only": 1,
+   "bc_only": 5,
+   "c_only": 0,
+   "key": "c",
+   "n_a": 19,
+   "n_b": 10,
+   "n_c": 14,
+   "n_total": 25,
+   "n_two": 16,
+   "n_xy": 4,
+   "onlys": [
+    8,
+    1,
+    0
+   ],
+   "p_two": "16/25",
+   "p_x": "19/25",
+   "p_xy": "4/25",
+   "p_y": "2/5",
+   "pair": "ab",
+   "product": "38/125",
+   "true_regions": {
+    "a_only": 8,
+    "ab_only": 2,
+    "abc": 2,
+    "ac_only": 7,
+    "b_only": 1,
+    "bc_only": 5,
+    "c_only": 0
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "1",
+   "(1, 2, 3)",
+   "14",
+   "20",
+   "7/25",
+   "3/10",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>7 members play A.</li><li>16 members play B.</li><li>12 members play C.</li><li>5 members play A and B only.</li><li>No member plays A and C only.</li><li>8 members play B and C only.</li><li>2 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 5",
+      "\\text{A and C only: } 0",
+      "\\text{B and C only: } 8",
+      "\\text{all three: } 16 - 2 - 5 - 8 = 1",
+      "\\text{A only: } 7 - 5 - 0 - 1 = 1",
+      "\\text{C only: } 12 - 0 - 8 - 1 = 3"
+     ],
+     "memo_svg": "56a7e8e181476e1e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 1 + 2 + 3 + 5 + 0 + 8 + 1 = 20",
+      "P(\\text{at least two}) = \\dfrac{5 + 0 + 8 + 1}{20} = \\dfrac{14}{20} = \\dfrac{7}{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(B) = \\dfrac{7}{20} \\times \\dfrac{16}{20} = \\dfrac{7}{25}",
+      "P(A \\text{ and } B) = \\dfrac{5 + 1}{20} = \\dfrac{3}{10}",
+      "P(A \\text{ and } B) \\neq P(A) \\times P(B)",
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>7 members play A.</li><li>16 members play B.</li><li>12 members play C.</li><li>5 members play A and B only.</li><li>No member plays A and C only.</li><li>8 members play B and C only.</li><li>2 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 12 - 0 - 8 - 1 = 3"
+     ],
+     "memo_svg": "56a7e8e181476e1e",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{5 + 0 + 8 + 1}{20} = \\dfrac{14}{20} = \\dfrac{7}{10}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing B independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } B \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 1,
+   "ab_only": 5,
+   "abc": 1,
+   "ac_only": 0,
+   "b_only": 2,
+   "bc_only": 8,
+   "c_only": 3,
+   "key": "b",
+   "n_a": 7,
+   "n_b": 16,
+   "n_c": 12,
+   "n_total": 20,
+   "n_two": 14,
+   "n_xy": 6,
+   "onlys": [
+    1,
+    2,
+    3
+   ],
+   "p_two": "7/10",
+   "p_x": "7/20",
+   "p_xy": "3/10",
+   "p_y": "4/5",
+   "pair": "ab",
+   "product": "7/25",
+   "true_regions": {
+    "a_only": 1,
+    "ab_only": 5,
+    "abc": 1,
+    "ac_only": 0,
+    "b_only": 2,
+    "bc_only": 8,
+    "c_only": 3
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "6",
+   "(4, 6, 1)",
+   "12",
+   "23",
+   "156/529",
+   "8/23",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>13 members play A.</li><li>16 members play B.</li><li>12 members play C.</li><li>1 member plays A and B only.</li><li>2 members play A and C only.</li><li>3 members play B and C only.</li><li>4 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 1",
+      "\\text{A and C only: } 2",
+      "\\text{B and C only: } 3",
+      "\\text{all three: } 13 - 4 - 1 - 2 = 6",
+      "\\text{B only: } 16 - 1 - 3 - 6 = 6",
+      "\\text{C only: } 12 - 2 - 3 - 6 = 1"
+     ],
+     "memo_svg": "df3c5343bbb2adc2",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 4 + 6 + 1 + 1 + 2 + 3 + 6 = 23",
+      "P(\\text{at least two}) = \\dfrac{1 + 2 + 3 + 6}{23} = \\dfrac{12}{23} = \\dfrac{12}{23}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(A) \\times P(C) = \\dfrac{13}{23} \\times \\dfrac{12}{23} = \\dfrac{156}{529}",
+      "P(A \\text{ and } C) = \\dfrac{2 + 6}{23} = \\dfrac{8}{23}",
+      "P(A \\text{ and } C) \\neq P(A) \\times P(C)",
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>13 members play A.</li><li>16 members play B.</li><li>12 members play C.</li><li>1 member plays A and B only.</li><li>2 members play A and C only.</li><li>3 members play B and C only.</li><li>4 members play A only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 12 - 2 - 3 - 6 = 1"
+     ],
+     "memo_svg": "df3c5343bbb2adc2",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{1 + 2 + 3 + 6}{23} = \\dfrac{12}{23} = \\dfrac{12}{23}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing A and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ A \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 4,
+   "ab_only": 1,
+   "abc": 6,
+   "ac_only": 2,
+   "b_only": 6,
+   "bc_only": 3,
+   "c_only": 1,
+   "key": "a",
+   "n_a": 13,
+   "n_b": 16,
+   "n_c": 12,
+   "n_total": 23,
+   "n_two": 12,
+   "n_xy": 8,
+   "onlys": [
+    4,
+    6,
+    1
+   ],
+   "p_two": "12/23",
+   "p_x": "13/23",
+   "p_xy": "8/23",
+   "p_y": "12/23",
+   "pair": "ac",
+   "product": "156/529",
+   "true_regions": {
+    "a_only": 4,
+    "ab_only": 1,
+    "abc": 6,
+    "ac_only": 2,
+    "b_only": 6,
+    "bc_only": 3,
+    "c_only": 1
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "4",
+   "(4, 5, 0)",
+   "24",
+   "33",
+   "133/363",
+   "1/3",
+   "not_independent"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>21 members play A.</li><li>21 members play B.</li><li>19 members play C.</li><li>5 members play A and B only.</li><li>8 members play A and C only.</li><li>7 members play B and C only.</li><li>5 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{A and B only: } 5",
+      "\\text{A and C only: } 8",
+      "\\text{B and C only: } 7",
+      "\\text{all three: } 21 - 5 - 5 - 7 = 4",
+      "\\text{A only: } 21 - 5 - 8 - 4 = 4",
+      "\\text{C only: } 19 - 8 - 7 - 4 = 0"
+     ],
+     "memo_svg": "6e7b970167c42cb6",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "n(S) = 4 + 5 + 0 + 5 + 8 + 7 + 4 = 33",
+      "P(\\text{at least two}) = \\dfrac{5 + 8 + 7 + 4}{33} = \\dfrac{24}{33} = \\dfrac{8}{11}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "P(B) \\times P(C) = \\dfrac{21}{33} \\times \\dfrac{19}{33} = \\dfrac{133}{363}",
+      "P(B \\text{ and } C) = \\dfrac{7 + 4}{33} = \\dfrac{1}{3}",
+      "P(B \\text{ and } C) \\neq P(B) \\times P(C)",
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Every member of a club plays at least one of three sports, A, B and C.<ul class=\"clues\"><li>21 members play A.</li><li>21 members play B.</li><li>19 members play C.</li><li>5 members play A and B only.</li><li>8 members play A and C only.</li><li>7 members play B and C only.</li><li>5 members play B only.</li></ul>",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Draw a Venn diagram showing how many members are in each region.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{C only: } 19 - 8 - 7 - 4 = 0"
+     ],
+     "memo_svg": "6e7b970167c42cb6",
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "A member is chosen at random. Calculate the probability that they play at least two of the sports.",
+     "marks": 2,
+     "memo_steps": [
+      "P(\\text{at least two}) = \\dfrac{5 + 8 + 7 + 4}{33} = \\dfrac{24}{33} = \\dfrac{8}{11}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Are playing B and playing C independent? Show calculations to support your answer.",
+     "marks": 4,
+     "memo_steps": [
+      "\\therefore\\ B \\text{ and } C \\text{ are not independent}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a_only": 4,
+   "ab_only": 5,
+   "abc": 4,
+   "ac_only": 8,
+   "b_only": 5,
+   "bc_only": 7,
+   "c_only": 0,
+   "key": "b",
+   "n_a": 21,
+   "n_b": 21,
+   "n_c": 19,
+   "n_total": 33,
+   "n_two": 24,
+   "n_xy": 11,
+   "onlys": [
+    4,
+    5,
+    0
+   ],
+   "p_two": "8/11",
+   "p_x": "7/11",
+   "p_xy": "1/3",
+   "p_y": "19/33",
+   "pair": "bc",
+   "product": "133/363",
+   "true_regions": {
+    "a_only": 4,
+    "ab_only": 5,
+    "abc": 4,
+    "ac_only": 8,
+    "b_only": 5,
+    "bc_only": 7,
+    "c_only": 0
+   },
+   "verdict": "not_independent"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "abc"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "onlys"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_two"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_total"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "product"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "p_xy"
+   },
+   {
+    "kind": "exact_equality",
+    "marks_possible": 1,
+    "param_key": "verdict"
+   }
+  ]
+ }
+}
