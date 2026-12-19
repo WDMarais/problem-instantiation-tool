@@ -103,7 +103,8 @@ and pit builds all of them:
   one generator into an infinite SymPy loop. On the live site, that link would
   have hung a server worker.
 - [`worksheets/pin_outputs.py`](../worksheets/pin_outputs.py) keeps a hash of each
-  question at each seed in [`tests/pins/`](../tests/pins/). A change that moves what
+  question at each seed in [`tests/pins/`](../tests/pins/) (compactly: one digest
+  per question for each 100 seeds past the first 50). A change that moves what
   a held link shows comes out as a named diff (which paper, which question, how many
   seeds) and goes live only when accepted on purpose.
 

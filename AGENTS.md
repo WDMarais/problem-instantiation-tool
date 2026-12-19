@@ -100,7 +100,9 @@ Check a feature against these before building it.
   sweep and the pin check in one pass (about 1½ hours, projected 2026-12-16).
 - Draft papers (`DRAFT_PAPERS`) are not served, so they can change freely; a served
   paper's seeds are links people hold, so changing what a seed draws is a decision.
-  `tests/pins/` holds a hash of every served link (document, seed, question);
+  `tests/pins/` holds a hash of every served link (document, seed, question;
+  seeds 1–50 one by one, the rest as one digest per 100 seeds, with the full
+  table cached in `var/pins-full/`);
   the sweep's `--pins` (or `uv run python -m worksheets.pin_outputs check` alone)
   names what a change moved, and `pin_outputs accept` then writes what that check
   found (no second run; refused if the code changed since) once that is the change

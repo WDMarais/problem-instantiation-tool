@@ -56,19 +56,17 @@ def test_merge_keeps_seeds_not_rechecked():
     }
 
 
-def test_pins_round_trip(tmp_path, monkeypatch):
-    monkeypatch.setattr(po, "PIN_DIR", tmp_path)
+def test_pins_round_trip(tmp_path):
     pins = _pins(s2=["ccc", "ddd"], s1=["aaa", "bbb"])
-    po.write_pins(_DOC, pins)
-    assert po.read_pins(_DOC) == pins
-    assert po.read_pins(Doc("paper", "never")) is None
+    po.write_pins(_DOC, pins, tmp_path)
+    assert po.read_pins(_DOC, tmp_path) == pins
+    assert po.read_pins(Doc("paper", "never"), tmp_path) is None
 
 
-def test_a_short_line_is_a_loud_error(tmp_path, monkeypatch):
-    monkeypatch.setattr(po, "PIN_DIR", tmp_path)
+def test_a_short_line_is_a_loud_error(tmp_path):
     (tmp_path / "paper-p.txt").write_text("# p\nseed 1 2\n1 aaa\n")
     with pytest.raises(PinFileError, match="1 hashes, not 2"):
-        po.read_pins(_DOC)
+        po.read_pins(_DOC, tmp_path)
 
 
 # ── a saved check, accepted without a second run ────────────────────────────
@@ -193,13 +191,6 @@ def test_a_row_that_is_not_a_bucket_is_a_loud_error(tmp_path):
     (tmp_path / "paper-p.pins").write_text("# p\nseed 1 2\n1-50 aaa bbb\n")
     with pytest.raises(PinFileError, match="not a bucket"):
         po.read_compact(_DOC, tmp_path)
-
-
-@pytest.mark.parametrize("doc", po.docs(po.KINDS), ids=lambda d: d.name)
-def test_the_compact_pins_say_what_the_full_pins_say(doc):
-    """Moving to compact pins changes nothing: each committed compact file is the
-    compact form of the full table beside it."""
-    assert po.read_compact(doc) == po.compact(po.read_pins(doc))
 
 
 @pytest.fixture

@@ -73,10 +73,6 @@ class Doc:
     kind: str  # paper | sheet
     name: str
 
-    @property
-    def path(self) -> Path:
-        return self.path_in(PIN_DIR)
-
     def path_in(self, folder: Path) -> Path:
         return folder / f"{self.kind}-{self.name}.txt"
 
@@ -157,10 +153,10 @@ class Pins:
     seeds: dict[int, tuple[str, ...]]
 
 
-def read_pins(doc: Doc, folder: Path | None = None) -> Pins | None:
+def read_pins(doc: Doc, folder: Path) -> Pins | None:
     """The committed pins of *doc* (or those in *folder*), or None when it has
     never been pinned."""
-    path = doc.path_in(folder or PIN_DIR)
+    path = doc.path_in(folder)
     if not path.exists():
         return None
     lines = path.read_text().splitlines()
@@ -182,8 +178,7 @@ def read_pins(doc: Doc, folder: Path | None = None) -> Pins | None:
     return Pins(questions, seeds)
 
 
-def write_pins(doc: Doc, pins: Pins, folder: Path | None = None) -> None:
-    folder = folder or PIN_DIR
+def write_pins(doc: Doc, pins: Pins, folder: Path) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     lines = [
         f"# {doc.kind} {doc.name}: a hash per seed and question (pin_outputs)",
