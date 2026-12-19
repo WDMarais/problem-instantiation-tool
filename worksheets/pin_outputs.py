@@ -19,6 +19,14 @@ and hash seeds (checked 2026-10-28), so an unchanged generator always pins the s
     uv run python -m worksheets.pin_outputs check --accept
     uv run python -m worksheets.pin_outputs accept   # what the last check found
 
+What is committed is compact (``<kind>-<name>.pins``): a hash per question for
+seeds 1–50, which the suite checks, and one digest per question for each bucket of
+100 seeds. The full table of every seed lives in ``var/pins-full/`` as a local
+cache, used only while its compact form is exactly what is committed; a full check
+that moves nothing fills it. With the cache a check names each seed that moved;
+without it, a moved bucket is named by its range of seeds, and a check or accept
+must take whole buckets (``--first 1 --last 9999`` always does).
+
 ``check`` saves what it found under ``var/pins-found/``, with a hash of the code it
 ran on; ``accept`` writes those pins without regenerating anything, and refuses
 (``StaleCheckError``) if the code has changed since. So a check that names the
@@ -47,6 +55,7 @@ from worksheets.progress import Progress
 ROOT = Path(__file__).resolve().parent.parent
 PIN_DIR = ROOT / "tests" / "pins"
 FOUND_DIR = ROOT / "var" / "pins-found"  # what the last check found (accept)
+CACHE_DIR = ROOT / "var" / "pins-full"  # full tables, used while they agree
 KINDS = ("paper", "sheet")
 WIDTH = 7  # hex digits per hash: a changed item slips through 1 time in 268 million
 
@@ -362,6 +371,10 @@ class Moved:
     questions_now: tuple[str, ...] | None = None  # set when the question list changed
     by_question: dict[str, list[int]] = field(default_factory=dict)  # q -> seeds moved
     unpinned_seeds: int = 0  # seeds checked that the pins don't have
+    # with compact pins and no full table: q -> starts of buckets whose digest
+    # moved, and seeds checked inside a bucket checked only in part
+    by_bucket: dict[str, list[int]] = field(default_factory=dict)
+    unchecked_seeds: int = 0
 
     @property
     def any(self) -> bool:
@@ -369,7 +382,9 @@ class Moved:
             self.new_doc
             or self.questions_now is not None
             or self.unpinned_seeds
+            or self.unchecked_seeds
             or any(self.by_question.values())
+            or any(self.by_bucket.values())
         )
 
 
@@ -405,9 +420,103 @@ def report(m: Moved, checked: int) -> list[str]:
             lines.append(
                 f"{head}{label}: {len(seeds)} of {checked} seeds moved (e.g. {some})"
             )
+    for q, starts in m.by_bucket.items():
+        if starts:
+            label = "" if q == "sheet" else f" Q{q}"
+            some = ", ".join(f"{b}-{bucket(b)[-1]}" for b in starts[:3])
+            lines.append(
+                f"{head}{label}: moved in {len(starts)} buckets of 100 seeds "
+                f"(e.g. {some}); no full table in var/pins-full to name the seeds"
+            )
     if m.unpinned_seeds:
         lines.append(f"{head}: {m.unpinned_seeds} seeds checked have no pin")
+    if m.unchecked_seeds:
+        lines.append(
+            f"{head}: {m.unchecked_seeds} seeds checked fall in buckets checked "
+            "only in part, with no full table cached: check whole buckets of 100"
+        )
     return lines
+
+
+def cached(doc: Doc, pinned: Compact | None) -> Pins | None:
+    """The full table cached for *doc*, if it is the committed pins in full (its
+    compact form is what is committed); otherwise None."""
+    if pinned is None:
+        return None
+    full = read_pins(doc, CACHE_DIR)
+    return full if full is not None and compact(full) == pinned else None
+
+
+def compare_compact(doc: Doc, old: Compact, now: Pins) -> Moved:
+    """*now* against committed pins with no full table: seed by seed where the
+    pins have seeds, digest by digest for each bucket *now* holds whole."""
+    if old.questions != now.questions:
+        return Moved(doc, questions_now=now.questions, by_question={})
+    m = Moved(
+        doc,
+        by_question={q: [] for q in now.questions},
+        by_bucket={q: [] for q in now.questions},
+    )
+    for start in sorted({bucket(s).start for s in now.seeds}):
+        b = bucket(start)
+        whole = all(s in now.seeds for s in b)
+        if whole and start in old.buckets:
+            for i, q in enumerate(now.questions):
+                if digest((s, now.seeds[s][i]) for s in b) != old.buckets[start][i]:
+                    m.by_bucket[q].append(start)
+        for s in (s for s in b if s in now.seeds):
+            if s in old.seeds:
+                for q, a, h in zip(now.questions, old.seeds[s], now.seeds[s]):
+                    if a != h:
+                        m.by_question[q].append(s)
+            elif start in old.buckets:
+                if not whole:
+                    m.unchecked_seeds += 1
+            else:
+                m.unpinned_seeds += 1
+    return m
+
+
+def against(doc: Doc, now: Pins, cache: bool = True) -> Moved:
+    """*now* against *doc*'s committed pins: seed by seed through the full table
+    when one is cached (and *cache*), else through the compact pins alone."""
+    pinned = read_compact(doc)
+    if pinned is None:
+        return compare(doc, None, now)
+    full = cached(doc, pinned) if cache else None
+    if full is not None:
+        return compare(doc, full, now)
+    return compare_compact(doc, pinned, now)
+
+
+def accepted(doc: Doc, now: Pins) -> tuple[Compact, Pins | None]:
+    """The compact pins *doc* gets once *now* is accepted, and the full table
+    behind them if there is one to cache."""
+    pinned = read_compact(doc)
+    full = cached(doc, pinned)
+    if pinned is None or pinned.questions != now.questions:
+        return compact(now), now
+    if full is not None:
+        merged = merge(full, now)
+        return compact(merged), merged
+    fresh = compact(now)
+    for s in now.seeds:
+        b = bucket(s)
+        if b.start in pinned.buckets and b.start not in fresh.buckets:
+            raise PinFileError(
+                f"{doc.name}: seed {s} is part of bucket {b.start}-{b[-1]}, and "
+                f"with no full table in {CACHE_DIR} only whole buckets can be "
+                "accepted: check whole buckets of 100 seeds"
+            )
+    buckets = {**pinned.buckets, **fresh.buckets}
+    whole = {s for b in buckets for s in bucket(b)}
+    seeds = {
+        s: h
+        for s, h in {**pinned.seeds, **now.seeds}.items()
+        if s in KEPT or s not in whole
+    }
+    out = Compact(now.questions, seeds, buckets)
+    return out, (now if out == fresh else None)
 
 
 # ── the run ───────────────────────────────────────────────────────────────────
@@ -473,12 +582,17 @@ def review(
     *accept*, a document that moved has its pins rewritten."""
     lines, moved = [], False
     for doc in todo:
-        old = read_pins(doc)
-        m = compare(doc, old, found[doc])
+        m = against(doc, found[doc])
         lines += report(m, checked)
         moved |= m.any
         if accept and m.any:
-            write_pins(doc, merge(old, found[doc]))
+            pins, full = accepted(doc, found[doc])
+            write_compact(doc, pins)
+            if full is not None:
+                write_pins(doc, full, CACHE_DIR)
+        elif not m.any and cached(doc, read_compact(doc)) is None:
+            if compact(found[doc]) == read_compact(doc):  # a full run: cache it
+                write_pins(doc, found[doc], CACHE_DIR)
     return lines, moved
 
 
