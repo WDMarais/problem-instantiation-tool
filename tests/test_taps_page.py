@@ -19,6 +19,7 @@ from worksheets.generate import _chrome_slot
 from worksheets.paper import PaperSlot, PaperSpec, build_paper
 
 playwright = pytest.importorskip("playwright.sync_api")
+expect = playwright.expect
 
 
 def _have_deno() -> bool:
@@ -87,10 +88,27 @@ def _open(page, seed):
     page.wait_for_selector(".sm-tally", state="attached")
 
 
-def _mark(page, num) -> int | None:
+def _pressed(page, num):
     row = page.locator(".memo-row", has=page.locator(f'.memo-num:text-is("{num}")'))
-    pressed = row.locator('.sm-pick button[aria-pressed="true"]')
-    return int(pressed.inner_text()) if pressed.count() else None
+    return row.locator('.sm-pick button[aria-pressed="true"]')
+
+
+def _assert_mark(page, num, want: int | None) -> None:
+    """Wait for *num*'s self-mark to read *want* (None: no mark): the page
+    script sets it after the event that changes it, not within the click."""
+    pressed = _pressed(page, num)
+    if want is None:
+        expect(pressed).to_have_count(0)
+    else:
+        expect(pressed).to_have_count(1)
+        expect(pressed).to_have_attribute("data-mark", str(want))
+
+
+def _read_mark(page, num) -> int:
+    """Wait for *num* to have a self-mark, and read it."""
+    pressed = _pressed(page, num)
+    expect(pressed).to_have_count(1)
+    return int(pressed.get_attribute("data-mark"))
 
 
 def test_picks_are_buttons_and_stay_unjudged_until_the_memo_opens(page):
@@ -99,16 +117,15 @@ def test_picks_are_buttons_and_stay_unjudged_until_the_memo_opens(page):
     assert "Tap every one" in page.locator("#q1 .tap-how").inner_text()
     opts.nth(0).click()
     opts.nth(2).click()
-    assert opts.nth(0).get_attribute("aria-pressed") == "true"
-    assert page.locator(".tap-right, .tap-wrong, .tap-missed").count() == 0
+    expect(opts.nth(0)).to_have_attribute("aria-pressed", "true")
+    expect(page.locator(".tap-right, .tap-wrong, .tap-missed")).to_have_count(0)
     page.reload()
     page.wait_for_selector(".sm-tally", state="attached")
-    assert opts.nth(2).get_attribute("aria-pressed") == "true"
-    assert _mark(page, "1(b)(ii)") is None
+    expect(opts.nth(2)).to_have_attribute("aria-pressed", "true")
+    _assert_mark(page, "1(b)(ii)", None)
     page.locator("#q1 .q-memo-toggle").click()
-    judged = page.locator("#q1 .tap-right, #q1 .tap-wrong").count()
-    assert judged == 2
-    assert _mark(page, "1(b)(ii)") is not None
+    expect(page.locator("#q1 .tap-right, #q1 .tap-wrong")).to_have_count(2)
+    _read_mark(page, "1(b)(ii)")
 
 
 def test_a_gap_shows_its_pick_and_a_second_tap_takes_it_back(page):
@@ -126,20 +143,19 @@ def test_a_hand_mark_stands_until_the_picks_change(page):
     _open(page, 6)
     page.locator("#q1 .tap-opt").first.click()
     page.locator("#q1 .q-memo-toggle").click()
-    auto = _mark(page, "1(b)(ii)")
+    auto = _read_mark(page, "1(b)(ii)")
     row = page.locator(".memo-row", has=page.locator('.memo-num:text-is("1(b)(ii)")'))
     other = next(m for m in (0, 1, 2) if m != auto)
     row.locator(f'.sm-pick button[data-mark="{other}"]').click()
     page.locator("#q1 .q-memo-toggle").click()  # close and open again
     page.locator("#q1 .q-memo-toggle").click()
-    assert _mark(page, "1(b)(ii)") == other
+    _assert_mark(page, "1(b)(ii)", other)
     # the picks change: the line follows them again
     page.locator("#q1 .tap-opt").nth(1).click()
     taps = build_paper(SPEC, seed=6)[0].response
     picks = [list(taps.blanks[0].options[:2])]
-    assert _mark(page, "1(b)(ii)") == marks_for(
-        count_right(taps.blanks, picks), taps.marks, taps.thresholds
-    )
+    want = marks_for(count_right(taps.blanks, picks), taps.marks, taps.thresholds)
+    _assert_mark(page, "1(b)(ii)", want)
 
 
 @pytest.mark.parametrize("seed", [1, 7, 13])
@@ -164,5 +180,5 @@ def test_the_page_marks_as_the_engine_does(page, seed):
         if not any(picks):
             continue
         want = marks_for(count_right(taps.blanks, picks), taps.marks, taps.thresholds)
-        assert _mark(page, num) == want, (num, picks)
+        _assert_mark(page, num, want)
         page.locator(f"#{q} .q-memo-toggle").click()
