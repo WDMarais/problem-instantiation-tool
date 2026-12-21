@@ -9,7 +9,8 @@ many seeds, a few to look at. ``--accept`` rewrites the pins once the change is
 the one meant, like re-pinning the compound snapshot.
 
 What is hashed is the content a visitor reads, not the page around it: each
-question's instruction, display maths, memo steps, figures and marks (a paper), or
+question's instruction, display maths, memo steps, figures, marks and item kind
+(the options of a tap item) (a paper), or
 the whole sheet's data (a sheet). A CSS or page-template change moves no pin; a
 reworded or re-laid-out question does. Generation is deterministic across processes
 and hash seeds (checked 2026-10-28), so an unchanged generator always pins the same.
@@ -112,6 +113,9 @@ def hash_paper(rendered) -> dict[str, str]:
                     rs.graph_svg,
                     rs.memo_svg,
                 )
+                # an item kind (the options of a tap item), only where there is
+                # one, so the hash of every other slot is as it was
+                + ((rs.response,) if rs.response is not None else ())
             )
         )
     return {q: _h("\n".join(v)) for q, v in parts.items()}
