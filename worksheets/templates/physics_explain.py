@@ -17,6 +17,7 @@ from content.problems.evaporation_rate_explain import (
 from content.problems.evaporation_rate_explain import (
     evaporation_rate_explain,
 )
+from content.problems.principal_focus_explain import principal_focus_explain
 from worksheets.cards import ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.items import Explain
@@ -56,6 +57,22 @@ def template_evaporation_rate_explain(
             f"{thing[0].upper()}{thing[1:]} {where} is drying as its water "
             "evaporates. State two changes that would make it dry faster."
         ),
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(principal_focus_explain)
+def template_principal_focus_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Define the principal focus of a converging lens (0625 2026 May/June P42
+    6(a)). The memo gives two points, a mark each; which rays counts only with
+    their meeting at a point."""
+    explain = Explain.of(params, principal_focus_explain.verifier_spec, lines=2)
+    return ProblemCard(
+        instruction=f"Define the principal focus of a {params['lens']} lens.",
         display_math="",
         worked_steps=explain.memo_lines(),
         response=explain,

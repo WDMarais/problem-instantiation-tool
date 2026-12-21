@@ -20,6 +20,7 @@ from worksheets.generate import _chrome_slot
 from worksheets.paper import PaperSlot, PaperSpec
 
 playwright = pytest.importorskip("playwright.sync_api")
+expect = playwright.expect
 
 
 def _have_deno() -> bool:
@@ -90,9 +91,15 @@ def _row(page):
     return page.locator(".memo-row", has=page.locator(f'.memo-num:text-is("{NUM}")'))
 
 
-def _mark(page) -> int | None:
+def _assert_mark(page, want: int | None) -> None:
+    """Wait for the self-mark to read *want* (None: no mark): the page script
+    sets it after the event that changes it, not within the click."""
     pressed = _row(page).locator('.sm-pick button[aria-pressed="true"]')
-    return int(pressed.inner_text()) if pressed.count() else None
+    if want is None:
+        expect(pressed).to_have_count(0)
+    else:
+        expect(pressed).to_have_count(1)
+        expect(pressed).to_have_attribute("data-mark", str(want))
 
 
 def test_what_is_written_stays_across_a_reload(page):
@@ -103,35 +110,34 @@ def test_what_is_written_stays_across_a_reload(page):
     box.fill("The fast ones leave.")
     page.reload()
     page.wait_for_selector(".sm-tally", state="attached")
-    assert page.locator("#q5 .explain-text").input_value() == "The fast ones leave."
+    expect(page.locator("#q5 .explain-text")).to_have_value("The fast ones leave.")
 
 
 def test_ticking_the_points_made_fills_the_mark(page):
     _open(page, 4)
     ticks = _row(page).locator(".ex-pt input")
-    assert ticks.count() == 3
-    assert _mark(page) is None
+    expect(ticks).to_have_count(3)
+    _assert_mark(page, None)
     page.locator("#q5 .q-memo-toggle").click()
     ticks.nth(0).check()
     ticks.nth(2).check()
-    assert _mark(page) == 2
+    _assert_mark(page, 2)
     # the point's line is a target too, not only its box
     _row(page).locator(".ml").nth(1).locator(".ml-body").click()
-    assert ticks.nth(1).is_checked() and _mark(page) == 3
+    expect(ticks.nth(1)).to_be_checked()
+    _assert_mark(page, 3)
     # a hand mark stands, until the ticks change
     _row(page).locator('.sm-pick button[data-mark="1"]').click()
-    assert _mark(page) == 1
+    _assert_mark(page, 1)
     ticks.nth(2).uncheck()
-    assert _mark(page) == 2
+    _assert_mark(page, 2)
     page.reload()
     page.wait_for_selector(".sm-tally", state="attached")
-    assert [
-        _row(page).locator(".ex-pt input").nth(i).is_checked() for i in range(3)
-    ] == [
-        True,
-        True,
-        False,
-    ]
+    ticks = _row(page).locator(".ex-pt input")
+    expect(ticks).to_have_count(3)
+    expect(ticks.nth(0)).to_be_checked()
+    expect(ticks.nth(1)).to_be_checked()
+    expect(ticks.nth(2)).not_to_be_checked()
 
 
 def test_start_over_clears_the_writing_and_the_ticks(page):
@@ -140,11 +146,11 @@ def test_start_over_clears_the_writing_and_the_ticks(page):
     page.locator("#q5 .q-memo-toggle").click()
     _row(page).locator(".ex-pt input").first.check()
     page.evaluate("document.dispatchEvent(new CustomEvent('pit:start-over'))")
-    assert page.locator("#q5 .explain-text").input_value() == ""
-    assert _row(page).locator(".ex-pt input:checked").count() == 0
+    expect(page.locator("#q5 .explain-text")).to_have_value("")
+    expect(_row(page).locator(".ex-pt input:checked")).to_have_count(0)
     page.reload()
     page.wait_for_selector(".sm-tally", state="attached")
-    assert page.locator("#q5 .explain-text").input_value() == ""
+    expect(page.locator("#q5 .explain-text")).to_have_value("")
 
 
 def _random_rule(rng):
