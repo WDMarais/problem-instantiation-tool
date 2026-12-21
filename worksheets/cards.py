@@ -9,7 +9,10 @@ problem, the card carries its numbered ``SubPart`` list.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Callable
+from typing import TYPE_CHECKING, Callable
+
+if TYPE_CHECKING:
+    from worksheets.items import Explain, Taps
 
 
 class TickAnchorError(ValueError):
@@ -46,11 +49,16 @@ class MemoLine(str):
 
     ``at`` places some of the ticks on the terms that earn them: ``(offset,
     engine, hand)``, the ticks shown at that offset in the text. Ticks not
-    placed there show at the end of the line. Build such lines with ``of``."""
+    placed there show at the end of the line. Build such lines with ``of``.
+
+    ``prose`` marks a line of words (HTML, inline maths in ``$…$``) with no maths
+    delimiters in it: an item kind's memo (the picks of a tap item) is prose, where
+    a bare line is otherwise read as a LaTeX body."""
 
     engine: int
     hand: int
     key: str | None
+    prose: bool
 
     at: tuple[tuple[int, int, int], ...]
 
@@ -62,6 +70,7 @@ class MemoLine(str):
         hand: int = 0,
         key: str | None = None,
         at: tuple[tuple[int, int, int], ...] = (),
+        prose: bool = False,
     ) -> MemoLine:
         if engine < 0 or hand < 0:
             raise ValueError(f"negative ticks on memo line {text!r}")
@@ -81,6 +90,7 @@ class MemoLine(str):
         line.hand = hand
         line.key = key
         line.at = at
+        line.prose = prose
         return line
 
     @classmethod
@@ -115,6 +125,7 @@ class MemoLine(str):
             "hand": self.hand,
             "key": self.key,
             "at": self.at,
+            "prose": self.prose,
         }
 
     @property
@@ -167,6 +178,8 @@ class SubPart:
     # another paper's marking of a part already on the card (one mark where the
     # usual part gives two): only a paper that picks it shows it, never a worksheet
     paper_only: bool = False
+    # the kind of answer it takes (worksheets.items); None → working space
+    response: Taps | Explain | None = None
 
 
 @dataclass
@@ -185,6 +198,8 @@ class ProblemCard:
     # for a single question answered on a diagram (a construction), the finished
     # diagram is the answer
     memo_svg: str | None = None
+    # the kind of answer it takes (worksheets.items); None → working space
+    response: Taps | Explain | None = None
 
     def __post_init__(self) -> None:
         if self.subparts and any(sp.paper_only for sp in self.subparts):
