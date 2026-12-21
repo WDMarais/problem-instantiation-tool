@@ -41,6 +41,7 @@ import ast
 import math
 import re
 import unicodedata
+from fractions import Fraction
 from typing import Any
 
 import sympy
@@ -113,6 +114,10 @@ _GLYPHS = str.maketrans(
 _BARE_ROOT = re.compile(r"√\s*(\d+(?:[.,]\d+)?|[A-Za-z])")
 _DEGREES = re.compile(r"\s*(?:°|º|\^\\circ|\\circ|degrees?)")
 _DECIMAL_COMMA = re.compile(r"(?<=\d),(?=\d)")
+# "1e-5", "2.5e3", "1E+4": a number in e-notation (and a JSON number past a few
+# zeros, whose printed form is one), never the letter e; a digit on each side of the
+# e and no space, so "2e", "e-5" and "2 e-5" keep reading e as a letter
+_E_NOTATION = re.compile(r"(?<![\w.])(\d+(?:\.\d*)?|\.\d+)[eE]([+-]?\d+)(?![\w.])")
 # "099°": a bearing's three figures, whose leading zeros Python will not parse
 _LEADING_ZEROS = re.compile(r"(?<![\d.])0+(?=\d)")
 # "2y" and "3(x + 1)": juxtaposition is multiplication, as on paper
@@ -197,6 +202,7 @@ def read_value(text: str | int | float) -> sympy.Expr:
     s = _DEGREES.sub(" ", s)  # before the glyphs, which make ^\circ a power
     s = _BARE_ROOT.sub(r"sqrt(\1)", s).translate(_GLYPHS)
     s = _DECIMAL_COMMA.sub(".", s)
+    s = _E_NOTATION.sub(_exact_number, s)
     s = _LEADING_ZEROS.sub("", s)
     s = _IMPLICIT.sub("*", s.strip())
     if not s:
@@ -219,6 +225,19 @@ def read_value(text: str | int | float) -> sympy.Expr:
 
 
 _NUMERAL = re.compile(r"\d[\d.]*")
+
+
+def _exact_number(m: re.Match) -> str:
+    """An e-notation number written out exactly, as the grammar reads numbers:
+    ``1e-5`` as ``(1/100000)``, ``2.5e3`` as ``2500``. The power is held to the
+    digits limit first, so ``1e999999999`` costs nothing to refuse."""
+    power = int(m[2])
+    if abs(power) > LIMITS["digits"]:
+        raise ValueOverLimitError(
+            "digits", f"{m[0]!r} is a number of {abs(power)}+ digits"
+        )
+    top, bottom = (Fraction(m[1]) * Fraction(10) ** power).as_integer_ratio()
+    return str(top) if bottom == 1 else f"({top}/{bottom})"
 
 
 def _depth(node: ast.AST) -> int:
