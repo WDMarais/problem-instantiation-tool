@@ -103,6 +103,25 @@ test sweeps two thousand seeds per guarded type demanding it. **If you ever see 
 entry there, that on its own is a bug worth reporting**, whatever the variant looks
 like.
 
+### `GET /ops`
+
+The operations a worked method is made of, each with what it does in one line. These
+are the moves our memos are built from, so this is the vocabulary a per-move finding
+can use.
+
+```json
+{"count": 409, "ops": [{"op": "lines.gradient", "table": "lines",
+  "name": "gradient", "means": "the gradient of the line through two points"}, ...],
+ "graph": "Op ids and the prerequisite graph's node ids are separate ..."}
+```
+
+An op's id is `table.name`. The name alone repeats across topics (`expand` in
+`cubic` and in `parabola` are different operations), so report against the id. A
+table is a topic's cluster of steps, or one problem type's own ops.
+
+`graph` says how these ids relate to our prerequisite graph (which moves need which):
+for now they are separate vocabularies, linked only through the problem types.
+
 ## Please solve before you look
 
 The memo is withheld by default because the cheapest way to check a worked answer is
@@ -195,7 +214,7 @@ where each input is bounded. Over a limit is a `422` (or `413` for a body) whose
 | request body | at most 32 KiB (`413`); nginx caps the location at the same size |
 | time | each draw and each grading is stopped at the site's per-page limit (10 s on the box), and a whole request at 100 s: a `503` naming the problem and seed, or how many seeds it got through |
 
-**`GET /api/problems`**: nothing but the token.
+**`GET /api/problems`** and **`GET /api/ops`**: nothing but the token.
 
 **`GET /api/variants/{problem_id}`**
 
@@ -274,6 +293,7 @@ and none has been.
 
 ### 1.2
 
+- `GET /ops`: the op catalogue, every operation's id and what it does in one line.
 - A fix: a number in e-notation (`1e-5`, `2.5e3`, `1E+4`, and a JSON number such
   as `0.00001`, which prints as `1e-05`) is read as that number, exactly. It used to
   read as the letter e: `1e-5` was e − 5, a wrong answer with no error. A bare `e`
