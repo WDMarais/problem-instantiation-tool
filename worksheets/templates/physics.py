@@ -14,6 +14,7 @@ import sympy
 
 from content.problems.kelvin_to_celsius import kelvin_to_celsius
 from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
+from content.problems.shower_heating import shower_heating
 from content.problems.vt_graph_distance import vt_graph_distance
 from problem_instantiation_tool.verifier import rounded_text
 from render.cartesian import CartesianScene, Polyline, render_scene
@@ -21,7 +22,8 @@ from render.cartesian import Point as ScenePoint
 from worksheets.cards import MemoLine, ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
-from worksheets.templates._format import NonTerminatingDecimalError
+from worksheets.templates._compound import PartSpec, PartText, bind_conv, compose_parts
+from worksheets.templates._format import NonTerminatingDecimalError, _dec_exact
 
 # ── physics numbers: standard form, figures and units ─────────────────────────
 #
@@ -218,3 +220,92 @@ def template_kelvin_to_celsius(
         display_math="",
         worked_steps=full,
     )
+
+
+# ── 3(a): an electric shower ───────────────────────────────────────────────────
+
+
+@registers(shower_heating)
+def template_shower_heating(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0625 2026 May/June P42 3(a):
+    the water's mass (show), the energy, the power
+    (``content/problems/shower_heating.py``)."""
+    return ProblemCard(
+        instruction=(
+            f"Water enters an electric shower at {params['t_in']} °C and leaves it "
+            f"at {params['t_out']} °C."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            bind_conv(SHOWER_HEATING_PARTS, conv), shower_heating, params, detail
+        ),
+    )
+
+
+def _shower_minutes(p: dict, conv: Conventions) -> str:
+    return conv.num_text(f"{p['minutes']}.0")
+
+
+def _shower_heating_mass(p: dict, *, conv: Conventions) -> PartText:
+    rate = _sf_tex(p["rate"], 2, conv)
+    minutes = _shower_minutes(p, conv)
+    shown = _sf_tex(p["mass_shown"], 2, conv)
+    last = rf"= {_dec_exact(p['mass'], conv)}\ \text{{kg}}"
+    if p["mass"] != p["mass_shown"]:
+        last += rf" \approx {shown}\ \text{{kg}}"
+    return PartText(
+        f"The density of water is 1000 kg/m³. Water flows through the shower at "
+        f"${rate}$ m³/min. Show that the mass of water that flows through it in "
+        f"{minutes} minutes is ${shown}$ kg.",
+        [
+            MemoLine(r"m = \rho V = \rho \times \text{rate} \times t", hand=1),
+            MemoLine(
+                rf"= 1000 \times {rate} \times {conv.num_tex(minutes)} {last}", hand=1
+            ),
+        ],
+    )
+
+
+def _shower_heating_energy(p: dict, *, conv: Conventions) -> PartText:
+    shown = _sf_tex(p["mass_shown"], 2, conv)
+    rise = p["t_out"] - p["t_in"]
+    return PartText(
+        f"The specific heat capacity of water is 4200 J/(kg °C). Calculate the "
+        f"energy needed to heat ${shown}$ kg of water from {p['t_in']} °C to "
+        f"{p['t_out']} °C.",
+        [
+            MemoLine(
+                rf"E = mc\Delta\theta = {shown} \times 4200 \times "
+                rf"({p['t_out']} - {p['t_in']}) = {shown} \times 4200 \times {rise}",
+                engine=1,
+            ),
+            MemoLine("= " + _phys_answer(p["energy"], 2, conv, "J"), engine=1),
+        ],
+    )
+
+
+def _shower_heating_power(p: dict, *, conv: Conventions) -> PartText:
+    minutes = _shower_minutes(p, conv)
+    energy = _grouped_tex(str(p["energy"]), conv)  # exact: round only at the end
+    return PartText(
+        f"The energy is transferred to the water in {minutes} minutes. Calculate "
+        f"the power of the shower.",
+        [
+            MemoLine(
+                rf"P = \frac{{E}}{{t}} = \frac{{{energy}}}{{{minutes} \times 60}}"
+                rf" = \frac{{{energy}}}{{{p['seconds']}}}",
+                engine=1,
+            ),
+            MemoLine("= " + _phys_answer(p["power"], 2, conv, "W"), engine=1),
+        ],
+    )
+
+
+SHOWER_HEATING_PARTS = (
+    PartSpec("mass", _shower_heating_mass, default_marks=2),
+    PartSpec("energy", _shower_heating_energy, default_marks=2),
+    PartSpec("power", _shower_heating_power, default_marks=2),
+)
