@@ -447,7 +447,7 @@ def _memo_step_html(s: str) -> str:
     prose + inline math: the prose is left as HTML so it *wraps* (proof "Given:" /
     "Construction:" lines would otherwise be one non-wrapping ``\\text{}`` box that
     overflows the column), and KaTeX renders the ``$…$`` islands in place."""
-    if "$" in s:
+    if "$" in s or getattr(s, "prose", False):
         return s
     lifted = _lift_prose(s)
     if lifted is not None:
@@ -549,15 +549,14 @@ def _problem_html(n: int, card: ProblemCard) -> str:
     elif card.subparts:
         body = ""
     else:
-        h = _working_height_mm(card.marks)
-        body = f'<div class="working-space" style="height:{h}mm"></div>'
+        body = _answer_space_html(str(n), card.response, card.marks)
     parts = "".join(
         '<div class="part">'
         f'<div class="problem-label">{n}.{sp.suffix}{_marks_html(sp.marks)}</div>'
         f'<div class="problem-instruction">{sp.instruction}</div>'
         f"{_equation_html(sp.display_math)}"
-        f'<div class="working-space" style="height:{_working_height_mm(sp.marks)}mm">'
-        "</div></div>"
+        f"{_answer_space_html(f'{n}.{sp.suffix}', sp.response, sp.marks)}"
+        "</div>"
         for sp in card.subparts or []
     )
     return (
@@ -568,6 +567,15 @@ def _problem_html(n: int, card: ProblemCard) -> str:
         f"{body}{parts}"
         "</div>"
     )
+
+
+def _answer_space_html(number: str, response, marks: int | None) -> str:
+    """Where a question is answered: working space sized by its marks, or the
+    layout its item kind gives (``worksheets.items``)."""
+    if response is not None:
+        return response.question_html(number)
+    h = _working_height_mm(marks)
+    return f'<div class="working-space" style="height:{h}mm"></div>'
 
 
 def _marks_html(marks: int | None) -> str:
