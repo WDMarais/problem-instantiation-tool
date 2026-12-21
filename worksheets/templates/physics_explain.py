@@ -11,6 +11,12 @@ from content.problems.evaporation_cooling_explain import (
     SETTINGS,
     evaporation_cooling_explain,
 )
+from content.problems.evaporation_rate_explain import (
+    SETTINGS as RATE_SETTINGS,
+)
+from content.problems.evaporation_rate_explain import (
+    evaporation_rate_explain,
+)
 from worksheets.cards import ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.items import Explain
@@ -30,6 +36,25 @@ def template_evaporation_cooling_explain(
         instruction=(
             f"Some {liquid} {where} evaporates, and {thing} cools down. Explain, in "
             f"terms of particles, why the temperature of {thing} falls."
+        ),
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(evaporation_rate_explain)
+def template_evaporation_rate_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """State two changes that would make something wet dry faster (0625 2026
+    May/June P42 5(b)). The memo gives four points, any two for the two marks."""
+    thing, where, _ = RATE_SETTINGS[params["setting"]]
+    explain = Explain.of(params, evaporation_rate_explain.verifier_spec, lines=2)
+    return ProblemCard(
+        instruction=(
+            f"{thing[0].upper()}{thing[1:]} {where} is drying as its water "
+            "evaporates. State two changes that would make it dry faster."
         ),
         display_math="",
         worked_steps=explain.memo_lines(),
