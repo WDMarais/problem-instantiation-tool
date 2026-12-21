@@ -15,7 +15,7 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from demo.api import MAX_SEEDS, _catalogue, _jsonable
+from demo.api import MAX_BODY_BYTES, MAX_SEEDS, _catalogue, _jsonable
 from demo.app import app
 from worksheets.generate import PROBLEMS
 from worksheets.variants import variant
@@ -159,3 +159,33 @@ def test_a_malformed_token_setting_is_loud(monkeypatch):
     monkeypatch.setenv("PIT_API_TOKENS", "no-colon-here")
     with pytest.raises(ValueError, match="name:token"):
         client.get("/api/problems")
+
+
+def _grade_body(pad: int) -> str:
+    head = '{"problem_id": "nope", "seed": 1, "answers": [], "pad": "'
+    return head + "x" * pad + '"}'
+
+
+JSON = {"content-type": "application/json"}
+
+
+def test_a_body_past_the_limit_is_a_413_before_it_is_parsed(token):
+    big = _grade_body(MAX_BODY_BYTES)
+    reply = client.post("/api/grade", content=big, headers=token | JSON)
+    assert reply.status_code == 413
+    assert str(MAX_BODY_BYTES) in reply.json()["detail"]
+    assert reply.headers["X-Content-Type-Options"] == "nosniff"
+
+
+def test_a_streamed_body_past_the_limit_is_counted_and_refused(token):
+    def chunks():  # no Content-Length: sent chunked
+        for _ in range(8):
+            yield b"x" * (MAX_BODY_BYTES // 4)
+
+    reply = client.post("/api/grade", content=chunks(), headers=token | JSON)
+    assert reply.status_code == 413
+
+
+def test_a_body_within_the_limit_reaches_the_route(token):
+    reply = client.post("/api/grade", content=_grade_body(1000), headers=token | JSON)
+    assert reply.status_code == 404  # the route's own answer: no type 'nope'

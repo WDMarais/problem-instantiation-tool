@@ -35,6 +35,7 @@ from functools import lru_cache
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from problem_instantiation_tool.exceptions import ProblemNotFoundError
@@ -50,10 +51,78 @@ from worksheets.variants import Variant, variants
 
 MAX_SEEDS = 200  # per request: every one of them is a live generation
 MAX_SEED_DIGITS = 9  # a seed is a number to type, not a payload
+# a /grade body at its largest (30 answers of 200-character values and 300-character
+# reasons) is about 16 KiB of JSON
+MAX_BODY_BYTES = 32 * 1024
 _RANGE = re.compile(r"(\d+)-(\d+)")
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
+
+
+# ── how much a request may send ───────────────────────────────────────────────
+
+
+class BodyLimit:
+    """Refuses an ``/api`` request whose body is past ``MAX_BODY_BYTES`` with a 413,
+    by its Content-Length where it sends one and by counting where it streams
+    without one, so no body is read whole before its size is known. nginx caps the
+    same location in front of it (``client_max_body_size``); this holds without it.
+    """
+
+    def __init__(self, app) -> None:
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or not scope["path"].startswith(router.prefix):
+            await self.app(scope, receive, send)
+            return
+        declared = dict(scope["headers"]).get(b"content-length")
+        if declared is not None and (
+            not declared.isdigit() or int(declared) > MAX_BODY_BYTES
+        ):
+            await self._refuse(scope, receive, send)
+            return
+        # read it here, counting, and hand the app the body read: a body is small
+        # by now or refused, so holding it costs at most MAX_BODY_BYTES
+        chunks, seen = [], 0
+        while True:
+            message = await receive()
+            if message["type"] != "http.request":  # the client went away
+                await self.app(scope, _replay([message]), send)
+                return
+            chunks.append(message.get("body", b""))
+            seen += len(chunks[-1])
+            if seen > MAX_BODY_BYTES:
+                await self._refuse(scope, receive, send)
+                return
+            if not message.get("more_body"):
+                break
+        body = {"type": "http.request", "body": b"".join(chunks), "more_body": False}
+        await self.app(scope, _replay([body], then=receive), send)
+
+    @staticmethod
+    async def _refuse(scope, receive, send):
+        reply = JSONResponse(
+            {"detail": f"a request body is at most {MAX_BODY_BYTES} bytes"},
+            status_code=413,
+        )
+        await reply(scope, receive, send)
+
+
+def _replay(messages: list[dict], then=None):
+    """A ``receive`` that hands out ``messages`` and then defers to ``then`` (for
+    the disconnect a streaming reply waits on)."""
+    queue = list(messages)
+
+    async def receive():
+        if queue:
+            return queue.pop(0)
+        if then is None:
+            return {"type": "http.disconnect"}
+        return await then()
+
+    return receive
 
 
 # ── who is asking ─────────────────────────────────────────────────────────────
