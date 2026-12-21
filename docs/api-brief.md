@@ -35,8 +35,8 @@ forty-odd questions. Don't try to translate between them; report against the pai
 
 ## The endpoints
 
-Base: `https://beta.chunkingtools.com/api`. Everything is GET, everything is JSON.
-Send your token on every request:
+Base: `https://beta.chunkingtools.com/api`. Everything is JSON, and everything but
+`/grade` is a GET. Send your token on every request:
 
 ```
 Authorization: Bearer <your token>
@@ -45,6 +45,13 @@ Authorization: Bearer <your token>
 The token is yours alone; it identifies your requests so we can see the load is you
 and withdraw it without affecting anyone else. It is not a login: there is no account,
 and we store nothing about you.
+
+Every JSON reply carries `api_version` (`"1.2"`), errors included, so a finding
+can say which API it was made against; the changelog at the end says what each
+version changed. Errors are `{"api_version": ..., "detail": ...}`, where `detail` is
+a sentence, or a list of what failed for a request that does not match its route's
+shape. The two replies nginx sends itself (a `429`, and the "box is full" `503`) are
+HTML and carry no version.
 
 ### `GET /problems`
 
@@ -258,3 +265,31 @@ from, so a compound with a non-empty `used_in` is a good place to start.
 On a compound, report per sub-part (the `part` field) and check that the parts agree
 with each other: a value found in one part and used in a later one should be the same
 value in both, and the sub-part marks should add up to the headline.
+
+## Changelog
+
+Newest first. The minor number moves when something is added or a request is newly
+refused; the major one would move if a request that worked were read differently,
+and none has been.
+
+### 1.2
+
+- `api_version` in every JSON reply, errors included. A crash of ours is now a JSON
+  `500` rather than plain text.
+- Bounds on everything a request sends, each refused by name before any work is
+  done (see "What each route accepts"): a seed has at most 9 digits, and a seed ask
+  is refused before it is built; a typed value is held to a length, digits, nesting,
+  power and expanded-size limit (`422` naming the limit); a body is at most 32 KiB
+  (`413`).
+- Time limits: one draw or grading is stopped at the site's per-page limit, a whole
+  request at 100 s (`503`, saying which).
+
+### 1.1
+
+- `POST /grade` and `GET /answer_format/{problem_id}`: an answer graded per step,
+  against our engine.
+
+### 1.0
+
+- `GET /problems` and `GET /variants/{problem_id}`, behind a bearer token, with the
+  memo withheld unless asked for.
