@@ -56,7 +56,7 @@ from worksheets.generate import (
     inline_style,
     prerender_body,
 )
-from worksheets.items import Taps
+from worksheets.items import Explain, Taps
 from worksheets.slot_number import SlotNumber
 from worksheets.ticks import is_ticked, retick
 
@@ -340,7 +340,7 @@ class RenderedSlot:
     is_stem: bool = False  # compound shared stem: instruction + diagram, no marks/memo
     memo_svg: str | None = None  # a figure under the memo lines
     # the kind of answer it takes (worksheets.items); None → working space
-    response: Taps | None = None
+    response: Taps | Explain | None = None
 
     @property
     def manual_marks(self) -> int:
@@ -710,6 +710,19 @@ body.tabbed .qsection.active { display: block; }
 .slot-graph { margin: 1.5mm 0; text-align: center; }
 .slot-graph svg { margin-inline: auto; }
 .work-space { border-bottom: 1px dotted var(--rule); }
+/* an explain item (worksheets.items): ruled lines to write on, a text box on
+   screen; its memo lists the points with a box each to tick (the site's
+   explain.js turns the boxes into checkboxes) */
+.explain { margin: 2mm 0 1mm; }
+.explain-lines { height: calc(var(--lines) * 8mm);
+                 background: repeating-linear-gradient(to bottom,
+                     transparent 0 calc(8mm - 1px), var(--rule) calc(8mm - 1px) 8mm); }
+.explain-text { display: none; }
+.ex-pt::before { content: "\25A1"; margin-right: 0.4em; }
+.ex-pt.ex-live::before { content: none; }
+.ex-pt input { margin: 0 0.5em 0 0; vertical-align: -2px; }
+.memo-steps > .ml.quiet:has(.ex-pt) { color: var(--ink); }
+
 /* a tap item (worksheets.items): each blank's words, then its options, printed as
    words to circle and tapped on screen (the site's taps.js) */
 .taps { margin: 2mm 0 1mm; }
@@ -802,6 +815,24 @@ body.tabbed .qsection.active { display: block; }
               min-height: 36px; }
     .qnav a::after { content: ""; position: absolute; inset: -5px -2px; }
     .q-memo-toggle { min-height: 44px; padding: 4px 16px; }
+}
+
+/* an explain item, on screen: write in the box; once the memo is open, tick the
+   points made (the whole line is the target) */
+@media screen {
+    .explain-lines { display: none; }
+    .explain-text { display: block; width: 100%; box-sizing: border-box;
+                    font: 10.5pt/1.5 Georgia, 'Times New Roman', serif;
+                    color: var(--ink); background: var(--sheet);
+                    border: 1px solid var(--rule-strong); border-radius: 4px;
+                    padding: 6px 8px; resize: vertical; }
+    .ex-pt input { width: 18px; height: 18px; vertical-align: -3px;
+                   cursor: pointer; }
+    .ml:has(.ex-live) { cursor: pointer; }
+}
+@media screen and (pointer: coarse) {
+    .explain-text { font-size: 16px; }
+    .ml:has(.ex-live) { min-height: 44px; align-items: center; }
 }
 
 /* the taps, on screen: a button each, pressed when picked; once the memo is open
@@ -1191,9 +1222,7 @@ def _memo_row_html(
     # nothing on the page splits a number by hand
     question = question_of(rs.slot.number)
     # what the page marks an item kind with (the answers a tap item accepts)
-    marking = (
-        f' data-taps="{rs.response.marking_data()}"' if rs.response is not None else ""
-    )
+    marking = rs.response.memo_attr() if rs.response is not None else ""
     return (
         f'<div class="memo-row{" memo-break" if page_break else ""}"{row_id}'
         f' data-q="{question}"{marking}>'

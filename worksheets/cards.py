@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Callable
 
 if TYPE_CHECKING:
-    from worksheets.items import Taps
+    from worksheets.items import Explain, Taps
 
 
 class TickAnchorError(ValueError):
@@ -179,7 +179,7 @@ class SubPart:
     # usual part gives two): only a paper that picks it shows it, never a worksheet
     paper_only: bool = False
     # the kind of answer it takes (worksheets.items); None → working space
-    response: Taps | None = None
+    response: Taps | Explain | None = None
 
 
 @dataclass
@@ -199,7 +199,7 @@ class ProblemCard:
     # diagram is the answer
     memo_svg: str | None = None
     # the kind of answer it takes (worksheets.items); None → working space
-    response: Taps | None = None
+    response: Taps | Explain | None = None
 
     def __post_init__(self) -> None:
         if self.subparts and any(sp.paper_only for sp in self.subparts):

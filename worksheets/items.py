@@ -10,10 +10,15 @@ prints, and how the page helps mark it.
   statement's match, every vector in a list). The engine marks them (the
   ``choices`` verifier kind), so the page can mark a student's taps itself once
   the memo is open.
+- ``Explain``: a written explanation, marked against the memo's points. The
+  student copy gives ruled lines (a text box on screen); the memo lists the points
+  in groups ("any two of"), and on screen the student ticks the points they made,
+  which the engine's ``points`` kind turns into marks.
 
-The marking rule is the engine's (``problem_instantiation_tool.choices``); this
-module only lays an item out. A ``Taps`` is built from the same params and
-verifier spec the engine marks with (``Taps.of``), so the two can't drift.
+The marking rules are the engine's (``problem_instantiation_tool.choices`` and
+``.points``); this module only lays an item out. Each kind is built from the same
+params and verifier spec the engine marks with (``Taps.of``, ``Explain.of``), so
+the two can't drift.
 """
 
 from __future__ import annotations
@@ -28,7 +33,13 @@ from problem_instantiation_tool.choices import (
     check_thresholds,
     full_count,
 )
+from problem_instantiation_tool.points import PointGroup, check_marks, groups_of
 from worksheets.cards import MemoLine
+
+
+class ExplainLayoutError(ValueError):
+    """An explain item can't be laid out: a verifier spec that is not one points
+    step, or no lines to write on."""
 
 
 class TapLayoutError(ValueError):
@@ -152,6 +163,10 @@ class Taps:
         }
         return _attr(json.dumps(data, separators=(",", ":")))
 
+    def memo_attr(self) -> str:
+        """The memo row's attribute the page marks taps from."""
+        return f' data-taps="{self.marking_data()}"'
+
     def question_html(self, number: str) -> str:
         """The student copy: each blank's words and its options, which print as
         words to circle and become buttons on screen (the page's script)."""
@@ -181,6 +196,125 @@ class Taps:
                 f'<span class="tap-how">{how}:</span>{opts}</div></div>'
             )
         return f'<div class="taps" data-num="{_attr(number)}">{"".join(rows)}</div>'
+
+
+@dataclass(frozen=True)
+class Explain:
+    """An item answered in words and marked against the memo's points: its point
+    groups (the engine's), its marks, and how many lines the student copy gives."""
+
+    groups: tuple[PointGroup, ...]
+    marks: int
+    lines: int
+
+    def __post_init__(self) -> None:
+        if self.lines < 1:
+            raise ExplainLayoutError(f"an explain item needs lines, got {self.lines}")
+        check_marks(self.groups, self.marks)
+
+    @classmethod
+    def of(cls, params: dict, verifier_spec: dict | list, lines: int) -> Explain:
+        """The explain item the engine marks: ``params["points"]`` and the one
+        ``points`` step of ``verifier_spec``."""
+        specs = verifier_spec if isinstance(verifier_spec, list) else [verifier_spec]
+        if len(specs) != 1 or specs[0].get("kind") != "points":
+            raise ExplainLayoutError(
+                f"an explain item is one points step, got "
+                f"{[s.get('kind') for s in specs]}"
+            )
+        step = specs[0]
+        return cls(
+            groups=groups_of(params[step.get("param_key", "points")]),
+            marks=int(step.get("marks_possible", 1)),
+            lines=lines,
+        )
+
+    @property
+    def caps_are_marks(self) -> bool:
+        """Whether each group's cap is its share of the marks (the caps add up to
+        the marks), so each group's line can carry its own ticks."""
+        return sum(g.cap for g in self.groups) == self.marks
+
+    def memo_lines(self) -> list[MemoLine]:
+        """The memo: the points, each with the box the page puts a tick in.
+
+        A group of which only some count ("any two of") opens with a line saying
+        so, which carries the group's ticks; its points follow, quiet. A group
+        whose every point counts gives each point its own tick. Where the caps
+        add up to more than the marks, the groups carry none and a closing line
+        says the most the item earns, with all the ticks."""
+        own = self.caps_are_marks
+        lines: list[MemoLine] = []
+        n = 0
+        for g in self.groups:
+            some = g.cap < len(g.points)
+            if some:
+                lines.append(
+                    MemoLine(
+                        f"<i>Any {_count_word(g.cap)} of:</i>",
+                        engine=g.cap if own else 0,
+                        prose=True,
+                    )
+                )
+            for p in g.points:
+                text = f'<span class="ex-pt" data-pt="{n}"></span>{_text(p.text)}'
+                if p.needs is not None:
+                    text += f" <i>({_needs_words(self, n, p.needs)})</i>"
+                lines.append(
+                    MemoLine(text, engine=1 if own and not some else 0, prose=True)
+                )
+                n += 1
+        if not own:
+            lines.append(
+                MemoLine(
+                    f"<i>{_marks(self.marks).capitalize()} at most</i>",
+                    engine=self.marks,
+                    prose=True,
+                )
+            )
+        return lines
+
+    def marking_data(self) -> str:
+        """What the page marks ticks with, for the memo row's ``data-explain``:
+        each group's size and cap, each point's need, and the marks; never the
+        points' words. Escaped for an attribute, ``$`` included."""
+        data = {
+            "groups": [{"size": len(g.points), "cap": g.cap} for g in self.groups],
+            "needs": [p.needs for g in self.groups for p in g.points],
+            "marks": self.marks,
+        }
+        return _attr(json.dumps(data, separators=(",", ":")))
+
+    def memo_attr(self) -> str:
+        """The memo row's attribute the page marks ticks from."""
+        return f' data-explain="{self.marking_data()}"'
+
+    def question_html(self, number: str) -> str:
+        """The student copy: ruled lines to write on (a text box on screen, which
+        the page keeps in the browser only)."""
+        label = _attr(f"Your answer to {number}")
+        return (
+            f'<div class="explain" data-num="{_attr(number)}">'
+            f'<div class="explain-lines" style="--lines:{self.lines}"></div>'
+            f'<textarea class="explain-text" rows="{self.lines}"'
+            f' aria-label="{label}"></textarea></div>'
+        )
+
+
+_COUNT_WORDS = ("one", "two", "three", "four", "five", "six")
+
+
+def _count_word(n: int) -> str:
+    return _COUNT_WORDS[n - 1] if 1 <= n <= len(_COUNT_WORDS) else str(n)
+
+
+def _needs_words(item: Explain, i: int, needs: int) -> str:
+    """Says which point a point counts only with: the one above, or by its
+    words."""
+    if needs == i - 1:
+        return "counts only with the point above"
+    flat = [p for g in item.groups for p in g.points]
+    return f"counts only with: {_text(flat[needs].text)}"
 
 
 def _row_count(blank: Blank) -> int:

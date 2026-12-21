@@ -79,6 +79,13 @@ _SCOPE_SWEEP_CHUNKS = 4  # split into contiguous seed ranges so a heavy generato
 # pole. The union of chunks is still seeds 0..1999 — identical coverage, just
 # parallelisable (an atomic 2000-draw test can't be split across workers).
 
+# Families whose whole draw space is smaller than the sweep's usual floor of 20
+# distinct draws: an explain item varies only its setting. For these, each chunk
+# must draw every instance there is, which is the stronger check, not a waiver.
+_SMALL_DRAW_SPACES = {
+    "evaporation_cooling_explain": 4,  # four settings
+}
+
 
 @pytest.mark.scope
 @pytest.mark.parametrize("chunk", range(_SCOPE_SWEEP_CHUNKS))
@@ -92,10 +99,17 @@ def test_generator_draws_are_all_in_scope(
     hi = (chunk + 1) * _SCOPE_SWEEP_SEEDS // _SCOPE_SWEEP_CHUNKS
     # min_distinct guards against a vacuous green: the sweep must actually explore
     # the draw space, not draw one instance for the whole chunk.
+    size = _SMALL_DRAW_SPACES.get(problem_id)
     report = assert_scope_holds(
-        engine, problem_id, PREDICATES[problem_id], seeds=range(lo, hi), min_distinct=20
+        engine,
+        problem_id,
+        PREDICATES[problem_id],
+        seeds=range(lo, hi),
+        min_distinct=size or 20,
     )
     assert report.instances_drawn == hi - lo
+    if size is not None:
+        assert report.distinct_params == size
 
 
 @pytest.mark.scope
