@@ -12,6 +12,7 @@ from decimal import Decimal
 
 import sympy
 
+from content.problems.charge_current_time import charge_current_time
 from content.problems.impulse_resultant_force import impulse_resultant_force
 from content.problems.kelvin_to_celsius import kelvin_to_celsius
 from content.problems.pressure_area_cm2 import pressure_area_cm2
@@ -390,6 +391,29 @@ def template_wave_wavelength(
             f"A loudspeaker produces a sound of frequency {_grouped_tex(str(f), conv)}"
             f" Hz. The speed of sound in air is {v} m/s. Calculate the wavelength "
             f"of the sound. State the unit of your answer."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+# ── 8(b)(iii): charge from current and time ────────────────────────────────────
+
+
+@registers(charge_current_time)
+def template_charge_current_time(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 8(b)(iii): Q = It."""
+    current, t = _sf_tex(params["current"], 2, conv), params["t"]
+    full = [
+        MemoLine(rf"Q = It = {current} \times {t}", engine=1),
+        MemoLine("= " + _phys_answer(params["charge"], 2, conv, "C"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"The current in a lamp is ${current}$ A. Calculate the charge that "
+            f"flows through the lamp in {t} s."
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
