@@ -136,6 +136,21 @@ def test_an_ask_that_is_unbounded_or_unreadable_is_refused(token, spec):
     )
 
 
+@pytest.mark.parametrize(
+    "spec",
+    [
+        "1-1000000000",  # refused before the range is spelled out
+        ",".join(["1-150"] * 2),  # the count adds up across pieces
+        "1" * 5000,  # past what int() will read: a 422, not a 500
+        f"1-{'9' * 10}",
+    ],
+)
+def test_a_huge_ask_is_refused_without_being_built(token, spec):
+    reply = client.get(f"/api/variants/{FLAT}?seeds={spec}", headers=token)
+    assert reply.status_code == 422
+    assert "limit" in reply.json()["detail"] or "digits" in reply.json()["detail"]
+
+
 def test_an_unknown_type_is_a_404(token):
     assert client.get("/api/variants/nope?seeds=1", headers=token).status_code == 404
 

@@ -49,6 +49,7 @@ from worksheets.paper import PAPERS
 from worksheets.variants import Variant, variants
 
 MAX_SEEDS = 200  # per request: every one of them is a live generation
+MAX_SEED_DIGITS = 9  # a seed is a number to type, not a payload
 _RANGE = re.compile(r"(\d+)-(\d+)")
 
 log = logging.getLogger(__name__)
@@ -136,28 +137,45 @@ def problems(who: Caller) -> dict:
 
 
 def _seeds(spec: str) -> list[int]:
-    """``"1-200"`` or ``"3,9,40"`` as concrete seeds, refusing an unbounded ask."""
+    """``"1-200"`` or ``"3,9,40"`` as concrete seeds, refusing an unbounded ask.
+
+    The count is checked as each piece is read, before a range is spelled out, so
+    ``1-1000000000`` costs nothing; a seed's digits are capped before ``int`` sees
+    them, so a five-thousand-digit seed is a 422, not a 500.
+    """
     wanted: list[int] = []
     for piece in (p.strip() for p in spec.split(",") if p.strip()):
         span = _RANGE.fullmatch(piece)
         if span:
-            lo, hi = int(span[1]), int(span[2])
+            lo, hi = _seed(span[1], piece), _seed(span[2], piece)
             if hi < lo:
                 raise HTTPException(422, f"seeds {piece!r} runs backwards")
-            wanted.extend(range(lo, hi + 1))
+            count = hi - lo + 1
         elif piece.isdigit():
-            wanted.append(int(piece))
+            lo = hi = _seed(piece, piece)
+            count = 1
         else:
             raise HTTPException(422, f"seeds {piece!r}: want '1-200' or '3,9,40'")
+        if len(wanted) + count > MAX_SEEDS:
+            raise HTTPException(
+                422,
+                f"{len(wanted) + count} or more seeds asked for; "
+                f"{MAX_SEEDS} at a time is the limit",
+            )
+        wanted.extend(range(lo, hi + 1))
     if not wanted:
         raise HTTPException(422, "say which seeds, e.g. seeds=1-50")
-    if len(wanted) > MAX_SEEDS:
-        raise HTTPException(
-            422, f"{len(wanted)} seeds asked for; {MAX_SEEDS} at a time is the limit"
-        )
     if any(s < 1 for s in wanted):
         raise HTTPException(422, "seeds start at 1")
     return wanted
+
+
+def _seed(digits: str, piece: str) -> int:
+    if len(digits) > MAX_SEED_DIGITS:
+        raise HTTPException(
+            422, f"seeds {piece!r}: a seed has at most {MAX_SEED_DIGITS} digits"
+        )
+    return int(digits)
 
 
 def _jsonable(value):
