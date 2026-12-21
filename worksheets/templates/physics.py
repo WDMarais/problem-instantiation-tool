@@ -471,7 +471,8 @@ def template_hubble_recession_speed(
     h0 = rf"{conv.num_tex('2.2')} \times 10^{{-18}}"
     metres = _sci_exact(params["metres"], conv) + r"\ \text{m}"
     full = [
-        rf"d = {d} \times {ly} = {metres}",
+        rf"d = {d} \times {ly} = {metres}"
+        r" \quad \text{(the exam expects 1 light-year from memory)}",
         MemoLine(rf"v = H_0 d = {h0} \times {d} \times {ly}", engine=1),
         MemoLine("= " + _phys_answer(params["speed"], 2, conv, "m/s"), engine=1),
     ]
