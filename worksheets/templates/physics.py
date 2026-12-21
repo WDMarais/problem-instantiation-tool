@@ -14,6 +14,7 @@ import sympy
 
 from content.problems.impulse_resultant_force import impulse_resultant_force
 from content.problems.kelvin_to_celsius import kelvin_to_celsius
+from content.problems.pressure_area_cm2 import pressure_area_cm2
 from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
 from content.problems.shower_heating import shower_heating
 from content.problems.vt_graph_distance import vt_graph_distance
@@ -336,6 +337,34 @@ def template_impulse_resultant_force(
             f"speed of ${v}$ m/s. The student comes to rest ${t}$ s after touching "
             f"the ground. Calculate the resultant force on the student while "
             f"stopping."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+# ── 4(b)(iii): pressure over an area in cm² ────────────────────────────────────
+
+
+@registers(pressure_area_cm2)
+def template_pressure_area_cm2(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 4(b)(iii), in pascals: the
+    area in m², then p = F / A (``content/problems/pressure_area_cm2.py``)."""
+    area, weight = params["area"], params["weight"]
+    area_m2 = _dec_exact(params["area_m2"], conv)
+    full = [
+        rf"A = {area}\ \text{{cm}}^2 = {area} \times 10^{{-4}}\ \text{{m}}^2"
+        rf" = {area_m2}\ \text{{m}}^2",
+        MemoLine(rf"p = \frac{{F}}{{A}} = \frac{{{weight}}}{{{area_m2}}}", engine=1),
+        MemoLine("= " + _phys_answer(params["pressure"], 2, conv, "Pa"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A student of weight {weight} N stands on the ground. The area of the "
+            f"student's shoes in contact with the ground is {area} cm². Calculate "
+            f"the pressure on the ground, in pascals."
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
