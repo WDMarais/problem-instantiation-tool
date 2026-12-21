@@ -36,8 +36,15 @@ from functools import lru_cache
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.encoders import jsonable_encoder
+from fastapi.exception_handlers import (
+    http_exception_handler,
+    request_validation_exception_handler,
+)
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from demo.guard import GenerationTimedOut, Guard
 from problem_instantiation_tool.exceptions import ProblemNotFoundError
@@ -51,6 +58,10 @@ from worksheets.grading import (
 from worksheets.paper import PAPERS
 from worksheets.variants import Variant, variants
 
+# in every reply under /api, errors included; docs/api-brief.md "Changelog" says what
+# each one changed. The minor number moves when something is added or newly refused,
+# the major one when a request that worked would now be read differently.
+API_VERSION = "1.2"
 MAX_SEEDS = 200  # per request: every one of them is a live generation
 MAX_SEED_DIGITS = 9  # a seed is a number to type, not a payload
 # a /grade body at its largest (30 answers of 200-character values and 300-character
@@ -63,6 +74,55 @@ _RANGE = re.compile(r"(\d+)-(\d+)")
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
+
+
+def _under_api(path: str) -> bool:
+    return path == router.prefix or path.startswith(router.prefix + "/")
+
+
+def _versioned(body: dict) -> dict:
+    """A reply as sent: ``api_version`` first, then the route's own keys."""
+    return {"api_version": API_VERSION, **body}
+
+
+# ── what an error looks like ──────────────────────────────────────────────────
+# Installed on the app (demo/app.py ERROR_HANDLERS), since a router has no handlers
+# of its own. Under /api an error is the usual {"detail": ...} plus the version;
+# anywhere else each one is FastAPI's or Starlette's default, unchanged.
+
+
+async def refused(request: Request, e: StarletteHTTPException):
+    if not _under_api(request.url.path):
+        return await http_exception_handler(request, e)
+    return JSONResponse(
+        _versioned({"detail": e.detail}), status_code=e.status_code, headers=e.headers
+    )
+
+
+async def unreadable(request: Request, e: RequestValidationError):
+    if not _under_api(request.url.path):
+        return await request_validation_exception_handler(request, e)
+    return JSONResponse(
+        _versioned({"detail": jsonable_encoder(e.errors())}), status_code=422
+    )
+
+
+def crashed(request: Request, e: Exception):
+    """A bug of ours. Starlette logs the traceback and re-raises after this reply;
+    the reply names nothing of the error."""
+    if not _under_api(request.url.path):
+        return PlainTextResponse("Internal Server Error", status_code=500)
+    return JSONResponse(
+        _versioned({"detail": "a bug of ours stopped this request; please report it"}),
+        status_code=500,
+    )
+
+
+ERROR_HANDLERS = {
+    StarletteHTTPException: refused,
+    RequestValidationError: unreadable,
+    Exception: crashed,
+}
 
 
 # ── how much a request may send ───────────────────────────────────────────────
@@ -79,7 +139,7 @@ class BodyLimit:
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http" or not scope["path"].startswith(router.prefix):
+        if scope["type"] != "http" or not _under_api(scope["path"]):
             await self.app(scope, receive, send)
             return
         declared = dict(scope["headers"]).get(b"content-length")
@@ -109,7 +169,7 @@ class BodyLimit:
     @staticmethod
     async def _refuse(scope, receive, send):
         reply = JSONResponse(
-            {"detail": f"a request body is at most {MAX_BODY_BYTES} bytes"},
+            _versioned({"detail": f"a request body is at most {MAX_BODY_BYTES} bytes"}),
             status_code=413,
         )
         await reply(scope, receive, send)
@@ -225,7 +285,7 @@ def _catalogue() -> list[dict]:
 @router.get("/problems")
 def problems(who: Caller) -> dict:
     """The library: every problem type that can be asked for by seed."""
-    return {"count": len(_catalogue()), "problems": _catalogue()}
+    return _versioned({"count": len(_catalogue()), "problems": _catalogue()})
 
 
 # ── one type, many seeds ──────────────────────────────────────────────────────
@@ -356,13 +416,15 @@ def problem_variants(
         except GenerationTimedOut:
             raise _too_slow(f"{problem_id} seed {seed}", guard) from None
         drawn[kind].append(body)
-    return {
-        "problem_id": problem_id,
-        "seeds_asked": len(wanted),
-        "variants": drawn["variant"],
-        # empty in a healthy library: an entry here is a finding in its own right
-        "out_of_scope": drawn["out_of_scope"],
-    }
+    return _versioned(
+        {
+            "problem_id": problem_id,
+            "seeds_asked": len(wanted),
+            "variants": drawn["variant"],
+            # empty in a healthy library: an entry here is a finding in its own right
+            "out_of_scope": drawn["out_of_scope"],
+        }
+    )
 
 
 def _one_seed(problem_id: str, seed: int, memo: bool, diagrams: bool):
@@ -390,7 +452,7 @@ def problem_answer_format(problem_id: str, who: Caller) -> dict:
         steps = answer_format(problem_id)
     except ProblemNotFoundError:
         raise HTTPException(404, f"no problem type {problem_id!r}") from None
-    return {"problem_id": problem_id, "steps": steps}
+    return _versioned({"problem_id": problem_id, "steps": steps})
 
 
 class GradeRequest(BaseModel):
@@ -411,7 +473,7 @@ def grade_answer(body: GradeRequest, who: Caller, guard: Guarded) -> dict:
     """
     log.info("api: %s graded %s seed %d", who, body.problem_id, body.seed)
     try:
-        return guard.run(
+        graded = guard.run(
             grade, body.problem_id, body.seed, body.answers, reveal=body.reveal
         )
     except GenerationTimedOut:
@@ -420,3 +482,4 @@ def grade_answer(body: GradeRequest, who: Caller, guard: Guarded) -> dict:
         raise HTTPException(404, f"no problem type {body.problem_id!r}") from None
     except (GradeRequestError, SeedOutOfScopeError) as e:
         raise HTTPException(422, str(e)) from e
+    return _versioned(graded)
