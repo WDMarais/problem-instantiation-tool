@@ -437,6 +437,7 @@ def paper_page(
     if memo != "0":
         page = _with_self_marking(page, f"paper/{pid}", seed)
     page = _with_taps(page, f"paper/{pid}", seed)
+    page = _with_explain(page, f"paper/{pid}", seed)
     page = _with_theme_switch(page, f"paper/{pid}")
     page = _with_phone_viewport(page, f"paper/{pid}")
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
@@ -577,6 +578,22 @@ def _with_taps(page: str, doc: str, seed: int) -> str:
         f'<script type="module" src="{_static("taps.js")}"></script>'
     )
     return page.replace("</body>", f"{taps}</body>", 1)
+
+
+def _with_explain(page: str, doc: str, seed: int) -> str:
+    """Make a paper's explain items markable by ticking (worksheets.items.Explain):
+    a text box to write in, and a box per memo point. The writing and the ticks
+    stay in the reader's browser. Only on a page that has one; after
+    self-marking, which takes the line's mark from the ticks."""
+    if 'class="explain"' not in page:
+        return page
+    if "</body>" not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
+    explain = (
+        f'<div class="pit-explain" data-doc="{doc}" data-seed="{seed}" hidden></div>'
+        f'<script type="module" src="{_static("explain.js")}"></script>'
+    )
+    return page.replace("</body>", f"{explain}</body>", 1)
 
 
 # ── reporting a problem with the page in front of you ─────────────────────────
