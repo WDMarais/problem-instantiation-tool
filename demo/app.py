@@ -49,6 +49,7 @@ from content.renderers import katex_static
 from content.renderers.a4 import build_html
 from content.renderers.katex_static import inline_style, prerender_body
 from content.sheet import CollapsedEx
+from demo.api import ERROR_HANDLERS as API_ERROR_HANDLERS
 from demo.api import BodyLimit
 from demo.api import router as api_router
 from demo.guard import ENV as GUARD_ENV
@@ -214,6 +215,9 @@ def _with_asset_versions(page: str) -> str:
 app.mount("/static", StaticFiles(directory=_STATIC), name="static")
 # the same generators, answered as values rather than as a page, for an auditor
 app.include_router(api_router)
+# its errors carry api_version; the site's keep the defaults (demo/api.py)
+for _error, _handler in API_ERROR_HANDLERS.items():
+    app.add_exception_handler(_error, _handler)
 # innermost of the middleware, so its 413 carries the headers every reply does
 app.add_middleware(BodyLimit)
 
