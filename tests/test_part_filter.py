@@ -9,8 +9,9 @@ either way. Every request the filter can't honour exactly is loud.
 """
 
 import pytest
+import sympy
 
-from problem_instantiation_tool.engine import Engine
+from problem_instantiation_tool.engine import Engine, select_part_steps
 from problem_instantiation_tool.exceptions import PartFilterError
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import Problem
@@ -109,3 +110,38 @@ def test_gap_fill_cannot_be_filtered(engine):
     )
     with pytest.raises(PartFilterError, match="blank_steps"):
         engine.instantiate(toy, seed=1, parts=("a",))
+
+
+def _chain_toy():
+    return _toy(
+        [
+            {"kind": "set_equality", "part": "a"},
+            {"kind": "symbolic_equality", "part": "b"},
+            {
+                "kind": "symbolic_equality",
+                "part": "c",
+                "depends_on": [1],
+                "symbolic_expr": "2 * step1_result",
+            },
+        ],
+        artifact_type="practice",
+    )
+
+
+def test_a_reference_within_the_parts_asked_is_renumbered():
+    # c carries forward from b; asked for b and c, b is step 0 of the two
+    steps = select_part_steps(_chain_toy(), ("b", "c"))
+    assert steps[1]["depends_on"] == [0]
+    assert sympy.sympify(steps[1]["symbolic_expr"]) == sympy.sympify("2 * step0_result")
+    # the problem's own spec is untouched
+    assert _chain_toy().verifier_spec[2]["depends_on"] == [1]
+
+
+def test_a_reference_to_a_part_not_asked_is_loud():
+    with pytest.raises(PartFilterError, match="depends_on"):
+        select_part_steps(_chain_toy(), ("a", "c"))
+
+
+def test_a_reference_to_a_part_asked_later_is_loud():
+    with pytest.raises(PartFilterError, match="depends_on"):
+        select_part_steps(_chain_toy(), ("c", "b"))
