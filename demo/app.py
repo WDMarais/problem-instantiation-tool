@@ -119,6 +119,8 @@ app = FastAPI(
     redoc_url=None,
     lifespan=_lifespan,
 )
+# the API runs its draws and gradings through the same guard (demo/api.py _guard)
+app.state.guard = GUARD
 
 
 @app.exception_handler(GenerationTimedOut)
