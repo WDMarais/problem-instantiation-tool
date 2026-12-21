@@ -15,6 +15,7 @@ import sympy
 from content.problems.charge_current_time import charge_current_time
 from content.problems.impulse_resultant_force import impulse_resultant_force
 from content.problems.kelvin_to_celsius import kelvin_to_celsius
+from content.problems.orbital_period_show import orbital_period_show
 from content.problems.pressure_area_cm2 import pressure_area_cm2
 from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
 from content.problems.shower_heating import shower_heating
@@ -417,4 +418,37 @@ def template_charge_current_time(
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+# ── 11(b): show a planet's orbital period ──────────────────────────────────────
+
+
+@registers(orbital_period_show)
+def template_orbital_period_show(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 11(b): T = 2πr / v in hours,
+    then in years (``content/problems/orbital_period_show.py``)."""
+    r, v = _sci_tex(params["r"], 3, conv), _sci_tex(params["v"], 3, conv)
+    shown = _sf_tex(params["years_shown"], 3, conv)
+    hours = _phys_answer(params["hours"], 3, conv, "hours")
+    years = _sf_tex(params["years"], 4, conv)
+    full = [
+        MemoLine(r"T = \frac{2\pi r}{v}", hand=1),
+        MemoLine(rf"= \frac{{2\pi \times {r}}}{{{v}}} = {hours}", engine=1),
+        MemoLine(
+            rf"= \frac{{{_sf_tex(params['hours'], 5, conv)}\ldots}}{{24 \times 365}}"
+            rf" = {years}\ldots \approx {shown}\ \text{{years}}",
+            engine=1,
+        ),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A planet orbits the Sun. Its average orbital radius is ${r}$ km and "
+            f"its average orbital speed is ${v}$ km/h. Show that its orbital period "
+            f"is {shown} years."
+        ),
+        display_math="",
+        worked_steps=full,
     )
