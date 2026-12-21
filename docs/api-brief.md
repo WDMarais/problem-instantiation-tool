@@ -174,6 +174,60 @@ A systemic finding beats a pile of instances. "Every seed of this type where the
 discriminant is negative produces a memo that silently drops a root" is worth more
 than forty rows of the same thing.
 
+## What each route accepts
+
+The code is public, so this is the whole of what the box takes from outside, and
+where each input is bounded. Over a limit is a `422` (or `413` for a body) whose
+`detail` names the limit; nothing outside text holds is ever evaluated.
+
+**Every `/api` route**
+
+| Input | Bound |
+|---|---|
+| `Authorization: Bearer <token>` | compared against each token in constant time; `401` without one, `403` for a wrong one, `503` where the API is off |
+| request body | at most 32 KiB (`413`); nginx caps the location at the same size |
+| time | each draw and each grading is stopped at the site's per-page limit (10 s on the box), and a whole request at 100 s: a `503` naming the problem and seed, or how many seeds it got through |
+
+**`GET /api/problems`**: nothing but the token.
+
+**`GET /api/variants/{problem_id}`**
+
+| Input | Bound |
+|---|---|
+| `problem_id` | must be one of `/problems`' ids (`404`) |
+| `seeds` | `1-200`, `3,9,40` or a mix; at most 200 seeds a request, counted before a range is built; each seed at least 1 and at most 9 digits |
+| `memo`, `diagrams` | booleans |
+
+**`GET /api/answer_format/{problem_id}`**: `problem_id`, as above.
+
+**`POST /api/grade`** (a JSON body)
+
+| Input | Bound |
+|---|---|
+| `problem_id` | at most 100 characters, one of the library's ids (`404`) |
+| `seed` | a whole number, at least 1; a seed whose draw the type's own check refuses is a `422` |
+| `answers` | a list, one entry per graded step in `answer_format` order (at most 30; the largest type has 14) |
+| `answers[i].value` | a string or a number, read by a whitelist (numbers, one-letter names, `+ − × ÷`, powers, brackets, `sqrt`), never evaluated; text outside it scores as unreadable (`value_read: false`). Inside it, at most 200 characters, 60 digits in one number, nesting 20 deep, powers with numerator and denominator at most 10 and no power of a power, and at most about 200 terms when expanded (`(a+b+c+d)**10` is 286) |
+| `answers[i].reason` | free text, at most 300 characters, matched against the accepted wordings (substring matching, nothing run) |
+| `answers[i].reason_id` | a string; one off the menu is a wrong reason, not an error |
+| `reveal` | a boolean |
+
+**The site's routes** (no token; for completeness)
+
+| Route | Outside input and its bound |
+|---|---|
+| `/sheet/{name}`, `/classset/sheet/{name}` | `name` one of the sheets; `seed` 1–9999 |
+| `/paper/{pid}`, `/classset/paper/{pid}` | `pid` one of the served papers; `seed` 1–9999; `memo` one of `1`, `0`, `only`; `parts` at most 400 characters matching the part-number pattern |
+| `/print/paper/{pid}` | as `/paper`, plus `count` 1–5 and `copy` `paper` or `memo` |
+| `/home/paper/{pid}` | `pid`; `seed` 1–9999; `q` one of the paper's generated questions |
+| `/entry/{problem_id}` | drafts only; `seed` 1–9999; a form body of at most 4 KiB, each box read by number and point patterns |
+| `/srs/simulated` | `student` at most 40 characters; `day` 0–28 |
+| `/report` | `doc` one of the pages; `seed` 1–9999; `question` at most 20 characters; `text` 1–500 characters; nginx caps the body at 4 KiB |
+| `/static/katex/{version}/…` | `version` must be the one served; a font `name` must be one of its files |
+
+Every page is built through the same per-page time limit. nginx limits the request
+rate and the number of requests in flight per location (below).
+
 ## Limits and manners
 
 - **Rate:** one request every two seconds, with a burst. At 200 seeds a request that
@@ -182,9 +236,12 @@ than forty rows of the same thing.
   counted per IP address, not per token, so two people behind one address share it.
 - **Two at a time:** at most two API requests run at once, across everyone who has
   a token, so run your requests one after another rather than in parallel. A large
-  request may take up to two minutes. A third request while two are running, or any
+  request is stopped at 100 seconds, with a JSON `503` saying how many seeds it got
+  through; ask for fewer at a time. A third request while two are running, or any
   request while the whole box is busy, gets `503` with a short "the box is full"
-  page; wait a little and retry.
+  HTML page; wait a little and retry. A JSON `503` naming one problem and seed is
+  different: that draw ran past its time limit, will do so again, and is a bug to
+  report.
 - **The box is small.** The site serves real readers off the same machine. If you want
   to run something heavier than the limit allows, ask — we would rather raise it
   deliberately than have you work around it.
