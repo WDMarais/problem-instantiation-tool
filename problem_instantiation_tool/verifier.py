@@ -211,6 +211,13 @@ def _numeric_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
 # value) is out, as it is on the paper. A ``rounded_equality`` step names the
 # accuracy (``sf`` or ``dp``) and holds the exact value as its canonical; a value
 # typed exactly (a fraction, a surd) is the true value and passes too.
+#
+# Cambridge 0625's mark schemes are looser: any answer that rounds to the MS value
+# at its accuracy earns the mark (265 and 274 both earn 270's), however early the
+# working was rounded. A step opts in with ``"accept": "rounds_to"``; the default,
+# ``"range"``, is 0580's rule above.
+
+ACCEPT_RULES = ("range", "rounds_to")
 
 _ROUNDING_DIGITS = 40  # the true value's precision: far past any figure graded
 
@@ -246,6 +253,22 @@ def accuracy_of(spec_dict: dict) -> tuple[str, int] | None:
     if not isinstance(n, int) or isinstance(n, bool) or n < least:
         raise RoundingRuleError((key, n), f"{key} is a whole number from {least}")
     return key, n
+
+
+def accept_of(spec_dict: dict) -> str:
+    """The step's acceptance rule: ``"range"`` (0580's, the default) or
+    ``"rounds_to"`` (0625's); only a ``rounded_equality`` step names one."""
+    kind = spec_dict.get("kind", "symbolic_equality")
+    if "accept" not in spec_dict:
+        return "range"
+    rule = spec_dict["accept"]
+    if kind != "rounded_equality":
+        raise RoundingRuleError(
+            rule, f"only a rounded_equality step takes accept, not {kind}"
+        )
+    if rule not in ACCEPT_RULES:
+        raise RoundingRuleError(rule, f"accept is one of {list(ACCEPT_RULES)}")
+    return rule
 
 
 def _place(v: Decimal, accuracy: tuple[str, int]) -> int:
@@ -289,14 +312,24 @@ def _rate_rounded(student: Any, spec: "_StepSpec") -> MistakeType:
     or the exact value; ``semantic_error`` for a value within a unit of the last
     figure kept (the right number, at the wrong accuracy or rounded too early);
     ``computation_error`` otherwise."""
-    return _rate_rounded_to(student, spec.true_value, spec.place, spec.canonical)
+    return _rate_rounded_to(
+        student, spec.true_value, spec.place, spec.canonical, spec.accept
+    )
+
+
+def _rounds_at(x: Fraction, place: int) -> Decimal:
+    """``x`` rounded half up at ``place``, worked to well past any figure graded."""
+    with localcontext() as ctx:
+        ctx.prec = 2 * _ROUNDING_DIGITS
+        d = Decimal(x.numerator) / Decimal(x.denominator)
+    return _quantize(d, place, ROUND_HALF_UP)
 
 
 def _rate_rounded_to(
-    student: Any, v: Decimal, place: int, canonical: Any
+    student: Any, v: Decimal, place: int, canonical: Any, accept: str = "range"
 ) -> MistakeType:
     """``_rate_rounded`` against the true value ``v`` (``canonical`` as a
-    Decimal), its last figure kept at ``place``."""
+    Decimal), its last figure kept at ``place``, under the ``accept`` rule."""
     s = _exact_number(student)
     if s is None:
         return MistakeType.computation_error
@@ -304,7 +337,10 @@ def _rate_rounded_to(
         x = Fraction(int(s.p), int(s.q))
         lo = Fraction(_quantize(v, place - 1, ROUND_FLOOR))
         hi = Fraction(_quantize(v, place - 1, ROUND_CEILING))
-        if x == Fraction(_quantize(v, place, ROUND_HALF_UP)) or lo <= x <= hi:
+        rounded = _quantize(v, place, ROUND_HALF_UP)
+        if x == Fraction(rounded) or lo <= x <= hi:
+            return MistakeType.correct
+        if accept == "rounds_to" and _rounds_at(x, place) == rounded:
             return MistakeType.correct
         near = abs(x - Fraction(v)) <= Fraction(Decimal(1).scaleb(place))
         return MistakeType.semantic_error if near else MistakeType.computation_error
@@ -335,7 +371,7 @@ def _rate_rounded_carried(
     v = _true_decimal(ca)
     if v == spec.true_value:  # the earlier steps were right: nothing carried
         return mistake
-    carried = _rate_rounded_to(student, v, _place(v, spec.accuracy), ca)
+    carried = _rate_rounded_to(student, v, _place(v, spec.accuracy), ca, spec.accept)
     if carried is MistakeType.correct:
         return (
             MistakeType.correct
@@ -654,6 +690,7 @@ class _StepSpec:
         self.implies_earlier: bool = spec_dict.get("implies_earlier", False)
         # rounded_equality: the accuracy asked for and the true value it rounds
         self.accuracy = accuracy_of(spec_dict)
+        self.accept = accept_of(spec_dict)
         if self.accuracy is not None:
             self.true_value = _true_decimal(canonical)
             self.place = _place(self.true_value, self.accuracy)

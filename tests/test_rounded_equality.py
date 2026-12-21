@@ -213,3 +213,54 @@ def test_a_carried_answer_implies_no_earlier_marks():
         SolutionAttempt(steps=[SubmittedStep("40000"), SubmittedStep("2.9")])
     )
     assert [s.marks_awarded for s in right.steps] == [1, 2]
+
+
+# ── 0625's looser rule: anything that rounds to the MS value ─────────────────
+
+_IMPULSE = sympy.Rational(55 * 46 * 100, 10 * 95)  # 266.31… N, 270 to 2 sf
+
+
+@pytest.mark.parametrize("typed", ["270", "265", "274", "274.9", "266.3", "2.7e2"])
+def test_rounds_to_accepts_anything_that_rounds_to_the_value(typed):
+    assert _rate(_IMPULSE, typed, sf=2, accept="rounds_to") is MistakeType.correct
+
+
+@pytest.mark.parametrize(
+    ("typed", "mistake"),
+    [
+        ("264.9", MistakeType.semantic_error),
+        ("275", MistakeType.semantic_error),
+        ("300", MistakeType.computation_error),
+        ("27", MistakeType.computation_error),
+    ],
+)
+def test_rounds_to_still_needs_the_value_at_its_accuracy(typed, mistake):
+    assert _rate(_IMPULSE, typed, sf=2, accept="rounds_to") is mistake
+
+
+@pytest.mark.parametrize("typed", ["265", "274"])
+def test_the_default_rule_is_unchanged(typed):
+    # 0580's range one figure further: 266 to 267 only
+    assert _rate(_IMPULSE, typed, sf=2) is MistakeType.semantic_error
+
+
+@pytest.mark.parametrize(
+    "spec",
+    [
+        {"kind": "rounded_equality", "sf": 2, "accept": "loose"},
+        {"kind": "symbolic_equality", "accept": "rounds_to"},
+    ],
+)
+def test_accept_is_a_named_rule_on_this_kind_only(spec):
+    with pytest.raises(RoundingRuleError):
+        build_verifier_chain([spec | {"param_key": "x"}], {"x": _IMPULSE})
+
+
+def test_a_carried_value_follows_the_steps_rule():
+    # 40000 / 15000 = 2.67, so 2.65 rounds to the carried 2.7
+    spec = [dict(_CHAIN[0]), dict(_CHAIN[1], accept="rounds_to")]
+    params = {"force": 43000, "a": sympy.Rational(43000, 15000)}
+    chain = build_verifier_chain(spec, params)
+    attempt = SolutionAttempt(steps=[SubmittedStep("40000"), SubmittedStep("2.65")])
+    step = chain.rate(attempt).steps[1]
+    assert (step.mistake_type, step.marks_awarded) == (MistakeType.ca_correct, 2)
