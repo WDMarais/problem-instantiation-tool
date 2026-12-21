@@ -325,6 +325,20 @@ def _reasons_named(spec: dict, reason: str) -> list[str]:
     return sorted(reasons_named(reason, spec["reason_set"], spec.get("normalize", [])))
 
 
+def expected_text(slot: dict, spec: dict, expected: Any) -> str:
+    """A step's expected value written as ``reveal`` shows it: as the paper wants
+    it written, where that differs from SymPy's own text."""
+    if isinstance(expected, dict):
+        return str(expected["value"])
+    if slot["kind"] == "rounded_equality":
+        # the rounded answer, as the paper wants it written
+        return rounded_text(expected, accuracy_of(spec))
+    if slot["kind"] == "numeric_equality" and _terminates(expected):
+        # a measured answer (33 ± 0.3 km) as a decimal, not 321/10
+        return _dec_exact(expected, CAMBRIDGE)
+    return str(expected)
+
+
 def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) -> dict:
     """``answers`` graded against ``problem_id`` at ``seed``, step by step.
 
@@ -370,19 +384,9 @@ def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) ->
             step["reasons_named"] = _reasons_named(specs[r.index], value["reason"])
         if reveal:
             expected = instance.verifier.canonicals[r.index]
+            step["expected_value"] = expected_text(slot, specs[r.index], expected)
             if isinstance(expected, dict):
-                step["expected_value"] = str(expected["value"])
                 step["expected_reason_id"] = expected["reason"]
-            elif slot["kind"] == "rounded_equality":
-                # the rounded answer, as the paper wants it written
-                step["expected_value"] = rounded_text(
-                    expected, accuracy_of(specs[r.index])
-                )
-            elif slot["kind"] == "numeric_equality" and _terminates(expected):
-                # a measured answer (33 ± 0.3 km) as a decimal, not 321/10
-                step["expected_value"] = _dec_exact(expected, CAMBRIDGE)
-            else:
-                step["expected_value"] = str(expected)
         steps.append(step)
     return {
         "problem_id": problem_id,
