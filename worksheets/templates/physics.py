@@ -12,6 +12,7 @@ from decimal import Decimal
 
 import sympy
 
+from content.problems.kelvin_to_celsius import kelvin_to_celsius
 from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
 from content.problems.vt_graph_distance import vt_graph_distance
 from problem_instantiation_tool.verifier import rounded_text
@@ -192,4 +193,28 @@ def template_rocket_resultant_acceleration(
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+# ── 2(b)(ii): kelvin to degrees Celsius ────────────────────────────────────────
+
+
+@registers(kelvin_to_celsius)
+def template_kelvin_to_celsius(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 2(b)(ii): θ = T − 273."""
+    k = params["kelvin"]
+    full = [
+        MemoLine(
+            rf"\theta = {k} - 273 = {params['celsius']}\ ^\circ\text{{C}}", engine=1
+        )
+    ]
+    return ProblemCard(
+        instruction=(
+            f"At a balloon's highest point, the air around it is at a temperature "
+            f"of {k} K. Calculate this temperature in °C."
+        ),
+        display_math="",
+        worked_steps=full,
     )
