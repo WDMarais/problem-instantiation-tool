@@ -62,6 +62,7 @@ rocket_resultant_acceleration = Problem(
         },
         {
             "kind": "rounded_equality",
+            "accept": "rounds_to",
             "marks_possible": 2,
             "param_key": "a",
             "sf": 2,

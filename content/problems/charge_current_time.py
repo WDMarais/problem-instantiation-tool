@@ -43,6 +43,7 @@ charge_current_time = Problem(
     verifier_spec=[
         {
             "kind": "rounded_equality",
+            "accept": "rounds_to",
             "marks_possible": 2,
             "param_key": "charge",
             "sf": 2,

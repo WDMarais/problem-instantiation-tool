@@ -71,12 +71,14 @@ orbital_period_show = Problem(
     verifier_spec=[
         {
             "kind": "rounded_equality",
+            "accept": "rounds_to",
             "marks_possible": 1,
             "param_key": "hours",
             "sf": 3,
         },
         {
             "kind": "rounded_equality",
+            "accept": "rounds_to",
             "marks_possible": 1,
             "param_key": "years",
             "sf": 4,
