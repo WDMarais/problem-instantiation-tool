@@ -12,6 +12,7 @@ from decimal import Decimal
 
 import sympy
 
+from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
 from content.problems.vt_graph_distance import vt_graph_distance
 from problem_instantiation_tool.verifier import rounded_text
 from render.cartesian import CartesianScene, Polyline, render_scene
@@ -157,4 +158,38 @@ def vt_graph_svg(t: int, v: int) -> str:
         ),
         width=380,
         height=240,
+    )
+
+
+# ── 2(a)(ii): a rocket's acceleration ──────────────────────────────────────────
+
+
+@registers(rocket_resultant_acceleration)
+def template_rocket_resultant_acceleration(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 2(a)(ii): the resultant
+    force, then F = ma (``content/problems/rocket_resultant_acceleration.py``)."""
+    m, force = params["m"], params["force"]
+    m_tex, f_tex = _sci_tex(m, 2, conv), _sci_tex(force, 2, conv)
+    g = conv.num_tex("9.8")
+    resultant = _grouped_tex(str(params["resultant"]), conv)
+    full = [
+        MemoLine(
+            rf"\text{{resultant force}} = {f_tex} - {m_tex} \times {g}"
+            rf" = {resultant}\ \text{{N}}",
+            engine=1,
+        ),
+        MemoLine(rf"a = \frac{{F}}{{m}} = \frac{{{resultant}}}{{{m_tex}}}", engine=1),
+        MemoLine("= " + _phys_answer(params["a"], 2, conv, "m/s²"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A rocket carrying a satellite has a total mass of ${m_tex}$ kg. As it "
+            f"leaves the ground, the force on it from its engines is ${f_tex}$ N "
+            f"upwards. Calculate the initial acceleration of the rocket. "
+            f"($g = {g}$ N/kg)"
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
     )
