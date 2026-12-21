@@ -56,6 +56,7 @@ from worksheets.generate import (
     inline_style,
     prerender_body,
 )
+from worksheets.items import Taps
 from worksheets.slot_number import SlotNumber
 from worksheets.ticks import is_ticked, retick
 
@@ -338,6 +339,8 @@ class RenderedSlot:
     warnings: list[str] = field(default_factory=list)
     is_stem: bool = False  # compound shared stem: instruction + diagram, no marks/memo
     memo_svg: str | None = None  # a figure under the memo lines
+    # the kind of answer it takes (worksheets.items); None → working space
+    response: Taps | None = None
 
     @property
     def manual_marks(self) -> int:
@@ -490,6 +493,7 @@ def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
                 generated=True,
                 auto_marks=sp.auto_marks,
                 memo_svg=sp.memo_svg,
+                response=sp.response,
             )
         )
     return rendered
@@ -582,6 +586,7 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
                     generated=True,
                     auto_marks=resolved_auto,
                     memo_svg=card.memo_svg,
+                    response=card.response,
                     mark_warning=warn,
                     warnings=[warn] if warn else [],
                 )
@@ -705,6 +710,20 @@ body.tabbed .qsection.active { display: block; }
 .slot-graph { margin: 1.5mm 0; text-align: center; }
 .slot-graph svg { margin-inline: auto; }
 .work-space { border-bottom: 1px dotted var(--rule); }
+/* a tap item (worksheets.items): each blank's words, then its options, printed as
+   words to circle and tapped on screen (the site's taps.js) */
+.taps { margin: 2mm 0 1mm; }
+.tap-row + .tap-row { margin-top: 3mm; }
+.tap-words { font-size: 10.5pt; line-height: 1.35; margin-bottom: 1.5mm; }
+.tap-gap { display: inline-block; min-width: 26mm; min-height: 1.2em;
+           border-bottom: 1px solid var(--ink); vertical-align: baseline;
+           text-align: center; font-weight: bold; }
+.tap-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; }
+.tap-how { font-size: 9pt; font-style: italic; color: var(--muted);
+           margin-right: 2px; }
+.tap-opt { font: 10pt Georgia, 'Times New Roman', serif; color: var(--ink);
+           background: var(--sheet); border: 1px solid var(--rule-strong);
+           border-radius: 999px; padding: 3px 11px; }
 
 .memo h2 { font-size: 13pt; border-bottom: 2px solid var(--ink); padding-bottom: 3px;
            margin-bottom: 4mm; }
@@ -783,6 +802,24 @@ body.tabbed .qsection.active { display: block; }
               min-height: 36px; }
     .qnav a::after { content: ""; position: absolute; inset: -5px -2px; }
     .q-memo-toggle { min-height: 44px; padding: 4px 16px; }
+}
+
+/* the taps, on screen: a button each, pressed when picked; once the memo is open
+   each pick says whether it was right (a mark, not only a colour) */
+@media screen {
+    .tap-opt { cursor: pointer; min-height: 34px; }
+    .tap-opt:hover { border-color: var(--ink); }
+    .tap-opt[aria-pressed="true"] { background: var(--ink); color: var(--ink-on);
+                                     border-color: var(--ink); }
+    .tap-opt.tap-right { box-shadow: 0 0 0 2px var(--tick); }
+    .tap-opt.tap-wrong { box-shadow: 0 0 0 2px var(--alert-line, #b91c1c);
+                         text-decoration: line-through; }
+    .tap-opt.tap-missed { border: 2px dashed var(--tick); }
+    .tap-opt.tap-right::after { content: " \\2713"; }
+    .tap-opt.tap-wrong::after { content: " \\2717"; }
+}
+@media screen and (pointer: coarse) {
+    .tap-opt { min-height: 44px; padding: 4px 14px; }
 }
 
 /* print / PDF: native paged media owns the breaks — one question per page,
@@ -1109,14 +1146,18 @@ def _slot_html(rs: RenderedSlot, *, page_break: bool = False) -> str:
             f"{eq}{graph}"
             f"</div></div>"
         )
-    h = _working_height_mm(rs.slot.marks)
+    if rs.response is not None:  # an item kind lays out its own answer
+        answer = rs.response.question_html(rs.slot.number)
+    else:
+        h = _working_height_mm(rs.slot.marks)
+        answer = f'<div class="work-space" style="height:{h}mm"></div>'
     return (
         f'<div class="slot depth-{depth}{" page-break" if page_break else ""}">'
         f'<span class="slot-num">{rs.slot.number}</span>'
         f'<div class="slot-content">'
         f'<div class="slot-instruction">{rs.instruction}</div>'
         f"{eq}{graph}"
-        f'<div class="work-space" style="height:{h}mm"></div>'
+        f"{answer}"
         f"</div>"
         f'<span class="slot-marks">({rs.slot.marks})</span>'
         f"</div>"
@@ -1149,9 +1190,13 @@ def _memo_row_html(
     # the question the line belongs to, for the page's scripts: "5" of "5(a)", so
     # nothing on the page splits a number by hand
     question = question_of(rs.slot.number)
+    # what the page marks an item kind with (the answers a tap item accepts)
+    marking = (
+        f' data-taps="{rs.response.marking_data()}"' if rs.response is not None else ""
+    )
     return (
         f'<div class="memo-row{" memo-break" if page_break else ""}"{row_id}'
-        f' data-q="{question}">'
+        f' data-q="{question}"{marking}>'
         f'<span class="memo-num">{rs.slot.number}</span>'
         f'<div class="memo-steps">{steps}</div>'
         f'<span class="memo-meta">'
