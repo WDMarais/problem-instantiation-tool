@@ -1,0 +1,160 @@
+"""
+Physics: Cambridge IGCSE 0625 Paper 4's calculations, one card per family. Each
+prints its givens as the paper does (standard form for the large and small),
+works the memo exactly and rounds at the end to the mark scheme's 2 significant
+figures, and prints units without checking them. The memo's C1 (the formula or
+its substitution) and A2 (the answer) are ticks on its lines.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+import sympy
+
+from content.problems.vt_graph_distance import vt_graph_distance
+from problem_instantiation_tool.verifier import rounded_text
+from render.cartesian import CartesianScene, Polyline, render_scene
+from render.cartesian import Point as ScenePoint
+from worksheets.cards import MemoLine, ProblemCard
+from worksheets.conventions import NSC, Conventions
+from worksheets.registration import registers
+from worksheets.templates._format import NonTerminatingDecimalError
+
+# ── physics numbers: standard form, figures and units ─────────────────────────
+#
+# Cambridge 0625's mark schemes write an answer to 2 sf in positional notation
+# below a million (270, 7100, 43 000, 104 000) and in standard form from there
+# (1.7 × 10⁶, 3.3 × 10⁶); the papers print large and small givens in standard
+# form (1.5 × 10⁴ kg, 2.2 × 10⁻¹⁸ per second).
+
+_SCI_FROM = 10**6  # an answer this large or larger prints in standard form
+_SCI_BELOW = sympy.Rational(1, 1000)  # and one this small
+
+
+def _sci_tex(x, figures: int, conv: Conventions) -> str:
+    """``x`` in standard form to ``figures`` significant figures, half up:
+    ``1738800`` to 2 is ``1.7 \\times 10^{6}``, ``10^6`` to 2 is ``1.0 \\times
+    10^{6}``."""
+    d = Decimal(rounded_text(x, ("sf", figures)))
+    mantissa = f"{d.scaleb(-d.adjusted()):.{figures - 1}f}"
+    return rf"{conv.num_tex(mantissa)} \times 10^{{{d.adjusted()}}}"
+
+
+def _grouped_tex(text: str, conv: Conventions) -> str:
+    """A positional decimal ``text`` in math, its whole part grouped as the
+    syllabus groups it (Cambridge from 10 000: ``43\\,000``)."""
+    sign = "-" if text.startswith("-") else ""
+    whole, _, frac = text.lstrip("-").partition(".")
+    if int(whole) >= conv.group_from:
+        whole = f"{int(whole):,}".replace(",", conv.group_tex)
+    return sign + whole + (conv.decimal_tex + frac if frac else "")
+
+
+def _in_sci(x) -> bool:
+    return abs(x) >= _SCI_FROM or (x != 0 and abs(x) < _SCI_BELOW)
+
+
+def _sf_tex(x, sf: int, conv: Conventions) -> str:
+    """``x`` to ``sf`` figures as the mark scheme writes it: positional below a
+    million, standard form from there (and below a thousandth)."""
+    if _in_sci(x):
+        return _sci_tex(x, sf, conv)
+    return _grouped_tex(rounded_text(x, ("sf", sf)), conv)
+
+
+def _exact_at(x, sf: int) -> bool:
+    return sympy.N(x - sympy.Rational(rounded_text(x, ("sf", sf))), 30) == 0
+
+
+def _phys_answer(x, sf: int, conv: Conventions, unit: str = "") -> str:
+    """The memo's answer: the value two figures past the answer's (with an
+    ellipsis unless that is exact), then rounded to ``sf``: ``266.32\\ldots =
+    270\\ \\text{N}``; just once where ``x`` is exact at ``sf`` (``0.5``)."""
+    u = rf"\ \text{{{unit}}}" if unit else ""
+    rounded = _sf_tex(x, sf, conv)
+    if _exact_at(x, sf):
+        return rounded + u
+    longer = sf + 2
+    if _exact_at(x, longer):  # trim an exact value's trailing zeros: 126, not 126.0
+        while longer > sf + 1 and _exact_at(x, longer - 1):
+            longer -= 1
+        dots = ""
+    else:
+        dots = r"\ldots"
+    long_tex = _sf_tex(x, longer, conv)
+    return rf"{long_tex}{dots} = {rounded}{u}"
+
+
+def _sci_exact(x, conv: Conventions) -> str:
+    """``x``, a terminating decimal, in standard form with every figure it has:
+    ``1.52 \\times 10^{24}`` (a working value carried exactly)."""
+    for figures in range(1, 30):
+        if _exact_at(x, figures):
+            return _sci_tex(x, figures, conv)
+    raise NonTerminatingDecimalError(f"{x} has no exact decimal form")
+
+
+# ── 1(a)(ii): distance under a speed-time graph ───────────────────────────────
+
+
+@registers(vt_graph_distance)
+def template_vt_graph_distance(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 1(a)(ii): the area of the
+    triangle under the graph's first part
+    (``content/problems/vt_graph_distance.py``)."""
+    t, v = params["t"], params["v"]
+    full = [
+        r"\text{distance} = \text{area under the graph}",
+        MemoLine(rf"= \tfrac{{1}}{{2}} \times {t} \times {v}", engine=1),
+        MemoLine("= " + _phys_answer(params["distance"], 2, conv, "m"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"The graph shows how the speed of a {params['vehicle']} changes during "
+            f"a journey. It starts from rest and its speed rises steadily to {v} m/s "
+            f"at time = {t} s. Calculate the distance travelled between time = 0 "
+            f"and time = {t} s."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+        graph_svg=vt_graph_svg(t, v),
+    )
+
+
+def vt_graph_svg(t: int, v: int) -> str:
+    """The speed-time graph: a straight line from the origin to (t, v), then a
+    curve up to a greatest speed, a level stretch and a fall to rest, ever more
+    steeply. Only t and v are numbered; the rest is the journey's shape."""
+    top = v * 1.3
+
+    def rise(s: float) -> float:  # t → 1.6t: from v, easing to the top speed
+        return v + (top - v) * (1 - (1 - s) ** 2)
+
+    def fall(s: float) -> float:  # 2.3t → 3t: ever more steeply to rest
+        return top * (1 - s**2)
+
+    n = 12
+    curve = (
+        [(0.0, 0.0), (float(t), float(v))]
+        + [(t + 0.6 * t * i / n, rise(i / n)) for i in range(1, n + 1)]
+        + [(2.3 * t, top)]
+        + [(2.3 * t + 0.7 * t * i / n, fall(i / n)) for i in range(1, n + 1)]
+    )
+    return render_scene(
+        CartesianScene(
+            x_min=0,
+            x_max=t * 3.3,
+            y_min=0,
+            y_max=top * 1.2,
+            items=(Polyline(tuple(curve)), ScenePoint(t, v, droplines=True)),
+            x_ticks=(0, t),
+            y_ticks=(0, v),
+            x_label="time / s",
+            y_label="speed / (m/s)",
+        ),
+        width=380,
+        height=240,
+    )
