@@ -21,6 +21,10 @@ not for text from outside. A value is read here by a whitelist walk over Python'
 the SymPy object that walk builds reaches the verifier. Text outside that grammar
 is an *unreadable* answer, which scores like a wrong one and says so
 (``value_read``), the way a script with an illegible answer earns nothing.
+A value inside the grammar can still cost more than any answer would (a sum to
+the tenth power expands to thousands of terms), so ``LIMITS`` bounds its length,
+digits, nesting, powers and expanded size; one past a limit refuses the request
+and names the limit, rather than scoring.
 
 **A reason is either free text or a pick from the step's menu.** Free text is
 matched against the curated aliases, exactly as the verifier matches a typed
@@ -34,6 +38,7 @@ among real theorems that are wrong for the step; it never says which is right.
 from __future__ import annotations
 
 import ast
+import math
 import re
 import unicodedata
 from typing import Any
@@ -55,8 +60,22 @@ from worksheets.generate import PROBLEMS
 from worksheets.templates._format import _dec_exact
 from worksheets.variants import _draw, _engine, _entry
 
-MAX_VALUE_CHARS = 200  # an answer, not an essay
 MAX_REASON_CHARS = 300
+
+# What one typed value may cost. The grammar keeps outside text from running; these
+# keep a value it reads from costing more than an answer would. The time a value
+# takes is in what the verifier's ``simplify`` does with it, and that grows with the
+# number of terms it expands to: (a+b+…+j)**10 is 25 characters, 92378 terms and
+# minutes of a worker. Measured 2026-12-21: 286 terms (a 4-term sum to the 10th)
+# took 0.6 s, 3003 terms over 8 s. Each limit is far past any answer the library
+# asks for (a test types every expected answer in through them).
+LIMITS = {
+    "length": 200,  # characters: an answer, not an essay
+    "digits": 60,  # in one number (an exact rational the reveal prints runs to 41)
+    "depth": 20,  # nesting of the expression
+    "exponent": 10,  # a power's numerator and denominator, and no power of a power
+    "terms": 200,  # what the value would expand to
+}
 
 
 class GradeRequestError(ValueError):
@@ -72,6 +91,16 @@ class SeedOutOfScopeError(ValueError):
 
 class UnreadableValueError(ValueError):
     """Typed text outside the value grammar (see ``read_value``)."""
+
+
+class ValueOverLimitError(ValueError):
+    """Typed text past one of ``LIMITS``: inside the grammar, but more work than an
+    answer could be. Unlike an unreadable value, which scores as a wrong answer, this
+    refuses the request (a 422), and ``limit`` names which limit it passed."""
+
+    def __init__(self, limit: str, detail: str) -> None:
+        super().__init__(f"over the {limit!r} limit ({LIMITS[limit]}): {detail}")
+        self.limit = limit
 
 
 # ── reading a typed value ─────────────────────────────────────────────────────
@@ -130,10 +159,13 @@ def _walk(node: ast.AST) -> sympy.Expr:
             for side in (node.left, node.right)
             for n in ast.walk(side)
         ):
-            raise UnreadableValueError("a power inside a power")
+            raise ValueOverLimitError("exponent", "a power inside a power")
         exponent = _walk(node.right)
-        if not (exponent.is_Rational and abs(exponent) <= 10):
-            raise UnreadableValueError("a power is a small whole number or fraction")
+        if not exponent.is_Rational:
+            raise UnreadableValueError("a power is a whole number or a fraction")
+        top = LIMITS["exponent"]
+        if abs(exponent.p) > top or exponent.q > top:
+            raise ValueOverLimitError("exponent", f"a power of {exponent}")
         return _walk(node.left) ** exponent
     if (
         isinstance(node, ast.Call)
@@ -158,8 +190,8 @@ def read_value(text: str | int | float) -> sympy.Expr:
         raise UnreadableValueError("true/false is not a value")
     if isinstance(text, int | float):
         text = repr(text)
-    if len(text) > MAX_VALUE_CHARS:
-        raise UnreadableValueError(f"longer than {MAX_VALUE_CHARS} characters")
+    if len(text) > LIMITS["length"]:
+        raise ValueOverLimitError("length", f"{len(text)} characters")
     # "x = 121°" answers with its right-hand side, as on a script
     s = unicodedata.normalize("NFKC", text).rpartition("=")[2]
     s = _DEGREES.sub(" ", s)  # before the glyphs, which make ^\circ a power
@@ -169,11 +201,49 @@ def read_value(text: str | int | float) -> sympy.Expr:
     s = _IMPLICIT.sub("*", s.strip())
     if not s:
         raise UnreadableValueError("nothing typed")
+    if longest := max(
+        (len(re.sub(r"\D", "", m)) for m in _NUMERAL.findall(s)), default=0
+    ):
+        if longest > LIMITS["digits"]:
+            raise ValueOverLimitError("digits", f"a number of {longest} digits")
     try:
         tree = ast.parse(s, mode="eval")
     except SyntaxError as e:
         raise UnreadableValueError(f"{text!r} does not parse") from e
-    return _walk(tree)
+    if (depth := _depth(tree.body)) > LIMITS["depth"]:
+        raise ValueOverLimitError("depth", f"nested {depth} deep")
+    value = _walk(tree)
+    if (terms := _terms(value)) > LIMITS["terms"]:
+        raise ValueOverLimitError("terms", f"it expands to about {terms} terms")
+    return value
+
+
+_NUMERAL = re.compile(r"\d[\d.]*")
+
+
+def _depth(node: ast.AST) -> int:
+    """How deeply ``node``'s syntax tree nests (an operator and its operands)."""
+    return 1 + max((_depth(c) for c in ast.iter_child_nodes(node)), default=0)
+
+
+def _terms(value: sympy.Basic) -> int:
+    """How many terms ``value`` would expand to: what ``simplify`` pays for.
+
+    A sum adds its parts' counts and a product multiplies them; a sum of t terms
+    to the n-th power expands to C(t + n − 1, n) terms (a denominator as much as a
+    numerator). An estimate, not ``expand`` itself, which is the cost being bounded.
+    """
+    if value.is_Add:
+        return sum(_terms(a) for a in value.args)
+    if value.is_Mul:
+        return math.prod(_terms(a) for a in value.args)
+    if value.is_Pow:
+        inside = _terms(value.base)
+        if value.exp.is_Integer and inside > 1:
+            n = abs(int(value.exp))
+            return math.comb(inside + n - 1, n)
+        return inside
+    return 1
 
 
 # ── the shape of an answer ────────────────────────────────────────────────────
@@ -260,6 +330,8 @@ def _submitted(slot: dict, answer: Any) -> tuple[Any, bool]:
         value, read = read_value(raw), True
     except UnreadableValueError:
         value, read = _NEVER_EQUAL, False
+    except ValueOverLimitError as e:
+        raise GradeRequestError(f"{where}: {e}") from e
 
     if slot["kind"] != "value_and_reason":
         if "reason" in answer or "reason_id" in answer:
