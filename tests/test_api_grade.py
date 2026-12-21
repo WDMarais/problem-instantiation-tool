@@ -22,6 +22,7 @@ from __future__ import annotations
 import re
 
 import pytest
+import sympy
 from fastapi.testclient import TestClient
 
 from demo.app import app
@@ -239,6 +240,45 @@ def test_a_value_is_read_as_typed(typed, want):
 
 
 @pytest.mark.parametrize(
+    "typed, want",
+    [
+        ("1e-5", sympy.Rational(1, 100000)),
+        ("2.5e3", sympy.Integer(2500)),
+        ("1E+4", sympy.Integer(10000)),
+        ("-3.2e-2", sympy.Rational(-4, 125)),
+        ("2,5e3", sympy.Integer(2500)),  # a decimal comma, as elsewhere
+        ("1e-5 + x", sympy.Rational(1, 100000) + sympy.Symbol("x")),
+        (0.00001, sympy.Rational(1, 100000)),  # JSON; its repr is "1e-05"
+        (1e16, sympy.Integer(10**16)),  # repr "1e+16"
+        (1.5e-7, sympy.Rational(3, 20000000)),
+    ],
+)
+def test_e_notation_is_a_number_exactly(typed, want):
+    # numbers only: the value is checked against what the notation means
+    got = read_value(typed)
+    assert got == want
+    assert got.is_Rational == want.is_Rational  # exact, never a Float
+
+
+E = sympy.Symbol("e")
+
+
+@pytest.mark.parametrize(
+    "typed, want",
+    [
+        ("e", E),
+        ("2e", 2 * E),
+        ("e-5", E - 5),
+        ("2 e-5", 2 * E - 5),  # a space: juxtaposition, as before
+        ("3e + 1", 3 * E + 1),
+        ("e**2", E**2),
+    ],
+)
+def test_a_bare_e_is_still_the_letter(typed, want):
+    assert read_value(typed) == want
+
+
+@pytest.mark.parametrize(
     "typed",
     [
         "__import__('os').system('true')",
@@ -271,6 +311,8 @@ def test_text_outside_the_grammar_is_unreadable_and_never_run(typed):
         ("1" * 300, "length"),
         ("9" * 61, "digits"),
         ("1." + "5" * 60, "digits"),
+        ("1e61", "digits"),
+        ("1e-999999999", "digits"),  # refused before 10**-999999999 is built
         ("-" * 25 + "1", "depth"),
         ("sqrt(" * 21 + "2" + ")" * 21, "depth"),
         ("2**3**4", "exponent"),
@@ -291,7 +333,15 @@ def test_a_value_past_a_limit_is_refused_by_name_before_any_work(typed, limit):
 
 @pytest.mark.parametrize(
     "typed",
-    ["9" * 60, "-" * 19 + "1", "x**10", "x**(9/7)", "(a+b+c)**10", "(2x - 3)**3"],
+    [
+        "9" * 60,
+        "1e59",
+        "-" * 19 + "1",
+        "x**10",
+        "x**(9/7)",
+        "(a+b+c)**10",
+        "(2x - 3)**3",
+    ],
 )
 def test_a_value_at_a_limit_is_read(typed):
     read_value(typed)

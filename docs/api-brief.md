@@ -35,8 +35,8 @@ forty-odd questions. Don't try to translate between them; report against the pai
 
 ## The endpoints
 
-Base: `https://beta.chunkingtools.com/api`. Everything is GET, everything is JSON.
-Send your token on every request:
+Base: `https://beta.chunkingtools.com/api`. Everything is JSON, and everything but
+`/grade` is a GET. Send your token on every request:
 
 ```
 Authorization: Bearer <your token>
@@ -45,6 +45,13 @@ Authorization: Bearer <your token>
 The token is yours alone; it identifies your requests so we can see the load is you
 and withdraw it without affecting anyone else. It is not a login: there is no account,
 and we store nothing about you.
+
+Every JSON reply carries `api_version` (`"1.2"`), errors included, so a finding
+can say which API it was made against; the changelog at the end says what each
+version changed. Errors are `{"api_version": ..., "detail": ...}`, where `detail` is
+a sentence, or a list of what failed for a request that does not match its route's
+shape. The two replies nginx sends itself (a `429`, and the "box is full" `503`) are
+HTML and carry no version.
 
 ### `GET /problems`
 
@@ -95,6 +102,25 @@ thing. We design the problems and their parameter ranges so this cannot happen, 
 test sweeps two thousand seeds per guarded type demanding it. **If you ever see an
 entry there, that on its own is a bug worth reporting**, whatever the variant looks
 like.
+
+### `GET /ops`
+
+The operations a worked method is made of, each with what it does in one line. These
+are the moves our memos are built from, so this is the vocabulary a per-move finding
+can use.
+
+```json
+{"count": 409, "ops": [{"op": "lines.gradient", "table": "lines",
+  "name": "gradient", "means": "the gradient of the line through two points"}, ...],
+ "graph": "Op ids and the prerequisite graph's node ids are separate ..."}
+```
+
+An op's id is `table.name`. The name alone repeats across topics (`expand` in
+`cubic` and in `parabola` are different operations), so report against the id. A
+table is a topic's cluster of steps, or one problem type's own ops.
+
+`graph` says how these ids relate to our prerequisite graph (which moves need which):
+for now they are separate vocabularies, linked only through the problem types.
 
 ## Please solve before you look
 
@@ -188,7 +214,7 @@ where each input is bounded. Over a limit is a `422` (or `413` for a body) whose
 | request body | at most 32 KiB (`413`); nginx caps the location at the same size |
 | time | each draw and each grading is stopped at the site's per-page limit (10 s on the box), and a whole request at 100 s: a `503` naming the problem and seed, or how many seeds it got through |
 
-**`GET /api/problems`**: nothing but the token.
+**`GET /api/problems`** and **`GET /api/ops`**: nothing but the token.
 
 **`GET /api/variants/{problem_id}`**
 
@@ -207,7 +233,7 @@ where each input is bounded. Over a limit is a `422` (or `413` for a body) whose
 | `problem_id` | at most 100 characters, one of the library's ids (`404`) |
 | `seed` | a whole number, at least 1; a seed whose draw the type's own check refuses is a `422` |
 | `answers` | a list, one entry per graded step in `answer_format` order (at most 30; the largest type has 14) |
-| `answers[i].value` | a string or a number, read by a whitelist (numbers, one-letter names, `+ − × ÷`, powers, brackets, `sqrt`), never evaluated; text outside it scores as unreadable (`value_read: false`). Inside it, at most 200 characters, 60 digits in one number, nesting 20 deep, powers with numerator and denominator at most 10 and no power of a power, and at most about 200 terms when expanded (`(a+b+c+d)**10` is 286) |
+| `answers[i].value` | a string or a number, read by a whitelist (numbers, one-letter names, `+ − × ÷`, powers, brackets, `sqrt`, e-notation such as `1e-5`), never evaluated; text outside it scores as unreadable (`value_read: false`). Inside it, at most 200 characters, 60 digits in one number, nesting 20 deep, powers with numerator and denominator at most 10 and no power of a power, and at most about 200 terms when expanded (`(a+b+c+d)**10` is 286) |
 | `answers[i].reason` | free text, at most 300 characters, matched against the accepted wordings (substring matching, nothing run) |
 | `answers[i].reason_id` | a string; one off the menu is a wrong reason, not an error |
 | `reveal` | a boolean |
@@ -258,3 +284,36 @@ from, so a compound with a non-empty `used_in` is a good place to start.
 On a compound, report per sub-part (the `part` field) and check that the parts agree
 with each other: a value found in one part and used in a later one should be the same
 value in both, and the sub-part marks should add up to the headline.
+
+## Changelog
+
+Newest first. The minor number moves when something is added or a request is newly
+refused; the major one would move if a request that worked were read differently,
+and none has been.
+
+### 1.2
+
+- `GET /ops`: the op catalogue, every operation's id and what it does in one line.
+- A fix: a number in e-notation (`1e-5`, `2.5e3`, `1E+4`, and a JSON number such
+  as `0.00001`, which prints as `1e-05`) is read as that number, exactly. It used to
+  read as the letter e: `1e-5` was e − 5, a wrong answer with no error. A bare `e`
+  (`2e`, `e-5`, `2 e-5`) is still the letter.
+- `api_version` in every JSON reply, errors included. A crash of ours is now a JSON
+  `500` rather than plain text.
+- Bounds on everything a request sends, each refused by name before any work is
+  done (see "What each route accepts"): a seed has at most 9 digits, and a seed ask
+  is refused before it is built; a typed value is held to a length, digits, nesting,
+  power and expanded-size limit (`422` naming the limit); a body is at most 32 KiB
+  (`413`).
+- Time limits: one draw or grading is stopped at the site's per-page limit, a whole
+  request at 100 s (`503`, saying which).
+
+### 1.1
+
+- `POST /grade` and `GET /answer_format/{problem_id}`: an answer graded per step,
+  against our engine.
+
+### 1.0
+
+- `GET /problems` and `GET /variants/{problem_id}`, behind a bearer token, with the
+  memo withheld unless asked for.
