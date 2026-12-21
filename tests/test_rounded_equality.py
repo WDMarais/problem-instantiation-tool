@@ -187,6 +187,19 @@ def test_a_carried_value_off_both_is_wrong():
     assert _rate_chain("40000", "5.1") == (MistakeType.computation_error, 0)
 
 
+# ── a carried step that names the draw's values ───────────────────────────────
+
+
+def test_a_carried_expression_may_name_the_draws_values():
+    # the acceleration over the draw's mass, m: no number is written into the spec
+    spec = [dict(_CHAIN[0]), dict(_CHAIN[1], symbolic_expr="step0_result / m")]
+    params = {"force": 43000, "a": sympy.Rational(43000, 15000), "m": 15000}
+    chain = build_verifier_chain(spec, params)
+    attempt = SolutionAttempt(steps=[SubmittedStep("40000"), SubmittedStep("2.7")])
+    step = chain.rate(attempt).steps[1]
+    assert (step.mistake_type, step.marks_awarded) == (MistakeType.ca_correct, 2)
+
+
 def test_a_carried_answer_implies_no_earlier_marks():
     # 13 m/s² from 1.9 × 10⁵ / 1.5 × 10⁴, the weight left out: the
     # acceleration's ecf marks, never the resultant force's

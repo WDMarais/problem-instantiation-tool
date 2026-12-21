@@ -1098,12 +1098,31 @@ def _resolve_tolerance(spec: dict, params: dict) -> dict:
     }
 
 
+def _resolve_carried_params(spec: dict, params: dict) -> dict:
+    """``spec`` with the draw's values put into its ``symbolic_expr``: a carried
+    step may name a param (``step0_result / m``) rather than have the number
+    written into the spec. Names that are not params stay as they are."""
+    raw = spec.get("symbolic_expr")
+    if raw is None or spec.get("depends_on") is None:
+        return spec
+    expr = sympy.sympify(raw)
+    subs = {
+        sym: _to_sympy(params[sym.name])
+        for sym in expr.free_symbols
+        if sym.name in params
+    }
+    if not subs:
+        return spec
+    return spec | {"symbolic_expr": str(expr.subs(subs))}
+
+
 def build_verifier_chain(
     verifier_spec: dict | list[dict],
     params: dict,
 ) -> VerifierChain:
     specs = verifier_spec if isinstance(verifier_spec, list) else [verifier_spec]
     specs = [_resolve_tolerance(spec, params) for spec in specs]
+    specs = [_resolve_carried_params(spec, params) for spec in specs]
     canonicals = _compute_canonicals(specs, params)
     step_specs = [_StepSpec(spec, can) for spec, can in zip(specs, canonicals)]
     return VerifierChain(step_specs)
