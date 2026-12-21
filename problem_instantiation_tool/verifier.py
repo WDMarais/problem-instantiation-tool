@@ -289,10 +289,17 @@ def _rate_rounded(student: Any, spec: "_StepSpec") -> MistakeType:
     or the exact value; ``semantic_error`` for a value within a unit of the last
     figure kept (the right number, at the wrong accuracy or rounded too early);
     ``computation_error`` otherwise."""
+    return _rate_rounded_to(student, spec.true_value, spec.place, spec.canonical)
+
+
+def _rate_rounded_to(
+    student: Any, v: Decimal, place: int, canonical: Any
+) -> MistakeType:
+    """``_rate_rounded`` against the true value ``v`` (``canonical`` as a
+    Decimal), its last figure kept at ``place``."""
     s = _exact_number(student)
     if s is None:
         return MistakeType.computation_error
-    v, place = spec.true_value, spec.place
     if s.is_Rational:
         x = Fraction(int(s.p), int(s.q))
         lo = Fraction(_quantize(v, place - 1, ROUND_FLOOR))
@@ -303,11 +310,44 @@ def _rate_rounded(student: Any, spec: "_StepSpec") -> MistakeType:
         return MistakeType.semantic_error if near else MistakeType.computation_error
     # an exact form (a surd, an inverse tan): the true value itself, or nothing
     try:
-        gap = abs(sympy.N(s - _to_sympy(spec.canonical), _ROUNDING_DIGITS))
+        gap = abs(sympy.N(s - _to_sympy(canonical), _ROUNDING_DIGITS))
     except Exception:
         return MistakeType.computation_error
     if gap.is_number and gap < sympy.Float(10) ** (-_ROUNDING_DIGITS // 2):
         return MistakeType.correct
+    return MistakeType.computation_error
+
+
+def _rate_rounded_carried(
+    student: Any,
+    spec: "_StepSpec",
+    mistake: MistakeType,
+    ca_values: dict[int, Any],
+    validation_mode: ValidationMode,
+) -> MistakeType:
+    """A carried-forward ``rounded_equality`` step (Cambridge's ecf): ``mistake``,
+    the rating against the step's own true value, checked again against the value
+    the student's earlier steps give, to the same accuracy. Right from the
+    student's own values is ``ca_correct``; right only from the true ones is
+    ``correct`` in lenient mode, as on a symbolic step. Wrong both ways, a
+    ``semantic_error`` either way (the right number, rounded wrongly) wins."""
+    ca = _eval_symbolic(spec.symbolic_expr, ca_values, spec.depends_on)
+    v = _true_decimal(ca)
+    if v == spec.true_value:  # the earlier steps were right: nothing carried
+        return mistake
+    carried = _rate_rounded_to(student, v, _place(v, spec.accuracy), ca)
+    if carried is MistakeType.correct:
+        return (
+            MistakeType.correct
+            if mistake is MistakeType.correct
+            else (MistakeType.ca_correct)
+        )
+    if mistake is MistakeType.correct:
+        if validation_mode == ValidationMode.LENIENT:
+            return MistakeType.correct
+        return MistakeType.semantic_error
+    if MistakeType.semantic_error in (mistake, carried):
+        return MistakeType.semantic_error
     return MistakeType.computation_error
 
 
@@ -881,7 +921,15 @@ def _rate_submitted_step(
 
     if kind == "rounded_equality":
         mistake = _rate_rounded(student_value, spec)
-        marks = spec.marks_possible if mistake is MistakeType.correct else 0
+        if spec.depends_on is not None and spec.symbolic_expr is not None:
+            mistake = _rate_rounded_carried(
+                student_value, spec, mistake, ca_values, validation_mode
+            )
+        marks = (
+            spec.marks_possible
+            if mistake in (MistakeType.correct, MistakeType.ca_correct)
+            else 0
+        )
         return mistake, marks
 
     if kind == "numeric_equality":

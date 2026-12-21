@@ -129,3 +129,59 @@ def test_a_reveal_shows_the_rounded_answer():
     shown = [s["expected_value"] for s in body["steps"]]
     assert all("atan" not in v and "sqrt" not in v for v in shown), shown
     assert all(v.replace(".", "").replace("/", "").isdigit() for v in shown), shown
+
+
+# ── carried forward (Cambridge's ecf) ──────────────────────────────────────────
+# A two-step chain, numbers only: a resultant force 43 000 N, exact, then the
+# acceleration 43 000 / 15 000 = 2.866… m/s² to 2 sf, marked against the
+# student's own force where it was wrong ("ecf").
+
+_CHAIN = [
+    {"kind": "symbolic_equality", "param_key": "force"},
+    {
+        "kind": "rounded_equality",
+        "param_key": "a",
+        "sf": 2,
+        "marks_possible": 2,
+        "depends_on": [0],
+        "symbolic_expr": "step0_result / 15000",
+    },
+]
+
+
+def _rate_chain(force, a, mode=None):
+    from problem_instantiation_tool.schemas import ValidationMode
+
+    chain = build_verifier_chain(
+        _CHAIN, {"force": 43000, "a": sympy.Rational(43000, 15000)}
+    )
+    attempt = SolutionAttempt(steps=[SubmittedStep(force), SubmittedStep(a)])
+    rating = chain.rate(attempt, validation_mode=mode or ValidationMode.LENIENT)
+    return rating.steps[1].mistake_type, rating.steps[1].marks_awarded
+
+
+def test_a_carried_value_rounds_against_the_students_own_earlier_value():
+    assert _rate_chain("43000", "2.9") == (MistakeType.correct, 2)
+    assert _rate_chain("43000", "2.87") == (MistakeType.correct, 2)
+    # 40 000 / 15 000 = 2.666…: 2.7 is right from the student's own force
+    assert _rate_chain("40000", "2.7") == (MistakeType.ca_correct, 2)
+    assert _rate_chain("40000", "2.67") == (MistakeType.ca_correct, 2)
+
+
+def test_a_carried_value_keeps_the_accuracy_rule():
+    # 2.6 is the student's own 2.666…, wrongly rounded
+    assert _rate_chain("40000", "2.6") == (MistakeType.semantic_error, 0)
+
+
+def test_the_right_value_after_a_wrong_one_follows_the_mode():
+    from problem_instantiation_tool.schemas import ValidationMode
+
+    assert _rate_chain("40000", "2.9") == (MistakeType.correct, 2)
+    assert _rate_chain("40000", "2.9", ValidationMode.STRICT) == (
+        MistakeType.semantic_error,
+        0,
+    )
+
+
+def test_a_carried_value_off_both_is_wrong():
+    assert _rate_chain("40000", "5.1") == (MistakeType.computation_error, 0)
