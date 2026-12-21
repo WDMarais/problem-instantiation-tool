@@ -34,9 +34,12 @@ Check a feature against these before building it.
 - Start with `tools/dev/scaffold.py`; end with `tools/dev/finish.py`. Use the tools
   in `tools/dev/` rather than re-deriving their steps or rebuilding them in a
   scratch directory. If one is missing a step you keep repeating, extend it.
-  A stream checks each step with `finish.py --fast` (the scope lattice narrowed to
-  the problems its diff can move); the integrator runs the plain `finish.py` (full
-  suite) on main once per batch, before a deploy.
+  Two tiers of check. A stream checks each step with `finish.py --quick` (lint,
+  snapshot, the changed families' tests, last failures; aim for under 90 s), never
+  the full suite or `--fast`, which turn into the whole suite once a diff touches
+  shared code. The integrator merges a batch, then runs the plain `finish.py` (full
+  suite) on main once, and the deploy checks below before a deploy. A break outside
+  a stream's own families is found at the batch run; that is the trade.
 - Templates register with `@registers(problem)`, predicates with
   `@in_scope_of(problem)`. Nothing is listed by hand in `generate.py`, and the
   compound snapshot's ids are derived. New tests import templates from their topic
