@@ -98,12 +98,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -214,12 +216,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -330,12 +334,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -446,12 +452,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -562,12 +570,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -678,12 +688,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -794,12 +806,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -910,12 +924,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -1026,12 +1042,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -1142,12 +1160,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -1258,12 +1278,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -1374,12 +1396,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -1490,12 +1514,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -1606,12 +1632,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -1722,12 +1750,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -1838,12 +1868,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -1954,12 +1986,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -2070,12 +2104,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -2186,12 +2222,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -2302,12 +2340,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -2418,12 +2458,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -2534,12 +2576,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -2650,12 +2694,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -2766,12 +2812,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -2882,12 +2930,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -2998,12 +3048,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -3114,12 +3166,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -3230,12 +3284,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -3346,12 +3402,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],
@@ -3462,12 +3520,14 @@
   },
   "verifier_steps": [
    {
+    "accept": "rounds_to",
     "kind": "rounded_equality",
     "marks_possible": 2,
     "param_key": "energy",
     "sf": 2
    },
    {
+    "accept": "rounds_to",
     "depends_on": [
      0
     ],

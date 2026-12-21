@@ -49,6 +49,7 @@ vt_graph_distance = Problem(
     verifier_spec=[
         {
             "kind": "rounded_equality",
+            "accept": "rounds_to",
             "marks_possible": 2,
             "param_key": "distance",
             "sf": 2,

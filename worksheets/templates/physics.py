@@ -3,7 +3,9 @@ Physics: Cambridge IGCSE 0625 Paper 4's calculations, one card per family. Each
 prints its givens as the paper does (standard form for the large and small),
 works the memo exactly and rounds at the end to the mark scheme's 2 significant
 figures, and prints units without checking them. The memo's C1 (the formula or
-its substitution) and A2 (the answer) are ticks on its lines.
+its substitution) and A2 (the answer) are ticks on its lines. Every rounded step
+grades by 0625's rule (``"accept": "rounds_to"``): any answer that rounds to the
+mark scheme's value earns the mark.
 """
 
 from __future__ import annotations

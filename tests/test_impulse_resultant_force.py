@@ -68,7 +68,16 @@ def test_the_source_numbers_reproduce_its_answers():
 
 
 @pytest.mark.parametrize(
-    ("typed", "marks"), [("270", 2), ("266.3", 2), ("266", 2), ("260", 0), ("2.7", 0)]
+    ("typed", "marks"),
+    [
+        ("270", 2),
+        ("266.3", 2),
+        ("266", 2),
+        ("265", 2),
+        ("274", 2),
+        ("260", 0),
+        ("2.7", 0),
+    ],
 )
 def test_marks_round_trip_through_the_verifier(typed, marks):
     inst = _eng().instantiate(

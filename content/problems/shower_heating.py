@@ -78,6 +78,7 @@ shower_heating = Problem(
     verifier_spec=[
         {
             "kind": "rounded_equality",
+            "accept": "rounds_to",
             "marks_possible": 2,
             "param_key": "energy",
             "sf": 2,
@@ -85,6 +86,7 @@ shower_heating = Problem(
         },
         {
             "kind": "rounded_equality",
+            "accept": "rounds_to",
             "marks_possible": 2,
             "param_key": "power",
             "sf": 2,

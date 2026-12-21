@@ -57,6 +57,7 @@ hubble_recession_speed = Problem(
     verifier_spec=[
         {
             "kind": "rounded_equality",
+            "accept": "rounds_to",
             "marks_possible": 2,
             "param_key": "speed",
             "sf": 2,
