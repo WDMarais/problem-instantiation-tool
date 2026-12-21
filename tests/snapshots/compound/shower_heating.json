@@ -1,0 +1,3542 @@
+{
+ "0": {
+  "canonicals": [
+   "7392000",
+   "15400"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 6 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0069$ m\u00b3/min. Show that the mass of water that flows through it in 8,0 minutes is $55$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0069 \\times 8,0 = 55{,}2\\ \\text{kg} \\approx 55\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $55$ kg of water from 6 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 55 \\times 4200 \\times (38 - 6) = 55 \\times 4200 \\times 32",
+      "= 7{,}392 \\times 10^{6} = 7{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 8,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{7\\,392\\,000}{8,0 \\times 60} = \\frac{7\\,392\\,000}{480}",
+      "= 15\\,400 = 15\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 6 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0069$ m\u00b3/min. Show that the mass of water that flows through it in 8,0 minutes is $55$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0069 \\times 8,0 = 55{,}2\\ \\text{kg} \\approx 55\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $55$ kg of water from 6 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 7{,}392 \\times 10^{6} = 7{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 8,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 15\\,400 = 15\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "7392000",
+   "mass": "276/5",
+   "mass_shown": "55",
+   "minutes": 8,
+   "power": "15400",
+   "rate": "69/10000",
+   "seconds": 480,
+   "t_in": 6,
+   "t_out": 38
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "924000",
+   "5133.333333333333"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 13 \u00b0C and leaves it at 33 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0037$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $11$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0037 \\times 3,0 = 11{,}1\\ \\text{kg} \\approx 11\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $11$ kg of water from 13 \u00b0C to 33 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 11 \\times 4200 \\times (33 - 13) = 11 \\times 4200 \\times 20",
+      "= 924\\,000 = 920\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{924\\,000}{3,0 \\times 60} = \\frac{924\\,000}{180}",
+      "= 5\\,133\\ldots = 5\\,100\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 13 \u00b0C and leaves it at 33 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0037$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $11$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0037 \\times 3,0 = 11{,}1\\ \\text{kg} \\approx 11\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $11$ kg of water from 13 \u00b0C to 33 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 924\\,000 = 920\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5\\,133\\ldots = 5\\,100\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "924000",
+   "mass": "111/10",
+   "mass_shown": "11",
+   "minutes": 3,
+   "power": "15400/3",
+   "rate": "37/10000",
+   "seconds": 180,
+   "t_in": 13,
+   "t_out": 33
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "2154600",
+   "17955"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 18 \u00b0C and leaves it at 45 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0093$ m\u00b3/min. Show that the mass of water that flows through it in 2,0 minutes is $19$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0093 \\times 2,0 = 18{,}6\\ \\text{kg} \\approx 19\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $19$ kg of water from 18 \u00b0C to 45 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 19 \\times 4200 \\times (45 - 18) = 19 \\times 4200 \\times 27",
+      "= 2{,}155 \\times 10^{6}\\ldots = 2{,}2 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 2,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{2\\,154\\,600}{2,0 \\times 60} = \\frac{2\\,154\\,600}{120}",
+      "= 17\\,960\\ldots = 18\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 18 \u00b0C and leaves it at 45 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0093$ m\u00b3/min. Show that the mass of water that flows through it in 2,0 minutes is $19$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0093 \\times 2,0 = 18{,}6\\ \\text{kg} \\approx 19\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $19$ kg of water from 18 \u00b0C to 45 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2{,}155 \\times 10^{6}\\ldots = 2{,}2 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 2,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 17\\,960\\ldots = 18\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "2154600",
+   "mass": "93/5",
+   "mass_shown": "19",
+   "minutes": 2,
+   "power": "17955",
+   "rate": "93/10000",
+   "seconds": 120,
+   "t_in": 18,
+   "t_out": 45
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "7824600",
+   "14490"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 19 \u00b0C and leaves it at 46 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0077$ m\u00b3/min. Show that the mass of water that flows through it in 9,0 minutes is $69$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0077 \\times 9,0 = 69{,}3\\ \\text{kg} \\approx 69\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $69$ kg of water from 19 \u00b0C to 46 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 69 \\times 4200 \\times (46 - 19) = 69 \\times 4200 \\times 27",
+      "= 7{,}825 \\times 10^{6}\\ldots = 7{,}8 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 9,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{7\\,824\\,600}{9,0 \\times 60} = \\frac{7\\,824\\,600}{540}",
+      "= 14\\,490 = 14\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 19 \u00b0C and leaves it at 46 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0077$ m\u00b3/min. Show that the mass of water that flows through it in 9,0 minutes is $69$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0077 \\times 9,0 = 69{,}3\\ \\text{kg} \\approx 69\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $69$ kg of water from 19 \u00b0C to 46 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 7{,}825 \\times 10^{6}\\ldots = 7{,}8 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 9,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 14\\,490 = 14\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "7824600",
+   "mass": "693/10",
+   "mass_shown": "69",
+   "minutes": 9,
+   "power": "14490",
+   "rate": "77/10000",
+   "seconds": 540,
+   "t_in": 19,
+   "t_out": 46
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "4032000",
+   "11200"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 21 \u00b0C and leaves it at 41 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0080$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $48$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0080 \\times 6,0 = 48\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $48$ kg of water from 21 \u00b0C to 41 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 48 \\times 4200 \\times (41 - 21) = 48 \\times 4200 \\times 20",
+      "= 4{,}032 \\times 10^{6} = 4{,}0 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{4\\,032\\,000}{6,0 \\times 60} = \\frac{4\\,032\\,000}{360}",
+      "= 11\\,200 = 11\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 21 \u00b0C and leaves it at 41 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0080$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $48$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0080 \\times 6,0 = 48\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $48$ kg of water from 21 \u00b0C to 41 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4{,}032 \\times 10^{6} = 4{,}0 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 11\\,200 = 11\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "4032000",
+   "mass": "48",
+   "mass_shown": "48",
+   "minutes": 6,
+   "power": "11200",
+   "rate": "1/125",
+   "seconds": 360,
+   "t_in": 21,
+   "t_out": 41
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "5376000",
+   "14933.333333333334"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 10 \u00b0C and leaves it at 50 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0053$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $32$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0053 \\times 6,0 = 31{,}8\\ \\text{kg} \\approx 32\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $32$ kg of water from 10 \u00b0C to 50 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 32 \\times 4200 \\times (50 - 10) = 32 \\times 4200 \\times 40",
+      "= 5{,}376 \\times 10^{6} = 5{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{5\\,376\\,000}{6,0 \\times 60} = \\frac{5\\,376\\,000}{360}",
+      "= 14\\,930\\ldots = 15\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 10 \u00b0C and leaves it at 50 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0053$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $32$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0053 \\times 6,0 = 31{,}8\\ \\text{kg} \\approx 32\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $32$ kg of water from 10 \u00b0C to 50 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5{,}376 \\times 10^{6} = 5{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 14\\,930\\ldots = 15\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "5376000",
+   "mass": "159/5",
+   "mass_shown": "32",
+   "minutes": 6,
+   "power": "44800/3",
+   "rate": "53/10000",
+   "seconds": 360,
+   "t_in": 10,
+   "t_out": 50
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "1785000",
+   "5950"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 13 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0033$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $17$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0033 \\times 5,0 = 16{,}5\\ \\text{kg} \\approx 17\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $17$ kg of water from 13 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 17 \\times 4200 \\times (38 - 13) = 17 \\times 4200 \\times 25",
+      "= 1{,}785 \\times 10^{6} = 1{,}8 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,785\\,000}{5,0 \\times 60} = \\frac{1\\,785\\,000}{300}",
+      "= 5\\,950 = 6\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 13 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0033$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $17$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0033 \\times 5,0 = 16{,}5\\ \\text{kg} \\approx 17\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $17$ kg of water from 13 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}785 \\times 10^{6} = 1{,}8 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5\\,950 = 6\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1785000",
+   "mass": "33/2",
+   "mass_shown": "17",
+   "minutes": 5,
+   "power": "5950",
+   "rate": "33/10000",
+   "seconds": 300,
+   "t_in": 13,
+   "t_out": 38
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "386400",
+   "3220"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 21 \u00b0C and leaves it at 31 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0046$ m\u00b3/min. Show that the mass of water that flows through it in 2,0 minutes is $9{,}2$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0046 \\times 2,0 = 9{,}2\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $9{,}2$ kg of water from 21 \u00b0C to 31 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 9{,}2 \\times 4200 \\times (31 - 21) = 9{,}2 \\times 4200 \\times 10",
+      "= 386\\,400 = 390\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 2,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{386\\,400}{2,0 \\times 60} = \\frac{386\\,400}{120}",
+      "= 3\\,220 = 3\\,200\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 21 \u00b0C and leaves it at 31 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0046$ m\u00b3/min. Show that the mass of water that flows through it in 2,0 minutes is $9{,}2$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0046 \\times 2,0 = 9{,}2\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $9{,}2$ kg of water from 21 \u00b0C to 31 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 386\\,400 = 390\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 2,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 3\\,220 = 3\\,200\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "386400",
+   "mass": "46/5",
+   "mass_shown": "46/5",
+   "minutes": 2,
+   "power": "3220",
+   "rate": "23/5000",
+   "seconds": 120,
+   "t_in": 21,
+   "t_out": 31
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "4708200",
+   "8718.888888888889"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 20 \u00b0C and leaves it at 39 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0066$ m\u00b3/min. Show that the mass of water that flows through it in 9,0 minutes is $59$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0066 \\times 9,0 = 59{,}4\\ \\text{kg} \\approx 59\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $59$ kg of water from 20 \u00b0C to 39 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 59 \\times 4200 \\times (39 - 20) = 59 \\times 4200 \\times 19",
+      "= 4{,}708 \\times 10^{6}\\ldots = 4{,}7 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 9,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{4\\,708\\,200}{9,0 \\times 60} = \\frac{4\\,708\\,200}{540}",
+      "= 8\\,719\\ldots = 8\\,700\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 20 \u00b0C and leaves it at 39 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0066$ m\u00b3/min. Show that the mass of water that flows through it in 9,0 minutes is $59$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0066 \\times 9,0 = 59{,}4\\ \\text{kg} \\approx 59\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $59$ kg of water from 20 \u00b0C to 39 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4{,}708 \\times 10^{6}\\ldots = 4{,}7 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 9,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 8\\,719\\ldots = 8\\,700\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "4708200",
+   "mass": "297/5",
+   "mass_shown": "59",
+   "minutes": 9,
+   "power": "78470/9",
+   "rate": "33/5000",
+   "seconds": 540,
+   "t_in": 20,
+   "t_out": 39
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "7824600",
+   "16301.25"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 14 \u00b0C and leaves it at 41 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0086$ m\u00b3/min. Show that the mass of water that flows through it in 8,0 minutes is $69$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0086 \\times 8,0 = 68{,}8\\ \\text{kg} \\approx 69\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $69$ kg of water from 14 \u00b0C to 41 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 69 \\times 4200 \\times (41 - 14) = 69 \\times 4200 \\times 27",
+      "= 7{,}825 \\times 10^{6}\\ldots = 7{,}8 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 8,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{7\\,824\\,600}{8,0 \\times 60} = \\frac{7\\,824\\,600}{480}",
+      "= 16\\,300\\ldots = 16\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 14 \u00b0C and leaves it at 41 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0086$ m\u00b3/min. Show that the mass of water that flows through it in 8,0 minutes is $69$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0086 \\times 8,0 = 68{,}8\\ \\text{kg} \\approx 69\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $69$ kg of water from 14 \u00b0C to 41 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 7{,}825 \\times 10^{6}\\ldots = 7{,}8 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 8,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 16\\,300\\ldots = 16\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "7824600",
+   "mass": "344/5",
+   "mass_shown": "69",
+   "minutes": 8,
+   "power": "65205/4",
+   "rate": "43/5000",
+   "seconds": 480,
+   "t_in": 14,
+   "t_out": 41
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "1146600",
+   "6370"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 19 \u00b0C and leaves it at 40 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0043$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $13$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0043 \\times 3,0 = 12{,}9\\ \\text{kg} \\approx 13\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $13$ kg of water from 19 \u00b0C to 40 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 13 \\times 4200 \\times (40 - 19) = 13 \\times 4200 \\times 21",
+      "= 1{,}147 \\times 10^{6}\\ldots = 1{,}1 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,146\\,600}{3,0 \\times 60} = \\frac{1\\,146\\,600}{180}",
+      "= 6\\,370 = 6\\,400\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 19 \u00b0C and leaves it at 40 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0043$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $13$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0043 \\times 3,0 = 12{,}9\\ \\text{kg} \\approx 13\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $13$ kg of water from 19 \u00b0C to 40 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}147 \\times 10^{6}\\ldots = 1{,}1 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 6\\,370 = 6\\,400\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1146600",
+   "mass": "129/10",
+   "mass_shown": "13",
+   "minutes": 3,
+   "power": "6370",
+   "rate": "43/10000",
+   "seconds": 180,
+   "t_in": 19,
+   "t_out": 40
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "472500",
+   "2625"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 21 \u00b0C and leaves it at 36 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0025$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $7{,}5$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0025 \\times 3,0 = 7{,}5\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $7{,}5$ kg of water from 21 \u00b0C to 36 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 7{,}5 \\times 4200 \\times (36 - 21) = 7{,}5 \\times 4200 \\times 15",
+      "= 472\\,500 = 470\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{472\\,500}{3,0 \\times 60} = \\frac{472\\,500}{180}",
+      "= 2\\,625 = 2\\,600\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 21 \u00b0C and leaves it at 36 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0025$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $7{,}5$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0025 \\times 3,0 = 7{,}5\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $7{,}5$ kg of water from 21 \u00b0C to 36 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 472\\,500 = 470\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\,625 = 2\\,600\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "472500",
+   "mass": "15/2",
+   "mass_shown": "15/2",
+   "minutes": 3,
+   "power": "2625",
+   "rate": "1/400",
+   "seconds": 180,
+   "t_in": 21,
+   "t_out": 36
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "1156680",
+   "6426"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 7 \u00b0C and leaves it at 41 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0027$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $8{,}1$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0027 \\times 3,0 = 8{,}1\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $8{,}1$ kg of water from 7 \u00b0C to 41 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 8{,}1 \\times 4200 \\times (41 - 7) = 8{,}1 \\times 4200 \\times 34",
+      "= 1{,}157 \\times 10^{6}\\ldots = 1{,}2 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,156\\,680}{3,0 \\times 60} = \\frac{1\\,156\\,680}{180}",
+      "= 6\\,426 = 6\\,400\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 7 \u00b0C and leaves it at 41 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0027$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $8{,}1$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0027 \\times 3,0 = 8{,}1\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $8{,}1$ kg of water from 7 \u00b0C to 41 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}157 \\times 10^{6}\\ldots = 1{,}2 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 6\\,426 = 6\\,400\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1156680",
+   "mass": "81/10",
+   "mass_shown": "81/10",
+   "minutes": 3,
+   "power": "6426",
+   "rate": "27/10000",
+   "seconds": 180,
+   "t_in": 7,
+   "t_out": 41
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "772800",
+   "2146.6666666666665"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 25 \u00b0C and leaves it at 33 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0039$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $23$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0039 \\times 6,0 = 23{,}4\\ \\text{kg} \\approx 23\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $23$ kg of water from 25 \u00b0C to 33 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 23 \\times 4200 \\times (33 - 25) = 23 \\times 4200 \\times 8",
+      "= 772\\,800 = 770\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{772\\,800}{6,0 \\times 60} = \\frac{772\\,800}{360}",
+      "= 2\\,147\\ldots = 2\\,100\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 25 \u00b0C and leaves it at 33 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0039$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $23$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0039 \\times 6,0 = 23{,}4\\ \\text{kg} \\approx 23\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $23$ kg of water from 25 \u00b0C to 33 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 772\\,800 = 770\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2\\,147\\ldots = 2\\,100\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "772800",
+   "mass": "117/5",
+   "mass_shown": "23",
+   "minutes": 6,
+   "power": "6440/3",
+   "rate": "39/10000",
+   "seconds": 360,
+   "t_in": 25,
+   "t_out": 33
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "4435200",
+   "9240"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 18 \u00b0C and leaves it at 50 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0041$ m\u00b3/min. Show that the mass of water that flows through it in 8,0 minutes is $33$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0041 \\times 8,0 = 32{,}8\\ \\text{kg} \\approx 33\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $33$ kg of water from 18 \u00b0C to 50 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 33 \\times 4200 \\times (50 - 18) = 33 \\times 4200 \\times 32",
+      "= 4{,}435 \\times 10^{6}\\ldots = 4{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 8,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{4\\,435\\,200}{8,0 \\times 60} = \\frac{4\\,435\\,200}{480}",
+      "= 9\\,240 = 9\\,200\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 18 \u00b0C and leaves it at 50 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0041$ m\u00b3/min. Show that the mass of water that flows through it in 8,0 minutes is $33$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0041 \\times 8,0 = 32{,}8\\ \\text{kg} \\approx 33\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $33$ kg of water from 18 \u00b0C to 50 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4{,}435 \\times 10^{6}\\ldots = 4{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 8,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 9\\,240 = 9\\,200\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "4435200",
+   "mass": "164/5",
+   "mass_shown": "33",
+   "minutes": 8,
+   "power": "9240",
+   "rate": "41/10000",
+   "seconds": 480,
+   "t_in": 18,
+   "t_out": 50
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "3511200",
+   "11704"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 5 \u00b0C and leaves it at 49 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0037$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $19$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0037 \\times 5,0 = 18{,}5\\ \\text{kg} \\approx 19\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $19$ kg of water from 5 \u00b0C to 49 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 19 \\times 4200 \\times (49 - 5) = 19 \\times 4200 \\times 44",
+      "= 3{,}511 \\times 10^{6}\\ldots = 3{,}5 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{3\\,511\\,200}{5,0 \\times 60} = \\frac{3\\,511\\,200}{300}",
+      "= 11\\,700\\ldots = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 5 \u00b0C and leaves it at 49 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0037$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $19$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0037 \\times 5,0 = 18{,}5\\ \\text{kg} \\approx 19\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $19$ kg of water from 5 \u00b0C to 49 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 3{,}511 \\times 10^{6}\\ldots = 3{,}5 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 11\\,700\\ldots = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "3511200",
+   "mass": "37/2",
+   "mass_shown": "19",
+   "minutes": 5,
+   "power": "11704",
+   "rate": "37/10000",
+   "seconds": 300,
+   "t_in": 5,
+   "t_out": 49
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "3070200",
+   "17056.666666666668"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 5 \u00b0C and leaves it at 48 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0057$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $17$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0057 \\times 3,0 = 17{,}1\\ \\text{kg} \\approx 17\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $17$ kg of water from 5 \u00b0C to 48 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 17 \\times 4200 \\times (48 - 5) = 17 \\times 4200 \\times 43",
+      "= 3{,}070 \\times 10^{6}\\ldots = 3{,}1 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{3\\,070\\,200}{3,0 \\times 60} = \\frac{3\\,070\\,200}{180}",
+      "= 17\\,060\\ldots = 17\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 5 \u00b0C and leaves it at 48 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0057$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $17$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0057 \\times 3,0 = 17{,}1\\ \\text{kg} \\approx 17\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $17$ kg of water from 5 \u00b0C to 48 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 3{,}070 \\times 10^{6}\\ldots = 3{,}1 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 17\\,060\\ldots = 17\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "3070200",
+   "mass": "171/10",
+   "mass_shown": "17",
+   "minutes": 3,
+   "power": "51170/3",
+   "rate": "57/10000",
+   "seconds": 180,
+   "t_in": 5,
+   "t_out": 48
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "2822400",
+   "11760"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 11 \u00b0C and leaves it at 35 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0069$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $28$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0069 \\times 4,0 = 27{,}6\\ \\text{kg} \\approx 28\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $28$ kg of water from 11 \u00b0C to 35 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 28 \\times 4200 \\times (35 - 11) = 28 \\times 4200 \\times 24",
+      "= 2{,}822 \\times 10^{6}\\ldots = 2{,}8 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{2\\,822\\,400}{4,0 \\times 60} = \\frac{2\\,822\\,400}{240}",
+      "= 11\\,760 = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 11 \u00b0C and leaves it at 35 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0069$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $28$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0069 \\times 4,0 = 27{,}6\\ \\text{kg} \\approx 28\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $28$ kg of water from 11 \u00b0C to 35 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2{,}822 \\times 10^{6}\\ldots = 2{,}8 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 11\\,760 = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "2822400",
+   "mass": "138/5",
+   "mass_shown": "28",
+   "minutes": 4,
+   "power": "11760",
+   "rate": "69/10000",
+   "seconds": 240,
+   "t_in": 11,
+   "t_out": 35
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "1646400",
+   "13720"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 11 \u00b0C and leaves it at 39 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0068$ m\u00b3/min. Show that the mass of water that flows through it in 2,0 minutes is $14$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0068 \\times 2,0 = 13{,}6\\ \\text{kg} \\approx 14\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $14$ kg of water from 11 \u00b0C to 39 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 14 \\times 4200 \\times (39 - 11) = 14 \\times 4200 \\times 28",
+      "= 1{,}646 \\times 10^{6}\\ldots = 1{,}6 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 2,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,646\\,400}{2,0 \\times 60} = \\frac{1\\,646\\,400}{120}",
+      "= 13\\,720 = 14\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 11 \u00b0C and leaves it at 39 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0068$ m\u00b3/min. Show that the mass of water that flows through it in 2,0 minutes is $14$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0068 \\times 2,0 = 13{,}6\\ \\text{kg} \\approx 14\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $14$ kg of water from 11 \u00b0C to 39 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}646 \\times 10^{6}\\ldots = 1{,}6 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 2,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 13\\,720 = 14\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1646400",
+   "mass": "68/5",
+   "mass_shown": "14",
+   "minutes": 2,
+   "power": "13720",
+   "rate": "17/2500",
+   "seconds": 120,
+   "t_in": 11,
+   "t_out": 39
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "2994600",
+   "9982"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 18 \u00b0C and leaves it at 49 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0045$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $23$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0045 \\times 5,0 = 22{,}5\\ \\text{kg} \\approx 23\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $23$ kg of water from 18 \u00b0C to 49 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 23 \\times 4200 \\times (49 - 18) = 23 \\times 4200 \\times 31",
+      "= 2{,}995 \\times 10^{6}\\ldots = 3{,}0 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{2\\,994\\,600}{5,0 \\times 60} = \\frac{2\\,994\\,600}{300}",
+      "= 9\\,982 = 10\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 18 \u00b0C and leaves it at 49 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0045$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $23$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0045 \\times 5,0 = 22{,}5\\ \\text{kg} \\approx 23\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $23$ kg of water from 18 \u00b0C to 49 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2{,}995 \\times 10^{6}\\ldots = 3{,}0 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 9\\,982 = 10\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "2994600",
+   "mass": "45/2",
+   "mass_shown": "23",
+   "minutes": 5,
+   "power": "9982",
+   "rate": "9/2000",
+   "seconds": 300,
+   "t_in": 18,
+   "t_out": 49
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "4527600",
+   "12576.666666666666"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 14 \u00b0C and leaves it at 36 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0081$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $49$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0081 \\times 6,0 = 48{,}6\\ \\text{kg} \\approx 49\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $49$ kg of water from 14 \u00b0C to 36 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 49 \\times 4200 \\times (36 - 14) = 49 \\times 4200 \\times 22",
+      "= 4{,}528 \\times 10^{6}\\ldots = 4{,}5 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{4\\,527\\,600}{6,0 \\times 60} = \\frac{4\\,527\\,600}{360}",
+      "= 12\\,580\\ldots = 13\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 14 \u00b0C and leaves it at 36 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0081$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $49$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0081 \\times 6,0 = 48{,}6\\ \\text{kg} \\approx 49\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $49$ kg of water from 14 \u00b0C to 36 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4{,}528 \\times 10^{6}\\ldots = 4{,}5 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 12\\,580\\ldots = 13\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "4527600",
+   "mass": "243/5",
+   "mass_shown": "49",
+   "minutes": 6,
+   "power": "37730/3",
+   "rate": "81/10000",
+   "seconds": 360,
+   "t_in": 14,
+   "t_out": 36
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "1587600",
+   "6615"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 22 \u00b0C and leaves it at 49 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0034$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $14$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0034 \\times 4,0 = 13{,}6\\ \\text{kg} \\approx 14\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $14$ kg of water from 22 \u00b0C to 49 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 14 \\times 4200 \\times (49 - 22) = 14 \\times 4200 \\times 27",
+      "= 1{,}588 \\times 10^{6}\\ldots = 1{,}6 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,587\\,600}{4,0 \\times 60} = \\frac{1\\,587\\,600}{240}",
+      "= 6\\,615 = 6\\,600\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 22 \u00b0C and leaves it at 49 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0034$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $14$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0034 \\times 4,0 = 13{,}6\\ \\text{kg} \\approx 14\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $14$ kg of water from 22 \u00b0C to 49 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}588 \\times 10^{6}\\ldots = 1{,}6 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 6\\,615 = 6\\,600\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1587600",
+   "mass": "68/5",
+   "mass_shown": "14",
+   "minutes": 4,
+   "power": "6615",
+   "rate": "17/5000",
+   "seconds": 240,
+   "t_in": 22,
+   "t_out": 49
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "3742200",
+   "20790"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 16 \u00b0C and leaves it at 49 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0090$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $27$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0090 \\times 3,0 = 27\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $27$ kg of water from 16 \u00b0C to 49 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 27 \\times 4200 \\times (49 - 16) = 27 \\times 4200 \\times 33",
+      "= 3{,}742 \\times 10^{6}\\ldots = 3{,}7 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{3\\,742\\,200}{3,0 \\times 60} = \\frac{3\\,742\\,200}{180}",
+      "= 20\\,790 = 21\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 16 \u00b0C and leaves it at 49 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0090$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $27$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0090 \\times 3,0 = 27\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $27$ kg of water from 16 \u00b0C to 49 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 3{,}742 \\times 10^{6}\\ldots = 3{,}7 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 20\\,790 = 21\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "3742200",
+   "mass": "27",
+   "mass_shown": "27",
+   "minutes": 3,
+   "power": "20790",
+   "rate": "9/1000",
+   "seconds": 180,
+   "t_in": 16,
+   "t_out": 49
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "2772000",
+   "11550"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 16 \u00b0C and leaves it at 49 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0050$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $20$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0050 \\times 4,0 = 20\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $20$ kg of water from 16 \u00b0C to 49 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 20 \\times 4200 \\times (49 - 16) = 20 \\times 4200 \\times 33",
+      "= 2{,}772 \\times 10^{6} = 2{,}8 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{2\\,772\\,000}{4,0 \\times 60} = \\frac{2\\,772\\,000}{240}",
+      "= 11\\,550 = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 16 \u00b0C and leaves it at 49 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0050$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $20$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0050 \\times 4,0 = 20\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $20$ kg of water from 16 \u00b0C to 49 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2{,}772 \\times 10^{6} = 2{,}8 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 11\\,550 = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "2772000",
+   "mass": "20",
+   "mass_shown": "20",
+   "minutes": 4,
+   "power": "11550",
+   "rate": "1/200",
+   "seconds": 240,
+   "t_in": 16,
+   "t_out": 49
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "4284000",
+   "11900"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 8 \u00b0C and leaves it at 42 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0050$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $30$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0050 \\times 6,0 = 30\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $30$ kg of water from 8 \u00b0C to 42 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 30 \\times 4200 \\times (42 - 8) = 30 \\times 4200 \\times 34",
+      "= 4{,}284 \\times 10^{6} = 4{,}3 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{4\\,284\\,000}{6,0 \\times 60} = \\frac{4\\,284\\,000}{360}",
+      "= 11\\,900 = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 8 \u00b0C and leaves it at 42 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0050$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $30$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0050 \\times 6,0 = 30\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $30$ kg of water from 8 \u00b0C to 42 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4{,}284 \\times 10^{6} = 4{,}3 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 11\\,900 = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "4284000",
+   "mass": "30",
+   "mass_shown": "30",
+   "minutes": 6,
+   "power": "11900",
+   "rate": "1/200",
+   "seconds": 360,
+   "t_in": 8,
+   "t_out": 42
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "8425200",
+   "23403.333333333332"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 16 \u00b0C and leaves it at 50 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0099$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $59$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0099 \\times 6,0 = 59{,}4\\ \\text{kg} \\approx 59\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $59$ kg of water from 16 \u00b0C to 50 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 59 \\times 4200 \\times (50 - 16) = 59 \\times 4200 \\times 34",
+      "= 8{,}425 \\times 10^{6}\\ldots = 8{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{8\\,425\\,200}{6,0 \\times 60} = \\frac{8\\,425\\,200}{360}",
+      "= 23\\,400\\ldots = 23\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 16 \u00b0C and leaves it at 50 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0099$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $59$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0099 \\times 6,0 = 59{,}4\\ \\text{kg} \\approx 59\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $59$ kg of water from 16 \u00b0C to 50 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 8{,}425 \\times 10^{6}\\ldots = 8{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 23\\,400\\ldots = 23\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "8425200",
+   "mass": "297/5",
+   "mass_shown": "59",
+   "minutes": 6,
+   "power": "70210/3",
+   "rate": "99/10000",
+   "seconds": 360,
+   "t_in": 16,
+   "t_out": 50
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "2116800",
+   "11760"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 20 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0093$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $28$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0093 \\times 3,0 = 27{,}9\\ \\text{kg} \\approx 28\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $28$ kg of water from 20 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 28 \\times 4200 \\times (38 - 20) = 28 \\times 4200 \\times 18",
+      "= 2{,}117 \\times 10^{6}\\ldots = 2{,}1 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{2\\,116\\,800}{3,0 \\times 60} = \\frac{2\\,116\\,800}{180}",
+      "= 11\\,760 = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 20 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0093$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $28$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0093 \\times 3,0 = 27{,}9\\ \\text{kg} \\approx 28\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $28$ kg of water from 20 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2{,}117 \\times 10^{6}\\ldots = 2{,}1 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 11\\,760 = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "2116800",
+   "mass": "279/10",
+   "mass_shown": "28",
+   "minutes": 3,
+   "power": "11760",
+   "rate": "93/10000",
+   "seconds": 180,
+   "t_in": 20,
+   "t_out": 38
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "3326400",
+   "13860"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 17 \u00b0C and leaves it at 50 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0061$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $24$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0061 \\times 4,0 = 24{,}4\\ \\text{kg} \\approx 24\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $24$ kg of water from 17 \u00b0C to 50 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 24 \\times 4200 \\times (50 - 17) = 24 \\times 4200 \\times 33",
+      "= 3{,}326 \\times 10^{6}\\ldots = 3{,}3 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{3\\,326\\,400}{4,0 \\times 60} = \\frac{3\\,326\\,400}{240}",
+      "= 13\\,860 = 14\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 17 \u00b0C and leaves it at 50 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0061$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $24$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0061 \\times 4,0 = 24{,}4\\ \\text{kg} \\approx 24\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $24$ kg of water from 17 \u00b0C to 50 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 3{,}326 \\times 10^{6}\\ldots = 3{,}3 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 13\\,860 = 14\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "3326400",
+   "mass": "122/5",
+   "mass_shown": "24",
+   "minutes": 4,
+   "power": "13860",
+   "rate": "61/10000",
+   "seconds": 240,
+   "t_in": 17,
+   "t_out": 50
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "2427600",
+   "5780"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 17 \u00b0C and leaves it at 34 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0049$ m\u00b3/min. Show that the mass of water that flows through it in 7,0 minutes is $34$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0049 \\times 7,0 = 34{,}3\\ \\text{kg} \\approx 34\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $34$ kg of water from 17 \u00b0C to 34 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 34 \\times 4200 \\times (34 - 17) = 34 \\times 4200 \\times 17",
+      "= 2{,}428 \\times 10^{6}\\ldots = 2{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 7,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{2\\,427\\,600}{7,0 \\times 60} = \\frac{2\\,427\\,600}{420}",
+      "= 5\\,780 = 5\\,800\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 17 \u00b0C and leaves it at 34 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0049$ m\u00b3/min. Show that the mass of water that flows through it in 7,0 minutes is $34$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0049 \\times 7,0 = 34{,}3\\ \\text{kg} \\approx 34\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $34$ kg of water from 17 \u00b0C to 34 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2{,}428 \\times 10^{6}\\ldots = 2{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 7,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5\\,780 = 5\\,800\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "2427600",
+   "mass": "343/10",
+   "mass_shown": "34",
+   "minutes": 7,
+   "power": "5780",
+   "rate": "49/10000",
+   "seconds": 420,
+   "t_in": 17,
+   "t_out": 34
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "4851000",
+   "11550"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 13 \u00b0C and leaves it at 34 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0079$ m\u00b3/min. Show that the mass of water that flows through it in 7,0 minutes is $55$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0079 \\times 7,0 = 55{,}3\\ \\text{kg} \\approx 55\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $55$ kg of water from 13 \u00b0C to 34 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 55 \\times 4200 \\times (34 - 13) = 55 \\times 4200 \\times 21",
+      "= 4{,}851 \\times 10^{6} = 4{,}9 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 7,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{4\\,851\\,000}{7,0 \\times 60} = \\frac{4\\,851\\,000}{420}",
+      "= 11\\,550 = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 13 \u00b0C and leaves it at 34 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0079$ m\u00b3/min. Show that the mass of water that flows through it in 7,0 minutes is $55$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0079 \\times 7,0 = 55{,}3\\ \\text{kg} \\approx 55\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $55$ kg of water from 13 \u00b0C to 34 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4{,}851 \\times 10^{6} = 4{,}9 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 7,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 11\\,550 = 12\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "4851000",
+   "mass": "553/10",
+   "mass_shown": "55",
+   "minutes": 7,
+   "power": "11550",
+   "rate": "79/10000",
+   "seconds": 420,
+   "t_in": 13,
+   "t_out": 34
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ }
+}
