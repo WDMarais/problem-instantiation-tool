@@ -1,13 +1,15 @@
-"""Item kinds on cards and papers (worksheets.items): a tap item's memo ticks add
-up to its marks as every slot's must, its student copy prints the options to
-circle, and its marking data is out of the maths pass's reach. Numbers only."""
+"""Item kinds on cards and papers (worksheets.items): a tap or explain item's memo
+ticks add up to its marks as every slot's must, its student copy prints the
+options to circle or the lines to write on, and its marking data is out of the
+maths pass's reach. Numbers only."""
 
 from __future__ import annotations
 
 import pytest
 
 from problem_instantiation_tool.choices import Blank
-from worksheets.items import TapLayoutError, TapRow, Taps
+from problem_instantiation_tool.points import PointsSpecError, groups_of
+from worksheets.items import Explain, ExplainLayoutError, TapLayoutError, TapRow, Taps
 from worksheets.paper import PaperSlot, PaperSpec, _slot_html, build_paper
 from worksheets.ticks import check_slot
 
@@ -17,6 +19,7 @@ SPEC = PaperSpec(
     slots=(
         PaperSlot("1(b)(ii)", 2, "vectors", problem_id="vector_quantity_pick"),
         PaperSlot("11(a)", 2, "timescales", problem_id="space_timescale_match"),
+        PaperSlot("5(a)", 3, "evaporation", problem_id="evaporation_cooling_explain"),
     ),
     curriculum="cambridge",
 )
@@ -57,3 +60,65 @@ def test_a_tap_item_is_one_choices_step_with_a_lead_per_blank():
         Taps.of(params, spec, leads=["one", "two"])
     with pytest.raises(TapLayoutError):
         Taps.of(params, [spec, spec], leads=["one"])
+
+
+def _explain(groups, marks, lines=3):
+    return Explain(groups_of(groups), marks, lines)
+
+
+def test_the_student_copy_gives_lines_to_write_on_in_place_of_working_space():
+    html = _slot_html(build_paper(SPEC, seed=1)[2])
+    assert "work-space" not in html
+    assert '<div class="explain-lines" style="--lines:4">' in html
+    assert 'class="explain-text"' in html
+
+
+def test_separate_points_tick_each_line_with_a_box_to_tick():
+    groups = [{"points": ["a"], "cap": 1}, {"points": ["b"], "cap": 1}]
+    lines = _explain(groups, 2).memo_lines()
+    assert [line.engine for line in lines] == [1, 1]
+    assert all('class="ex-pt"' in line for line in lines)
+    assert [line.prose for line in lines] == [True, True]
+
+
+def test_any_two_of_puts_the_ticks_on_its_head_line():
+    lines = _explain([{"points": ["a", "b", "c"], "cap": 2}], 2).memo_lines()
+    assert lines[0] == "<i>Any two of:</i>" and lines[0].engine == 2
+    assert [line.engine for line in lines[1:]] == [0, 0, 0]
+
+
+def test_caps_past_the_marks_leave_the_ticks_to_a_closing_line():
+    groups = [{"points": ["a", "b"], "cap": 2}, {"points": ["c", "d"], "cap": 2}]
+    lines = _explain(groups, 3).memo_lines()
+    assert lines[-1] == "<i>3 marks at most</i>" and lines[-1].engine == 3
+    assert sum(line.engine for line in lines) == 3
+
+
+def test_a_point_that_needs_another_says_so():
+    groups = [
+        {
+            "points": ["a", {"text": "b", "needs": 0}, {"text": "c", "needs": 0}],
+            "cap": 3,
+        }
+    ]
+    lines = _explain(groups, 3).memo_lines()
+    assert "only with the point above" in lines[1]
+    assert "only with: a" in lines[2]
+
+
+def test_explain_marking_data_names_no_points_and_no_dollars():
+    data = _explain([{"points": ["$E = mc^2$ secret"], "cap": 1}], 1).marking_data()
+    assert "$" not in data and "secret" not in data and "&quot;cap&quot;" in data
+
+
+def test_an_explain_item_is_one_points_step_with_lines():
+    params = {"points": [{"points": ["a"], "cap": 1}]}
+    spec = {"kind": "points", "marks_possible": 1}
+    with pytest.raises(ExplainLayoutError):
+        Explain.of(params, [spec, spec], lines=2)
+    with pytest.raises(ExplainLayoutError):
+        Explain.of(params, {"kind": "choices"}, lines=2)
+    with pytest.raises(ExplainLayoutError):
+        Explain.of(params, spec, lines=0)
+    with pytest.raises(PointsSpecError):
+        Explain.of(params, {**spec, "marks_possible": 2}, lines=2)
