@@ -48,8 +48,12 @@ Check a feature against these before building it.
 - Exclude only ill-posed draws. Keep well-posed coincidences at their natural rate
   (the memo can name them), and don't clamp a parameter range for looks; constrain
   it only for a real consumer (a graph's viewport, a diagram's label room).
-  Bringing a new kind of number into a family (integers → fractions, surds,
-  decimals) is the user's call; give exact values, not ≈.
+  Two changes to a family are the user's call: bringing in a new value type (for
+  numbers, a wider set: N → Z → Q, then Q′ such as surds or π, then non-real; beyond
+  numbers, a tuple, vector, interval, quantity with a unit, and so on) and changing how
+  values are written on the card (fractions ↔ decimals, surds kept or evaluated). A
+  rounding rule (3 sf, 2 dp) is neither; follow the source's. Work exactly and round
+  only at the end, never ≈ midway.
 - Papers are held to the real paper's numbers and marks (`tests/skeletons/`).
   A slot that stands in for the source's item says so in a `STAND-IN` comment.
 
