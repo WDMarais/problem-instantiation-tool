@@ -1035,11 +1035,17 @@ class VerifierChain:
 
     def _credit_implied(self, ratings: list[StepRating]) -> list[StepRating]:
         """``ratings`` with the steps a fully correct ``implies_earlier`` step
-        implies (the earlier steps of its part) raised to their full marks."""
+        implies (the earlier steps of its part) raised to their full marks. A step
+        right only on the student's own earlier values (``ca_correct``) implies
+        nothing: its marks are the follow-through, not the earlier work."""
         implied: set[int] = set()
         for r in ratings:
             spec = self._step_specs[r.index]
-            if spec.implies_earlier and r.marks_awarded == r.marks_possible:
+            if (
+                spec.implies_earlier
+                and r.mistake_type is MistakeType.correct
+                and r.marks_awarded == r.marks_possible
+            ):
                 implied |= {
                     i for i in range(r.index) if self._step_specs[i].part == spec.part
                 }

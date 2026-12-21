@@ -185,3 +185,18 @@ def test_the_right_value_after_a_wrong_one_follows_the_mode():
 
 def test_a_carried_value_off_both_is_wrong():
     assert _rate_chain("40000", "5.1") == (MistakeType.computation_error, 0)
+
+
+def test_a_carried_answer_implies_no_earlier_marks():
+    # 13 m/s² from 1.9 × 10⁵ / 1.5 × 10⁴, the weight left out: the
+    # acceleration's ecf marks, never the resultant force's
+    spec = [dict(_CHAIN[0]), dict(_CHAIN[1], implies_earlier=True)]
+    params = {"force": 43000, "a": sympy.Rational(43000, 15000)}
+    chain = build_verifier_chain(spec, params)
+    attempt = SolutionAttempt(steps=[SubmittedStep("190000"), SubmittedStep("13")])
+    rating = chain.rate(attempt)
+    assert [s.marks_awarded for s in rating.steps] == [0, 2]
+    right = chain.rate(
+        SolutionAttempt(steps=[SubmittedStep("40000"), SubmittedStep("2.9")])
+    )
+    assert [s.marks_awarded for s in right.steps] == [1, 2]
