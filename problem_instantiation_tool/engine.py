@@ -4,6 +4,8 @@ import random
 from collections.abc import Sequence
 from typing import Any
 
+import sympy
+
 from .exceptions import (
     AttemptValidationError,
     InstantiationError,
@@ -54,9 +56,11 @@ def select_part_steps(spec: Problem, parts: Sequence[str]) -> list[dict]:
     """The verifier steps that grade ``parts`` of a compound, grouped in the order
     the parts are given (each part's steps in their spec order).
 
+    A step that carries forward (``depends_on``) keeps its references, renumbered
+    to the kept steps, when every step it names is kept and comes before it.
     Raises ``PartFilterError`` rather than guess: for an empty or repeated request,
-    a part that tags no step, an untagged step, or a step that refers to others by
-    index (``depends_on``), which filtering and regrouping would break."""
+    a part that tags no step, an untagged step, or a ``depends_on`` reference to a
+    step left out or moved after it."""
     if not parts:
         raise PartFilterError(spec.id, "no parts asked for")
     repeated = sorted({p for p in parts if list(parts).count(p) > 1})
@@ -67,17 +71,46 @@ def select_part_steps(spec: Problem, parts: Sequence[str]) -> list[dict]:
     for i, step in enumerate(steps):
         if not step.get("part"):
             raise PartFilterError(spec.id, f"verifier step {i} has no part tag")
-        if step.get("depends_on") is not None:
-            raise PartFilterError(
-                spec.id, f"verifier step {i} refers to other steps by depends_on"
-            )
     tags = [s["part"] for s in steps]
     for p in parts:
         if p not in tags:
             raise PartFilterError(
                 spec.id, f"part {p!r} tags no step (tags: {sorted(set(tags))})"
             )
-    return [s for p in parts for s in steps if s["part"] == p]
+    kept = [i for p in parts for i, s in enumerate(steps) if s["part"] == p]
+    new_index = {old: new for new, old in enumerate(kept)}
+    return [_renumbered(spec.id, steps[old], new_index[old], new_index) for old in kept]
+
+
+def _renumbered(
+    problem_id: str, step: dict, own: int, new_index: dict[int, int]
+) -> dict:
+    """``step`` with its ``depends_on`` references (and the ``stepN_result`` names
+    in its ``symbolic_expr``) moved to the kept steps' new indices."""
+    depends_on = step.get("depends_on")
+    if depends_on is None:
+        return step
+    missing = [j for j in depends_on if j not in new_index or new_index[j] >= own]
+    if missing:
+        raise PartFilterError(
+            problem_id,
+            f"a kept step's depends_on names step(s) {missing}, "
+            "left out or asked after it",
+        )
+    renamed = dict(step) | {"depends_on": [new_index[j] for j in depends_on]}
+    if step.get("symbolic_expr") is not None:
+        expr = sympy.sympify(step["symbolic_expr"])
+        renamed["symbolic_expr"] = str(
+            expr.xreplace(
+                {
+                    sympy.Symbol(f"step{j}_result"): sympy.Symbol(
+                        f"step{new_index[j]}_result"
+                    )
+                    for j in depends_on
+                }
+            )
+        )
+    return renamed
 
 
 class Engine:

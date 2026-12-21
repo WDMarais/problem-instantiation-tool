@@ -1,0 +1,487 @@
+"""
+Physics: Cambridge IGCSE 0625 Paper 4's calculations, one card per family. Each
+prints its givens as the paper does (standard form for the large and small),
+works the memo exactly and rounds at the end to the mark scheme's 2 significant
+figures, and prints units without checking them. The memo's C1 (the formula or
+its substitution) and A2 (the answer) are ticks on its lines. Every rounded step
+grades by 0625's rule (``"accept": "rounds_to"``): any answer that rounds to the
+mark scheme's value earns the mark.
+"""
+
+from __future__ import annotations
+
+from decimal import Decimal
+
+import sympy
+
+from content.problems.charge_current_time import charge_current_time
+from content.problems.hubble_recession_speed import hubble_recession_speed
+from content.problems.impulse_resultant_force import impulse_resultant_force
+from content.problems.kelvin_to_celsius import kelvin_to_celsius
+from content.problems.orbital_period_show import orbital_period_show
+from content.problems.pressure_area_cm2 import pressure_area_cm2
+from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
+from content.problems.shower_heating import shower_heating
+from content.problems.vt_graph_distance import vt_graph_distance
+from content.problems.wave_wavelength import wave_wavelength
+from problem_instantiation_tool.verifier import rounded_text
+from render.cartesian import CartesianScene, Polyline, render_scene
+from render.cartesian import Point as ScenePoint
+from worksheets.cards import MemoLine, ProblemCard
+from worksheets.conventions import NSC, Conventions
+from worksheets.registration import registers
+from worksheets.templates._compound import PartSpec, PartText, bind_conv, compose_parts
+from worksheets.templates._format import NonTerminatingDecimalError, _dec_exact
+
+# ── physics numbers: standard form, figures and units ─────────────────────────
+#
+# Cambridge 0625's mark schemes write an answer to 2 sf in positional notation
+# below a million (270, 7100, 43 000, 104 000) and in standard form from there
+# (1.7 × 10⁶, 3.3 × 10⁶); the papers print large and small givens in standard
+# form (1.5 × 10⁴ kg, 2.2 × 10⁻¹⁸ per second).
+
+_SCI_FROM = 10**6  # an answer this large or larger prints in standard form
+_SCI_BELOW = sympy.Rational(1, 1000)  # and one this small
+
+
+def _sci_tex(x, figures: int, conv: Conventions) -> str:
+    """``x`` in standard form to ``figures`` significant figures, half up:
+    ``1738800`` to 2 is ``1.7 \\times 10^{6}``, ``10^6`` to 2 is ``1.0 \\times
+    10^{6}``."""
+    d = Decimal(rounded_text(x, ("sf", figures)))
+    mantissa = f"{d.scaleb(-d.adjusted()):.{figures - 1}f}"
+    return rf"{conv.num_tex(mantissa)} \times 10^{{{d.adjusted()}}}"
+
+
+def _grouped_tex(text: str, conv: Conventions) -> str:
+    """A positional decimal ``text`` in math, its whole part grouped as the
+    syllabus groups it (Cambridge from 10 000: ``43\\,000``)."""
+    sign = "-" if text.startswith("-") else ""
+    whole, _, frac = text.lstrip("-").partition(".")
+    if int(whole) >= conv.group_from:
+        whole = f"{int(whole):,}".replace(",", conv.group_tex)
+    return sign + whole + (conv.decimal_tex + frac if frac else "")
+
+
+def _in_sci(x) -> bool:
+    return abs(x) >= _SCI_FROM or (x != 0 and abs(x) < _SCI_BELOW)
+
+
+def _sf_tex(x, sf: int, conv: Conventions) -> str:
+    """``x`` to ``sf`` figures as the mark scheme writes it: positional below a
+    million, standard form from there (and below a thousandth)."""
+    if _in_sci(x):
+        return _sci_tex(x, sf, conv)
+    return _grouped_tex(rounded_text(x, ("sf", sf)), conv)
+
+
+def _exact_at(x, sf: int) -> bool:
+    return sympy.N(x - sympy.Rational(rounded_text(x, ("sf", sf))), 30) == 0
+
+
+def _phys_answer(x, sf: int, conv: Conventions, unit: str = "") -> str:
+    """The memo's answer: the value two figures past the answer's (with an
+    ellipsis unless that is exact), then rounded to ``sf``: ``266.32\\ldots =
+    270\\ \\text{N}``; just once where ``x`` is exact at ``sf`` (``0.5``)."""
+    u = rf"\ \text{{{unit}}}" if unit else ""
+    rounded = _sf_tex(x, sf, conv)
+    if _exact_at(x, sf):
+        return rounded + u
+    longer = sf + 2
+    if _exact_at(x, longer):  # trim an exact value's trailing zeros: 126, not 126.0
+        while longer > sf + 1 and _exact_at(x, longer - 1):
+            longer -= 1
+        dots = ""
+    else:
+        dots = r"\ldots"
+    long_tex = _sf_tex(x, longer, conv)
+    return rf"{long_tex}{dots} = {rounded}{u}"
+
+
+def _sci_exact(x, conv: Conventions) -> str:
+    """``x``, a terminating decimal, in standard form with every figure it has:
+    ``1.52 \\times 10^{24}`` (a working value carried exactly)."""
+    for figures in range(1, 30):
+        if _exact_at(x, figures):
+            return _sci_tex(x, figures, conv)
+    raise NonTerminatingDecimalError(f"{x} has no exact decimal form")
+
+
+# ── 1(a)(ii): distance under a speed-time graph ───────────────────────────────
+
+
+@registers(vt_graph_distance)
+def template_vt_graph_distance(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 1(a)(ii): the area of the
+    triangle under the graph's first part
+    (``content/problems/vt_graph_distance.py``)."""
+    t, v = params["t"], params["v"]
+    full = [
+        r"\text{distance} = \text{area under the graph}",
+        MemoLine(rf"= \tfrac{{1}}{{2}} \times {t} \times {v}", engine=1),
+        MemoLine("= " + _phys_answer(params["distance"], 2, conv, "m"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"The graph shows how the speed of a {params['vehicle']} changes during "
+            f"a journey. It starts from rest and its speed rises steadily to {v} m/s "
+            f"at time = {t} s. Calculate the distance travelled between time = 0 "
+            f"and time = {t} s."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+        graph_svg=vt_graph_svg(t, v),
+    )
+
+
+def vt_graph_svg(t: int, v: int) -> str:
+    """The speed-time graph: a straight line from the origin to (t, v), then a
+    curve up to a greatest speed, a level stretch and a fall to rest, ever more
+    steeply. Only t and v are numbered; the rest is the journey's shape."""
+    top = v * 1.3
+
+    def rise(s: float) -> float:  # t → 1.6t: from v, easing to the top speed
+        return v + (top - v) * (1 - (1 - s) ** 2)
+
+    def fall(s: float) -> float:  # 2.3t → 3t: ever more steeply to rest
+        return top * (1 - s**2)
+
+    n = 12
+    curve = (
+        [(0.0, 0.0), (float(t), float(v))]
+        + [(t + 0.6 * t * i / n, rise(i / n)) for i in range(1, n + 1)]
+        + [(2.3 * t, top)]
+        + [(2.3 * t + 0.7 * t * i / n, fall(i / n)) for i in range(1, n + 1)]
+    )
+    return render_scene(
+        CartesianScene(
+            x_min=0,
+            x_max=t * 3.3,
+            y_min=0,
+            y_max=top * 1.2,
+            items=(Polyline(tuple(curve)), ScenePoint(t, v, droplines=True)),
+            x_ticks=(0, t),
+            y_ticks=(0, v),
+            x_label="time / s",
+            y_label="speed / (m/s)",
+        ),
+        width=380,
+        height=240,
+    )
+
+
+# ── 2(a)(ii): a rocket's acceleration ──────────────────────────────────────────
+
+
+@registers(rocket_resultant_acceleration)
+def template_rocket_resultant_acceleration(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 2(a)(ii): the resultant
+    force, then F = ma (``content/problems/rocket_resultant_acceleration.py``)."""
+    m, force = params["m"], params["force"]
+    m_tex, f_tex = _sci_tex(m, 2, conv), _sci_tex(force, 2, conv)
+    g = conv.num_tex("9.8")
+    resultant = _grouped_tex(str(params["resultant"]), conv)
+    full = [
+        MemoLine(
+            rf"\text{{resultant force}} = {f_tex} - {m_tex} \times {g}"
+            rf" = {resultant}\ \text{{N}}",
+            engine=1,
+        ),
+        MemoLine(rf"a = \frac{{F}}{{m}} = \frac{{{resultant}}}{{{m_tex}}}", engine=1),
+        MemoLine("= " + _phys_answer(params["a"], 2, conv, "m/s²"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A rocket carrying a satellite has a total mass of ${m_tex}$ kg. As it "
+            f"leaves the ground, the force on it from its engines is ${f_tex}$ N "
+            f"upwards. Calculate the initial acceleration of the rocket. "
+            f"($g = {g}$ N/kg)"
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+# ── 2(b)(ii): kelvin to degrees Celsius ────────────────────────────────────────
+
+
+@registers(kelvin_to_celsius)
+def template_kelvin_to_celsius(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 2(b)(ii): θ = T − 273."""
+    k = params["kelvin"]
+    full = [
+        MemoLine(
+            rf"\theta = {k} - 273 = {params['celsius']}\ ^\circ\text{{C}}", engine=1
+        )
+    ]
+    return ProblemCard(
+        instruction=(
+            f"At a balloon's highest point, the air around it is at a temperature "
+            f"of {k} K. Calculate this temperature in °C."
+        ),
+        display_math="",
+        worked_steps=full,
+    )
+
+
+# ── 3(a): an electric shower ───────────────────────────────────────────────────
+
+
+@registers(shower_heating)
+def template_shower_heating(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for Cambridge 0625 2026 May/June P42 3(a):
+    the water's mass (show), the energy, the power
+    (``content/problems/shower_heating.py``)."""
+    return ProblemCard(
+        instruction=(
+            f"Water enters an electric shower at {params['t_in']} °C and leaves it "
+            f"at {params['t_out']} °C."
+        ),
+        display_math="",
+        worked_steps=[],
+        subparts=compose_parts(
+            bind_conv(SHOWER_HEATING_PARTS, conv), shower_heating, params, detail
+        ),
+    )
+
+
+def _shower_minutes(p: dict, conv: Conventions) -> str:
+    return conv.num_text(f"{p['minutes']}.0")
+
+
+def _shower_heating_mass(p: dict, *, conv: Conventions) -> PartText:
+    rate = _sf_tex(p["rate"], 2, conv)
+    minutes = _shower_minutes(p, conv)
+    shown = _sf_tex(p["mass_shown"], 2, conv)
+    last = rf"= {_dec_exact(p['mass'], conv)}\ \text{{kg}}"
+    if p["mass"] != p["mass_shown"]:
+        last += rf" \approx {shown}\ \text{{kg}}"
+    return PartText(
+        f"The density of water is 1000 kg/m³. Water flows through the shower at "
+        f"${rate}$ m³/min. Show that the mass of water that flows through it in "
+        f"{minutes} minutes is ${shown}$ kg.",
+        [
+            MemoLine(r"m = \rho V = \rho \times \text{rate} \times t", hand=1),
+            MemoLine(
+                rf"= 1000 \times {rate} \times {conv.num_tex(minutes)} {last}", hand=1
+            ),
+        ],
+    )
+
+
+def _shower_heating_energy(p: dict, *, conv: Conventions) -> PartText:
+    shown = _sf_tex(p["mass_shown"], 2, conv)
+    rise = p["t_out"] - p["t_in"]
+    return PartText(
+        f"The specific heat capacity of water is 4200 J/(kg °C). Calculate the "
+        f"energy needed to heat ${shown}$ kg of water from {p['t_in']} °C to "
+        f"{p['t_out']} °C.",
+        [
+            MemoLine(
+                rf"E = mc\Delta\theta = {shown} \times 4200 \times "
+                rf"({p['t_out']} - {p['t_in']}) = {shown} \times 4200 \times {rise}",
+                engine=1,
+            ),
+            MemoLine("= " + _phys_answer(p["energy"], 2, conv, "J"), engine=1),
+        ],
+    )
+
+
+def _shower_heating_power(p: dict, *, conv: Conventions) -> PartText:
+    minutes = _shower_minutes(p, conv)
+    energy = _grouped_tex(str(p["energy"]), conv)  # exact: round only at the end
+    return PartText(
+        f"The energy is transferred to the water in {minutes} minutes. Calculate "
+        f"the power of the shower.",
+        [
+            MemoLine(
+                rf"P = \frac{{E}}{{t}} = \frac{{{energy}}}{{{minutes} \times 60}}"
+                rf" = \frac{{{energy}}}{{{p['seconds']}}}",
+                engine=1,
+            ),
+            MemoLine("= " + _phys_answer(p["power"], 2, conv, "W"), engine=1),
+        ],
+    )
+
+
+SHOWER_HEATING_PARTS = (
+    PartSpec("mass", _shower_heating_mass, default_marks=2),
+    PartSpec("energy", _shower_heating_energy, default_marks=2),
+    PartSpec("power", _shower_heating_power, default_marks=2),
+)
+
+
+# ── 4(b)(i): force from a change of momentum ───────────────────────────────────
+
+
+@registers(impulse_resultant_force)
+def template_impulse_resultant_force(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 4(b)(i): F = mv / t."""
+    m = params["m"]
+    v, t = _dec_exact(params["v"], conv), _sf_tex(params["t"], 2, conv)
+    full = [
+        MemoLine(
+            rf"F = \frac{{\Delta p}}{{t}} = \frac{{mv}}{{t}}"
+            rf" = \frac{{{m} \times {v}}}{{{t}}}",
+            engine=1,
+        ),
+        MemoLine("= " + _phys_answer(params["force"], 2, conv, "N"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A student of mass {m} kg jumps down and lands on the ground at a "
+            f"speed of ${v}$ m/s. The student comes to rest ${t}$ s after touching "
+            f"the ground. Calculate the resultant force on the student while "
+            f"stopping."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+# ── 4(b)(iii): pressure over an area in cm² ────────────────────────────────────
+
+
+@registers(pressure_area_cm2)
+def template_pressure_area_cm2(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 4(b)(iii), in pascals: the
+    area in m², then p = F / A (``content/problems/pressure_area_cm2.py``)."""
+    area, weight = params["area"], params["weight"]
+    area_m2 = _dec_exact(params["area_m2"], conv)
+    full = [
+        rf"A = {area}\ \text{{cm}}^2 = {area} \times 10^{{-4}}\ \text{{m}}^2"
+        rf" = {area_m2}\ \text{{m}}^2",
+        MemoLine(rf"p = \frac{{F}}{{A}} = \frac{{{weight}}}{{{area_m2}}}", engine=1),
+        MemoLine("= " + _phys_answer(params["pressure"], 2, conv, "Pa"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A student of weight {weight} N stands on the ground. The area of the "
+            f"student's shoes in contact with the ground is {area} cm². Calculate "
+            f"the pressure on the ground, in pascals."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+# ── 7(a)(ii): wavelength from the wave equation ────────────────────────────────
+
+
+@registers(wave_wavelength)
+def template_wave_wavelength(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 7(a)(ii): λ = v / f."""
+    f, v = params["f"], params["v"]
+    full = [
+        MemoLine(rf"\lambda = \frac{{v}}{{f}} = \frac{{{v}}}{{{f}}}", engine=1),
+        MemoLine("= " + _phys_answer(params["wavelength"], 2, conv, "m"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A loudspeaker produces a sound of frequency {_grouped_tex(str(f), conv)}"
+            f" Hz. The speed of sound in air is {v} m/s. Calculate the wavelength "
+            f"of the sound. State the unit of your answer."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+# ── 8(b)(iii): charge from current and time ────────────────────────────────────
+
+
+@registers(charge_current_time)
+def template_charge_current_time(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 8(b)(iii): Q = It."""
+    current, t = _sf_tex(params["current"], 2, conv), params["t"]
+    full = [
+        MemoLine(rf"Q = It = {current} \times {t}", engine=1),
+        MemoLine("= " + _phys_answer(params["charge"], 2, conv, "C"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"The current in a lamp is ${current}$ A. Calculate the charge that "
+            f"flows through the lamp in {t} s."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+# ── 11(b): show a planet's orbital period ──────────────────────────────────────
+
+
+@registers(orbital_period_show)
+def template_orbital_period_show(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 11(b): T = 2πr / v in hours,
+    then in years (``content/problems/orbital_period_show.py``)."""
+    r, v = _sci_tex(params["r"], 3, conv), _sci_tex(params["v"], 3, conv)
+    shown = _sf_tex(params["years_shown"], 3, conv)
+    hours = _phys_answer(params["hours"], 3, conv, "hours")
+    years = _sf_tex(params["years"], 4, conv)
+    full = [
+        MemoLine(r"T = \frac{2\pi r}{v}", hand=1),
+        MemoLine(rf"= \frac{{2\pi \times {r}}}{{{v}}} = {hours}", engine=1),
+        MemoLine(
+            rf"= \frac{{{_sf_tex(params['hours'], 5, conv)}\ldots}}{{24 \times 365}}"
+            rf" = {years}\ldots \approx {shown}\ \text{{years}}",
+            engine=1,
+        ),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A planet orbits the Sun. Its average orbital radius is ${r}$ km and "
+            f"its average orbital speed is ${v}$ km/h. Show that its orbital period "
+            f"is {shown} years."
+        ),
+        display_math="",
+        worked_steps=full,
+    )
+
+
+# ── 11(c)(ii): Hubble's law ─────────────────────────────────────────────────────
+
+
+@registers(hubble_recession_speed)
+def template_hubble_recession_speed(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 11(c)(ii): the distance in
+    metres, then v = H₀d (``content/problems/hubble_recession_speed.py``)."""
+    d = _sci_tex(params["mantissa"] * 10 ** params["exponent"], 2, conv)
+    ly = rf"{conv.num_tex('9.5')} \times 10^{{15}}"
+    h0 = rf"{conv.num_tex('2.2')} \times 10^{{-18}}"
+    metres = _sci_exact(params["metres"], conv) + r"\ \text{m}"
+    full = [
+        rf"d = {d} \times {ly} = {metres}"
+        r" \quad \text{(the exam expects 1 light-year from memory)}",
+        MemoLine(rf"v = H_0 d = {h0} \times {d} \times {ly}", engine=1),
+        MemoLine("= " + _phys_answer(params["speed"], 2, conv, "m/s"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A galaxy is ${d}$ light-years from the Earth. The Hubble constant "
+            f"$H_0$ is ${h0}$ per second, and 1 light-year is ${ly}$ m. Calculate "
+            f"the speed at which the galaxy is moving away from the Earth, in m/s."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )

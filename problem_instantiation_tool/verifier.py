@@ -222,6 +222,13 @@ def _numeric_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
 # value) is out, as it is on the paper. A ``rounded_equality`` step names the
 # accuracy (``sf`` or ``dp``) and holds the exact value as its canonical; a value
 # typed exactly (a fraction, a surd) is the true value and passes too.
+#
+# Cambridge 0625's mark schemes are looser: any answer that rounds to the MS value
+# at its accuracy earns the mark (265 and 274 both earn 270's), however early the
+# working was rounded. A step opts in with ``"accept": "rounds_to"``; the default,
+# ``"range"``, is 0580's rule above.
+
+ACCEPT_RULES = ("range", "rounds_to")
 
 _ROUNDING_DIGITS = 40  # the true value's precision: far past any figure graded
 
@@ -257,6 +264,22 @@ def accuracy_of(spec_dict: dict) -> tuple[str, int] | None:
     if not isinstance(n, int) or isinstance(n, bool) or n < least:
         raise RoundingRuleError((key, n), f"{key} is a whole number from {least}")
     return key, n
+
+
+def accept_of(spec_dict: dict) -> str:
+    """The step's acceptance rule: ``"range"`` (0580's, the default) or
+    ``"rounds_to"`` (0625's); only a ``rounded_equality`` step names one."""
+    kind = spec_dict.get("kind", "symbolic_equality")
+    if "accept" not in spec_dict:
+        return "range"
+    rule = spec_dict["accept"]
+    if kind != "rounded_equality":
+        raise RoundingRuleError(
+            rule, f"only a rounded_equality step takes accept, not {kind}"
+        )
+    if rule not in ACCEPT_RULES:
+        raise RoundingRuleError(rule, f"accept is one of {list(ACCEPT_RULES)}")
+    return rule
 
 
 def _place(v: Decimal, accuracy: tuple[str, int]) -> int:
@@ -300,25 +323,78 @@ def _rate_rounded(student: Any, spec: "_StepSpec") -> MistakeType:
     or the exact value; ``semantic_error`` for a value within a unit of the last
     figure kept (the right number, at the wrong accuracy or rounded too early);
     ``computation_error`` otherwise."""
+    return _rate_rounded_to(
+        student, spec.true_value, spec.place, spec.canonical, spec.accept
+    )
+
+
+def _rounds_at(x: Fraction, place: int) -> Decimal:
+    """``x`` rounded half up at ``place``, worked to well past any figure graded."""
+    with localcontext() as ctx:
+        ctx.prec = 2 * _ROUNDING_DIGITS
+        d = Decimal(x.numerator) / Decimal(x.denominator)
+    return _quantize(d, place, ROUND_HALF_UP)
+
+
+def _rate_rounded_to(
+    student: Any, v: Decimal, place: int, canonical: Any, accept: str = "range"
+) -> MistakeType:
+    """``_rate_rounded`` against the true value ``v`` (``canonical`` as a
+    Decimal), its last figure kept at ``place``, under the ``accept`` rule."""
     s = _exact_number(student)
     if s is None:
         return MistakeType.computation_error
-    v, place = spec.true_value, spec.place
     if s.is_Rational:
         x = Fraction(int(s.p), int(s.q))
         lo = Fraction(_quantize(v, place - 1, ROUND_FLOOR))
         hi = Fraction(_quantize(v, place - 1, ROUND_CEILING))
-        if x == Fraction(_quantize(v, place, ROUND_HALF_UP)) or lo <= x <= hi:
+        rounded = _quantize(v, place, ROUND_HALF_UP)
+        if x == Fraction(rounded) or lo <= x <= hi:
+            return MistakeType.correct
+        if accept == "rounds_to" and _rounds_at(x, place) == rounded:
             return MistakeType.correct
         near = abs(x - Fraction(v)) <= Fraction(Decimal(1).scaleb(place))
         return MistakeType.semantic_error if near else MistakeType.computation_error
     # an exact form (a surd, an inverse tan): the true value itself, or nothing
     try:
-        gap = abs(sympy.N(s - _to_sympy(spec.canonical), _ROUNDING_DIGITS))
+        gap = abs(sympy.N(s - _to_sympy(canonical), _ROUNDING_DIGITS))
     except Exception:
         return MistakeType.computation_error
     if gap.is_number and gap < sympy.Float(10) ** (-_ROUNDING_DIGITS // 2):
         return MistakeType.correct
+    return MistakeType.computation_error
+
+
+def _rate_rounded_carried(
+    student: Any,
+    spec: "_StepSpec",
+    mistake: MistakeType,
+    ca_values: dict[int, Any],
+    validation_mode: ValidationMode,
+) -> MistakeType:
+    """A carried-forward ``rounded_equality`` step (Cambridge's ecf): ``mistake``,
+    the rating against the step's own true value, checked again against the value
+    the student's earlier steps give, to the same accuracy. Right from the
+    student's own values is ``ca_correct``; right only from the true ones is
+    ``correct`` in lenient mode, as on a symbolic step. Wrong both ways, a
+    ``semantic_error`` either way (the right number, rounded wrongly) wins."""
+    ca = _eval_symbolic(spec.symbolic_expr, ca_values, spec.depends_on)
+    v = _true_decimal(ca)
+    if v == spec.true_value:  # the earlier steps were right: nothing carried
+        return mistake
+    carried = _rate_rounded_to(student, v, _place(v, spec.accuracy), ca, spec.accept)
+    if carried is MistakeType.correct:
+        return (
+            MistakeType.correct
+            if mistake is MistakeType.correct
+            else (MistakeType.ca_correct)
+        )
+    if mistake is MistakeType.correct:
+        if validation_mode == ValidationMode.LENIENT:
+            return MistakeType.correct
+        return MistakeType.semantic_error
+    if MistakeType.semantic_error in (mistake, carried):
+        return MistakeType.semantic_error
     return MistakeType.computation_error
 
 
@@ -629,6 +705,7 @@ class _StepSpec:
         self.implies_earlier: bool = spec_dict.get("implies_earlier", False)
         # rounded_equality: the accuracy asked for and the true value it rounds
         self.accuracy = accuracy_of(spec_dict)
+        self.accept = accept_of(spec_dict)
         if self.accuracy is not None:
             self.true_value = _true_decimal(canonical)
             self.place = _place(self.true_value, self.accuracy)
@@ -940,7 +1017,15 @@ def _rate_submitted_step(
 
     if kind == "rounded_equality":
         mistake = _rate_rounded(student_value, spec)
-        marks = spec.marks_possible if mistake is MistakeType.correct else 0
+        if spec.depends_on is not None and spec.symbolic_expr is not None:
+            mistake = _rate_rounded_carried(
+                student_value, spec, mistake, ca_values, validation_mode
+            )
+        marks = (
+            spec.marks_possible
+            if mistake in (MistakeType.correct, MistakeType.ca_correct)
+            else 0
+        )
         return mistake, marks
 
     if kind == "numeric_equality":
@@ -1046,11 +1131,17 @@ class VerifierChain:
 
     def _credit_implied(self, ratings: list[StepRating]) -> list[StepRating]:
         """``ratings`` with the steps a fully correct ``implies_earlier`` step
-        implies (the earlier steps of its part) raised to their full marks."""
+        implies (the earlier steps of its part) raised to their full marks. A step
+        right only on the student's own earlier values (``ca_correct``) implies
+        nothing: its marks are the follow-through, not the earlier work."""
         implied: set[int] = set()
         for r in ratings:
             spec = self._step_specs[r.index]
-            if spec.implies_earlier and r.marks_awarded == r.marks_possible:
+            if (
+                spec.implies_earlier
+                and r.mistake_type is MistakeType.correct
+                and r.marks_awarded == r.marks_possible
+            ):
                 implied |= {
                     i for i in range(r.index) if self._step_specs[i].part == spec.part
                 }
@@ -1103,12 +1194,31 @@ def _resolve_tolerance(spec: dict, params: dict) -> dict:
     }
 
 
+def _resolve_carried_params(spec: dict, params: dict) -> dict:
+    """``spec`` with the draw's values put into its ``symbolic_expr``: a carried
+    step may name a param (``step0_result / m``) rather than have the number
+    written into the spec. Names that are not params stay as they are."""
+    raw = spec.get("symbolic_expr")
+    if raw is None or spec.get("depends_on") is None:
+        return spec
+    expr = sympy.sympify(raw)
+    subs = {
+        sym: _to_sympy(params[sym.name])
+        for sym in expr.free_symbols
+        if sym.name in params
+    }
+    if not subs:
+        return spec
+    return spec | {"symbolic_expr": str(expr.subs(subs))}
+
+
 def build_verifier_chain(
     verifier_spec: dict | list[dict],
     params: dict,
 ) -> VerifierChain:
     specs = verifier_spec if isinstance(verifier_spec, list) else [verifier_spec]
     specs = [_resolve_tolerance(spec, params) for spec in specs]
+    specs = [_resolve_carried_params(spec, params) for spec in specs]
     canonicals = _compute_canonicals(specs, params)
     step_specs = [_StepSpec(spec, can) for spec, can in zip(specs, canonicals)]
     return VerifierChain(step_specs)
