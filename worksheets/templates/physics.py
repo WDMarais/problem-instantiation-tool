@@ -12,6 +12,7 @@ from decimal import Decimal
 
 import sympy
 
+from content.problems.impulse_resultant_force import impulse_resultant_force
 from content.problems.kelvin_to_celsius import kelvin_to_celsius
 from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
 from content.problems.shower_heating import shower_heating
@@ -309,3 +310,33 @@ SHOWER_HEATING_PARTS = (
     PartSpec("energy", _shower_heating_energy, default_marks=2),
     PartSpec("power", _shower_heating_power, default_marks=2),
 )
+
+
+# ── 4(b)(i): force from a change of momentum ───────────────────────────────────
+
+
+@registers(impulse_resultant_force)
+def template_impulse_resultant_force(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 4(b)(i): F = mv / t."""
+    m = params["m"]
+    v, t = _dec_exact(params["v"], conv), _sf_tex(params["t"], 2, conv)
+    full = [
+        MemoLine(
+            rf"F = \frac{{\Delta p}}{{t}} = \frac{{mv}}{{t}}"
+            rf" = \frac{{{m} \times {v}}}{{{t}}}",
+            engine=1,
+        ),
+        MemoLine("= " + _phys_answer(params["force"], 2, conv, "N"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A student of mass {m} kg jumps down and lands on the ground at a "
+            f"speed of ${v}$ m/s. The student comes to rest ${t}$ s after touching "
+            f"the ground. Calculate the resultant force on the student while "
+            f"stopping."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
