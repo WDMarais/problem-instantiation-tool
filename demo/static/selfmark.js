@@ -97,8 +97,9 @@ if (mount && parts.length) {
   });
   // the bar's Start over (timer.js), which has asked already
   document.addEventListener('pit:start-over', clearMarks);
-  // a line the page can mark itself (a tap item, taps.js): its mark, unless the
-  // student has given one by hand and the answer hasn't changed since
+  // a line the page can mark itself (a tap item, taps.js; an explain item's
+  // ticked points, explain.js): its mark, unless the student has given one by
+  // hand and the answer hasn't changed since
   document.addEventListener('pit:automark', e => {
     const { num, mark, replace } = e.detail;
     const p = parts.find(q => q.num === num);

@@ -1,0 +1,191 @@
+"""Explain items on a paper page, in a browser: a box to write in that keeps what
+was written across a reload, and once the memo is open a box per point, whose
+ticks fill the line's self-mark by the engine's rule. The page's copy of the rule
+is checked against the engine's on random rules. Numbers only: the page is a
+generated paper of explain items.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+
+import pytest
+from fastapi.testclient import TestClient
+
+import demo.app as app_module
+from content.renderers.katex_static import _deno_bin
+from problem_instantiation_tool.points import groups_of, marks_for
+from worksheets.generate import _chrome_slot
+from worksheets.paper import PaperSlot, PaperSpec
+
+playwright = pytest.importorskip("playwright.sync_api")
+
+
+def _have_deno() -> bool:
+    try:
+        _deno_bin()
+    except RuntimeError:
+        return False
+    return True
+
+
+pytestmark = pytest.mark.skipif(not _have_deno(), reason="needs Deno (KaTeX)")
+
+ORIGIN = "http://pit.test"
+NUM = "5(a)"
+SPEC = PaperSpec(
+    title="Physics explain (test)",
+    source="Cambridge 0625 explain (test)",
+    slots=(PaperSlot(NUM, 3, "evaporation", problem_id="evaporation_cooling_explain"),),
+    curriculum="cambridge",
+)
+PID = "explain_test"
+client = TestClient(app_module.app)
+
+
+def _serve(route):
+    path = route.request.url.removeprefix(ORIGIN)
+    got = client.get(path)
+    route.fulfill(
+        status=got.status_code,
+        body=got.content,
+        headers={"content-type": got.headers.get("content-type", "text/plain")},
+    )
+
+
+@pytest.fixture(scope="module", autouse=True)
+def served():
+    app_module.SITE_PAPERS[PID] = SPEC
+    yield
+    del app_module.SITE_PAPERS[PID]
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with _chrome_slot(), playwright.sync_playwright() as p:
+        b = p.chromium.launch()
+        yield b
+        b.close()
+
+
+@pytest.fixture
+def page(browser):
+    context = browser.new_context(viewport={"width": 390, "height": 900})
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(e))
+    yield page
+    context.close()
+    assert not errors
+
+
+def _open(page, seed):
+    page.goto(f"{ORIGIN}/paper/{PID}?seed={seed}")
+    page.wait_for_selector(".sm-tally", state="attached")
+
+
+def _row(page):
+    return page.locator(".memo-row", has=page.locator(f'.memo-num:text-is("{NUM}")'))
+
+
+def _mark(page) -> int | None:
+    pressed = _row(page).locator('.sm-pick button[aria-pressed="true"]')
+    return int(pressed.inner_text()) if pressed.count() else None
+
+
+def test_what_is_written_stays_across_a_reload(page):
+    _open(page, 3)
+    box = page.locator("#q5 .explain-text")
+    assert box.is_visible()
+    assert not page.locator("#q5 .explain-lines").is_visible()
+    box.fill("The fast ones leave.")
+    page.reload()
+    page.wait_for_selector(".sm-tally", state="attached")
+    assert page.locator("#q5 .explain-text").input_value() == "The fast ones leave."
+
+
+def test_ticking_the_points_made_fills_the_mark(page):
+    _open(page, 4)
+    ticks = _row(page).locator(".ex-pt input")
+    assert ticks.count() == 3
+    assert _mark(page) is None
+    page.locator("#q5 .q-memo-toggle").click()
+    ticks.nth(0).check()
+    ticks.nth(2).check()
+    assert _mark(page) == 2
+    # the point's line is a target too, not only its box
+    _row(page).locator(".ml").nth(1).locator(".ml-body").click()
+    assert ticks.nth(1).is_checked() and _mark(page) == 3
+    # a hand mark stands, until the ticks change
+    _row(page).locator('.sm-pick button[data-mark="1"]').click()
+    assert _mark(page) == 1
+    ticks.nth(2).uncheck()
+    assert _mark(page) == 2
+    page.reload()
+    page.wait_for_selector(".sm-tally", state="attached")
+    assert [
+        _row(page).locator(".ex-pt input").nth(i).is_checked() for i in range(3)
+    ] == [
+        True,
+        True,
+        False,
+    ]
+
+
+def test_start_over_clears_the_writing_and_the_ticks(page):
+    _open(page, 5)
+    page.locator("#q5 .explain-text").fill("Something.")
+    page.locator("#q5 .q-memo-toggle").click()
+    _row(page).locator(".ex-pt input").first.check()
+    page.evaluate("document.dispatchEvent(new CustomEvent('pit:start-over'))")
+    assert page.locator("#q5 .explain-text").input_value() == ""
+    assert _row(page).locator(".ex-pt input:checked").count() == 0
+    page.reload()
+    page.wait_for_selector(".sm-tally", state="attached")
+    assert page.locator("#q5 .explain-text").input_value() == ""
+
+
+def _random_rule(rng):
+    groups = []
+    for _ in range(rng.randint(1, 3)):
+        size = rng.randint(1, 4)
+        groups.append(
+            {"points": [f"p{i}" for i in range(size)], "cap": rng.randint(1, size)}
+        )
+    flat = sum(len(g["points"]) for g in groups)
+    # a point needs an earlier one now and then, so needs never loop
+    needs = [
+        rng.randrange(i) if i and rng.random() < 0.3 else None for i in range(flat)
+    ]
+    n = 0
+    for g in groups:
+        for i, text in enumerate(g["points"]):
+            if needs[n] is not None:
+                g["points"][i] = {"text": text, "needs": needs[n]}
+            n += 1
+    marks = rng.randint(1, sum(g["cap"] for g in groups))
+    ticks = [i for i in range(flat) if rng.random() < 0.5]
+    rule = {
+        "groups": [{"size": len(g["points"]), "cap": g["cap"]} for g in groups],
+        "needs": needs,
+        "marks": marks,
+    }
+    return groups, marks, ticks, rule
+
+
+def test_the_page_s_rule_is_the_engine_s(page):
+    _open(page, 1)
+    rng = random.Random(0)
+    cases = [_random_rule(rng) for _ in range(300)]
+    want = [marks_for(groups_of(g), t, m) for g, m, t, _ in cases]
+    url = page.locator('script[src*="explain.js"]').get_attribute("src")
+    got = page.evaluate(
+        """async ([url, cases]) => {
+            const { marksFor } = await import(url);
+            return cases.map(([rule, ticks]) => marksFor(rule, ticks));
+        }""",
+        [url, [[rule, t] for _, _, t, rule in cases]],
+    )
+    assert got == want, json.dumps([c[3] for c in cases][:3])
