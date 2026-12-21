@@ -18,6 +18,7 @@ from content.problems.pressure_area_cm2 import pressure_area_cm2
 from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
 from content.problems.shower_heating import shower_heating
 from content.problems.vt_graph_distance import vt_graph_distance
+from content.problems.wave_wavelength import wave_wavelength
 from problem_instantiation_tool.verifier import rounded_text
 from render.cartesian import CartesianScene, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
@@ -365,6 +366,30 @@ def template_pressure_area_cm2(
             f"A student of weight {weight} N stands on the ground. The area of the "
             f"student's shoes in contact with the ground is {area} cm². Calculate "
             f"the pressure on the ground, in pascals."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+# ── 7(a)(ii): wavelength from the wave equation ────────────────────────────────
+
+
+@registers(wave_wavelength)
+def template_wave_wavelength(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0625 2026 May/June P42 7(a)(ii): λ = v / f."""
+    f, v = params["f"], params["v"]
+    full = [
+        MemoLine(rf"\lambda = \frac{{v}}{{f}} = \frac{{{v}}}{{{f}}}", engine=1),
+        MemoLine("= " + _phys_answer(params["wavelength"], 2, conv, "m"), engine=1),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A loudspeaker produces a sound of frequency {_grouped_tex(str(f), conv)}"
+            f" Hz. The speed of sound in air is {v} m/s. Calculate the wavelength "
+            f"of the sound. State the unit of your answer."
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
