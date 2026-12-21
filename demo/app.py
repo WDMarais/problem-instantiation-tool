@@ -436,6 +436,7 @@ def paper_page(
         page = _with_timer(page, f"paper/{pid}", seed, marks, parts)
     if memo != "0":
         page = _with_self_marking(page, f"paper/{pid}", seed)
+    page = _with_taps(page, f"paper/{pid}", seed)
     page = _with_theme_switch(page, f"paper/{pid}")
     page = _with_phone_viewport(page, f"paper/{pid}")
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
@@ -561,6 +562,21 @@ def _with_self_marking(page: str, doc: str, seed: int) -> str:
         f'<script type="module" src="{_static("selfmark.js")}"></script>'
     )
     return page.replace("</body>", f"{marking}</body>", 1)
+
+
+def _with_taps(page: str, doc: str, seed: int) -> str:
+    """Make a paper's tap items tappable (worksheets.items.Taps), the picks kept
+    in the reader's browser. Only on a page that has one; after self-marking,
+    which marks a tap item's line from its picks once the memo is open."""
+    if 'class="taps"' not in page:
+        return page
+    if "</body>" not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
+    taps = (
+        f'<div class="pit-taps" data-doc="{doc}" data-seed="{seed}" hidden></div>'
+        f'<script type="module" src="{_static("taps.js")}"></script>'
+    )
+    return page.replace("</body>", f"{taps}</body>", 1)
 
 
 # ── reporting a problem with the page in front of you ─────────────────────────
