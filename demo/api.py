@@ -31,6 +31,7 @@ import logging
 import os
 import re
 import secrets
+import time
 from functools import lru_cache
 from typing import Annotated
 
@@ -38,6 +39,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
+from demo.guard import GenerationTimedOut, Guard
 from problem_instantiation_tool.exceptions import ProblemNotFoundError
 from worksheets.generate import PROBLEMS
 from worksheets.grading import (
@@ -54,6 +56,9 @@ MAX_SEED_DIGITS = 9  # a seed is a number to type, not a payload
 # a /grade body at its largest (30 answers of 200-character values and 300-character
 # reasons) is about 16 KiB of JSON
 MAX_BODY_BYTES = 32 * 1024
+# a whole request's time, under nginx's 120 s for /api/; each draw or grading inside
+# it is held to the site's own per-page limit as well (PIT_GENERATION_TIMEOUT)
+MAX_REQUEST_SECONDS = 100
 _RANGE = re.compile(r"(\d+)-(\d+)")
 
 log = logging.getLogger(__name__)
@@ -161,6 +166,27 @@ def caller(request: Request) -> str:
 
 
 Caller = Annotated[str, Depends(caller)]
+
+
+# ── how long a request may run ────────────────────────────────────────────────
+
+
+def _guard(request: Request) -> Guard:
+    """The site's generation guard (``demo.guard``): on the box, work run through it
+    happens in a process that is killed past the time limit, so a draw or a grading
+    that never ends costs its limit and not a worker. Off (no limit) locally."""
+    return request.app.state.guard
+
+
+Guarded = Annotated[Guard, Depends(_guard)]
+
+
+def _too_slow(what: str, guard: Guard) -> HTTPException:
+    return HTTPException(
+        503,
+        f"{what} ran past {guard.timeout:g} s and was stopped. It will do the same "
+        "again: it is our bug, so please report it",
+    )
 
 
 # ── what there is ─────────────────────────────────────────────────────────────
@@ -300,6 +326,7 @@ def problem_variants(
     problem_id: str,
     who: Caller,
     seeds: Annotated[str, Query(description="e.g. 1-50 or 3,9,40")],
+    guard: Guarded,
     memo: bool = False,
     diagrams: bool = False,
 ) -> dict:
@@ -313,16 +340,39 @@ def problem_variants(
         raise HTTPException(404, f"no problem type {problem_id!r}")
     wanted = _seeds(seeds)
     log.info("api: %s asked for %s x%d", who, problem_id, len(wanted))
-    swept = variants(problem_id, wanted)
+    deadline = time.monotonic() + MAX_REQUEST_SECONDS
+    drawn: dict[str, list[dict]] = {"variant": [], "out_of_scope": []}
+    # one guarded call per seed: a seed that hangs is stopped at the per-draw
+    # limit, and a visitor's page waiting on the same process gets a turn between
+    for done, seed in enumerate(wanted):
+        if time.monotonic() > deadline:
+            raise HTTPException(
+                503,
+                f"stopped after {done} of {len(wanted)} seeds: a request runs for "
+                f"at most {MAX_REQUEST_SECONDS} s; ask for fewer seeds at a time",
+            )
+        try:
+            kind, body = guard.run(_one_seed, problem_id, seed, memo, diagrams)
+        except GenerationTimedOut:
+            raise _too_slow(f"{problem_id} seed {seed}", guard) from None
+        drawn[kind].append(body)
     return {
         "problem_id": problem_id,
-        "seeds_asked": swept.seeds_asked,
-        "variants": [_as_json(v, memo=memo, diagrams=diagrams) for v in swept.variants],
+        "seeds_asked": len(wanted),
+        "variants": drawn["variant"],
         # empty in a healthy library: an entry here is a finding in its own right
-        "out_of_scope": [
-            {"seed": r.seed, "reasons": list(r.reasons)} for r in swept.out_of_scope
-        ],
+        "out_of_scope": drawn["out_of_scope"],
     }
+
+
+def _one_seed(problem_id: str, seed: int, memo: bool, diagrams: bool):
+    """One seed's draw as the route sends it, tagged ``variant`` or ``out_of_scope``.
+    A module-level function, so the guard's process can be handed it."""
+    swept = variants(problem_id, [seed])
+    for r in swept.out_of_scope:
+        return "out_of_scope", {"seed": r.seed, "reasons": list(r.reasons)}
+    (v,) = swept.variants
+    return "variant", _as_json(v, memo=memo, diagrams=diagrams)
 
 
 # ── answering one ─────────────────────────────────────────────────────────────
@@ -351,7 +401,7 @@ class GradeRequest(BaseModel):
 
 
 @router.post("/grade")
-def grade_answer(body: GradeRequest, who: Caller) -> dict:
+def grade_answer(body: GradeRequest, who: Caller, guard: Guarded) -> dict:
     """One variant's answer, graded by the engine, step by step.
 
     ``answers`` follows ``/api/answer_format``: ``{"value": ...}`` per step, plus
@@ -361,7 +411,11 @@ def grade_answer(body: GradeRequest, who: Caller) -> dict:
     """
     log.info("api: %s graded %s seed %d", who, body.problem_id, body.seed)
     try:
-        return grade(body.problem_id, body.seed, body.answers, reveal=body.reveal)
+        return guard.run(
+            grade, body.problem_id, body.seed, body.answers, reveal=body.reveal
+        )
+    except GenerationTimedOut:
+        raise _too_slow(f"grading {body.problem_id} seed {body.seed}", guard) from None
     except ProblemNotFoundError:
         raise HTTPException(404, f"no problem type {body.problem_id!r}") from None
     except (GradeRequestError, SeedOutOfScopeError) as e:
