@@ -9,6 +9,15 @@ from typing import Any
 
 import sympy
 
+from .choices import (
+    ChoiceAttemptError,
+    ChoiceSpecError,
+    blanks_of,
+    check_thresholds,
+    count_right,
+    full_count,
+    marks_for,
+)
 from .exceptions import (
     AnswerFormError,
     AttemptValidationError,
@@ -452,6 +461,8 @@ def _compute_canonicals(specs: list[dict], params: dict) -> list[Any]:
             canonical = params[key]
         elif kind == "mcq":
             canonical = _answer_param(params, kind, "correct")
+        elif kind == "choices":
+            canonical = _answer_param(params, kind, "blanks")
         elif kind == "exact_equality":
             canonical = _answer_param(params, kind, "answer")
         elif kind == "self_graded":
@@ -639,6 +650,20 @@ class _StepSpec:
         self.reason_marks: int = spec_dict.get(
             "reason_marks", self.marks_possible - self.value_marks
         )
+        # choices: the blanks (problem_instantiation_tool.choices), and the counts
+        # each mark needs where it isn't one mark per right pick
+        self.thresholds: tuple[int, ...] | None = None
+        if self.kind == "choices":
+            self.canonical = blanks_of(canonical)
+            raw = spec_dict.get("thresholds")
+            self.thresholds = None if raw is None else tuple(raw)
+            check_thresholds(self.thresholds, self.marks_possible)
+            needs = self.thresholds[-1] if self.thresholds else self.marks_possible
+            if needs > full_count(self.canonical):
+                raise ChoiceSpecError(
+                    f"a fully right answer counts {full_count(self.canonical)}, "
+                    f"short of the {needs} that full marks need"
+                )
 
 
 def _value_facet_ok(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
@@ -797,6 +822,22 @@ def _rate_submitted_step(
         if student_value:
             return MistakeType.correct, spec.marks_possible
         return MistakeType.computation_error, 0
+
+    if kind == "choices":
+        if not isinstance(student_value, (list, tuple)):
+            raise AttemptValidationError(
+                step_index,
+                f"choices expects one answer per blank, got "
+                f"{type(student_value).__name__}",
+            )
+        try:
+            count = count_right(spec.canonical, student_value)
+        except ChoiceAttemptError as exc:
+            raise AttemptValidationError(step_index, exc.reason) from exc
+        marks = marks_for(count, spec.marks_possible, spec.thresholds)
+        if count == full_count(spec.canonical) and marks == spec.marks_possible:
+            return MistakeType.correct, marks
+        return MistakeType.computation_error, marks
 
     if kind == "mcq":
         if str(student_value) == str(spec.canonical):
