@@ -25,13 +25,17 @@ import pytest
 from fastapi.testclient import TestClient
 
 from demo.app import app
+from worksheets.generate import PROBLEMS
 from worksheets.grading import (
     UnreadableValueError,
+    ValueOverLimitError,
+    _steps,
     answer_format,
+    expected_text,
     read_value,
     reason_problems,
 )
-from worksheets.variants import variant
+from worksheets.variants import _engine, variant
 
 client = TestClient(app)
 SEEDS = [1, 2, 3]
@@ -240,15 +244,84 @@ def test_a_value_is_read_as_typed(typed, want):
         "__import__('os').system('true')",
         "().__class__",
         "lambda: 1",
+        "(lambda: 1)()",
         "abc",
-        "2**3**4",
+        "__builtins__",
+        "x.real",  # attribute access
+        "sqrt.__globals__",
+        "abs(3)",  # a call outside the list
+        "sqrt(4, 2)",
+        "sqrt(x=4)",
+        "[1, 2]",
+        "{1: 2}",
+        "f'{1}'",
+        "x if 1 else 2",
+        "2**x",
         "",
-        "1" * 300,
     ],
 )
 def test_text_outside_the_grammar_is_unreadable_and_never_run(typed):
     with pytest.raises(UnreadableValueError):
         read_value(typed)
+
+
+@pytest.mark.parametrize(
+    "typed, limit",
+    [
+        ("1" * 300, "length"),
+        ("9" * 61, "digits"),
+        ("1." + "5" * 60, "digits"),
+        ("-" * 25 + "1", "depth"),
+        ("sqrt(" * 21 + "2" + ")" * 21, "depth"),
+        ("2**3**4", "exponent"),
+        ("(2**3)**4", "exponent"),
+        ("x**11", "exponent"),
+        ("x**(1/11)", "exponent"),
+        ("(a+b+c+d+e+f+g+h+i+j)**10", "terms"),  # 25 characters, minutes of simplify
+        ("(a+b+c+d)**10", "terms"),
+        ("(a+b+c)**10*(d+e)**10", "terms"),
+        ("1/(a+b+c+d+e+f+g)**10", "terms"),
+    ],
+)
+def test_a_value_past_a_limit_is_refused_by_name_before_any_work(typed, limit):
+    with pytest.raises(ValueOverLimitError) as caught:
+        read_value(typed)
+    assert caught.value.limit == limit
+
+
+@pytest.mark.parametrize(
+    "typed",
+    ["9" * 60, "-" * 19 + "1", "x**10", "x**(9/7)", "(a+b+c)**10", "(2x - 3)**3"],
+)
+def test_a_value_at_a_limit_is_read(typed):
+    read_value(typed)
+
+
+def test_an_answer_past_a_limit_is_a_422_naming_it(token):
+    answers = [
+        {"value": "(a+b+c+d+e+f+g+h+i+j)**10", "reason_id": "opp_angles_cyclic_quad"},
+        {"value": "1", "reason_id": "ext_angle_cyclic_quad"},
+    ]
+    reply = _post(token, OPPOSITE, 1, answers)
+    assert reply.status_code == 422
+    assert "answer 0" in reply.json()["detail"]
+    assert "'terms' limit" in reply.json()["detail"]
+
+
+@pytest.mark.parametrize("problem_id", sorted(PROBLEMS))
+def test_every_expected_answer_typed_back_is_within_the_limits(problem_id):
+    """The limits refuse no answer the library asks for: each step's expected value,
+    written as ``reveal`` writes it, reads without passing one (it may be
+    unreadable, as a set or an interval is; that is the grammar, not a limit)."""
+    specs = _steps(problem_id)
+    for slot, spec in zip(answer_format(problem_id), specs):
+        for seed in SEEDS:
+            expected = _engine().instantiate(problem_id, seed=seed).verifier.canonicals
+            text = expected_text(slot, spec, expected[slot["index"]])
+            try:
+                read_value(text)
+            except UnreadableValueError:
+                pass
 
 
 def test_an_unreadable_value_scores_nothing_and_says_so(token):
