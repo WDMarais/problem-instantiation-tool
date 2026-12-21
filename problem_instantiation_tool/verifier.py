@@ -25,6 +25,8 @@ from .exceptions import (
     RoundingRuleError,
     SetPartialRuleError,
 )
+from .points import PointsAttemptError, check_marks, groups_of
+from .points import marks_for as points_marks_for
 from .schemas import (
     MistakeType,
     ProvidedStep,
@@ -463,6 +465,8 @@ def _compute_canonicals(specs: list[dict], params: dict) -> list[Any]:
             canonical = _answer_param(params, kind, "correct")
         elif kind == "choices":
             canonical = _answer_param(params, kind, "blanks")
+        elif kind == "points":
+            canonical = _answer_param(params, kind, "points")
         elif kind == "exact_equality":
             canonical = _answer_param(params, kind, "answer")
         elif kind == "self_graded":
@@ -664,6 +668,11 @@ class _StepSpec:
                     f"a fully right answer counts {full_count(self.canonical)}, "
                     f"short of the {needs} that full marks need"
                 )
+        # points: the memo's points in groups, each with a cap
+        # (problem_instantiation_tool.points); the student ticks the ones they made
+        if self.kind == "points":
+            self.canonical = groups_of(canonical)
+            check_marks(self.canonical, self.marks_possible)
 
 
 def _value_facet_ok(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
@@ -836,6 +845,15 @@ def _rate_submitted_step(
             raise AttemptValidationError(step_index, exc.reason) from exc
         marks = marks_for(count, spec.marks_possible, spec.thresholds)
         if count == full_count(spec.canonical) and marks == spec.marks_possible:
+            return MistakeType.correct, marks
+        return MistakeType.computation_error, marks
+
+    if kind == "points":
+        try:
+            marks = points_marks_for(spec.canonical, student_value, spec.marks_possible)
+        except PointsAttemptError as exc:
+            raise AttemptValidationError(step_index, exc.reason) from exc
+        if marks == spec.marks_possible:
             return MistakeType.correct, marks
         return MistakeType.computation_error, marks
 
