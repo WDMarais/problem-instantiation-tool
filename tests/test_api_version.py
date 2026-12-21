@@ -47,6 +47,7 @@ def _grade_body() -> dict:
 # one good request per route: (method, path template, url, json body or None)
 GOOD = {
     ("GET", "/api/problems"): ("/api/problems", None),
+    ("GET", "/api/ops"): ("/api/ops", None),
     ("GET", "/api/variants/{problem_id}"): (f"/api/variants/{FLAT}?seeds=1-2", None),
     ("GET", "/api/answer_format/{problem_id}"): (f"/api/answer_format/{FLAT}", None),
     ("POST", "/api/grade"): ("/api/grade", _grade_body),

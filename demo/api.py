@@ -46,6 +46,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from content.op_catalogue import GRAPH_RELATION, catalogue
 from demo.guard import GenerationTimedOut, Guard
 from problem_instantiation_tool.exceptions import ProblemNotFoundError
 from worksheets.generate import PROBLEMS
@@ -435,6 +436,27 @@ def _one_seed(problem_id: str, seed: int, memo: bool, diagrams: bool):
         return "out_of_scope", {"seed": r.seed, "reasons": list(r.reasons)}
     (v,) = swept.variants
     return "variant", _as_json(v, memo=memo, diagrams=diagrams)
+
+
+# ── the moves ─────────────────────────────────────────────────────────────────
+
+
+@router.get("/ops")
+def ops(who: Caller) -> dict:
+    """Every operation a problem model's moves can name, with what it does in one
+    line (``content.op_catalogue``): names and meanings, not code. An op's id is
+    ``table.name``, since a name alone repeats across topics."""
+    entries = catalogue()
+    return _versioned(
+        {
+            "count": len(entries),
+            "ops": [
+                {"op": e.id, "table": e.table, "name": e.name, "means": e.means}
+                for e in entries
+            ],
+            "graph": GRAPH_RELATION,
+        }
+    )
 
 
 # ── answering one ─────────────────────────────────────────────────────────────
