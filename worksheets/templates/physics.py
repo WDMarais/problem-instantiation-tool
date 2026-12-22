@@ -20,6 +20,8 @@ from content.problems.impulse_resultant_force import impulse_resultant_force
 from content.problems.kelvin_to_celsius import kelvin_to_celsius
 from content.problems.orbital_period_show import orbital_period_show
 from content.problems.pressure_area_cm2 import pressure_area_cm2
+from content.problems.pressure_on_area import SETTINGS as _PRESSURE_SETTINGS
+from content.problems.pressure_on_area import pressure_on_area
 from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
 from content.problems.shower_heating import shower_heating
 from content.problems.vt_graph_distance import vt_graph_distance
@@ -105,6 +107,27 @@ def _sci_exact(x, conv: Conventions) -> str:
         if _exact_at(x, figures):
             return _sci_tex(x, figures, conv)
     raise NonTerminatingDecimalError(f"{x} has no exact decimal form")
+
+
+def _plain_decimal(x) -> str:
+    """``x``, a terminating decimal, with every figure it has and no more:
+    ``0.35``, ``45000``."""
+    q = sympy.Rational(x)
+    text = format(Decimal(int(q.p)) / Decimal(int(q.q)), "f")
+    return text.rstrip("0").rstrip(".") if "." in text else text
+
+
+def _given_tex(x, conv: Conventions) -> str:
+    """A given in math, grouped as the syllabus groups it: ``45\\,000``, ``0.35``."""
+    return _grouped_tex(_plain_decimal(x), conv)
+
+
+def _given_text(x, conv: Conventions) -> str:
+    """A given in prose: a whole number the syllabus leaves ungrouped as it is
+    (``530``), anything else in math (``$45\\,000$``, ``$0.35$``)."""
+    if isinstance(x, int) and abs(x) < conv.group_from:
+        return str(x)
+    return f"${_given_tex(x, conv)}$"
 
 
 # ── 1(a)(ii): distance under a speed-time graph ───────────────────────────────
@@ -349,7 +372,42 @@ def template_impulse_resultant_force(
     )
 
 
-# ── 4(b)(iii): pressure over an area in cm² ────────────────────────────────────
+# ── 4(b)(iii): pressure on an area ────────────────────────────────────────────
+
+
+# what each setting prints: {weight} and {area} are the givens, in its units
+_PRESSURE_WORDS = {
+    "shoes": (
+        "A student of weight {weight} N stands on the ground. The area of the "
+        "student's shoes in contact with the ground is {area} cm². Calculate "
+        "the pressure on the ground, in pascals."
+    ),
+    "skis": (
+        "A skier of weight {weight} N stands still on snow. The area of the skis "
+        "in contact with the snow is {area} m². Calculate the pressure on the "
+        "snow, in pascals."
+    ),
+    "car tyres": (
+        "A car of weight {weight} N is parked on a road. The total area of its "
+        "four tyres in contact with the road is {area} cm². Calculate the "
+        "pressure on the road, in pascals."
+    ),
+    "elephant": (
+        "An elephant of weight {weight} N stands on dry ground. The total area of "
+        "its four feet in contact with the ground is {area} m². Calculate the "
+        "pressure on the ground, in pascals."
+    ),
+    "drawing pin": (
+        "A thumb pushes a drawing pin into a board with a force of {weight} N. "
+        "The area of the pin's point in contact with the board is {area} mm². "
+        "Calculate the pressure on the board, in pascals."
+    ),
+}
+
+_PRESSURE_BY_NAME = {s.name: s for s in _PRESSURE_SETTINGS}
+
+# the power of ten that takes an area in each unit to m²
+_TO_M2_POWER = {"cm²": -4, "mm²": -6}
 
 
 @registers(pressure_area_cm2)
@@ -358,19 +416,42 @@ def template_pressure_area_cm2(
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 4(b)(iii), in pascals: the
     area in m², then p = F / A (``content/problems/pressure_area_cm2.py``)."""
+    return _pressure_card(params, detail, conv)
+
+
+@registers(pressure_on_area)
+def template_pressure_on_area(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same card over every setting of ``content/problems/pressure_on_area.py``:
+    the area in m² where it is given in cm² or mm², then p = F / A."""
+    return _pressure_card(params, detail, conv)
+
+
+def _pressure_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
+    setting = params["setting"]
     area, weight = params["area"], params["weight"]
-    area_m2 = _dec_exact(params["area_m2"], conv)
-    full = [
-        rf"A = {area}\ \text{{cm}}^2 = {area} \times 10^{{-4}}\ \text{{m}}^2"
-        rf" = {area_m2}\ \text{{m}}^2",
-        MemoLine(rf"p = \frac{{F}}{{A}} = \frac{{{weight}}}{{{area_m2}}}", engine=1),
+    unit = _PRESSURE_BY_NAME[setting].units["area"]
+    area_tex, weight_tex = _given_tex(area, conv), _given_tex(weight, conv)
+    full = []
+    if unit in _TO_M2_POWER:
+        m2 = params["area_m2"]
+        area_m2 = _sci_exact(m2, conv) if _in_sci(m2) else _dec_exact(m2, conv)
+        tex_unit = unit.replace("²", "")
+        full.append(
+            rf"A = {area_tex}\ \text{{{tex_unit}}}^2 = {area_tex} \times "
+            rf"10^{{{_TO_M2_POWER[unit]}}}\ \text{{m}}^2 = {area_m2}\ \text{{m}}^2"
+        )
+    else:
+        area_m2 = area_tex
+    substitution = rf"p = \frac{{F}}{{A}} = \frac{{{weight_tex}}}{{{area_m2}}}"
+    full += [
+        MemoLine(substitution, engine=1),
         MemoLine("= " + _phys_answer(params["pressure"], 2, conv, "Pa"), engine=1),
     ]
     return ProblemCard(
-        instruction=(
-            f"A student of weight {weight} N stands on the ground. The area of the "
-            f"student's shoes in contact with the ground is {area} cm². Calculate "
-            f"the pressure on the ground, in pascals."
+        instruction=_PRESSURE_WORDS[setting].format(
+            weight=_given_text(weight, conv), area=_given_text(area, conv)
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
