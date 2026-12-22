@@ -87,6 +87,7 @@ _SMALL_DRAW_SPACES = {
     "evaporation_rate_explain": 4,  # four settings
     "impact_time_explain": 6,  # six settings
     "impulse_define_explain": 1,  # a definition: one item
+    "gas_pressure_explain": 5,  # one per container
     "principal_focus_explain": 1,  # a definition: one item
 }
 
