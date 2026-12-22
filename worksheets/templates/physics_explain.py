@@ -19,6 +19,7 @@ from content.problems.evaporation_rate_explain import (
 )
 from content.problems.impact_time_explain import SETTINGS as IMPACT_SETTINGS
 from content.problems.impact_time_explain import impact_time_explain
+from content.problems.impulse_define_explain import impulse_define_explain
 from content.problems.principal_focus_explain import principal_focus_explain
 from worksheets.cards import ProblemCard
 from worksheets.conventions import NSC, Conventions
@@ -96,6 +97,21 @@ def template_impact_time_explain(
             f"{what}. Explain, in terms of force, momentum and time, how {cushion} "
             f"reduces the force {on}."
         ),
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(impulse_define_explain)
+def template_impulse_define_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Define impulse in words (0625 2026 May/June P42 4(a)). The memo gives the
+    two ways to say it, either for the mark."""
+    explain = Explain.of(params, impulse_define_explain.verifier_spec, lines=2)
+    return ProblemCard(
+        instruction="Define impulse, in words.",
         display_math="",
         worked_steps=explain.memo_lines(),
         response=explain,
