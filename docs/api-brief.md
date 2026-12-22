@@ -67,6 +67,12 @@ carries a diagram, its sub-parts if it is a compound, and which exam papers use 
 Start here: `used_in` being non-empty means the type is on a paper a student would
 actually sit, which is a reasonable way to prioritise.
 
+`?drafts=1` adds the papers still being put together, which the site does not
+serve. Their slots join `used_in` marked `(draft)`, and `draft_papers` lists each
+draft paper, labelled with `"seeds": "unstable"`. A draft can change freely, slots
+and what a seed draws included, so a finding against one may not reproduce later.
+Without the flag nothing about drafts is shown.
+
 ### `GET /variants/{problem_id}?seeds=1-200`
 
 The main one. `seeds` takes `1-200` or `3,9,40` or a mix; 200 seeds a request is the
@@ -289,7 +295,7 @@ where each input is bounded. Over a limit is a `422` (or `413` for a body) whose
 | time | each draw and each grading is stopped at the site's per-page limit (10 s on the box), and a whole request at 100 s: a `503` naming the problem and seed, or how many seeds it got through |
 
 **`GET /api/problems`**, **`GET /api/ops`** and **`GET /api/models`**: nothing but
-the token.
+the token; `/problems` also takes `drafts`, a boolean.
 
 **`GET /api/variants/{problem_id}`**
 
@@ -390,6 +396,8 @@ and none has been.
 
 ### 1.2
 
+- `GET /problems?drafts=1`: the draft papers too, each labelled as unstable seeds;
+  without the flag the reply is as before.
 - `POST /check/{problem_id}?seed=`: your values for a draw, a verdict per move,
   with follow-through for a value that is right given an earlier mistake. Values
   are typed in the notation taught here (`2,5`, `(3 ; 4)`, `x ∈ (−3 ; −1]`).
