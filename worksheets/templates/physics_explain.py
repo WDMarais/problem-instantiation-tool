@@ -17,6 +17,11 @@ from content.problems.evaporation_rate_explain import (
 from content.problems.evaporation_rate_explain import (
     evaporation_rate_explain,
 )
+from content.problems.gas_pressure_explain import SETTINGS as GAS_SETTINGS
+from content.problems.gas_pressure_explain import gas_pressure_explain
+from content.problems.impact_time_explain import SETTINGS as IMPACT_SETTINGS
+from content.problems.impact_time_explain import impact_time_explain
+from content.problems.impulse_define_explain import impulse_define_explain
 from content.problems.principal_focus_explain import principal_focus_explain
 from worksheets.cards import ProblemCard
 from worksheets.conventions import NSC, Conventions
@@ -73,6 +78,63 @@ def template_principal_focus_explain(
     explain = Explain.of(params, principal_focus_explain.verifier_spec, lines=2)
     return ProblemCard(
         instruction=f"Define the principal focus of a {params['lens']} lens.",
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(impact_time_explain)
+def template_impact_time_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Explain, in terms of force, momentum and time, how something that slows a
+    stop lowers the force (0625 2026 May/June P42 4(b)(ii)). The memo gives three
+    points, a mark each; the smaller force counts only with the same change of
+    momentum."""
+    what, cushion, _, on = IMPACT_SETTINGS[params["setting"]]
+    explain = Explain.of(params, impact_time_explain.verifier_spec, lines=4)
+    return ProblemCard(
+        instruction=(
+            f"{what}. Explain, in terms of force, momentum and time, how {cushion} "
+            f"reduces the force {on}."
+        ),
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(impulse_define_explain)
+def template_impulse_define_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Define impulse in words (0625 2026 May/June P42 4(a)). The memo gives the
+    two ways to say it, either for the mark."""
+    explain = Explain.of(params, impulse_define_explain.verifier_spec, lines=2)
+    return ProblemCard(
+        instruction="Define impulse, in words.",
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(gas_pressure_explain)
+def template_gas_pressure_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Explain, in terms of particles, how a sealed gas exerts a pressure (0625
+    2026 May/June P42 2(b)(i)). The memo gives any two of three points, and the
+    force at the walls for the third mark."""
+    gas, holder, the_holder, _ = GAS_SETTINGS[params["setting"]]
+    explain = Explain.of(params, gas_pressure_explain.verifier_spec, lines=4)
+    return ProblemCard(
+        instruction=(
+            f"{holder[0].upper()}{holder[1:]} is filled with {gas} and sealed. "
+            f"Explain, in terms of particles, how the {gas} exerts a pressure on "
+            f"{the_holder}."
+        ),
         display_math="",
         worked_steps=explain.memo_lines(),
         response=explain,
