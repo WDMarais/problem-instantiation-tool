@@ -24,6 +24,7 @@ from content.problems.impact_time_explain import SETTINGS as IMPACT_SETTINGS
 from content.problems.impact_time_explain import impact_time_explain
 from content.problems.impulse_define_explain import impulse_define_explain
 from content.problems.light_year_define_explain import light_year_define_explain
+from content.problems.nuclear_compare_explain import RIVALS, nuclear_compare_explain
 from content.problems.principal_focus_explain import principal_focus_explain
 from content.problems.water_heater_explain import HEATERS, water_heater_explain
 from worksheets.cards import ProblemCard
@@ -191,6 +192,27 @@ def template_fission_explain(
         instruction=(
             f"In a nuclear power station, nuclei of {FUELS[params['fuel']]} undergo "
             "fission. Describe what happens in this process."
+        ),
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(nuclear_compare_explain)
+def template_nuclear_compare_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """One advantage and one disadvantage of nuclear power compared with another
+    resource (0625 2026 May/June P42 10(a)(iii)). The memo gives the advantages
+    and the disadvantages, any one of each for its mark."""
+    rival, _, _ = RIVALS[params["rival"]]
+    explain = Explain.of(params, nuclear_compare_explain.verifier_spec, lines=4)
+    return ProblemCard(
+        instruction=(
+            f"Electricity can be generated in a nuclear power station or by {rival}. "
+            "Give one advantage and one disadvantage of generating it from nuclear "
+            f"fuel, compared with {rival}."
         ),
         display_math="",
         worked_steps=explain.memo_lines(),
