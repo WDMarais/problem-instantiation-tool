@@ -88,6 +88,10 @@ _SMALL_DRAW_SPACES = {
     "impact_time_explain": 6,  # six settings
     "impulse_define_explain": 1,  # a definition: one item
     "gas_pressure_explain": 5,  # one per container
+    "water_heater_explain": 4,  # two heaters, hotter or cooler
+    "light_year_define_explain": 1,  # a definition: one item
+    "fission_explain": 2,  # one per fuel
+    "nuclear_compare_explain": 2,  # one per rival resource
     "principal_focus_explain": 1,  # a definition: one item
 }
 
