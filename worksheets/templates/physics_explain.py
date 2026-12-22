@@ -22,6 +22,7 @@ from content.problems.gas_pressure_explain import gas_pressure_explain
 from content.problems.impact_time_explain import SETTINGS as IMPACT_SETTINGS
 from content.problems.impact_time_explain import impact_time_explain
 from content.problems.impulse_define_explain import impulse_define_explain
+from content.problems.light_year_define_explain import light_year_define_explain
 from content.problems.principal_focus_explain import principal_focus_explain
 from content.problems.water_heater_explain import HEATERS, water_heater_explain
 from worksheets.cards import ProblemCard
@@ -157,6 +158,21 @@ def template_water_heater_explain(
             f"water leaves {the_heater} {params['direction']} than before. Suggest "
             "one reason why."
         ),
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(light_year_define_explain)
+def template_light_year_define_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Define a light-year in words (0625 2026 May/June P42 11(c)(i)). The memo
+    gives the one point for the mark."""
+    explain = Explain.of(params, light_year_define_explain.verifier_spec, lines=2)
+    return ProblemCard(
+        instruction="Define a light-year, in words.",
         display_math="",
         worked_steps=explain.memo_lines(),
         response=explain,
