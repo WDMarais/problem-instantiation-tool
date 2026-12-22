@@ -46,6 +46,7 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from content.model_catalogue import MODELS, NoModelError, family
 from content.op_catalogue import GRAPH_RELATION, catalogue
 from demo.guard import GenerationTimedOut, Guard
 from problem_instantiation_tool.exceptions import ProblemNotFoundError
@@ -56,6 +57,7 @@ from worksheets.grading import (
     answer_format,
     grade,
 )
+from worksheets.model_json import drawn_model
 from worksheets.paper import PAPERS
 from worksheets.variants import Variant, variants
 
@@ -457,6 +459,41 @@ def ops(who: Caller) -> dict:
             "graph": GRAPH_RELATION,
         }
     )
+
+
+# ── the models ────────────────────────────────────────────────────────────────
+
+
+@router.get("/models")
+def models(who: Caller) -> dict:
+    """The problem types with a structured model, for ``/api/models/{id}``."""
+    return _versioned({"count": len(MODELS), "problem_ids": sorted(MODELS)})
+
+
+@router.get("/models/{problem_id}")
+def problem_model(
+    problem_id: str,
+    who: Caller,
+    guard: Guarded,
+    seed: Annotated[int, Query(ge=1, lt=10**MAX_SEED_DIGITS)],
+) -> dict:
+    """One draw as data: the givens, then each ask's moves (an op from
+    ``/api/ops``, the values it reads, the values it yields) and the names of the
+    graded results. It holds every answer, like ``memo=1``: solve first."""
+    if problem_id not in PROBLEMS:
+        raise HTTPException(404, f"no problem type {problem_id!r}")
+    try:
+        family(problem_id)
+    except NoModelError as e:
+        raise HTTPException(404, f"{e}; GET /api/models lists them") from None
+    log.info("api: %s asked for the model of %s seed %d", who, problem_id, seed)
+    try:
+        drawn = guard.run(drawn_model, problem_id, seed)
+    except GenerationTimedOut:
+        raise _too_slow(f"{problem_id} seed {seed}", guard) from None
+    except SeedOutOfScopeError as e:
+        raise HTTPException(422, str(e)) from e
+    return _versioned(drawn)
 
 
 # ── answering one ─────────────────────────────────────────────────────────────
