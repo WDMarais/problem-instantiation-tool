@@ -85,6 +85,7 @@ _SCOPE_SWEEP_CHUNKS = 4  # split into contiguous seed ranges so a heavy generato
 _SMALL_DRAW_SPACES = {
     "evaporation_cooling_explain": 4,  # four settings
     "evaporation_rate_explain": 4,  # four settings
+    "principal_focus_explain": 1,  # a definition: one item
 }
 
 
