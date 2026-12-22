@@ -90,6 +90,7 @@ _SMALL_DRAW_SPACES = {
     "gas_pressure_explain": 5,  # one per container
     "water_heater_explain": 4,  # two heaters, hotter or cooler
     "light_year_define_explain": 1,  # a definition: one item
+    "fission_explain": 2,  # one per fuel
     "principal_focus_explain": 1,  # a definition: one item
 }
 

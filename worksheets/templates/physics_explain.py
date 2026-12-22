@@ -17,6 +17,7 @@ from content.problems.evaporation_rate_explain import (
 from content.problems.evaporation_rate_explain import (
     evaporation_rate_explain,
 )
+from content.problems.fission_explain import FUELS, fission_explain
 from content.problems.gas_pressure_explain import SETTINGS as GAS_SETTINGS
 from content.problems.gas_pressure_explain import gas_pressure_explain
 from content.problems.impact_time_explain import SETTINGS as IMPACT_SETTINGS
@@ -173,6 +174,24 @@ def template_light_year_define_explain(
     explain = Explain.of(params, light_year_define_explain.verifier_spec, lines=2)
     return ProblemCard(
         instruction="Define a light-year, in words.",
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(fission_explain)
+def template_fission_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Describe what happens when heavy nuclei undergo fission in a power station
+    (0625 2026 May/June P42 10(a)(i)). The memo gives three points, a mark each."""
+    explain = Explain.of(params, fission_explain.verifier_spec, lines=4)
+    return ProblemCard(
+        instruction=(
+            f"In a nuclear power station, nuclei of {FUELS[params['fuel']]} undergo "
+            "fission. Describe what happens in this process."
+        ),
         display_math="",
         worked_steps=explain.memo_lines(),
         response=explain,
