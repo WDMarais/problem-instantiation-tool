@@ -122,6 +122,42 @@ table is a topic's cluster of steps, or one problem type's own ops.
 `graph` says how these ids relate to our prerequisite graph (which moves need which):
 for now they are separate vocabularies, linked only through the problem types.
 
+### `GET /models` and `GET /models/{problem_id}?seed=4`
+
+One draw as data rather than as a page: the values the student is given, then for
+each part the method as moves, each an op from `/ops` with the values it reads and
+the values it yields. Over a hundred of the types have such a model so far:
+`GET /models` lists them, and asking for one without is a `404` that says so. The
+address is the one `/grade` uses: the same seed is the same draw.
+
+```json
+{"problem_id": "hyperbola_properties", "seed": 4,
+ "givens": {"f": {"kind": "record", "fields": {"a": {"kind": "number", "latex": "9",
+                  "text": "9", "symbols": []}, "m": ..., "q": ...}},
+            "domain": {"kind": "set",
+                       "text": "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+                       "latex": "...", "symbols": []}, ...},
+ "asks": [{"key": "M", "givens": {}, "answers": ["m_x", "m_y"],
+           "moves": [{"op": "hyperbola.read_asymptotes",
+                      "inputs": {"f": {"ref": "f"}},
+                      "results": {"x_asymptote": {"kind": "number", "text": "4", ...},
+                                  "y_asymptote": {"kind": "number", "text": "9", ...}}},
+                     ...]}, ...]}
+```
+
+A value has a `kind`. `number`, `expression` and `set` carry `latex` and `text`:
+`text` is SymPy notation (`x**2 - 3*x`, `sqrt(2)/2`, `Interval.open(-3, -1)`,
+`Union(...)`, `FiniteSet(90, 270)`), which `sympy.parse_expr` reads back, and
+`symbols` names its unknowns, to declare when parsing (SymPy reads some names, such
+as `S` and `beta`, as its own). A decimal is written as Python writes the float, so
+it reads back exactly. `label` (a name used as a value, such as a relation `ge`)
+and `truth` carry `value`; `blank` is an empty cell; `tuple` and `list` carry
+`items`, `record` carries `fields`. A move's input is `{"ref": name}` (a given or
+an earlier result; `{"refs": [...]}` for several) or a value of its own,
+`{"value": ...}`. `answers` names the results a part's marks are for.
+
+This holds every answer, as `memo=1` does: solve first.
+
 ## Please solve before you look
 
 The memo is withheld by default because the cheapest way to check a worked answer is
@@ -214,7 +250,8 @@ where each input is bounded. Over a limit is a `422` (or `413` for a body) whose
 | request body | at most 32 KiB (`413`); nginx caps the location at the same size |
 | time | each draw and each grading is stopped at the site's per-page limit (10 s on the box), and a whole request at 100 s: a `503` naming the problem and seed, or how many seeds it got through |
 
-**`GET /api/problems`** and **`GET /api/ops`**: nothing but the token.
+**`GET /api/problems`**, **`GET /api/ops`** and **`GET /api/models`**: nothing but
+the token.
 
 **`GET /api/variants/{problem_id}`**
 
@@ -225,6 +262,13 @@ where each input is bounded. Over a limit is a `422` (or `413` for a body) whose
 | `memo`, `diagrams` | booleans |
 
 **`GET /api/answer_format/{problem_id}`**: `problem_id`, as above.
+
+**`GET /api/models/{problem_id}`**
+
+| Input | Bound |
+|---|---|
+| `problem_id` | one of `/problems`' ids (`404`), and one of `/models`' (a `404` saying it has no model yet) |
+| `seed` | required; a whole number, at least 1 and at most 9 digits; a seed whose draw the type's own check refuses is a `422` |
 
 **`POST /api/grade`** (a JSON body)
 
@@ -237,6 +281,12 @@ where each input is bounded. Over a limit is a `422` (or `413` for a body) whose
 | `answers[i].reason` | free text, at most 300 characters, matched against the accepted wordings (substring matching, nothing run) |
 | `answers[i].reason_id` | a string; one off the menu is a wrong reason, not an error |
 | `reveal` | a boolean |
+
+`/grade` takes typed values. A type with a step answered some other way is refused
+whole, a `422` naming the step's kind, before anything is read. Those kinds are
+`choices` (a tap per blank), `points` (ticks against the memo's points) and
+`self_graded` (the student's own mark). `/answer_format` names each step's `kind`,
+so you can see beforehand which types `/grade` takes.
 
 **The site's routes** (no token; for completeness)
 
@@ -293,7 +343,11 @@ and none has been.
 
 ### 1.2
 
+- `GET /models` and `GET /models/{problem_id}?seed=`: a draw's model, its givens
+  and each part's moves, every value as LaTeX and as text SymPy reads back.
 - `GET /ops`: the op catalogue, every operation's id and what it does in one line.
+- `/grade` refuses a type with a step answered by taps, ticked points or a self-mark
+  (`422` naming the kind); it takes typed values only.
 - A fix: a number in e-notation (`1e-5`, `2.5e3`, `1E+4`, and a JSON number such
   as `0.00001`, which prints as `1e-05`) is read as that number, exactly. It used to
   read as the letter e: `1e-5` was e − 5, a wrong answer with no error. A bare `e`

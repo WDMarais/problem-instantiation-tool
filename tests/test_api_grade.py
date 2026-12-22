@@ -28,6 +28,7 @@ from fastapi.testclient import TestClient
 from demo.app import app
 from worksheets.generate import PROBLEMS
 from worksheets.grading import (
+    UNTYPED_KINDS,
     UnreadableValueError,
     ValueOverLimitError,
     _steps,
@@ -358,11 +359,20 @@ def test_an_answer_past_a_limit_is_a_422_naming_it(token):
     assert "'terms' limit" in reply.json()["detail"]
 
 
-@pytest.mark.parametrize("problem_id", sorted(PROBLEMS))
+def _kinds(problem_id: str) -> set[str]:
+    return {s.get("kind", "symbolic_equality") for s in _steps(problem_id)}
+
+
+TYPED = sorted(p for p in PROBLEMS if not _kinds(p) & set(UNTYPED_KINDS))
+UNTYPED = sorted(p for p in PROBLEMS if _kinds(p) & set(UNTYPED_KINDS))
+
+
+@pytest.mark.parametrize("problem_id", TYPED)
 def test_every_expected_answer_typed_back_is_within_the_limits(problem_id):
     """The limits refuse no answer the library asks for: each step's expected value,
     written as ``reveal`` writes it, reads without passing one (it may be
-    unreadable, as a set or an interval is; that is the grammar, not a limit)."""
+    unreadable, as a set or an interval is; that is the grammar, not a limit). A
+    type answered by taps or ticks is refused whole, below."""
     specs = _steps(problem_id)
     for slot, spec in zip(answer_format(problem_id), specs):
         for seed in SEEDS:
@@ -475,3 +485,34 @@ def test_a_right_reason_names_its_own_theorem(token):
         True,
         "ext_angle_cyclic_quad",
     )
+
+
+def test_some_types_are_answered_otherwise_than_by_typing():
+    # the taps, ticked-points and self-marked families; if this empties, the
+    # refusal below tests nothing
+    assert {k for p in UNTYPED for k in _kinds(p)} & set(UNTYPED_KINDS) == set(
+        UNTYPED_KINDS
+    )
+
+
+@pytest.mark.parametrize("problem_id", UNTYPED)
+def test_a_type_answered_by_taps_or_ticks_is_refused_by_name(token, problem_id):
+    """``/grade`` takes typed values; a type with a step answered by taps, ticked
+    points or a self-mark is a 422 naming the step's kind, before anything is read
+    (no repr of a blank or a points spec passed through as a value)."""
+    slots = answer_format(problem_id)
+    answers = [{"value": "1"} for _ in slots]
+    reply = _post(token, problem_id, 1, answers)
+    assert reply.status_code == 422, reply.text
+    detail = reply.json()["detail"]
+    (kind,) = {s["kind"] for s in slots if s["kind"] in UNTYPED_KINDS} or {None}
+    assert f"kind {kind!r}" in detail
+    assert "/grade takes typed values only" in detail
+
+
+@pytest.mark.parametrize("problem_id", UNTYPED)
+def test_answer_format_names_the_untyped_kind(token, problem_id):
+    reply = client.get(f"/api/answer_format/{problem_id}", headers=token)
+    assert reply.status_code == 200
+    kinds = {s["kind"] for s in reply.json()["steps"]}
+    assert kinds & set(UNTYPED_KINDS)
