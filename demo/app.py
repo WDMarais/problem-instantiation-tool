@@ -94,7 +94,8 @@ class BadDraftsFlag(ValueError):
 
 def _site_papers(flag: str) -> dict[str, PaperSpec]:
     """The papers the tool serves: the finished ones, plus the drafts when *flag*
-    is "1". The landing page and the API keep to the finished ones regardless."""
+    is "1". The landing page keeps to the finished ones regardless, and the API
+    shows the drafts only when a request asks (``/api/problems?drafts=1``)."""
     if flag not in ("", "1"):
         raise BadDraftsFlag(f"PIT_DRAFTS={flag!r}: set it to 1 or leave it unset")
     return {**PAPERS, **DRAFT_PAPERS} if flag == "1" else dict(PAPERS)

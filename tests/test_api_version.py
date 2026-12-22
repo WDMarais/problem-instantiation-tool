@@ -56,6 +56,10 @@ GOOD = {
     ("GET", "/api/variants/{problem_id}"): (f"/api/variants/{FLAT}?seeds=1-2", None),
     ("GET", "/api/answer_format/{problem_id}"): (f"/api/answer_format/{FLAT}", None),
     ("POST", "/api/grade"): ("/api/grade", _grade_body),
+    ("POST", "/api/check/{problem_id}"): (
+        "/api/check/hyperbola_properties?seed=1",
+        lambda: {"values": {}},
+    ),
 }
 
 

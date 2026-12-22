@@ -36,7 +36,7 @@ forty-odd questions. Don't try to translate between them; report against the pai
 ## The endpoints
 
 Base: `https://beta.chunkingtools.com/api`. Everything is JSON, and everything but
-`/grade` is a GET. Send your token on every request:
+`/grade` and `/check` is a GET. Send your token on every request:
 
 ```
 Authorization: Bearer <your token>
@@ -66,6 +66,12 @@ carries a diagram, its sub-parts if it is a compound, and which exam papers use 
 
 Start here: `used_in` being non-empty means the type is on a paper a student would
 actually sit, which is a reasonable way to prioritise.
+
+`?drafts=1` adds the papers still being put together, which the site does not
+serve. Their slots join `used_in` marked `(draft)`, and `draft_papers` lists each
+draft paper, labelled with `"seeds": "unstable"`. A draft can change freely, slots
+and what a seed draws included, so a finding against one may not reproduce later.
+Without the flag nothing about drafts is shown.
 
 ### `GET /variants/{problem_id}?seeds=1-200`
 
@@ -157,6 +163,44 @@ an earlier result; `{"refs": [...]}` for several) or a value of its own,
 `{"value": ...}`. `answers` names the results a part's marks are for.
 
 This holds every answer, as `memo=1` does: solve first.
+
+### `POST /check/{problem_id}?seed=4`
+
+Your values for one draw, checked move by move, the way the memos' "CA" marks
+work: a value that is wrong only because an earlier one was is a follow-through,
+not a second mistake. Send values by the result names `/models` shows; any you
+leave out are `missing`, and later moves then go on from what that move gives.
+
+```json
+POST /api/check/hyperbola_properties?seed=4
+{"values": {"x_asymptote": "4", "y_asymptote": "8", "m_x": "4", "m_y": "8",
+            "solution_set": "3 ≤ x < 4", "a_prime": "(−7 ; 12)"}}
+
+{"problem_id": "hyperbola_properties", "seed": 4,
+ "verdicts": [
+   {"ask": "M", "op": "hyperbola.read_asymptotes", "name": "x_asymptote", "status": "correct"},
+   {"ask": "M", "op": "hyperbola.read_asymptotes", "name": "y_asymptote", "status": "wrong"},
+   {"ask": "M", "op": "hyperbola.intersect", "name": "m_x", "status": "correct"},
+   {"ask": "M", "op": "hyperbola.intersect", "name": "m_y", "status": "follow_through"},
+   {"ask": "D", "op": "hyperbola.substitute", "name": "d_y", "status": "missing"},
+   ...
+   {"ask": "f_le_0", "op": "hyperbola.sign_region", "name": "solution_set", "status": "correct"},
+   ...
+   {"ask": "AA'", "op": "hyperbola.image", "name": "a_prime", "status": "correct"}, ...]}
+```
+
+A verdict's `status` is `correct`, `follow_through`, `wrong`, `missing` or
+`unreadable` (with `why`). `reveal: true` adds `expected` and `followed` (what the
+move gives from your own earlier values), as `/models` writes values.
+
+Values are typed as a student here writes them, not in SymPy notation: `2,5` or
+`2.5`, `121°`, `x = …` (its right-hand side), `√60`; a point `(3 ; 4)`; solutions
+`x = 2 or x = 6`; an interval `x ∈ (−3 ; −1]`, `[2 ; ∞)`, `−3 < x < −1`,
+`x ≤ 180`, pieces joined by `or` or `∪`. A record (a function by its
+coefficients) is a JSON object, and a list or a point may also be a JSON array; a
+truth is a JSON boolean; a label (`ge`, `30 < x ≤ 40`, `11:01`) a string, spacing
+and case aside. Where the model's value is a number, a value with a letter in it
+is `unreadable`.
 
 ## Please solve before you look
 
@@ -251,7 +295,7 @@ where each input is bounded. Over a limit is a `422` (or `413` for a body) whose
 | time | each draw and each grading is stopped at the site's per-page limit (10 s on the box), and a whole request at 100 s: a `503` naming the problem and seed, or how many seeds it got through |
 
 **`GET /api/problems`**, **`GET /api/ops`** and **`GET /api/models`**: nothing but
-the token.
+the token; `/problems` also takes `drafts`, a boolean.
 
 **`GET /api/variants/{problem_id}`**
 
@@ -280,6 +324,15 @@ the token.
 | `answers[i].value` | a string or a number, read by a whitelist (numbers, one-letter names, `+ − × ÷`, powers, brackets, `sqrt`, e-notation such as `1e-5`), never evaluated; text outside it scores as unreadable (`value_read: false`). Inside it, at most 200 characters, 60 digits in one number, nesting 20 deep, powers with numerator and denominator at most 10 and no power of a power, and at most about 200 terms when expanded (`(a+b+c+d)**10` is 286) |
 | `answers[i].reason` | free text, at most 300 characters, matched against the accepted wordings (substring matching, nothing run) |
 | `answers[i].reason_id` | a string; one off the menu is a wrong reason, not an error |
+| `reveal` | a boolean |
+
+**`POST /api/check/{problem_id}`** (a JSON body)
+
+| Input | Bound |
+|---|---|
+| `problem_id`, `seed` | as for `/api/models/{problem_id}` |
+| `values` | an object, at most 100 names, each one of the model's result names (`422` naming the others) |
+| a value | read by the shape of the model's value under that name. Every number in it goes through `/grade`'s whitelist and its limits; a point, a set of solutions or an interval is split on `;`, `or` and `∪` into at most 10 pieces first. A JSON array or object holds at most 50 items; a label is at most 40 characters with no brackets, quotes, dots or `=`. Text outside these is `unreadable`, not an error; over a limit is a `422` |
 | `reveal` | a boolean |
 
 `/grade` takes typed values. A type with a step answered some other way is refused
@@ -343,6 +396,11 @@ and none has been.
 
 ### 1.2
 
+- `GET /problems?drafts=1`: the draft papers too, each labelled as unstable seeds;
+  without the flag the reply is as before.
+- `POST /check/{problem_id}?seed=`: your values for a draw, a verdict per move,
+  with follow-through for a value that is right given an earlier mistake. Values
+  are typed in the notation taught here (`2,5`, `(3 ; 4)`, `x ∈ (−3 ; −1]`).
 - `GET /models` and `GET /models/{problem_id}?seed=`: a draw's model, its givens
   and each part's moves, every value as LaTeX and as text SymPy reads back.
 - `GET /ops`: the op catalogue, every operation's id and what it does in one line.
