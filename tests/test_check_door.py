@@ -8,7 +8,7 @@ from outside must reach ``check`` as what a reader built from it: the API's
 ``worksheets.grading.read_value`` (a whitelist walk over ``ast``, under ``LIMITS``),
 or the entry page's own number and point patterns (``worksheets.entry``).
 
-What these pin, ahead of ``POST /api/check`` (TASK-6):
+What these pin, for ``POST /api/check`` (``worksheets.model_check``) and the rest:
 
 - the hazard itself: raw text handed to ``check`` is evaluated by an op;
 - the reader hands back SymPy objects, never text;
@@ -31,10 +31,13 @@ from worksheets.grading import read_value
 ROOT = Path(__file__).parent.parent
 
 # Every module that calls model.check, and what its submitted values are built by.
-# The API's door (TASK-6) joins this list with worksheets.grading.read_value.
 CHECK_CALLERS = {
     "worksheets/entry.py": "its own patterns: numbers, points and menu choices",
     "srs/simulate.py": "simulated students: values the model drew, no outside text",
+    "worksheets/model_check.py": (
+        "worksheets.grading.read_value by the model value's shape, and "
+        "worksheets.maths_reader (points, solutions, intervals) built on it"
+    ),
 }
 
 # what turns text into an expression by running it: SymPy's parsers, by any name,
@@ -43,7 +46,13 @@ PARSERS = {"sympify", "parse_expr", "S"}
 BUILTINS = {"eval", "exec", "compile", "__import__"}
 
 # the modules outside text passes through on its way into the engine via the API
-API_PATH = ["demo/api.py", "worksheets/grading.py", "worksheets/variants.py"]
+API_PATH = [
+    "demo/api.py",
+    "worksheets/grading.py",
+    "worksheets/variants.py",
+    "worksheets/model_check.py",
+    "worksheets/maths_reader.py",
+]
 
 
 def _modules() -> list[Path]:
