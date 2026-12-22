@@ -282,6 +282,12 @@ the token.
 | `answers[i].reason_id` | a string; one off the menu is a wrong reason, not an error |
 | `reveal` | a boolean |
 
+`/grade` takes typed values. A type with a step answered some other way is refused
+whole, a `422` naming the step's kind, before anything is read. Those kinds are
+`choices` (a tap per blank), `points` (ticks against the memo's points) and
+`self_graded` (the student's own mark). `/answer_format` names each step's `kind`,
+so you can see beforehand which types `/grade` takes.
+
 **The site's routes** (no token; for completeness)
 
 | Route | Outside input and its bound |
@@ -340,6 +346,8 @@ and none has been.
 - `GET /models` and `GET /models/{problem_id}?seed=`: a draw's model, its givens
   and each part's moves, every value as LaTeX and as text SymPy reads back.
 - `GET /ops`: the op catalogue, every operation's id and what it does in one line.
+- `/grade` refuses a type with a step answered by taps, ticked points or a self-mark
+  (`422` naming the kind); it takes typed values only.
 - A fix: a number in e-notation (`1e-5`, `2.5e3`, `1E+4`, and a JSON number such
   as `0.00001`, which prints as `1e-05`) is read as that number, exactly. It used to
   read as the letter e: `1e-5` was e − 5, a wrong answer with no error. A bare `e`

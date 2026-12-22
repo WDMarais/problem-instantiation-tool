@@ -85,6 +85,20 @@ class GradeRequestError(ValueError):
     or a field of the wrong type. A malformed request, not a wrong answer."""
 
 
+class UntypedAnswerError(GradeRequestError):
+    """A type with a step answered otherwise than by a typed value (``UNTYPED_KINDS``:
+    taps, ticked points, a self-mark). ``grade`` reads typed values only, so it
+    refuses the type rather than read such a step's answer as one."""
+
+
+# step kinds whose answer is not a typed value, and how each is answered instead
+UNTYPED_KINDS = {
+    "choices": "a tap per blank",
+    "points": "ticks against the memo's points",
+    "self_graded": "the student's own mark",
+}
+
+
 class SeedOutOfScopeError(ValueError):
     """The seed's draw is one the problem's F1 predicate refuses, so it serves no
     variant to answer (see ``worksheets.variants``)."""
@@ -440,6 +454,13 @@ def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) ->
     the variants route, it is never the default.
     """
     slots = answer_format(problem_id)
+    if untyped := [s for s in slots if s["kind"] in UNTYPED_KINDS]:
+        kind = untyped[0]["kind"]
+        raise UntypedAnswerError(
+            f"{problem_id} step {untyped[0]['index']} is answered by "
+            f"{UNTYPED_KINDS[kind]} (kind {kind!r}); /grade takes typed values only, "
+            "so it does not grade this type yet"
+        )
     if seed < 1:
         raise GradeRequestError("seeds start at 1")
     if not isinstance(answers, list) or len(answers) != len(slots):
