@@ -57,6 +57,7 @@ from worksheets.grading import (
     answer_format,
     grade,
 )
+from worksheets.model_check import CheckRequestError, checked
 from worksheets.model_json import drawn_model
 from worksheets.paper import PAPERS
 from worksheets.variants import Variant, variants
@@ -542,3 +543,37 @@ def grade_answer(body: GradeRequest, who: Caller, guard: Guarded) -> dict:
     except (GradeRequestError, SeedOutOfScopeError) as e:
         raise HTTPException(422, str(e)) from e
     return _versioned(graded)
+
+
+class CheckRequest(BaseModel):
+    values: dict = Field(max_length=100)
+    reveal: bool = False
+
+
+@router.post("/check/{problem_id}")
+def check_values(
+    problem_id: str,
+    body: CheckRequest,
+    who: Caller,
+    guard: Guarded,
+    seed: Annotated[int, Query(ge=1, lt=10**MAX_SEED_DIGITS)],
+) -> dict:
+    """A student's values for one draw, by the result names ``/api/models/{id}``
+    gives, checked move by move: each ``correct``, ``follow_through`` (wrong, but
+    what the move gives from the student's own earlier values), ``wrong``,
+    ``missing`` or ``unreadable``. ``reveal`` adds the expected and followed values.
+    """
+    if problem_id not in PROBLEMS:
+        raise HTTPException(404, f"no problem type {problem_id!r}")
+    try:
+        family(problem_id)
+    except NoModelError as e:
+        raise HTTPException(404, f"{e}; GET /api/models lists them") from None
+    log.info("api: %s checked %s seed %d", who, problem_id, seed)
+    try:
+        verdicts = guard.run(checked, problem_id, seed, body.values, reveal=body.reveal)
+    except GenerationTimedOut:
+        raise _too_slow(f"checking {problem_id} seed {seed}", guard) from None
+    except (CheckRequestError, SeedOutOfScopeError) as e:
+        raise HTTPException(422, str(e)) from e
+    return _versioned(verdicts)
