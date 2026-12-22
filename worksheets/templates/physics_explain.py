@@ -17,12 +17,16 @@ from content.problems.evaporation_rate_explain import (
 from content.problems.evaporation_rate_explain import (
     evaporation_rate_explain,
 )
+from content.problems.fission_explain import FUELS, fission_explain
 from content.problems.gas_pressure_explain import SETTINGS as GAS_SETTINGS
 from content.problems.gas_pressure_explain import gas_pressure_explain
 from content.problems.impact_time_explain import SETTINGS as IMPACT_SETTINGS
 from content.problems.impact_time_explain import impact_time_explain
 from content.problems.impulse_define_explain import impulse_define_explain
+from content.problems.light_year_define_explain import light_year_define_explain
+from content.problems.nuclear_compare_explain import RIVALS, nuclear_compare_explain
 from content.problems.principal_focus_explain import principal_focus_explain
+from content.problems.water_heater_explain import HEATERS, water_heater_explain
 from worksheets.cards import ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.items import Explain
@@ -134,6 +138,81 @@ def template_gas_pressure_explain(
             f"{holder[0].upper()}{holder[1:]} is filled with {gas} and sealed. "
             f"Explain, in terms of particles, how the {gas} exerts a pressure on "
             f"{the_holder}."
+        ),
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(water_heater_explain)
+def template_water_heater_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Suggest one reason why a water heater at the same power now gives hotter
+    (or cooler) water (0625 2026 May/June P42 3(b)). The memo gives two reasons,
+    either one for the mark."""
+    heater, the_heater = HEATERS[params["heater"]]
+    explain = Explain.of(params, water_heater_explain.verifier_spec, lines=2)
+    return ProblemCard(
+        instruction=(
+            f"The heater in {heater} works at a fixed power. At another time, the "
+            f"water leaves {the_heater} {params['direction']} than before. Suggest "
+            "one reason why."
+        ),
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(light_year_define_explain)
+def template_light_year_define_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Define a light-year in words (0625 2026 May/June P42 11(c)(i)). The memo
+    gives the one point for the mark."""
+    explain = Explain.of(params, light_year_define_explain.verifier_spec, lines=2)
+    return ProblemCard(
+        instruction="Define a light-year, in words.",
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(fission_explain)
+def template_fission_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Describe what happens when heavy nuclei undergo fission in a power station
+    (0625 2026 May/June P42 10(a)(i)). The memo gives three points, a mark each."""
+    explain = Explain.of(params, fission_explain.verifier_spec, lines=4)
+    return ProblemCard(
+        instruction=(
+            f"In a nuclear power station, nuclei of {FUELS[params['fuel']]} undergo "
+            "fission. Describe what happens in this process."
+        ),
+        display_math="",
+        worked_steps=explain.memo_lines(),
+        response=explain,
+    )
+
+
+@registers(nuclear_compare_explain)
+def template_nuclear_compare_explain(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """One advantage and one disadvantage of nuclear power compared with another
+    resource (0625 2026 May/June P42 10(a)(iii)). The memo gives the advantages
+    and the disadvantages, any one of each for its mark."""
+    rival, _, _ = RIVALS[params["rival"]]
+    explain = Explain.of(params, nuclear_compare_explain.verifier_spec, lines=4)
+    return ProblemCard(
+        instruction=(
+            f"Electricity can be generated in a nuclear power station or by {rival}. "
+            "Give one advantage and one disadvantage of generating it from nuclear "
+            f"fuel, compared with {rival}."
         ),
         display_math="",
         worked_steps=explain.memo_lines(),
