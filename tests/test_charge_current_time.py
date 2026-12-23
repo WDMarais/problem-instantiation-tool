@@ -69,7 +69,13 @@ def test_the_source_numbers_reproduce_its_answers():
 )
 def test_marks_round_trip_through_the_verifier(typed, marks):
     inst = _eng().instantiate(
-        _ID, params={"current": Fraction(32, 10), "t": 120, "charge": Fraction(384)}
+        _ID,
+        params={
+            "setting": "lamp",
+            "current": Fraction(32, 10),
+            "t": 120,
+            "charge": Fraction(384),
+        },
     )
     rating = inst.verifier.rate(SolutionAttempt(steps=[SubmittedStep(typed)]))
     assert rating.marks_awarded == marks
