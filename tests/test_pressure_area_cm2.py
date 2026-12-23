@@ -74,6 +74,7 @@ def test_marks_round_trip_through_the_verifier(typed, marks):
     inst = _eng().instantiate(
         _ID,
         params={
+            "setting": "shoes",
             "area": 380,
             "weight": 530,
             "area_m2": Fraction(380, 10_000),

@@ -15,37 +15,71 @@ answers.
 **Marks**, engine-graded as one step: the formula or substitution (C1) and the
 answer (A2); a correct answer earns both.
 
-**The draw.** d is 1.0 × 10⁶ to 9.9 × 10⁹ light-years to 2 sf (the source:
-1.6 × 10⁸): from the nearest large galaxies to some of the farthest seen, every
-speed below light's. H₀ is the syllabus's value, 2.2 × 10⁻¹⁸ per second. Nothing
-is rejected.
+**The draw.** The source's setting only (``LIGHT_YEARS``): d is 1.0 × 10⁶ to
+9.9 × 10⁹ light-years to 2 sf (the source: 1.6 × 10⁸), from the nearest large
+galaxies to some of the farthest seen, every speed below light's. H₀ is the
+syllabus's value, 2.2 × 10⁻¹⁸ per second. Nothing is rejected. The same family
+over other units is ``hubble_law_speed``; this one is the paper slot's.
 """
 
 from __future__ import annotations
 
 import random
+from collections.abc import Callable, Sequence
 
 import sympy
 
+from content.settings import Grid, Setting, pick
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 H0 = sympy.Rational(22, 10) * sympy.Rational(1, 10**18)  # per second
+H0_KM_S_PER_MPC = 70  # the astronomers' unit: km/s per megaparsec
 LIGHT_YEAR = sympy.Rational(95, 10) * 10**15  # m
-MANTISSA_TENTHS = range(10, 100)  # 1.0 … 9.9
-EXPONENTS = (6, 7, 8, 9)
+MEGAPARSEC = sympy.Rational(309, 100) * 10**22  # m
+
+# a distance d = mantissa × 10^exponent, to 2 sf, in the setting's unit
+# ("light-years", "m" or "Mpc": both grids carry the distance's unit)
+MANTISSAS = Grid("1.0", "9.9", "0.1")
 
 
-def _gen(rng: random.Random) -> dict:
-    mantissa = sympy.Rational(rng.choice(MANTISSA_TENTHS), 10)
-    exponent = rng.choice(EXPONENTS)
-    d = mantissa * 10**exponent
-    metres = d * LIGHT_YEAR
-    return {
-        "mantissa": mantissa,
-        "exponent": exponent,
-        "metres": metres,
-        "speed": H0 * metres,
+def distance_grids(unit: str, exponents: Grid) -> tuple[dict, dict]:
+    """A setting's grids and units for a distance to 2 sf in ``unit``."""
+    return {"mantissa": MANTISSAS, "exponent": exponents}, {
+        "mantissa": unit,
+        "exponent": unit,
     }
+
+
+# the source's setting: a distance in light-years, H₀ per second
+LIGHT_YEARS = Setting("light-years", *distance_grids("light-years", Grid(6, 9)))
+
+# the metres in one of each distance unit
+TO_METRES = {"light-years": LIGHT_YEAR, "m": 1, "Mpc": MEGAPARSEC}
+
+
+def gen_in(settings: Sequence[Setting]) -> Callable[[random.Random], dict]:
+    """The generator over ``settings``: a setting and its distance, then
+    v = H₀d. With H₀ per second the distance goes to metres and the speed is in
+    m/s; in megaparsecs, H₀ is 70 km/s per Mpc and the speed is in km/s, and
+    ``metres`` is the same distance in metres (1 Mpc = 3.09 × 10²² m), kept so
+    every setting has the same params; no card prints it."""
+
+    def _gen(rng: random.Random) -> dict:
+        setting = pick(settings, rng)
+        given = setting.draw(rng)
+        unit = setting.units["mantissa"]
+        d = given["mantissa"] * 10 ** given["exponent"]
+        metres = d * TO_METRES[unit]
+        speed = H0_KM_S_PER_MPC * d if unit == "Mpc" else H0 * metres
+        return {
+            "setting": setting.name,
+            "mantissa": given["mantissa"],
+            "exponent": given["exponent"],
+            "metres": metres,
+            "speed": speed,
+        }
+
+    return _gen
 
 
 hubble_recession_speed = Problem(
@@ -53,7 +87,7 @@ hubble_recession_speed = Problem(
     type_id="hubble_recession_speed",
     name="A galaxy's recession speed by Hubble's law",
     artifact_type="practice",
-    problem_spec=_gen,
+    problem_spec=gen_in([LIGHT_YEARS]),
     verifier_spec=[
         {
             "kind": "rounded_equality",
