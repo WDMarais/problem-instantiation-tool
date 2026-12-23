@@ -1,6 +1,6 @@
 # Auditing the problem library at scale
 
-This is a brief for someone pointing a pipeline at our maths-problem generators. It
+This is a brief for someone pointing a pipeline at our problem generators. It
 assumes you will write code against a JSON endpoint rather than read pages, and that
 an LLM will do most of the reading. If you would rather work by eye, there is a
 separate brief for that (`qa-brief.md`) and a site at
@@ -8,10 +8,12 @@ separate brief for that (`qa-brief.md`) and a site at
 
 ## What the thing is
 
-We generate South African NSC-style maths problems. There is a library of about 150
-**problem types**. Each type is written by hand, once: its shape, what it gives and
-what it asks, the method, and the logic that produces the worked memo. None of that
-is improvised. What *is* decided fresh, every time a problem is asked for, is the
+We generate exam-style problems, mapped from real past papers: South African NSC
+Mathematics, Cambridge IGCSE Mathematics (0580) and, newer and smaller, IGCSE Physics
+(0625). There is a library of about 300 **problem types** (`/problems` lists them
+all), and more come as papers are mapped. Each type is written by hand, once: its
+shape, what it gives and what it asks, the method, and the logic that produces the
+worked memo. None of that is improvised. What *is* decided fresh, every time a problem is asked for, is the
 **values** — the coefficients, the points, the rates — drawn from a seed.
 
 So a "variant" is one draw of one type. Two students get the same question and the
