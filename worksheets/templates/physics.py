@@ -37,6 +37,9 @@ from content.problems.orbital_period_show import orbital_period_show
 from content.problems.pressure_area_cm2 import pressure_area_cm2
 from content.problems.pressure_on_area import SETTINGS as _PRESSURE_SETTINGS
 from content.problems.pressure_on_area import pressure_on_area
+from content.problems.resultant_force_acceleration import (
+    SETTINGS as _LIFT_OFF_SETTINGS,
+)
 from content.problems.resultant_force_acceleration import resultant_force_acceleration
 from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
 from content.problems.shower_heating import shower_heating
@@ -130,25 +133,60 @@ def _sci_exact(x, conv: Conventions) -> str:
     raise NonTerminatingDecimalError(f"{x} has no exact decimal form")
 
 
-def _plain_decimal(x) -> str:
-    """``x``, a terminating decimal, with every figure it has and no more:
-    ``0.35``, ``45000``."""
+def _plain_decimal(x, places: int | None = None) -> str:
+    """``x``, a terminating decimal: with ``places`` decimal places when given
+    (``0.50`` at 2, trailing zeros kept as significant figures), else with every
+    figure it has and no more (``0.35``, ``45000``)."""
     q = sympy.Rational(x)
-    text = format(Decimal(int(q.p)) / Decimal(int(q.q)), "f")
+    exact = Decimal(int(q.p)) / Decimal(int(q.q))
+    if places is not None:
+        fixed = exact.quantize(Decimal(1).scaleb(-places))
+        if fixed != exact:
+            raise NonTerminatingDecimalError(f"{x} has more than {places} places")
+        return format(fixed, "f")
+    text = format(exact, "f")
     return text.rstrip("0").rstrip(".") if "." in text else text
 
 
-def _given_tex(x, conv: Conventions) -> str:
-    """A given in math, grouped as the syllabus groups it: ``45\\,000``, ``0.35``."""
-    return _grouped_tex(_plain_decimal(x), conv)
+def _given_tex(x, conv: Conventions, places: int | None = None) -> str:
+    """A given in math, grouped as the syllabus groups it: ``45\\,000``, ``0.35``;
+    with ``places``, to that many decimal places (``0.50``)."""
+    return _grouped_tex(_plain_decimal(x, places), conv)
 
 
-def _given_text(x, conv: Conventions) -> str:
+def _given_text(x, conv: Conventions, places: int | None = None) -> str:
     """A given in prose: a whole number the syllabus leaves ungrouped as it is
-    (``530``), anything else in math (``$45\\,000$``, ``$0.35$``)."""
-    if sympy.Rational(x).q == 1 and abs(x) < conv.group_from:
+    (``530``), anything else in math (``$45\\,000$``, ``$0.35$``, ``$2.0$``)."""
+    whole = sympy.Rational(x).q == 1 and not places
+    if whole and abs(x) < conv.group_from:
         return str(int(x))
-    return f"${_given_tex(x, conv)}$"
+    return f"${_given_tex(x, conv, places)}$"
+
+
+def _places(setting, key: str) -> int:
+    """The decimal places ``setting`` prints its ``key`` given with."""
+    return setting.grids[key].places
+
+
+def _figures_shown(plain: str) -> int | None:
+    """The significant figures a given printed as ``plain`` shows, when its
+    decimal point settles them (``4.0`` has 2, ``0.030`` has 2); ``None`` for a
+    whole number, whose trailing zeros could go either way."""
+    if "." not in plain:
+        return None
+    return len(plain.replace("-", "").replace(".", "").lstrip("0"))
+
+
+def _converted_tex(si, plain: str, conv: Conventions) -> str:
+    """A given converted to its SI unit, exact, with at least the figures the
+    given showed: 4.0 MHz is ``4.0 \\times 10^{6}`` Hz, not ``4 \\times 10^{6}``."""
+    shown = _figures_shown(plain)
+    if _in_sci(si):
+        figures = next(f for f in range(1, 30) if _exact_at(si, f))
+        return _sci_tex(si, max(figures, shown or 0), conv)
+    if shown and (_figures_shown(_plain_decimal(si)) or shown) < shown:
+        return _sf_tex(si, shown, conv)
+    return _given_tex(si, conv)
 
 
 # ── 1(a)(ii): distance under a speed-time graph ───────────────────────────────
@@ -290,6 +328,7 @@ _LIFT_OFF_WORDS = {
 
 # the settings whose givens print in standard form, as the source's do
 _LIFT_OFF_SCI = {"rocket"}
+_LIFT_OFF_BY_NAME = {s.name: s for s in _LIFT_OFF_SETTINGS}
 
 
 @registers(rocket_resultant_acceleration)
@@ -316,8 +355,10 @@ def _lift_off_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
         m_tex, f_tex = _sci_tex(m, 2, conv), _sci_tex(force, 2, conv)
         m_text, f_text = f"${m_tex}$", f"${f_tex}$"
     else:
-        m_tex, f_tex = _given_tex(m, conv), _given_tex(force, conv)
-        m_text, f_text = _given_text(m, conv), _given_text(force, conv)
+        on = _LIFT_OFF_BY_NAME[params["setting"]]
+        m_dp, f_dp = _places(on, "m"), _places(on, "force")
+        m_tex, f_tex = _given_tex(m, conv, m_dp), _given_tex(force, conv, f_dp)
+        m_text, f_text = _given_text(m, conv, m_dp), _given_text(force, conv, f_dp)
     g = conv.num_tex("9.8")
     resultant = _given_tex(params["resultant"], conv)
     full = [
@@ -589,11 +630,14 @@ def template_force_from_momentum(
     return _impulse_card(params, detail, conv)
 
 
-def _si_line(symbol: str, x, unit: str, si_unit: str, power: int, conv) -> tuple:
-    """The memo line taking a given to its SI unit, and the SI value's TeX."""
-    x_tex = _given_tex(x, conv)
+def _si_line(
+    symbol: str, x, unit: str, si_unit: str, power: int, conv, places=None
+) -> tuple:
+    """The memo line taking a given to its SI unit, and the SI value's TeX (the
+    given printed to ``places`` decimal places when given)."""
+    x_tex = _given_tex(x, conv, places)
     si = sympy.Rational(x) * sympy.Integer(10) ** power
-    si_tex = _sci_exact(si, conv) if _in_sci(si) else _given_tex(si, conv)
+    si_tex = _converted_tex(si, _plain_decimal(x, places), conv)
     scaled = rf"{x_tex} \times 10^{{{power}}}"
     line = rf"{symbol} = {x_tex}\ \text{{{unit}}} = {scaled}\ \text{{{si_unit}}}"
     if si_tex != scaled:  # 4 MHz is 4 × 10⁶ Hz already: no third form
@@ -603,12 +647,14 @@ def _si_line(symbol: str, x, unit: str, si_unit: str, power: int, conv) -> tuple
 
 def _impulse_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
     setting = params["setting"]
-    units = _IMPULSE_BY_NAME[setting].units
-    m, v_tex = params["m"], _dec_exact(params["v"], conv)
+    on = _IMPULSE_BY_NAME[setting]
+    units, m_dp = on.units, _places(on, "m")
+    m, v_tex = params["m"], _given_tex(params["v"], conv, _places(on, "v"))
     t_tex = _sf_tex(params["t"], 2, conv)
-    full, m_si, t_si = [], _given_tex(m, conv), t_tex
+    full, m_si, t_si = [], _given_tex(m, conv, m_dp), t_tex
     if units["m"] in _TO_KG_POWER:
-        line, m_si = _si_line("m", m, units["m"], "kg", _TO_KG_POWER[units["m"]], conv)
+        p = _TO_KG_POWER[units["m"]]
+        line, m_si = _si_line("m", m, units["m"], "kg", p, conv, m_dp)
         full.append(line)
     if units["t"] in _TO_S_POWER:
         p = _TO_S_POWER[units["t"]]
@@ -624,7 +670,7 @@ def _impulse_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
     ]
     return ProblemCard(
         instruction=_IMPULSE_WORDS[setting].format(
-            m=_given_text(m, conv), v=v_tex, t=t_tex
+            m=_given_text(m, conv, m_dp), v=v_tex, t=t_tex
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
@@ -690,12 +736,13 @@ def template_pressure_on_area(
 def _pressure_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
     setting = params["setting"]
     area, weight = params["area"], params["weight"]
-    unit = _PRESSURE_BY_NAME[setting].units["area"]
-    area_tex, weight_tex = _given_tex(area, conv), _given_tex(weight, conv)
+    on = _PRESSURE_BY_NAME[setting]
+    unit, a_dp, w_dp = on.units["area"], _places(on, "area"), _places(on, "weight")
+    area_tex, weight_tex = _given_tex(area, conv, a_dp), _given_tex(weight, conv, w_dp)
     full = []
     if unit in _TO_M2_POWER:
         m2 = params["area_m2"]
-        area_m2 = _sci_exact(m2, conv) if _in_sci(m2) else _dec_exact(m2, conv)
+        area_m2 = _converted_tex(m2, _plain_decimal(area, a_dp), conv)
         tex_unit = unit.replace("²", "")
         full.append(
             rf"A = {area_tex}\ \text{{{tex_unit}}}^2 = {area_tex} \times "
@@ -710,7 +757,7 @@ def _pressure_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
     ]
     return ProblemCard(
         instruction=_PRESSURE_WORDS[setting].format(
-            weight=_given_text(weight, conv), area=_given_text(area, conv)
+            weight=_given_text(weight, conv, w_dp), area=_given_text(area, conv, a_dp)
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
@@ -776,26 +823,27 @@ def template_wavelength_from_wave_speed(
 
 def _wave_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
     setting = params["setting"]
-    units = _WAVE_BY_NAME[setting].units
+    on = _WAVE_BY_NAME[setting]
+    units, f_dp, v_dp = on.units, _places(on, "f"), _places(on, "v")
     f, v = params["f"], params["v"]
     # a speed of light prints in standard form, as the papers give it
-    v_tex = _sci_tex(v, 2, conv) if _in_sci(v) else _given_tex(v, conv)
-    v_text = f"${v_tex}$" if _in_sci(v) else _given_text(v, conv)
-    full, f_si, v_si = [], _given_tex(f, conv), v_tex
+    v_tex = _sci_tex(v, 2, conv) if _in_sci(v) else _given_tex(v, conv, v_dp)
+    v_text = f"${v_tex}$" if _in_sci(v) else _given_text(v, conv, v_dp)
+    full, f_si, v_si = [], _given_tex(f, conv, f_dp), v_tex
     if units["f"] in _TO_HZ_POWER:
         p = _TO_HZ_POWER[units["f"]]
-        line, f_si = _si_line("f", f, units["f"], "Hz", p, conv)
+        line, f_si = _si_line("f", f, units["f"], "Hz", p, conv, f_dp)
         full.append(line)
     if units["v"] in _TO_M_PER_S_POWER:
         p = _TO_M_PER_S_POWER[units["v"]]
-        line, v_si = _si_line("v", v, units["v"], "m/s", p, conv)
+        line, v_si = _si_line("v", v, units["v"], "m/s", p, conv, v_dp)
         full.append(line)
     full += [
         MemoLine(rf"\lambda = \frac{{v}}{{f}} = \frac{{{v_si}}}{{{f_si}}}", engine=1),
         MemoLine("= " + _phys_answer(params["wavelength"], 2, conv, "m"), engine=1),
     ]
     return ProblemCard(
-        instruction=_WAVE_WORDS[setting].format(f=_given_text(f, conv), v=v_text),
+        instruction=_WAVE_WORDS[setting].format(f=_given_text(f, conv, f_dp), v=v_text),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
     )
@@ -869,11 +917,6 @@ def template_charge_from_current(
     return _charge_card(params, detail, conv)
 
 
-def _si_tex(x, conv: Conventions) -> str:
-    """A converted value, exact: standard form when large or small, else as it is."""
-    return _sci_exact(x, conv) if _in_sci(x) else _given_tex(x, conv)
-
-
 def _unit_tex(unit: str) -> str:
     return _CHARGE_UNIT_TEX.get(unit, rf"\text{{{unit}}}")
 
@@ -889,7 +932,8 @@ def _charge_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
         current_tex = _sci_tex(current, 2, conv)
     else:
         current_tex = _given_tex(current, conv)
-    t_tex = _given_tex(t, conv)
+    t_dp = _places(_CHARGE_BY_NAME[setting], "t")
+    t_tex = _given_tex(t, conv, t_dp)
     current_text = _given_text(current, conv) if form == "whole" else f"${current_tex}$"
     full = []
     factors = {"current": (TO_AMPS, "A"), "t": (TO_SECONDS, "s")}
@@ -899,7 +943,8 @@ def _charge_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
         unit = units[key]
         if unit == base:
             continue
-        si = _si_tex(params[key] * table[unit], conv)
+        plain = _plain_decimal(params[key], t_dp if key == "t" else None)
+        si = _converted_tex(params[key] * table[unit], plain, conv)
         symbol = "I" if key == "current" else "t"
         full.append(
             rf"{symbol} = {value_tex}\ {_unit_tex(unit)} = {value_tex} \times "
@@ -912,7 +957,7 @@ def _charge_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
     ]
     return ProblemCard(
         instruction=_CHARGE_WORDS[setting].format(
-            current=current_text, t=_given_text(t, conv)
+            current=current_text, t=_given_text(t, conv, t_dp)
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],

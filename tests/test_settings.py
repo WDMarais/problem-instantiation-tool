@@ -65,3 +65,17 @@ def test_no_settings_or_a_repeated_name_raises(names):
     settings = [Setting(n, {"a": Grid(1, 2)}, {"a": "N"}) for n in names]
     with pytest.raises(SettingError):
         pick(settings, random.Random(0))
+
+
+@pytest.mark.parametrize(
+    "grid, places",
+    [
+        (Grid(150, 600), 0),
+        (Grid("0.30", "0.70", "0.05"), 2),
+        (Grid("0.080", "0.250", "0.010"), 3),
+        (Grid("2.0", "12.0", "0.5"), 1),
+        (Grid("0.5", "4.0", "0.5"), 1),
+    ],
+)
+def test_places_is_the_most_any_bound_is_written_with(grid, places):
+    assert grid.places == places
