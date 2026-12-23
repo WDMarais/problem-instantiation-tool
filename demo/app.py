@@ -119,6 +119,8 @@ app = FastAPI(
     title="problem-instantiation-tool demo",
     docs_url=None,
     redoc_url=None,
+    # the schema would list every /api route to anyone, token or not
+    openapi_url=None,
     lifespan=_lifespan,
 )
 # the API runs its draws and gradings through the same guard (demo/api.py _guard)

@@ -33,6 +33,7 @@ import re
 import secrets
 import time
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -42,7 +43,8 @@ from fastapi.exception_handlers import (
     request_validation_exception_handler,
 )
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
+from markdown_it import MarkdownIt
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -608,3 +610,36 @@ def check_values(
     except (CheckRequestError, SeedOutOfScopeError) as e:
         raise HTTPException(422, str(e)) from e
     return _versioned(verdicts)
+
+
+# ── the brief, as a page ──────────────────────────────────────────────────────
+
+BRIEF = Path(__file__).resolve().parents[1] / "docs" / "api-brief.md"
+_GUIDE_CSS = (
+    "body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;"
+    "padding:0 1rem;color:#222}code,pre{font:14px/1.4 ui-monospace,monospace}"
+    "pre{background:#f4f4f4;padding:.75rem;overflow-x:auto}"
+    "table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.25rem .5rem}"
+    ".version{color:#666}"
+)
+
+
+@lru_cache(maxsize=1)
+def _guide_html() -> str:
+    """docs/api-brief.md as one page: the brief the token holders get, so the page
+    and the deployed code come from the same commit. Raw HTML in the Markdown is
+    escaped, not passed through."""
+    md = MarkdownIt("commonmark", {"html": False}).enable("table")
+    body = md.render(BRIEF.read_text(encoding="utf-8"))
+    return (
+        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f"<title>API guide</title><style>{_GUIDE_CSS}</style></head><body>"
+        f'<p class="version">api_version {API_VERSION}</p>{body}</body></html>'
+    )
+
+
+@router.get("/guide", response_class=HTMLResponse)
+def guide(who: Caller) -> HTMLResponse:
+    """The brief, rendered: behind the token like every route under /api."""
+    return HTMLResponse(_guide_html(), headers={"X-API-Version": API_VERSION})

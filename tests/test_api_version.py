@@ -63,13 +63,25 @@ GOOD = {
 }
 
 
+# routes that answer with a page, not JSON: the version is in a header and the text
+PAGES = {("GET", "/api/guide"): "/api/guide"}
+
+
 def _routes() -> set[tuple[str, str]]:
     return {(m, r.path) for r in api_router.routes for m in r.methods}
 
 
 def test_every_route_on_the_router_has_a_case_here():
     # a route added later (TASK-4 to TASK-6) fails here until it is given one
-    assert _routes() == set(GOOD)
+    assert _routes() == set(GOOD) | set(PAGES)
+
+
+@pytest.mark.parametrize("route", sorted(PAGES), ids=lambda r: f"{r[0]} {r[1]}")
+def test_every_page_carries_the_version(token, route):
+    r = client.request(route[0], PAGES[route], headers=token)
+    assert r.status_code == 200, r.text
+    assert r.headers["x-api-version"] == API_VERSION
+    assert f"api_version {API_VERSION}" in r.text
 
 
 @pytest.mark.parametrize("route", sorted(GOOD), ids=lambda r: f"{r[0]} {r[1]}")
