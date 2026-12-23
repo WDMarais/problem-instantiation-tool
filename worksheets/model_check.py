@@ -7,6 +7,10 @@ the student's own values, and an op may hand an input to SymPy, so outside text
 never reaches it as text (``tests/test_check_door.py``). Each submitted value is
 read by the shape of the model's value under the same name:
 
+Text is read in the notation of the type's syllabus (``worksheets.syllabus``): the
+NSC forms below, or Cambridge's, with a decimal point and ``(3, 4)``
+(``worksheets.maths_reader``). The reply names the notation it read with.
+
 - a number or expression: ``worksheets.grading.read_value``, under its ``LIMITS``
   (``2,5``, ``121°``, ``x = …``, ``√60``); where the model's value is a number, a
   value with a letter in it is unreadable, so no op meets a sort of value no draw
@@ -51,12 +55,15 @@ from worksheets.grading import (
     read_value,
 )
 from worksheets.maths_reader import (
+    Notation,
+    notation_for,
     read_interval,
     read_point,
     read_points,
     read_solutions,
 )
 from worksheets.model_json import value_json
+from worksheets.syllabus import syllabus_of
 from worksheets.variants import _engine
 
 MAX_ITEMS = 50  # in one submitted array or object; the largest model value has 21
@@ -107,8 +114,9 @@ def _is_point_set(v: Any) -> bool:
     )
 
 
-def _read(raw: Any, like: Any) -> Any:
-    """``raw`` read as the same kind of value as the model's ``like``."""
+def _read(raw: Any, like: Any, notation: Notation) -> Any:
+    """``raw`` read as the same kind of value as the model's ``like``, text in
+    ``notation``."""
     if isinstance(like, bool):
         if not isinstance(raw, bool):
             raise _Unreadable("want true or false")
@@ -122,18 +130,18 @@ def _read(raw: Any, like: Any) -> Any:
         # "30<x≤40" for "30 < x ≤ 40", "Larger" for "larger": the same label
         return like if _label_key(raw) == _label_key(like) else raw
     if isinstance(like, tuple) and isinstance(raw, str) and all(map(_is_number, like)):
-        return _text(raw, read_point, len(like))
+        return _text(raw, read_point, len(like), notation)
     if (
         isinstance(like, frozenset)
         and isinstance(raw, str)
         and all(map(_is_number, like))
     ):
-        values = _text(raw, read_solutions)
+        values = _text(raw, read_solutions, notation)
         if any(v.free_symbols for v in values):
             raise _Unreadable("want numbers")
         return values
     if isinstance(raw, str) and _is_point_set(like):
-        points = _text(raw, read_points, len(next(iter(like))))
+        points = _text(raw, read_points, len(next(iter(like))), notation)
         if isinstance(like, frozenset):
             return frozenset(tuple(p) for p in points)
         return points
@@ -144,22 +152,25 @@ def _read(raw: Any, like: Any) -> Any:
             if not like:
                 raise _Unreadable("the empty set has no items to read")
             some = next(iter(like))
-            return frozenset(_read(r, some) for r in raw)
+            return frozenset(_read(r, some, notation) for r in raw)
         if len(raw) != len(like):
             raise _Unreadable(f"want {len(like)} items")
-        return type(like)(_read(r, x) for r, x in zip(raw, like))
+        return type(like)(_read(r, x, notation) for r, x in zip(raw, like))
     if isinstance(like, dict):
         if not isinstance(raw, dict) or set(raw) != set(like):
             raise _Unreadable(f"want an object with {sorted(like)}")
-        return {k: _read(raw[k], like[k]) for k in like}
+        return {k: _read(raw[k], like[k], notation) for k in like}
     if isinstance(like, sympy.Set):
         if not isinstance(raw, str):
             raise _Unreadable("want an interval as text, such as x ∈ (−3 ; −1]")
-        return _text(raw, read_interval)
+        return _text(raw, read_interval, notation)
     if isinstance(like, (int, float, sympy.Expr)):
         if isinstance(raw, bool) or not isinstance(raw, (str, int, float)):
             raise _Unreadable("want a string or a number")
-        value = _text(raw, read_value)
+        try:
+            value = read_value(raw, decimal_comma=notation.decimal_comma)
+        except UnreadableValueError as e:
+            raise _Unreadable(str(e)) from e
         if _is_number(like) and value.free_symbols:
             raise _Unreadable("want a number")
         return value
@@ -181,6 +192,7 @@ def checked(problem_id: str, seed: int, values: Any, *, reveal: bool = False) ->
         raise SeedOutOfScopeError(f"{problem_id} seed {seed}: {'; '.join(reasons)}")
     model = f.model(instance.params)
     expected = model.results()
+    notation = notation_for(syllabus_of(problem_id))
     if unknown := set(values) - set(expected):
         raise CheckRequestError(
             f"{problem_id} has no results named {sorted(unknown)[:10]}; "
@@ -189,7 +201,7 @@ def checked(problem_id: str, seed: int, values: Any, *, reveal: bool = False) ->
     submitted, unreadable = {}, {}
     for name, raw in values.items():
         try:
-            submitted[name] = _read(raw, expected[name])
+            submitted[name] = _read(raw, expected[name], notation)
         except _Unreadable as e:
             unreadable[name] = str(e)
         except ValueOverLimitError as e:
@@ -209,4 +221,9 @@ def checked(problem_id: str, seed: int, values: Any, *, reveal: bool = False) ->
             verdict["expected"] = value_json(v.expected)
             verdict["followed"] = None if v.followed is None else value_json(v.followed)
         verdicts.append(verdict)
-    return {"problem_id": problem_id, "seed": seed, "verdicts": verdicts}
+    return {
+        "problem_id": problem_id,
+        "seed": seed,
+        "notation": notation.name,
+        "verdicts": verdicts,
+    }

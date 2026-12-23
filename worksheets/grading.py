@@ -197,10 +197,14 @@ def _walk(node: ast.AST) -> sympy.Expr:
     raise UnreadableValueError(f"{type(node).__name__} is not part of a value")
 
 
-def read_value(text: str | int | float) -> sympy.Expr:
+def read_value(text: str | int | float, *, decimal_comma: bool = True) -> sympy.Expr:
     """A typed value as SymPy, built by walking its syntax tree and never by
     evaluating it: ``121``, ``121°``, ``2,5``, ``9/7``, ``90 - 2y``, ``√60``,
     ``x = 121°`` (the right-hand side).
+
+    ``decimal_comma`` is the NSC's ``2,5``. Without it (Cambridge, which writes
+    ``2.5``) a comma between digits is unreadable rather than guessed at: there it
+    could as well be a thousands separator or a list.
 
     Raises ``UnreadableValueError`` for anything else. A JSON number is read
     through its printed digits, as typed text is.
@@ -215,7 +219,12 @@ def read_value(text: str | int | float) -> sympy.Expr:
     s = unicodedata.normalize("NFKC", text).rpartition("=")[2]
     s = _DEGREES.sub(" ", s)  # before the glyphs, which make ^\circ a power
     s = _BARE_ROOT.sub(r"sqrt(\1)", s).translate(_GLYPHS)
-    s = _DECIMAL_COMMA.sub(".", s)
+    if decimal_comma:
+        s = _DECIMAL_COMMA.sub(".", s)
+    elif _DECIMAL_COMMA.search(s):
+        raise UnreadableValueError(
+            f"{text!r}: a comma in a number; write a decimal with a point (2.5)"
+        )
     s = _E_NOTATION.sub(_exact_number, s)
     s = _LEADING_ZEROS.sub("", s)
     s = _IMPLICIT.sub("*", s.strip())
@@ -347,9 +356,9 @@ def _terminates(value: Any) -> bool:
     return den == 1
 
 
-def _submitted(slot: dict, answer: Any) -> tuple[Any, bool]:
+def _submitted(slot: dict, answer: Any, decimal_comma: bool) -> tuple[Any, bool]:
     """One answer entry as the value the verifier grades, and whether the typed
-    value could be read at all."""
+    value could be read at all (``decimal_comma`` as ``read_value`` takes it)."""
     where = f"answer {slot['index']}"
     if not isinstance(answer, dict) or "value" not in answer:
         raise GradeRequestError(f"{where}: want an object with a 'value'")
@@ -360,7 +369,7 @@ def _submitted(slot: dict, answer: Any) -> tuple[Any, bool]:
     if not isinstance(raw, str | int | float) or isinstance(raw, bool):
         raise GradeRequestError(f"{where}: 'value' is a string or a number")
     try:
-        value, read = read_value(raw), True
+        value, read = read_value(raw, decimal_comma=decimal_comma), True
     except UnreadableValueError:
         value, read = _NEVER_EQUAL, False
     except ValueOverLimitError as e:
@@ -473,7 +482,15 @@ def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) ->
     if predicate is not None and (reasons := predicate(instance)):
         raise SeedOutOfScopeError(f"{problem_id} seed {seed}: {'; '.join(reasons)}")
 
-    submitted = [_submitted(slot, a) for slot, a in zip(slots, answers)]
+    # a 0580 or 0625 type's students write 2.5, and 2,5 is not a number there.
+    # Imported here: maths_reader reads its numbers through this module.
+    from worksheets.maths_reader import notation_for
+    from worksheets.syllabus import syllabus_of
+
+    notation = notation_for(syllabus_of(problem_id))
+    submitted = [
+        _submitted(slot, a, notation.decimal_comma) for slot, a in zip(slots, answers)
+    ]
     rating = instance.verifier.rate(
         SolutionAttempt(steps=[SubmittedStep(value) for value, _ in submitted])
     )
@@ -503,6 +520,7 @@ def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) ->
     return {
         "problem_id": problem_id,
         "seed": seed,
+        "notation": notation.name,
         "marks_awarded": rating.marks_awarded,
         "marks_possible": rating.marks_possible,
         "steps": steps,
