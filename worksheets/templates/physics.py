@@ -16,6 +16,7 @@ import sympy
 
 from content.problems.celsius_from_kelvin import celsius_from_kelvin
 from content.problems.charge_current_time import charge_current_time
+from content.problems.flow_heating import flow_heating
 from content.problems.hubble_recession_speed import hubble_recession_speed
 from content.problems.impulse_resultant_force import impulse_resultant_force
 from content.problems.kelvin_to_celsius import kelvin_to_celsius
@@ -289,7 +290,35 @@ def _kelvin_card(params: dict) -> ProblemCard:
     )
 
 
-# ── 3(a): an electric shower ───────────────────────────────────────────────────
+# ── 3(a): water heated as it flows ─────────────────────────────────────────────
+
+
+# what each setting prints: the stem ({t_in} and {t_out} the water's
+# temperatures in and out) and the heater, as the parts name it
+_FLOW_WORDS = {
+    "shower": (
+        "Water enters an electric shower at {t_in} °C and leaves it at {t_out} °C.",
+        "the shower",
+    ),
+    "tap heater": (
+        "An electric heater under a kitchen sink heats water on its way to the "
+        "tap. The water enters the heater at {t_in} °C and leaves it at "
+        "{t_out} °C.",
+        "the heater",
+    ),
+    "combi boiler": (
+        "A gas boiler heats the water for a home's hot taps as the water flows "
+        "through it. The water enters the boiler at {t_in} °C and leaves it at "
+        "{t_out} °C.",
+        "the boiler",
+    ),
+    "pool heater": (
+        "A pump sends water from a swimming pool through a heater and back to the "
+        "pool. The water enters the heater at {t_in} °C and leaves it at "
+        "{t_out} °C.",
+        "the heater",
+    ),
+}
 
 
 @registers(shower_heating)
@@ -299,24 +328,40 @@ def template_shower_heating(
     """Compound (shared-stem) card for Cambridge 0625 2026 May/June P42 3(a):
     the water's mass (show), the energy, the power
     (``content/problems/shower_heating.py``)."""
+    return _flow_card(shower_heating, params, detail, conv)
+
+
+@registers(flow_heating)
+def template_flow_heating(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same compound card over every heater of
+    ``content/problems/flow_heating.py``: the mass (show), the energy, the
+    power."""
+    return _flow_card(flow_heating, params, detail, conv)
+
+
+def _flow_card(problem, params: dict, detail: str, conv: Conventions) -> ProblemCard:
+    stem, _ = _FLOW_WORDS[params["setting"]]
     return ProblemCard(
-        instruction=(
-            f"Water enters an electric shower at {params['t_in']} °C and leaves it "
-            f"at {params['t_out']} °C."
-        ),
+        instruction=stem.format(t_in=params["t_in"], t_out=params["t_out"]),
         display_math="",
         worked_steps=[],
         subparts=compose_parts(
-            bind_conv(SHOWER_HEATING_PARTS, conv), shower_heating, params, detail
+            bind_conv(SHOWER_HEATING_PARTS, conv), problem, params, detail
         ),
     )
 
 
 def _shower_minutes(p: dict, conv: Conventions) -> str:
-    return conv.num_text(f"{p['minutes']}.0")
+    """The time to 2 sf, as the source prints its 4.0: ``4.0``, ``35``."""
+    if p["minutes"] < 10:
+        return conv.num_text(f"{p['minutes']}.0")
+    return str(p["minutes"])
 
 
 def _shower_heating_mass(p: dict, *, conv: Conventions) -> PartText:
+    _, heater = _FLOW_WORDS[p["setting"]]
     rate = _sf_tex(p["rate"], 2, conv)
     minutes = _shower_minutes(p, conv)
     shown = _sf_tex(p["mass_shown"], 2, conv)
@@ -324,7 +369,7 @@ def _shower_heating_mass(p: dict, *, conv: Conventions) -> PartText:
     if p["mass"] != p["mass_shown"]:
         last += rf" \approx {shown}\ \text{{kg}}"
     return PartText(
-        f"The density of water is 1000 kg/m³. Water flows through the shower at "
+        f"The density of water is 1000 kg/m³. Water flows through {heater} at "
         f"${rate}$ m³/min. Show that the mass of water that flows through it in "
         f"{minutes} minutes is ${shown}$ kg.",
         [
@@ -355,11 +400,12 @@ def _shower_heating_energy(p: dict, *, conv: Conventions) -> PartText:
 
 
 def _shower_heating_power(p: dict, *, conv: Conventions) -> PartText:
+    _, heater = _FLOW_WORDS[p["setting"]]
     minutes = _shower_minutes(p, conv)
     energy = _grouped_tex(str(p["energy"]), conv)  # exact: round only at the end
     return PartText(
         f"The energy is transferred to the water in {minutes} minutes. Calculate "
-        f"the power of the shower.",
+        f"the power of {heater}.",
         [
             MemoLine(
                 rf"P = \frac{{E}}{{t}} = \frac{{{energy}}}{{{minutes} \times 60}}"
