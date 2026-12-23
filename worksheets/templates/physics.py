@@ -24,6 +24,7 @@ from content.problems.pressure_on_area import SETTINGS as _PRESSURE_SETTINGS
 from content.problems.pressure_on_area import pressure_on_area
 from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
 from content.problems.shower_heating import shower_heating
+from content.problems.speed_time_distance import speed_time_distance
 from content.problems.vt_graph_distance import vt_graph_distance
 from content.problems.wave_wavelength import wave_wavelength
 from problem_instantiation_tool.verifier import rounded_text
@@ -133,6 +134,41 @@ def _given_text(x, conv: Conventions) -> str:
 # ── 1(a)(ii): distance under a speed-time graph ───────────────────────────────
 
 
+# what each setting prints: {vehicle} moves, rising to {v} m/s at {t} s; each
+# keeps the numbers in the same order (v, then t, 0 and t again)
+_VT_WORDS = {
+    "road": (
+        "The graph shows how the speed of a {vehicle} changes during a journey. It "
+        "starts from rest and its speed rises steadily to {v} m/s at time = {t} s. "
+        "Calculate the distance travelled between time = 0 and time = {t} s."
+    ),
+    "cyclist": (
+        "The graph shows how the speed of a cyclist changes during a ride. The "
+        "cyclist starts from rest and the speed rises steadily to {v} m/s at "
+        "time = {t} s. Calculate the distance the cyclist travels between time = 0 "
+        "and time = {t} s."
+    ),
+    "sprinter": (
+        "The graph shows how the speed of a sprinter changes during a race. The "
+        "sprinter starts from rest and the speed rises steadily to {v} m/s at "
+        "time = {t} s. Calculate the distance the sprinter runs between time = 0 "
+        "and time = {t} s."
+    ),
+    "cheetah": (
+        "The graph shows how the speed of a cheetah changes during a chase. It "
+        "starts from rest and its speed rises steadily to {v} m/s at time = {t} s. "
+        "Calculate the distance the cheetah runs between time = 0 and "
+        "time = {t} s."
+    ),
+    "aircraft": (
+        "The graph shows how the speed of an aircraft changes during a flight. It "
+        "starts from rest on the runway and its speed rises steadily to {v} m/s "
+        "at time = {t} s. Calculate the distance the aircraft travels between "
+        "time = 0 and time = {t} s."
+    ),
+}
+
+
 @registers(vt_graph_distance)
 def template_vt_graph_distance(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
@@ -140,6 +176,19 @@ def template_vt_graph_distance(
     """The card for Cambridge 0625 2026 May/June P42 1(a)(ii): the area of the
     triangle under the graph's first part
     (``content/problems/vt_graph_distance.py``)."""
+    return _vt_card(params, detail, conv)
+
+
+@registers(speed_time_distance)
+def template_speed_time_distance(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same card over every setting of
+    ``content/problems/speed_time_distance.py``."""
+    return _vt_card(params, detail, conv)
+
+
+def _vt_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
     t, v = params["t"], params["v"]
     full = [
         r"\text{distance} = \text{area under the graph}",
@@ -147,11 +196,8 @@ def template_vt_graph_distance(
         MemoLine("= " + _phys_answer(params["distance"], 2, conv, "m"), engine=1),
     ]
     return ProblemCard(
-        instruction=(
-            f"The graph shows how the speed of a {params['vehicle']} changes during "
-            f"a journey. It starts from rest and its speed rises steadily to {v} m/s "
-            f"at time = {t} s. Calculate the distance travelled between time = 0 "
-            f"and time = {t} s."
+        instruction=_VT_WORDS[params["setting"]].format(
+            vehicle=params["vehicle"], v=v, t=t
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
