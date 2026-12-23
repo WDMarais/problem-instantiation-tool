@@ -21,6 +21,7 @@ from content.problems.charge_current_time import (
 )
 from content.problems.charge_from_current import SETTINGS as _CHARGE_SETTINGS
 from content.problems.charge_from_current import charge_from_current
+from content.problems.hubble_law_speed import hubble_law_speed
 from content.problems.hubble_recession_speed import hubble_recession_speed
 from content.problems.impulse_resultant_force import impulse_resultant_force
 from content.problems.kelvin_to_celsius import kelvin_to_celsius
@@ -648,22 +649,62 @@ def template_hubble_recession_speed(
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 11(c)(ii): the distance in
     metres, then v = H₀d (``content/problems/hubble_recession_speed.py``)."""
-    d = _sci_tex(params["mantissa"] * 10 ** params["exponent"], 2, conv)
-    ly = rf"{conv.num_tex('9.5')} \times 10^{{15}}"
+    return _hubble_card(params, detail, conv)
+
+
+@registers(hubble_law_speed)
+def template_hubble_law_speed(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same card in every unit of ``content/problems/hubble_law_speed.py``:
+    light-years to metres first, or v = H₀d straight from metres or megaparsecs."""
+    return _hubble_card(params, detail, conv)
+
+
+def _hubble_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
+    setting = params["setting"]
+    d_value = params["mantissa"] * 10 ** params["exponent"]
     h0 = rf"{conv.num_tex('2.2')} \times 10^{{-18}}"
-    metres = _sci_exact(params["metres"], conv) + r"\ \text{m}"
-    full = [
-        rf"d = {d} \times {ly} = {metres}"
-        r" \quad \text{(the exam expects 1 light-year from memory)}",
-        MemoLine(rf"v = H_0 d = {h0} \times {d} \times {ly}", engine=1),
-        MemoLine("= " + _phys_answer(params["speed"], 2, conv, "m/s"), engine=1),
-    ]
-    return ProblemCard(
-        instruction=(
+    if setting == "megaparsecs":
+        d, d_text = _given_tex(d_value, conv), _given_text(d_value, conv)
+        full = [
+            MemoLine(rf"v = H_0 d = 70 \times {d}", engine=1),
+            MemoLine("= " + _phys_answer(params["speed"], 2, conv, "km/s"), engine=1),
+        ]
+        instruction = (
+            f"Astronomers measure the distance to a galaxy as {d_text} megaparsecs "
+            f"(Mpc). Taking the Hubble constant $H_0$ as 70 km/s per Mpc, "
+            f"calculate the speed at which the galaxy is moving away from the "
+            f"Earth, in km/s."
+        )
+    elif setting == "metres":
+        d = _sci_tex(d_value, 2, conv)
+        full = [
+            MemoLine(rf"v = H_0 d = {h0} \times {d}", engine=1),
+            MemoLine("= " + _phys_answer(params["speed"], 2, conv, "m/s"), engine=1),
+        ]
+        instruction = (
+            f"A galaxy is ${d}$ m from the Earth. The Hubble constant $H_0$ is "
+            f"${h0}$ per second. Calculate the speed at which the galaxy is moving "
+            f"away from the Earth, in m/s."
+        )
+    else:  # light-years, the source's
+        d = _sci_tex(d_value, 2, conv)
+        ly = rf"{conv.num_tex('9.5')} \times 10^{{15}}"
+        metres = _sci_exact(params["metres"], conv) + r"\ \text{m}"
+        full = [
+            rf"d = {d} \times {ly} = {metres}"
+            r" \quad \text{(the exam expects 1 light-year from memory)}",
+            MemoLine(rf"v = H_0 d = {h0} \times {d} \times {ly}", engine=1),
+            MemoLine("= " + _phys_answer(params["speed"], 2, conv, "m/s"), engine=1),
+        ]
+        instruction = (
             f"A galaxy is ${d}$ light-years from the Earth. The Hubble constant "
             f"$H_0$ is ${h0}$ per second, and 1 light-year is ${ly}$ m. Calculate "
             f"the speed at which the galaxy is moving away from the Earth, in m/s."
-        ),
+        )
+    return ProblemCard(
+        instruction=instruction,
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
     )
