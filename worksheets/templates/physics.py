@@ -28,6 +28,10 @@ from content.problems.rocket_resultant_acceleration import rocket_resultant_acce
 from content.problems.shower_heating import shower_heating
 from content.problems.vt_graph_distance import vt_graph_distance
 from content.problems.wave_wavelength import wave_wavelength
+from content.problems.wavelength_from_wave_speed import SETTINGS as _WAVE_SETTINGS
+from content.problems.wavelength_from_wave_speed import (
+    wavelength_from_wave_speed,
+)
 from problem_instantiation_tool.verifier import rounded_text
 from render.cartesian import CartesianScene, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
@@ -406,11 +410,11 @@ def _si_line(symbol: str, x, unit: str, si_unit: str, power: int, conv) -> tuple
     """The memo line taking a given to its SI unit, and the SI value's TeX."""
     x_tex = _given_tex(x, conv)
     si = sympy.Rational(x) * sympy.Integer(10) ** power
-    si_tex = _sci_exact(si, conv) if _in_sci(si) else _dec_exact(si, conv)
-    line = (
-        rf"{symbol} = {x_tex}\ \text{{{unit}}} = {x_tex} \times 10^{{{power}}}"
-        rf"\ \text{{{si_unit}}} = {si_tex}\ \text{{{si_unit}}}"
-    )
+    si_tex = _sci_exact(si, conv) if _in_sci(si) else _given_tex(si, conv)
+    scaled = rf"{x_tex} \times 10^{{{power}}}"
+    line = rf"{symbol} = {x_tex}\ \text{{{unit}}} = {scaled}\ \text{{{si_unit}}}"
+    if si_tex != scaled:  # 4 MHz is 4 × 10⁶ Hz already: no third form
+        line += rf" = {si_tex}\ \text{{{si_unit}}}"
     return line, si_tex
 
 
@@ -533,23 +537,82 @@ def _pressure_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
 # ── 7(a)(ii): wavelength from the wave equation ────────────────────────────────
 
 
+# what each setting prints: {f} and {v} are the givens, in its units
+_WAVE_WORDS = {
+    "sound in air": (
+        "A loudspeaker produces a sound of frequency {f} Hz. The speed of sound "
+        "in air is {v} m/s. Calculate the wavelength of the sound. State the "
+        "unit of your answer."
+    ),
+    "ripple tank": (
+        "A vibrating bar makes ripples of frequency {f} Hz on the water in a "
+        "ripple tank. The ripples travel at {v} cm/s. Calculate the wavelength "
+        "of the ripples, in metres."
+    ),
+    "ultrasound": (
+        "An ultrasound scanner sends waves of frequency {f} MHz into soft "
+        "tissue, where they travel at {v} m/s. Calculate the wavelength of the "
+        "ultrasound in the tissue, in metres."
+    ),
+    "echo-sounder": (
+        "A ship's echo-sounder sends pulses of sound of frequency {f} kHz down "
+        "through seawater, where sound travels at {v} m/s. Calculate the "
+        "wavelength of the sound in the water, in metres."
+    ),
+    "FM radio": (
+        "A radio station broadcasts at a frequency of {f} MHz. Radio waves "
+        "travel at {v} m/s. Calculate the wavelength of the radio waves, in "
+        "metres."
+    ),
+}
+
+_WAVE_BY_NAME = {s.name: s for s in _WAVE_SETTINGS}
+
+# the power of ten that takes a frequency to Hz, or a speed to m/s
+_TO_HZ_POWER = {"kHz": 3, "MHz": 6}
+_TO_M_PER_S_POWER = {"cm/s": -2}
+
+
 @registers(wave_wavelength)
 def template_wave_wavelength(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 7(a)(ii): λ = v / f."""
+    return _wave_card(params, detail, conv)
+
+
+@registers(wavelength_from_wave_speed)
+def template_wavelength_from_wave_speed(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same card over every setting of
+    ``content/problems/wavelength_from_wave_speed.py``: the frequency in Hz or
+    the speed in m/s where the setting gives another unit, then λ = v / f."""
+    return _wave_card(params, detail, conv)
+
+
+def _wave_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
+    setting = params["setting"]
+    units = _WAVE_BY_NAME[setting].units
     f, v = params["f"], params["v"]
-    f_tex = _given_tex(f, conv)
-    full = [
-        MemoLine(rf"\lambda = \frac{{v}}{{f}} = \frac{{{v}}}{{{f_tex}}}", engine=1),
+    # a speed of light prints in standard form, as the papers give it
+    v_tex = _sci_tex(v, 2, conv) if _in_sci(v) else _given_tex(v, conv)
+    v_text = f"${v_tex}$" if _in_sci(v) else _given_text(v, conv)
+    full, f_si, v_si = [], _given_tex(f, conv), v_tex
+    if units["f"] in _TO_HZ_POWER:
+        p = _TO_HZ_POWER[units["f"]]
+        line, f_si = _si_line("f", f, units["f"], "Hz", p, conv)
+        full.append(line)
+    if units["v"] in _TO_M_PER_S_POWER:
+        p = _TO_M_PER_S_POWER[units["v"]]
+        line, v_si = _si_line("v", v, units["v"], "m/s", p, conv)
+        full.append(line)
+    full += [
+        MemoLine(rf"\lambda = \frac{{v}}{{f}} = \frac{{{v_si}}}{{{f_si}}}", engine=1),
         MemoLine("= " + _phys_answer(params["wavelength"], 2, conv, "m"), engine=1),
     ]
     return ProblemCard(
-        instruction=(
-            f"A loudspeaker produces a sound of frequency {_given_text(f, conv)}"
-            f" Hz. The speed of sound in air is {v} m/s. Calculate the wavelength "
-            f"of the sound. State the unit of your answer."
-        ),
+        instruction=_WAVE_WORDS[setting].format(f=_given_text(f, conv), v=v_text),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
     )
