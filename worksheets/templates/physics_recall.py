@@ -23,10 +23,13 @@ from content.problems.sensor_relay_tap import SENSORS, sensor_relay_tap
 from content.problems.sound_frequency_tap import SENTENCES as SOUND_SENTENCES
 from content.problems.sound_frequency_tap import sound_frequency_tap
 from content.problems.space_timescale_match import EVENTS, space_timescale_match
+from content.problems.speed_time_motion_tap import LETTERS, speed_time_motion_tap
 from content.problems.sun_source_tap import ASKS, sun_source_tap
 from content.problems.vector_definition_tap import SENTENCES as VECTOR_SENTENCES
 from content.problems.vector_definition_tap import vector_definition_tap
 from content.problems.vector_quantity_pick import vector_quantity_pick
+from render.cartesian import CartesianScene, Polyline, render_scene
+from render.cartesian import Point as ScenePoint
 from worksheets.cards import ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.items import Taps
@@ -281,4 +284,76 @@ def template_sensor_relay_tap(
             "The coil attracts the",
         ],
         [".", ".", ", which closes and lights the lamp."],
+    )
+
+
+_SAMPLES = 24  # points drawn along each section
+
+
+def _section_speed(seg: dict, s: float) -> float:
+    """The speed a fraction *s* of the way through a section: straight, or a
+    parabola whose slope grows (steepening) or shrinks (flattening)."""
+    dv = seg["v1"] - seg["v0"]
+    ease = {"straight": s, "steepening": s * s, "flattening": 1 - (1 - s) ** 2}
+    return seg["v0"] + dv * ease[seg["shape"]]
+
+
+def speed_time_points(segments: list[dict]) -> tuple[tuple[float, float], ...]:
+    """The journey's graph as drawn: each section sampled from its start to its
+    end, joined."""
+    points = [(0.0, float(segments[0]["v0"]))]
+    for seg in segments:
+        span = seg["t1"] - seg["t0"]
+        for k in range(1, _SAMPLES + 1):
+            s = k / _SAMPLES
+            points.append((seg["t0"] + span * s, _section_speed(seg, s)))
+    return tuple(points)
+
+
+def speed_time_motion_svg(segments: list[dict]) -> str:
+    """The speed-time graph, its section ends lettered A to E."""
+    ends = [(segments[0]["t0"], segments[0]["v0"])] + [
+        (s["t1"], s["v1"]) for s in segments
+    ]
+    top = max(v for _, v in ends)
+    return render_scene(
+        CartesianScene(
+            x_min=0,
+            x_max=ends[-1][0] * 1.15,
+            y_min=0,
+            y_max=max(top, 4) * 1.25,
+            items=(
+                Polyline(speed_time_points(segments)),
+                *(ScenePoint(t, v, label=c) for (t, v), c in zip(ends, LETTERS)),
+            ),
+            x_ticks=tuple(t for t, _ in ends),
+            y_ticks=tuple(sorted({0, *(v for _, v in ends)})),
+            x_label="time (s)",
+            y_label="speed (m/s)",
+        ),
+        width=400,
+        height=250,
+    )
+
+
+@registers(speed_time_motion_tap)
+def template_speed_time_motion_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Pick the motion three sections of a speed-time graph show (0625 2026
+    May/June P42 1(a)(i)). The memo names each motion, a mark each."""
+    taps = Taps.of(
+        params,
+        speed_time_motion_tap.verifier_spec,
+        leads=[f"{LETTERS[i]} to {LETTERS[i + 1]}:" for i in params["asked"]],
+    )
+    return ProblemCard(
+        instruction=(
+            f"The graph shows how the speed of a {params['vehicle']} changes during "
+            "part of a journey. Describe its motion between each pair of points."
+        ),
+        display_math="",
+        worked_steps=taps.memo_lines(),
+        graph_svg=speed_time_motion_svg(params["segments"]),
+        response=taps,
     )
