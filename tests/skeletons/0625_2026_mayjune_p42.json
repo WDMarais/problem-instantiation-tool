@@ -1,0 +1,183 @@
+{
+  "source": "Cambridge 0625 2026 May/June P42",
+  "total_marks": 80,
+  "question_marks": {
+    "1": 8,
+    "2": 8,
+    "3": 7,
+    "4": 8,
+    "5": 5,
+    "6": 6,
+    "7": 6,
+    "8": 10,
+    "9": 6,
+    "10": 8,
+    "11": 8
+  },
+  "slots": [
+    {
+      "number": "1(a)(i)",
+      "marks": 3
+    },
+    {
+      "number": "1(a)(ii)",
+      "marks": 2
+    },
+    {
+      "number": "1(b)(i)",
+      "marks": 1
+    },
+    {
+      "number": "1(b)(ii)",
+      "marks": 2
+    },
+    {
+      "number": "2(a)(i)",
+      "marks": 1
+    },
+    {
+      "number": "2(a)(ii)",
+      "marks": 3
+    },
+    {
+      "number": "2(b)(i)",
+      "marks": 3
+    },
+    {
+      "number": "2(b)(ii)",
+      "marks": 1
+    },
+    {
+      "number": "3(a)(i)",
+      "marks": 2
+    },
+    {
+      "number": "3(a)(ii)",
+      "marks": 2
+    },
+    {
+      "number": "3(a)(iii)",
+      "marks": 2
+    },
+    {
+      "number": "3(b)",
+      "marks": 1
+    },
+    {
+      "number": "4(a)",
+      "marks": 1
+    },
+    {
+      "number": "4(b)(i)",
+      "marks": 2
+    },
+    {
+      "number": "4(b)(ii)",
+      "marks": 3
+    },
+    {
+      "number": "4(b)(iii)",
+      "marks": 2
+    },
+    {
+      "number": "5(a)",
+      "marks": 3
+    },
+    {
+      "number": "5(b)",
+      "marks": 2
+    },
+    {
+      "number": "6(a)",
+      "marks": 2
+    },
+    {
+      "number": "6(b)",
+      "marks": 3
+    },
+    {
+      "number": "6(c)",
+      "marks": 1
+    },
+    {
+      "number": "7(a)(i)",
+      "marks": 3
+    },
+    {
+      "number": "7(a)(ii)",
+      "marks": 2
+    },
+    {
+      "number": "7(b)",
+      "marks": 1
+    },
+    {
+      "number": "8(a)(i)",
+      "marks": 2
+    },
+    {
+      "number": "8(a)(ii)",
+      "marks": 2
+    },
+    {
+      "number": "8(b)(i)",
+      "marks": 1
+    },
+    {
+      "number": "8(b)(ii)",
+      "marks": 3
+    },
+    {
+      "number": "8(b)(iii)",
+      "marks": 2
+    },
+    {
+      "number": "9(a)(i)",
+      "marks": 1
+    },
+    {
+      "number": "9(a)(ii)",
+      "marks": 3
+    },
+    {
+      "number": "9(b)",
+      "marks": 1
+    },
+    {
+      "number": "9(c)",
+      "marks": 1
+    },
+    {
+      "number": "10(a)(i)",
+      "marks": 3
+    },
+    {
+      "number": "10(a)(ii)",
+      "marks": 2
+    },
+    {
+      "number": "10(a)(iii)",
+      "marks": 2
+    },
+    {
+      "number": "10(b)",
+      "marks": 1
+    },
+    {
+      "number": "11(a)",
+      "marks": 2
+    },
+    {
+      "number": "11(b)",
+      "marks": 3
+    },
+    {
+      "number": "11(c)(i)",
+      "marks": 1
+    },
+    {
+      "number": "11(c)(ii)",
+      "marks": 2
+    }
+  ]
+}

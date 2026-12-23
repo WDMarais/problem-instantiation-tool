@@ -735,11 +735,13 @@ def test_a_paper_heading_names_its_sitting_in_plain_words(pid):
     # and no "variable instantiation" in what prints at the top
     spec = {**PAPERS, **DRAFT_PAPERS}[pid]
     if spec.curriculum == "cambridge":
-        # "Mathematics 0580 P4 · Specimen 2025", from "Cambridge 0580 2025 Specimen P4"
+        # "Mathematics 0580 P4 · Specimen 2025", from "Cambridge 0580 2025 Specimen
+        # P4"; "Physics 0625 P42 · May/June 2026" from "… 2026 May/June P42"
         syllabus, year, sitting, n = re.match(
-            r"Cambridge (\d{4}) (\d{4}) (\S+) P(\d)", spec.source
+            r"Cambridge (\d{4}) (\d{4}) (\S+) P(\d+)", spec.source
         ).groups()
-        assert spec.title.startswith(f"Mathematics {syllabus} P{n} · {sitting} {year}")
+        subject = {"0580": "Mathematics", "0625": "Physics"}[syllabus]
+        assert spec.title.startswith(f"{subject} {syllabus} P{n} · {sitting} {year}")
     else:
         year, sitting, n = re.match(
             r"(\d{4}) (May/June|November) P(\d)", spec.source
