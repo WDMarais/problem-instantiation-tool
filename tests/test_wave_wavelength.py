@@ -73,7 +73,13 @@ def test_the_source_numbers_reproduce_its_answers():
 )
 def test_marks_round_trip_through_the_verifier(typed, marks):
     inst = _eng().instantiate(
-        _ID, params={"f": 440, "v": 340, "wavelength": Fraction(340, 440)}
+        _ID,
+        params={
+            "setting": "sound in air",
+            "f": 440,
+            "v": 340,
+            "wavelength": Fraction(340, 440),
+        },
     )
     rating = inst.verifier.rate(SolutionAttempt(steps=[SubmittedStep(typed)]))
     assert rating.marks_awarded == marks

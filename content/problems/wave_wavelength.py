@@ -13,24 +13,50 @@ answer (A2); a correct answer earns both.
 
 **The draw.** f is 100 to 2000 Hz in whole hertz, v 330 to 350 m/s in whole
 metres per second (the source: 440 Hz and 340 m/s): audible notes, and the speed
-of sound in air from about 0 °C to 40 °C. Nothing is rejected.
+of sound in air from about 0 °C to 40 °C. This is the source's setting only
+(``SOUND_IN_AIR``). Nothing is rejected. The same family over other settings is
+``wavelength_from_wave_speed``; this one is the paper slot's.
 """
 
 from __future__ import annotations
 
 import random
+from collections.abc import Callable, Sequence
 
 import sympy
 
+from content.settings import Grid, Setting, pick
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
-FREQUENCIES = range(100, 2001)
-SPEEDS = range(330, 351)
+# a hertz, and a metre per second, in each unit a frequency or a speed may be in
+TO_HZ = {"Hz": 1, "kHz": 10**3, "MHz": 10**6}
+TO_M_PER_S = {"m/s": 1, "cm/s": sympy.Rational(1, 100)}
+
+# the source's setting: a loudspeaker's note (Hz) in air (m/s)
+SOUND_IN_AIR = Setting(
+    "sound in air",
+    {"f": Grid(100, 2000), "v": Grid(330, 350)},
+    {"f": "Hz", "v": "m/s"},
+)
 
 
-def _gen(rng: random.Random) -> dict:
-    f, v = rng.choice(FREQUENCIES), rng.choice(SPEEDS)
-    return {"f": f, "v": v, "wavelength": sympy.Rational(v, f)}
+def gen_in(settings: Sequence[Setting]) -> Callable[[random.Random], dict]:
+    """The generator over ``settings``: a setting, its frequency and wave speed,
+    each in SI, then λ = v / f."""
+
+    def _gen(rng: random.Random) -> dict:
+        setting = pick(settings, rng)
+        given = setting.draw(rng)
+        f_hz = given["f"] * TO_HZ[setting.units["f"]]
+        v_si = given["v"] * TO_M_PER_S[setting.units["v"]]
+        return {
+            "setting": setting.name,
+            "f": given["f"],
+            "v": given["v"],
+            "wavelength": sympy.Rational(v_si) / f_hz,
+        }
+
+    return _gen
 
 
 wave_wavelength = Problem(
@@ -38,7 +64,7 @@ wave_wavelength = Problem(
     type_id="wave_wavelength",
     name="Wavelength from the wave speed and frequency",
     artifact_type="practice",
-    problem_spec=_gen,
+    problem_spec=gen_in([SOUND_IN_AIR]),
     verifier_spec=[
         {
             "kind": "rounded_equality",
