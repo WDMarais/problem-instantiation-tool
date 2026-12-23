@@ -14,6 +14,7 @@ from decimal import Decimal
 
 import sympy
 
+from content.problems.celsius_from_kelvin import celsius_from_kelvin
 from content.problems.charge_current_time import charge_current_time
 from content.problems.hubble_recession_speed import hubble_recession_speed
 from content.problems.impulse_resultant_force import impulse_resultant_force
@@ -232,11 +233,49 @@ def template_rocket_resultant_acceleration(
 # ── 2(b)(ii): kelvin to degrees Celsius ────────────────────────────────────────
 
 
+# what each setting prints: {k} is the temperature in kelvin
+_KELVIN_WORDS = {
+    "balloon": (
+        "At a balloon's highest point, the air around it is at a temperature "
+        "of {k} K. Calculate this temperature in °C."
+    ),
+    "freezer": (
+        "The air inside a kitchen freezer is at a temperature of {k} K. "
+        "Calculate this temperature in °C."
+    ),
+    "oven": (
+        "A cook sets an oven so that the air inside it reaches a temperature of "
+        "{k} K. Calculate this temperature in °C."
+    ),
+    "liquid nitrogen": (
+        "A flask holds liquid nitrogen at a temperature of {k} K. Calculate this "
+        "temperature in °C."
+    ),
+    "Mars": (
+        "A lander on Mars measures the temperature of the ground beside it as "
+        "{k} K. Calculate this temperature in °C."
+    ),
+}
+
+
 @registers(kelvin_to_celsius)
 def template_kelvin_to_celsius(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 2(b)(ii): θ = T − 273."""
+    return _kelvin_card(params)
+
+
+@registers(celsius_from_kelvin)
+def template_celsius_from_kelvin(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same card over every setting of
+    ``content/problems/celsius_from_kelvin.py``: θ = T − 273."""
+    return _kelvin_card(params)
+
+
+def _kelvin_card(params: dict) -> ProblemCard:
     k = params["kelvin"]
     full = [
         MemoLine(
@@ -244,10 +283,7 @@ def template_kelvin_to_celsius(
         )
     ]
     return ProblemCard(
-        instruction=(
-            f"At a balloon's highest point, the air around it is at a temperature "
-            f"of {k} K. Calculate this temperature in °C."
-        ),
+        instruction=_KELVIN_WORDS[params["setting"]].format(k=k),
         display_math="",
         worked_steps=full,
     )
