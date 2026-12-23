@@ -133,7 +133,7 @@ def test_every_draw_is_in_scope():
 def test_the_predicate_rejects_out_of_scope_draws(change, reason):
     inst = _eng().instantiate(
         _ID,
-        params={"r": 778_000_000, "v": sympy.Integer(47_000)}
+        params={"setting": "planet", "r": 778_000_000, "v": sympy.Integer(47_000)}
         | answers(778_000_000, sympy.Integer(47_000)),
     )
     assert orbital_period_show_in_scope(inst) == []
