@@ -56,7 +56,15 @@ GOOD = {
     ("GET", "/api/variants/{problem_id}"): (f"/api/variants/{FLAT}?seeds=1-2", None),
     ("GET", "/api/answer_format/{problem_id}"): (f"/api/answer_format/{FLAT}", None),
     ("POST", "/api/grade"): ("/api/grade", _grade_body),
+    ("POST", "/api/check/{problem_id}"): (
+        "/api/check/hyperbola_properties?seed=1",
+        lambda: {"values": {}},
+    ),
 }
+
+
+# routes that answer with a page, not JSON: the version is in a header and the text
+PAGES = {("GET", "/api/guide"): "/api/guide"}
 
 
 def _routes() -> set[tuple[str, str]]:
@@ -65,7 +73,15 @@ def _routes() -> set[tuple[str, str]]:
 
 def test_every_route_on_the_router_has_a_case_here():
     # a route added later (TASK-4 to TASK-6) fails here until it is given one
-    assert _routes() == set(GOOD)
+    assert _routes() == set(GOOD) | set(PAGES)
+
+
+@pytest.mark.parametrize("route", sorted(PAGES), ids=lambda r: f"{r[0]} {r[1]}")
+def test_every_page_carries_the_version(token, route):
+    r = client.request(route[0], PAGES[route], headers=token)
+    assert r.status_code == 200, r.text
+    assert r.headers["x-api-version"] == API_VERSION
+    assert f"api_version {API_VERSION}" in r.text
 
 
 @pytest.mark.parametrize("route", sorted(GOOD), ids=lambda r: f"{r[0]} {r[1]}")

@@ -33,6 +33,7 @@ import re
 import secrets
 import time
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -42,7 +43,8 @@ from fastapi.exception_handlers import (
     request_validation_exception_handler,
 )
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
+from markdown_it import MarkdownIt
 from pydantic import BaseModel, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -57,8 +59,9 @@ from worksheets.grading import (
     answer_format,
     grade,
 )
+from worksheets.model_check import CheckRequestError, checked
 from worksheets.model_json import drawn_model
-from worksheets.paper import PAPERS
+from worksheets.paper import DRAFT_PAPERS, PAPERS
 from worksheets.variants import Variant, variants
 
 # in every reply under /api, errors included; docs/api-brief.md "Changelog" says what
@@ -255,18 +258,34 @@ def _too_slow(what: str, guard: Guard) -> HTTPException:
 # ── what there is ─────────────────────────────────────────────────────────────
 
 
+# what a draft paper's entry says of its seeds: drafts change freely (AGENTS.md)
+UNSTABLE_SEEDS = (
+    "a draft: its slots and what its seeds draw may change without notice, "
+    "so a finding made against it may not reproduce later"
+)
+
+
+def _used_in(drafts: bool) -> dict[str, list[str]]:
+    """Where each type sits on a paper: the served papers, and the drafts too
+    when asked, each draft slot marked as one."""
+    used: dict[str, list[str]] = {}
+    papers = [(PAPERS, "")] + ([(DRAFT_PAPERS, " (draft)")] if drafts else [])
+    for specs, mark in papers:
+        for pid, spec in specs.items():
+            for slot in spec.slots:
+                if slot.problem_id:
+                    where = f"{pid} Q{slot.number}{mark}"
+                    used.setdefault(slot.problem_id, []).append(where)
+    return used
+
+
 @lru_cache(maxsize=1)
 def _catalogue() -> list[dict]:
-    """Every problem type, with what it is worth and where it is used.
+    """Every problem type, with what it is worth (``used_in`` is added per request).
 
     Built from one draw each: a type's shape — compound or flat, which parts, whether
     it carries a diagram — is a property of the type, not of the seed.
     """
-    used: dict[str, list[str]] = {}
-    for pid, spec in PAPERS.items():
-        for slot in spec.slots:
-            if slot.problem_id:
-                used.setdefault(slot.problem_id, []).append(f"{pid} Q{slot.number}")
     listing = []
     for problem_id in sorted(PROBLEMS):
         (v,) = variants(problem_id, [1]).variants
@@ -279,16 +298,31 @@ def _catalogue() -> list[dict]:
                     {"suffix": p.suffix, "key": p.part, "marks": p.marks}
                     for p in v.parts
                 ],
-                "used_in": used.get(problem_id, []),
             }
         )
     return listing
 
 
 @router.get("/problems")
-def problems(who: Caller) -> dict:
-    """The library: every problem type that can be asked for by seed."""
-    return _versioned({"count": len(_catalogue()), "problems": _catalogue()})
+def problems(who: Caller, drafts: bool = False) -> dict:
+    """The library: every problem type that can be asked for by seed, and the
+    papers each is on. ``drafts=1`` adds the draft papers (``DRAFT_PAPERS``), not
+    served on the site: their slots join ``used_in`` marked ``(draft)``, and
+    ``draft_papers`` lists each, labelled as unstable seeds."""
+    used = _used_in(drafts)
+    listing = [{**t, "used_in": used.get(t["problem_id"], [])} for t in _catalogue()]
+    body = {"count": len(listing), "problems": listing}
+    if drafts:
+        body["draft_papers"] = [
+            {
+                "paper_id": pid,
+                "slots": len(spec.slots),
+                "seeds": "unstable",
+                "why": UNSTABLE_SEEDS,
+            }
+            for pid, spec in sorted(DRAFT_PAPERS.items())
+        ]
+    return _versioned(body)
 
 
 # ── one type, many seeds ──────────────────────────────────────────────────────
@@ -542,3 +576,70 @@ def grade_answer(body: GradeRequest, who: Caller, guard: Guarded) -> dict:
     except (GradeRequestError, SeedOutOfScopeError) as e:
         raise HTTPException(422, str(e)) from e
     return _versioned(graded)
+
+
+class CheckRequest(BaseModel):
+    values: dict = Field(max_length=100)
+    reveal: bool = False
+
+
+@router.post("/check/{problem_id}")
+def check_values(
+    problem_id: str,
+    body: CheckRequest,
+    who: Caller,
+    guard: Guarded,
+    seed: Annotated[int, Query(ge=1, lt=10**MAX_SEED_DIGITS)],
+) -> dict:
+    """A student's values for one draw, by the result names ``/api/models/{id}``
+    gives, checked move by move: each ``correct``, ``follow_through`` (wrong, but
+    what the move gives from the student's own earlier values), ``wrong``,
+    ``missing`` or ``unreadable``. ``reveal`` adds the expected and followed values.
+    """
+    if problem_id not in PROBLEMS:
+        raise HTTPException(404, f"no problem type {problem_id!r}")
+    try:
+        family(problem_id)
+    except NoModelError as e:
+        raise HTTPException(404, f"{e}; GET /api/models lists them") from None
+    log.info("api: %s checked %s seed %d", who, problem_id, seed)
+    try:
+        verdicts = guard.run(checked, problem_id, seed, body.values, reveal=body.reveal)
+    except GenerationTimedOut:
+        raise _too_slow(f"checking {problem_id} seed {seed}", guard) from None
+    except (CheckRequestError, SeedOutOfScopeError) as e:
+        raise HTTPException(422, str(e)) from e
+    return _versioned(verdicts)
+
+
+# ── the brief, as a page ──────────────────────────────────────────────────────
+
+BRIEF = Path(__file__).resolve().parents[1] / "docs" / "api-brief.md"
+_GUIDE_CSS = (
+    "body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;"
+    "padding:0 1rem;color:#222}code,pre{font:14px/1.4 ui-monospace,monospace}"
+    "pre{background:#f4f4f4;padding:.75rem;overflow-x:auto}"
+    "table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.25rem .5rem}"
+    ".version{color:#666}"
+)
+
+
+@lru_cache(maxsize=1)
+def _guide_html() -> str:
+    """docs/api-brief.md as one page: the brief the token holders get, so the page
+    and the deployed code come from the same commit. Raw HTML in the Markdown is
+    escaped, not passed through."""
+    md = MarkdownIt("commonmark", {"html": False}).enable("table")
+    body = md.render(BRIEF.read_text(encoding="utf-8"))
+    return (
+        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        f"<title>API guide</title><style>{_GUIDE_CSS}</style></head><body>"
+        f'<p class="version">api_version {API_VERSION}</p>{body}</body></html>'
+    )
+
+
+@router.get("/guide", response_class=HTMLResponse)
+def guide(who: Caller) -> HTMLResponse:
+    """The brief, rendered: behind the token like every route under /api."""
+    return HTMLResponse(_guide_html(), headers={"X-API-Version": API_VERSION})

@@ -18,12 +18,15 @@ Pilot: ``hyperbola_properties`` (docs: the problem-representation split).
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
 import sympy
 
 from problem_instantiation_tool.exceptions import ProblemEngineError
+
+log = logging.getLogger(__name__)
 
 
 class ModelLookupError(ProblemEngineError):
@@ -112,10 +115,17 @@ def _resolve(value: Any, env: dict[str, Any]) -> Any:
     return value
 
 
-def _run(move: Move, ops: dict[str, Op], env: dict[str, Any]) -> dict[str, Any]:
+def _inputs(move: Move, ops: dict[str, Op], env: dict[str, Any]) -> dict[str, Any]:
     if move.op not in ops:
         raise OpError(f"no op {move.op!r} in the catalogue")
-    out = ops[move.op](**{k: _resolve(v, env) for k, v in move.inputs.items()})
+    return {k: _resolve(v, env) for k, v in move.inputs.items()}
+
+
+def _run(move: Move, ops: dict[str, Op], env: dict[str, Any]) -> dict[str, Any]:
+    return _results(move, ops[move.op](**_inputs(move, ops, env)))
+
+
+def _results(move: Move, out: tuple) -> dict[str, Any]:
     if len(out) != len(move.results):
         raise OpError(
             f"op {move.op!r} gave {len(out)} values for results {list(move.results)}"
@@ -173,6 +183,17 @@ class Verdict:
 # what an op may raise when a student's earlier value makes it meaningless (a
 # transformation it doesn't know, a comparison SymPy can't decide): no follow-through
 _CANNOT_FOLLOW = (ValueError, TypeError, ZeroDivisionError)
+# what an op raises when a student's value is of a sort it never meets in a draw (a
+# fraction as a table key, a surd where it reads a Rational's numerator, a value
+# Decimal can't round, a set left empty that it takes the other member of): no
+# follow-through either, but logged by op and type, as it may also be a bug in the op
+_REFUSED_ODD_VALUE = (
+    KeyError,
+    AttributeError,
+    NotImplementedError,
+    ArithmeticError,
+    StopIteration,
+)
 
 
 def check(
@@ -189,10 +210,21 @@ def check(
     out = []
     for a in model.asks:
         for m in a.moves:
+            inputs = _inputs(m, ops, env)
             try:
-                followed = _run(m, ops, env)
+                gave = ops[m.op](**inputs)
             except _CANNOT_FOLLOW:
                 followed = dict.fromkeys(m.results)
+            except _REFUSED_ODD_VALUE as e:
+                log.warning(
+                    "check: op %s refused a student's value (%s: %s)",
+                    m.op,
+                    type(e).__name__,
+                    e,
+                )
+                followed = dict.fromkeys(m.results)
+            else:
+                followed = _results(m, gave)
             for name, expected in m.results.items():
                 if name not in submitted:
                     status = "missing"
