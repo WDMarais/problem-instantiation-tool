@@ -27,6 +27,10 @@ from content.problems.hubble_law_speed import hubble_law_speed
 from content.problems.hubble_recession_speed import hubble_recession_speed
 from content.problems.impulse_resultant_force import impulse_resultant_force
 from content.problems.kelvin_to_celsius import kelvin_to_celsius
+from content.problems.orbital_period_from_speed import (
+    SETTINGS as _ORBIT_SETTINGS,
+)
+from content.problems.orbital_period_from_speed import orbital_period_from_speed
 from content.problems.orbital_period_show import orbital_period_show
 from content.problems.pressure_area_cm2 import pressure_area_cm2
 from content.problems.pressure_on_area import SETTINGS as _PRESSURE_SETTINGS
@@ -782,30 +786,88 @@ def _charge_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
 # ── 11(b): show a planet's orbital period ──────────────────────────────────────
 
 
+# what each setting prints: {r}, {v} and {shown} are math, the rest prose
+_ORBIT_WORDS = {
+    "planet": (
+        "A planet orbits the Sun. Its average orbital radius is ${r}$ km and "
+        "its average orbital speed is ${v}$ km/h. Show that its orbital period "
+        "is {shown} years."
+    ),
+    "moon of Jupiter": (
+        "A moon moves in a circular orbit around Jupiter. The radius of its orbit "
+        "is ${r}$ km and its orbital speed is ${v}$ km/h. Show that the moon "
+        "takes {shown} days to go once around Jupiter."
+    ),
+    "satellite of the Earth": (
+        "A satellite moves in a circular orbit around the Earth. The radius of "
+        "its orbit, measured from the centre of the Earth, is ${r}$ km and its "
+        "orbital speed is ${v}$ km/s. Show that its orbital period is "
+        "{shown} minutes."
+    ),
+}
+
+_ORBITS = {orbit.name: orbit for orbit in _ORBIT_SETTINGS}
+
+# the second unit's divisor as the memo writes it
+_PER_TEX = {24 * 365: r"24 \times 365", 24: "24", 60: "60"}
+
+
+def _given_3sf(x, conv: Conventions) -> str:
+    """A given to 3 sf in math: standard form from a thousand (``4.70 \\times
+    10^{4}``, as the source prints its radius and speed), positional below
+    (``7.78``)."""
+    if abs(x) >= 1000:
+        return _sci_tex(x, 3, conv)
+    return _grouped_tex(rounded_text(x, ("sf", 3)), conv)
+
+
+def _sf_text(x, sf: int, conv: Conventions) -> str:
+    """``x`` to ``sf`` figures in prose, with the syllabus's decimal mark and
+    grouping: ``11.9`` (Cambridge), ``10,8`` and ``1 140`` (NSC)."""
+    whole, _, frac = rounded_text(x, ("sf", sf)).partition(".")
+    if abs(int(whole)) >= conv.group_from:
+        whole = f"{int(whole):,}".replace(",", conv.group_text)
+    return whole + (conv.decimal_text + frac if frac else "")
+
+
 @registers(orbital_period_show)
 def template_orbital_period_show(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 11(b): T = 2πr / v in hours,
     then in years (``content/problems/orbital_period_show.py``)."""
-    r, v = _sci_tex(params["r"], 3, conv), _sci_tex(params["v"], 3, conv)
+    return _orbit_card(params, conv)
+
+
+@registers(orbital_period_from_speed)
+def template_orbital_period_from_speed(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same card over every setting of
+    ``content/problems/orbital_period_from_speed.py``: T = 2πr / v in the unit
+    that gives, then in the unit shown."""
+    return _orbit_card(params, conv)
+
+
+def _orbit_card(params: dict, conv: Conventions) -> ProblemCard:
+    orbit = _ORBITS[params["setting"]]
+    r, v = _given_3sf(params["r"], conv), _given_3sf(params["v"], conv)
     shown = _sf_tex(params["years_shown"], 3, conv)
-    hours = _phys_answer(params["hours"], 3, conv, "hours")
-    years = _sf_tex(params["years"], 4, conv)
+    first = _phys_answer(params["hours"], 3, conv, orbit.first)
+    second = _sf_tex(params["years"], 4, conv)
     full = [
         MemoLine(r"T = \frac{2\pi r}{v}", hand=1),
-        MemoLine(rf"= \frac{{2\pi \times {r}}}{{{v}}} = {hours}", engine=1),
+        MemoLine(rf"= \frac{{2\pi \times {r}}}{{{v}}} = {first}", engine=1),
         MemoLine(
-            rf"= \frac{{{_sf_tex(params['hours'], 5, conv)}\ldots}}{{24 \times 365}}"
-            rf" = {years}\ldots \approx {shown}\ \text{{years}}",
+            rf"= \frac{{{_sf_tex(params['hours'], 5, conv)}\ldots}}"
+            rf"{{{_PER_TEX[orbit.per]}}}"
+            rf" = {second}\ldots \approx {shown}\ \text{{{orbit.second}}}",
             engine=1,
         ),
     ]
     return ProblemCard(
-        instruction=(
-            f"A planet orbits the Sun. Its average orbital radius is ${r}$ km and "
-            f"its average orbital speed is ${v}$ km/h. Show that its orbital period "
-            f"is {shown} years."
+        instruction=_ORBIT_WORDS[orbit.name].format(
+            r=r, v=v, shown=_sf_text(params["years_shown"], 3, conv)
         ),
         display_math="",
         worked_steps=full,
