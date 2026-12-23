@@ -25,6 +25,8 @@ def bracket(base: int, hi: int, lo: int, sign: int) -> int:
 
 def exact_power(value: int, prime: int) -> int:
     """The j with prime^j = value (j = 0 for 1)."""
+    if value < 1:  # 0 divides by the prime for ever; no power of a prime is ≤ 0
+        raise NotAPowerError(f"{value} is not a power of {prime}")
     j, rest = 0, value
     while rest % prime == 0:
         rest //= prime
