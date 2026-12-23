@@ -101,16 +101,16 @@ def test_the_papers_family_keeps_the_source_setting():
 
 @pytest.mark.parametrize(
     ("typed", "marks"),
-    [("1.2e8", 2), ("123000000", 2), ("1.15e8", 2), ("1.1e8", 0), ("1.2e7", 0)],
+    [("1.2e9", 2), ("1230000000", 2), ("1.15e9", 2), ("1.1e9", 0), ("1.2e8", 0)],
 )
 def test_marks_round_trip_through_the_verifier(typed, marks):
-    # a drawing pin: 32 N on 0.26 mm² → 1.23… × 10⁸ Pa
-    area_m2 = Fraction(26, 10**8)
+    # a drawing pin: 32 N on 0.026 mm² → 1.23… × 10⁹ Pa
+    area_m2 = Fraction(26, 10**9)
     inst = _eng().instantiate(
         _ID,
         params={
             "setting": "drawing pin",
-            "area": Fraction(26, 100),
+            "area": Fraction(26, 1000),
             "weight": 32,
             "area_m2": area_m2,
             "pressure": 32 / area_m2,
@@ -148,10 +148,11 @@ def _with(change):
         {"setting": "shoes", "area": 300, "weight": 901},
         {"setting": "skis", "area": Fraction(41, 100), "weight": 700},
         {"setting": "skis", "area": Fraction(3, 10), "weight": 705},
-        {"setting": "car tyres", "area": 395, "weight": 9000},
+        {"setting": "car tyres", "area": 590, "weight": 9000},
         {"setting": "elephant", "area": Fraction(1, 2), "weight": 61_000},
-        {"setting": "drawing pin", "area": Fraction(51, 100), "weight": 20},
-        {"setting": "drawing pin", "area": Fraction(3, 10), "weight": 51},
+        {"setting": "drawing pin", "area": Fraction(51, 1000), "weight": 20},
+        {"setting": "drawing pin", "area": Fraction(3, 100), "weight": 51},
+        {"setting": "drawing pin", "area": Fraction(255, 10_000), "weight": 20},
         {"setting": "comet", "area": 1, "weight": 1},
     ],
 )
@@ -165,7 +166,8 @@ def test_the_predicate_rejects_out_of_scope_draws(change):
         {"setting": "shoes", "area": 600, "weight": 300},
         {"setting": "skis", "area": Fraction(1, 4), "weight": 1000},
         {"setting": "elephant", "area": Fraction(3, 5), "weight": 30_000},
-        {"setting": "drawing pin", "area": Fraction(1, 10), "weight": 50},
+        {"setting": "drawing pin", "area": Fraction(1, 100), "weight": 50},
+        {"setting": "car tyres", "area": 600, "weight": 20_000},
     ],
 )
 def test_the_predicate_accepts_the_grids_ends(change):

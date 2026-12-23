@@ -20,10 +20,17 @@ its grid; each range is the situation's real one:
 - skis: a skier of 500 to 1000 N (steps of 10) on 0.25 to 0.40 m² of ski (two skis
   of about 1.7 m by 9 cm);
 - car tyres: a car of 8000 to 20 000 N (a mass of 0.8 to 2 t; steps of 100) on
-  400 to 1000 cm² of tyre (four patches of about 100 to 250 cm²; steps of 10);
+  600 to 1000 cm² of tyre (four contact patches of 150 to 250 cm², tyre makers'
+  figures; steps of 10);
 - elephant: 30 000 to 60 000 N (3 to 6 t; steps of 1000) on 0.30 to 0.60 m² of
-  four feet;
-- drawing pin: a thumb's push of 10 to 50 N on a point of 0.10 to 0.50 mm².
+  four feet (from measured contact areas: a front foot of about 950 cm² at
+  3.3 t, larger in the heaviest);
+- drawing pin: a thumb's push of 10 to 50 N on a point of 0.010 to 0.050 mm²
+  (the textbook point is 0.01 mm²; steps of 0.001).
+
+The weight and the area are drawn independently, so a draw may pair a light car
+with its largest tyres; the pressure stays within a factor of two or so of a
+real one.
 
 Nothing is rejected.
 """
@@ -41,7 +48,7 @@ SKIS = Setting(
 )
 CAR_TYRES = Setting(
     "car tyres",
-    {"area": Grid(400, 1000, 10), "weight": Grid(8000, 20_000, 100)},
+    {"area": Grid(600, 1000, 10), "weight": Grid(8000, 20_000, 100)},
     {"area": "cm²", "weight": "N"},
 )
 ELEPHANT = Setting(
@@ -51,7 +58,7 @@ ELEPHANT = Setting(
 )
 DRAWING_PIN = Setting(
     "drawing pin",
-    {"area": Grid("0.10", "0.50", "0.01"), "weight": Grid(10, 50)},
+    {"area": Grid("0.010", "0.050", "0.001"), "weight": Grid(10, 50)},
     {"area": "mm²", "weight": "N"},
 )
 SETTINGS = (SHOES, SKIS, CAR_TYRES, ELEPHANT, DRAWING_PIN)
