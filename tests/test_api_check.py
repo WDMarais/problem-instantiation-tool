@@ -368,3 +368,42 @@ def test_the_briefs_example_holds(token):
         "a_prime": "correct",
     }
     assert got["d_y"] == "missing"
+
+
+# ── the notation follows the type's syllabus ──────────────────────────────────
+
+CAMBRIDGE_PID = "fraction_tree_complete"  # on the 0580 specimen Paper 4
+
+
+def _a_decimal(problem_id: str, seed: int) -> tuple[str, str]:
+    """A result whose shown value is a fraction with an exact decimal: its name and
+    that decimal with a point."""
+    for v in _post(problem_id, seed, {}).json()["verdicts"]:
+        x = _read(v["expected"])
+        if isinstance(x, sympy.Rational) and not x.is_integer:
+            q = x.q
+            while q % 2 == 0:
+                q //= 2
+            while q % 5 == 0:
+                q //= 5
+            if q == 1:
+                places = len(str(x.q)) + 2
+                return v["name"], f"{float(x):.{places}f}".rstrip("0")
+    raise AssertionError(f"{problem_id} seed {seed} shows no exact decimal")
+
+
+def test_the_reply_names_its_notation(token):
+    assert _post(PID, 1, {}).json()["notation"] == "nsc"
+    assert _post(CAMBRIDGE_PID, 1, {}).json()["notation"] == "cambridge"
+
+
+def test_a_cambridge_type_reads_a_decimal_point_not_a_comma(token):
+    name, point = _a_decimal(CAMBRIDGE_PID, 1)
+    comma = point.replace(".", ",")
+
+    def status(typed):
+        got = _post(CAMBRIDGE_PID, 1, {name: typed}).json()["verdicts"]
+        return next(v for v in got if v["name"] == name)["status"]
+
+    assert status(point) == "correct"
+    assert status(comma) == "unreadable"  # 2,5 is not a Cambridge decimal
