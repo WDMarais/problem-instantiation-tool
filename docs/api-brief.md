@@ -351,6 +351,11 @@ whole, a `422` naming the step's kind, before anything is read. Those kinds are
 `self_graded` (the student's own mark). `/answer_format` names each step's `kind`,
 so you can see beforehand which types `/grade` takes.
 
+A value is read in the notation of the type's syllabus, as `/check` reads it, and
+`notation` in the reply names it: for an NSC type `2,5` and `2.5` are both two and a
+half; for a Cambridge type (0580, 0625) only `2.5` is, and `2,5` scores as
+unreadable, since there a comma could as well group thousands.
+
 **The site's routes** (no token; for completeness)
 
 | Route | Outside input and its bound |
@@ -413,7 +418,9 @@ and none has been.
 - `POST /check/{problem_id}?seed=`: your values for a draw, a verdict per move,
   with follow-through for a value that is right given an earlier mistake. Values
   are typed in the notation of the type's syllabus, named in the reply: NSC
-  (`2,5`, `(3 ; 4)`, `x ∈ (−3 ; −1]`) or Cambridge (`2.5`, `(3, 4)`).
+  (`2,5`, `(3 ; 4)`, `x ∈ (−3 ; −1]`) or Cambridge (`2.5`, `(3, 4)`). `/grade`
+  reads by syllabus too, and its reply also names the notation: a Cambridge type's
+  `2,5` is now unreadable, where it was read as 2.5.
 - `GET /models` and `GET /models/{problem_id}?seed=`: a draw's model, its givens
   and each part's moves, every value as LaTeX and as text SymPy reads back.
 - `GET /ops`: the op catalogue, every operation's id and what it does in one line.
