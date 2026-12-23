@@ -1,6 +1,7 @@
 """Item kinds on cards and papers (worksheets.items): a tap or explain item's memo
-ticks add up to its marks as every slot's must, its student copy prints the
-options to circle or the lines to write on, and its marking data is out of the
+ticks add up to its marks as every slot's must, its student copy prints a line
+to write a one-answer blank's word on, the options of a pick-every blank to circle,
+or the lines to write an explanation on, and its marking data is out of the
 maths pass's reach. Numbers only."""
 
 from __future__ import annotations
@@ -10,7 +11,7 @@ import pytest
 from problem_instantiation_tool.choices import Blank
 from problem_instantiation_tool.points import PointsSpecError, groups_of
 from worksheets.items import Explain, ExplainLayoutError, TapLayoutError, TapRow, Taps
-from worksheets.paper import PaperSlot, PaperSpec, _slot_html, build_paper
+from worksheets.paper import _PAPER_CSS, PaperSlot, PaperSpec, _slot_html, build_paper
 from worksheets.ticks import check_slot
 
 SPEC = PaperSpec(
@@ -36,6 +37,19 @@ def test_the_student_copy_prints_options_to_circle_in_place_of_working_space():
     assert "work-space" not in html
     assert "Circle every one that applies" in html
     assert html.count('class="tap-opt"') == 6
+
+
+def test_a_one_answer_blank_prints_a_line_to_write_on_and_no_options():
+    one = Blank(("a", "b"), frozenset({"a"}))
+    every = Blank(("a", "b"), frozenset({"a"}), multi=True)
+    in_words = Taps((TapRow("gap", one, "."),), marks=1).question_html("1")
+    bare = Taps((TapRow("", one),), marks=1).question_html("2")
+    listed = Taps((TapRow("", every),), marks=1).question_html("3")
+    assert 'class="tap-gap"' in in_words and "tap-line" not in in_words
+    assert 'class="tap-line"' in bare
+    assert "tap-line" not in listed
+    printed = _PAPER_CSS[_PAPER_CSS.index("@media print {") :]
+    assert '.tap-row[data-multi="0"] .tap-opts { display: none; }' in printed
 
 
 def test_one_mark_per_pick_ticks_each_answer_line():
