@@ -723,8 +723,9 @@ body.tabbed .qsection.active { display: block; }
 .ex-pt input { margin: 0 0.5em 0 0; vertical-align: -2px; }
 .memo-steps > .ml.quiet:has(.ex-pt) { color: var(--ink); }
 
-/* a tap item (worksheets.items): each blank's words, then its options, printed as
-   words to circle and tapped on screen (the site's taps.js) */
+/* a tap item (worksheets.items): each blank's words, then its options, tapped on
+   screen (the site's taps.js). On paper a one-answer blank is a line to write on
+   and its options are left off; a pick-every blank keeps them, to circle */
 .taps { margin: 2mm 0 1mm; }
 .tap-row + .tap-row { margin-top: 3mm; }
 .tap-words { font-size: 10.5pt; line-height: 1.35; margin-bottom: 1.5mm; }
@@ -734,6 +735,7 @@ body.tabbed .qsection.active { display: block; }
 .tap-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; }
 .tap-how { font-size: 9pt; font-style: italic; color: var(--muted);
            margin-right: 2px; }
+.tap-line { display: none; }
 .tap-opt { font: 10pt Georgia, 'Times New Roman', serif; color: var(--ink);
            background: var(--sheet); border: 1px solid var(--rule-strong);
            border-radius: 999px; padding: 3px 11px; }
@@ -873,6 +875,9 @@ body.tabbed .qsection.active { display: block; }
     .memo-num.jump { text-decoration: none; }
     .q-memo-toggle, .q-memo { display: none; }
     .memo-row.memo-break, .slot.page-break { break-before: page; }
+    .tap-row[data-multi="0"] .tap-opts { display: none; }
+    .tap-line { display: block; width: 70mm; height: 8mm;
+                border-bottom: 1px solid var(--ink); }
     @page { size: A4; margin: 18mm 16mm; }
 }
 """
