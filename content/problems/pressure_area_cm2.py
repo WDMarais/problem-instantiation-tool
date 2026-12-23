@@ -16,32 +16,50 @@ for pascals (the cm² to m² conversion), and the paper's slot is a stand-in.
 **Marks**, engine-graded as one step: the formula or substitution (C1) and the
 answer (A2); a correct answer earns both.
 
-**The draw.** A is 150 to 600 cm² and W 300 to 900 N, in whole numbers (the
-source: 380 cm² and 530 N): the soles of a person's shoes and a person's weight.
-Nothing is rejected.
+**The draw.** The source's setting only (``SHOES``): A is 150 to 600 cm² and W
+300 to 900 N, in whole numbers (the source: 380 cm² and 530 N), the soles of a
+person's shoes and a person's weight. Nothing is rejected. The same family over
+other settings is ``pressure_on_area``; this one is the paper slot's.
 """
 
 from __future__ import annotations
 
 import random
+from collections.abc import Callable, Sequence
 
 import sympy
 
+from content.settings import Grid, Setting, pick
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
-AREAS = range(150, 601)  # cm²
-WEIGHTS = range(300, 901)  # N
+# a square metre in each unit an area may be given in
+TO_M2 = {"m²": 1, "cm²": sympy.Rational(1, 10**4), "mm²": sympy.Rational(1, 10**6)}
+
+# the source's setting: a student's weight (N) on the soles of their shoes (cm²)
+SHOES = Setting(
+    "shoes",
+    {"area": Grid(150, 600), "weight": Grid(300, 900)},
+    {"area": "cm²", "weight": "N"},
+)
 
 
-def _gen(rng: random.Random) -> dict:
-    area, weight = rng.choice(AREAS), rng.choice(WEIGHTS)
-    area_m2 = sympy.Rational(area, 10_000)
-    return {
-        "area": area,
-        "weight": weight,
-        "area_m2": area_m2,
-        "pressure": weight / area_m2,
-    }
+def gen_in(settings: Sequence[Setting]) -> Callable[[random.Random], dict]:
+    """The generator over ``settings``: a setting, its area and force (named
+    ``weight`` whatever pushes), the area in m², then p = F / A."""
+
+    def _gen(rng: random.Random) -> dict:
+        setting = pick(settings, rng)
+        given = setting.draw(rng)
+        area_m2 = given["area"] * TO_M2[setting.units["area"]]
+        return {
+            "setting": setting.name,
+            "area": given["area"],
+            "weight": given["weight"],
+            "area_m2": area_m2,
+            "pressure": given["weight"] / area_m2,
+        }
+
+    return _gen
 
 
 pressure_area_cm2 = Problem(
@@ -49,7 +67,7 @@ pressure_area_cm2 = Problem(
     type_id="pressure_area_cm2",
     name="Pressure from a force over an area in square centimetres",
     artifact_type="practice",
-    problem_spec=_gen,
+    problem_spec=gen_in([SHOES]),
     verifier_spec=[
         {
             "kind": "rounded_equality",

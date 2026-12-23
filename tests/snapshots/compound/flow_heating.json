@@ -1,0 +1,3572 @@
+{
+ "0": {
+  "canonicals": [
+   "42000000",
+   "70000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 26 \u00b0C and leaves it at 30 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}25$ m\u00b3/min. Show that the mass of water that flows through it in 10 minutes is $2\\,500$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}25 \\times 10 = 2500\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $2\\,500$ kg of water from 26 \u00b0C to 30 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 2\\,500 \\times 4200 \\times (30 - 26) = 2\\,500 \\times 4200 \\times 4",
+      "= 4{,}2 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 10 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{42\\,000\\,000}{10 \\times 60} = \\frac{42\\,000\\,000}{600}",
+      "= 70\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 26 \u00b0C and leaves it at 30 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}25$ m\u00b3/min. Show that the mass of water that flows through it in 10 minutes is $2\\,500$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}25 \\times 10 = 2500\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $2\\,500$ kg of water from 26 \u00b0C to 30 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4{,}2 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 10 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 70\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "42000000",
+   "mass": "2500",
+   "mass_shown": "2500",
+   "minutes": 10,
+   "power": "70000",
+   "rate": "1/4",
+   "seconds": 600,
+   "setting": "pool heater",
+   "t_in": 26,
+   "t_out": 30
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "351120",
+   "5852"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 14 \u00b0C and leaves it at 36 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0038$ m\u00b3/min. Show that the mass of water that flows through it in 1,0 minutes is $3{,}8$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0038 \\times 1,0 = 3{,}8\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $3{,}8$ kg of water from 14 \u00b0C to 36 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 3{,}8 \\times 4200 \\times (36 - 14) = 3{,}8 \\times 4200 \\times 22",
+      "= 351\\,100\\ldots = 350\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 1,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{351\\,120}{1,0 \\times 60} = \\frac{351\\,120}{60}",
+      "= 5\\,852 = 5\\,900\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 14 \u00b0C and leaves it at 36 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0038$ m\u00b3/min. Show that the mass of water that flows through it in 1,0 minutes is $3{,}8$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0038 \\times 1,0 = 3{,}8\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $3{,}8$ kg of water from 14 \u00b0C to 36 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 351\\,100\\ldots = 350\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 1,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5\\,852 = 5\\,900\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "351120",
+   "mass": "19/5",
+   "mass_shown": "19/5",
+   "minutes": 1,
+   "power": "5852",
+   "rate": "19/5000",
+   "seconds": 60,
+   "setting": "tap heater",
+   "t_in": 14,
+   "t_out": 36
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "1969800",
+   "3647.777777777778"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 23 \u00b0C and leaves it at 30 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0074$ m\u00b3/min. Show that the mass of water that flows through it in 9,0 minutes is $67$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0074 \\times 9,0 = 66{,}6\\ \\text{kg} \\approx 67\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $67$ kg of water from 23 \u00b0C to 30 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 67 \\times 4200 \\times (30 - 23) = 67 \\times 4200 \\times 7",
+      "= 1{,}970 \\times 10^{6}\\ldots = 2{,}0 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 9,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,969\\,800}{9,0 \\times 60} = \\frac{1\\,969\\,800}{540}",
+      "= 3\\,648\\ldots = 3\\,600\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 23 \u00b0C and leaves it at 30 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0074$ m\u00b3/min. Show that the mass of water that flows through it in 9,0 minutes is $67$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0074 \\times 9,0 = 66{,}6\\ \\text{kg} \\approx 67\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $67$ kg of water from 23 \u00b0C to 30 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}970 \\times 10^{6}\\ldots = 2{,}0 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 9,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 3\\,648\\ldots = 3\\,600\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1969800",
+   "mass": "333/5",
+   "mass_shown": "67",
+   "minutes": 9,
+   "power": "32830/9",
+   "rate": "37/5000",
+   "seconds": 540,
+   "setting": "shower",
+   "t_in": 23,
+   "t_out": 30
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "163800000",
+   "60666.666666666664"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 27 \u00b0C and leaves it at 30 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}29$ m\u00b3/min. Show that the mass of water that flows through it in 45 minutes is $13\\,000$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}29 \\times 45 = 13050\\ \\text{kg} \\approx 13\\,000\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $13\\,000$ kg of water from 27 \u00b0C to 30 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 13\\,000 \\times 4200 \\times (30 - 27) = 13\\,000 \\times 4200 \\times 3",
+      "= 1{,}638 \\times 10^{8} = 1{,}6 \\times 10^{8}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 45 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{163\\,800\\,000}{45 \\times 60} = \\frac{163\\,800\\,000}{2700}",
+      "= 60\\,670\\ldots = 61\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 27 \u00b0C and leaves it at 30 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}29$ m\u00b3/min. Show that the mass of water that flows through it in 45 minutes is $13\\,000$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}29 \\times 45 = 13050\\ \\text{kg} \\approx 13\\,000\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $13\\,000$ kg of water from 27 \u00b0C to 30 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}638 \\times 10^{8} = 1{,}6 \\times 10^{8}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 45 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 60\\,670\\ldots = 61\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "163800000",
+   "mass": "13050",
+   "mass_shown": "13000",
+   "minutes": 45,
+   "power": "182000/3",
+   "rate": "29/100",
+   "seconds": 2700,
+   "setting": "pool heater",
+   "t_in": 27,
+   "t_out": 30
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "100800000",
+   "28000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 26 \u00b0C and leaves it at 28 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}20$ m\u00b3/min. Show that the mass of water that flows through it in 60 minutes is $12\\,000$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}20 \\times 60 = 12000\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $12\\,000$ kg of water from 26 \u00b0C to 28 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 12\\,000 \\times 4200 \\times (28 - 26) = 12\\,000 \\times 4200 \\times 2",
+      "= 1{,}008 \\times 10^{8} = 1{,}0 \\times 10^{8}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 60 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{100\\,800\\,000}{60 \\times 60} = \\frac{100\\,800\\,000}{3600}",
+      "= 28\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 26 \u00b0C and leaves it at 28 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}20$ m\u00b3/min. Show that the mass of water that flows through it in 60 minutes is $12\\,000$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}20 \\times 60 = 12000\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $12\\,000$ kg of water from 26 \u00b0C to 28 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}008 \\times 10^{8} = 1{,}0 \\times 10^{8}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 60 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 28\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "100800000",
+   "mass": "12000",
+   "mass_shown": "12000",
+   "minutes": 60,
+   "power": "28000",
+   "rate": "1/5",
+   "seconds": 3600,
+   "setting": "pool heater",
+   "t_in": 26,
+   "t_out": 28
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "5174400",
+   "21560"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A gas boiler heats the water for a home's hot taps as the water flows through it. The water enters the boiler at 15 \u00b0C and leaves it at 43 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the boiler at $0{,}011$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $44$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}011 \\times 4,0 = 44\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $44$ kg of water from 15 \u00b0C to 43 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 44 \\times 4200 \\times (43 - 15) = 44 \\times 4200 \\times 28",
+      "= 5{,}174 \\times 10^{6}\\ldots = 5{,}2 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the boiler.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{5\\,174\\,400}{4,0 \\times 60} = \\frac{5\\,174\\,400}{240}",
+      "= 21\\,560 = 22\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A gas boiler heats the water for a home's hot taps as the water flows through it. The water enters the boiler at 15 \u00b0C and leaves it at 43 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the boiler at $0{,}011$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $44$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}011 \\times 4,0 = 44\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $44$ kg of water from 15 \u00b0C to 43 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5{,}174 \\times 10^{6}\\ldots = 5{,}2 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the boiler.",
+     "marks": 2,
+     "memo_steps": [
+      "= 21\\,560 = 22\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "5174400",
+   "mass": "44",
+   "mass_shown": "44",
+   "minutes": 4,
+   "power": "21560",
+   "rate": "11/1000",
+   "seconds": 240,
+   "setting": "combi boiler",
+   "t_in": 15,
+   "t_out": 43
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "5145000",
+   "17150"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 13 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0098$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $49$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0098 \\times 5,0 = 49\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $49$ kg of water from 13 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 49 \\times 4200 \\times (38 - 13) = 49 \\times 4200 \\times 25",
+      "= 5{,}145 \\times 10^{6} = 5{,}1 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{5\\,145\\,000}{5,0 \\times 60} = \\frac{5\\,145\\,000}{300}",
+      "= 17\\,150 = 17\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 13 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0098$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $49$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0098 \\times 5,0 = 49\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $49$ kg of water from 13 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5{,}145 \\times 10^{6} = 5{,}1 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 17\\,150 = 17\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "5145000",
+   "mass": "49",
+   "mass_shown": "49",
+   "minutes": 5,
+   "power": "17150",
+   "rate": "49/5000",
+   "seconds": 300,
+   "setting": "shower",
+   "t_in": 13,
+   "t_out": 38
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "1134000",
+   "3780"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 10 \u00b0C and leaves it at 37 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0020$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $10$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0020 \\times 5,0 = 10\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $10$ kg of water from 10 \u00b0C to 37 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 10 \\times 4200 \\times (37 - 10) = 10 \\times 4200 \\times 27",
+      "= 1{,}134 \\times 10^{6} = 1{,}1 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,134\\,000}{5,0 \\times 60} = \\frac{1\\,134\\,000}{300}",
+      "= 3\\,780 = 3\\,800\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 10 \u00b0C and leaves it at 37 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0020$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $10$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0020 \\times 5,0 = 10\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $10$ kg of water from 10 \u00b0C to 37 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}134 \\times 10^{6} = 1{,}1 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 3\\,780 = 3\\,800\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1134000",
+   "mass": "10",
+   "mass_shown": "10",
+   "minutes": 5,
+   "power": "3780",
+   "rate": "1/500",
+   "seconds": 300,
+   "setting": "tap heater",
+   "t_in": 10,
+   "t_out": 37
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "17094000",
+   "31655.555555555555"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A gas boiler heats the water for a home's hot taps as the water flows through it. The water enters the boiler at 9 \u00b0C and leaves it at 46 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the boiler at $0{,}012$ m\u00b3/min. Show that the mass of water that flows through it in 9,0 minutes is $110$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}012 \\times 9,0 = 108\\ \\text{kg} \\approx 110\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $110$ kg of water from 9 \u00b0C to 46 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 110 \\times 4200 \\times (46 - 9) = 110 \\times 4200 \\times 37",
+      "= 1{,}709 \\times 10^{7}\\ldots = 1{,}7 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 9,0 minutes. Calculate the power of the boiler.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{17\\,094\\,000}{9,0 \\times 60} = \\frac{17\\,094\\,000}{540}",
+      "= 31\\,660\\ldots = 32\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A gas boiler heats the water for a home's hot taps as the water flows through it. The water enters the boiler at 9 \u00b0C and leaves it at 46 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the boiler at $0{,}012$ m\u00b3/min. Show that the mass of water that flows through it in 9,0 minutes is $110$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}012 \\times 9,0 = 108\\ \\text{kg} \\approx 110\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $110$ kg of water from 9 \u00b0C to 46 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}709 \\times 10^{7}\\ldots = 1{,}7 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 9,0 minutes. Calculate the power of the boiler.",
+     "marks": 2,
+     "memo_steps": [
+      "= 31\\,660\\ldots = 32\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "17094000",
+   "mass": "108",
+   "mass_shown": "110",
+   "minutes": 9,
+   "power": "284900/9",
+   "rate": "3/250",
+   "seconds": 540,
+   "setting": "combi boiler",
+   "t_in": 9,
+   "t_out": 46
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "62160000",
+   "29600"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 26 \u00b0C and leaves it at 28 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}21$ m\u00b3/min. Show that the mass of water that flows through it in 35 minutes is $7\\,400$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}21 \\times 35 = 7350\\ \\text{kg} \\approx 7\\,400\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $7\\,400$ kg of water from 26 \u00b0C to 28 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 7\\,400 \\times 4200 \\times (28 - 26) = 7\\,400 \\times 4200 \\times 2",
+      "= 6{,}216 \\times 10^{7} = 6{,}2 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 35 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{62\\,160\\,000}{35 \\times 60} = \\frac{62\\,160\\,000}{2100}",
+      "= 29\\,600 = 30\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 26 \u00b0C and leaves it at 28 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}21$ m\u00b3/min. Show that the mass of water that flows through it in 35 minutes is $7\\,400$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}21 \\times 35 = 7350\\ \\text{kg} \\approx 7\\,400\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $7\\,400$ kg of water from 26 \u00b0C to 28 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 6{,}216 \\times 10^{7} = 6{,}2 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 35 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 29\\,600 = 30\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "62160000",
+   "mass": "7350",
+   "mass_shown": "7400",
+   "minutes": 35,
+   "power": "29600",
+   "rate": "21/100",
+   "seconds": 2100,
+   "setting": "pool heater",
+   "t_in": 26,
+   "t_out": 28
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "888720",
+   "3703"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 15 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0023$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $9{,}2$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0023 \\times 4,0 = 9{,}2\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $9{,}2$ kg of water from 15 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 9{,}2 \\times 4200 \\times (38 - 15) = 9{,}2 \\times 4200 \\times 23",
+      "= 888\\,700\\ldots = 890\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{888\\,720}{4,0 \\times 60} = \\frac{888\\,720}{240}",
+      "= 3\\,703 = 3\\,700\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 15 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0023$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $9{,}2$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0023 \\times 4,0 = 9{,}2\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $9{,}2$ kg of water from 15 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 888\\,700\\ldots = 890\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 3\\,703 = 3\\,700\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "888720",
+   "mass": "46/5",
+   "mass_shown": "46/5",
+   "minutes": 4,
+   "power": "3703",
+   "rate": "23/10000",
+   "seconds": 240,
+   "setting": "tap heater",
+   "t_in": 15,
+   "t_out": 38
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "1638000",
+   "9100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 21 \u00b0C and leaves it at 36 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0086$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $26$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0086 \\times 3,0 = 25{,}8\\ \\text{kg} \\approx 26\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $26$ kg of water from 21 \u00b0C to 36 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 26 \\times 4200 \\times (36 - 21) = 26 \\times 4200 \\times 15",
+      "= 1{,}638 \\times 10^{6} = 1{,}6 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,638\\,000}{3,0 \\times 60} = \\frac{1\\,638\\,000}{180}",
+      "= 9\\,100\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 21 \u00b0C and leaves it at 36 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0086$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $26$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0086 \\times 3,0 = 25{,}8\\ \\text{kg} \\approx 26\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $26$ kg of water from 21 \u00b0C to 36 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}638 \\times 10^{6} = 1{,}6 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 9\\,100\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1638000",
+   "mass": "129/5",
+   "mass_shown": "26",
+   "minutes": 3,
+   "power": "9100",
+   "rate": "43/5000",
+   "seconds": 180,
+   "setting": "shower",
+   "t_in": 21,
+   "t_out": 36
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "742140",
+   "4123"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 16 \u00b0C and leaves it at 35 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0031$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $9{,}3$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0031 \\times 3,0 = 9{,}3\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $9{,}3$ kg of water from 16 \u00b0C to 35 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 9{,}3 \\times 4200 \\times (35 - 16) = 9{,}3 \\times 4200 \\times 19",
+      "= 742\\,100\\ldots = 740\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{742\\,140}{3,0 \\times 60} = \\frac{742\\,140}{180}",
+      "= 4\\,123 = 4\\,100\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 16 \u00b0C and leaves it at 35 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0031$ m\u00b3/min. Show that the mass of water that flows through it in 3,0 minutes is $9{,}3$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0031 \\times 3,0 = 9{,}3\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $9{,}3$ kg of water from 16 \u00b0C to 35 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 742\\,100\\ldots = 740\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 3,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4\\,123 = 4\\,100\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "742140",
+   "mass": "93/10",
+   "mass_shown": "93/10",
+   "minutes": 3,
+   "power": "4123",
+   "rate": "31/10000",
+   "seconds": 180,
+   "setting": "shower",
+   "t_in": 16,
+   "t_out": 35
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "341040",
+   "5684"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 15 \u00b0C and leaves it at 44 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0028$ m\u00b3/min. Show that the mass of water that flows through it in 1,0 minutes is $2{,}8$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0028 \\times 1,0 = 2{,}8\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $2{,}8$ kg of water from 15 \u00b0C to 44 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 2{,}8 \\times 4200 \\times (44 - 15) = 2{,}8 \\times 4200 \\times 29",
+      "= 341\\,000\\ldots = 340\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 1,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{341\\,040}{1,0 \\times 60} = \\frac{341\\,040}{60}",
+      "= 5\\,684 = 5\\,700\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 15 \u00b0C and leaves it at 44 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0028$ m\u00b3/min. Show that the mass of water that flows through it in 1,0 minutes is $2{,}8$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0028 \\times 1,0 = 2{,}8\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $2{,}8$ kg of water from 15 \u00b0C to 44 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 341\\,000\\ldots = 340\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 1,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5\\,684 = 5\\,700\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "341040",
+   "mass": "14/5",
+   "mass_shown": "14/5",
+   "minutes": 1,
+   "power": "5684",
+   "rate": "7/2500",
+   "seconds": 60,
+   "setting": "tap heater",
+   "t_in": 15,
+   "t_out": 44
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "1037400",
+   "4322.5"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 20 \u00b0C and leaves it at 39 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0033$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $13$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0033 \\times 4,0 = 13{,}2\\ \\text{kg} \\approx 13\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $13$ kg of water from 20 \u00b0C to 39 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 13 \\times 4200 \\times (39 - 20) = 13 \\times 4200 \\times 19",
+      "= 1{,}037 \\times 10^{6}\\ldots = 1{,}0 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,037\\,400}{4,0 \\times 60} = \\frac{1\\,037\\,400}{240}",
+      "= 4\\,323\\ldots = 4\\,300\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 20 \u00b0C and leaves it at 39 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0033$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $13$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0033 \\times 4,0 = 13{,}2\\ \\text{kg} \\approx 13\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $13$ kg of water from 20 \u00b0C to 39 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}037 \\times 10^{6}\\ldots = 1{,}0 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4\\,323\\ldots = 4\\,300\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1037400",
+   "mass": "66/5",
+   "mass_shown": "13",
+   "minutes": 4,
+   "power": "8645/2",
+   "rate": "33/10000",
+   "seconds": 240,
+   "setting": "tap heater",
+   "t_in": 20,
+   "t_out": 39
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "260820",
+   "4347"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 19 \u00b0C and leaves it at 42 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0027$ m\u00b3/min. Show that the mass of water that flows through it in 1,0 minutes is $2{,}7$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0027 \\times 1,0 = 2{,}7\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $2{,}7$ kg of water from 19 \u00b0C to 42 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 2{,}7 \\times 4200 \\times (42 - 19) = 2{,}7 \\times 4200 \\times 23",
+      "= 260\\,800\\ldots = 260\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 1,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{260\\,820}{1,0 \\times 60} = \\frac{260\\,820}{60}",
+      "= 4\\,347 = 4\\,300\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 19 \u00b0C and leaves it at 42 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0027$ m\u00b3/min. Show that the mass of water that flows through it in 1,0 minutes is $2{,}7$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0027 \\times 1,0 = 2{,}7\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $2{,}7$ kg of water from 19 \u00b0C to 42 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 260\\,800\\ldots = 260\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 1,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4\\,347 = 4\\,300\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "260820",
+   "mass": "27/10",
+   "mass_shown": "27/10",
+   "minutes": 1,
+   "power": "4347",
+   "rate": "27/10000",
+   "seconds": 60,
+   "setting": "tap heater",
+   "t_in": 19,
+   "t_out": 42
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "2268000",
+   "18900"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A gas boiler heats the water for a home's hot taps as the water flows through it. The water enters the boiler at 14 \u00b0C and leaves it at 44 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the boiler at $0{,}0090$ m\u00b3/min. Show that the mass of water that flows through it in 2,0 minutes is $18$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0090 \\times 2,0 = 18\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $18$ kg of water from 14 \u00b0C to 44 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 18 \\times 4200 \\times (44 - 14) = 18 \\times 4200 \\times 30",
+      "= 2{,}268 \\times 10^{6} = 2{,}3 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 2,0 minutes. Calculate the power of the boiler.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{2\\,268\\,000}{2,0 \\times 60} = \\frac{2\\,268\\,000}{120}",
+      "= 18\\,900 = 19\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A gas boiler heats the water for a home's hot taps as the water flows through it. The water enters the boiler at 14 \u00b0C and leaves it at 44 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the boiler at $0{,}0090$ m\u00b3/min. Show that the mass of water that flows through it in 2,0 minutes is $18$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0090 \\times 2,0 = 18\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $18$ kg of water from 14 \u00b0C to 44 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2{,}268 \\times 10^{6} = 2{,}3 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 2,0 minutes. Calculate the power of the boiler.",
+     "marks": 2,
+     "memo_steps": [
+      "= 18\\,900 = 19\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "2268000",
+   "mass": "18",
+   "mass_shown": "18",
+   "minutes": 2,
+   "power": "18900",
+   "rate": "9/1000",
+   "seconds": 120,
+   "setting": "combi boiler",
+   "t_in": 14,
+   "t_out": 44
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "75600000",
+   "63000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 25 \u00b0C and leaves it at 28 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}30$ m\u00b3/min. Show that the mass of water that flows through it in 20 minutes is $6\\,000$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}30 \\times 20 = 6000\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $6\\,000$ kg of water from 25 \u00b0C to 28 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 6\\,000 \\times 4200 \\times (28 - 25) = 6\\,000 \\times 4200 \\times 3",
+      "= 7{,}56 \\times 10^{7} = 7{,}6 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 20 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{75\\,600\\,000}{20 \\times 60} = \\frac{75\\,600\\,000}{1200}",
+      "= 63\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 25 \u00b0C and leaves it at 28 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}30$ m\u00b3/min. Show that the mass of water that flows through it in 20 minutes is $6\\,000$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}30 \\times 20 = 6000\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $6\\,000$ kg of water from 25 \u00b0C to 28 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 7{,}56 \\times 10^{7} = 7{,}6 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 20 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 63\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "75600000",
+   "mass": "6000",
+   "mass_shown": "6000",
+   "minutes": 20,
+   "power": "63000",
+   "rate": "3/10",
+   "seconds": 1200,
+   "setting": "pool heater",
+   "t_in": 25,
+   "t_out": 28
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "50400000",
+   "33600"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 26 \u00b0C and leaves it at 30 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}12$ m\u00b3/min. Show that the mass of water that flows through it in 25 minutes is $3\\,000$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}12 \\times 25 = 3000\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $3\\,000$ kg of water from 26 \u00b0C to 30 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 3\\,000 \\times 4200 \\times (30 - 26) = 3\\,000 \\times 4200 \\times 4",
+      "= 5{,}04 \\times 10^{7} = 5{,}0 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 25 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{50\\,400\\,000}{25 \\times 60} = \\frac{50\\,400\\,000}{1500}",
+      "= 33\\,600 = 34\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 26 \u00b0C and leaves it at 30 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}12$ m\u00b3/min. Show that the mass of water that flows through it in 25 minutes is $3\\,000$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}12 \\times 25 = 3000\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $3\\,000$ kg of water from 26 \u00b0C to 30 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5{,}04 \\times 10^{7} = 5{,}0 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 25 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 33\\,600 = 34\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "50400000",
+   "mass": "3000",
+   "mass_shown": "3000",
+   "minutes": 25,
+   "power": "33600",
+   "rate": "3/25",
+   "seconds": 1500,
+   "setting": "pool heater",
+   "t_in": 26,
+   "t_out": 30
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "1008000",
+   "4200"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 19 \u00b0C and leaves it at 43 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0026$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $10$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0026 \\times 4,0 = 10{,}4\\ \\text{kg} \\approx 10\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $10$ kg of water from 19 \u00b0C to 43 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 10 \\times 4200 \\times (43 - 19) = 10 \\times 4200 \\times 24",
+      "= 1{,}008 \\times 10^{6} = 1{,}0 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,008\\,000}{4,0 \\times 60} = \\frac{1\\,008\\,000}{240}",
+      "= 4\\,200\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 19 \u00b0C and leaves it at 43 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0026$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $10$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0026 \\times 4,0 = 10{,}4\\ \\text{kg} \\approx 10\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $10$ kg of water from 19 \u00b0C to 43 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}008 \\times 10^{6} = 1{,}0 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4\\,200\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1008000",
+   "mass": "52/5",
+   "mass_shown": "10",
+   "minutes": 4,
+   "power": "4200",
+   "rate": "13/5000",
+   "seconds": 240,
+   "setting": "tap heater",
+   "t_in": 19,
+   "t_out": 43
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "75600000",
+   "42000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 25 \u00b0C and leaves it at 28 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}20$ m\u00b3/min. Show that the mass of water that flows through it in 30 minutes is $6\\,000$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}20 \\times 30 = 6000\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $6\\,000$ kg of water from 25 \u00b0C to 28 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 6\\,000 \\times 4200 \\times (28 - 25) = 6\\,000 \\times 4200 \\times 3",
+      "= 7{,}56 \\times 10^{7} = 7{,}6 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 30 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{75\\,600\\,000}{30 \\times 60} = \\frac{75\\,600\\,000}{1800}",
+      "= 42\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 25 \u00b0C and leaves it at 28 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}20$ m\u00b3/min. Show that the mass of water that flows through it in 30 minutes is $6\\,000$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}20 \\times 30 = 6000\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $6\\,000$ kg of water from 25 \u00b0C to 28 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 7{,}56 \\times 10^{7} = 7{,}6 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 30 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 42\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "75600000",
+   "mass": "6000",
+   "mass_shown": "6000",
+   "minutes": 30,
+   "power": "42000",
+   "rate": "1/5",
+   "seconds": 1800,
+   "setting": "pool heater",
+   "t_in": 25,
+   "t_out": 28
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "1293600",
+   "5390"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 12 \u00b0C and leaves it at 34 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0036$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $14$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0036 \\times 4,0 = 14{,}4\\ \\text{kg} \\approx 14\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $14$ kg of water from 12 \u00b0C to 34 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 14 \\times 4200 \\times (34 - 12) = 14 \\times 4200 \\times 22",
+      "= 1{,}294 \\times 10^{6}\\ldots = 1{,}3 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,293\\,600}{4,0 \\times 60} = \\frac{1\\,293\\,600}{240}",
+      "= 5\\,390 = 5\\,400\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 12 \u00b0C and leaves it at 34 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0036$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $14$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0036 \\times 4,0 = 14{,}4\\ \\text{kg} \\approx 14\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $14$ kg of water from 12 \u00b0C to 34 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}294 \\times 10^{6}\\ldots = 1{,}3 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5\\,390 = 5\\,400\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1293600",
+   "mass": "72/5",
+   "mass_shown": "14",
+   "minutes": 4,
+   "power": "5390",
+   "rate": "9/2500",
+   "seconds": 240,
+   "setting": "shower",
+   "t_in": 12,
+   "t_out": 34
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "6224400",
+   "17290"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 7 \u00b0C and leaves it at 46 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0064$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $38$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0064 \\times 6,0 = 38{,}4\\ \\text{kg} \\approx 38\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $38$ kg of water from 7 \u00b0C to 46 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 38 \\times 4200 \\times (46 - 7) = 38 \\times 4200 \\times 39",
+      "= 6{,}224 \\times 10^{6}\\ldots = 6{,}2 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{6\\,224\\,400}{6,0 \\times 60} = \\frac{6\\,224\\,400}{360}",
+      "= 17\\,290 = 17\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 7 \u00b0C and leaves it at 46 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0064$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $38$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0064 \\times 6,0 = 38{,}4\\ \\text{kg} \\approx 38\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $38$ kg of water from 7 \u00b0C to 46 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 6{,}224 \\times 10^{6}\\ldots = 6{,}2 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 17\\,290 = 17\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "6224400",
+   "mass": "192/5",
+   "mass_shown": "38",
+   "minutes": 6,
+   "power": "17290",
+   "rate": "4/625",
+   "seconds": 360,
+   "setting": "shower",
+   "t_in": 7,
+   "t_out": 46
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "2234400",
+   "7448"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 12 \u00b0C and leaves it at 40 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0038$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $19$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0038 \\times 5,0 = 19\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $19$ kg of water from 12 \u00b0C to 40 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 19 \\times 4200 \\times (40 - 12) = 19 \\times 4200 \\times 28",
+      "= 2{,}234 \\times 10^{6}\\ldots = 2{,}2 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{2\\,234\\,400}{5,0 \\times 60} = \\frac{2\\,234\\,400}{300}",
+      "= 7\\,448 = 7\\,400\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 12 \u00b0C and leaves it at 40 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0038$ m\u00b3/min. Show that the mass of water that flows through it in 5,0 minutes is $19$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0038 \\times 5,0 = 19\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $19$ kg of water from 12 \u00b0C to 40 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2{,}234 \\times 10^{6}\\ldots = 2{,}2 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 5,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 7\\,448 = 7\\,400\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "2234400",
+   "mass": "19",
+   "mass_shown": "19",
+   "minutes": 5,
+   "power": "7448",
+   "rate": "19/5000",
+   "seconds": 300,
+   "setting": "tap heater",
+   "t_in": 12,
+   "t_out": 40
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "316680",
+   "5278"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 16 \u00b0C and leaves it at 42 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0029$ m\u00b3/min. Show that the mass of water that flows through it in 1,0 minutes is $2{,}9$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0029 \\times 1,0 = 2{,}9\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $2{,}9$ kg of water from 16 \u00b0C to 42 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 2{,}9 \\times 4200 \\times (42 - 16) = 2{,}9 \\times 4200 \\times 26",
+      "= 316\\,700\\ldots = 320\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 1,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{316\\,680}{1,0 \\times 60} = \\frac{316\\,680}{60}",
+      "= 5\\,278 = 5\\,300\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 16 \u00b0C and leaves it at 42 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0029$ m\u00b3/min. Show that the mass of water that flows through it in 1,0 minutes is $2{,}9$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0029 \\times 1,0 = 2{,}9\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $2{,}9$ kg of water from 16 \u00b0C to 42 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 316\\,700\\ldots = 320\\,000\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 1,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5\\,278 = 5\\,300\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "316680",
+   "mass": "29/10",
+   "mass_shown": "29/10",
+   "minutes": 1,
+   "power": "5278",
+   "rate": "29/10000",
+   "seconds": 60,
+   "setting": "tap heater",
+   "t_in": 16,
+   "t_out": 42
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "2864400",
+   "23870"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A gas boiler heats the water for a home's hot taps as the water flows through it. The water enters the boiler at 12 \u00b0C and leaves it at 43 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the boiler at $0{,}011$ m\u00b3/min. Show that the mass of water that flows through it in 2,0 minutes is $22$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}011 \\times 2,0 = 22\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $22$ kg of water from 12 \u00b0C to 43 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 22 \\times 4200 \\times (43 - 12) = 22 \\times 4200 \\times 31",
+      "= 2{,}864 \\times 10^{6}\\ldots = 2{,}9 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 2,0 minutes. Calculate the power of the boiler.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{2\\,864\\,400}{2,0 \\times 60} = \\frac{2\\,864\\,400}{120}",
+      "= 23\\,870 = 24\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A gas boiler heats the water for a home's hot taps as the water flows through it. The water enters the boiler at 12 \u00b0C and leaves it at 43 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the boiler at $0{,}011$ m\u00b3/min. Show that the mass of water that flows through it in 2,0 minutes is $22$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}011 \\times 2,0 = 22\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $22$ kg of water from 12 \u00b0C to 43 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2{,}864 \\times 10^{6}\\ldots = 2{,}9 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 2,0 minutes. Calculate the power of the boiler.",
+     "marks": 2,
+     "memo_steps": [
+      "= 23\\,870 = 24\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "2864400",
+   "mass": "22",
+   "mass_shown": "22",
+   "minutes": 2,
+   "power": "23870",
+   "rate": "11/1000",
+   "seconds": 120,
+   "setting": "combi boiler",
+   "t_in": 12,
+   "t_out": 43
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "4939200",
+   "13720"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 6 \u00b0C and leaves it at 30 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0082$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $49$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0082 \\times 6,0 = 49{,}2\\ \\text{kg} \\approx 49\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $49$ kg of water from 6 \u00b0C to 30 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 49 \\times 4200 \\times (30 - 6) = 49 \\times 4200 \\times 24",
+      "= 4{,}939 \\times 10^{6}\\ldots = 4{,}9 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{4\\,939\\,200}{6,0 \\times 60} = \\frac{4\\,939\\,200}{360}",
+      "= 13\\,720 = 14\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "Water enters an electric shower at 6 \u00b0C and leaves it at 30 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the shower at $0{,}0082$ m\u00b3/min. Show that the mass of water that flows through it in 6,0 minutes is $49$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0082 \\times 6,0 = 49{,}2\\ \\text{kg} \\approx 49\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $49$ kg of water from 6 \u00b0C to 30 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4{,}939 \\times 10^{6}\\ldots = 4{,}9 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 6,0 minutes. Calculate the power of the shower.",
+     "marks": 2,
+     "memo_steps": [
+      "= 13\\,720 = 14\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "4939200",
+   "mass": "246/5",
+   "mass_shown": "49",
+   "minutes": 6,
+   "power": "13720",
+   "rate": "41/5000",
+   "seconds": 360,
+   "setting": "shower",
+   "t_in": 6,
+   "t_out": 30
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "8400000",
+   "17500"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A gas boiler heats the water for a home's hot taps as the water flows through it. The water enters the boiler at 15 \u00b0C and leaves it at 40 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the boiler at $0{,}010$ m\u00b3/min. Show that the mass of water that flows through it in 8,0 minutes is $80$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}010 \\times 8,0 = 80\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $80$ kg of water from 15 \u00b0C to 40 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 80 \\times 4200 \\times (40 - 15) = 80 \\times 4200 \\times 25",
+      "= 8{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 8,0 minutes. Calculate the power of the boiler.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{8\\,400\\,000}{8,0 \\times 60} = \\frac{8\\,400\\,000}{480}",
+      "= 17\\,500 = 18\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A gas boiler heats the water for a home's hot taps as the water flows through it. The water enters the boiler at 15 \u00b0C and leaves it at 40 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the boiler at $0{,}010$ m\u00b3/min. Show that the mass of water that flows through it in 8,0 minutes is $80$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}010 \\times 8,0 = 80\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $80$ kg of water from 15 \u00b0C to 40 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 8{,}4 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 8,0 minutes. Calculate the power of the boiler.",
+     "marks": 2,
+     "memo_steps": [
+      "= 17\\,500 = 18\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "8400000",
+   "mass": "80",
+   "mass_shown": "80",
+   "minutes": 8,
+   "power": "17500",
+   "rate": "1/100",
+   "seconds": 480,
+   "setting": "combi boiler",
+   "t_in": 15,
+   "t_out": 40
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "1310400",
+   "5460"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 12 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0031$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $12$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}0031 \\times 4,0 = 12{,}4\\ \\text{kg} \\approx 12\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $12$ kg of water from 12 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 12 \\times 4200 \\times (38 - 12) = 12 \\times 4200 \\times 26",
+      "= 1{,}310 \\times 10^{6}\\ldots = 1{,}3 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{1\\,310\\,400}{4,0 \\times 60} = \\frac{1\\,310\\,400}{240}",
+      "= 5\\,460 = 5\\,500\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "An electric heater under a kitchen sink heats water on its way to the tap. The water enters the heater at 12 \u00b0C and leaves it at 38 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}0031$ m\u00b3/min. Show that the mass of water that flows through it in 4,0 minutes is $12$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}0031 \\times 4,0 = 12{,}4\\ \\text{kg} \\approx 12\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $12$ kg of water from 12 \u00b0C to 38 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1{,}310 \\times 10^{6}\\ldots = 1{,}3 \\times 10^{6}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 4,0 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 5\\,460 = 5\\,500\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "1310400",
+   "mass": "62/5",
+   "mass_shown": "12",
+   "minutes": 4,
+   "power": "5460",
+   "rate": "31/10000",
+   "seconds": 240,
+   "setting": "tap heater",
+   "t_in": 12,
+   "t_out": 38
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "86940000",
+   "48300"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 25 \u00b0C and leaves it at 28 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}23$ m\u00b3/min. Show that the mass of water that flows through it in 30 minutes is $6\\,900$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "m = \\rho V = \\rho \\times \\text{rate} \\times t",
+      "= 1000 \\times 0{,}23 \\times 30 = 6900\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $6\\,900$ kg of water from 25 \u00b0C to 28 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "E = mc\\Delta\\theta = 6\\,900 \\times 4200 \\times (28 - 25) = 6\\,900 \\times 4200 \\times 3",
+      "= 8{,}694 \\times 10^{7} = 8{,}7 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 30 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "P = \\frac{E}{t} = \\frac{86\\,940\\,000}{30 \\times 60} = \\frac{86\\,940\\,000}{1800}",
+      "= 48\\,300 = 48\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A pump sends water from a swimming pool through a heater and back to the pool. The water enters the heater at 25 \u00b0C and leaves it at 28 \u00b0C.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "The density of water is 1000 kg/m\u00b3. Water flows through the heater at $0{,}23$ m\u00b3/min. Show that the mass of water that flows through it in 30 minutes is $6\\,900$ kg.",
+     "marks": 2,
+     "memo_steps": [
+      "= 1000 \\times 0{,}23 \\times 30 = 6900\\ \\text{kg}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The specific heat capacity of water is 4200 J/(kg \u00b0C). Calculate the energy needed to heat $6\\,900$ kg of water from 25 \u00b0C to 28 \u00b0C.",
+     "marks": 2,
+     "memo_steps": [
+      "= 8{,}694 \\times 10^{7} = 8{,}7 \\times 10^{7}\\ \\text{J}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "The energy is transferred to the water in 30 minutes. Calculate the power of the heater.",
+     "marks": 2,
+     "memo_steps": [
+      "= 48\\,300 = 48\\,000\\ \\text{W}"
+     ],
+     "suffix": "3"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "energy": "86940000",
+   "mass": "6900",
+   "mass_shown": "6900",
+   "minutes": 30,
+   "power": "48300",
+   "rate": "23/100",
+   "seconds": 1800,
+   "setting": "pool heater",
+   "t_in": 25,
+   "t_out": 28
+  },
+  "verifier_steps": [
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "energy",
+    "sf": 2
+   },
+   {
+    "accept": "rounds_to",
+    "depends_on": [
+     0
+    ],
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "power",
+    "sf": 2,
+    "symbolic_expr": "step0_result / seconds"
+   }
+  ]
+ }
+}
