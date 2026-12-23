@@ -576,6 +576,8 @@ SHOWER_HEATING_PARTS = (
 
 
 # what each setting prints: {m}, {v} and {t} are the givens, in its units
+# F = Δp / t is the force averaged over the stop, so every setting but the
+# source's (whose card the paper keeps) asks for the average resultant force
 _IMPULSE_WORDS = {
     "landing": (
         "A student of mass {m} kg jumps down and lands on the ground at a "
@@ -586,22 +588,24 @@ _IMPULSE_WORDS = {
     "cricket catch": (
         "A fielder catches a cricket ball of mass {m} g moving at ${v}$ m/s. The "
         "ball comes to rest ${t}$ s after it first touches the fielder's hands. "
-        "Calculate the resultant force on the ball while it stops."
+        "Calculate the average resultant force on the ball while it stops."
     ),
     "crash test": (
         "In a crash test, a car of mass {m} kg drives into a solid barrier at "
         "${v}$ m/s. The car comes to rest ${t}$ s after it first touches the "
-        "barrier. Calculate the resultant force on the car while it stops."
+        "barrier. Calculate the average resultant force on the car while it "
+        "stops."
     ),
     "ship berthing": (
         "A ship of mass {m} tonnes comes alongside a quay at ${v}$ m/s. Rubber "
         "fenders on the quay bring it to rest ${t}$ s after it first touches "
-        "them. Calculate the resultant force on the ship while it stops."
+        "them. Calculate the average resultant force on the ship while it "
+        "stops."
     ),
     "hammer": (
         "A hammer head of mass {m} kg hits a nail at ${v}$ m/s. The hammer head "
         "comes to rest ${t}$ ms after it first touches the nail. Calculate the "
-        "resultant force on the hammer head while it stops."
+        "average resultant force on the hammer head while it stops."
     ),
 }
 

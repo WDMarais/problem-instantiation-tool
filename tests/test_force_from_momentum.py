@@ -188,3 +188,12 @@ def test_template_is_registered():
     from worksheets.generate import PROBLEMS
 
     assert PROBLEMS[_ID].template is template_force_from_momentum
+
+
+def test_the_new_settings_ask_for_the_average_force():
+    """Δp / t is the force averaged over the stop; the source's card keeps its own
+    wording, as the paper does."""
+    for seed in range(60):
+        inst, card = _card(seed)
+        averaged = "average resultant force" in card.instruction
+        assert averaged == (inst.params["setting"] != "landing"), card.instruction
