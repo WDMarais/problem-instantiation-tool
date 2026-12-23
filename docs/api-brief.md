@@ -35,8 +35,9 @@ forty-odd questions. Don't try to translate between them; report against the pai
 
 ## The endpoints
 
-Base: `https://beta.chunkingtools.com/api`. Everything is JSON, and everything but
-`/grade` and `/check` is a GET. Send your token on every request:
+Base: `https://beta.chunkingtools.com/api`. Everything is JSON except `/guide`
+(this brief as a page), and everything but `/grade` and `/check` is a GET. Send your
+token on every request:
 
 ```
 Authorization: Bearer <your token>
@@ -294,8 +295,9 @@ where each input is bounded. Over a limit is a `422` (or `413` for a body) whose
 | request body | at most 32 KiB (`413`); nginx caps the location at the same size |
 | time | each draw and each grading is stopped at the site's per-page limit (10 s on the box), and a whole request at 100 s: a `503` naming the problem and seed, or how many seeds it got through |
 
-**`GET /api/problems`**, **`GET /api/ops`** and **`GET /api/models`**: nothing but
-the token; `/problems` also takes `drafts`, a boolean.
+**`GET /api/problems`**, **`GET /api/ops`**, **`GET /api/models`** and
+**`GET /api/guide`**: nothing but the token; `/problems` also takes `drafts`, a
+boolean.
 
 **`GET /api/variants/{problem_id}`**
 
@@ -396,6 +398,8 @@ and none has been.
 
 ### 1.2
 
+- `GET /guide`: this brief as an HTML page, behind the token like the rest; its
+  version is in the `X-API-Version` header and at the top of the page.
 - `GET /problems?drafts=1`: the draft papers too, each labelled as unstable seeds;
   without the flag the reply is as before.
 - `POST /check/{problem_id}?seed=`: your values for a draw, a verdict per move,
