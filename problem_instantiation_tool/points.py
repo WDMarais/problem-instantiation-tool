@@ -97,7 +97,9 @@ def groups_of(raw: Sequence[dict]) -> tuple[PointGroup, ...]:
     for i, p in enumerate(flat):
         if p.needs is None:
             continue
-        if not 0 <= p.needs < len(flat) or p.needs == i:
+        if p.needs == i:
+            raise PointsSpecError(f"point {i} needs itself")
+        if not 0 <= p.needs < len(flat):
             raise PointsSpecError(f"point {i} needs point {p.needs}, which isn't there")
         seen, j = {i}, p.needs
         while j is not None:
