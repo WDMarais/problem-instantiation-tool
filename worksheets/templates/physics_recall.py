@@ -6,7 +6,16 @@ IGCSE Physics 0625 Paper 4.
 
 from __future__ import annotations
 
+from content.problems.background_radiation_tap import (
+    SENTENCES as BACKGROUND_SENTENCES,
+)
+from content.problems.background_radiation_tap import background_radiation_tap
+from content.problems.em_spectrum_end_tap import ENDS, em_spectrum_end_tap
+from content.problems.sound_frequency_tap import SENTENCES as SOUND_SENTENCES
+from content.problems.sound_frequency_tap import sound_frequency_tap
 from content.problems.space_timescale_match import EVENTS, space_timescale_match
+from content.problems.vector_definition_tap import SENTENCES as VECTOR_SENTENCES
+from content.problems.vector_definition_tap import vector_definition_tap
 from content.problems.vector_quantity_pick import vector_quantity_pick
 from worksheets.cards import ProblemCard
 from worksheets.conventions import NSC, Conventions
@@ -51,3 +60,61 @@ def template_space_timescale_match(
         worked_steps=taps.memo_lines(),
         response=taps,
     )
+
+
+def _complete(problem, params: dict, sentences: dict) -> ProblemCard:
+    """A one-gap sentence to complete: the words before the gap and after it are
+    ``sentences[params["sentence"]]``'s first two."""
+    lead, tail = sentences[params["sentence"]][:2]
+    taps = Taps.of(params, problem.verifier_spec, leads=[lead], tails=[tail])
+    return ProblemCard(
+        instruction="Complete the sentence.",
+        display_math="",
+        worked_steps=taps.memo_lines(),
+        response=taps,
+    )
+
+
+@registers(vector_definition_tap)
+def template_vector_definition_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Complete what a vector has, or a scalar lacks (0625 2026 May/June P42
+    1(b)(i)). The memo gives the word."""
+    return _complete(vector_definition_tap, params, VECTOR_SENTENCES)
+
+
+@registers(em_spectrum_end_tap)
+def template_em_spectrum_end_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Name the region at one end of the electromagnetic spectrum (0625 2026
+    May/June P42 6(c)). The memo gives the region."""
+    taps = Taps.of(params, em_spectrum_end_tap.verifier_spec, leads=[""])
+    return ProblemCard(
+        instruction=(
+            "Which region of the electromagnetic spectrum has the "
+            f"{ENDS[params['end']][0]}?"
+        ),
+        display_math="",
+        worked_steps=taps.memo_lines(),
+        response=taps,
+    )
+
+
+@registers(sound_frequency_tap)
+def template_sound_frequency_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Complete a sentence on the frequencies of hearing or ultrasound (0625 2026
+    May/June P42 7(b)). The memo gives the frequency."""
+    return _complete(sound_frequency_tap, params, SOUND_SENTENCES)
+
+
+@registers(background_radiation_tap)
+def template_background_radiation_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Complete the name of the radiation always around us (0625 2026 May/June
+    P42 9(b)). The memo gives the word."""
+    return _complete(background_radiation_tap, params, BACKGROUND_SENTENCES)
