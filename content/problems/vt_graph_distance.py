@@ -34,17 +34,42 @@ ROAD = Setting("road", {"t": Grid(5, 30), "v": Grid(5, 30)}, {"t": "s", "v": "m/
 VEHICLES = ("car", "bus", "train")
 
 
+def draw_shape(grids: Mapping[str, Grid], rng: random.Random) -> dict:
+    """The journey after the asked part, each in whole percent: a further
+    speed-up lasting ``rise`` % of t to a top speed of ``top`` % of v, a level
+    stretch of ``hold`` % of t, then a stop to rest over ``stop`` % of t (0: the
+    graph ends still moving). The speed-up eases in no steeper than the straight
+    part, so the top is held to at most 100 + rise / 2 (its starting slope,
+    2(top − 100) / rise of v / t, at most 1)."""
+    rise = grids["rise"].draw(rng)
+    top_grid = grids["top"]
+    cap = min(int(top_grid.hi), 100 + rise // 2)
+    top = Grid(
+        top_grid.lo, cap - (cap - int(top_grid.lo)) % int(top_grid.step), top_grid.step
+    ).draw(rng)
+    return {
+        "rise": rise,
+        "top": top,
+        "hold": grids["hold"].draw(rng),
+        "stop": grids["stop"].draw(rng),
+    }
+
+
 def answers(t: int, v: int) -> dict:
     """The exact distance, ½tv metres."""
     return {"distance": sympy.Rational(t * v, 2)}
 
 
 def gen_in(
-    settings: Sequence[Setting], movers: Mapping[str, Sequence[str]]
+    settings: Sequence[Setting],
+    movers: Mapping[str, Sequence[str]],
+    shapes: Mapping[str, Mapping[str, Grid]] | None = None,
 ) -> Callable[[random.Random], dict]:
     """The generator over ``settings``: a setting, its t and v, then what moves
     (``vehicle``, whatever it is), one of ``movers[setting]``; a setting with
-    one mover takes nothing more from the rng."""
+    one mover takes nothing more from the rng. With ``shapes``, then the rest of
+    the graph's journey (``draw_shape``); without, nothing more is drawn and the
+    graph keeps the source's shape."""
 
     def _gen(rng: random.Random) -> dict:
         setting = pick(settings, rng)
@@ -52,8 +77,11 @@ def gen_in(
         names = movers[setting.name]
         vehicle = names[0] if len(names) == 1 else rng.choice(names)
         t, v = given["t"], given["v"]
-        return {"setting": setting.name, "t": t, "v": v, "vehicle": vehicle} | (
-            answers(t, v)
+        shape = draw_shape(shapes[setting.name], rng) if shapes else {}
+        return (
+            {"setting": setting.name, "t": t, "v": v, "vehicle": vehicle}
+            | shape
+            | answers(t, v)
         )
 
     return _gen
