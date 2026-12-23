@@ -197,10 +197,14 @@ def _walk(node: ast.AST) -> sympy.Expr:
     raise UnreadableValueError(f"{type(node).__name__} is not part of a value")
 
 
-def read_value(text: str | int | float) -> sympy.Expr:
+def read_value(text: str | int | float, *, decimal_comma: bool = True) -> sympy.Expr:
     """A typed value as SymPy, built by walking its syntax tree and never by
     evaluating it: ``121``, ``121°``, ``2,5``, ``9/7``, ``90 - 2y``, ``√60``,
     ``x = 121°`` (the right-hand side).
+
+    ``decimal_comma`` is the NSC's ``2,5``. Without it (Cambridge, which writes
+    ``2.5``) a comma between digits is unreadable rather than guessed at: there it
+    could as well be a thousands separator or a list.
 
     Raises ``UnreadableValueError`` for anything else. A JSON number is read
     through its printed digits, as typed text is.
@@ -215,7 +219,12 @@ def read_value(text: str | int | float) -> sympy.Expr:
     s = unicodedata.normalize("NFKC", text).rpartition("=")[2]
     s = _DEGREES.sub(" ", s)  # before the glyphs, which make ^\circ a power
     s = _BARE_ROOT.sub(r"sqrt(\1)", s).translate(_GLYPHS)
-    s = _DECIMAL_COMMA.sub(".", s)
+    if decimal_comma:
+        s = _DECIMAL_COMMA.sub(".", s)
+    elif _DECIMAL_COMMA.search(s):
+        raise UnreadableValueError(
+            f"{text!r}: a comma in a number; write a decimal with a point (2.5)"
+        )
     s = _E_NOTATION.sub(_exact_number, s)
     s = _LEADING_ZEROS.sub("", s)
     s = _IMPLICIT.sub("*", s.strip())

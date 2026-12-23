@@ -12,9 +12,13 @@ import sympy
 from sympy import FiniteSet, Interval, Rational, Union, oo, sqrt
 
 from content.model_catalogue import MODELS
-from worksheets.grading import UnreadableValueError, ValueOverLimitError
+from worksheets.grading import UnreadableValueError, ValueOverLimitError, read_value
 from worksheets.maths_reader import (
+    CAMBRIDGE_NOTATION,
     MAX_PIECES,
+    NSC_NOTATION,
+    UnknownNotationError,
+    notation_for,
     read_interval,
     read_point,
     read_points,
@@ -130,6 +134,82 @@ def test_too_many_pieces_is_over_a_limit():
 def test_too_long_is_over_a_limit():
     with pytest.raises(ValueOverLimitError):
         read_interval("x < " + "1" * 300)
+
+
+# ── Cambridge (0580, 0625): a decimal point, so the comma separates ─────────
+
+CAM = CAMBRIDGE_NOTATION
+
+
+@pytest.mark.parametrize(
+    "text, want",
+    [
+        ("(3, 4)", (3, 4)),
+        ("(2.5, −1)", (Rational(5, 2), -1)),
+        ("( -3 ,4 )", (-3, 4)),
+        ("(3 ; 4)", (3, 4)),  # nothing else a ";" could mean
+    ],
+)
+def test_a_cambridge_point(text, want):
+    assert read_point(text, 2, CAM) == want
+
+
+@pytest.mark.parametrize("text", ["(2,5, 1)", "(2,5 ; 1)", "3, 4"])
+def test_not_a_cambridge_point(text):
+    # a comma inside a number is refused, not read as a decimal or a separator
+    with pytest.raises(UnreadableValueError):
+        read_point(text, 2, CAM)
+
+
+def test_an_nsc_point_still_wants_the_semicolon():
+    with pytest.raises(UnreadableValueError):
+        read_point("(3, 4)", 2, NSC_NOTATION)  # 3,4 is one number there
+
+
+@pytest.mark.parametrize(
+    "text", ["x = 2, x = 6", "x = 2 or x = 6", "2, 6", "2 ; 6", "x = 2 and x = 6"]
+)
+def test_cambridge_solutions(text):
+    assert read_solutions(text, CAM) == frozenset({2, 6})
+
+
+def test_cambridge_points():
+    want = FiniteSet(sympy.Tuple(-3, 109), sympy.Tuple(3, -107))
+    assert read_points("(−3, 109) and (3, −107)", 2, CAM) == want
+    assert read_points("(−3, 109), (3, −107)", 2, CAM) == want
+
+
+@pytest.mark.parametrize(
+    "text, want",
+    [
+        ("-3 < x ⩽ 1", Interval.Lopen(-3, 1)),
+        ("x ⩾ 2.5", Interval(Rational(5, 2), oo)),
+        ("[2, 5)", Interval.Ropen(2, 5)),
+        ("x ∈ (−3, −1]", Interval.Lopen(-3, -1)),
+    ],
+)
+def test_a_cambridge_interval(text, want):
+    assert read_interval(text, CAM) == want
+
+
+def test_the_cambridge_signs_read_in_nsc_too():
+    assert read_interval("x ⩽ 3") == Interval(-oo, 3)
+
+
+def test_a_comma_in_a_cambridge_number_is_unreadable():
+    assert read_value("2,5") == Rational(5, 2)
+    with pytest.raises(UnreadableValueError, match="point"):
+        read_value("2,5", decimal_comma=False)
+    with pytest.raises(UnreadableValueError):
+        read_value("1,500", decimal_comma=False)  # not a thousands separator either
+    assert read_value("2.5", decimal_comma=False) == Rational(5, 2)
+
+
+def test_notation_by_syllabus():
+    assert notation_for("nsc") is NSC_NOTATION
+    assert notation_for("cambridge") is CAM
+    with pytest.raises(UnknownNotationError):
+        notation_for("ieb")
 
 
 # ── the memo form of a model's interval, written independently of the reader ──
