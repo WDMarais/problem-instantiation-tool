@@ -14,7 +14,13 @@ from decimal import Decimal
 
 import sympy
 
-from content.problems.charge_current_time import charge_current_time
+from content.problems.charge_current_time import (
+    TO_AMPS,
+    TO_SECONDS,
+    charge_current_time,
+)
+from content.problems.charge_from_current import SETTINGS as _CHARGE_SETTINGS
+from content.problems.charge_from_current import charge_from_current
 from content.problems.hubble_recession_speed import hubble_recession_speed
 from content.problems.impulse_resultant_force import impulse_resultant_force
 from content.problems.kelvin_to_celsius import kelvin_to_celsius
@@ -125,8 +131,8 @@ def _given_tex(x, conv: Conventions) -> str:
 def _given_text(x, conv: Conventions) -> str:
     """A given in prose: a whole number the syllabus leaves ungrouped as it is
     (``530``), anything else in math (``$45\\,000$``, ``$0.35$``)."""
-    if isinstance(x, int) and abs(x) < conv.group_from:
-        return str(x)
+    if sympy.Rational(x).q == 1 and abs(x) < conv.group_from:
+        return str(int(x))
     return f"${_given_tex(x, conv)}$"
 
 
@@ -485,20 +491,115 @@ def template_wave_wavelength(
 # ── 8(b)(iii): charge from current and time ────────────────────────────────────
 
 
+# what each setting prints: {current} and {t} are the givens, in its units
+_CHARGE_WORDS = {
+    "lamp": (
+        "The current in a lamp is {current} A. Calculate the charge that flows "
+        "through the lamp in {t} s."
+    ),
+    "phone charging": (
+        "A phone is charged with a steady current of {current} A for {t} h. "
+        "Calculate the charge that flows into the phone's battery."
+    ),
+    "indicator LED": (
+        "The current in a small indicator LED is {current} mA. Calculate the "
+        "charge that flows through the LED in {t} s."
+    ),
+    "lightning stroke": (
+        "In a lightning stroke, an average current of {current} A flows for "
+        "{t} ms. Calculate the charge that the stroke carries to the ground."
+    ),
+    "fast charger": (
+        "A fast charger drives a current of {current} A into an electric car's "
+        "battery for {t} minutes. Calculate the charge that flows into the "
+        "battery."
+    ),
+}
+
+# how each setting prints its current: to 2 sf ("0.50", "3.2"), in standard form
+# to 2 sf, or as the whole number it is
+_CHARGE_CURRENT_FORM = {
+    "lamp": "sf",
+    "phone charging": "sf",
+    "indicator LED": "whole",
+    "lightning stroke": "sci",
+    "fast charger": "whole",
+}
+
+_CHARGE_BY_NAME = {s.name: s for s in _CHARGE_SETTINGS}
+
+# a unit's conversion to A or s, as the memo writes it: its factor in TeX
+_CHARGE_FACTOR_TEX = {
+    "mA": r"10^{-3}",
+    "ms": r"10^{-3}",
+    "min": "60",
+    "h": "3600",
+}
+_CHARGE_UNIT_TEX = {"min": r"\text{min}", "h": r"\text{h}"}
+
+
 @registers(charge_current_time)
 def template_charge_current_time(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 8(b)(iii): Q = It."""
-    current, t = _sf_tex(params["current"], 2, conv), params["t"]
-    full = [
-        MemoLine(rf"Q = It = {current} \times {t}", engine=1),
+    return _charge_card(params, detail, conv)
+
+
+@registers(charge_from_current)
+def template_charge_from_current(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same card over every setting of
+    ``content/problems/charge_from_current.py``: the given not in A or s
+    converted, then Q = It."""
+    return _charge_card(params, detail, conv)
+
+
+def _si_tex(x, conv: Conventions) -> str:
+    """A converted value, exact: standard form when large or small, else as it is."""
+    return _sci_exact(x, conv) if _in_sci(x) else _given_tex(x, conv)
+
+
+def _unit_tex(unit: str) -> str:
+    return _CHARGE_UNIT_TEX.get(unit, rf"\text{{{unit}}}")
+
+
+def _charge_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
+    setting = params["setting"]
+    units = _CHARGE_BY_NAME[setting].units
+    form = _CHARGE_CURRENT_FORM[setting]
+    current, t = params["current"], params["t"]
+    if form == "sf":
+        current_tex = _sf_tex(current, 2, conv)
+    elif form == "sci":
+        current_tex = _sci_tex(current, 2, conv)
+    else:
+        current_tex = _given_tex(current, conv)
+    t_tex = _given_tex(t, conv)
+    current_text = _given_text(current, conv) if form == "whole" else f"${current_tex}$"
+    full = []
+    factors = {"current": (TO_AMPS, "A"), "t": (TO_SECONDS, "s")}
+    used = {"current": current_tex, "t": t_tex}
+    for key, value_tex in (("current", current_tex), ("t", t_tex)):
+        table, base = factors[key]
+        unit = units[key]
+        if unit == base:
+            continue
+        si = _si_tex(params[key] * table[unit], conv)
+        symbol = "I" if key == "current" else "t"
+        full.append(
+            rf"{symbol} = {value_tex}\ {_unit_tex(unit)} = {value_tex} \times "
+            rf"{_CHARGE_FACTOR_TEX[unit]}\ \text{{{base}}} = {si}\ \text{{{base}}}"
+        )
+        used[key] = si
+    full += [
+        MemoLine(rf"Q = It = {used['current']} \times {used['t']}", engine=1),
         MemoLine("= " + _phys_answer(params["charge"], 2, conv, "C"), engine=1),
     ]
     return ProblemCard(
-        instruction=(
-            f"The current in a lamp is ${current}$ A. Calculate the charge that "
-            f"flows through the lamp in {t} s."
+        instruction=_CHARGE_WORDS[setting].format(
+            current=current_text, t=_given_text(t, conv)
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
