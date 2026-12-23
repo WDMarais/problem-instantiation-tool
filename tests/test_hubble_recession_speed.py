@@ -81,6 +81,7 @@ def test_the_source_numbers_reproduce_its_answers():
 def test_marks_round_trip_through_the_verifier(typed, marks):
     d = Fraction(16 * 10**7)
     params = {
+        "setting": "light-years",
         "mantissa": Fraction(16, 10),
         "exponent": 8,
         "metres": d * 95 * 10**14,
