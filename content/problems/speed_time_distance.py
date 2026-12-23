@@ -28,6 +28,13 @@ standing in for the first seconds of the real one:
 - aircraft: 60 to 85 m/s in 25 to 45 s on the runway (airliners rotate at about
   140 to 160 knots, 70 to 80 m/s; the roll time is an estimate from those).
 
+The rest of the graph, after the marked point, goes with the setting too
+(``SHAPES``): a further speed-up to a top speed, a level stretch and a stop, each
+drawn in percent of t and v, so no two graphs share a shape. It is never asked
+about: reading only the part the question needs is the point. The aircraft's
+graph ends at lift-off, still speeding up. The paper's family draws none of this
+and keeps the source's shape.
+
 Nothing is rejected.
 """
 
@@ -59,12 +66,38 @@ MOVERS = {
 }
 
 
+def _shape(rise, top, hold, stop) -> dict[str, Grid]:
+    return {
+        "rise": Grid(*rise),
+        "top": Grid(*top),
+        "hold": Grid(*hold),
+        "stop": Grid(*stop),
+    }
+
+
+# the rest of each journey, in percent of t and v (``draw_shape``): its look
+# goes with what moves, and only the straight first part is asked about
+SHAPES = {
+    # pulls away, eases up to a cruising speed, then stops (the source's shape
+    # is 60, 130, 70, 70)
+    "road": _shape((30, 90, 10), (110, 140, 5), (30, 120, 10), (40, 100, 10)),
+    # a gentle speed-up, a long cruise, then braking
+    "cyclist": _shape((20, 60, 10), (105, 120, 5), (60, 200, 10), (30, 80, 10)),
+    # on to top speed, held through the race, a slow run-down past the line
+    "sprinter": _shape((20, 60, 10), (105, 125, 5), (50, 150, 10), (60, 150, 10)),
+    # a short burst to its peak, barely held, then a hard stop
+    "cheetah": _shape((10, 40, 10), (105, 115, 5), (0, 30, 10), (30, 80, 10)),
+    # still speeding up when the graph ends, at lift-off
+    "aircraft": _shape((30, 60, 10), (110, 130, 5), (0, 0), (0, 0)),
+}
+
+
 speed_time_distance = Problem(
     id="speed_time_distance",
     type_id="speed_time_distance",
     name="Distance under a speed-time graph, in several settings",
     artifact_type="practice",
-    problem_spec=gen_in(SETTINGS, MOVERS),
+    problem_spec=gen_in(SETTINGS, MOVERS, SHAPES),
     verifier_spec=_source.verifier_spec,
     corpus_anchor=_source.corpus_anchor,
 )

@@ -8,6 +8,7 @@ distance found by summing the speed over thin slices of the straight line, not b
 scheme's answer; the paper's family keeps the source's setting only; and the F1
 predicate is exercised both ways."""
 
+import re
 from collections import Counter
 from fractions import Fraction
 
@@ -114,6 +115,7 @@ def test_marks_round_trip_through_the_verifier(typed, marks):
             "t": 45,
             "v": 70,
             "vehicle": "aircraft",
+            **_A_SHAPE["aircraft"],
             "distance": Fraction(45 * 70, 2),
         },
     )
@@ -135,10 +137,21 @@ def test_every_draw_is_in_scope():
         assert speed_time_distance_in_scope(eng.instantiate(_ID, seed=seed)) == []
 
 
+# a journey in each setting's own shape, for draws moved to another setting
+_A_SHAPE = {
+    "road": {"rise": 60, "top": 130, "hold": 70, "stop": 70},
+    "cyclist": {"rise": 40, "top": 110, "hold": 100, "stop": 50},
+    "sprinter": {"rise": 40, "top": 115, "hold": 100, "stop": 100},
+    "cheetah": {"rise": 20, "top": 110, "hold": 10, "stop": 50},
+    "aircraft": {"rise": 40, "top": 120, "hold": 0, "stop": 0},
+}
+
+
 def _with(change):
     inst = _eng().instantiate(_ID, seed=1)
+    shape = _A_SHAPE.get(change.get("setting"), {})
     return ProblemInstance.model_validate(
-        {**inst.model_dump(), "params": {**inst.params, **change}}
+        {**inst.model_dump(), "params": {**inst.params, **shape, **change}}
     )
 
 
@@ -154,6 +167,11 @@ def _with(change):
         {"setting": "aircraft", "vehicle": "aircraft", "t": 30, "v": 86},
         {"setting": "aircraft", "vehicle": "aircraft", "t": 30.5, "v": 70},
         {"setting": "lift", "vehicle": "lift", "t": 2, "v": 2},
+        {"setting": "aircraft", "vehicle": "aircraft", "t": 30, "v": 70, "stop": 50},
+        {"setting": "cheetah", "vehicle": "cheetah", "t": 3, "v": 20, "hold": 200},
+        {"setting": "road", "vehicle": "car", "t": 10, "v": 10, "rise": 35},
+        # a speed-up after t steeper than the straight part
+        {"setting": "road", "vehicle": "car", "t": 10, "v": 10, "rise": 30, "top": 120},
     ],
 )
 def test_the_predicate_rejects_out_of_scope_draws(change):
@@ -178,3 +196,54 @@ def test_template_is_registered():
     from worksheets.generate import PROBLEMS
 
     assert PROBLEMS[_ID].template is template_speed_time_distance
+
+
+def _polyline(svg):
+    """The graph's line, as (x, y) pixel pairs (y grows downwards)."""
+    (points,) = re.findall(r'<polyline[^>]*points="([^"]+)"', svg)
+    return [tuple(map(float, xy.split(","))) for xy in points.split()]
+
+
+def test_the_graphs_shapes_vary():
+    shapes = set()
+    for seed in range(60):
+        _, card = _card(seed)
+        line = _polyline(card.graph_svg)
+        start = line[0]
+        # each point relative to the marked one, so only the shape counts
+        mark = line[1]
+        scale = (mark[0] - start[0], start[1] - mark[1])
+        shapes.add(
+            tuple(
+                (
+                    round((x - start[0]) / scale[0], 2),
+                    round((start[1] - y) / scale[1], 2),
+                )
+                for x, y in line
+            )
+        )
+    assert len(shapes) > 40
+
+
+def test_the_straight_part_is_never_steeper_than_what_follows_it():
+    for seed in _SEEDS:
+        _, card = _card(seed)
+        (x0, y0), (x1, y1), (x2, y2) = _polyline(card.graph_svg)[:3]
+        straight = (y0 - y1) / (x1 - x0)
+        # the svg rounds to 0.1 px, so allow a pixel's tenth on each end
+        assert (y1 - y2) / (x2 - x1) <= straight + 0.2 / (x2 - x1), seed
+
+
+def test_only_the_aircraft_is_still_moving_when_the_graph_ends():
+    for seed in _SEEDS:
+        inst, card = _card(seed)
+        start, end = _polyline(card.graph_svg)[0], _polyline(card.graph_svg)[-1]
+        at_rest = abs(end[1] - start[1]) < 1e-6
+        assert at_rest == (inst.params["setting"] != "aircraft"), seed
+
+
+def test_the_papers_family_keeps_the_source_shape():
+    eng = _eng()
+    for seed in range(20):
+        params = eng.instantiate(vt_graph_distance.id, seed=seed).params
+        assert not {"rise", "top", "hold", "stop"} & params.keys(), seed
