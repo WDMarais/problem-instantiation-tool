@@ -93,6 +93,7 @@
    "power": "15400",
    "rate": "69/10000",
    "seconds": 480,
+   "setting": "shower",
    "t_in": 6,
    "t_out": 38
   },
@@ -211,6 +212,7 @@
    "power": "15400/3",
    "rate": "37/10000",
    "seconds": 180,
+   "setting": "shower",
    "t_in": 13,
    "t_out": 33
   },
@@ -329,6 +331,7 @@
    "power": "17955",
    "rate": "93/10000",
    "seconds": 120,
+   "setting": "shower",
    "t_in": 18,
    "t_out": 45
   },
@@ -447,6 +450,7 @@
    "power": "14490",
    "rate": "77/10000",
    "seconds": 540,
+   "setting": "shower",
    "t_in": 19,
    "t_out": 46
   },
@@ -565,6 +569,7 @@
    "power": "11200",
    "rate": "1/125",
    "seconds": 360,
+   "setting": "shower",
    "t_in": 21,
    "t_out": 41
   },
@@ -683,6 +688,7 @@
    "power": "44800/3",
    "rate": "53/10000",
    "seconds": 360,
+   "setting": "shower",
    "t_in": 10,
    "t_out": 50
   },
@@ -801,6 +807,7 @@
    "power": "5950",
    "rate": "33/10000",
    "seconds": 300,
+   "setting": "shower",
    "t_in": 13,
    "t_out": 38
   },
@@ -919,6 +926,7 @@
    "power": "3220",
    "rate": "23/5000",
    "seconds": 120,
+   "setting": "shower",
    "t_in": 21,
    "t_out": 31
   },
@@ -1037,6 +1045,7 @@
    "power": "78470/9",
    "rate": "33/5000",
    "seconds": 540,
+   "setting": "shower",
    "t_in": 20,
    "t_out": 39
   },
@@ -1155,6 +1164,7 @@
    "power": "65205/4",
    "rate": "43/5000",
    "seconds": 480,
+   "setting": "shower",
    "t_in": 14,
    "t_out": 41
   },
@@ -1273,6 +1283,7 @@
    "power": "6370",
    "rate": "43/10000",
    "seconds": 180,
+   "setting": "shower",
    "t_in": 19,
    "t_out": 40
   },
@@ -1391,6 +1402,7 @@
    "power": "2625",
    "rate": "1/400",
    "seconds": 180,
+   "setting": "shower",
    "t_in": 21,
    "t_out": 36
   },
@@ -1509,6 +1521,7 @@
    "power": "6426",
    "rate": "27/10000",
    "seconds": 180,
+   "setting": "shower",
    "t_in": 7,
    "t_out": 41
   },
@@ -1627,6 +1640,7 @@
    "power": "6440/3",
    "rate": "39/10000",
    "seconds": 360,
+   "setting": "shower",
    "t_in": 25,
    "t_out": 33
   },
@@ -1745,6 +1759,7 @@
    "power": "9240",
    "rate": "41/10000",
    "seconds": 480,
+   "setting": "shower",
    "t_in": 18,
    "t_out": 50
   },
@@ -1863,6 +1878,7 @@
    "power": "11704",
    "rate": "37/10000",
    "seconds": 300,
+   "setting": "shower",
    "t_in": 5,
    "t_out": 49
   },
@@ -1981,6 +1997,7 @@
    "power": "51170/3",
    "rate": "57/10000",
    "seconds": 180,
+   "setting": "shower",
    "t_in": 5,
    "t_out": 48
   },
@@ -2099,6 +2116,7 @@
    "power": "11760",
    "rate": "69/10000",
    "seconds": 240,
+   "setting": "shower",
    "t_in": 11,
    "t_out": 35
   },
@@ -2217,6 +2235,7 @@
    "power": "13720",
    "rate": "17/2500",
    "seconds": 120,
+   "setting": "shower",
    "t_in": 11,
    "t_out": 39
   },
@@ -2335,6 +2354,7 @@
    "power": "9982",
    "rate": "9/2000",
    "seconds": 300,
+   "setting": "shower",
    "t_in": 18,
    "t_out": 49
   },
@@ -2453,6 +2473,7 @@
    "power": "37730/3",
    "rate": "81/10000",
    "seconds": 360,
+   "setting": "shower",
    "t_in": 14,
    "t_out": 36
   },
@@ -2571,6 +2592,7 @@
    "power": "6615",
    "rate": "17/5000",
    "seconds": 240,
+   "setting": "shower",
    "t_in": 22,
    "t_out": 49
   },
@@ -2689,6 +2711,7 @@
    "power": "20790",
    "rate": "9/1000",
    "seconds": 180,
+   "setting": "shower",
    "t_in": 16,
    "t_out": 49
   },
@@ -2807,6 +2830,7 @@
    "power": "11550",
    "rate": "1/200",
    "seconds": 240,
+   "setting": "shower",
    "t_in": 16,
    "t_out": 49
   },
@@ -2925,6 +2949,7 @@
    "power": "11900",
    "rate": "1/200",
    "seconds": 360,
+   "setting": "shower",
    "t_in": 8,
    "t_out": 42
   },
@@ -3043,6 +3068,7 @@
    "power": "70210/3",
    "rate": "99/10000",
    "seconds": 360,
+   "setting": "shower",
    "t_in": 16,
    "t_out": 50
   },
@@ -3161,6 +3187,7 @@
    "power": "11760",
    "rate": "93/10000",
    "seconds": 180,
+   "setting": "shower",
    "t_in": 20,
    "t_out": 38
   },
@@ -3279,6 +3306,7 @@
    "power": "13860",
    "rate": "61/10000",
    "seconds": 240,
+   "setting": "shower",
    "t_in": 17,
    "t_out": 50
   },
@@ -3397,6 +3425,7 @@
    "power": "5780",
    "rate": "49/10000",
    "seconds": 420,
+   "setting": "shower",
    "t_in": 17,
    "t_out": 34
   },
@@ -3515,6 +3544,7 @@
    "power": "11550",
    "rate": "79/10000",
    "seconds": 420,
+   "setting": "shower",
    "t_in": 13,
    "t_out": 34
   },
