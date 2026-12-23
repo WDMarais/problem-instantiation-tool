@@ -83,6 +83,7 @@ def test_marks_round_trip_through_the_verifier(typed, marks):
     inst = _eng().instantiate(
         _ID,
         params={
+            "setting": "landing",
             "m": 55,
             "v": Fraction(46, 10),
             "t": Fraction(95, 100),

@@ -23,6 +23,8 @@ from content.problems.charge_current_time import (
 from content.problems.charge_from_current import SETTINGS as _CHARGE_SETTINGS
 from content.problems.charge_from_current import charge_from_current
 from content.problems.flow_heating import flow_heating
+from content.problems.force_from_momentum import SETTINGS as _IMPULSE_SETTINGS
+from content.problems.force_from_momentum import force_from_momentum
 from content.problems.hubble_law_speed import hubble_law_speed
 from content.problems.hubble_recession_speed import hubble_recession_speed
 from content.problems.impulse_resultant_force import impulse_resultant_force
@@ -41,6 +43,10 @@ from content.problems.shower_heating import shower_heating
 from content.problems.speed_time_distance import speed_time_distance
 from content.problems.vt_graph_distance import vt_graph_distance
 from content.problems.wave_wavelength import wave_wavelength
+from content.problems.wavelength_from_wave_speed import SETTINGS as _WAVE_SETTINGS
+from content.problems.wavelength_from_wave_speed import (
+    wavelength_from_wave_speed,
+)
 from problem_instantiation_tool.verifier import rounded_text
 from render.cartesian import CartesianScene, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
@@ -528,27 +534,97 @@ SHOWER_HEATING_PARTS = (
 # ── 4(b)(i): force from a change of momentum ───────────────────────────────────
 
 
+# what each setting prints: {m}, {v} and {t} are the givens, in its units
+_IMPULSE_WORDS = {
+    "landing": (
+        "A student of mass {m} kg jumps down and lands on the ground at a "
+        "speed of ${v}$ m/s. The student comes to rest ${t}$ s after touching "
+        "the ground. Calculate the resultant force on the student while "
+        "stopping."
+    ),
+    "cricket catch": (
+        "A fielder catches a cricket ball of mass {m} g moving at ${v}$ m/s. The "
+        "ball comes to rest ${t}$ s after it first touches the fielder's hands. "
+        "Calculate the resultant force on the ball while it stops."
+    ),
+    "crash test": (
+        "In a crash test, a car of mass {m} kg drives into a solid barrier at "
+        "${v}$ m/s. The car comes to rest ${t}$ s after it first touches the "
+        "barrier. Calculate the resultant force on the car while it stops."
+    ),
+    "ship berthing": (
+        "A ship of mass {m} tonnes comes alongside a quay at ${v}$ m/s. Rubber "
+        "fenders on the quay bring it to rest ${t}$ s after it first touches "
+        "them. Calculate the resultant force on the ship while it stops."
+    ),
+    "hammer": (
+        "A hammer head of mass {m} kg hits a nail at ${v}$ m/s. The hammer head "
+        "comes to rest ${t}$ ms after it first touches the nail. Calculate the "
+        "resultant force on the hammer head while it stops."
+    ),
+}
+
+_IMPULSE_BY_NAME = {s.name: s for s in _IMPULSE_SETTINGS}
+
+# the power of ten that takes a mass to kg, or a time to s
+_TO_KG_POWER = {"g": -3, "t": 3}
+_TO_S_POWER = {"ms": -3}
+
+
 @registers(impulse_resultant_force)
 def template_impulse_resultant_force(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 4(b)(i): F = mv / t."""
-    m = params["m"]
-    v, t = _dec_exact(params["v"], conv), _sf_tex(params["t"], 2, conv)
-    full = [
+    return _impulse_card(params, detail, conv)
+
+
+@registers(force_from_momentum)
+def template_force_from_momentum(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same card over every setting of
+    ``content/problems/force_from_momentum.py``: the mass in kg or the time in s
+    where the setting gives another unit, then F = mv / t."""
+    return _impulse_card(params, detail, conv)
+
+
+def _si_line(symbol: str, x, unit: str, si_unit: str, power: int, conv) -> tuple:
+    """The memo line taking a given to its SI unit, and the SI value's TeX."""
+    x_tex = _given_tex(x, conv)
+    si = sympy.Rational(x) * sympy.Integer(10) ** power
+    si_tex = _sci_exact(si, conv) if _in_sci(si) else _given_tex(si, conv)
+    scaled = rf"{x_tex} \times 10^{{{power}}}"
+    line = rf"{symbol} = {x_tex}\ \text{{{unit}}} = {scaled}\ \text{{{si_unit}}}"
+    if si_tex != scaled:  # 4 MHz is 4 × 10⁶ Hz already: no third form
+        line += rf" = {si_tex}\ \text{{{si_unit}}}"
+    return line, si_tex
+
+
+def _impulse_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
+    setting = params["setting"]
+    units = _IMPULSE_BY_NAME[setting].units
+    m, v_tex = params["m"], _dec_exact(params["v"], conv)
+    t_tex = _sf_tex(params["t"], 2, conv)
+    full, m_si, t_si = [], _given_tex(m, conv), t_tex
+    if units["m"] in _TO_KG_POWER:
+        line, m_si = _si_line("m", m, units["m"], "kg", _TO_KG_POWER[units["m"]], conv)
+        full.append(line)
+    if units["t"] in _TO_S_POWER:
+        p = _TO_S_POWER[units["t"]]
+        line, t_si = _si_line("t", params["t"], units["t"], "s", p, conv)
+        full.append(line)
+    full += [
         MemoLine(
             rf"F = \frac{{\Delta p}}{{t}} = \frac{{mv}}{{t}}"
-            rf" = \frac{{{m} \times {v}}}{{{t}}}",
+            rf" = \frac{{{m_si} \times {v_tex}}}{{{t_si}}}",
             engine=1,
         ),
         MemoLine("= " + _phys_answer(params["force"], 2, conv, "N"), engine=1),
     ]
     return ProblemCard(
-        instruction=(
-            f"A student of mass {m} kg jumps down and lands on the ground at a "
-            f"speed of ${v}$ m/s. The student comes to rest ${t}$ s after touching "
-            f"the ground. Calculate the resultant force on the student while "
-            f"stopping."
+        instruction=_IMPULSE_WORDS[setting].format(
+            m=_given_text(m, conv), v=v_tex, t=t_tex
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
@@ -644,22 +720,82 @@ def _pressure_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
 # ── 7(a)(ii): wavelength from the wave equation ────────────────────────────────
 
 
+# what each setting prints: {f} and {v} are the givens, in its units
+_WAVE_WORDS = {
+    "sound in air": (
+        "A loudspeaker produces a sound of frequency {f} Hz. The speed of sound "
+        "in air is {v} m/s. Calculate the wavelength of the sound. State the "
+        "unit of your answer."
+    ),
+    "ripple tank": (
+        "A vibrating bar makes ripples of frequency {f} Hz on the water in a "
+        "ripple tank. The ripples travel at {v} cm/s. Calculate the wavelength "
+        "of the ripples, in metres."
+    ),
+    "ultrasound": (
+        "An ultrasound scanner sends waves of frequency {f} MHz into soft "
+        "tissue, where they travel at {v} m/s. Calculate the wavelength of the "
+        "ultrasound in the tissue, in metres."
+    ),
+    "echo-sounder": (
+        "A ship's echo-sounder sends pulses of sound of frequency {f} kHz down "
+        "through seawater, where sound travels at {v} m/s. Calculate the "
+        "wavelength of the sound in the water, in metres."
+    ),
+    "FM radio": (
+        "A radio station broadcasts at a frequency of {f} MHz. Radio waves "
+        "travel at {v} m/s. Calculate the wavelength of the radio waves, in "
+        "metres."
+    ),
+}
+
+_WAVE_BY_NAME = {s.name: s for s in _WAVE_SETTINGS}
+
+# the power of ten that takes a frequency to Hz, or a speed to m/s
+_TO_HZ_POWER = {"kHz": 3, "MHz": 6}
+_TO_M_PER_S_POWER = {"cm/s": -2}
+
+
 @registers(wave_wavelength)
 def template_wave_wavelength(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 7(a)(ii): λ = v / f."""
+    return _wave_card(params, detail, conv)
+
+
+@registers(wavelength_from_wave_speed)
+def template_wavelength_from_wave_speed(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same card over every setting of
+    ``content/problems/wavelength_from_wave_speed.py``: the frequency in Hz or
+    the speed in m/s where the setting gives another unit, then λ = v / f."""
+    return _wave_card(params, detail, conv)
+
+
+def _wave_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
+    setting = params["setting"]
+    units = _WAVE_BY_NAME[setting].units
     f, v = params["f"], params["v"]
-    full = [
-        MemoLine(rf"\lambda = \frac{{v}}{{f}} = \frac{{{v}}}{{{f}}}", engine=1),
+    # a speed of light prints in standard form, as the papers give it
+    v_tex = _sci_tex(v, 2, conv) if _in_sci(v) else _given_tex(v, conv)
+    v_text = f"${v_tex}$" if _in_sci(v) else _given_text(v, conv)
+    full, f_si, v_si = [], _given_tex(f, conv), v_tex
+    if units["f"] in _TO_HZ_POWER:
+        p = _TO_HZ_POWER[units["f"]]
+        line, f_si = _si_line("f", f, units["f"], "Hz", p, conv)
+        full.append(line)
+    if units["v"] in _TO_M_PER_S_POWER:
+        p = _TO_M_PER_S_POWER[units["v"]]
+        line, v_si = _si_line("v", v, units["v"], "m/s", p, conv)
+        full.append(line)
+    full += [
+        MemoLine(rf"\lambda = \frac{{v}}{{f}} = \frac{{{v_si}}}{{{f_si}}}", engine=1),
         MemoLine("= " + _phys_answer(params["wavelength"], 2, conv, "m"), engine=1),
     ]
     return ProblemCard(
-        instruction=(
-            f"A loudspeaker produces a sound of frequency {_grouped_tex(str(f), conv)}"
-            f" Hz. The speed of sound in air is {v} m/s. Calculate the wavelength "
-            f"of the sound. State the unit of your answer."
-        ),
+        instruction=_WAVE_WORDS[setting].format(f=_given_text(f, conv), v=v_text),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
     )
