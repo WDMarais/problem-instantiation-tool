@@ -15,6 +15,8 @@ from decimal import Decimal
 import sympy
 
 from content.problems.charge_current_time import charge_current_time
+from content.problems.force_from_momentum import SETTINGS as _IMPULSE_SETTINGS
+from content.problems.force_from_momentum import force_from_momentum
 from content.problems.hubble_recession_speed import hubble_recession_speed
 from content.problems.impulse_resultant_force import impulse_resultant_force
 from content.problems.kelvin_to_celsius import kelvin_to_celsius
@@ -345,27 +347,97 @@ SHOWER_HEATING_PARTS = (
 # ── 4(b)(i): force from a change of momentum ───────────────────────────────────
 
 
+# what each setting prints: {m}, {v} and {t} are the givens, in its units
+_IMPULSE_WORDS = {
+    "landing": (
+        "A student of mass {m} kg jumps down and lands on the ground at a "
+        "speed of ${v}$ m/s. The student comes to rest ${t}$ s after touching "
+        "the ground. Calculate the resultant force on the student while "
+        "stopping."
+    ),
+    "cricket catch": (
+        "A fielder catches a cricket ball of mass {m} g moving at ${v}$ m/s. The "
+        "ball comes to rest ${t}$ s after it first touches the fielder's hands. "
+        "Calculate the resultant force on the ball while it stops."
+    ),
+    "crash test": (
+        "In a crash test, a car of mass {m} kg drives into a solid barrier at "
+        "${v}$ m/s. The car comes to rest ${t}$ s after it first touches the "
+        "barrier. Calculate the resultant force on the car while it stops."
+    ),
+    "ship berthing": (
+        "A ship of mass {m} tonnes comes alongside a quay at ${v}$ m/s. Rubber "
+        "fenders on the quay bring it to rest ${t}$ s after it first touches "
+        "them. Calculate the resultant force on the ship while it stops."
+    ),
+    "hammer": (
+        "A hammer head of mass {m} kg hits a nail at ${v}$ m/s. The hammer head "
+        "comes to rest ${t}$ ms after it first touches the nail. Calculate the "
+        "resultant force on the hammer head while it stops."
+    ),
+}
+
+_IMPULSE_BY_NAME = {s.name: s for s in _IMPULSE_SETTINGS}
+
+# the power of ten that takes a mass to kg, or a time to s
+_TO_KG_POWER = {"g": -3, "t": 3}
+_TO_S_POWER = {"ms": -3}
+
+
 @registers(impulse_resultant_force)
 def template_impulse_resultant_force(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 4(b)(i): F = mv / t."""
-    m = params["m"]
-    v, t = _dec_exact(params["v"], conv), _sf_tex(params["t"], 2, conv)
-    full = [
+    return _impulse_card(params, detail, conv)
+
+
+@registers(force_from_momentum)
+def template_force_from_momentum(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same card over every setting of
+    ``content/problems/force_from_momentum.py``: the mass in kg or the time in s
+    where the setting gives another unit, then F = mv / t."""
+    return _impulse_card(params, detail, conv)
+
+
+def _si_line(symbol: str, x, unit: str, si_unit: str, power: int, conv) -> tuple:
+    """The memo line taking a given to its SI unit, and the SI value's TeX."""
+    x_tex = _given_tex(x, conv)
+    si = sympy.Rational(x) * sympy.Integer(10) ** power
+    si_tex = _sci_exact(si, conv) if _in_sci(si) else _dec_exact(si, conv)
+    line = (
+        rf"{symbol} = {x_tex}\ \text{{{unit}}} = {x_tex} \times 10^{{{power}}}"
+        rf"\ \text{{{si_unit}}} = {si_tex}\ \text{{{si_unit}}}"
+    )
+    return line, si_tex
+
+
+def _impulse_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
+    setting = params["setting"]
+    units = _IMPULSE_BY_NAME[setting].units
+    m, v_tex = params["m"], _dec_exact(params["v"], conv)
+    t_tex = _sf_tex(params["t"], 2, conv)
+    full, m_si, t_si = [], _given_tex(m, conv), t_tex
+    if units["m"] in _TO_KG_POWER:
+        line, m_si = _si_line("m", m, units["m"], "kg", _TO_KG_POWER[units["m"]], conv)
+        full.append(line)
+    if units["t"] in _TO_S_POWER:
+        p = _TO_S_POWER[units["t"]]
+        line, t_si = _si_line("t", params["t"], units["t"], "s", p, conv)
+        full.append(line)
+    full += [
         MemoLine(
             rf"F = \frac{{\Delta p}}{{t}} = \frac{{mv}}{{t}}"
-            rf" = \frac{{{m} \times {v}}}{{{t}}}",
+            rf" = \frac{{{m_si} \times {v_tex}}}{{{t_si}}}",
             engine=1,
         ),
         MemoLine("= " + _phys_answer(params["force"], 2, conv, "N"), engine=1),
     ]
     return ProblemCard(
-        instruction=(
-            f"A student of mass {m} kg jumps down and lands on the ground at a "
-            f"speed of ${v}$ m/s. The student comes to rest ${t}$ s after touching "
-            f"the ground. Calculate the resultant force on the student while "
-            f"stopping."
+        instruction=_IMPULSE_WORDS[setting].format(
+            m=_given_text(m, conv), v=v_tex, t=t_tex
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
