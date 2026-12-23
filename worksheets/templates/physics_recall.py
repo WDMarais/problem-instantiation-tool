@@ -10,10 +10,13 @@ from content.problems.background_radiation_tap import (
     SENTENCES as BACKGROUND_SENTENCES,
 )
 from content.problems.background_radiation_tap import background_radiation_tap
+from content.problems.background_source_tap import background_source_tap
 from content.problems.em_spectrum_end_tap import ENDS, em_spectrum_end_tap
+from content.problems.orbit_force_tap import ORBITS, orbit_force_tap
 from content.problems.sound_frequency_tap import SENTENCES as SOUND_SENTENCES
 from content.problems.sound_frequency_tap import sound_frequency_tap
 from content.problems.space_timescale_match import EVENTS, space_timescale_match
+from content.problems.sun_source_tap import ASKS, sun_source_tap
 from content.problems.vector_definition_tap import SENTENCES as VECTOR_SENTENCES
 from content.problems.vector_definition_tap import vector_definition_tap
 from content.problems.vector_quantity_pick import vector_quantity_pick
@@ -118,3 +121,55 @@ def template_background_radiation_tap(
     """Complete the name of the radiation always around us (0625 2026 May/June
     P42 9(b)). The memo gives the word."""
     return _complete(background_radiation_tap, params, BACKGROUND_SENTENCES)
+
+
+def _pick_one(problem, params: dict, question: str) -> ProblemCard:
+    """A question with one list of options to pick one from."""
+    taps = Taps.of(params, problem.verifier_spec, leads=[""])
+    return ProblemCard(
+        instruction=question,
+        display_math="",
+        worked_steps=taps.memo_lines(),
+        response=taps,
+    )
+
+
+@registers(background_source_tap)
+def template_background_source_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Pick the significant source of background radiation from four (0625 2026
+    May/June P42 9(c)). The memo gives the source."""
+    return _pick_one(
+        background_source_tap,
+        params,
+        "Which one of these is a significant source of background radiation?",
+    )
+
+
+@registers(sun_source_tap)
+def template_sun_source_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Pick the energy resource that does, or does not, have the Sun as its main
+    source (0625 2026 May/June P42 10(b)). The memo gives the resource."""
+    return _pick_one(
+        sun_source_tap,
+        params,
+        f"Which one of these energy resources {ASKS[params['ask']]}?",
+    )
+
+
+@registers(orbit_force_tap)
+def template_orbit_force_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Pick the direction of the force on something in a circular orbit (0625
+    2026 May/June P42 2(a)(i)). The memo gives the direction."""
+    body, centre = ORBITS[params["orbit"]]
+    return _pick_one(
+        orbit_force_tap,
+        params,
+        f"{body} moves in a circular orbit around {centre}. In which direction is "
+        "the resultant force on it?",
+    )
