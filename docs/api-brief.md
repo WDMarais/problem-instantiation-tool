@@ -179,7 +179,7 @@ POST /api/check/hyperbola_properties?seed=4
 {"values": {"x_asymptote": "4", "y_asymptote": "8", "m_x": "4", "m_y": "8",
             "solution_set": "3 ≤ x < 4", "a_prime": "(−7 ; 12)"}}
 
-{"problem_id": "hyperbola_properties", "seed": 4,
+{"problem_id": "hyperbola_properties", "seed": 4, "notation": "nsc",
  "verdicts": [
    {"ask": "M", "op": "hyperbola.read_asymptotes", "name": "x_asymptote", "status": "correct"},
    {"ask": "M", "op": "hyperbola.read_asymptotes", "name": "y_asymptote", "status": "wrong"},
@@ -196,10 +196,16 @@ A verdict's `status` is `correct`, `follow_through`, `wrong`, `missing` or
 `unreadable` (with `why`). `reveal: true` adds `expected` and `followed` (what the
 move gives from your own earlier values), as `/models` writes values.
 
-Values are typed as a student here writes them, not in SymPy notation: `2,5` or
-`2.5`, `121°`, `x = …` (its right-hand side), `√60`; a point `(3 ; 4)`; solutions
-`x = 2 or x = 6`; an interval `x ∈ (−3 ; −1]`, `[2 ; ∞)`, `−3 < x < −1`,
-`x ≤ 180`, pieces joined by `or` or `∪`. A record (a function by its
+Values are typed as a student of the type's syllabus writes them, not in SymPy
+notation, and `notation` in the reply says which it read with. For an NSC type
+(`"nsc"`): `2,5` or `2.5`, `121°`, `x = …` (its right-hand side), `√60`; a point
+`(3 ; 4)`; solutions `x = 2 or x = 6`; an interval `x ∈ (−3 ; −1]`, `[2 ; ∞)`,
+`−3 < x < −1`, `x ≤ 180`, pieces joined by `or` or `∪`. For a Cambridge type, IGCSE
+0580 or 0625 (`"cambridge"`), the decimal mark is a point, so the comma separates:
+`2.5`, a point `(3, 4)`, solutions `x = 2, x = 6`, an interval `[2, 5)`; `;` still
+reads there, and a comma inside a number (`2,5`) is `unreadable`. Both read `⩽`
+and `⩾`. A type's syllabus is its papers' (`used_in`), or for a type on no paper,
+the paper it was made from. A record (a function by its
 coefficients) is a JSON object, and a list or a point may also be a JSON array; a
 truth is a JSON boolean; a label (`ge`, `30 < x ≤ 40`, `11:01`) a string, spacing
 and case aside. Where the model's value is a number, a value with a letter in it
@@ -336,7 +342,7 @@ boolean.
 |---|---|
 | `problem_id`, `seed` | as for `/api/models/{problem_id}` |
 | `values` | an object, at most 100 names, each one of the model's result names (`422` naming the others) |
-| a value | read by the shape of the model's value under that name. Every number in it goes through `/grade`'s whitelist and its limits; a point, a set of solutions or an interval is split on `;`, `or` and `∪` into at most 10 pieces first. A JSON array or object holds at most 50 items; a label is at most 40 characters with no brackets, quotes, dots or `=`. Text outside these is `unreadable`, not an error; over a limit is a `422` |
+| a value | read by the shape of the model's value under that name. Every number in it goes through `/grade`'s whitelist and its limits; a point, a set of solutions or an interval is split on `;` (and `,` for a Cambridge type), `or` and `∪` into at most 10 pieces first. A JSON array or object holds at most 50 items; a label is at most 40 characters with no brackets, quotes, dots or `=`. Text outside these is `unreadable`, not an error; over a limit is a `422` |
 | `reveal` | a boolean |
 
 `/grade` takes typed values. A type with a step answered some other way is refused
@@ -406,7 +412,8 @@ and none has been.
   without the flag the reply is as before.
 - `POST /check/{problem_id}?seed=`: your values for a draw, a verdict per move,
   with follow-through for a value that is right given an earlier mistake. Values
-  are typed in the notation taught here (`2,5`, `(3 ; 4)`, `x ∈ (−3 ; −1]`).
+  are typed in the notation of the type's syllabus, named in the reply: NSC
+  (`2,5`, `(3 ; 4)`, `x ∈ (−3 ; −1]`) or Cambridge (`2.5`, `(3, 4)`).
 - `GET /models` and `GET /models/{problem_id}?seed=`: a draw's model, its givens
   and each part's moves, every value as LaTeX and as text SymPy reads back.
 - `GET /ops`: the op catalogue, every operation's id and what it does in one line.
