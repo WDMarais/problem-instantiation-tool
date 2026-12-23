@@ -53,7 +53,9 @@ def test_the_source_numbers_reproduce_its_answers():
 
 @pytest.mark.parametrize(("typed", "marks"), [("-45", 1), ("45", 0), ("501", 0)])
 def test_marks_round_trip_through_the_verifier(typed, marks):
-    inst = _eng().instantiate(_ID, params={"kelvin": 228, "celsius": -45})
+    inst = _eng().instantiate(
+        _ID, params={"setting": "balloon", "kelvin": 228, "celsius": -45}
+    )
     rating = inst.verifier.rate(SolutionAttempt(steps=[SubmittedStep(typed)]))
     assert rating.marks_awarded == marks
 
