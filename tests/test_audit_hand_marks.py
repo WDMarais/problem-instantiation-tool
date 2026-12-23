@@ -120,8 +120,8 @@ def test_nothing_is_hollow_because_the_three_were_fixed_not_annotated():
 
 def test_the_report_names_what_has_to_be_read():
     text = report()
-    assert "648 marks in total" in text
-    assert "CONFIRMED HOLLOW — 0 of 648" in text
+    assert "651 marks in total" in text
+    assert "CONFIRMED HOLLOW — 0 of 651" in text
     assert "UNREVIEWED" not in text  # nothing outstanding today
 
 

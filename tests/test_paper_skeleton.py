@@ -49,6 +49,7 @@ import pytest
 
 from worksheets.paper import (
     _C0580_P4,
+    _C0625_P42,
     _MJ2025_P1,
     _MJ2025_P2,
     _NOV2025_P1,
@@ -227,15 +228,34 @@ NOV_P2 = Pin(name="2025_nov_p2", spec=_NOV2025_P2)
 C0580_P4 = Pin(name="0580_2025_specimen_p4", spec=_C0580_P4)
 
 
-PINS = (P1, P2, NOV_P1, NOV_P2, C0580_P4)
+# Our first physics paper, a draft: 80 marks, built item for item from the paper
+# ids. The three drawings are left out (the brief: drawings are out, as on the
+# maths papers), so it is worth 72.
+C0625_P42 = Pin(
+    name="0625_2026_mayjune_p42",
+    spec=_C0625_P42,
+    omitted={
+        "6(b)": "a ray diagram to draw: pit has no drawn answers",
+        "8(a)(ii)": "field lines to draw: pit has no drawn answers",
+        "9(a)(ii)": (
+            "a decay curve to sketch: pit has no drawn answers (its value mark "
+            "could become a calculation)"
+        ),
+    },
+)
 
-# What each source paper is worth: an NSC paper 150, a Cambridge Paper 4 100.
+
+PINS = (P1, P2, NOV_P1, NOV_P2, C0580_P4, C0625_P42)
+
+# What each source paper is worth: an NSC paper 150, a Cambridge 0580 Paper 4
+# 100, a Cambridge 0625 Paper 4 80.
 _TOTALS = {
     "2025_mayjune_p1": 150,
     "2025_mayjune_p2": 150,
     "2025_nov_p1": 150,
     "2025_nov_p2": 150,
     "0580_2025_specimen_p4": 100,
+    "0625_2026_mayjune_p42": 80,
 }
 
 _PAPERS = [pytest.param(p, id=p.name) for p in PINS]
