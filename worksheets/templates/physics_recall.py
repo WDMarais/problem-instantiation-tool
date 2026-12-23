@@ -12,7 +12,14 @@ from content.problems.background_radiation_tap import (
 from content.problems.background_radiation_tap import background_radiation_tap
 from content.problems.background_source_tap import background_source_tap
 from content.problems.em_spectrum_end_tap import ENDS, em_spectrum_end_tap
+from content.problems.field_definition_tap import FIELDS, field_definition_tap
+from content.problems.isotope_nuclei_tap import ROWS as ISOTOPE_ROWS
+from content.problems.isotope_nuclei_tap import isotope_nuclei_tap
+from content.problems.loudspeaker_tap import ROWS as LOUDSPEAKER_ROWS
+from content.problems.loudspeaker_tap import loudspeaker_tap
 from content.problems.orbit_force_tap import ORBITS, orbit_force_tap
+from content.problems.power_station_tap import STATIONS, power_station_tap
+from content.problems.sensor_relay_tap import SENSORS, sensor_relay_tap
 from content.problems.sound_frequency_tap import SENTENCES as SOUND_SENTENCES
 from content.problems.sound_frequency_tap import sound_frequency_tap
 from content.problems.space_timescale_match import EVENTS, space_timescale_match
@@ -172,4 +179,106 @@ def template_orbit_force_tap(
         params,
         f"{body} moves in a circular orbit around {centre}. In which direction is "
         "the resultant force on it?",
+    )
+
+
+def _gaps(
+    problem, params: dict, instruction: str, leads: list[str], tails: list[str]
+) -> ProblemCard:
+    """Sentences to complete, a gap each: the words before each gap and after."""
+    taps = Taps.of(params, problem.verifier_spec, leads=leads, tails=tails)
+    return ProblemCard(
+        instruction=instruction,
+        display_math="",
+        worked_steps=taps.memo_lines(),
+        response=taps,
+    )
+
+
+@registers(isotope_nuclei_tap)
+def template_isotope_nuclei_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Complete what the nuclei of two isotopes share and what differs (0625 2026
+    May/June P42 9(a)(i)). The memo gives both particles; one mark for both."""
+    rows = ISOTOPE_ROWS[params["order"]]
+    return _gaps(
+        isotope_nuclei_tap,
+        params,
+        "Complete the sentences.",
+        [lead for lead, _, _ in rows],
+        [tail for _, tail, _ in rows],
+    )
+
+
+@registers(field_definition_tap)
+def template_field_definition_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Complete the definition of an electric or magnetic field (0625 2026
+    May/June P42 8(a)(i)). The memo gives the two words, a mark each."""
+    name = FIELDS[params["field"]][0]
+    return _gaps(
+        field_definition_tap,
+        params,
+        "Complete the definition.",
+        [f"{name} field is a region in which a", "… experiences a"],
+        ["…", "."],
+    )
+
+
+@registers(loudspeaker_tap)
+def template_loudspeaker_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Complete how a loudspeaker makes sound (0625 2026 May/June P42 7(a)(i)).
+    The memo gives the three words, a mark each."""
+    return _gaps(
+        loudspeaker_tap,
+        params,
+        "A loudspeaker has a coil fixed to a paper cone, near a permanent magnet. "
+        "Complete the sentences to explain how it makes a sound.",
+        [lead for lead, _, _, _ in LOUDSPEAKER_ROWS],
+        [tail for _, tail, _, _ in LOUDSPEAKER_ROWS],
+    )
+
+
+@registers(power_station_tap)
+def template_power_station_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Complete how a thermal power station makes electricity (0625 2026
+    May/June P42 10(a)(ii)). The memo gives the two words, a mark each."""
+    source = STATIONS[params["station"]]
+    return _gaps(
+        power_station_tap,
+        params,
+        "Complete the sentences about a power station.",
+        [
+            f"The thermal energy from {source} boils water, which becomes",
+            "This turns a",
+        ],
+        ["at high pressure.", ", which drives the generator."],
+    )
+
+
+@registers(sensor_relay_tap)
+def template_sensor_relay_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Complete why a sensor and a relay switch a lamp on (0625 2026 May/June
+    P42 8(b)(ii)). The memo gives the three words, a mark each."""
+    short, first, change = SENSORS[params["sensor"]]
+    return _gaps(
+        sensor_relay_tap,
+        params,
+        f"{first} and the coil of a relay are connected in series with a battery. "
+        "The relay's switch is in a separate circuit with a lamp. When "
+        f"{change}, the lamp comes on. Complete the sentences to explain why.",
+        [
+            f"The resistance of the {short}",
+            "The current in the relay coil increases, so its magnetic field gets",
+            "The coil attracts the",
+        ],
+        [".", ".", ", which closes and lights the lamp."],
     )
