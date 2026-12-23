@@ -6,6 +6,7 @@ card, and the wavelength found as the distance one second's waves fill, shared a
 them. The memo's rounded answer is checked, every mark round-tripped through the
 verifier, and the F1 predicate exercised both ways."""
 
+import re
 from fractions import Fraction
 
 import pytest
@@ -21,7 +22,7 @@ from problem_instantiation_tool.schemas import (
 )
 from tests.physics_card import last_number, numbers, sf
 from worksheets.cards import MemoLine
-from worksheets.conventions import CAMBRIDGE
+from worksheets.conventions import CAMBRIDGE, NSC
 from worksheets.templates.physics import template_wave_wavelength
 
 _SEEDS = range(300)
@@ -97,6 +98,15 @@ def test_the_predicate_rejects_out_of_scope_draws(change):
         {**inst.model_dump(), "params": {**inst.params, **change}}
     )
     assert wave_wavelength_in_scope(bad)
+
+
+def test_the_prose_keeps_its_tex_inside_math():
+    # NSC groups from 1000: a frequency of 1829 Hz must print as $1\,829$, never
+    # as a bare 1\,829 in the sentence
+    for seed in _SEEDS:
+        inst = _eng().instantiate(_ID, seed=seed)
+        prose = template_wave_wavelength(inst.params, conv=NSC).instruction
+        assert "\\" not in re.sub(r"\$[^$]*\$", "", prose), seed
 
 
 def test_template_is_registered():
