@@ -138,3 +138,19 @@ def test_ticks_that_are_not_point_numbers_are_refused(ticks):
 def test_malformed_points_are_refused_when_built(groups, marks):
     with pytest.raises(PointsSpecError):
         _instance(groups, marks)
+
+
+@pytest.mark.parametrize(
+    ("points", "message"),
+    [
+        ([{"text": "a", "needs": 0}], "point 0 needs itself"),
+        (["a", {"text": "b", "needs": 5}], "point 1 needs point 5, which isn't there"),
+        (
+            [{"text": "a", "needs": 1}, {"text": "b", "needs": 0}],
+            "point 0's needs go round in a loop",
+        ),
+    ],
+)
+def test_a_bad_need_is_named_for_what_it_is(points, message):
+    with pytest.raises(PointsSpecError, match=message):
+        _instance([{"points": points, "cap": 1}], 1)
