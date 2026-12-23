@@ -9,6 +9,7 @@ description = "Add your description here"
 requires-python = ">=3.11"
 dependencies = [
     "fsrs>=6.3.3",
+    "markdown-it-py>=4.4.0",
     "pebble>=5.2.3",
     "pydantic>=2.13.4",
     "sympy>=1.14.0",
