@@ -22,6 +22,7 @@ from content.problems.orbital_period_show import orbital_period_show
 from content.problems.pressure_area_cm2 import pressure_area_cm2
 from content.problems.pressure_on_area import SETTINGS as _PRESSURE_SETTINGS
 from content.problems.pressure_on_area import pressure_on_area
+from content.problems.resultant_force_acceleration import resultant_force_acceleration
 from content.problems.rocket_resultant_acceleration import rocket_resultant_acceleration
 from content.problems.shower_heating import shower_heating
 from content.problems.speed_time_distance import speed_time_distance
@@ -244,16 +245,62 @@ def vt_graph_svg(t: int, v: int) -> str:
 # ── 2(a)(ii): a rocket's acceleration ──────────────────────────────────────────
 
 
+# what each setting prints: {m} kg and {force} N, then g, in that order
+_LIFT_OFF_WORDS = {
+    "rocket": (
+        "A rocket carrying a satellite has a total mass of {m} kg. As it leaves "
+        "the ground, the force on it from its engines is {force} N upwards. "
+        "Calculate the initial acceleration of the rocket. ($g = {g}$ N/kg)"
+    ),
+    "model rocket": (
+        "A model rocket has a mass of {m} kg. As it leaves its launch pad, the "
+        "force on it from its motor is {force} N upwards. Calculate the initial "
+        "acceleration of the model rocket. ($g = {g}$ N/kg)"
+    ),
+    "lift": (
+        "A lift and the people in it have a total mass of {m} kg. As the lift "
+        "starts to move up, the tension in its cable is {force} N. Calculate the "
+        "initial acceleration of the lift. ($g = {g}$ N/kg)"
+    ),
+    "helicopter": (
+        "A helicopter has a total mass of {m} kg. As it lifts off, the upward "
+        "force on it from its rotor is {force} N. Calculate the initial "
+        "acceleration of the helicopter. ($g = {g}$ N/kg)"
+    ),
+}
+
+# the settings whose givens print in standard form, as the source's do
+_LIFT_OFF_SCI = {"rocket"}
+
+
 @registers(rocket_resultant_acceleration)
 def template_rocket_resultant_acceleration(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 2(a)(ii): the resultant
     force, then F = ma (``content/problems/rocket_resultant_acceleration.py``)."""
+    return _lift_off_card(params, detail, conv)
+
+
+@registers(resultant_force_acceleration)
+def template_resultant_force_acceleration(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The same card over every setting of
+    ``content/problems/resultant_force_acceleration.py``."""
+    return _lift_off_card(params, detail, conv)
+
+
+def _lift_off_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
     m, force = params["m"], params["force"]
-    m_tex, f_tex = _sci_tex(m, 2, conv), _sci_tex(force, 2, conv)
+    if params["setting"] in _LIFT_OFF_SCI:
+        m_tex, f_tex = _sci_tex(m, 2, conv), _sci_tex(force, 2, conv)
+        m_text, f_text = f"${m_tex}$", f"${f_tex}$"
+    else:
+        m_tex, f_tex = _given_tex(m, conv), _given_tex(force, conv)
+        m_text, f_text = _given_text(m, conv), _given_text(force, conv)
     g = conv.num_tex("9.8")
-    resultant = _grouped_tex(str(params["resultant"]), conv)
+    resultant = _given_tex(params["resultant"], conv)
     full = [
         MemoLine(
             rf"\text{{resultant force}} = {f_tex} - {m_tex} \times {g}"
@@ -264,11 +311,8 @@ def template_rocket_resultant_acceleration(
         MemoLine("= " + _phys_answer(params["a"], 2, conv, "m/s²"), engine=1),
     ]
     return ProblemCard(
-        instruction=(
-            f"A rocket carrying a satellite has a total mass of ${m_tex}$ kg. As it "
-            f"leaves the ground, the force on it from its engines is ${f_tex}$ N "
-            f"upwards. Calculate the initial acceleration of the rocket. "
-            f"($g = {g}$ N/kg)"
+        instruction=_LIFT_OFF_WORDS[params["setting"]].format(
+            m=m_text, force=f_text, g=g
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
