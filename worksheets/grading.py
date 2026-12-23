@@ -356,9 +356,9 @@ def _terminates(value: Any) -> bool:
     return den == 1
 
 
-def _submitted(slot: dict, answer: Any) -> tuple[Any, bool]:
+def _submitted(slot: dict, answer: Any, decimal_comma: bool) -> tuple[Any, bool]:
     """One answer entry as the value the verifier grades, and whether the typed
-    value could be read at all."""
+    value could be read at all (``decimal_comma`` as ``read_value`` takes it)."""
     where = f"answer {slot['index']}"
     if not isinstance(answer, dict) or "value" not in answer:
         raise GradeRequestError(f"{where}: want an object with a 'value'")
@@ -369,7 +369,7 @@ def _submitted(slot: dict, answer: Any) -> tuple[Any, bool]:
     if not isinstance(raw, str | int | float) or isinstance(raw, bool):
         raise GradeRequestError(f"{where}: 'value' is a string or a number")
     try:
-        value, read = read_value(raw), True
+        value, read = read_value(raw, decimal_comma=decimal_comma), True
     except UnreadableValueError:
         value, read = _NEVER_EQUAL, False
     except ValueOverLimitError as e:
@@ -482,7 +482,15 @@ def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) ->
     if predicate is not None and (reasons := predicate(instance)):
         raise SeedOutOfScopeError(f"{problem_id} seed {seed}: {'; '.join(reasons)}")
 
-    submitted = [_submitted(slot, a) for slot, a in zip(slots, answers)]
+    # a 0580 or 0625 type's students write 2.5, and 2,5 is not a number there.
+    # Imported here: maths_reader reads its numbers through this module.
+    from worksheets.maths_reader import notation_for
+    from worksheets.syllabus import syllabus_of
+
+    notation = notation_for(syllabus_of(problem_id))
+    submitted = [
+        _submitted(slot, a, notation.decimal_comma) for slot, a in zip(slots, answers)
+    ]
     rating = instance.verifier.rate(
         SolutionAttempt(steps=[SubmittedStep(value) for value, _ in submitted])
     )
@@ -512,6 +520,7 @@ def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) ->
     return {
         "problem_id": problem_id,
         "seed": seed,
+        "notation": notation.name,
         "marks_awarded": rating.marks_awarded,
         "marks_possible": rating.marks_possible,
         "steps": steps,
