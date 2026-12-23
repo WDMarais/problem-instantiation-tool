@@ -37,6 +37,12 @@ def _exact(x: int | str) -> Fraction:
     return Fraction(x)
 
 
+def _written_places(x: int | str) -> int:
+    """The decimal places ``x`` is written with: ``"0.080"`` has 3, ``12`` none."""
+    text = str(x)
+    return len(text.split(".")[1]) if "." in text else 0
+
+
 @dataclass(frozen=True)
 class Grid:
     """The values ``lo``, ``lo + step``, … up to ``hi``, both ends included, in a
@@ -54,6 +60,13 @@ class Grid:
             raise SettingError(f"grid {self}: needs lo ≤ hi and a positive step")
         if ((hi - lo) / step).denominator != 1:
             raise SettingError(f"grid {self}: hi is not a whole number of steps")
+
+    @property
+    def places(self) -> int:
+        """The decimal places a drawn value is printed with: the most any of
+        ``lo``, ``hi`` and ``step`` is written with, so ``Grid("0.30", "0.70",
+        "0.05")`` prints 0.50, not 0.5 (a trailing zero is a significant figure)."""
+        return max(_written_places(x) for x in (self.lo, self.hi, self.step))
 
     @property
     def size(self) -> int:
