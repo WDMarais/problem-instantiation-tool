@@ -259,14 +259,25 @@ def _vt_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
         ),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
-        graph_svg=vt_graph_svg(t, v),
+        graph_svg=vt_graph_svg(t, v, _vt_shape(params)),
     )
 
 
-def vt_graph_svg(t: int, v: int) -> str:
+def _vt_shape(params: dict) -> tuple[int, int, int, int] | None:
+    """The practice family's drawn journey (rise, top, hold, stop), or None for
+    the paper's family, whose graph keeps the source's shape."""
+    if "rise" not in params:
+        return None
+    return params["rise"], params["top"], params["hold"], params["stop"]
+
+
+def vt_graph_svg(t: int, v: int, shape: tuple | None = None) -> str:
     """The speed-time graph: a straight line from the origin to (t, v), then a
     curve up to a greatest speed, a level stretch and a fall to rest, ever more
-    steeply. Only t and v are numbered; the rest is the journey's shape."""
+    steeply. Only t and v are numbered; the rest is the journey's shape: the
+    source's, or ``shape`` (rise, top, hold, stop in percent, ``draw_shape``)."""
+    if shape is not None:
+        return _vt_shaped_svg(t, v, *shape)
     top = v * 1.3
 
     def rise(s: float) -> float:  # t → 1.6t: from v, easing to the top speed
@@ -288,6 +299,44 @@ def vt_graph_svg(t: int, v: int) -> str:
             x_max=t * 3.3,
             y_min=0,
             y_max=top * 1.2,
+            items=(Polyline(tuple(curve)), ScenePoint(t, v, droplines=True)),
+            x_ticks=(0, t),
+            y_ticks=(0, v),
+            x_label="time / s",
+            y_label="speed / (m/s)",
+        ),
+        width=380,
+        height=240,
+    )
+
+
+def _vt_shaped_svg(t: int, v: int, rise: int, top: int, hold: int, stop: int) -> str:
+    """The graph over a drawn journey: the straight part to (t, v), a speed-up
+    easing into ``top`` % of v over ``rise`` % of t, a level ``hold`` % of t and a
+    stop to rest, ever more steeply, over ``stop`` % of t; with no stop the graph
+    ends still moving, at its last point."""
+    peak, n = v * top / 100, 12
+    t_top = t * (1 + rise / 100)
+    t_level = t_top + t * hold / 100
+    curve = [(0.0, 0.0), (float(t), float(v))]
+    curve += [
+        (t + (t_top - t) * i / n, v + (peak - v) * (1 - (1 - i / n) ** 2))
+        for i in range(1, n + 1)
+    ]
+    if hold:
+        curve.append((t_level, peak))
+    end = t_level + t * stop / 100
+    if stop:
+        curve += [
+            (t_level + (end - t_level) * i / n, peak * (1 - (i / n) ** 2))
+            for i in range(1, n + 1)
+        ]
+    return render_scene(
+        CartesianScene(
+            x_min=0,
+            x_max=end * 1.1,
+            y_min=0,
+            y_max=peak * 1.2,
             items=(Polyline(tuple(curve)), ScenePoint(t, v, droplines=True)),
             x_ticks=(0, t),
             y_ticks=(0, v),
