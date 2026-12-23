@@ -539,13 +539,14 @@ def template_wave_wavelength(
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 7(a)(ii): λ = v / f."""
     f, v = params["f"], params["v"]
+    f_tex = _given_tex(f, conv)
     full = [
-        MemoLine(rf"\lambda = \frac{{v}}{{f}} = \frac{{{v}}}{{{f}}}", engine=1),
+        MemoLine(rf"\lambda = \frac{{v}}{{f}} = \frac{{{v}}}{{{f_tex}}}", engine=1),
         MemoLine("= " + _phys_answer(params["wavelength"], 2, conv, "m"), engine=1),
     ]
     return ProblemCard(
         instruction=(
-            f"A loudspeaker produces a sound of frequency {_grouped_tex(str(f), conv)}"
+            f"A loudspeaker produces a sound of frequency {_given_text(f, conv)}"
             f" Hz. The speed of sound in air is {v} m/s. Calculate the wavelength "
             f"of the sound. State the unit of your answer."
         ),
