@@ -11,6 +11,7 @@ from content.problems.background_radiation_tap import (
 )
 from content.problems.background_radiation_tap import background_radiation_tap
 from content.problems.background_source_tap import background_source_tap
+from content.problems.component_symbol_tap import component_symbol_tap
 from content.problems.em_spectrum_end_tap import ENDS, em_spectrum_end_tap
 from content.problems.field_definition_tap import FIELDS, field_definition_tap
 from content.problems.isotope_nuclei_tap import ROWS as ISOTOPE_ROWS
@@ -30,6 +31,7 @@ from content.problems.vector_definition_tap import vector_definition_tap
 from content.problems.vector_quantity_pick import vector_quantity_pick
 from render.cartesian import CartesianScene, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
+from render.circuit_symbols import symbol_svg
 from worksheets.cards import ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.items import Taps
@@ -355,5 +357,21 @@ def template_speed_time_motion_tap(
         display_math="",
         worked_steps=taps.memo_lines(),
         graph_svg=speed_time_motion_svg(params["segments"]),
+        response=taps,
+    )
+
+
+@registers(component_symbol_tap)
+def template_component_symbol_tap(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Name the component a circuit symbol stands for, from four (0625 2026
+    May/June P42 8(b)(i)). The memo names the component."""
+    taps = Taps.of(params, component_symbol_tap.verifier_spec, leads=[""])
+    return ProblemCard(
+        instruction="Which component does this circuit symbol stand for?",
+        display_math="",
+        worked_steps=taps.memo_lines(),
+        graph_svg=symbol_svg(params["component"]),
         response=taps,
     )
