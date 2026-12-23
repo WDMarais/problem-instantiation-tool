@@ -15,7 +15,7 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from demo.api import MAX_BODY_BYTES, MAX_SEEDS, _catalogue, _jsonable
+from demo.api import MAX_BODY_BYTES, MAX_SEEDS, _jsonable
 from demo.app import app
 from worksheets.generate import PROBLEMS
 from worksheets.variants import variant
@@ -66,7 +66,8 @@ def test_the_catalogue_lists_the_whole_library(token):
 
 
 def test_the_catalogue_says_where_a_type_is_used(token):
-    listing = {p["problem_id"]: p for p in _catalogue()}
+    body = client.get("/api/problems", headers=token).json()
+    listing = {p["problem_id"]: p for p in body["problems"]}
     assert any(p["used_in"] for p in listing.values())
     compound = listing[COMPOUND]
     assert [p["suffix"] for p in compound["parts"]]
