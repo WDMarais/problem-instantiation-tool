@@ -56,7 +56,7 @@ from worksheets.generate import (
     inline_style,
     prerender_body,
 )
-from worksheets.items import Explain, Taps
+from worksheets.items import Explain, Placeholder, Taps
 from worksheets.slot_number import SlotNumber
 from worksheets.ticks import is_ticked, retick
 
@@ -207,7 +207,8 @@ class PaperSlot:
     problem_id: str | None = (
         None  # generated slot → key in worksheets.generate.PROBLEMS
     )
-    static: StaticContent | StaticPool | None = None  # resistant passthrough (or pool)
+    # resistant passthrough (or pool), or a placeholder for an item not on the site
+    static: StaticContent | StaticPool | Placeholder | None = None
     auto_marks: int | None = None  # engine-graded portion; None → = generator total
     # (a compound slot never sets auto_marks: its parts carry their own)
     parts: tuple[str | PartPick, ...] | None = None  # compound pick; None → all
@@ -340,7 +341,7 @@ class RenderedSlot:
     is_stem: bool = False  # compound shared stem: instruction + diagram, no marks/memo
     memo_svg: str | None = None  # a figure under the memo lines
     # the kind of answer it takes (worksheets.items); None → working space
-    response: Taps | Explain | None = None
+    response: Taps | Explain | Placeholder | None = None
 
     @property
     def manual_marks(self) -> int:
@@ -594,6 +595,17 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
         else:
             s = slot.static
             assert s is not None
+            if isinstance(s, Placeholder):  # held in place: nothing to ask yet
+                out.append(
+                    RenderedSlot(
+                        slot=slot,
+                        instruction=s.instruction(),
+                        display_math="",
+                        memo_steps=s.memo_lines(),
+                        response=s,
+                    )
+                )
+                continue
             if isinstance(s, StaticPool):  # rotate which fixed variant this seed gets
                 s = s.choose(rng)
             out.append(
@@ -5090,7 +5102,8 @@ _C0580_P4 = PaperSpec(
 # a slot is not a STAND-IN for that alone); and explain items, which print the
 # memo's points in our words for the student to tick. Units are printed, not
 # checked. The three drawings (6(b) a ray diagram, 8(a)(ii) field lines, 9(a)(ii) a
-# decay curve; 8 marks) are left out, declared in the skeleton test's ``omitted``.
+# decay curve; 8 marks) are placeholders, keeping their numbers and marks with
+# nothing to answer yet (the user's call, 2026-12-24; board: drawn-items.md).
 
 _C0625_DISCLAIMER = (
     "Practice paper, not an official Cambridge paper. Question numbers and mark "
@@ -5208,13 +5221,14 @@ _C0625_P42 = PaperSpec(
             "what changes the rate of evaporation",
             problem_id="evaporation_rate_explain",
         ),
-        # 6 — lenses and the EM spectrum; 6(b), a ray diagram, is left out.
+        # 6 — lenses and the EM spectrum; 6(b), a ray diagram, is a placeholder.
         PaperSlot(
             "6(a)",
             2,
             "define the principal focus",
             problem_id="principal_focus_explain",
         ),
+        PaperSlot("6(b)", 3, "a ray diagram to draw", static=Placeholder()),
         PaperSlot(
             "6(c)",
             1,
@@ -5237,8 +5251,9 @@ _C0625_P42 = PaperSpec(
             "the range of human hearing and ultrasound",
             problem_id="sound_frequency_tap",
         ),
-        # 8 — fields and a sensor circuit; 8(a)(ii), field lines, is left out.
+        # 8 — fields and a sensor circuit; 8(a)(ii), field lines, is a placeholder.
         PaperSlot("8(a)(i)", 2, "define a field", problem_id="field_definition_tap"),
+        PaperSlot("8(a)(ii)", 2, "field lines to draw", static=Placeholder()),
         # STAND-IN: the source names a component in its circuit; ours draws the
         # symbol alone and offers four names.
         PaperSlot(
@@ -5263,14 +5278,15 @@ _C0625_P42 = PaperSpec(
             "charge from current and time",
             problem_id="charge_current_time",
         ),
-        # 9 — isotopes and background radiation; 9(a)(ii), a decay curve, is
-        # left out.
+        # 9 — isotopes and background radiation; 9(a)(ii), a decay curve, is a
+        # placeholder.
         PaperSlot(
             "9(a)(i)",
             1,
             "what isotopes of an element share",
             problem_id="isotope_nuclei_tap",
         ),
+        PaperSlot("9(a)(ii)", 3, "a decay curve to sketch", static=Placeholder()),
         PaperSlot(
             "9(b)",
             1,
