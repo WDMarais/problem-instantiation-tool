@@ -10,7 +10,15 @@ import pytest
 
 from problem_instantiation_tool.choices import Blank
 from problem_instantiation_tool.points import PointsSpecError, groups_of
-from worksheets.items import Explain, ExplainLayoutError, TapLayoutError, TapRow, Taps
+from worksheets.items import (
+    PLACEHOLDER_LINE,
+    Explain,
+    ExplainLayoutError,
+    Placeholder,
+    TapLayoutError,
+    TapRow,
+    Taps,
+)
 from worksheets.paper import _PAPER_CSS, PaperSlot, PaperSpec, _slot_html, build_paper
 from worksheets.ticks import check_slot
 
@@ -136,3 +144,30 @@ def test_an_explain_item_is_one_points_step_with_lines():
         Explain.of(params, spec, lines=0)
     with pytest.raises(PointsSpecError):
         Explain.of(params, {**spec, "marks_possible": 2}, lines=2)
+
+
+HELD = PaperSpec(
+    title="held",
+    source="Cambridge 0625 held (test)",
+    slots=(
+        PaperSlot("1(a)", 2, "vectors", problem_id="vector_quantity_pick"),
+        PaperSlot("1(b)", 3, "a drawing", static=Placeholder()),
+    ),
+    curriculum="cambridge",
+)
+
+
+def test_a_placeholder_keeps_its_number_and_marks_with_nothing_to_answer():
+    held = build_paper(HELD, seed=1)[1]
+    check_slot(held)  # nothing to mark, so no ticks are owed
+    html = _slot_html(held)
+    assert PLACEHOLDER_LINE in html
+    assert '<span class="slot-num">1(b)</span>' in html
+    assert '<span class="slot-marks">(3)</span>' in html
+    assert "work-space" not in html and "tap-opt" not in html
+    assert [str(line) for line in held.memo_steps] == [PLACEHOLDER_LINE]
+
+
+def test_a_placeholder_takes_no_parts_or_auto_marks():
+    with pytest.raises(ValueError):
+        PaperSlot("1(b)", 3, "a drawing", static=Placeholder(), auto_marks=1)
