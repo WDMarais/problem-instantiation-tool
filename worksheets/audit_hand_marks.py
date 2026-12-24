@@ -80,6 +80,12 @@ _REVIEWED: dict[str, Verdict] = {
         work="plot the cubic with both turning points and all three intercepts "
         "labelled; the memo lists what must appear, the drawing earns the marks",
     ),
+    "0625_2026_mj_p42 3(a)(i)": Verdict(
+        hollow=False,
+        work="a show-that: write m = ρV with V = rate × time (M1) and substitute "
+        "to reach the printed mass (A1); the memo shows both lines",
+        lever="none: the printed mass is the answer, so only the working earns",
+    ),
     "0580_2025_specimen_p4 8(a)": Verdict(
         hollow=False,
         work="rule y = mx and x + y = c across the printed grid; the memo names "

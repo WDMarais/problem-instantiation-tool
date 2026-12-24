@@ -168,8 +168,11 @@ class Taps:
         return f' data-taps="{self.marking_data()}"'
 
     def question_html(self, number: str) -> str:
-        """The student copy: each blank's words and its options, which print as
-        words to circle and become buttons on screen (the page's script)."""
+        """The student copy: each blank's words and its options, which become
+        buttons on screen (the page's script). On paper a one-answer blank prints
+        as a line to write the word on, as the source asks it, and its options are
+        left off: writing the word is recall, circling it only recognition. A
+        pick-every blank keeps its options on paper too, a list to circle from."""
         rows = []
         for i, row in enumerate(self.rows):
             gap = (
@@ -189,6 +192,8 @@ class Taps:
                 if row.lead or tail
                 else ""
             )
+            if not row.blank.multi and not gap:
+                words += '<div class="tap-line" aria-hidden="true"></div>'
             rows.append(
                 f'<div class="tap-row" data-blank="{i}"'
                 f' data-multi="{int(row.blank.multi)}">{words}'

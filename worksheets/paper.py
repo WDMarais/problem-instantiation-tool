@@ -723,8 +723,9 @@ body.tabbed .qsection.active { display: block; }
 .ex-pt input { margin: 0 0.5em 0 0; vertical-align: -2px; }
 .memo-steps > .ml.quiet:has(.ex-pt) { color: var(--ink); }
 
-/* a tap item (worksheets.items): each blank's words, then its options, printed as
-   words to circle and tapped on screen (the site's taps.js) */
+/* a tap item (worksheets.items): each blank's words, then its options, tapped on
+   screen (the site's taps.js). On paper a one-answer blank is a line to write on
+   and its options are left off; a pick-every blank keeps them, to circle */
 .taps { margin: 2mm 0 1mm; }
 .tap-row + .tap-row { margin-top: 3mm; }
 .tap-words { font-size: 10.5pt; line-height: 1.35; margin-bottom: 1.5mm; }
@@ -734,6 +735,7 @@ body.tabbed .qsection.active { display: block; }
 .tap-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; }
 .tap-how { font-size: 9pt; font-style: italic; color: var(--muted);
            margin-right: 2px; }
+.tap-line { display: none; }
 .tap-opt { font: 10pt Georgia, 'Times New Roman', serif; color: var(--ink);
            background: var(--sheet); border: 1px solid var(--rule-strong);
            border-radius: 999px; padding: 3px 11px; }
@@ -873,6 +875,9 @@ body.tabbed .qsection.active { display: block; }
     .memo-num.jump { text-decoration: none; }
     .q-memo-toggle, .q-memo { display: none; }
     .memo-row.memo-break, .slot.page-break { break-before: page; }
+    .tap-row[data-multi="0"] .tap-opts { display: none; }
+    .tap-line { display: block; width: 70mm; height: 8mm;
+                border-bottom: 1px solid var(--ink); }
     @page { size: A4; margin: 18mm 16mm; }
 }
 """
@@ -5073,6 +5078,267 @@ _C0580_P4 = PaperSpec(
 
 # newest first: the site's menu lists them in this order, and a bare link opens the
 # first
+
+# ── Cambridge IGCSE 0625 Paper 42 (Physics, Extended): draft ──────────────────
+#
+# Held to the May/June 2026 Paper 42's numbers and marks
+# (tests/skeletons/0625_2026_mayjune_p42.json), built from the paper ids, each
+# family drawn in the source's own setting (the practice ids vary it). Three kinds
+# of item, as the user decided (2026-12-17): calculations, graded by the engine;
+# short recall, answered by tapping one of a closed set of options where the source
+# leaves a line for the word (the taps are the paper-wide way of asking recall, so
+# a slot is not a STAND-IN for that alone); and explain items, which print the
+# memo's points in our words for the student to tick. Units are printed, not
+# checked. The three drawings (6(b) a ray diagram, 8(a)(ii) field lines, 9(a)(ii) a
+# decay curve; 8 marks) are left out, declared in the skeleton test's ``omitted``.
+
+_C0625_DISCLAIMER = (
+    "Practice paper, not an official Cambridge paper. Question numbers and mark "
+    "allocations mirror the structure of a published paper for revision only; all "
+    "wording and numeric values are independently written."
+)
+
+_C0625_P42 = PaperSpec(
+    title="Physics 0625 P42 · May/June 2026 · Extended",
+    source="Cambridge 0625 2026 May/June P42",
+    disclaimer=_C0625_DISCLAIMER,
+    curriculum="cambridge",
+    slots=(
+        # 1 — motion and vectors.
+        # STAND-IN: the source asks (a)(i) and (a)(ii) about one graph; ours draws
+        # one for each, (a)(i)'s a four-section journey with curved sections.
+        PaperSlot(
+            "1(a)(i)",
+            3,
+            "describe motion from a speed-time graph",
+            problem_id="speed_time_motion_tap",
+            stand_in="figure",
+        ),
+        PaperSlot(
+            "1(a)(ii)",
+            2,
+            "distance from the area under a speed-time graph",
+            problem_id="vt_graph_distance",
+        ),
+        PaperSlot(
+            "1(b)(i)",
+            1,
+            "what a vector has that a scalar lacks",
+            problem_id="vector_definition_tap",
+        ),
+        PaperSlot(
+            "1(b)(ii)",
+            2,
+            "pick the vector quantities",
+            problem_id="vector_quantity_pick",
+        ),
+        # 2 — forces in orbit and at launch; gas pressure and temperature.
+        PaperSlot(
+            "2(a)(i)",
+            1,
+            "the direction of the force on an orbiting body",
+            problem_id="orbit_force_tap",
+        ),
+        PaperSlot(
+            "2(a)(ii)",
+            3,
+            "acceleration from a resultant force",
+            problem_id="rocket_resultant_acceleration",
+        ),
+        PaperSlot(
+            "2(b)(i)",
+            3,
+            "gas pressure in terms of particles",
+            problem_id="gas_pressure_explain",
+        ),
+        PaperSlot(
+            "2(b)(ii)", 1, "kelvin to degrees Celsius", problem_id="kelvin_to_celsius"
+        ),
+        # 3 — an electric shower: (a) one stem, three parts; (b) an explain.
+        PaperSlot(
+            "3(a)",
+            6,
+            "mass of water, energy to heat it, power",
+            problem_id="shower_heating",
+            parts=(
+                PartPick("mass", 2, "(i)"),
+                PartPick("energy", 2, "(ii)"),
+                PartPick("power", 2, "(iii)"),
+            ),
+        ),
+        PaperSlot(
+            "3(b)",
+            1,
+            "why the water leaves at another temperature",
+            problem_id="water_heater_explain",
+        ),
+        # 4 — impulse and pressure.
+        PaperSlot("4(a)", 1, "define impulse", problem_id="impulse_define_explain"),
+        PaperSlot(
+            "4(b)(i)",
+            2,
+            "average resultant force from a change of momentum",
+            problem_id="impulse_resultant_force",
+        ),
+        PaperSlot(
+            "4(b)(ii)",
+            3,
+            "why a longer impact time means a smaller force",
+            problem_id="impact_time_explain",
+        ),
+        # STAND-IN: the source asks for the pressure and its unit, and takes N/cm²;
+        # ours asks for pascals, since units are printed, not checked.
+        PaperSlot(
+            "4(b)(iii)",
+            2,
+            "pressure from a force and an area in cm²",
+            problem_id="pressure_area_cm2",
+            stand_in="given",
+        ),
+        # 5 — evaporation.
+        PaperSlot(
+            "5(a)",
+            3,
+            "how evaporation cools a liquid",
+            problem_id="evaporation_cooling_explain",
+        ),
+        PaperSlot(
+            "5(b)",
+            2,
+            "what changes the rate of evaporation",
+            problem_id="evaporation_rate_explain",
+        ),
+        # 6 — lenses and the EM spectrum; 6(b), a ray diagram, is left out.
+        PaperSlot(
+            "6(a)",
+            2,
+            "define the principal focus",
+            problem_id="principal_focus_explain",
+        ),
+        PaperSlot(
+            "6(c)",
+            1,
+            "the regions at the ends of the EM spectrum",
+            problem_id="em_spectrum_end_tap",
+        ),
+        # 7 — a loudspeaker and sound.
+        PaperSlot(
+            "7(a)(i)", 3, "how a loudspeaker makes sound", problem_id="loudspeaker_tap"
+        ),
+        PaperSlot(
+            "7(a)(ii)",
+            2,
+            "wavelength from frequency and wave speed",
+            problem_id="wave_wavelength",
+        ),
+        PaperSlot(
+            "7(b)",
+            1,
+            "the range of human hearing and ultrasound",
+            problem_id="sound_frequency_tap",
+        ),
+        # 8 — fields and a sensor circuit; 8(a)(ii), field lines, is left out.
+        PaperSlot("8(a)(i)", 2, "define a field", problem_id="field_definition_tap"),
+        # STAND-IN: the source names a component in its circuit; ours draws the
+        # symbol alone and offers four names.
+        PaperSlot(
+            "8(b)(i)",
+            1,
+            "name a component from its symbol",
+            problem_id="component_symbol_tap",
+            stand_in="figure",
+        ),
+        # STAND-IN: the source's circuit is drawn; ours is described in words, and
+        # the sensor may be an LDR as well as the source's thermistor.
+        PaperSlot(
+            "8(b)(ii)",
+            3,
+            "how a sensor switches a relay",
+            problem_id="sensor_relay_tap",
+            stand_in="given",
+        ),
+        PaperSlot(
+            "8(b)(iii)",
+            2,
+            "charge from current and time",
+            problem_id="charge_current_time",
+        ),
+        # 9 — isotopes and background radiation; 9(a)(ii), a decay curve, is
+        # left out.
+        PaperSlot(
+            "9(a)(i)",
+            1,
+            "what isotopes of an element share",
+            problem_id="isotope_nuclei_tap",
+        ),
+        PaperSlot(
+            "9(b)",
+            1,
+            "background radiation and corrected counts",
+            problem_id="background_radiation_tap",
+        ),
+        PaperSlot(
+            "9(c)",
+            1,
+            "a source of background radiation",
+            problem_id="background_source_tap",
+        ),
+        # 10 — nuclear power and energy resources.
+        PaperSlot(
+            "10(a)(i)", 3, "fission in a power station", problem_id="fission_explain"
+        ),
+        # STAND-IN: the source's first mark is for water and steam together; ours
+        # prints the water and asks for the steam, the marks unchanged.
+        PaperSlot(
+            "10(a)(ii)",
+            2,
+            "from heat to electricity in a power station",
+            problem_id="power_station_tap",
+            stand_in="given",
+        ),
+        PaperSlot(
+            "10(a)(iii)",
+            2,
+            "an advantage and a disadvantage of nuclear power",
+            problem_id="nuclear_compare_explain",
+        ),
+        PaperSlot(
+            "10(b)",
+            1,
+            "a resource whose energy comes from the Sun, or not",
+            problem_id="sun_source_tap",
+        ),
+        # 11 — space.
+        PaperSlot(
+            "11(a)",
+            2,
+            "match events to their time scales",
+            problem_id="space_timescale_match",
+        ),
+        PaperSlot(
+            "11(b)",
+            3,
+            "show an orbital period",
+            problem_id="orbital_period_show",
+            # the formula (B1) is marked by hand; the hours and the years by the engine
+            auto_marks=2,
+        ),
+        PaperSlot(
+            "11(c)(i)", 1, "define a light-year", problem_id="light_year_define_explain"
+        ),
+        # STAND-IN: the source expects the light-year in metres from memory; ours
+        # prints it.
+        PaperSlot(
+            "11(c)(ii)",
+            2,
+            "a galaxy's speed from Hubble's law",
+            problem_id="hubble_recession_speed",
+            stand_in="given",
+        ),
+    ),
+)
+
+
 PAPERS: dict[str, PaperSpec] = {
     "2026_mj_p1": _MJ2026_P1,
     "2026_mj_p2": _MJ2026_P2,
@@ -5088,7 +5354,9 @@ PAPERS: dict[str, PaperSpec] = {
 }
 
 # Specs still being filled in: the CLI reaches them, the demo site does not.
-DRAFT_PAPERS: dict[str, PaperSpec] = {}
+DRAFT_PAPERS: dict[str, PaperSpec] = {
+    "0625_2026_mj_p42": _C0625_P42,
+}
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────

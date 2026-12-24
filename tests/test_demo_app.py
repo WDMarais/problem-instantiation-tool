@@ -551,9 +551,9 @@ def test_a_paper_outside_the_menu_s_groups_raises():
     from dataclasses import replace
 
     spec = PAPERS["0580_2025_specimen_p4"]
-    physics = replace(spec, source="Cambridge 0625 2025 Specimen P4")
-    with pytest.raises(app_module.UnknownPaperGroup, match="'cambridge 0625'"):
-        app_module._paper_group("p", physics)
+    biology = replace(spec, source="Cambridge 0610 2025 Specimen P4")
+    with pytest.raises(app_module.UnknownPaperGroup, match="'cambridge 0610'"):
+        app_module._paper_group("p", biology)
     wrong_board = replace(spec, source="2025 May/June P1")
     with pytest.raises(app_module.UnknownPaperGroup, match="curriculum is 'cambridge'"):
         app_module._paper_group("p", wrong_board)
