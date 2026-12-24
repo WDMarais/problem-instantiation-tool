@@ -1090,7 +1090,7 @@ def index() -> HTMLResponse:
 
 class UnlabelledPaper(ValueError):
     """A paper's source doesn't read as "<year> <May/June|November> P<n>" (NSC) or
-    "Cambridge <syllabus> <year> <sitting> P<n>"."""
+    "Cambridge <syllabus> <year> <sitting> P<n>" (P4, or a variant's P42)."""
 
 
 class UnknownPaperGroup(ValueError):
@@ -1100,7 +1100,7 @@ class UnknownPaperGroup(ValueError):
 
 _SOURCE = re.compile(r"^(\d{4}) (May/June|November) P([12])$")
 _CAMBRIDGE_SOURCE = re.compile(
-    r"^Cambridge (\d{4}) (\d{4}) (Specimen|Feb/March|May/June|Oct/Nov) P([1-6])$"
+    r"^Cambridge (\d{4}) (\d{4}) (Specimen|Feb/March|May/June|Oct/Nov) P([1-6]\d?)$"
 )
 
 
@@ -1147,6 +1147,10 @@ _PAPER_GROUPS = {
     "nsc": ("NSC Grade 12 Maths", "the Department of Basic Education"),
     "cambridge 0580": (
         "Cambridge IGCSE Maths 0580",
+        "Cambridge University Press & Assessment",
+    ),
+    "cambridge 0625": (
+        "Cambridge IGCSE Physics 0625",
         "Cambridge University Press & Assessment",
     ),
 }
