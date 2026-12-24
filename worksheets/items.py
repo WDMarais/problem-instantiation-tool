@@ -14,6 +14,9 @@ prints, and how the page helps mark it.
   student copy gives ruled lines (a text box on screen); the memo lists the points
   in groups ("any two of"), and on screen the student ticks the points they made,
   which the engine's ``points`` kind turns into marks.
+- ``Placeholder``: an item the site can't ask yet (a drawing, say). A paper keeps
+  its number and marks; the question and the memo print one line, and there is
+  nothing to answer or mark.
 
 The marking rules are the engine's (``problem_instantiation_tool.choices`` and
 ``.points``); this module only lays an item out. Each kind is built from the same
@@ -358,3 +361,31 @@ def _text(s: str) -> str:
 
 def _attr(s: str) -> str:
     return html.escape(s, quote=True).replace("$", "&#36;")
+
+
+PLACEHOLDER_LINE = "a drawn item; not on the site yet"
+
+
+@dataclass(frozen=True)
+class Placeholder:
+    """An item the site can't ask yet, held in its paper's place: the slot keeps
+    its number and marks, the question and the memo print ``line``, and there is
+    no answer space and nothing to mark. A paper sets one as a slot's ``static``."""
+
+    line: str = PLACEHOLDER_LINE
+
+    def instruction(self) -> str:
+        """What the question prints: the line, in italics."""
+        return f"<i>{_text(self.line)}</i>"
+
+    def memo_lines(self) -> list[MemoLine]:
+        """The memo: the line, earning nothing."""
+        return [MemoLine(_text(self.line), prose=True)]
+
+    def question_html(self, number: str) -> str:
+        """No answer space: there is nothing to answer yet."""
+        return ""
+
+    def memo_attr(self) -> str:
+        """Nothing for the page to mark with."""
+        return ""
