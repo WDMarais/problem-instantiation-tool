@@ -56,7 +56,7 @@ from worksheets.generate import (
     inline_style,
     prerender_body,
 )
-from worksheets.items import Explain, Taps
+from worksheets.items import Explain, Placeholder, Taps
 from worksheets.slot_number import SlotNumber
 from worksheets.ticks import is_ticked, retick
 
@@ -207,7 +207,8 @@ class PaperSlot:
     problem_id: str | None = (
         None  # generated slot → key in worksheets.generate.PROBLEMS
     )
-    static: StaticContent | StaticPool | None = None  # resistant passthrough (or pool)
+    # resistant passthrough (or pool), or a placeholder for an item not on the site
+    static: StaticContent | StaticPool | Placeholder | None = None
     auto_marks: int | None = None  # engine-graded portion; None → = generator total
     # (a compound slot never sets auto_marks: its parts carry their own)
     parts: tuple[str | PartPick, ...] | None = None  # compound pick; None → all
@@ -340,7 +341,7 @@ class RenderedSlot:
     is_stem: bool = False  # compound shared stem: instruction + diagram, no marks/memo
     memo_svg: str | None = None  # a figure under the memo lines
     # the kind of answer it takes (worksheets.items); None → working space
-    response: Taps | Explain | None = None
+    response: Taps | Explain | Placeholder | None = None
 
     @property
     def manual_marks(self) -> int:
@@ -594,6 +595,17 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
         else:
             s = slot.static
             assert s is not None
+            if isinstance(s, Placeholder):  # held in place: nothing to ask yet
+                out.append(
+                    RenderedSlot(
+                        slot=slot,
+                        instruction=s.instruction(),
+                        display_math="",
+                        memo_steps=s.memo_lines(),
+                        response=s,
+                    )
+                )
+                continue
             if isinstance(s, StaticPool):  # rotate which fixed variant this seed gets
                 s = s.choose(rng)
             out.append(

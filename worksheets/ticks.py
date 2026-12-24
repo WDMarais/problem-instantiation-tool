@@ -13,6 +13,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from worksheets.cards import MemoLine, line_ticks
+from worksheets.items import Placeholder
 
 
 class UnknownTickKey(LookupError):
@@ -58,8 +59,9 @@ def expected_ticks(rs) -> SlotTicks:
 
 def check_slot(rs, where: str = "") -> None:
     """Raise ``TickMismatch`` unless ``rs``'s memo ticks add up to its marks, split
-    as ``expected_ticks`` says. A stem has no marks and no memo; it passes."""
-    if rs.is_stem:
+    as ``expected_ticks`` says. A stem has no marks and no memo, and a placeholder
+    has nothing to mark yet; both pass."""
+    if rs.is_stem or isinstance(rs.response, Placeholder):
         return
     got, want = slot_ticks(rs.memo_steps), expected_ticks(rs)
     if got != want:
