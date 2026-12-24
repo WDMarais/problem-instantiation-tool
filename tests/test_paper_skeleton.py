@@ -26,11 +26,7 @@ Divergence is allowed, but only out loud, and in one of two shapes:
   so no per-slot comparison is even possible. It goes in that paper's ``blocks``, which
   names the questions on each side and the total the block must still be worth.
 
-A third shape, an **omission**: an item the paper asks that we leave out (a
-drawing, say). It goes in that paper's ``omitted`` with a reason; the question's and
-the paper's totals are then held at what the paper gives less what is left out.
-
-All are self-cleaning: a deviation that comes back into line, or a block whose
+Both are self-cleaning: a deviation that comes back into line, or a block whose
 questions start matching the paper number-for-number, fails until it is deleted. An
 exception list that can only be added to is a rubber stamp.
 
@@ -86,8 +82,6 @@ class Pin:
     spec: PaperSpec
     deviations: Mapping[str, str] = field(default_factory=dict)
     blocks: tuple[Block, ...] = ()
-    # the paper's numbers we leave out, each with the reason
-    omitted: Mapping[str, str] = field(default_factory=dict)
 
     @property
     def skeleton(self) -> dict:
@@ -129,19 +123,8 @@ def _comparable(pin: Pin) -> tuple[list[tuple[str, int]], list[tuple[str, int]]]
         (s["number"], s["marks"])
         for s in pin.skeleton["slots"]
         if _question(s["number"]) not in theirs_blocked
-        and s["number"] not in pin.omitted
     ]
     return ours, theirs
-
-
-def _left_out(pin: Pin, question: str | None = None) -> int:
-    """The marks of the paper's items we leave out (in one question, or in all)."""
-    return sum(
-        s["marks"]
-        for s in pin.skeleton["slots"]
-        if s["number"] in pin.omitted
-        and (question is None or _question(s["number"]) == question)
-    )
 
 
 P1 = Pin(
@@ -307,7 +290,7 @@ def test_each_question_block_totals_what_the_paper_gives_it(pin: Pin, question: 
     # and P2's Q8: a question may split its marks differently, but it may not be
     # worth a different amount than the question it stands in for
     ours = sum(m for n, m in _built(pin) if _question(n) == question)
-    assert ours == pin.skeleton["question_marks"][question] - _left_out(pin, question)
+    assert ours == pin.skeleton["question_marks"][question]
 
 
 @pytest.mark.parametrize("pin,block", _BLOCKS)
@@ -352,8 +335,7 @@ def test_a_block_that_matches_the_paper_again_is_dissolved_not_left_lying(
 
 @pytest.mark.parametrize("pin", _PAPERS)
 def test_the_paper_is_worth_the_marks_the_real_one_is_worth(pin: Pin):
-    built = sum(m for _, m in _built(pin))
-    assert built == pin.skeleton["total_marks"] - _left_out(pin)
+    assert sum(m for _, m in _built(pin)) == pin.skeleton["total_marks"]
     assert pin.skeleton["total_marks"] == _TOTALS[pin.name]
 
 
@@ -368,15 +350,3 @@ def test_the_skeleton_is_internally_consistent(pin: Pin):
         per_question[_question(slot["number"])] += slot["marks"]
     assert per_question == skeleton["question_marks"]
     assert sum(skeleton["question_marks"].values()) == skeleton["total_marks"]
-
-
-@pytest.mark.parametrize("pin", _PAPERS)
-def test_an_omission_names_an_item_the_paper_asks_and_we_do_not(pin: Pin):
-    # left out out loud, and only while it is: once we build the item, or if the
-    # number was never the paper's, the declaration has to go
-    paper = {s["number"] for s in pin.skeleton["slots"]}
-    built = {n for n, _ in _built(pin)}
-    assert [n for n in pin.omitted if n not in paper] == [], "not the paper's numbers"
-    assert [n for n in pin.omitted if n in built] == [], (
-        "built now: delete them from this paper's omitted"
-    )
