@@ -229,20 +229,8 @@ C0580_P4 = Pin(name="0580_2025_specimen_p4", spec=_C0580_P4)
 
 
 # Our first physics paper, a draft: 80 marks, built item for item from the paper
-# ids. The three drawings are left out (the brief: drawings are out, as on the
-# maths papers), so it is worth 72.
-C0625_P42 = Pin(
-    name="0625_2026_mayjune_p42",
-    spec=_C0625_P42,
-    omitted={
-        "6(b)": "a ray diagram to draw: pit has no drawn answers",
-        "8(a)(ii)": "field lines to draw: pit has no drawn answers",
-        "9(a)(ii)": (
-            "a decay curve to sketch: pit has no drawn answers (its value mark "
-            "could become a calculation)"
-        ),
-    },
-)
+# ids. The three drawings are placeholders, holding their numbers and marks.
+C0625_P42 = Pin(name="0625_2026_mayjune_p42", spec=_C0625_P42)
 
 
 PINS = (P1, P2, NOV_P1, NOV_P2, C0580_P4, C0625_P42)
