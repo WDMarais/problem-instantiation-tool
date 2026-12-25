@@ -11,7 +11,7 @@ from content.problems.cyclic_quad_tangent_proportion import (
     cyclic_quad_tangent_proportion,
 )
 from content.scope import in_scope_of
-from content.scope._shared import _ictt_angle
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -70,9 +70,7 @@ def cyclic_quad_tangent_proportion_in_scope(instance: ProblemInstance) -> list[s
         ("Z", "Q", "S"), ("Z", "S", "R"), ("Q", "P", "Z"), ("Q", "Z", "S"),
         ("S", "Q", "Z"), ("S", "Z", "R"),
     ]  # fmt: skip
-    narrow = [
-        f"{a}{v}{b}" for v, a, b in numbered if _ictt_angle(pt[v], pt[a], pt[b]) < 14
-    ]
+    narrow = [f"{a}{v}{b}" for v, a, b in numbered if angle_at(pt, v, a, b) < 14]
     if narrow:
         reasons.append(f"the numbered angles {narrow} leave no room for the numeral")
     far = [k for k in "PQ" if math.hypot(*pt[k]) > 3.2 + 1e-9]

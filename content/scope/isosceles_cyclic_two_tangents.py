@@ -15,7 +15,7 @@ from content.problems.isosceles_cyclic_two_tangents import (
 )
 from content.problems.isosceles_cyclic_two_tangents import isosceles_cyclic_two_tangents
 from content.scope import in_scope_of
-from content.scope._shared import _ictt_angle
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -95,7 +95,7 @@ def isosceles_cyclic_two_tangents_in_scope(instance: ProblemInstance) -> list[st
     narrow = [
         f"{v}{num}"
         for v, num, r1, r2 in ISOSCELES_TANGENTS_NUMBERED
-        if _ictt_angle(pt[v], pt[r1], pt[r2]) < 15.0
+        if angle_at(pt, v, r1, r2) < 15.0
     ]
     if narrow:
         reasons.append(f"the numbered angles {narrow} leave no room for the numeral")
