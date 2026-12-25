@@ -6,11 +6,13 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
+from functools import partial
 
 import sympy
 
 from content.problems.centre_cyclic_quad_in_x import centre_cyclic_quad_in_x
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -70,10 +72,7 @@ def centre_cyclic_quad_in_x_in_scope(instance: ProblemInstance) -> list[str]:
     if min(gaps) < 28 - 1e-9:
         reasons.append(f"two vertices are only {min(gaps):.1f}° of arc apart")
 
-    def at(v: str, a: str, b: str) -> float:
-        (vx, vy), (ax, ay), (bx, by) = pt[v], pt[a], pt[b]
-        u = math.atan2(ay - vy, ax - vx) - math.atan2(by - vy, bx - vx)
-        return abs(math.degrees(math.atan2(math.sin(u), math.cos(u))))
+    at = partial(angle_at, pt)
 
     # Ô₁ is BOD on C's side: the arc from B to D that holds C.
     tb, tc, td = (math.atan2(pt[k][1] - o[1], pt[k][0] - o[0]) for k in "BCD")

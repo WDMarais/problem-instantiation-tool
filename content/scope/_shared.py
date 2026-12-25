@@ -32,3 +32,10 @@ def _ictt_angle(v, r1, r2) -> float:
     a2 = math.atan2(r2[1] - v[1], r2[0] - v[0])
     d = abs(math.degrees(a1 - a2)) % 360
     return min(d, 360 - d)
+
+
+def angle_at(pt: dict, v: str, a: str, b: str) -> float:
+    """The angle a-v-b in degrees, between 0 and 180, from the points ``pt`` by name."""
+    (vx, vy), (ax, ay), (bx, by) = pt[v], pt[a], pt[b]
+    u = math.atan2(ay - vy, ax - vx) - math.atan2(by - vy, bx - vx)
+    return abs(math.degrees(math.atan2(math.sin(u), math.cos(u))))

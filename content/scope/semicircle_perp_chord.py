@@ -6,11 +6,13 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
+from functools import partial
 
 import sympy
 
 from content.problems.semicircle_perp_chord import semicircle_perp_chord
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -46,10 +48,7 @@ def semicircle_perp_chord_in_scope(instance: ProblemInstance) -> list[str]:
     pt["K"] = (t * dx, t * dy)
     pt["R"] = ((bx + sx) / 2, (by + sy) / 2)
 
-    def angle(v: str, x: str, y: str) -> float:
-        (vx, vy), (px, py), (qx, qy) = pt[v], pt[x], pt[y]
-        u = math.atan2(py - vy, px - vx) - math.atan2(qy - vy, qx - vx)
-        return abs(math.degrees(math.atan2(math.sin(u), math.cos(u))))
+    angle = partial(angle_at, pt)
 
     numbered = [
         angle("A", "B", "S"),

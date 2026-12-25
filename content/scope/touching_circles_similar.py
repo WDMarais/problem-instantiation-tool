@@ -6,9 +6,11 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
+from functools import partial
 
 from content.problems.touching_circles_similar import touching_circles_similar
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -72,10 +74,7 @@ def touching_circles_similar_in_scope(instance: ProblemInstance) -> list[str]:
     if (h[0] - ex) * (ex - dx) + (h[1] - ey) * (ey - dy) <= 0:
         reasons.append("H is not on DE produced beyond E")
 
-    def angle(v: str, x: str, y: str) -> float:
-        (vx, vy), (px, py), (qx, qy) = pt[v], pt[x], pt[y]
-        u = math.atan2(py - vy, px - vx) - math.atan2(qy - vy, qx - vx)
-        return abs(math.degrees(math.atan2(math.sin(u), math.cos(u))))
+    angle = partial(angle_at, pt)
 
     numbered = [
         angle("A", "F", "D"),

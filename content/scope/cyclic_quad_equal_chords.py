@@ -6,9 +6,11 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
+from functools import partial
 
 from content.problems.cyclic_quad_equal_chords import cyclic_quad_equal_chords
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -39,10 +41,7 @@ def cyclic_quad_equal_chords_in_scope(instance: ProblemInstance) -> list[str]:
         for k, v in pos.items()
     }
 
-    def angle(v: str, x: str, y: str) -> float:
-        (vx, vy), (ax, ay), (bx, by) = pt[v], pt[x], pt[y]
-        t = math.atan2(ay - vy, ax - vx) - math.atan2(by - vy, bx - vx)
-        return abs(math.degrees(math.atan2(math.sin(t), math.cos(t))))
+    angle = partial(angle_at, pt)
 
     if not math.isclose(angle("B", "E", "D"), b, abs_tol=1e-6):
         reasons.append(f"the drawn angle EBD is {angle('B', 'E', 'D'):.3f}°, not {b}°")

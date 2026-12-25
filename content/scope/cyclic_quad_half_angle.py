@@ -6,9 +6,11 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
+from functools import partial
 
 from content.problems.cyclic_quad_half_angle import cyclic_quad_half_angle
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -43,10 +45,7 @@ def cyclic_quad_half_angle_in_scope(instance: ProblemInstance) -> list[str]:
     # E beyond C on BC produced
     pt["E"] = (2 * pt["C"][0] - pt["B"][0], 2 * pt["C"][1] - pt["B"][1])
 
-    def angle(v: str, x: str, y: str) -> float:
-        (vx, vy), (ax, ay), (bx, by) = pt[v], pt[x], pt[y]
-        t = math.atan2(ay - vy, ax - vx) - math.atan2(by - vy, bx - vx)
-        return abs(math.degrees(math.atan2(math.sin(t), math.cos(t))))
+    angle = partial(angle_at, pt)
 
     if not math.isclose(angle("A", "B", "C"), a2, abs_tol=1e-6):
         reasons.append(f"the drawn A2 is {angle('A', 'B', 'C'):.3f}°, not {a2}°")

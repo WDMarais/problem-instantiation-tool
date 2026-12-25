@@ -6,6 +6,7 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
+from functools import partial
 
 from content.problems.cyclic_quad_perpendicular_chord import (
     NUMBERED as PERPENDICULAR_CHORD_NUMBERED,
@@ -14,6 +15,7 @@ from content.problems.cyclic_quad_perpendicular_chord import (
     cyclic_quad_perpendicular_chord,
 )
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -63,10 +65,7 @@ def cyclic_quad_perpendicular_chord_in_scope(instance: ProblemInstance) -> list[
         return reasons
     pt["V"] = (qx + a * (tx - qx), qy + a * (ty - qy))
 
-    def angle(v: str, x: str, y: str) -> float:
-        (vx, vy), (ax, ay), (bx, by) = pt[v], pt[x], pt[y]
-        u = math.atan2(ay - vy, ax - vx) - math.atan2(by - vy, bx - vx)
-        return abs(math.degrees(math.atan2(math.sin(u), math.cos(u))))
+    angle = partial(angle_at, pt)
 
     if not math.isclose(angle("V", "Q", "S"), 90.0, abs_tol=1e-6):
         reasons.append("QT does not meet SR at right angles")

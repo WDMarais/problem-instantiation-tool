@@ -6,9 +6,11 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
+from functools import partial
 
 from content.problems.diameter_tangent_angles import diameter_tangent_angles
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -50,10 +52,7 @@ def diameter_tangent_angles_in_scope(instance: ProblemInstance) -> list[str]:
     if t - 1 < 0.3:
         reasons.append(f"M is {t - 1:.2f} radii from L, too close for the letters")
 
-    def angle(v: str, x: str, y: str) -> float:
-        (vx, vy), (ax, ay), (bx, by) = pt[v], pt[x], pt[y]
-        u = math.atan2(ay - vy, ax - vx) - math.atan2(by - vy, bx - vx)
-        return abs(math.degrees(math.atan2(math.sin(u), math.cos(u))))
+    angle = partial(angle_at, pt)
 
     drawn = {
         "theta": angle("P", "L", "F"),

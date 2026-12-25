@@ -6,9 +6,11 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
+from functools import partial
 
 from content.problems.touching_circles_tangent import touching_circles_tangent
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -67,10 +69,7 @@ def touching_circles_tangent_in_scope(instance: ProblemInstance) -> list[str]:
     d = (a[0] + sd * af[0], a[1] + sd * af[1])
     pt = {"A": a, "B": b, "C": c, "D": d, "E": e, "F": f, "G": g}
 
-    def ang(v: str, x: str, y: str) -> float:
-        (vx, vy), (px, py), (qx, qy) = pt[v], pt[x], pt[y]
-        t = math.atan2(py - vy, px - vx) - math.atan2(qy - vy, qx - vx)
-        return abs(math.degrees(math.atan2(math.sin(t), math.cos(t))))
+    ang = partial(angle_at, pt)
 
     five = {
         "EAG": ang("A", "E", "G"),
