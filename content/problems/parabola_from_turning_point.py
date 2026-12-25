@@ -108,23 +108,15 @@ parabola_from_turning_point = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry(
             {parabola_from_turning_point.id: parabola_from_turning_point}
         )
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in (1, 7, 13):
         inst = engine.instantiate(parabola_from_turning_point.id, seed=seed)
@@ -135,8 +127,8 @@ if __name__ == "__main__":
             f"y-int={pm['y_intercept']}"
         )
         print(f"  answer: f(x) = {sympy.latex(pm['answer'])}")
-        show("Correct        ", inst, pm["answer"])
-        show(
+        show_rating("Correct        ", inst, pm["answer"])
+        show_rating(
             "Forgot a (a=1) ",
             inst,
             sympy.expand((_x - pm["vertex_x"]) ** 2 + pm["vertex_y"]),

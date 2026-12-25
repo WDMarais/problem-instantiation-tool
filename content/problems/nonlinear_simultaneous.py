@@ -227,21 +227,13 @@ nonlinear_simultaneous_conic = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry({nonlinear_simultaneous.id: nonlinear_simultaneous})
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in (1, 4, 9):
         inst = engine.instantiate(nonlinear_simultaneous.id, seed=seed)
@@ -250,9 +242,9 @@ if __name__ == "__main__":
         print(f"  Solve  : {p['line_latex']}   and   {p['parabola_latex']}")
         print(f"  x-values: {sorted(p['x_values'])}")
         print(f"  Pairs   : {sorted(p['solution_pairs'])}")
-        show("Both pairs correct  ", inst, p["x_values"], p["solution_pairs"])
+        show_rating("Both pairs correct  ", inst, p["x_values"], p["solution_pairs"])
         # found the x's but never computed y (a common lost-mark path):
-        show("x-values only, no y ", inst, p["x_values"], p["x_values"])
+        show_rating("x-values only, no y ", inst, p["x_values"], p["x_values"])
         # one complete pair only:
         one_pair = frozenset({min(p["solution_pairs"])})
-        show("One pair only       ", inst, p["x_values"], one_pair)
+        show_rating("One pair only       ", inst, p["x_values"], one_pair)

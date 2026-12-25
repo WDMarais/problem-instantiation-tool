@@ -132,21 +132,13 @@ discriminant_nature = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry({discriminant_nature.id: discriminant_nature})
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     seen: set[str] = set()
     seed = 0
@@ -158,6 +150,8 @@ if __name__ == "__main__":
             print(f"=== seed {seed} ({p['nature']}) ===")
             print(f"  Classify : {p['quadratic_latex']}")
             print(f"  Δ = {p['discriminant']}")
-            show("Δ + nature correct ", inst, p["discriminant"], p["nature"])
-            show("Nature right, Δ wrong", inst, p["discriminant"] + 1, p["nature"])
+            show_rating("Δ + nature correct ", inst, p["discriminant"], p["nature"])
+            show_rating(
+                "Nature right, Δ wrong", inst, p["discriminant"] + 1, p["nature"]
+            )
         seed += 1

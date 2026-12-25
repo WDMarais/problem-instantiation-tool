@@ -102,21 +102,13 @@ angle_between_lines = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry({angle_between_lines.id: angle_between_lines})
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(4):
         inst = engine.instantiate(angle_between_lines.id, seed=seed)
@@ -126,5 +118,7 @@ if __name__ == "__main__":
             f"  m1={p['m1']} (θ₁={p['theta1']}°)  m2={p['m2']} (θ₂={p['theta2']}°)  "
             f"angle={p['angle_between']}°"
         )
-        show("all correct  ", inst, p["theta1"], p["theta2"], p["angle_between"])
-        show("angle wrong  ", inst, p["theta1"], p["theta2"], p["angle_between"] + 20)
+        show_rating("all correct  ", inst, p["theta1"], p["theta2"], p["angle_between"])
+        show_rating(
+            "angle wrong  ", inst, p["theta1"], p["theta2"], p["angle_between"] + 20
+        )

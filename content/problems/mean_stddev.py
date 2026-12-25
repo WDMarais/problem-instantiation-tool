@@ -120,19 +120,11 @@ def model(p: dict) -> ProblemModel:
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(registry=InMemoryRegistry({mean_stddev.id: mean_stddev}))
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(4):
         inst = engine.instantiate(mean_stddev.id, seed=seed)
@@ -144,7 +136,9 @@ if __name__ == "__main__":
             f"  x̄ = {mean2}   σ = {round(p['stddev'], 2)}   "
             f"within 1σ: {p['within_1sd']}/{p['n']}"
         )
-        show("2-dp calc values", inst, mean2, round(p["stddev"], 2), p["within_1sd"])
+        show_rating(
+            "2-dp calc values", inst, mean2, round(p["stddev"], 2), p["within_1sd"]
+        )
         # sample std-dev (÷ n−1) instead of population σ → misses the σ mark
         sample_sd = round(
             float(
@@ -152,4 +146,4 @@ if __name__ == "__main__":
             ),
             2,
         )
-        show("sample sd (÷n−1)", inst, mean2, sample_sd, p["within_1sd"])
+        show_rating("sample sd (÷n−1)", inst, mean2, sample_sd, p["within_1sd"])

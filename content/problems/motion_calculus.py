@@ -116,19 +116,11 @@ def model(p: dict) -> ProblemModel:
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(registry=InMemoryRegistry({motion_calculus.id: motion_calculus}))
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(3):
         inst = engine.instantiate(motion_calculus.id, seed=seed)
@@ -139,5 +131,9 @@ if __name__ == "__main__":
             f"  v(t) = {p['velocity']}   t* = {p['t_max']}   "
             f"v_max = {p['max_velocity']}"
         )
-        show("all correct     ", inst, p["velocity"], p["t_max"], p["max_velocity"])
-        show("v ok, wrong time", inst, p["velocity"], p["t_max"] + 1, p["max_velocity"])
+        show_rating(
+            "all correct     ", inst, p["velocity"], p["t_max"], p["max_velocity"]
+        )
+        show_rating(
+            "v ok, wrong time", inst, p["velocity"], p["t_max"] + 1, p["max_velocity"]
+        )

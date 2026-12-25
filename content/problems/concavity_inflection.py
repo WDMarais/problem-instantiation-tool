@@ -123,21 +123,13 @@ def model(p: dict) -> ProblemModel:
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry({concavity_inflection.id: concavity_inflection})
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(4):
         inst = engine.instantiate(concavity_inflection.id, seed=seed)
@@ -148,5 +140,5 @@ if __name__ == "__main__":
             f"  inflection x = {p['inflection_x']}   "
             f"concave (x>x_infl): {p['concavity_right']}"
         )
-        show("both correct    ", inst, p["inflection_x"], p["concavity_right"])
-        show("x ok, wrong dir ", inst, p["inflection_x"], "concave_up")
+        show_rating("both correct    ", inst, p["inflection_x"], p["concavity_right"])
+        show_rating("x ok, wrong dir ", inst, p["inflection_x"], "concave_up")

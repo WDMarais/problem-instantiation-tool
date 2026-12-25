@@ -88,21 +88,13 @@ perpendicular_foot = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry({perpendicular_foot.id: perpendicular_foot})
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(4):
         inst = engine.instantiate(perpendicular_foot.id, seed=seed)
@@ -112,9 +104,9 @@ if __name__ == "__main__":
             f"  L: {p['line_latex']}   P=({p['px']},{p['py']})  ->  "
             f"F=({p['foot_x']},{p['foot_y']})"
         )
-        show("foot F        ", inst, p["foot_x"], p["foot_y"])
+        show_rating("foot F        ", inst, p["foot_x"], p["foot_y"])
         # reflection of P in L is 2F − P — a classic confusion with the foot
-        show(
+        show_rating(
             "reflection of P",
             inst,
             2 * p["foot_x"] - p["px"],

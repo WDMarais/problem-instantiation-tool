@@ -68,21 +68,13 @@ derivative_polynomial = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry({derivative_polynomial.id: derivative_polynomial})
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(3):
         inst = engine.instantiate(derivative_polynomial.id, seed=seed)
@@ -90,5 +82,5 @@ if __name__ == "__main__":
         print(f"=== seed {seed} ===")
         print(f"  f(x) = {p['function_latex']}")
         print(f"  f'(x) = {p['derivative']}")
-        show("correct           ", inst, p["derivative"])
-        show("forgot const drops", inst, p["derivative"] + p["const"])
+        show_rating("correct           ", inst, p["derivative"])
+        show_rating("forgot const drops", inst, p["derivative"] + p["const"])

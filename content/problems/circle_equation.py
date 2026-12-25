@@ -107,19 +107,11 @@ circle_equation = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(registry=InMemoryRegistry({circle_equation.id: circle_equation}))
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(4):
         inst = engine.instantiate(circle_equation.id, seed=seed)
@@ -127,11 +119,11 @@ if __name__ == "__main__":
         print(f"=== seed {seed} ===")
         print(f"  {p['equation_latex']}")
         print(f"  centre=({p['centre_x']},{p['centre_y']})  radius={p['radius']}")
-        show("all correct  ", inst, p["centre_x"], p["centre_y"], p["radius"])
+        show_rating("all correct  ", inst, p["centre_x"], p["centre_y"], p["radius"])
         # sign slip: forgetting centre = -D/2 (using +D/2) is the classic error
-        show("centre signs ", inst, -p["centre_x"], -p["centre_y"], p["radius"])
+        show_rating("centre signs ", inst, -p["centre_x"], -p["centre_y"], p["radius"])
         # unsimplified radius still scores
-        show(
+        show_rating(
             "radius as √r²",
             inst,
             p["centre_x"],

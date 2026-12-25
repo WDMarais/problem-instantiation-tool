@@ -82,21 +82,13 @@ inclination_angle = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry({inclination_angle.id: inclination_angle})
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(4):
         inst = engine.instantiate(inclination_angle.id, seed=seed)
@@ -106,5 +98,7 @@ if __name__ == "__main__":
             f"  A=({p['x1']},{p['y1']})  B=({p['x2']},{p['y2']})  "
             f"m={p['gradient']}  θ={p['inclination']}°"
         )
-        show("both correct    ", inst, p["gradient"], p["inclination"])
-        show("angle unadjusted", inst, p["gradient"], round(p["inclination"] - 180, 2))
+        show_rating("both correct    ", inst, p["gradient"], p["inclination"])
+        show_rating(
+            "angle unadjusted", inst, p["gradient"], round(p["inclination"] - 180, 2)
+        )
