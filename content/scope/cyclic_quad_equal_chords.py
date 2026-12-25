@@ -6,7 +6,6 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
-from functools import partial
 
 from content.problems.cyclic_quad_equal_chords import cyclic_quad_equal_chords
 from content.scope import in_scope_of
@@ -41,12 +40,14 @@ def cyclic_quad_equal_chords_in_scope(instance: ProblemInstance) -> list[str]:
         for k, v in pos.items()
     }
 
-    angle = partial(angle_at, pt)
-
-    if not math.isclose(angle("B", "E", "D"), b, abs_tol=1e-6):
-        reasons.append(f"the drawn angle EBD is {angle('B', 'E', 'D'):.3f}°, not {b}°")
-    if not math.isclose(angle("C", "B", "D"), c, abs_tol=1e-6):
-        reasons.append(f"the drawn angle BCD is {angle('C', 'B', 'D'):.3f}°, not {c}°")
+    if not math.isclose(angle_at(pt, "B", "E", "D"), b, abs_tol=1e-6):
+        reasons.append(
+            f"the drawn angle EBD is {angle_at(pt, 'B', 'E', 'D'):.3f}°, not {b}°"
+        )
+    if not math.isclose(angle_at(pt, "C", "B", "D"), c, abs_tol=1e-6):
+        reasons.append(
+            f"the drawn angle BCD is {angle_at(pt, 'C', 'B', 'D'):.3f}°, not {c}°"
+        )
     if not math.isclose(math.dist(pt["E"], pt["D"]), math.dist(pt["D"], pt["C"])):
         reasons.append("ED and DC are not equal on the drawing")
     return reasons

@@ -6,7 +6,6 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
-from functools import partial
 
 from content.problems.touching_circles_similar import touching_circles_similar
 from content.scope import in_scope_of
@@ -74,22 +73,20 @@ def touching_circles_similar_in_scope(instance: ProblemInstance) -> list[str]:
     if (h[0] - ex) * (ex - dx) + (h[1] - ey) * (ey - dy) <= 0:
         reasons.append("H is not on DE produced beyond E")
 
-    angle = partial(angle_at, pt)
-
     numbered = [
-        angle("A", "F", "D"),
-        angle("A", "D", "E"),
-        angle("A", "E", "G"),
-        angle("C", "B", "A"),
-        angle("C", "A", "H"),
-        angle("D", "A", "E"),
-        angle("D", "B", "E"),
-        angle("E", "A", "D"),
-        angle("E", "D", "C"),
-        angle("E", "C", "H"),
-        angle("E", "H", "A"),
-        angle("H", "E", "C"),
-        angle("H", "E", "G"),
+        angle_at(pt, "A", "F", "D"),
+        angle_at(pt, "A", "D", "E"),
+        angle_at(pt, "A", "E", "G"),
+        angle_at(pt, "C", "B", "A"),
+        angle_at(pt, "C", "A", "H"),
+        angle_at(pt, "D", "A", "E"),
+        angle_at(pt, "D", "B", "E"),
+        angle_at(pt, "E", "A", "D"),
+        angle_at(pt, "E", "D", "C"),
+        angle_at(pt, "E", "C", "H"),
+        angle_at(pt, "E", "H", "A"),
+        angle_at(pt, "H", "E", "C"),
+        angle_at(pt, "H", "E", "G"),
     ]
     if min(numbered) < 15:
         reasons.append(f"a numbered angle is {min(numbered):.1f}°, too narrow to read")

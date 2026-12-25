@@ -6,7 +6,6 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
-from functools import partial
 
 import sympy
 
@@ -72,15 +71,16 @@ def centre_cyclic_quad_in_x_in_scope(instance: ProblemInstance) -> list[str]:
     if min(gaps) < 28 - 1e-9:
         reasons.append(f"two vertices are only {min(gaps):.1f}° of arc apart")
 
-    at = partial(angle_at, pt)
-
     # Ô₁ is BOD on C's side: the arc from B to D that holds C.
     tb, tc, td = (math.atan2(pt[k][1] - o[1], pt[k][0] - o[0]) for k in "BCD")
     sweep = math.degrees((td - tb) % (2 * math.pi))
     c_off = math.degrees((tc - tb) % (2 * math.pi))
     centre = sweep if c_off < sweep else 360 - sweep
-    drawn = {"Ô₁": (centre, cp * x + cq), "Â": (at("A", "B", "D"), (cp * x + cq) / 2)}
-    drawn["Ĉ"] = (at("C", "B", "D"), cr * x + cs)
+    drawn = {
+        "Ô₁": (centre, cp * x + cq),
+        "Â": (angle_at(pt, "A", "B", "D"), (cp * x + cq) / 2),
+    }
+    drawn["Ĉ"] = (angle_at(pt, "C", "B", "D"), cr * x + cs)
     for name, (got, want) in drawn.items():
         if not math.isclose(got, want, abs_tol=1e-6):
             reasons.append(f"the drawn {name} is {got:.4f}°, not the printed {want}°")

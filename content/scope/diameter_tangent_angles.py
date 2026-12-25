@@ -6,7 +6,6 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
-from functools import partial
 
 from content.problems.diameter_tangent_angles import diameter_tangent_angles
 from content.scope import in_scope_of
@@ -52,17 +51,15 @@ def diameter_tangent_angles_in_scope(instance: ProblemInstance) -> list[str]:
     if t - 1 < 0.3:
         reasons.append(f"M is {t - 1:.2f} radii from L, too close for the letters")
 
-    angle = partial(angle_at, pt)
-
     drawn = {
-        "theta": angle("P", "L", "F"),
-        "answer_central": angle("O", "L", "F"),
-        "answer_tangent": angle("M", "O", "F"),
+        "theta": angle_at(pt, "P", "L", "F"),
+        "answer_central": angle_at(pt, "O", "L", "F"),
+        "answer_tangent": angle_at(pt, "M", "O", "F"),
     }
     for key, want in drawn.items():
         got = float(p[key])
         if not math.isclose(got, want, abs_tol=1e-6):
             reasons.append(f"{key} is {got:g}° but the drawing has {want:.3f}°")
-    if not math.isclose(angle("F", "M", "O"), 90, abs_tol=1e-6):
+    if not math.isclose(angle_at(pt, "F", "M", "O"), 90, abs_tol=1e-6):
         reasons.append("MF is not the tangent at F")
     return reasons

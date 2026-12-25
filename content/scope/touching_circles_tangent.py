@@ -6,7 +6,6 @@ The registry is ``content/scope/__init__.py``."""
 from __future__ import annotations
 
 import math
-from functools import partial
 
 from content.problems.touching_circles_tangent import touching_circles_tangent
 from content.scope import in_scope_of
@@ -69,23 +68,21 @@ def touching_circles_tangent_in_scope(instance: ProblemInstance) -> list[str]:
     d = (a[0] + sd * af[0], a[1] + sd * af[1])
     pt = {"A": a, "B": b, "C": c, "D": d, "E": e, "F": f, "G": g}
 
-    ang = partial(angle_at, pt)
-
     five = {
-        "EAG": ang("A", "E", "G"),
-        "D1": ang("D", "A", "C"),
-        "C1": ang("C", "B", "A"),
-        "C4": ang("C", "F", "G"),
-        "AFG": ang("F", "A", "G"),
+        "EAG": angle_at(pt, "A", "E", "G"),
+        "D1": angle_at(pt, "D", "A", "C"),
+        "C1": angle_at(pt, "C", "B", "A"),
+        "C4": angle_at(pt, "C", "F", "G"),
+        "AFG": angle_at(pt, "F", "A", "G"),
     }
     if max(five.values()) - min(five.values()) > 1e-6:
         reasons.append(f"the five angles are not equal: {five}")
     if (
         abs(
-            ang("A", "E", "B")
-            + ang("A", "B", "G")
-            + ang("A", "G", "F")
-            - ang("A", "E", "F")
+            angle_at(pt, "A", "E", "B")
+            + angle_at(pt, "A", "B", "G")
+            + angle_at(pt, "A", "G", "F")
+            - angle_at(pt, "A", "E", "F")
         )
         > 1e-6
     ):
@@ -106,11 +103,13 @@ def touching_circles_tangent_in_scope(instance: ProblemInstance) -> list[str]:
     ):
         reasons.append("GF² is not BC·FC·AF/AD")
     numbered = [
-        ang("A", "E", "B"), ang("A", "B", "C"), ang("A", "C", "F"),
-        ang("B", "E", "A"), ang("B", "A", "C"),
-        ang("C", "B", "A"), ang("C", "A", "D"), ang("C", "D", "F"), ang("C", "F", "G"),
-        ang("D", "A", "C"), ang("D", "C", "F"),
-        ang("F", "A", "C"), ang("F", "C", "G"),
+        angle_at(pt, "A", "E", "B"), angle_at(pt, "A", "B", "C"),
+        angle_at(pt, "A", "C", "F"),
+        angle_at(pt, "B", "E", "A"), angle_at(pt, "B", "A", "C"),
+        angle_at(pt, "C", "B", "A"), angle_at(pt, "C", "A", "D"),
+        angle_at(pt, "C", "D", "F"), angle_at(pt, "C", "F", "G"),
+        angle_at(pt, "D", "A", "C"), angle_at(pt, "D", "C", "F"),
+        angle_at(pt, "F", "A", "C"), angle_at(pt, "F", "C", "G"),
     ]  # fmt: skip
     if min(numbered) < 15:
         reasons.append(f"a numbered angle is {min(numbered):.1f}°, too narrow to read")
