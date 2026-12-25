@@ -90,23 +90,15 @@ common_tangent_parabolas = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry(
             {common_tangent_parabolas.id: common_tangent_parabolas}
         )
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(3):
         inst = engine.instantiate(common_tangent_parabolas.id, seed=seed)
@@ -116,5 +108,5 @@ if __name__ == "__main__":
         print(f"  {p['g_latex']}   (a, b unknown; c0 = {p['c0']} given)")
         print(f"  common tangent: {p['line_latex']}")
         print(f"  a = {p['a']},  b = {p['b']}")
-        show("both correct", inst, p["a"], p["b"])
-        show("a right, b wrong", inst, p["a"], p["b"] + 1)
+        show_rating("both correct", inst, p["a"], p["b"])
+        show_rating("a right, b wrong", inst, p["a"], p["b"] + 1)

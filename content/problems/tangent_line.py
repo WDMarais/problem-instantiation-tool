@@ -108,19 +108,11 @@ def model(p: dict) -> ProblemModel:
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(registry=InMemoryRegistry({tangent_line.id: tangent_line}))
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(3):
         inst = engine.instantiate(tangent_line.id, seed=seed)
@@ -128,5 +120,5 @@ if __name__ == "__main__":
         print(f"=== seed {seed} ===")
         print(f"  {p['function_latex']}   at {p['point_latex']}")
         print(f"  tangent: y = {p['tangent_rhs']}   (m = {p['gradient']})")
-        show("gradient + line    ", inst, p["gradient"], p["tangent_rhs"])
-        show("gradient, bad y-int", inst, p["gradient"], p["tangent_rhs"] + 1)
+        show_rating("gradient + line    ", inst, p["gradient"], p["tangent_rhs"])
+        show_rating("gradient, bad y-int", inst, p["gradient"], p["tangent_rhs"] + 1)

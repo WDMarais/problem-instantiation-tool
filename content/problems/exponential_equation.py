@@ -203,21 +203,13 @@ exponential_equation_split = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry({exponential_equation.id: exponential_equation})
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in (1, 3, 5):
         inst = engine.instantiate(exponential_equation.id, seed=seed)
@@ -229,14 +221,14 @@ if __name__ == "__main__":
             f"  Valid u   : {sorted(p['valid_u'])}   "
             f"Rejected: {sorted(p['rejected_u'])}   x: {sorted(p['x_roots'])}"
         )
-        show(
+        show_rating(
             "Solve+reject+back-sub",
             inst,
             p["candidate_u"],
             p["valid_u"],
             p["x_roots"],
         )
-        show(
+        show_rating(
             "Forgot to reject u≤0 ",
             inst,
             p["candidate_u"],

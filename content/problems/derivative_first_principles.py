@@ -90,23 +90,15 @@ derivative_first_principles = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry(
             {derivative_first_principles.id: derivative_first_principles}
         )
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(3):
         inst = engine.instantiate(derivative_first_principles.id, seed=seed)
@@ -115,6 +107,6 @@ if __name__ == "__main__":
         print(f"  {p['function_latex']}")
         print(f"  quotient   = {p['quotient']}")
         print(f"  f'(x)      = {p['derivative']}")
-        show("both correct       ", inst, p["quotient"], p["derivative"])
-        show("only f'(x) (power) ", inst, p["derivative"], p["derivative"])
-        show("quotient only      ", inst, p["quotient"], p["quotient"])
+        show_rating("both correct       ", inst, p["quotient"], p["derivative"])
+        show_rating("only f'(x) (power) ", inst, p["derivative"], p["derivative"])
+        show_rating("quotient only      ", inst, p["quotient"], p["quotient"])

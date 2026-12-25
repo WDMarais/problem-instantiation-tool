@@ -260,19 +260,11 @@ def model(p: dict) -> ProblemModel:
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(registry=InMemoryRegistry({regression_line.id: regression_line}))
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(4):
         inst = engine.instantiate(regression_line.id, seed=seed)
@@ -287,10 +279,10 @@ if __name__ == "__main__":
             f"  ŷ = {a2} + {b2}x   r = {p['correlation']}   ŷ({p['x_pred']}) = {pred2}"
         )
         # calculator answers, rounded to 2 dp, all score
-        show("2-dp calc values", inst, b2, a2, *rest)
+        show_rating("2-dp calc values", inst, b2, a2, *rest)
         # regressing x-on-y (Sxy/Syy) instead of y-on-x is the classic error → misses
         xbar = sum(p["xs"]) / p["n"]
         ybar = sum(p["ys"]) / p["n"]
         syy = sum((y - ybar) ** 2 for y in p["ys"])
         sxy = sum((x - xbar) * (y - ybar) for x, y in zip(p["xs"], p["ys"]))
-        show("x-on-y gradient ", inst, sxy / syy, a2, *rest)
+        show_rating("x-on-y gradient ", inst, sxy / syy, a2, *rest)

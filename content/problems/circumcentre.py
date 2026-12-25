@@ -96,19 +96,11 @@ circumcentre = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(registry=InMemoryRegistry({circumcentre.id: circumcentre}))
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(4):
         inst = engine.instantiate(circumcentre.id, seed=seed)
@@ -118,9 +110,9 @@ if __name__ == "__main__":
             f"  A=({p['ax']},{p['ay']})  B=({p['bx']},{p['by']})  "
             f"C=({p['cx']},{p['cy']})  ->  P=({p['centre_x']},{p['centre_y']})"
         )
-        show("equidistant P ", inst, p["centre_x"], p["centre_y"])
+        show_rating("equidistant P ", inst, p["centre_x"], p["centre_y"])
         # classic confusion: the centroid (mean of vertices) is not the
         # circumcentre unless the triangle is equilateral
         gx = (p["ax"] + p["bx"] + p["cx"]) / 3
         gy = (p["ay"] + p["by"] + p["cy"]) / 3
-        show("centroid instead", inst, gx, gy)
+        show_rating("centroid instead", inst, gx, gy)

@@ -232,21 +232,13 @@ quadratic_inequality_rational = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry({quadratic_inequality.id: quadratic_inequality})
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in (1, 7, 13):
         inst = engine.instantiate(quadratic_inequality.id, seed=seed)
@@ -257,7 +249,7 @@ if __name__ == "__main__":
         print(f"  Solution : {p['solution_latex']}")
         sol = p["solution_set"]
         wrong_sol = sympy.Interval(p["root1"] - 5, p["root2"] + 5)
-        show("Fully correct       ", inst, p["critical_values"], sol)
-        show("One critical value  ", inst, frozenset({p["root1"]}), sol)
-        show("Right roots, set  ✗ ", inst, p["critical_values"], wrong_sol)
-        show("All wrong           ", inst, frozenset({99, 100}), wrong_sol)
+        show_rating("Fully correct       ", inst, p["critical_values"], sol)
+        show_rating("One critical value  ", inst, frozenset({p["root1"]}), sol)
+        show_rating("Right roots, set  ✗ ", inst, p["critical_values"], wrong_sol)
+        show_rating("All wrong           ", inst, frozenset({99, 100}), wrong_sol)

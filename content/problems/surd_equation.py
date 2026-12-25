@@ -108,19 +108,11 @@ surd_equation = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(registry=InMemoryRegistry({surd_equation.id: surd_equation}))
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in (2, 4, 5):
         inst = engine.instantiate(surd_equation.id, seed=seed)
@@ -132,8 +124,10 @@ if __name__ == "__main__":
             f"  Valid     : {sorted(p['valid_roots'])}   "
             f"Extraneous: {sorted(p['extraneous_roots'])}"
         )
-        show("Solve + reject correctly", inst, p["candidate_roots"], p["valid_roots"])
-        show(
+        show_rating(
+            "Solve + reject correctly", inst, p["candidate_roots"], p["valid_roots"]
+        )
+        show_rating(
             "Forgot to reject        ",
             inst,
             p["candidate_roots"],

@@ -99,19 +99,11 @@ line_equation = Problem(
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(registry=InMemoryRegistry({line_equation.id: line_equation}))
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(4):
         inst = engine.instantiate(line_equation.id, seed=seed)
@@ -119,7 +111,7 @@ if __name__ == "__main__":
         print(f"=== seed {seed} ({p['relation']}) ===")
         print(f"  L through {p['given_line_latex']}  m_L={p['given_gradient']}")
         print(f"  P={p['point_latex']}  ->  {p['equation_latex']}")
-        show("both correct   ", inst, p["required_gradient"], p["equation_rhs"])
+        show_rating("both correct   ", inst, p["required_gradient"], p["equation_rhs"])
         # the parallel/perpendicular confusion: the negative-reciprocal gradient
         confused = -1 / p["required_gradient"]
-        show("wrong relation ", inst, confused, confused * _x + p["c"])
+        show_rating("wrong relation ", inst, confused, confused * _x + p["c"])

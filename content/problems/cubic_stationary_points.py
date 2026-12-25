@@ -135,21 +135,13 @@ def model(p: dict) -> ProblemModel:
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry({cubic_stationary_points.id: cubic_stationary_points})
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(3):
         inst = engine.instantiate(cubic_stationary_points.id, seed=seed)
@@ -157,14 +149,14 @@ if __name__ == "__main__":
         print(f"=== seed {seed} ===")
         print(f"  {p['function_latex']}")
         print(f"  TPs = {sorted(p['tp_coords'])}   {sorted(p['classification'])}")
-        show(
+        show_rating(
             "all three correct  ",
             inst,
             p["stationary_x"],
             p["tp_coords"],
             p["classification"],
         )
-        show(
+        show_rating(
             "coords ok, class off",
             inst,
             p["stationary_x"],

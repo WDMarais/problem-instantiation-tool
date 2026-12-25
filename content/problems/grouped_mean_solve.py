@@ -152,21 +152,13 @@ def model(p: dict) -> ProblemModel:
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(
         registry=InMemoryRegistry({grouped_mean_solve.id: grouped_mean_solve})
     )
-
-    def show(label, inst, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = inst.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     for seed in range(4):
         inst = engine.instantiate(grouped_mean_solve.id, seed=seed)
@@ -177,6 +169,6 @@ if __name__ == "__main__":
         print(f"  midpoints : {p['midpoints']}")
         print(f"  freqs     : {shown}   mean = {p['mean_given']}")
         print(f"  k = {p['unknown_frequency']}")
-        show("correct k", inst, p["unknown_frequency"])
+        show_rating("correct k", inst, p["unknown_frequency"])
         # forgetting to include k in Σf (dividing by Σ_known f only) → wrong k
-        show("wrong k  ", inst, p["unknown_frequency"] + 2)
+        show_rating("wrong k  ", inst, p["unknown_frequency"] + 2)
