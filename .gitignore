@@ -16,6 +16,8 @@ wheels/
 *.pdf
 # the demo site's page templates and parts, not rendered output
 !demo/*.html
+# nginx's error pages, installed by deploy/box.py
+!deploy/errors/*.html
 
 # Deno-materialised deps for the static-KaTeX build tool (tools/katex/).
 # The pin lives in tools/katex/deno.json (+ deno.lock); node_modules is a

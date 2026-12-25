@@ -505,6 +505,21 @@ def wait_for_local_health(seconds: int = 60) -> None:
 # ── the steps ─────────────────────────────────────────────────────────────────
 
 
+# The error pages both vhosts include (deploy/nginx-errors.conf names these paths).
+# Not under the home directory, which nginx's user can't read, and not in conf.d,
+# which nginx would read on its own outside any server.
+ERROR_PAGES = Path("/etc/nginx/pit")
+
+
+def install_error_pages() -> None:
+    """Copy the error-page snippet and its pages to where nginx-errors.conf says."""
+    run(["install", "-d", "-m", "755", str(ERROR_PAGES / "errors")], sudo=True)
+    snippet = [str(HERE / "nginx-errors.conf"), str(ERROR_PAGES / "errors.conf")]
+    run(["install", "-m", "644", *snippet], sudo=True)
+    pages = sorted(str(page) for page in (HERE / "errors").glob("*.html"))
+    run(["install", "-m", "644", *pages, str(ERROR_PAGES / "errors")], sudo=True)
+
+
 def install_vhost(domain: str, template: str, **more: str) -> None:
     site = Path("/etc/nginx/sites-available") / domain
     write_root_file(site, render(HERE / template, domain, **more))
@@ -633,6 +648,7 @@ def update(env: dict[str, str], *, pull: bool = True) -> None:
     # nginx refuses a zone declared twice. A name the tool has moved off still has the
     # whole tool vhost until its redirect replaces it, so the redirects go first.
     say("nginx")
+    install_error_pages()  # before the first `nginx -t` of a vhost that includes them
     for old in moved:
         install_vhost(old, "nginx-moved.conf.template", TOOL=domain)
     install_vhost(domain, "nginx.conf.template")
