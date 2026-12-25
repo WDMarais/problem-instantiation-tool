@@ -81,7 +81,9 @@ def targeted_tests(files: list[str]) -> list[str]:
 def lint(files: list[str]) -> str:
     if not files:
         return "nothing changed"
-    _run(["uv", "run", "ruff", "check", "--fix", "--quiet", *files])
+    # fix → format → check: only the last step gates, so an E501 that format
+    # wraps doesn't stop the run at the fix step.
+    _run(["uv", "run", "ruff", "check", "--fix", "--exit-zero", "--quiet", *files])
     _run(["uv", "run", "ruff", "format", "--quiet", *files])
     _run(["uv", "run", "ruff", "check", *files])
     return f"{len(files)} files"
