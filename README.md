@@ -200,6 +200,7 @@ into `worksheets/paper.py`. Then:
 | `tools/dev/katex_check.sh PAPER [SEEDS]` | Counts KaTeX errors on a paper from this checkout's server. |
 | `tools/dev/shot.py` | Screenshots of a question, memo row, figure or page, at phone widths and in dark mode (Playwright). |
 | `tools/dev/turns.py` | Tool calls by kind per commit from an agent transcript: how much of a build was mechanical. |
+| `tools/dev/cards.py ready\|claim N\|reviews N --as LOGIN` | Cards on the local Forgejo, through `tea api`: the ready ones (open, unassigned, unclaimed, blockers closed); a race-safe claim (earliest claim comment wins, only the winner assigns, a loser yields and exits 1); a PR's review bodies and inline comments, which `tea pr N` hides. |
 
 Lint and format with [ruff](https://docs.astral.sh/ruff/) (`E`/`F`/`I`, line length
 88). The pre-commit hook runs both on staged files; `finish.py` runs them in the right
