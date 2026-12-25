@@ -1,5 +1,6 @@
-"""GET /api/guide: docs/api-brief.md as a page, behind the token like the rest of
-/api. The page is checked against the brief's own text, not against the renderer."""
+"""GET /api/guide: docs/api-brief.md as a page, open without the token (a browser
+can't send a bearer header from a typed link). The page is checked against the
+brief's own text, not against the renderer."""
 
 import html
 import re
@@ -31,10 +32,19 @@ def _text(page: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", page))
 
 
-def test_the_guide_needs_a_token(token):
-    assert client.get("/api/guide").status_code == 401
+def test_the_guide_opens_without_a_token(token):
+    assert client.get("/api/guide").status_code == 200
     bad = {"Authorization": "Bearer nope"}
-    assert client.get("/api/guide", headers=bad).status_code == 403
+    assert client.get("/api/guide", headers=bad).status_code == 200
+
+
+def test_the_guide_opens_where_the_api_is_off(monkeypatch):
+    monkeypatch.delenv("PIT_API_TOKENS", raising=False)
+    assert client.get("/api/guide").status_code == 200
+
+
+def test_the_routes_it_describes_still_need_the_token(token):
+    assert client.get("/api/problems").status_code == 401
 
 
 def test_the_guide_is_a_page(token):
