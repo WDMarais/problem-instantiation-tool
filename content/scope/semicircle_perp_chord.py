@@ -11,6 +11,7 @@ import sympy
 
 from content.problems.semicircle_perp_chord import semicircle_perp_chord
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -46,30 +47,25 @@ def semicircle_perp_chord_in_scope(instance: ProblemInstance) -> list[str]:
     pt["K"] = (t * dx, t * dy)
     pt["R"] = ((bx + sx) / 2, (by + sy) / 2)
 
-    def angle(v: str, x: str, y: str) -> float:
-        (vx, vy), (px, py), (qx, qy) = pt[v], pt[x], pt[y]
-        u = math.atan2(py - vy, px - vx) - math.atan2(qy - vy, qx - vx)
-        return abs(math.degrees(math.atan2(math.sin(u), math.cos(u))))
-
     numbered = [
-        angle("A", "B", "S"),
-        angle("A", "S", "D"),
-        angle("B", "A", "D"),
-        angle("B", "D", "S"),
-        angle("O", "B", "R"),
-        angle("O", "R", "S"),
-        angle("O", "K", "S"),
-        angle("S", "K", "O"),
-        angle("S", "O", "B"),
+        angle_at(pt, "A", "B", "S"),
+        angle_at(pt, "A", "S", "D"),
+        angle_at(pt, "B", "A", "D"),
+        angle_at(pt, "B", "D", "S"),
+        angle_at(pt, "O", "B", "R"),
+        angle_at(pt, "O", "R", "S"),
+        angle_at(pt, "O", "K", "S"),
+        angle_at(pt, "S", "K", "O"),
+        angle_at(pt, "S", "O", "B"),
     ]
     if min(numbered) < 18:
         reasons.append(f"a numbered angle is {min(numbered):.1f}°, too narrow to read")
-    b1, d = angle("B", "A", "D"), angle("D", "A", "B")
+    b1, d = angle_at(pt, "B", "A", "D"), angle_at(pt, "D", "A", "B")
     given, first = (b1, d) if p["mode"] == "b1" else (d, b1)
     drawn = {
         "answer_semicircle": first,
-        "answer_same_segment": angle("B", "D", "S"),
-        "answer_isosceles": angle("S", "K", "O"),
+        "answer_same_segment": angle_at(pt, "B", "D", "S"),
+        "answer_isosceles": angle_at(pt, "S", "K", "O"),
     }
     x = sympy.Symbol(p["letter"])
     for key, want in drawn.items():

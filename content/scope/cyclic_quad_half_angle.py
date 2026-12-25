@@ -9,6 +9,7 @@ import math
 
 from content.problems.cyclic_quad_half_angle import cyclic_quad_half_angle
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -43,28 +44,23 @@ def cyclic_quad_half_angle_in_scope(instance: ProblemInstance) -> list[str]:
     # E beyond C on BC produced
     pt["E"] = (2 * pt["C"][0] - pt["B"][0], 2 * pt["C"][1] - pt["B"][1])
 
-    def angle(v: str, x: str, y: str) -> float:
-        (vx, vy), (ax, ay), (bx, by) = pt[v], pt[x], pt[y]
-        t = math.atan2(ay - vy, ax - vx) - math.atan2(by - vy, bx - vx)
-        return abs(math.degrees(math.atan2(math.sin(t), math.cos(t))))
-
-    if not math.isclose(angle("A", "B", "C"), a2, abs_tol=1e-6):
-        reasons.append(f"the drawn A2 is {angle('A', 'B', 'C'):.3f}°, not {a2}°")
-    if not math.isclose(angle("C", "D", "E"), c1, abs_tol=1e-6):
-        reasons.append(f"the drawn C1 is {angle('C', 'D', 'E'):.3f}°, not {c1}°")
-    a1 = angle("A", "C", "D")
-    if not math.isclose(angle("B", "A", "C"), 2 * a1, abs_tol=1e-6):
+    if not math.isclose(angle_at(pt, "A", "B", "C"), a2, abs_tol=1e-6):
+        reasons.append(f"the drawn A2 is {angle_at(pt, 'A', 'B', 'C'):.3f}°, not {a2}°")
+    if not math.isclose(angle_at(pt, "C", "D", "E"), c1, abs_tol=1e-6):
+        reasons.append(f"the drawn C1 is {angle_at(pt, 'C', 'D', 'E'):.3f}°, not {c1}°")
+    a1 = angle_at(pt, "A", "C", "D")
+    if not math.isclose(angle_at(pt, "B", "A", "C"), 2 * a1, abs_tol=1e-6):
         reasons.append("the drawn angle B is not twice the drawn A1")
     if not math.isclose(float(p["answer_exterior"]), a1, abs_tol=1e-6):
         reasons.append(f"the answer {p['answer_exterior']} is not the drawn A1")
     if not math.isclose(math.dist(pt["A"], pt["D"]), math.dist(pt["D"], pt["C"])):
         reasons.append("AD and DC are not equal on the drawing")
     numbered = {
-        "A1": angle("A", "C", "D"),
-        "A2": angle("A", "B", "C"),
-        "C1": angle("C", "D", "E"),
-        "C2": angle("C", "A", "D"),
-        "C3": angle("C", "B", "A"),
+        "A1": angle_at(pt, "A", "C", "D"),
+        "A2": angle_at(pt, "A", "B", "C"),
+        "C1": angle_at(pt, "C", "D", "E"),
+        "C2": angle_at(pt, "C", "A", "D"),
+        "C3": angle_at(pt, "C", "B", "A"),
     }
     narrow = [k for k, v in numbered.items() if v < 15 - 1e-9]
     if narrow:

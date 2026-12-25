@@ -14,6 +14,7 @@ from content.problems.cyclic_quad_perpendicular_chord import (
     cyclic_quad_perpendicular_chord,
 )
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -63,25 +64,22 @@ def cyclic_quad_perpendicular_chord_in_scope(instance: ProblemInstance) -> list[
         return reasons
     pt["V"] = (qx + a * (tx - qx), qy + a * (ty - qy))
 
-    def angle(v: str, x: str, y: str) -> float:
-        (vx, vy), (ax, ay), (bx, by) = pt[v], pt[x], pt[y]
-        u = math.atan2(ay - vy, ax - vx) - math.atan2(by - vy, bx - vx)
-        return abs(math.degrees(math.atan2(math.sin(u), math.cos(u))))
-
-    if not math.isclose(angle("V", "Q", "S"), 90.0, abs_tol=1e-6):
+    if not math.isclose(angle_at(pt, "V", "Q", "S"), 90.0, abs_tol=1e-6):
         reasons.append("QT does not meet SR at right angles")
-    if not math.isclose(angle("Q", "R", "T"), alpha, abs_tol=1e-6):
+    if not math.isclose(angle_at(pt, "Q", "R", "T"), alpha, abs_tol=1e-6):
         reasons.append(
-            f"alpha is {alpha}° but the drawing has {angle('Q', 'R', 'T'):.3f}°"
+            f"alpha is {alpha}° but the drawing has {angle_at(pt, 'Q', 'R', 'T'):.3f}°"
         )
-    if not math.isclose(angle("R", "Q", "S"), angle("S", "P", "R"), abs_tol=1e-6):
+    if not math.isclose(
+        angle_at(pt, "R", "Q", "S"), angle_at(pt, "S", "P", "R"), abs_tol=1e-6
+    ):
         reasons.append("R̂ is not Ŝ₁ as drawn")
     pq = (pt["Q"][0] - pt["P"][0], pt["Q"][1] - pt["P"][1])
     if abs(pq[0] * (ry - sy) - pq[1] * (rx - sx)) > 1e-9:
         reasons.append("PQ is not parallel to SR")
     if not math.isclose(math.dist(pt["P"], pt["T"]), 2.0, abs_tol=1e-9):
         reasons.append("PT is not a diameter")
-    drawn = angle("T", "Q", "S")
+    drawn = angle_at(pt, "T", "Q", "S")
     if not math.isclose(float(p["answer_angle"]), drawn, abs_tol=1e-6):
         reasons.append(
             f"answer_angle is {p['answer_angle']}° but the drawing has {drawn:.3f}°"
@@ -89,7 +87,7 @@ def cyclic_quad_perpendicular_chord_in_scope(instance: ProblemInstance) -> list[
     narrow = [
         f"{v}{num}"
         for v, num, r1, r2 in PERPENDICULAR_CHORD_NUMBERED
-        if angle(v, r1, r2) < 18.0 - 1e-9
+        if angle_at(pt, v, r1, r2) < 18.0 - 1e-9
     ]
     if narrow:
         reasons.append(f"the numbered angles {narrow} leave no room for the numeral")

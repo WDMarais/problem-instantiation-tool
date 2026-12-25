@@ -9,6 +9,7 @@ import math
 
 from content.problems.cyclic_quad_equal_chords import cyclic_quad_equal_chords
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -39,15 +40,14 @@ def cyclic_quad_equal_chords_in_scope(instance: ProblemInstance) -> list[str]:
         for k, v in pos.items()
     }
 
-    def angle(v: str, x: str, y: str) -> float:
-        (vx, vy), (ax, ay), (bx, by) = pt[v], pt[x], pt[y]
-        t = math.atan2(ay - vy, ax - vx) - math.atan2(by - vy, bx - vx)
-        return abs(math.degrees(math.atan2(math.sin(t), math.cos(t))))
-
-    if not math.isclose(angle("B", "E", "D"), b, abs_tol=1e-6):
-        reasons.append(f"the drawn angle EBD is {angle('B', 'E', 'D'):.3f}°, not {b}°")
-    if not math.isclose(angle("C", "B", "D"), c, abs_tol=1e-6):
-        reasons.append(f"the drawn angle BCD is {angle('C', 'B', 'D'):.3f}°, not {c}°")
+    if not math.isclose(angle_at(pt, "B", "E", "D"), b, abs_tol=1e-6):
+        reasons.append(
+            f"the drawn angle EBD is {angle_at(pt, 'B', 'E', 'D'):.3f}°, not {b}°"
+        )
+    if not math.isclose(angle_at(pt, "C", "B", "D"), c, abs_tol=1e-6):
+        reasons.append(
+            f"the drawn angle BCD is {angle_at(pt, 'C', 'B', 'D'):.3f}°, not {c}°"
+        )
     if not math.isclose(math.dist(pt["E"], pt["D"]), math.dist(pt["D"], pt["C"])):
         reasons.append("ED and DC are not equal on the drawing")
     return reasons

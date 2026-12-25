@@ -9,6 +9,7 @@ import math
 
 from content.problems.diameter_tangent_angles import diameter_tangent_angles
 from content.scope import in_scope_of
+from content.scope._shared import angle_at
 from problem_instantiation_tool.schemas import ProblemInstance
 
 
@@ -50,20 +51,15 @@ def diameter_tangent_angles_in_scope(instance: ProblemInstance) -> list[str]:
     if t - 1 < 0.3:
         reasons.append(f"M is {t - 1:.2f} radii from L, too close for the letters")
 
-    def angle(v: str, x: str, y: str) -> float:
-        (vx, vy), (ax, ay), (bx, by) = pt[v], pt[x], pt[y]
-        u = math.atan2(ay - vy, ax - vx) - math.atan2(by - vy, bx - vx)
-        return abs(math.degrees(math.atan2(math.sin(u), math.cos(u))))
-
     drawn = {
-        "theta": angle("P", "L", "F"),
-        "answer_central": angle("O", "L", "F"),
-        "answer_tangent": angle("M", "O", "F"),
+        "theta": angle_at(pt, "P", "L", "F"),
+        "answer_central": angle_at(pt, "O", "L", "F"),
+        "answer_tangent": angle_at(pt, "M", "O", "F"),
     }
     for key, want in drawn.items():
         got = float(p[key])
         if not math.isclose(got, want, abs_tol=1e-6):
             reasons.append(f"{key} is {got:g}° but the drawing has {want:.3f}°")
-    if not math.isclose(angle("F", "M", "O"), 90, abs_tol=1e-6):
+    if not math.isclose(angle_at(pt, "F", "M", "O"), 90, abs_tol=1e-6):
         reasons.append("MF is not the tangent at F")
     return reasons
