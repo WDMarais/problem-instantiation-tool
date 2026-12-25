@@ -26,14 +26,6 @@ def _integer_roots(a: int, b: int, c: int) -> tuple[list[int], str | None]:
 _CAC_FN = {"sin": math.sin, "cos": math.cos, "tan": math.tan}
 
 
-def _ictt_angle(v, r1, r2) -> float:
-    """The angle r1-v-r2 in degrees."""
-    a1 = math.atan2(r1[1] - v[1], r1[0] - v[0])
-    a2 = math.atan2(r2[1] - v[1], r2[0] - v[0])
-    d = abs(math.degrees(a1 - a2)) % 360
-    return min(d, 360 - d)
-
-
 def angle_at(pt: dict, v: str, a: str, b: str) -> float:
     """The angle a-v-b in degrees, between 0 and 180, from the points ``pt`` by name."""
     (vx, vy), (ax, ay), (bx, by) = pt[v], pt[a], pt[b]
