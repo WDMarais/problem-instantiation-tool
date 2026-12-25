@@ -640,6 +640,8 @@ def _guide_html() -> str:
 
 
 @router.get("/guide", response_class=HTMLResponse)
-def guide(who: Caller) -> HTMLResponse:
-    """The brief, rendered: behind the token like every route under /api."""
+def guide() -> HTMLResponse:
+    """The brief, rendered. The one route under /api without the token: a browser
+    can't send a bearer header from a typed link, and the brief is in the public repo
+    anyway; everything it describes still needs the token."""
     return HTMLResponse(_guide_html(), headers={"X-API-Version": API_VERSION})
