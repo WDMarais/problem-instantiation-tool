@@ -193,7 +193,7 @@ server {
         default_type text/html;
         add_header Retry-After 10 always;
         add_header Strict-Transport-Security "max-age=31536000" always;
-        return 502 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Restarting</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">The site is restarting</h1><p>It is back in a few seconds. Wait a moment and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
+        return 502 '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Restarting</title></head><body style="font:16px/1.5 system-ui,sans-serif;max-width:32rem;margin:15vh auto;padding:0 16px;color:#111"><h1 style="font-size:20px">The site is restarting</h1><p>It will be back in a few seconds. Wait a moment and <a href="javascript:location.reload()">try again</a>.</p></body></html>';
     }
 
     # Cheap: files, and a health check that generates nothing.
