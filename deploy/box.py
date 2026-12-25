@@ -509,12 +509,13 @@ def wait_for_local_health(seconds: int = 60) -> None:
 # Not under the home directory, which nginx's user can't read, and not in conf.d,
 # which nginx would read on its own outside any server.
 ERROR_PAGES = Path("/etc/nginx/pit")
+ERROR_SNIPPET = ERROR_PAGES / "nginx-errors.conf"  # the same name as in the repo
 
 
 def install_error_pages() -> None:
     """Copy the error-page snippet and its pages to where nginx-errors.conf says."""
     run(["install", "-d", "-m", "755", str(ERROR_PAGES / "errors")], sudo=True)
-    snippet = [str(HERE / "nginx-errors.conf"), str(ERROR_PAGES / "errors.conf")]
+    snippet = [str(HERE / ERROR_SNIPPET.name), str(ERROR_SNIPPET)]
     run(["install", "-m", "644", *snippet], sudo=True)
     pages = sorted(str(page) for page in (HERE / "errors").glob("*.html"))
     run(["install", "-m", "644", *pages, str(ERROR_PAGES / "errors")], sudo=True)

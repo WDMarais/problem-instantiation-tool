@@ -166,7 +166,7 @@ server {
 
     # The busy (503), too-fast (429) and restarting (502, 504) pages, shared with the
     # landing page's vhost: deploy/nginx-errors.conf, installed by box.py.
-    include /etc/nginx/pit/errors.conf;
+    include /etc/nginx/pit/nginx-errors.conf;
 
     # Cheap: files, and a health check that generates nothing.
     location /static/ {

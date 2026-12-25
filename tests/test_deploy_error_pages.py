@@ -22,7 +22,7 @@ box = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(box)
 
 SNIPPET = box.HERE / "nginx-errors.conf"
-INCLUDE = f"include {box.ERROR_PAGES / 'errors.conf'};"
+INCLUDE = f"include {box.ERROR_SNIPPET};"
 VHOSTS = ["nginx.conf.template", "nginx-site.conf.template"]
 
 # The wording each page had as an inline page (2026-12-25), word for word.
@@ -87,6 +87,11 @@ def test_the_snippet_sends_each_status_to_its_page():
         "429": "/pit-errors/toofast.html",
         "502 504 =502": "/pit-errors/restarting.html",
     }
+
+
+def test_the_snippet_keeps_its_name_on_the_box():
+    # one name in the repo, in box.py and in both includes, so a grep finds them all
+    assert box.ERROR_SNIPPET.name == SNIPPET.name == "nginx-errors.conf"
 
 
 def test_the_snippet_serves_the_files_box_py_installs():

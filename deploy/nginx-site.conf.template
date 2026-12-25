@@ -78,5 +78,5 @@ server {
     # The same three pages as the tool's vhost, from the one file both include: its cap
     # full, one address past its rate, the app restarting. The page's own script shows
     # its "didn't load" line for a failed sample question; these are for the page itself.
-    include /etc/nginx/pit/errors.conf;
+    include /etc/nginx/pit/nginx-errors.conf;
 }

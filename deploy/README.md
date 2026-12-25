@@ -15,7 +15,7 @@ Two machines, as in lang-pages: this one launches and drives, the box only serve
 | `box.py` | box | `setup` / `update` / `check` / `reports` / `stats` — everything that decides anything |
 | `deploy.sh` | dev machine | push main, then run `box.py update` over `ssh pit` |
 | `nginx.conf.template` | box | the vhost: HTTPS, a rate limit on generated pages, proxy to uvicorn |
-| `nginx-errors.conf`, `errors/` | box | the busy, too-fast and restarting pages, included by both vhosts; `box.py update` installs them under `/etc/nginx/pit/` |
+| `nginx-errors.conf`, `errors/` | box | the busy, too-fast and restarting pages, included by both vhosts; `box.py update` installs them under `/etc/nginx/pit/` (as `nginx-errors.conf` and `errors/`) |
 | `nginx-acme.conf.template` | box | the port-80 stand-in used only to get the first certificate |
 | `pit-demo.service` | box | uvicorn under systemd: 2 workers, restart on failure, memory caps |
 
