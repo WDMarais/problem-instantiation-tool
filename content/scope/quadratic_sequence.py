@@ -9,6 +9,7 @@ import math
 
 from content.problems.quadratic_sequence import find_n as quad_seq_find_n
 from content.scope import in_scope_of
+from content.scope._shared import index_outside
 from problem_instantiation_tool.schemas import ProblemInstance
 
 _QUAD_SEQ_A_RANGE = (1, 2)  # quad_seq_find_n draws a in {1, 2} (a > 0: increasing)
@@ -82,8 +83,5 @@ def quad_seq_find_n_in_scope(instance: ProblemInstance) -> list[str]:
         )
         return reasons
 
-    n_lo, n_hi = _QUAD_SEQ_N_RANGE
-    n = positive_int_roots[0]
-    if not (n_lo <= n <= n_hi):
-        reasons.append(f"answer term n={n} outside [{n_lo}, {n_hi}]")
+    reasons += index_outside(positive_int_roots[0], _QUAD_SEQ_N_RANGE, "answer term")
     return reasons

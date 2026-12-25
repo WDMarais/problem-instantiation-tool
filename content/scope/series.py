@@ -9,6 +9,7 @@ import math
 
 from content.problems.series import find_n_from_sum as arith_series_find_n
 from content.scope import in_scope_of
+from content.scope._shared import index_outside
 from problem_instantiation_tool.schemas import ProblemInstance
 
 _ASERIES_A_RANGE = (1, 10)  # arith_series_find_n: first term a in [1, 10]
@@ -57,8 +58,5 @@ def arith_series_find_n_in_scope(instance: ProblemInstance) -> list[str]:
             f"{positive_int_roots}: number of terms is ambiguous"
         )
         return reasons
-    n = positive_int_roots[0]
-    n_lo, n_hi = _ASERIES_N_RANGE
-    if not (n_lo <= n <= n_hi):
-        reasons.append(f"answer n={n} outside [{n_lo}, {n_hi}]")
+    reasons += index_outside(positive_int_roots[0], _ASERIES_N_RANGE, "answer")
     return reasons
