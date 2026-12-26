@@ -265,9 +265,9 @@ simultaneous_2x2 = Problem(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     all_problems = {
         p.id: p
@@ -281,14 +281,6 @@ if __name__ == "__main__":
     }
     engine = Engine(registry=InMemoryRegistry(all_problems))
 
-    def show(label, instance, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
-
     # --- linear_expand ---
     print("=== linear_expand ===")
     inst = engine.instantiate(linear_expand.id, seed=42)
@@ -296,8 +288,8 @@ if __name__ == "__main__":
     print(f"  {p['a']} - {p['b']}({p['c']}x - {p['d']}) = -(x - {p['e']})")
     ans = inst.verifier.canonicals[0]
     print(f"  Answer: x = {ans}")
-    show("Correct           ", inst, ans)
-    show("Off by one        ", inst, int(ans) + 1)
+    show_rating("Correct           ", inst, ans)
+    show_rating("Off by one        ", inst, int(ans) + 1)
 
     print()
 
@@ -308,9 +300,9 @@ if __name__ == "__main__":
     print(f"  {p['a']}x - {p['b']}q = {p['c']}x  →  solve for x")
     ans = inst.verifier.canonicals[0]
     print(f"  Answer: x = {ans}")
-    show("Correct (exact form)     ", inst, ans)
-    show("Equivalent (*q form)     ", inst, ans / _q * _q)
-    show("Wrong (missing q)        ", inst, sympy.Rational(ans.coeff(_q)))
+    show_rating("Correct (exact form)     ", inst, ans)
+    show_rating("Equivalent (*q form)     ", inst, ans / _q * _q)
+    show_rating("Wrong (missing q)        ", inst, sympy.Rational(ans.coeff(_q)))
 
     print()
 
@@ -326,8 +318,8 @@ if __name__ == "__main__":
     print(f"  Domain: x ≠ {p['domain_excl'][0]}, x ≠ {p['domain_excl'][1]}")
     ans = inst.verifier.canonicals[0]
     print(f"  Answer: x = {ans}")
-    show("Correct      ", inst, ans)
-    show("Wrong        ", inst, int(ans) + 2)
+    show_rating("Correct      ", inst, ans)
+    show_rating("Wrong        ", inst, int(ans) + 2)
 
     print()
 
@@ -339,9 +331,9 @@ if __name__ == "__main__":
     print(f"  {p['p']} < {p['a']}x {b_str} < {p['q']}")
     lo, hi = inst.verifier.canonicals
     print(f"  Answer: {lo} < x < {hi}")
-    show("Both correct      ", inst, lo, hi)
-    show("Lower wrong       ", inst, int(lo) - 1, hi)
-    show("Both wrong        ", inst, int(lo) - 1, int(hi) + 1)
+    show_rating("Both correct      ", inst, lo, hi)
+    show_rating("Lower wrong       ", inst, int(lo) - 1, hi)
+    show_rating("Both wrong        ", inst, int(lo) - 1, int(hi) + 1)
 
     print()
 
@@ -353,6 +345,6 @@ if __name__ == "__main__":
     print(f"  {p['d']}x + {p['e']}y = {p['f']}")
     x_ans, y_ans = inst.verifier.canonicals
     print(f"  Answer: x = {x_ans}, y = {y_ans}")
-    show("Both correct  ", inst, x_ans, y_ans)
-    show("x wrong       ", inst, int(x_ans) + 1, y_ans)
-    show("Both wrong    ", inst, int(x_ans) + 1, int(y_ans) + 1)
+    show_rating("Both correct  ", inst, x_ans, y_ans)
+    show_rating("x wrong       ", inst, int(x_ans) + 1, y_ans)
+    show_rating("Both wrong    ", inst, int(x_ans) + 1, int(y_ans) + 1)

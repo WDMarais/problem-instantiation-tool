@@ -199,20 +199,12 @@ fv_annuity_n = Problem(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     problems = [fv_annuity_amount, fv_annuity_deposit, fv_annuity_n]
     engine = Engine(registry=InMemoryRegistry({p.id: p for p in problems}))
-
-    def show(instance, label, answer):
-        attempt = SolutionAttempt(steps=[SubmittedStep(answer)])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     print("=== fv_annuity_amount ===")
     inst = engine.instantiate(fv_annuity_amount.id, seed=3)
@@ -221,7 +213,7 @@ if __name__ == "__main__":
         f"  x={p['deposit']}, r={p['rate']}%, m={p['compounding']}, "
         f"n={p['years']} yr, {p['timing']}  →  F = {p['answer']:.2f}"
     )
-    show(inst, "Rounded to 2dp", round(p["answer"], 2))
+    show_rating("Rounded to 2dp", inst, round(p["answer"], 2))
 
     print("\n=== fv_annuity_n (ceil framing) ===")
     inst = engine.instantiate(fv_annuity_n.id, seed=3)
@@ -232,4 +224,4 @@ if __name__ == "__main__":
         f"  x={p['deposit']}, target={p['target_amount']:.2f}  →  "
         f"solve N = {solved:.3f}, ⌈N⌉ = {math.ceil(solved)}  (answer {p['answer']})"
     )
-    show(inst, "Exact count   ", p["answer"])
+    show_rating("Exact count   ", inst, p["answer"])

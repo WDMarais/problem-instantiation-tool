@@ -110,20 +110,12 @@ effective_to_nominal = Problem(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     problems = [nominal_to_effective, effective_to_nominal]
     engine = Engine(registry=InMemoryRegistry({p.id: p for p in problems}))
-
-    def show(instance, label, answer):
-        attempt = SolutionAttempt(steps=[SubmittedStep(answer)])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     print("=== nominal_to_effective ===")
     inst = engine.instantiate(nominal_to_effective.id, seed=5)
@@ -132,7 +124,7 @@ if __name__ == "__main__":
         f"  i_nom={p['nominal_rate']}% compounded m={p['compounding']}"
         f"  →  i_eff = {p['answer']:.2f}%"
     )
-    show(inst, "Rounded to 2dp %", round(p["answer"], 2))
+    show_rating("Rounded to 2dp %", inst, round(p["answer"], 2))
 
     print("\n=== effective_to_nominal ===")
     inst = engine.instantiate(effective_to_nominal.id, seed=5)
@@ -141,7 +133,7 @@ if __name__ == "__main__":
         f"  i_eff={p['effective_rate']:.4f}% compounded m={p['compounding']}"
         f"  →  i_nom = {p['answer']}%"
     )
-    show(inst, "Exact nominal   ", p["answer"])
+    show_rating("Exact nominal   ", inst, p["answer"])
 
     print("\n=== corpus anchor 2023 Q6.1.2 (8.7% monthly) ===")
     i_eff = ((1 + (8.7 / 100) / 12) ** 12 - 1) * 100

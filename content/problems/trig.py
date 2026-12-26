@@ -225,6 +225,7 @@ trig_special_angles = Problem(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
     from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
@@ -234,14 +235,6 @@ if __name__ == "__main__":
     }
     engine = Engine(registry=InMemoryRegistry(all_problems))
 
-    def show(label, instance, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
-
     # --- trig_cast_ratios ---
     print("=== trig_cast_ratios ===")
     inst = engine.instantiate(trig_cast_ratios.id, seed=42)
@@ -249,9 +242,9 @@ if __name__ == "__main__":
     print(f"  Point P({p['x']}, {p['y']}), r={p['hyp']}  (Quadrant {p['quadrant']})")
     sin_c, cos_c, tan_c = inst.verifier.canonicals
     print(f"  sin θ = {sin_c},  cos θ = {cos_c},  tan θ = {tan_c}")
-    show("All correct           ", inst, sin_c, cos_c, tan_c)
-    show("sin wrong (positive)  ", inst, abs(sin_c), cos_c, tan_c)
-    show("All wrong signs       ", inst, -sin_c, -cos_c, -tan_c)
+    show_rating("All correct           ", inst, sin_c, cos_c, tan_c)
+    show_rating("sin wrong (positive)  ", inst, abs(sin_c), cos_c, tan_c)
+    show_rating("All wrong signs       ", inst, -sin_c, -cos_c, -tan_c)
 
     print()
 
@@ -273,9 +266,9 @@ if __name__ == "__main__":
     p = inst.params
     print(f"  Focus: {p['trig']}({p['n']}·β) = {p['rhs']}")
     ans = inst.verifier.canonicals[0]
-    show("Correct (20)   ", inst, ans)
-    show("Wrong (60)     ", inst, 60)
-    show("Wrong (rhs val)", inst, p["rhs"])
+    show_rating("Correct (20)   ", inst, ans)
+    show_rating("Wrong (60)     ", inst, 60)
+    show_rating("Wrong (rhs val)", inst, p["rhs"])
 
     print()
 

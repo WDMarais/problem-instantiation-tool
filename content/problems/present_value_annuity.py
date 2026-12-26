@@ -243,9 +243,9 @@ pv_annuity_total_interest = Problem(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     problems = [
         pv_annuity_amount,
@@ -255,14 +255,6 @@ if __name__ == "__main__":
     ]
     engine = Engine(registry=InMemoryRegistry({p.id: p for p in problems}))
 
-    def show(instance, label, answer):
-        attempt = SolutionAttempt(steps=[SubmittedStep(answer)])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
-
     print("=== pv_annuity_payment ===")
     inst = engine.instantiate(pv_annuity_payment.id, seed=3)
     p = inst.params
@@ -270,7 +262,7 @@ if __name__ == "__main__":
         f"  P={p['loan_amount']}, r={p['rate']}%, m={p['compounding']}, "
         f"n={p['years']} yr, {p['timing']}  →  x = {p['answer']:.2f}"
     )
-    show(inst, "Rounded to 2dp", round(p["answer"], 2))
+    show_rating("Rounded to 2dp", inst, round(p["answer"], 2))
 
     print("\n=== pv_annuity_n (floor vs ceil) ===")
     inst = engine.instantiate(pv_annuity_n.id, seed=3)
@@ -282,4 +274,4 @@ if __name__ == "__main__":
         f"  x={p['payment']}, P={p['present_value']:.2f}, mode={p['mode']}  →  "
         f"solve N = {solved:.3f}, rounded = {rounded}  (answer {p['answer']})"
     )
-    show(inst, "Exact count   ", p["answer"])
+    show_rating("Exact count   ", inst, p["answer"])
