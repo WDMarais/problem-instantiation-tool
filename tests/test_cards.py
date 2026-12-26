@@ -1,6 +1,7 @@
 """The cards helper (tools/dev/cards.py), against a faked `tea api`: which cards
-are ready, a claim's race (earliest created_at, then lower comment id), and a
-PR's review bodies and inline comments. Never touches the real Forgejo."""
+are ready, a claim's race (earliest created_at, then lower comment id), a
+PR's review bodies and inline comments, and the card graph's DOT. Never touches
+the real Forgejo."""
 
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ class FakeForge:
         self.deps: dict[int, list[int]] = {}
         self.reviews: dict[int, list[dict]] = {}
         self.inline: dict[int, list[dict]] = {}
+        self.prs: list[dict] = []
         self.calls: list[tuple[str, str, dict | None]] = []
         self.next_id = 100
         self.now = "2026-12-25T10:00:00+02:00"
@@ -43,6 +45,11 @@ class FakeForge:
         }
         self.comments.setdefault(n, [])
 
+    def pr(self, n, head, body="", merged=True):
+        self.prs.append(
+            {"number": n, "merged": merged, "body": body, "head": {"ref": head}}
+        )
+
     def comment(self, n, login, body, at, cid=None):
         cid = cid if cid is not None else self.next_id
         self.next_id = max(self.next_id, cid) + 1
@@ -56,14 +63,17 @@ class FakeForge:
         params = dict(p.split("=") for p in query.split("&") if p)
         page = int(params.get("page", 1))
         if bare == "/repos/sitrosi/pit/issues":
-            assert params["state"] == "open" and params["type"] == "issues"
+            assert params["state"] in ("open", "all") and params["type"] == "issues"
             rows = [
                 dict(i, comments=len(self.comments[n]))
                 for n, i in sorted(self.issues.items())
-                if i["state"] == "open"
+                if params["state"] == "all" or i["state"] == "open"
             ]
             lim = int(params["limit"])
             return rows[(page - 1) * lim : page * lim]
+        if bare == "/repos/sitrosi/pit/pulls":
+            assert params["state"] == "all"
+            return self.prs if page == 1 else []
         if m := re.fullmatch(r"/repos/sitrosi/pit/pulls/(\d+)/reviews", bare):
             return self.reviews.get(int(m[1]), []) if page == 1 else []
         if m := re.fullmatch(
@@ -251,3 +261,84 @@ def test_tea_api_raises_on_an_error_status(tmp_path, monkeypatch):
     ]
     with pytest.raises(cards.TeaError, match="404"):
         api("GET", "/missing", None)
+
+
+def _graph(forge):
+    """The DOT's node lines by name (c1, ...) and its edges as pairs."""
+    dot = cards.graph_dot(forge)
+    nodes = dict(re.findall(r"^  (c\d+) \[(.*)\];$", dot, re.M))
+    edges = re.findall(r"^  c(\d+) -> c(\d+);$", dot, re.M)
+    return nodes, {(int(a), int(b)) for a, b in edges}
+
+
+def _state(node):
+    return re.search(r'tooltip="([^"]+)"', node)[1]
+
+
+def test_graph_colours_each_card_by_state_and_draws_dependency_edges(forge):
+    forge.issue(1, "done", state="closed")
+    forge.issue(2, "assigned", assignees=[{"login": "weaver"}])
+    forge.issue(3, "claimed in a comment")
+    forge.comment(3, "weaver", "claimed by weaver; branch card-3", forge.now)
+    forge.issue(4, "blocked by 2")
+    forge.deps[4] = [2]
+    forge.issue(5, "blocker done")
+    forge.deps[5] = [1]
+    forge.issue(6, "claimed and blocked")
+    forge.comment(6, "weaver", "claimed by weaver", forge.now)
+    forge.deps[6] = [4]
+    nodes, edges = _graph(forge)
+    assert {n: _state(v) for n, v in nodes.items()} == {
+        "c1": "done",
+        "c2": "in progress",
+        "c3": "in progress",
+        "c4": "blocked",
+        "c5": "ready",
+        "c6": "in progress",
+    }
+    assert edges == {(2, 4), (1, 5), (4, 6)}
+    for state, colour in cards.COLOURS.items():
+        assert all(
+            f'fillcolor="{colour}"' in v for v in nodes.values() if _state(v) == state
+        )
+
+
+def test_graph_ready_agrees_with_the_ready_command(forge):
+    forge.issue(1, "open blocker")
+    forge.issue(2, "blocked")
+    forge.deps[2] = [1]
+    forge.issue(3, "claimed")
+    forge.comment(3, "weaver", "claimed by weaver", forge.now)
+    nodes, _ = _graph(forge)
+    shown = {int(n[1:]) for n, v in nodes.items() if _state(v) == "ready"}
+    assert shown == {n for n, _ in cards.ready(forge)} == {1}
+
+
+def test_graph_labels_cards_with_a_short_title_and_the_closing_pr(forge):
+    forge.issue(1, "first", state="closed")
+    forge.issue(2, 'a "quoted" title that runs well past the forty-character cut')
+    forge.issue(4, "closed by a body line", state="closed")
+    forge.pr(3, "card-1")  # predates cards: skipped
+    forge.pr(7, "card-1")
+    forge.pr(8, "some-branch", body="Fixes it.\n\nCloses #4\n")
+    forge.pr(9, "card-2", merged=False)  # not merged: not the closing PR
+    nodes, _ = _graph(forge)
+    assert nodes["c1"].startswith('label="#1 first\\nPR #7"')
+    assert nodes["c4"].startswith('label="#4 closed by a body line\\nPR #8"')
+    title = re.match(r'label="(.*?)", ', nodes["c2"])[1]
+    assert title == '#2 a \\"quoted\\" title that runs well past th…'
+    assert "PR #" not in nodes["c2"]
+
+
+def test_graph_writes_the_svg_and_prints_its_path(forge, tmp_path, capsys):
+    forge.issue(1, "only")
+    out = tmp_path / "g" / "cards.svg"
+    assert cards.main(["graph", "--out", str(out)], api=forge) == 0
+    assert capsys.readouterr().out.strip() == str(out)
+    assert out.read_text().lstrip().startswith("<?xml")
+
+
+def test_graph_without_dot_raises_a_named_error(forge, tmp_path, monkeypatch):
+    monkeypatch.setattr(cards.shutil, "which", lambda _: None)
+    with pytest.raises(cards.DotError, match="not on PATH"):
+        cards.render("digraph {}", tmp_path / "g.svg")
