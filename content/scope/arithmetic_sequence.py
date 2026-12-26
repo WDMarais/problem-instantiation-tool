@@ -12,6 +12,7 @@ from content.problems.arithmetic_sequence import (
 )
 from content.problems.arithmetic_sequence import nth_term_formula
 from content.scope import in_scope_of
+from content.scope._shared import index_outside
 from problem_instantiation_tool.schemas import ProblemInstance
 
 _ARITH_A_BOUND = 20  # arithmetic_sequence draws a in [-20, 20]
@@ -76,11 +77,10 @@ def arith_find_n_in_scope(instance: ProblemInstance) -> list[str]:
         )
         return reasons
     n = num // d + 1
-    n_lo, n_hi = _ARITH_FIND_N_RANGE
     if n < 1:
         reasons.append(f"solved index n={n} is not a positive term")
-    elif not (n_lo <= n <= n_hi):
-        reasons.append(f"answer index n={n} outside [{n_lo}, {n_hi}]")
+    else:
+        reasons += index_outside(n, _ARITH_FIND_N_RANGE)
     return reasons
 
 

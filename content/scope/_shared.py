@@ -23,6 +23,18 @@ def _integer_roots(a: int, b: int, c: int) -> tuple[list[int], str | None]:
     return [(-b + root) // (2 * a), (-b - root) // (2 * a)], None
 
 
+def index_outside(
+    n: int, bounds: tuple[int, int], label: str = "answer index"
+) -> list[str]:
+    """The reason a solved index ``n`` is out of its band ``bounds`` (inclusive), as a
+    one-item list, or ``[]`` when it is in band. ``label`` names it in the reason:
+    "{label} n={n} outside [lo, hi]"."""
+    lo, hi = bounds
+    if lo <= n <= hi:
+        return []
+    return [f"{label} n={n} outside [{lo}, {hi}]"]
+
+
 _CAC_FN = {"sin": math.sin, "cos": math.cos, "tan": math.tan}
 
 
