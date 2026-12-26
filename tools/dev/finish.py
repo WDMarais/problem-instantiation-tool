@@ -10,8 +10,11 @@ and memo screenshots.
     uv run python tools/dev/finish.py --quick                      # no full suite
     uv run python tools/dev/finish.py --fast                       # lattice: the diff's
 
---fast runs the full suite with the scope lattice (half its time) narrowed to the
-problems the diff since --since (default: the merge-base with main) can move, by
+The changed files (what lint and the targeted tests take) are the working tree's
+changes plus the branch's committed diff since --since (default: the merge-base
+with main, or with forgejo/main when that is ahead), so a check after a commit
+still sees the commit. --fast runs the full suite with the scope lattice (half its
+time) narrowed to the problems that diff can move, by
 `worksheets.change_gate BASE --problems`; all of it when that says everything.
 
 The full suite and the browser take a lock (heavy.lock in git's common directory,
@@ -58,15 +61,33 @@ def _run(cmd: list[str], env: dict | None = None) -> str:
     return out
 
 
-def changed() -> list[str]:
-    """Paths changed or added since HEAD (staged, unstaged, untracked)."""
+def default_base() -> str:
+    """The merge-base of HEAD with main, or with forgejo/main when that is ahead
+    of the local main (a worktree's main is often stale)."""
+    ref = "main"
+    probe = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", "main", "forgejo/main"],
+        cwd=ROOT,
+        capture_output=True,
+    )
+    if probe.returncode == 0:
+        ref = "forgejo/main"
+    return _run(["git", "merge-base", "HEAD", ref]).strip()
+
+
+def changed(base: str) -> list[str]:
+    """Paths the branch changes: committed since ``base`` (base...HEAD) plus the
+    working tree's staged, unstaged and untracked ones. Without the committed
+    part, a check after a commit saw an empty diff (#17)."""
     lines = _run(["git", "status", "--porcelain", "--untracked-files=all"])
-    return [ln[3:].split(" -> ")[-1] for ln in lines.splitlines()]
+    tree = [ln[3:].split(" -> ")[-1] for ln in lines.splitlines()]
+    committed = _run(["git", "diff", "--name-only", f"{base}...HEAD"]).splitlines()
+    return sorted(set(tree) | set(committed))
 
 
-def changed_py() -> list[str]:
-    """Python files changed or added since HEAD (staged, unstaged, untracked)."""
-    return [p for p in changed() if p.endswith(".py") and (ROOT / p).exists()]
+def changed_py(base: str) -> list[str]:
+    """Python files among ``changed(base)`` that still exist."""
+    return [p for p in changed(base) if p.endswith(".py") and (ROOT / p).exists()]
 
 
 # ignored on purpose and expected beside code: never worth a warning
@@ -148,10 +169,9 @@ def pytest(tests: list[str] | None, env: dict | None = None) -> str:
     return out.strip().splitlines()[-1]
 
 
-def lattice_env(since: str | None) -> tuple[dict, str]:
-    """PIT_SCOPE_ONLY for the problems the diff since ``since`` can move, and
+def lattice_env(base: str) -> tuple[dict, str]:
+    """PIT_SCOPE_ONLY for the problems the diff since ``base`` can move, and
     what it chose; no narrowing when the gate says everything."""
-    base = since or _run(["git", "merge-base", "HEAD", "main"]).strip()
     got = _run(
         ["uv", "run", "python", "-m", "worksheets.change_gate", base, "--problems"]
     ).strip()
@@ -160,8 +180,8 @@ def lattice_env(since: str | None) -> tuple[dict, str]:
     return {"PIT_SCOPE_ONLY": got}, f"lattice for {got or 'no problem'}"
 
 
-def fast_suite(since: str | None) -> str:
-    env, chose = lattice_env(since)
+def fast_suite(base: str) -> str:
+    env, chose = lattice_env(base)
     return f"{chose}; {pytest(None, env)}"
 
 
@@ -248,17 +268,21 @@ def main() -> None:
         action="store_true",
         help="the full suite with the scope lattice narrowed to the diff's problems",
     )
-    ap.add_argument("--since", help="--fast's base commit (default: merge-base main)")
+    ap.add_argument(
+        "--since",
+        help="base commit for the changed files and --fast's lattice "
+        "(default: merge-base with main, or forgejo/main when ahead)",
+    )
     a = ap.parse_args()
     if a.q and not a.paper:
         ap.error("--q needs --paper")
     if a.fast and a.quick:
         ap.error("--fast and --quick: pick one")
-    if a.since and not a.fast:
-        ap.error("--since needs --fast")
 
-    files = changed_py()
-    ignored = ignored_beside(changed())
+    base = a.since or default_base()
+    print(f"changed files: working tree + {base[:8]}...HEAD", flush=True)
+    files = changed_py(base)
+    ignored = ignored_beside(changed(base))
     steps = [
         ("lint", lambda: lint(files)),
         ("snapshot", snapshot),
@@ -266,7 +290,7 @@ def main() -> None:
         ("last failures", last_failures),
     ]
     if a.fast:
-        steps.append(("suite, lattice narrowed", lambda: fast_suite(a.since)))
+        steps.append(("suite, lattice narrowed", lambda: fast_suite(base)))
     elif not a.quick:
         # no --ff/--maxfail here: xdist's worksteal hands each worker its share
         # up front and lets it finish, so a planted failure that ran first still
