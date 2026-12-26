@@ -1,0 +1,76 @@
+"""
+Which graph nodes each modelled skill is: the join between the problem models'
+moves and the prerequisite graph.
+
+A skill is a qualified op, ``"<catalogue>.<op>"`` (``srs.items.qualify``). The
+graph's ids are the corpus's ops and ours, a different vocabulary at a different
+grain, so the join is written by hand, here, with a reason per pair.
+
+The rule is the graph's own for ``requires``: a skill maps to a node only if every
+way of doing the step, as the model defines it, is that move. A pass on the step
+then credits the node, and with it ``below(node)``. A step that leaves the method
+open (a quadratic's roots, by factorising or by the formula) maps to no node: it
+is in ``UNPLACED``, with why, so it is not mistaken for one nobody looked at.
+Bookkeeping steps (packing a pair, adding two answers) are in neither.
+
+Algebra cluster only, so far.
+"""
+
+from __future__ import annotations
+
+NODES_OF: dict[str, dict[str, str]] = {
+    # factorised_roots: k(x − m)(x − n) = 0
+    "zero_product.nonzero": {
+        "idea.zero_product": "k ≠ 0, so k can't be the factor that is 0",
+    },
+    "zero_product.zero_of": {
+        "solve.zero_product": "one factor of the product set to 0 and solved",
+    },
+    # reciprocal_simultaneous: a line and p/x + q/y = k
+    "simultaneous.isolated": {
+        "rearrange.make_subject": "u = c − b·v from the line",
+    },
+    "simultaneous.cleared": {
+        "substitute.eliminate": "u replaced by the line's expression in v",
+        "rearrange.clear_fractions": "multiplied through by xy",
+        "rearrange.expand": "the brackets the substitution leaves multiplied out",
+        "algebra.collect_like_terms": "the x², x and constant terms gathered",
+        "rearrange.standard_form.quadratic": "brought to one side, square term first",
+    },
+    "simultaneous.pairs": {
+        "substitute.back": "each root put back into the line for the other letter",
+    },
+    # exponential_equation_two_unknowns: sums of powers of two primes
+    "prime_powers.bracket": {
+        "exponent.factor_common_power": "b^(v+hi) ± b^(v+lo) = b^(v+lo)(b^(hi−lo) ± 1)",
+    },
+    "prime_powers.exact_power": {
+        "exponent.prime_base": "the bracket's value written as a power of the prime",
+    },
+    "prime_powers.exponent": {
+        "exponent.equate": "equal powers of one prime, so the exponents agree",
+    },
+    # shared by the function families
+    "parabola.expand": {
+        "rearrange.expand": "a vertex or factorised form multiplied out",
+    },
+    "cubic.expand": {
+        "rearrange.expand": "the brackets of the cubic multiplied out",
+    },
+    "parabola.evaluate": {
+        "substitute.value": "a number put in for x and worked out",
+    },
+    "cubic.evaluate": {
+        "substitute.value": "a number put in for x and worked out",
+    },
+    "lines.y_at": {
+        "substitute.value": "y = mx + c at a given x",
+    },
+}
+
+UNPLACED: dict[str, str] = {
+    "parabola.solve_zero": "a quadratic's roots: by factorising or by the formula",
+    "parabola.solve_equal": "f = g: linear or quadratic, by any method",
+    "simultaneous.roots": "the quadratic in v: by factorising or by the formula",
+    "cubic.zeros": "a cubic's roots: by the factor theorem, the graph or given factors",
+}
