@@ -66,6 +66,14 @@ NODES_OF: dict[str, dict[str, str]] = {
     "lines.y_at": {
         "substitute.value": "y = mx + c at a given x",
     },
+    # ── run 8, stream F: factorising (write only under your own) ──
+    # ── end of stream F ──
+    # ── run 8, stream L: linear (write only under your own) ──
+    # ── end of stream L ──
+    # ── run 8, stream Q: quadratic (write only under your own) ──
+    # ── end of stream Q ──
+    # ── run 8, stream E: exponents (write only under your own) ──
+    # ── end of stream E ──
 }
 
 UNPLACED: dict[str, str] = {
@@ -73,4 +81,12 @@ UNPLACED: dict[str, str] = {
     "parabola.solve_equal": "f = g: linear or quadratic, by any method",
     "simultaneous.roots": "the quadratic in v: by factorising or by the formula",
     "cubic.zeros": "a cubic's roots: by the factor theorem, the graph or given factors",
+    # ── run 8, stream F: factorising (write only under your own) ──
+    # ── end of stream F ──
+    # ── run 8, stream L: linear (write only under your own) ──
+    # ── end of stream L ──
+    # ── run 8, stream Q: quadratic (write only under your own) ──
+    # ── end of stream Q ──
+    # ── run 8, stream E: exponents (write only under your own) ──
+    # ── end of stream E ──
 }
