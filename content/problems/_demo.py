@@ -1,4 +1,11 @@
-"""Helpers shared by the problem modules' ``__main__`` demo blocks."""
+"""Helpers shared by the problem modules' ``__main__`` demo blocks.
+
+Those blocks import the engine and registry inside ``if __name__ == "__main__":``
+on purpose: a problem module is data and imports only ``schemas`` (about 0.7 s
+cold), while the engine pulls in sympy (about 4.5 s cold). Every tool that reads
+the problems without running them (the change gate, scaffold, the tests' collection)
+would pay that at import if the demo imports sat at the top.
+"""
 
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
