@@ -13,7 +13,7 @@ from content.problems.geometric_sequence import find_missing as geo_seq_find_mis
 from content.problems.geometric_sequence import find_n as geo_seq_find_n
 from content.problems.geometric_sequence import from_two_terms as geo_seq_from_two_terms
 from content.scope import in_scope_of
-from content.scope._shared import index_outside
+from content.scope._shared import index_band_reasons
 from problem_instantiation_tool.schemas import ProblemInstance
 
 _GEO_FIND_N_RANGE = (4, 8)  # geo_seq_find_n: answer index n (4 on a shrinking draw)
@@ -58,7 +58,7 @@ def geo_find_n_in_scope(instance: ProblemInstance) -> list[str]:
         )
         return reasons
     n = n_minus_1 + 1
-    reasons += index_outside(n, _GEO_FIND_N_RANGE)
+    reasons += index_band_reasons(n, _GEO_FIND_N_RANGE)
     return reasons
 
 

@@ -23,7 +23,7 @@ def _integer_roots(a: int, b: int, c: int) -> tuple[list[int], str | None]:
     return [(-b + root) // (2 * a), (-b - root) // (2 * a)], None
 
 
-def index_outside(
+def index_band_reasons(
     n: int, bounds: tuple[int, int], label: str = "answer index"
 ) -> list[str]:
     """The reason a solved index ``n`` is out of its band ``bounds`` (inclusive), as a
