@@ -277,17 +277,19 @@ def main() -> None:
     if a.paper and a.q:
         steps.append(("review", lambda: review(a.paper, a.q, a.seeds)))
 
-    for name, step in steps:
-        t = time.monotonic()
-        print(f"{name} ...", flush=True)
-        try:
-            result = step()
-        except StepFailedError as e:
-            print(f"FAILED at {name}: {e}")
-            warn_ignored(ignored)
-            sys.exit(1)
-        print(f"  ok ({time.monotonic() - t:.0f}s): {result}", flush=True)
-    warn_ignored(ignored)
+    # printed again at the end, pass or fail, so the steps' output can't scroll it away
+    try:
+        for name, step in steps:
+            t = time.monotonic()
+            print(f"{name} ...", flush=True)
+            try:
+                result = step()
+            except StepFailedError as e:
+                print(f"FAILED at {name}: {e}")
+                sys.exit(1)
+            print(f"  ok ({time.monotonic() - t:.0f}s): {result}", flush=True)
+    finally:
+        warn_ignored(ignored)
     print("done; commit when happy")
 
 
