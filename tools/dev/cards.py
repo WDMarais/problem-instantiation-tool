@@ -5,6 +5,7 @@ one without a race, and a PR's review comments.
     uv run python tools/dev/cards.py ready [--as LOGIN]       # number and title
     uv run python tools/dev/cards.py claim N --as LOGIN       # exit 1 on a loss
     uv run python tools/dev/cards.py reviews N [--as LOGIN]   # bodies + inline
+    uv run python tools/dev/cards.py graph [--out SVG]        # the card DAG
 
 Ready: open, no assignee, no "claimed by" comment, and every dependency (the
 issue's blockers, /issues/N/dependencies) closed.
@@ -16,6 +17,12 @@ winner assigns itself; a loser posts "yielding to WINNER" and exits non-zero.
 Reviews: each review's state and body, then its inline comments with path and
 line (`tea pr N` shows neither).
 
+Graph: every card (open and closed) as a node coloured by state (done, in
+progress = claimed or assigned, ready, blocked), an arrow from each dependency
+to its dependant, and the merged PR that closed a card (head branch card-N or
+"Closes #N" in its body). Graphviz DOT rendered with `dot -Tsvg` to
+var/cards/graph.svg unless --out; prints the path.
+
 Everything goes through `tea api -l LOGIN` (no LOGIN: tea's default login), and
 prints one line per thing, nothing else.
 """
@@ -24,15 +31,27 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
+import shutil
 import subprocess
 import sys
 from collections.abc import Callable
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 REPO = "sitrosi/pit"
 PAGE = 50  # Forgejo's largest page
 CLAIM = "claimed by "
+GRAPH_OUT = Path(__file__).resolve().parents[2] / "var" / "cards" / "graph.svg"
+PRE_CARD_PRS = {3}  # merged on branch card-1 before cards existed
+TITLE_MAX = 40
+COLOURS = {  # state -> fill
+    "done": "#d9d9d9",
+    "in progress": "#ffd37a",
+    "ready": "#9fe09f",
+    "blocked": "#f4a6a6",
+}
 
 # (method, path under /api/v1, JSON body or None) -> parsed JSON
 Api = Callable[[str, str, dict | None], Any]
@@ -52,6 +71,10 @@ class NotOpenError(RuntimeError):
 
 class ClaimLostError(RuntimeError):
     """Another bird's claim on the card came first; this one yielded."""
+
+
+class DotError(RuntimeError):
+    """Graphviz `dot` is missing, or it failed to render the graph."""
 
 
 def tea_api(login: str | None) -> Api:
@@ -102,15 +125,23 @@ def _claims(comments: list[dict]) -> list[dict]:
     )
 
 
+def _taken(api: Api, issue: dict) -> bool:
+    """Assigned, or carrying a claim comment (read only if it has comments)."""
+    if issue.get("assignees"):
+        return True
+    n = issue["number"]
+    return bool(
+        issue.get("comments") and _claims(api("GET", f"{_issue(n)}/comments", None))
+    )
+
+
 def ready(api: Api) -> list[tuple[int, str]]:
     """(number, title) of every ready card, lowest number first."""
     out = []
     for issue in _paged(api, f"/repos/{REPO}/issues?state=open&type=issues"):
-        if issue.get("pull_request") or issue.get("assignees"):
+        if issue.get("pull_request") or _taken(api, issue):
             continue
         n = issue["number"]
-        if issue.get("comments") and _claims(api("GET", f"{_issue(n)}/comments", None)):
-            continue
         blockers = _paged(api, f"{_issue(n)}/dependencies")
         if any(b["state"] != "closed" for b in blockers):
             continue
@@ -155,13 +186,104 @@ def reviews(api: Api, n: int) -> list[str]:
     return lines
 
 
+def _short(title: str) -> str:
+    return title if len(title) <= TITLE_MAX else title[: TITLE_MAX - 1] + "…"
+
+
+def _quote(text: str) -> str:
+    """A DOT string: backslashes and quotes escaped, newlines as DOT's \\n."""
+    escaped = text.replace("\\", "\\\\").replace('"', '\\"')
+    return '"' + escaped.replace("\n", "\\n") + '"'
+
+
+def _closing_prs(api: Api, cards: set[int]) -> dict[int, list[int]]:
+    """Card -> the merged PRs that closed it, by head branch card-N or a
+    "Closes #N" in the body; PRs that predate cards are skipped."""
+    out: dict[int, list[int]] = {}
+    for pr in _paged(api, f"/repos/{REPO}/pulls?state=all"):
+        if not pr.get("merged") or pr["number"] in PRE_CARD_PRS:
+            continue
+        found = set(re.findall(r"(?i)\bcloses #(\d+)", pr.get("body") or ""))
+        if m := re.fullmatch(r"card-(\d+)", pr["head"]["ref"]):
+            found.add(m[1])
+        for n in sorted(int(f) for f in found if int(f) in cards):
+            out.setdefault(n, []).append(pr["number"])
+    return out
+
+
+def graph_dot(api: Api) -> str:
+    """The card DAG as Graphviz DOT: one node per card coloured by state, an
+    edge from each dependency to its dependant, and closing PRs as a second
+    label line."""
+    issues = _paged(api, f"/repos/{REPO}/issues?state=all&type=issues")
+    issues = sorted(
+        (i for i in issues if not i.get("pull_request")), key=lambda i: i["number"]
+    )
+    numbers = {i["number"] for i in issues}
+    prs = _closing_prs(api, numbers)
+    nodes, edges = [], []
+    for issue in issues:
+        n = issue["number"]
+        blockers = _paged(api, f"{_issue(n)}/dependencies")
+        if issue["state"] == "closed":
+            state = "done"
+        elif _taken(api, issue):
+            state = "in progress"
+        elif any(b["state"] != "closed" for b in blockers):
+            state = "blocked"
+        else:
+            state = "ready"
+        label = f"#{n} {_short(issue['title'])}"
+        if prs.get(n):
+            label += "\n" + ", ".join(f"PR #{p}" for p in prs[n])
+        nodes.append(
+            f"  c{n} [label={_quote(label)}, fillcolor={_quote(COLOURS[state])},"
+            f" tooltip={_quote(state)}];"
+        )
+        edges += [f"  c{b['number']} -> c{n};" for b in blockers]
+    legend = [
+        f"    l{i} [label={_quote(state)}, fillcolor={_quote(colour)}];"
+        for i, (state, colour) in enumerate(COLOURS.items())
+    ]
+    return "\n".join(
+        [
+            "digraph cards {",
+            "  rankdir=LR;",
+            '  node [shape=box, style="rounded,filled", fontname="sans-serif"];',
+            "  subgraph cluster_legend {",
+            '    label="state"; fontname="sans-serif";',
+            *legend,
+            "  }",
+            *nodes,
+            *edges,
+            "}",
+            "",
+        ]
+    )
+
+
+def render(dot: str, out: Path) -> Path:
+    """Render DOT to an SVG at OUT with Graphviz; raises DotError."""
+    exe = shutil.which("dot")
+    if not exe:
+        raise DotError("Graphviz `dot` is not on PATH (apt install graphviz)")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    proc = subprocess.run(
+        [exe, "-Tsvg", "-o", str(out)], input=dot, capture_output=True, text=True
+    )
+    if proc.returncode:
+        raise DotError(f"dot exited {proc.returncode}: {proc.stderr.strip()[:300]}")
+    return out
+
+
 def main(argv: list[str] | None = None, api: Api | None = None) -> int:
     ap = argparse.ArgumentParser(prog="cards.py", description=__doc__.split("\n")[1])
-    ap.add_argument("cmd", choices=["ready", "claim", "reviews"])
+    ap.add_argument("cmd", choices=["ready", "claim", "reviews", "graph"])
     ap.add_argument("n", nargs="?", type=int, help="card (claim) or PR (reviews)")
     ap.add_argument("--as", dest="login", help="tea login to act as")
+    ap.add_argument("--out", type=Path, default=GRAPH_OUT, help="graph: SVG path")
     a = ap.parse_args(argv)
-    if a.cmd != "ready" and a.n is None:
+    if a.cmd in ("claim", "reviews") and a.n is None:
         raise UsageError(f"{a.cmd} needs a number")
     if a.cmd == "claim" and not a.login:
         raise UsageError("claim needs --as LOGIN")
@@ -175,6 +297,8 @@ def main(argv: list[str] | None = None, api: Api | None = None) -> int:
         except ClaimLostError as e:
             print(e, file=sys.stderr)
             return 1
+    elif a.cmd == "graph":
+        print(render(graph_dot(api), a.out))
     else:
         for line in reviews(api, a.n) or [f"PR #{a.n}: no reviews"]:
             print(line)
