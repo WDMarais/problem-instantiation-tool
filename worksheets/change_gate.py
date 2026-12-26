@@ -23,10 +23,11 @@ How a file is placed, from the code rather than a hand list:
 - **A refined shared file**: in ``worksheets/paper.py`` a change only inside one
   paper's ``PaperSpec(...)`` or its ``PAPERS`` entry reaches that paper. Any
   other line of it is everything.
-- Not run by a page: ``tests/``, ``docs/``, ``tools/``, ``deploy/`` and top-level
-  ``*.md`` files, unless the import graph says a page imports it. Nor is a
-  ``demo/`` page or asset that still exists: a paper page only hashes an asset
-  into its link, and the sweep checks neither (deleted, it counts as everything).
+- Not run by a page: ``tests/``, ``docs/``, ``tools/``, ``deploy/``,
+  ``.githooks/``, top-level ``*.md`` files and ``.gitignore``, unless the import
+  graph says a page imports it. Nor is a ``demo/`` page or asset that still
+  exists: a paper page only hashes an asset into its link, and the sweep checks
+  neither (deleted, it counts as everything).
 - Anything else (a data file, a stylesheet, ``pyproject.toml``, ``uv.lock``) is
   everything.
 
@@ -56,8 +57,11 @@ ENTRY = (
     "worksheets.sweep_seeds",
     "worksheets.pin_outputs",
 )
-# a file under these, or a top-level *.md, runs in no page unless imported by one
-NOT_RUN = ("tests/", "docs/", "tools/", "deploy/")
+# a file under these, or a top-level *.md or one of NOT_RUN_FILES, runs in no page
+# unless imported by one (.gitignore decides what a commit carries, not what a page
+# draws; a file it hides from a commit is the batch check's to catch)
+NOT_RUN = ("tests/", "docs/", "tools/", "deploy/", ".githooks/")
+NOT_RUN_FILES = (".gitignore",)
 PAPER_PY = "worksheets/paper.py"
 # the scope lattice (every gated problem, seeds 0-1999): its own code, outside the
 # families it draws
@@ -749,7 +753,10 @@ def place(c: Change, m: Map, sel: Selection) -> None:
         # one could break a page that links it: then the line below.
         sel.add(c.path, (), "a demo page or asset the sweep doesn't check")
         return
-    if c.path.startswith(NOT_RUN) or ("/" not in c.path and c.path.endswith(".md")):
+    top_level = "/" not in c.path
+    if c.path.startswith(NOT_RUN) or (
+        top_level and (c.path.endswith(".md") or c.path in NOT_RUN_FILES)
+    ):
         sel.add(c.path, (), "not run by a page")
         return
     sel.all(c.path, "not a module the gate can place")

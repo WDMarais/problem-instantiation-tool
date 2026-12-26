@@ -208,6 +208,8 @@ def test_files_no_page_runs_reach_nothing(m):
         _change("tests/test_x.py", None, "x = 1\n"),
         _change("README.md", "a\n", "b\n"),
         _change("demo/static/theme.css", "a{}\n", "b{}\n"),
+        _change(".gitignore", "*.html\n", "*.html\n!deploy/errors/*.html\n"),
+        _change(".githooks/pre-commit", "a\n", "b\n"),
     )
     assert not sel.everything and sel.papers == set()
 
