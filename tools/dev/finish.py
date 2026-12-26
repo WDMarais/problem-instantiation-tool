@@ -36,10 +36,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
+from dev_settings import (  # noqa: E402
+    ALWAYS_TESTS,
+    SKIP_IGNORED_CONTAINS,
+    SKIP_IGNORED_PARTS,
+    SKIP_IGNORED_PREFIXES,
+    SKIP_IGNORED_SUFFIXES,
+)
 from heavylock import held as _heavy  # noqa: E402
 
 REVIEW = ROOT / "var" / "review"
-ALWAYS = ("tests/test_compound_characterization.py", "tests/test_audit_hand_marks.py")
 
 
 class StepFailedError(RuntimeError):
@@ -90,11 +96,6 @@ def changed_py(base: str) -> list[str]:
     return [p for p in changed(base) if p.endswith(".py") and (ROOT / p).exists()]
 
 
-# ignored on purpose and expected beside code: never worth a warning
-SKIP_IGNORED = ("var/", ".venv/", "node_modules/", "deploy/box.env")
-SKIP_IGNORED_PARTS = {"__pycache__", ".pytest_cache", ".ruff_cache"}
-
-
 def ignored_beside(paths: list[str]) -> list[str]:
     """Ignored, untracked files in or under a directory the change touches (the
     root only for its own files): a `git add` of them adds nothing, so a check
@@ -112,10 +113,10 @@ def ignored_beside(paths: list[str]) -> list[str]:
         f
         for f in out.split("\0")
         if f
-        and not f.startswith(SKIP_IGNORED)
+        and not f.startswith(SKIP_IGNORED_PREFIXES)
         and not SKIP_IGNORED_PARTS & set(Path(f).parts)
-        and not f.endswith((".pyc", ".pyo"))
-        and ".egg-info/" not in f
+        and not f.endswith(SKIP_IGNORED_SUFFIXES)
+        and not any(c in f for c in SKIP_IGNORED_CONTAINS)
     )
 
 
@@ -131,7 +132,7 @@ def warn_ignored(files: list[str]) -> None:
 
 
 def targeted_tests(files: list[str]) -> list[str]:
-    tests = set(ALWAYS)
+    tests = set(ALWAYS_TESTS)
     for f in files:
         path = Path(f)
         if f.startswith("tests/") and path.name.startswith("test_"):
