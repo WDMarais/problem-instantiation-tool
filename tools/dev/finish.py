@@ -259,7 +259,6 @@ def main() -> None:
 
     files = changed_py()
     ignored = ignored_beside(changed())
-    warn_ignored(ignored)
     steps = [
         ("lint", lambda: lint(files)),
         ("snapshot", snapshot),
@@ -277,7 +276,7 @@ def main() -> None:
     if a.paper and a.q:
         steps.append(("review", lambda: review(a.paper, a.q, a.seeds)))
 
-    # printed again at the end, pass or fail, so the steps' output can't scroll it away
+    # warned at the end, pass or fail: beside the result, not above the steps' output
     try:
         for name, step in steps:
             t = time.monotonic()
