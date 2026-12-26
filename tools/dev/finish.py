@@ -58,11 +58,55 @@ def _run(cmd: list[str], env: dict | None = None) -> str:
     return out
 
 
+def changed() -> list[str]:
+    """Paths changed or added since HEAD (staged, unstaged, untracked)."""
+    lines = _run(["git", "status", "--porcelain", "--untracked-files=all"])
+    return [ln[3:].split(" -> ")[-1] for ln in lines.splitlines()]
+
+
 def changed_py() -> list[str]:
     """Python files changed or added since HEAD (staged, unstaged, untracked)."""
-    lines = _run(["git", "status", "--porcelain", "--untracked-files=all"])
-    paths = [ln[3:].split(" -> ")[-1] for ln in lines.splitlines()]
-    return [p for p in paths if p.endswith(".py") and (ROOT / p).exists()]
+    return [p for p in changed() if p.endswith(".py") and (ROOT / p).exists()]
+
+
+# ignored on purpose and expected beside code: never worth a warning
+SKIP_IGNORED = ("var/", ".venv/", "node_modules/", "deploy/box.env")
+SKIP_IGNORED_PARTS = {"__pycache__", ".pytest_cache", ".ruff_cache"}
+
+
+def ignored_beside(paths: list[str]) -> list[str]:
+    """Ignored, untracked files in or under a directory the change touches (the
+    root only for its own files): a `git add` of them adds nothing, so a check
+    that reads the working tree passes on what a commit won't carry (#9's
+    deploy/errors/*.html under the repo-wide *.html rule)."""
+    dirs = {str(Path(p).parent) for p in paths}
+    specs = [":(glob)*" if d == "." else f"{d}/" for d in sorted(dirs)]
+    if not specs:
+        return []
+    out = _run(
+        ["git", "ls-files", "--others", "--ignored", "--exclude-standard", "-z", "--"]
+        + specs
+    )
+    return sorted(
+        f
+        for f in out.split("\0")
+        if f
+        and not f.startswith(SKIP_IGNORED)
+        and not SKIP_IGNORED_PARTS & set(Path(f).parts)
+        and not f.endswith((".pyc", ".pyo"))
+        and ".egg-info/" not in f
+    )
+
+
+def warn_ignored(files: list[str]) -> None:
+    if not files:
+        return
+    bar = "!" * 72
+    print(f"\n{bar}\nWARNING: gitignored files sit beside the change; a commit")
+    print("won't carry them, though the checks read them from disk:")
+    for f in files:
+        print(f"  {f}")
+    print(f"`git add -f` the ones the change needs, or ignore this.\n{bar}")
 
 
 def targeted_tests(files: list[str]) -> list[str]:
@@ -214,6 +258,8 @@ def main() -> None:
         ap.error("--since needs --fast")
 
     files = changed_py()
+    ignored = ignored_beside(changed())
+    warn_ignored(ignored)
     steps = [
         ("lint", lambda: lint(files)),
         ("snapshot", snapshot),
@@ -238,8 +284,10 @@ def main() -> None:
             result = step()
         except StepFailedError as e:
             print(f"FAILED at {name}: {e}")
+            warn_ignored(ignored)
             sys.exit(1)
         print(f"  ok ({time.monotonic() - t:.0f}s): {result}", flush=True)
+    warn_ignored(ignored)
     print("done; commit when happy")
 
 
