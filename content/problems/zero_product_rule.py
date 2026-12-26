@@ -241,9 +241,9 @@ zero_product_extension = Problem(
 # ── Demo ───────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     all_probs = {
         p.id: p
@@ -251,22 +251,14 @@ if __name__ == "__main__":
     }
     engine = Engine(registry=InMemoryRegistry(all_probs))
 
-    def show(label: str, instance, *answers) -> None:
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
-
     print("=== zero_product_atomic ===")
     inst = engine.instantiate("zero_product_atomic", seed=42)
     p = inst.params
     print(f"  Equation : {p['equation_latex']}")
     print(f"  Root     : {p['root_latex']}")
     canon = inst.verifier.canonicals[0]
-    show("Correct             ", inst, canon)
-    show("Wrong (no sign flip)", inst, -canon)
+    show_rating("Correct             ", inst, canon)
+    show_rating("Wrong (no sign flip)", inst, -canon)
 
     print()
 
@@ -276,9 +268,9 @@ if __name__ == "__main__":
     print(f"  Equation : (x - {p['m_latex']})(x - {p['n_latex']}) = 0")
     print(f"  Roots    : {p['root1']!r}, {p['root2']!r}")
     canon_set = inst.verifier.canonicals[0]
-    show("Both correct         ", inst, canon_set)
-    show("One root only        ", inst, frozenset({p["root1"]}))
-    show(
+    show_rating("Both correct         ", inst, canon_set)
+    show_rating("One root only        ", inst, frozenset({p["root1"]}))
+    show_rating(
         "Both wrong           ",
         inst,
         frozenset({sympy.Integer(99), sympy.Integer(100)}),
@@ -292,5 +284,5 @@ if __name__ == "__main__":
     print(f"  Equation : x + {p['p']} + {p['q']}i = 0")
     canon = inst.verifier.canonicals[0]
     print(f"  Root     : {canon}")
-    show("Correct              ", inst, canon)
-    show("Wrong (forgot i term)", inst, sympy.Integer(-p["p"]))
+    show_rating("Correct              ", inst, canon)
+    show_rating("Wrong (forgot i term)", inst, sympy.Integer(-p["p"]))

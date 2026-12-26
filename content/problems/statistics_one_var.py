@@ -131,9 +131,9 @@ def model(p: dict) -> ProblemModel:
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(registry=InMemoryRegistry({problem.id: problem}))
     instance = engine.instantiate(problem.id, seed=42)
@@ -149,16 +149,9 @@ if __name__ == "__main__":
     print(f"% > Q3   : {p['pct_above_q3']:.1f}%")
     print()
 
-    def show(label, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
-
-    show(
+    show_rating(
         "All correct (canonical values)     ",
+        instance,
         p["mode"],
         p["median"],
         p["q1"],
@@ -167,8 +160,9 @@ if __name__ == "__main__":
         p["pct_above_q3"],
     )
     # Demonstrate symbolic_equality accepts "3/2" string for Rational(3, 2) canonical
-    show(
+    show_rating(
         "Median as fraction string          ",
+        instance,
         p["mode"],
         str(p["median"]),
         p["q1"],
@@ -176,8 +170,9 @@ if __name__ == "__main__":
         p["data_range"],
         p["pct_above_q3"],
     )
-    show(
+    show_rating(
         "Wrong mode, rest correct           ",
+        instance,
         p["mode"] + 1,
         p["median"],
         p["q1"],
@@ -185,8 +180,9 @@ if __name__ == "__main__":
         p["data_range"],
         p["pct_above_q3"],
     )
-    show(
+    show_rating(
         "Pct rounded to nearest int (±0.5)  ",
+        instance,
         p["mode"],
         p["median"],
         p["q1"],

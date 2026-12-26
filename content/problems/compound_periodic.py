@@ -225,20 +225,12 @@ appreciation = Problem(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     problems = [compound_amount, compound_principal, compound_rate, appreciation]
     engine = Engine(registry=InMemoryRegistry({p.id: p for p in problems}))
-
-    def show(instance, label, answer):
-        attempt = SolutionAttempt(steps=[SubmittedStep(answer)])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     print("=== compound_periodic_amount (quarterly, corpus scale) ===")
     inst = engine.instantiate(compound_amount.id, seed=7)
@@ -248,8 +240,8 @@ if __name__ == "__main__":
         f"  P={p['principal']}, r={p['rate']}%, m={p['compounding']}, "
         f"n={p['years']} yr  →  A = {exact:.2f}"
     )
-    show(inst, "Rounded to 2dp                 ", round(exact, 2))
-    show(inst, "Off by several rand (rounding) ", round(exact, 2) + 0.9)
+    show_rating("Rounded to 2dp                 ", inst, round(exact, 2))
+    show_rating("Off by several rand (rounding) ", inst, round(exact, 2) + 0.9)
 
     print("\n=== compound_periodic_rate ===")
     inst = engine.instantiate(compound_rate.id, seed=7)
@@ -258,5 +250,5 @@ if __name__ == "__main__":
         f"  P={p['principal']}, A={p['amount']:.2f}, m={p['compounding']}, "
         f"n={p['years']} yr  →  r = {p['answer']}%"
     )
-    show(inst, "Exact rate                     ", p["answer"])
-    show(inst, "Rounded rate 2dp               ", round(p["answer"], 2))
+    show_rating("Exact rate                     ", inst, p["answer"])
+    show_rating("Rounded rate 2dp               ", inst, round(p["answer"], 2))

@@ -157,22 +157,14 @@ exponent_algebraic_simplify = Problem(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     all_problems = {
         p.id: p for p in [exponent_variable_simplify, exponent_algebraic_simplify]
     }
     engine = Engine(registry=InMemoryRegistry(all_problems))
-
-    def show(label, instance, answer):
-        attempt = SolutionAttempt(steps=[SubmittedStep(answer)])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     # --- exponent_variable_simplify ---
     print("=== exponent_variable_simplify ===")
@@ -186,9 +178,9 @@ if __name__ == "__main__":
     )
     print(f"  Canonical: {inst.verifier.canonicals[0]}")
     ans = int(inst.verifier.canonicals[0])
-    show("Correct answer              ", inst, ans)
-    show("Off by one                  ", inst, ans + 1)
-    show("Equivalent SymPy expression ", inst, sympy.Integer(ans))
+    show_rating("Correct answer              ", inst, ans)
+    show_rating("Off by one                  ", inst, ans + 1)
+    show_rating("Equivalent SymPy expression ", inst, sympy.Integer(ans))
 
     print()
 
@@ -205,8 +197,8 @@ if __name__ == "__main__":
         f" × {p['B']}x^(−{p['a']}) − x^(−{2 * p['a']})"
     )
     print(f"  Canonical: {inst.verifier.canonicals[0]}")
-    show("Answer 0 (correct)          ", inst, 0)
-    show("Answer x^(-8) (wrong)       ", inst, _x ** (-2 * p["a"]))
+    show_rating("Answer 0 (correct)          ", inst, 0)
+    show_rating("Answer x^(-8) (wrong)       ", inst, _x ** (-2 * p["a"]))
 
     print()
 
@@ -223,5 +215,7 @@ if __name__ == "__main__":
     )
     print(f"  Canonical: {inst.verifier.canonicals[0]}")
     canonical = inst.verifier.canonicals[0]
-    show("Correct answer              ", inst, canonical)
-    show("Coefficient off by one      ", inst, (p["t"] + 1) * _x ** (-2 * p["a"]))
+    show_rating("Correct answer              ", inst, canonical)
+    show_rating(
+        "Coefficient off by one      ", inst, (p["t"] + 1) * _x ** (-2 * p["a"])
+    )

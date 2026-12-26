@@ -291,20 +291,12 @@ depreciation_rate_ratio = Problem(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     problems = [depreciation_amount, depreciation_rate, depreciation_to_zero]
     engine = Engine(registry=InMemoryRegistry({p.id: p for p in problems}))
-
-    def show(instance, label, answer):
-        attempt = SolutionAttempt(steps=[SubmittedStep(answer)])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     print("=== depreciation_amount ===")
     inst = engine.instantiate(depreciation_amount.id, seed=4)
@@ -313,7 +305,7 @@ if __name__ == "__main__":
         f"  P={p['book_price']}, r={p['rate']}%, n={p['years']} yr, "
         f"{p['model']}  →  A = {p['answer']:.2f}"
     )
-    show(inst, "Rounded to 2dp", round(p["answer"], 2))
+    show_rating("Rounded to 2dp", inst, round(p["answer"], 2))
 
     print("\n=== depreciation_to_zero ===")
     inst = engine.instantiate(depreciation_to_zero.id, seed=4)
@@ -322,4 +314,4 @@ if __name__ == "__main__":
         f"  P={p['book_price']}, r={p['rate']}%  →  1/i = {100 / p['rate']:.3f}, "
         f"⌈·⌉ = {p['answer']} years"
     )
-    show(inst, "Exact count   ", p["answer"])
+    show_rating("Exact count   ", inst, p["answer"])

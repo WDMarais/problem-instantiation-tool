@@ -264,22 +264,14 @@ lump_plus_annuity = Problem(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     all_problems = {
         p.id: p for p in [simple_interest, compound_growth, compound_reverse]
     }
     engine = Engine(registry=InMemoryRegistry(all_problems))
-
-    def show(instance, label, answer):
-        attempt = SolutionAttempt(steps=[SubmittedStep(answer)])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     print("=== simple_interest ===")
     inst = engine.instantiate(simple_interest.id, seed=42)
@@ -288,10 +280,10 @@ if __name__ == "__main__":
     print(
         f"  P={p['principal']}, r={p['rate']}%, t={p['years']} yr  →  A = {exact:.2f}"
     )
-    show(inst, "Exact float                    ", exact)
-    show(inst, "Rounded to 2dp                 ", round(exact, 2))
-    show(inst, "Off by 0.01 (boundary)         ", round(exact, 2) + 0.01)
-    show(inst, "Off by 0.02 (outside tolerance)", round(exact, 2) + 0.02)
+    show_rating("Exact float                    ", inst, exact)
+    show_rating("Rounded to 2dp                 ", inst, round(exact, 2))
+    show_rating("Off by 0.01 (boundary)         ", inst, round(exact, 2) + 0.01)
+    show_rating("Off by 0.02 (outside tolerance)", inst, round(exact, 2) + 0.02)
 
     print()
     print("=== compound_growth ===")
@@ -302,9 +294,9 @@ if __name__ == "__main__":
         f"  P={p['principal']}, r={p['rate']}%, m={p['compounding']}, "
         f"n={p['years']} yr  →  A = {exact:.4f}"
     )
-    show(inst, "Exact float                    ", exact)
-    show(inst, "Rounded to 2dp                 ", round(exact, 2))
-    show(inst, "Off by 0.02 (outside tolerance)", round(exact, 2) + 0.02)
+    show_rating("Exact float                    ", inst, exact)
+    show_rating("Rounded to 2dp                 ", inst, round(exact, 2))
+    show_rating("Off by 0.02 (outside tolerance)", inst, round(exact, 2) + 0.02)
 
     print()
     print("=== compound_growth (forced monthly, m=12) ===")
@@ -322,6 +314,6 @@ if __name__ == "__main__":
         f"  A={p['target_amount']}, r={p['rate']}%, n={p['years']} yr"
         f"  →  P = {exact:.4f}"
     )
-    show(inst, "Exact float                    ", exact)
-    show(inst, "Rounded to 2dp                 ", round(exact, 2))
-    show(inst, "Off by 0.02 (outside tolerance)", round(exact, 2) + 0.02)
+    show_rating("Exact float                    ", inst, exact)
+    show_rating("Rounded to 2dp                 ", inst, round(exact, 2))
+    show_rating("Off by 0.02 (outside tolerance)", inst, round(exact, 2) + 0.02)

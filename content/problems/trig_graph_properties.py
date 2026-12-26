@@ -346,9 +346,9 @@ def solve_model(p: dict) -> ProblemModel:
 # ── Demo ───────────────────────────────────────────────────────────────────────
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     all_problems = {
         p.id: p
@@ -361,21 +361,13 @@ if __name__ == "__main__":
     }
     engine = Engine(registry=InMemoryRegistry(all_problems))
 
-    def show(label, instance, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
-
     print("=== trig_graph_amplitude ===")
     inst = engine.instantiate(trig_graph_amplitude.id, seed=1)
     p = inst.params
     print(f"  f(x)={p['a']}·sin({p['n']}x),  g(x)={p['b']}·cos({p['n']}x)")
     a_c, b_c = inst.verifier.canonicals
-    show("Correct  ", inst, a_c, b_c)
-    show("b wrong  ", inst, a_c, int(b_c) + 1)
+    show_rating("Correct  ", inst, a_c, b_c)
+    show_rating("b wrong  ", inst, a_c, int(b_c) + 1)
 
     print()
 
@@ -385,9 +377,9 @@ if __name__ == "__main__":
     print(f"  f(x) = {p['expr_latex']}")
     mn, mx = inst.verifier.canonicals
     print(f"  Range: [{mn}, {mx}]")
-    show("Correct        ", inst, mn, mx)
-    show("Swapped        ", inst, mx, mn)
-    show("Forgot offset  ", inst, sympy.Integer(-p["a"]), sympy.Integer(p["a"]))
+    show_rating("Correct        ", inst, mn, mx)
+    show_rating("Swapped        ", inst, mx, mn)
+    show_rating("Forgot offset  ", inst, sympy.Integer(-p["a"]), sympy.Integer(p["a"]))
 
     print()
 
@@ -400,8 +392,8 @@ if __name__ == "__main__":
     )
     lo, hi = inst.verifier.canonicals
     print(f"  Decreasing on ({lo}°, {hi}°)")
-    show("Correct  ", inst, lo, hi)
-    show("Swapped  ", inst, hi, lo)
+    show_rating("Correct  ", inst, lo, hi)
+    show_rating("Swapped  ", inst, hi, lo)
 
     print()
 
@@ -414,7 +406,7 @@ if __name__ == "__main__":
     )
     x1, x2 = inst.verifier.canonicals
     print(f"  Solutions: x ≈ {x1:.2f}°,  x ≈ {x2:.2f}°")
-    show("Both correct (exact)   ", inst, x1, x2)
-    show("Both correct (rounded) ", inst, round(x1, 1), round(x2, 1))
-    show("x1 off by 1°           ", inst, x1 + 1.0, x2)
-    show("Both wrong             ", inst, x1 + 2.0, x2 + 2.0)
+    show_rating("Both correct (exact)   ", inst, x1, x2)
+    show_rating("Both correct (rounded) ", inst, round(x1, 1), round(x2, 1))
+    show_rating("x1 off by 1°           ", inst, x1 + 1.0, x2)
+    show_rating("Both wrong             ", inst, x1 + 2.0, x2 + 2.0)

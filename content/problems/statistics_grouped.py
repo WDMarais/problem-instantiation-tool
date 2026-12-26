@@ -164,9 +164,9 @@ def model(p: dict) -> ProblemModel:
 
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     engine = Engine(registry=InMemoryRegistry({problem.id: problem}))
     instance = engine.instantiate(problem.id, seed=42)
@@ -184,44 +184,41 @@ if __name__ == "__main__":
     print(f"Pie angle (modal)     : {p['pie_angle']}°")
     print()
 
-    def show(label, *answers):
-        attempt = SolutionAttempt(steps=[SubmittedStep(a) for a in answers])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
-
-    show(
+    show_rating(
         "All correct                          ",
+        instance,
         p["least_freq_class"],
         p["percentile_class"],
         p["pie_angle"],
         True,
     )
-    show(
+    show_rating(
         "Wrong least-freq class               ",
+        instance,
         p["labels"][0],
         p["percentile_class"],
         p["pie_angle"],
         True,
     )
-    show(
+    show_rating(
         "Pie angle off by 1° (within tol)     ",
+        instance,
         p["least_freq_class"],
         p["percentile_class"],
         p["pie_angle"] + 1,
         True,
     )
-    show(
+    show_rating(
         "Pie angle off by 2° (outside tol)    ",
+        instance,
         p["least_freq_class"],
         p["percentile_class"],
         p["pie_angle"] + 2,
         True,
     )
-    show(
+    show_rating(
         "Student marks histogram wrong        ",
+        instance,
         p["least_freq_class"],
         p["percentile_class"],
         p["pie_angle"],

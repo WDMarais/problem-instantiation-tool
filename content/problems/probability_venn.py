@@ -109,20 +109,12 @@ prob_count_intersection = Problem(
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    from content.problems._demo import show_rating
     from problem_instantiation_tool.engine import Engine
     from problem_instantiation_tool.registry import InMemoryRegistry
-    from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
     all_problems = {p.id: p for p in [prob_venn_intersection, prob_count_intersection]}
     engine = Engine(registry=InMemoryRegistry(all_problems))
-
-    def show(label, instance, answer):
-        attempt = SolutionAttempt(steps=[SubmittedStep(answer)])
-        r = instance.verifier.rate(attempt)
-        print(
-            f"  {label}: {r.marks_awarded}/{r.marks_possible}  "
-            f"is_correct={r.is_correct}"
-        )
 
     print("=== prob_venn_intersection ===")
     inst = engine.instantiate(prob_venn_intersection.id, seed=42)
@@ -133,10 +125,10 @@ if __name__ == "__main__":
     )
     ans = inst.verifier.canonicals[0]
     print(f"  Answer: P(A∩B) = {ans}  ({float(ans):.2f})")
-    show("Correct (Rational)    ", inst, ans)
-    show("Correct (float str)   ", inst, str(float(ans)))
-    show("Correct (decimal str) ", inst, str(ans))
-    show("Wrong                 ", inst, ans + sympy.Rational(1, 20))
+    show_rating("Correct (Rational)    ", inst, ans)
+    show_rating("Correct (float str)   ", inst, str(float(ans)))
+    show_rating("Correct (decimal str) ", inst, str(ans))
+    show_rating("Wrong                 ", inst, ans + sympy.Rational(1, 20))
 
     print()
 
@@ -149,5 +141,5 @@ if __name__ == "__main__":
     )
     ans = inst.verifier.canonicals[0]
     print(f"  Answer: n(A∩B) = {ans}")
-    show("Correct (int)  ", inst, ans)
-    show("Wrong          ", inst, int(ans) + 5)
+    show_rating("Correct (int)  ", inst, ans)
+    show_rating("Wrong          ", inst, int(ans) + 5)
