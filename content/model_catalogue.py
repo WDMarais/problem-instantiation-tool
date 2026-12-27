@@ -49,6 +49,7 @@ from content.problems import (
     exponential_and_line,
     exponential_common_base,
     exponential_equation,
+    exponential_equation_lead,
     exponential_equation_two_unknowns,
     exponential_point_image,
     factorised_roots,
@@ -224,6 +225,9 @@ MODELS: dict[str, Family] = {
     ),
     "exponential_equation": Family(
         exponential_equation.model, exponential_equation.OPS
+    ),
+    "exponential_equation_lead": Family(
+        exponential_equation_lead.model, exponential_equation_lead.OPS
     ),
     "exponential_equation_split": Family(
         exponential_equation.split_model, exponential_equation.OPS

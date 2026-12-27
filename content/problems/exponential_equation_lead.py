@@ -25,15 +25,24 @@ source: 2·2^(2x) − 9·2^x + 4 = 0, u = 1/2 or 4, x = −1 or 2.
 Both-valid draws have one x negative and one non-negative; a rejected fraction
 leaves only the integer's x; a rejected integer leaves only the negative x. So
 neither "reject the smaller root" nor "x is never negative" passes.
+
+**The method as a model** (``model``) starts from the printed equation, not from the
+draw: the quadratic in u, its roots, the positive ones, and x from each. The memo's
+factorised line and its roots are one move, since the formula gives them as well.
 """
 
 from __future__ import annotations
 
 import random
+from collections import defaultdict
 
 import sympy
 
+from content.steps import exponents
+from problem_instantiation_tool.model import Ask, Move, ProblemModel, replay
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
+
+OPS = exponents.OPS
 
 _BASES = (2, 3, 5)
 
@@ -98,6 +107,47 @@ def _gen(rng: random.Random) -> dict:
         "equation_latex": equation_latex,
         "quadratic_latex": _fmt([(a, "u^2"), (b, "u"), (c, "")], dot=False) + " = 0",
     }
+
+
+def _asks(r) -> tuple[Ask, ...]:
+    """The one ask, each move's results read from ``r`` by name (``None`` while
+    ``model`` replays them)."""
+    return (
+        Ask(
+            "solve",
+            (
+                Move(
+                    "in_u",
+                    {"a": "a_coef", "b": "b_coef", "c": "c_coef"},
+                    {"in_u": r["in_u"]},
+                ),
+                Move(
+                    "u_roots", {"quadratic": "in_u"}, {"candidate_u": r["candidate_u"]}
+                ),
+                Move(
+                    "positive_only",
+                    {"values": "candidate_u"},
+                    {"valid_u": r["valid_u"]},
+                ),
+                Move(
+                    "equate_each",
+                    {"values": "valid_u", "base": "base"},
+                    {"x_roots": r["x_roots"]},
+                ),
+            ),
+            answers=("candidate_u", "valid_u", "x_roots"),
+        ),
+    )
+
+
+def model(params: dict) -> ProblemModel:
+    """The printed equation as a problem model: k, a, b and c, one ask. The results
+    are the ops' own, worked forwards from those four."""
+    givens = {name: params[name] for name in ("base", "a_coef", "b_coef", "c_coef")}
+    blank = ProblemModel(
+        "exponential_equation_lead", givens, _asks(defaultdict(lambda: None))
+    )
+    return ProblemModel("exponential_equation_lead", givens, _asks(replay(blank, OPS)))
 
 
 exponential_equation_lead = Problem(

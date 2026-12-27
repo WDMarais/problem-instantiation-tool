@@ -89,7 +89,7 @@ def test_common_base_a_bracket_slip_is_followed_through():
     assert (got["coeff"], got["power"]) == ("wrong", "follow_through")
 
 
-# ── a quadratic in k^x: exponential_equation, _split ──────────────────────────
+# ── a quadratic in k^x: exponential_equation, _lead, _split ──────────────────────────
 
 
 def _signed(text: str | None, bare: int = 1) -> int:
@@ -133,6 +133,29 @@ def test_quadratic_in_a_power_steps_match_the_printed_equation():
         k, b, c = int(got[1]), _signed(got[2]), _signed(got[3])
         assert m.givens == {"base": k, "b_coef": b, "c_coef": c}, seed
         _quadratic_steps_hold(seed, m, k, 1, lambda x: b * sympy.Integer(k) ** x, c)
+
+
+def test_lead_steps_match_the_printed_equation():
+    pid = "exponential_equation_lead"
+    _holds_together(pid)
+    for seed, _, m, printed in _drawn(pid):
+        got = re.fullmatch(
+            r"(\d+) \\cdot (\d)\^\{2x\}(?: ([+-] (?:\d+ \\cdot )?)\d\^\{x\})?"
+            r"(?: ([+-] \d+))? = 0",
+            printed,
+        )
+        assert got, printed
+        a, k, b, c = int(got[1]), int(got[2]), _signed(got[3]), _signed(got[4])
+        assert m.givens == {"base": k, "a_coef": a, "b_coef": b, "c_coef": c}, seed
+        _quadratic_steps_hold(seed, m, k, a, lambda x: b * sympy.Integer(k) ** x, c)
+
+
+def test_a_fraction_u_gives_a_negative_x_and_a_dropped_sign_is_wrong():
+    pid = "exponential_equation_lead"
+    m = next(m for *_, m, _ in _drawn(pid) if m.results()["x_roots"] == {-1})
+    k = m.givens["base"]
+    assert m.results()["valid_u"] == {sympy.Rational(1, k)}
+    assert _statuses(pid, m, {"x_roots": frozenset({1})})["x_roots"] == "wrong"
 
 
 def test_split_steps_match_the_printed_equation():
