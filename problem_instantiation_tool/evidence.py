@@ -12,7 +12,9 @@ Two sources:
   result. ``correct`` and ``follow_through`` pass (a move done right from the
   student's own earlier value is a move done right; the earlier move carries the
   fail), ``wrong`` fails, and ``missing`` gives no record: a box left blank says
-  nothing about the skill.
+  nothing about the skill. An answer typed into a scaffold (its form printed, the
+  numbers left out) is tagged ``scaffolded``: a pass there is weaker evidence than
+  one without, as the form was given.
 - ``from_self_mark``: a student's own mark for a sub-question against the memo.
   The page marks per sub-question, not per memo line, so the mark is spread over
   every move of the ask: full marks pass them all, anything less fails them all.
@@ -44,7 +46,8 @@ class SelfMarkError(ProblemEngineError):
 class Evidence:
     """One skill's outcome on one move of one attempt. ``status`` is the verdict it
     came from (``correct``, ``follow_through``, ``wrong``) or, for a self-mark,
-    ``self_full`` / ``self_short``."""
+    ``self_full`` / ``self_short``. ``scaffolded`` is whether the answer's form was
+    printed for the student, which makes a pass weaker evidence."""
 
     skill: str
     problem_id: str
@@ -54,6 +57,7 @@ class Evidence:
     outcome: str  # "pass" | "fail"
     source: str  # "check" | "self"
     status: str
+    scaffolded: bool = False
 
 
 _OUTCOME = {"correct": "pass", "follow_through": "pass", "wrong": "fail"}
@@ -72,9 +76,11 @@ def from_check(
     problem_id: str,
     seed: int,
     day: int,
+    scaffolded: bool = False,
 ) -> list[Evidence]:
     """One record per verdict that says something: every verdict but ``missing``,
-    in the verdicts' order."""
+    in the verdicts' order. ``scaffolded`` is how the answers were typed, and goes on
+    every record."""
     return [
         Evidence(
             skill=_skill(v.op, skills, problem_id),
@@ -85,6 +91,7 @@ def from_check(
             outcome=_OUTCOME[v.status],
             source="check",
             status=v.status,
+            scaffolded=scaffolded,
         )
         for v in verdicts
         if v.status != "missing"

@@ -1,0 +1,310 @@
+"""Scaffolded input for placement items (placement/scaffolds.py): what the boxes are,
+how typed parts become the values ``grade`` takes, and the mark a scaffolded pass
+carries.
+
+Answers are worked from what the card prints, not read off the model."""
+
+from __future__ import annotations
+
+import functools
+
+import pytest
+import sympy
+
+from content.graph.skills import NODES_OF, UNPLACED
+from content.model_catalogue import MODELS
+from placement.next_lines import next_lines
+from placement.scaffolds import (
+    COEFFICIENTS,
+    FORMS,
+    PRODUCT,
+    ROOTS,
+    VALUES,
+    NoScaffoldError,
+    ScaffoldError,
+    grade_scaffold,
+    has_scaffold,
+    read,
+    scaffold,
+)
+from problem_instantiation_tool.evidence import from_check
+from srs.items import qualify
+from worksheets.grading import ValueOverLimitError
+from worksheets.variants import variant
+
+x = sympy.Symbol("x")
+
+
+@functools.cache
+def _drawn(pid: str, seed: int):
+    return MODELS[pid].model(variant(pid, seed).params)
+
+
+def _scaffold(pid: str, seed: int, k: int, m: int | None = None, ask: str = "solve"):
+    return scaffold(next_lines(_drawn(pid, seed), ask, k, m))
+
+
+def _keys(sc):
+    return [b.key for b in sc.boxes()]
+
+
+def _marks(pid: str, sc, *texts):
+    graded = grade_scaffold(sc, MODELS[pid].ops, dict(zip(_keys(sc), texts)))
+    return {v.name: v.status for v in graded.verdicts}
+
+
+# ── k( )( ): quadratic_factor seed 1 is x² − 2x − 48 = 0, or (x − 8)(x + 6) = 0 ──
+
+
+def test_a_product_has_a_box_for_k_and_two_per_bracket():
+    sc = _scaffold("quadratic_factor", 1, 0)
+    (part,) = sc.parts
+    assert part.form == PRODUCT and part.letter == x
+    assert [(b.key, b.role) for b in part.boxes] == [
+        ("k", "k"),
+        ("factors.first.coefficient", "first.coefficient"),
+        ("factors.first.constant", "first.constant"),
+        ("factors.second.coefficient", "second.coefficient"),
+        ("factors.second.constant", "second.constant"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "brackets",
+    [("1", "-8", "1", "6"), ("1", "6", "1", "−8"), ("2/2", " -8 ", "1", "6")],
+)
+def test_the_brackets_are_right_in_either_order(brackets):
+    sc = _scaffold("quadratic_factor", 1, 0)
+    got = _marks("quadratic_factor", sc, "1", *brackets)
+    assert got == {"k": "correct", "factors": "correct"}
+
+
+def test_a_sign_slip_in_a_bracket_is_wrong_and_k_still_right():
+    sc = _scaffold("quadratic_factor", 1, 0)
+    got = _marks("quadratic_factor", sc, "1", "1", "8", "1", "-6")
+    assert got == {"k": "correct", "factors": "wrong"}
+
+
+def test_a_blank_coefficient_is_not_read_as_one():
+    sc = _scaffold("quadratic_factor", 1, 0)
+    typed = dict(zip(_keys(sc), ("1", "", "-8", "1", "6")))
+    graded = grade_scaffold(sc, MODELS["quadratic_factor"].ops, typed)
+    assert {v.name: v.status for v in graded.verdicts} == {
+        "k": "correct",
+        "factors": "missing",
+    }
+    assert graded.reading.unread == {"factors.first.coefficient": "left blank"}
+
+
+def test_a_product_whose_move_yields_no_constant_has_no_k_box():
+    # trinomial_factorise seed 1: 4x² + 9x + 5 = (4x + 5)(x + 1)
+    sc = _scaffold("trinomial_factorise", 1, 0, ask="factorise")
+    assert "k" not in [b.role for b in sc.boxes()]
+    got = _marks("trinomial_factorise", sc, "4", "5", "1", "1")
+    assert got == {"factors": "correct"}
+
+
+def test_one_bracket_typed_twice_is_a_repeated_factor():
+    sc = _scaffold("quadratic_factor", 1, 0)
+    values = read(sc, dict(zip(_keys(sc), ("1", "1", "3", "1", "3")))).values
+    assert values == {"k": 1, "factors": frozenset({x + 3})}
+
+
+def test_a_bracket_with_no_letter_in_it_is_wrong_not_a_crash():
+    sc = _scaffold("quadratic_factor", 1, 0, 1)
+    got = _marks("quadratic_factor", sc, "1", "0", "0", "0", "5", "8", "-6")
+    assert got == {"k": "correct", "factors": "wrong", "roots": "correct"}
+
+
+# ── two values: the same equation's roots, x = 8 or x = −6 ────────────────────
+
+
+@pytest.mark.parametrize(
+    "typed, status",
+    [
+        (("8", "-6"), "correct"),
+        (("x = -6", "x = 8"), "correct"),
+        (("-8", "6"), "wrong"),
+        (("8", ""), "wrong"),  # says 8 is the only root
+        (("8", "8"), "wrong"),
+        (("", ""), "missing"),
+        (("8", "y"), "missing"),  # unread, so nothing is claimed
+        (("8", "1/0"), "missing"),
+    ],
+)
+def test_two_roots(typed, status):
+    sc = _scaffold("quadratic_factor", 1, 1)
+    assert sc.parts[0].form == VALUES
+    assert _marks("quadratic_factor", sc, *typed) == {"roots": status}
+
+
+def test_a_blank_second_root_is_reported_so_a_page_can_ask():
+    sc = _scaffold("quadratic_factor", 1, 1)
+    reading = read(sc, {"roots.first": "8"})
+    assert reading.blank == ("roots.second",)
+    assert reading.unread == {}
+
+
+def test_one_surviving_root_still_shows_two_boxes_and_one_is_enough():
+    # surd_equation seed 1: √(12 − x) = x; 3 survives, −4 doesn't
+    sc = _scaffold("surd_equation", 1, 4)
+    assert len(sc.boxes()) == 2
+    assert _marks("surd_equation", sc, "3", "") == {"valid_roots": "correct"}
+    assert _marks("surd_equation", sc, "3", "3") == {"valid_roots": "correct"}
+    assert _marks("surd_equation", sc, "3", "-4") == {"valid_roots": "wrong"}
+
+
+def test_roots_right_from_the_students_own_brackets_are_follow_through():
+    sc = _scaffold("quadratic_factor", 1, 0, 1)
+    got = _marks("quadratic_factor", sc, "1", "1", "8", "1", "-6", "6", "-8")
+    assert got == {"k": "correct", "factors": "wrong", "roots": "follow_through"}
+
+
+# ── roots the model names smaller and larger: 1 ± √22/2 ──────────────────────
+
+
+@pytest.mark.parametrize(
+    "typed", [("1 - √(22)/2", "1 + √(22)/2"), ("1 + √(22)/2", "1 - √(22)/2")]
+)
+def test_the_formulas_roots_are_right_in_either_order(typed):
+    sc = _scaffold("quadratic_formula", 1, 1)
+    assert sc.parts[0].form == ROOTS
+    got = _marks("quadratic_formula", sc, *typed)
+    assert got == {"exact_small": "correct", "exact_large": "correct"}
+
+
+def test_a_lone_formula_root_or_one_that_is_not_real():
+    sc = _scaffold("quadratic_formula", 1, 1)
+    assert set(_marks("quadratic_formula", sc, "1", "").values()) == {"missing"}
+    assert set(_marks("quadratic_formula", sc, "√(-5)", "1").values()) == {"wrong"}
+
+
+# ── coefficient pairs ─────────────────────────────────────────────────────────
+
+
+def test_a_coefficient_pair_is_two_results_each_marked_alone():
+    sc = _scaffold("linear_expand", 1, 0)
+    (part,) = sc.parts
+    assert part.form == COEFFICIENTS
+    assert [(b.key, b.role) for b in part.boxes] == [
+        ("left_x", "letter"),
+        ("left_const", "constant"),
+    ]
+    # the printed −2(2x − 5) multiplied out is −4x + 10
+    got = _marks("linear_expand", sc, "-4", "10")
+    assert got == {"left_x": "correct", "left_const": "correct"}
+    assert _marks("linear_expand", sc, "4", "") == {
+        "left_x": "wrong",
+        "left_const": "missing",
+    }
+
+
+def test_a_side_with_a_letter_in_it_takes_an_expression():
+    # linear_literal seed 1 gathers to 3x = 4q
+    sc = _scaffold("linear_literal", 1, 0)
+    assert [(b.role, b.takes) for b in sc.boxes()] == [
+        ("letter", "number"),
+        ("other_side", "expression"),
+    ]
+    got = _marks("linear_literal", sc, "3", "4q")
+    assert got == {"x_coeff": "correct", "rest": "correct"}
+
+
+# ── every form in the table ───────────────────────────────────────────────────
+
+
+@functools.cache
+def _scaffolded_items():
+    """Every one-move item with a form, at seeds 1 to 8 of the families that have
+    one, with its skill."""
+    out = []
+    for pid, fam in MODELS.items():
+        skills = qualify(fam.ops, pid)
+        if not FORMS.keys() & set(skills.values()):
+            continue
+        for seed in range(1, 9):
+            model = _drawn(pid, seed)
+            for a in model.asks:
+                for k, mv in enumerate(a.moves):
+                    if skills[mv.op] in FORMS:
+                        out.append((skills[mv.op], pid, next_lines(model, a.key, k)))
+    return out
+
+
+def test_every_form_is_a_skill_the_graph_join_knows_and_some_draw_uses():
+    assert set(FORMS) <= set(NODES_OF) | set(UNPLACED)
+    assert set(FORMS) == {skill for skill, _, _ in _scaffolded_items()}
+
+
+def _typed_right(sc):
+    """The expected values as a student would type them, box by box."""
+    want = sc.item.expected()
+    out = []
+    for part in sc.parts:
+        if part.form == PRODUCT:
+            *constant, factors = part.results
+            out += [want[k] for k in constant]
+            brackets = sorted(want[factors], key=str)
+            for f in (brackets * 2)[:2]:
+                out += [f.coeff(part.letter, 1), f.coeff(part.letter, 0)]
+        elif part.form == VALUES:
+            values = list(want[part.results[0]])
+            assert 1 <= len(values) <= 2, part  # two boxes hold every draw
+            out += (values * 2)[:2]
+        else:
+            out += [want[n] for n in part.results]
+    return [str(v) for v in out]
+
+
+def test_the_right_answer_typed_into_its_boxes_is_correct_everywhere():
+    for skill, pid, item in _scaffolded_items():
+        sc = scaffold(item)
+        keys = _keys(sc)
+        assert len(set(keys)) == len(keys), skill
+        got = _marks(pid, sc, *_typed_right(sc))
+        assert set(got.values()) == {"correct"}, (skill, pid, got)
+
+
+def test_the_boxes_do_not_depend_on_the_draw():
+    shapes: dict = {}
+    for skill, pid, item in _scaffolded_items():
+        sc = scaffold(item)
+        key = (skill, pid, item.ask, item.k)
+        shapes.setdefault(key, set()).add(sc.boxes())
+    assert all(len(s) == 1 for s in shapes.values()), shapes
+
+
+# ── refusals, and the mark on the evidence ────────────────────────────────────
+
+
+def test_a_move_with_no_form_is_refused_by_name():
+    # surd_equation's first move isolates the surd: an expression, no form
+    item = next_lines(_drawn("surd_equation", 1), "solve", 0)
+    assert not has_scaffold(item)
+    with pytest.raises(NoScaffoldError, match="isolate_radical"):
+        scaffold(item)
+
+
+def test_text_for_a_box_that_is_not_there_is_refused():
+    with pytest.raises(ScaffoldError, match="roots.third"):
+        read(_scaffold("quadratic_factor", 1, 1), {"roots.third": "1"})
+
+
+def test_a_value_past_the_readers_limits_is_refused():
+    with pytest.raises(ValueOverLimitError):
+        read(_scaffold("quadratic_factor", 1, 1), {"roots.first": "9" * 5000})
+
+
+def test_a_scaffolded_pass_is_marked_on_its_evidence():
+    pid = "quadratic_factor"
+    ops = MODELS[pid].ops
+    sc = _scaffold(pid, 1, 1)
+    graded = grade_scaffold(sc, ops, {"roots.first": "8", "roots.second": "-6"})
+    where = dict(problem_id=pid, seed=1, day=0)
+    skills = qualify(ops, pid)
+    (with_boxes,) = from_check(
+        graded.verdicts, skills, scaffolded=graded.scaffolded, **where
+    )
+    (bare,) = from_check(graded.verdicts, skills, **where)
+    assert with_boxes.outcome == bare.outcome == "pass"
+    assert with_boxes.scaffolded and not bare.scaffolded
