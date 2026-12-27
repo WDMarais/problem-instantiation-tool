@@ -2,7 +2,8 @@
 Steps for a line solved simultaneously with a second equation, as an op catalogue
 (``OPS``) the problem models' moves name. The second is a curve y = f(x)
 (``equated``), a second-degree equation Ax² + Bxy + Cy² = D (``made_subject``,
-``put_in``) or a reciprocal equation p/x + q/y = k.
+``put_in``), a reciprocal equation p/x + q/y = k, or an equation in x and y with both
+letters on both sides, the two stated in words (``more_or_less``, ``put_in_sides``).
 
 With the reciprocal equation the line is u + b·v = c, with u (one of x, y) the
 letter whose coefficient is 1, so isolating it stays fraction-free. Substituting
@@ -19,6 +20,13 @@ from content.steps.exact import exact
 from problem_instantiation_tool.model import Op
 
 X, Y = sympy.symbols("x y")
+
+
+MORE, LESS, EQUAL = "more", "less", "equal"  # how a sentence compares two amounts
+
+
+class UnknownComparisonError(ValueError):
+    """``more_or_less`` was given a word it has no sign for."""
 
 
 class NotRationalRootsError(ValueError):
@@ -49,6 +57,21 @@ def put_in(expression, sub, isolate: str) -> sympy.Expr:
     are: x² + xy with y = 3 - 2x gives x² + x(3 - 2x)."""
     u, _ = letters(isolate)
     return exact(expression).subs(u, exact(sub))
+
+
+def more_or_less(than, amount, how: str) -> sympy.Expr:
+    """What "``amount`` more (less) than ``than``" is, as an expression."""
+    if how not in (MORE, LESS, EQUAL):
+        raise UnknownComparisonError(f"{how!r}")
+    if how == EQUAL:
+        return exact(than)
+    return exact(than) + (exact(amount) if how == MORE else -exact(amount))
+
+
+def put_in_sides(left, right, sub, isolate: str) -> tuple[sympy.Expr, sympy.Expr]:
+    """Both sides of an equation in x and y with u replaced by ``sub``, the brackets
+    left as they are: 5xy = x² + 6 with x = y + 2 gives 5y(y + 2) and (y + 2)² + 6."""
+    return put_in(left, sub, isolate), put_in(right, sub, isolate)
 
 
 def equated(curve, line) -> tuple[sympy.Expr, sympy.Expr]:
@@ -145,6 +168,11 @@ OPS: dict[str, Op] = {
     "equated": equated,
     "made_subject": lambda a, b, c, isolate: (made_subject(a, b, c, isolate),),
     "put_in": lambda expression, sub, isolate: (put_in(expression, sub, isolate),),
+    "more_or_less": lambda than, amount, how: (more_or_less(than, amount, how),),
+    "put_in_sides": put_in_sides,
+    # ``expanded`` where neither side need have like terms (5y² + 10y = y² + 6), so
+    # a step of its own: it is not always collecting
+    "expanded_sides": lambda left, right, isolate: expanded(left, right, isolate),
     "isolated": lambda b, c, isolate: (isolated(b, c, isolate),),
     "substituted": lambda p, q, sub, isolate: (substituted(p, q, sub, isolate),),
     "cleared": cleared,

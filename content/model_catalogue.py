@@ -77,6 +77,7 @@ from content.problems import (
     monthly_growth_rate,
     motion_calculus,
     nonlinear_simultaneous,
+    nonlinear_simultaneous_words,
     ogive_reading,
     parabola_and_exponential,
     parabola_and_line,
@@ -340,6 +341,9 @@ MODELS: dict[str, Family] = {
     ),
     "nonlinear_simultaneous_conic": Family(
         nonlinear_simultaneous.conic_model, nonlinear_simultaneous.CONIC_OPS
+    ),
+    "nonlinear_simultaneous_words": Family(
+        nonlinear_simultaneous_words.model, nonlinear_simultaneous_words.OPS
     ),
     "ogive_reading": Family(ogive_reading.model, ogive_reading.OPS),
     "parabola_and_exponential": Family(

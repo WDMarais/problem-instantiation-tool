@@ -24,6 +24,10 @@ sum of 2 and y; five times xy is 6 more than x²; (3; 1) and (−1/2; −5/2).
 Engine-graded: the y-values (1) and the pairs (1), the memo's last two ticks.
 Hand-marked: the two equations from the words, the substitution and the standard
 form (4).
+
+The method is also a model (``model``). Each sentence's subject is a given (x, and n
+times xy) and the move is what the sentence says it equals: an equation has many true
+forms, and "x = □" and "5xy = □" each have one.
 """
 
 from __future__ import annotations
@@ -32,6 +36,8 @@ import random
 
 import sympy
 
+from content.steps import simultaneous
+from problem_instantiation_tool.model import Ask, Move, ProblemModel, replay
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 _x, _y = sympy.symbols("x y")
@@ -118,3 +124,86 @@ nonlinear_simultaneous_words = Problem(
         marks=6,  # two equations, substitution, standard form (hand); y, pairs
     ),
 )
+
+
+OPS = {
+    k: simultaneous.OPS[k]
+    for k in (
+        "more_or_less",
+        "put_in_sides",
+        "expanded_sides",
+        "one_side",
+        "roots",
+        "pairs",
+    )
+}
+
+
+def _asks(r: dict) -> tuple[Ask, ...]:
+    """The one ask, each move's results read from ``r`` by name."""
+
+    def move(op: str, inputs: dict, *results: str) -> Move:
+        return Move(op, inputs, {n: r.get(n) for n in results})
+
+    x_alone = {"isolate": "isolate"}
+    moves = (
+        move(
+            "more_or_less",
+            {"than": "y", "amount": "x_amount", "how": "x_how"},
+            "sub",
+        ),
+        move(
+            "more_or_less",
+            {"than": "square", "amount": "product_amount", "how": "product_how"},
+            "product_is",
+        ),
+        move(
+            "put_in_sides",
+            {"left": "product", "right": "product_is", "sub": "sub", **x_alone},
+            "left_in_y",
+            "right_in_y",
+        ),
+        move(
+            "expanded_sides",
+            {"left": "left_in_y", "right": "right_in_y", **x_alone},
+            "left_terms",
+            "right_terms",
+        ),
+        move(
+            "one_side",
+            {"left_terms": "left_terms", "right_terms": "right_terms", **x_alone},
+            "quadratic",
+        ),
+        move("roots", {"quadratic": "quadratic", **x_alone}, "y_values"),
+        move(
+            "pairs", {"values": "y_values", "sub": "sub", **x_alone}, "solution_pairs"
+        ),
+    )
+    return (Ask("solve", moves, answers=("y_values", "solution_pairs")),)
+
+
+def _how(signed: int) -> str:
+    if signed == 0:
+        return simultaneous.EQUAL
+    return simultaneous.MORE if signed > 0 else simultaneous.LESS
+
+
+def model(params: dict) -> ProblemModel:
+    """The two printed sentences as a problem model: x is ``x_amount`` more (or less)
+    than y, and n times xy is ``product_amount`` more (or less) than, or equal to, the
+    square of x or of y. Each sentence to an equation, the first into the second,
+    multiplied out, one side, y, then x from the first."""
+    n, k, d = params["n"], params["k"], params["d"]
+    givens = {
+        "y": _y,
+        "x_amount": abs(k),
+        "x_how": _how(k),
+        "product": n * _x * _y,
+        "square": (_x if params["square"] == "x" else _y) ** 2,
+        "product_amount": abs(d),
+        "product_how": _how(d),
+        "isolate": "x",
+    }
+    pid = nonlinear_simultaneous_words.id
+    blank = ProblemModel(pid, givens, _asks({}))
+    return ProblemModel(pid, givens, _asks(replay(blank, OPS)))

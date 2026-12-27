@@ -127,6 +127,7 @@ FORMS: dict[str, Form] = {
     "sequences.quad_general_term": _QUADRATIC,
     # □x² + □x + □ on each side
     "simultaneous.expanded": Form(TERMS),
+    "simultaneous.expanded_sides": Form(TERMS),
     # (□, □) and (□, □)
     "simultaneous.pairs": Form(PAIRS),
     "cubic.points_on": Form(PAIRS),

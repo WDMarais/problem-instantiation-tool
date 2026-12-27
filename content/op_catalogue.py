@@ -543,6 +543,15 @@ MEANINGS: dict[str, str] = {
     "simultaneous.put_in": (
         "an expression in x and y with one letter replaced, brackets kept"
     ),
+    "simultaneous.more_or_less": (
+        "an amount more or less than something, in words, as an expression"
+    ),
+    "simultaneous.put_in_sides": (
+        "both sides of an equation in x and y with one letter replaced, brackets kept"
+    ),
+    "simultaneous.expanded_sides": (
+        "both sides multiplied out, as coefficients; there may be no like terms"
+    ),
     "simultaneous.equated": "a curve y = f(x) with y replaced by the line's expression",
     "simultaneous.substituted": "p/x + q/y with one letter replaced, from the line",
     "simultaneous.cleared": "both sides times xy: no fractions, brackets kept",
