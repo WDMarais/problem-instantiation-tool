@@ -329,6 +329,16 @@ def test_a_blank_second_pair_is_reported_and_a_half_pair_is_unread():
     assert half.unread == {"solution_pairs.second.y": "left blank"}
 
 
+def test_turning_points_take_the_same_boxes():
+    # f = 2x³ − 54x + 1 turns at x = ±3: f(3) = −107 and f(−3) = 109
+    pid = "cubic_stationary_points"
+    sc = _scaffold(pid, 1, 2, ask="turning_points")
+    assert sc.parts[0].form == PAIRS
+    for typed in (("3", "-107", "-3", "109"), ("-3", "109", "3", "-107")):
+        assert _marks(pid, sc, *typed) == {"tp_coords": "correct"}
+    assert _marks(pid, sc, "3", "109", "-3", "-107") == {"tp_coords": "wrong"}
+
+
 # ── coefficient triples: x² + x(7 − 2x) − (7 − 2x)² = −5x² + 35x − 49, and 11 ──
 
 
@@ -422,7 +432,11 @@ def _scaffolded_items():
 
 
 # calculus and sequences: not in the prerequisite graph yet, which is algebra only
-_OUTSIDE_THE_GRAPH = {"cubic.derivative", "sequences.quad_general_term"}
+_OUTSIDE_THE_GRAPH = {
+    "cubic.derivative",
+    "cubic.points_on",
+    "sequences.quad_general_term",
+}
 
 
 def test_every_form_is_a_skill_the_graph_join_knows_and_some_draw_uses():

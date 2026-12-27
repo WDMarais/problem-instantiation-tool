@@ -129,6 +129,7 @@ FORMS: dict[str, Form] = {
     "simultaneous.expanded": Form(TERMS),
     # (□, □) and (□, □)
     "simultaneous.pairs": Form(PAIRS),
+    "cubic.points_on": Form(PAIRS),
     # □x² + □x + □ or □x + □
     "cubic.derivative": Form(BY_DEGREE),
     # a pair of coefficients
