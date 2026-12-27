@@ -283,6 +283,7 @@ NODES: list[Node] = [
         "idea.sign_of_product",
         "the sign of a product from the signs of its factors",
         caps_grade=11,
+        probes=("factorise_sign_case",),
     ),
     Node(
         "idea.squaring_adds_roots",
@@ -342,7 +343,7 @@ NODES: list[Node] = [
         },
         attached=(Attachment("special_case_of", "factorise.trinomial", "a = 1"),),
         caps_grade=9,
-        probes=("monic_factorise", "factorise_enumerate", "factorise_sign_case"),
+        probes=("monic_factorise", "factorise_enumerate"),
     ),
     Node(
         "fraction.lcd",
@@ -369,6 +370,7 @@ NODES: list[Node] = [
         "number.factor_pairs",
         "every pair of whole numbers whose product is a given number",
         caps_grade=7,
+        probes=("factorise_enumerate",),
     ),
     Node(
         "number.hcf",

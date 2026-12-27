@@ -13,7 +13,9 @@ is three ops: ``common_factor`` (c = 0), ``difference_of_squares`` (b = 0) and
 
 The monic method, x² + bx + c = (x − m)(x − n), goes the long way round: m + n = −b
 and mn = c are read off the coefficients, m and n found from them, and the brackets
-written. m and n are held as a set, since either can be called m. Values are exact.
+written. m and n are held as a set, since either can be called m. On the way to them,
+``factor_pairs`` lists the pairs to search, and ``signs_of_product`` with
+``sign_case`` says which signs m and n have. Values are exact.
 """
 
 from __future__ import annotations
@@ -25,6 +27,9 @@ from problem_instantiation_tool.model import Op
 
 X = sympy.Symbol("x")
 
+SAME, OPPOSITE = "same sign", "opposite signs"
+BOTH_POSITIVE, BOTH_NEGATIVE = "both positive", "both negative"
+
 
 class FactoriseShapeError(ValueError):
     """The quadratic is not the shape the op factorises: a trinomial op given a
@@ -33,6 +38,12 @@ class FactoriseShapeError(ValueError):
 
 class NotFactorisableError(ValueError):
     """The quadratic has no linear factors over the rationals."""
+
+
+class NoSignCaseError(ValueError):
+    """No two non-zero numbers have the signs asked for: a product of 0, two numbers
+    of the same sign adding to 0, or a name that is neither ``SAME`` nor
+    ``OPPOSITE``."""
 
 
 class NoWholePairError(ValueError):
@@ -78,6 +89,34 @@ def sum_and_product(b, c) -> tuple[sympy.Expr, sympy.Expr]:
     return -exact(b), exact(c)
 
 
+def factor_pairs(mn) -> frozenset:
+    """Every pair of whole numbers (signs left off) whose product is |mn|, each pair a
+    set, so 3 × 3 is {3}."""
+    n = exact(mn)
+    if not n.is_Integer or n == 0:
+        raise NoWholePairError(f"product {n}: not a non-zero whole number")
+    return frozenset(frozenset({d, abs(n) / d}) for d in sympy.divisors(n))
+
+
+def signs_of_product(mn) -> str:
+    """Whether m and n have the same sign (mn > 0) or opposite signs (mn < 0)."""
+    product = exact(mn)
+    if product == 0:
+        raise NoSignCaseError("mn = 0: m or n is 0")
+    return SAME if product > 0 else OPPOSITE
+
+
+def sign_case(signs, m_plus_n) -> str:
+    """The signs of m and n: two of the same sign have their sum's sign; for opposite
+    signs the sum decides nothing."""
+    if signs == OPPOSITE:
+        return OPPOSITE
+    total = exact(m_plus_n)
+    if signs != SAME or total == 0:
+        raise NoSignCaseError(f"{signs!r} with m + n = {total}")
+    return BOTH_POSITIVE if total > 0 else BOTH_NEGATIVE
+
+
 def m_and_n(mn, m_plus_n) -> frozenset:
     """The two whole numbers with product mn and sum m + n (one, when they are
     equal)."""
@@ -98,6 +137,9 @@ OPS: dict[str, Op] = {
     "common_factor": common_factor,
     "difference_of_squares": difference_of_squares,
     "sum_and_product": sum_and_product,
+    "factor_pairs": lambda mn: (factor_pairs(mn),),
+    "signs_of_product": lambda mn: (signs_of_product(mn),),
+    "sign_case": lambda signs, m_plus_n: (sign_case(signs, m_plus_n),),
     "m_and_n": lambda mn, m_plus_n: (m_and_n(mn, m_plus_n),),
     "brackets": lambda pair: (brackets(pair),),
 }

@@ -84,6 +84,13 @@ NODES_OF: dict[str, dict[str, str]] = {
     "factorising.m_and_n": {
         "factorise.trinomial_monic": "m and n found from their product and sum",
     },
+    # factorise_enumerate and factorise_sign_case: steps inside that search
+    "factorising.factor_pairs": {
+        "number.factor_pairs": "every pair of whole numbers with product |mn| listed",
+    },
+    "factorising.signs_of_product": {
+        "idea.sign_of_product": "mn > 0: m and n have the same sign; mn < 0: opposite",
+    },
     # ── end of stream F ──
     # ── run 8, stream L: linear (write only under your own) ──
     # ── end of stream L ──
@@ -103,6 +110,10 @@ UNPLACED: dict[str, str] = {
         "m + n = −b and mn = c read off the coefficients: sets up "
         "factorise.trinomial_monic, but a pass would credit its search and the factor "
         "pairs under it"
+    ),
+    "factorising.sign_case": (
+        "both positive or both negative from the sum's sign: no node for the sign of "
+        "a sum, and it finds neither m nor n"
     ),
     "factorising.brackets": (
         "(x − m)(x − n) written from m and n already found: no search left in it"

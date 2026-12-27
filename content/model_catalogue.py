@@ -49,6 +49,7 @@ from content.problems import (
     exponential_and_line,
     exponential_equation_two_unknowns,
     exponential_point_image,
+    factorise_skills,
     factorised_roots,
     fraction_tree_complete,
     geo_sigma_upper_limit,
@@ -224,6 +225,12 @@ MODELS: dict[str, Family] = {
     ),
     "exponential_point_image": Family(
         exponential_point_image.model, exponential_point_image.OPS
+    ),
+    "factorise_enumerate": Family(
+        factorise_skills.enumerate_model, factorise_skills.OPS
+    ),
+    "factorise_sign_case": Family(
+        factorise_skills.sign_case_model, factorise_skills.OPS
     ),
     "factorised_roots": Family(factorised_roots.model, factorised_roots.OPS),
     "fraction_tree_complete": Family(

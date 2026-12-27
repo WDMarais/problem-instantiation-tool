@@ -212,6 +212,15 @@ MEANINGS: dict[str, str] = {
     "factorising.sum_and_product": (
         "m + n = −b and mn = c, read off x² + bx + c = (x − m)(x − n)"
     ),
+    "factorising.factor_pairs": (
+        "every pair of whole numbers with a given product, signs left off"
+    ),
+    "factorising.signs_of_product": (
+        "whether m and n have the same sign or opposite signs, from the sign of mn"
+    ),
+    "factorising.sign_case": (
+        "both positive, both negative or opposite signs: the same sign is the sum's"
+    ),
     "factorising.m_and_n": "the two whole numbers with a given product and sum",
     "factorising.brackets": "the brackets (x − m) and (x − n) from m and n",
     # ── hyperbola (y = a/(x − m) + q) ──────────────────────────────────────────
