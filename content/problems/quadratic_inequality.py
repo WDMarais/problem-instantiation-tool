@@ -90,18 +90,27 @@ def _asks(r: dict) -> tuple[Ask, ...]:
     )
 
 
-def model(params: dict) -> ProblemModel:
-    """The printed inequality (``quadratic_inequality``) as a problem model: factors,
-    critical values, then the sign analysis. It starts from the "against 0" form (the
-    ``standard`` display); the results are replayed from the givens, so the draw
-    stores nothing for them."""
+def _model(problem_id: str, params: dict) -> ProblemModel:
+    """The printed inequality as a problem model: factors, critical values, then the
+    sign analysis. It starts from the "against 0" form (the ``standard`` display); the
+    results are replayed from the givens, so the draw stores nothing for them."""
     a, b, c = params["a"], params["b"], params["c"]
     givens = {
         "quadratic": a * _x**2 + b * _x + c,
         "relation": _RELATIONS[params["direction"]],
     }
-    blank = ProblemModel("quadratic_inequality", givens, _asks({}))
-    return ProblemModel("quadratic_inequality", givens, _asks(replay(blank, OPS)))
+    blank = ProblemModel(problem_id, givens, _asks({}))
+    return ProblemModel(problem_id, givens, _asks(replay(blank, OPS)))
+
+
+def model(params: dict) -> ProblemModel:
+    """``quadratic_inequality``: whole critical values."""
+    return _model("quadratic_inequality", params)
+
+
+def rational_model(params: dict) -> ProblemModel:
+    """``quadratic_inequality_rational``: the same moves, the factors not monic."""
+    return _model("quadratic_inequality_rational", params)
 
 
 def _tex(v) -> str:

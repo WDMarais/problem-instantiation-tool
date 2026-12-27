@@ -320,6 +320,9 @@ MODELS: dict[str, Family] = {
     "quadratic_inequality": Family(
         quadratic_inequality.model, quadratic_inequality.OPS
     ),
+    "quadratic_inequality_rational": Family(
+        quadratic_inequality.rational_model, quadratic_inequality.OPS
+    ),
     "quotient_identity": Family(quotient_identity.model, quotient_identity.OPS),
     "ratio_double_reduction": Family(
         ratio_double_reduction.model, ratio_double_reduction.OPS
