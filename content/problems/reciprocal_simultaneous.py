@@ -6,9 +6,9 @@ Printed: a line u + b·v = c, where u is x or y (the letter with coefficient 1),
 and p/x + q/y = k. Asked: solve for x and y.
 
 **The method is the model.** Isolate u from the line; substitute it into the
-reciprocal equation; multiply through by xy to clear the fractions, which leaves
-a quadratic in v; factorise it for v's values; put each back into the line for
-its partner. The pairs are the answer.
+reciprocal equation; multiply through by xy to clear the fractions; multiply out
+the brackets; bring it to one side, a quadratic in v; factorise it for v's values;
+put each back into the line for its partner. The pairs are the answer.
 
 **The draw.** b is ±1 to ±3; c is −9 to 9; p and q are ±1 or ±2 and k is ±1 to
 ±4, with no common factor across p, q and k. Which letter has coefficient 1 is
@@ -58,7 +58,7 @@ class NotSolvableError(ValueError):
 
 def _asks(r) -> tuple[Ask, ...]:
     """The one ask, each move's results read from ``r`` by name (``None`` while
-    the generator replays them)."""
+    they are being worked out)."""
     return (
         Ask(
             "solve",
@@ -69,8 +69,42 @@ def _asks(r) -> tuple[Ask, ...]:
                     {"sub": r["sub"]},
                 ),
                 Move(
+                    "substituted",
+                    {"p": "p", "q": "q", "sub": "sub", "isolate": "isolate"},
+                    {"in_one_letter": r["in_one_letter"]},
+                ),
+                Move(
                     "cleared",
-                    {"p": "p", "q": "q", "k": "k", "sub": "sub", "isolate": "isolate"},
+                    {
+                        "in_one_letter": "in_one_letter",
+                        "k": "k",
+                        "sub": "sub",
+                        "isolate": "isolate",
+                    },
+                    {
+                        "cleared_left": r["cleared_left"],
+                        "cleared_right": r["cleared_right"],
+                    },
+                ),
+                Move(
+                    "expanded",
+                    {
+                        "left": "cleared_left",
+                        "right": "cleared_right",
+                        "isolate": "isolate",
+                    },
+                    {
+                        "left_terms": r["left_terms"],
+                        "right_terms": r["right_terms"],
+                    },
+                ),
+                Move(
+                    "one_side",
+                    {
+                        "left_terms": "left_terms",
+                        "right_terms": "right_terms",
+                        "isolate": "isolate",
+                    },
                     {"quadratic": r["quadratic"]},
                 ),
                 Move(
@@ -95,6 +129,15 @@ def _asks(r) -> tuple[Ask, ...]:
 
 
 _GIVENS = ("b", "c", "p", "q", "k", "isolate")
+# the results the card reads, kept in the params; the model works out the rest
+_STORED = ("sub", "quadratic", "values", "solution_pairs", "x_values", "y_values")
+
+
+def _worked(drawn: dict) -> dict:
+    """Every move's result, from the givens."""
+    givens = {key: drawn[key] for key in _GIVENS}
+    blank = _asks(defaultdict(lambda: None))
+    return replay(ProblemModel("reciprocal_simultaneous", givens, blank), OPS)
 
 
 def model(params: dict) -> ProblemModel:
@@ -102,18 +145,14 @@ def model(params: dict) -> ProblemModel:
     return ProblemModel(
         problem_id="reciprocal_simultaneous",
         givens={key: params[key] for key in _GIVENS},
-        asks=_asks(params),
+        asks=_asks(_worked(params)),
     )
 
 
 def _solve(drawn: dict) -> dict:
-    blank = ProblemModel(
-        "reciprocal_simultaneous",
-        {key: drawn[key] for key in _GIVENS},
-        _asks(defaultdict(lambda: None)),
-    )
     try:
-        out = replay(blank, OPS)
+        worked = _worked(drawn)
+        out = {name: worked[name] for name in _STORED}
     except simultaneous.NotRationalRootsError as e:
         raise NotSolvableError(str(e)) from e
     for x, y in out["solution_pairs"]:

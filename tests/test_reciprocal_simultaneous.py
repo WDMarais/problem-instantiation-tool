@@ -20,8 +20,9 @@ from sympy.parsing.sympy_parser import (
 from content.problems import reciprocal_simultaneous as module
 from content.problems.reciprocal_simultaneous import reciprocal_simultaneous
 from content.scope.reciprocal_simultaneous import reciprocal_simultaneous_in_scope
+from placement.probes import items_for
 from problem_instantiation_tool.engine import Engine
-from problem_instantiation_tool.model import replay, same
+from problem_instantiation_tool.model import check, replay, same
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 from worksheets.templates.algebra import template_reciprocal_simultaneous as template
@@ -122,6 +123,59 @@ def test_replaying_the_ops_gives_every_stored_result():
         got = replay(m, module.OPS)
         for name, value in m.results().items():
             assert same(got[name], value), (seed, name)
+
+
+def test_each_step_to_the_quadratic_holds_on_the_printed_system():
+    # each step's equation, as left - right, against the printed one with the line
+    # put in: the same, then times xy; expanded and one-sided it is still zero there
+    for seed, inst in _all(80):
+        m = module.model(inst.params)
+        r = m.results()
+        line, (p, q, k) = _read(template(inst.params))
+        u, v = (X, Y) if m.givens["isolate"] == "x" else (Y, X)
+        (sub,) = sympy.solve(line, u)
+        printed = (p / X + q / Y - k).subs(u, sub)
+        assert same(r["in_one_letter"] - k, printed), seed
+        times_xy = sympy.expand(sympy.cancel(printed * v * sub))
+        assert same(r["cleared_left"] - r["cleared_right"], times_xy), seed
+        # the bracket is still there on both sides, not yet added up
+        assert r["cleared_left"].has(sub) and r["cleared_right"].has(sub), seed
+        left, right = (
+            sum(c * v**n for c, n in zip(r[side], (2, 1, 0)))
+            for side in ("left_terms", "right_terms")
+        )
+        assert same(left, r["cleared_left"]) and same(right, r["cleared_right"]), seed
+        ratio = sympy.cancel(times_xy / r["quadratic"])
+        assert ratio.is_Rational and ratio != 0, seed
+        assert sympy.Poly(r["quadratic"], v).LC() > 0, seed
+
+
+def test_each_step_gives_its_node_an_item():
+    for node, asked in (
+        ("substitute.eliminate", ("in_one_letter",)),
+        ("rearrange.clear_fractions", ("cleared_left", "cleared_right")),
+        ("rearrange.expand", ("left_terms", "right_terms")),
+        ("algebra.collect_like_terms", ("left_terms", "right_terms")),
+        ("rearrange.standard_form.quadratic", ("quadratic",)),
+    ):
+        items = [
+            i
+            for i in items_for(node, 1)
+            if i.model.problem_id == reciprocal_simultaneous.id
+        ]
+        assert [i.asked_names() for i in items] == [asked], node
+
+
+def test_a_sign_slip_in_expanding_is_followed_to_the_quadratic():
+    # the source: 1/x - 1/y = -1 with x = 2 - 2y is y - (2 - 2y) = -y(2 - 2y), so
+    # 3y - 2 = 2y^2 - 2y; with -(2 - 2y) opened as -2 - 2y, -y - 2 = 2y^2 - 2y
+    m = module.model(module.source_params())
+    r = m.results()
+    assert (r["left_terms"], r["right_terms"]) == ((0, 3, -2), (2, -2, 0))
+    typed = {"left_terms": (0, -1, -2), "quadratic": 2 * Y**2 - Y + 2}
+    got = {v.name: v.status for v in check(m, module.OPS, typed)}
+    assert got["left_terms"] == "wrong"
+    assert got["quadratic"] == "follow_through"
 
 
 def test_draws_reach_every_shape():

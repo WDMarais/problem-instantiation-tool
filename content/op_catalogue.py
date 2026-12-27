@@ -457,10 +457,12 @@ MEANINGS: dict[str, str] = {
     # ── simultaneous equations ────────────────────────────────────────────────
     "simultaneous.isolated": "one letter made the subject of the linear equation",
     "simultaneous.equated": "a curve y = f(x) with y replaced by the line's expression",
-    "simultaneous.cleared": (
-        "the other equation with that letter replaced, fractions cleared, as a "
-        "quadratic"
+    "simultaneous.substituted": "p/x + q/y with one letter replaced, from the line",
+    "simultaneous.cleared": "both sides times xy: no fractions, brackets kept",
+    "simultaneous.expanded": (
+        "both sides multiplied out and like terms added, as coefficients"
     ),
+    "simultaneous.one_side": "two expanded sides as one quadratic equal to 0",
     "simultaneous.roots": "the quadratic's rational roots",
     "simultaneous.pairs": "each root put back into the line: the solutions as pairs",
     "simultaneous.coordinates": "the solutions' x-values and y-values, apart",

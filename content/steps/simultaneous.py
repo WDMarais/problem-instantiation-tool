@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import sympy
 
+from content.steps import quadratics
 from content.steps.exact import exact
 from problem_instantiation_tool.model import Op
 
@@ -40,17 +41,60 @@ def equated(curve, line) -> tuple[sympy.Expr, sympy.Expr]:
     return exact(curve), exact(line)
 
 
-def cleared(p, q, k, sub, isolate: str) -> sympy.Expr:
-    """p/x + q/y = k times xy is p·y + q·x = k·x·y; with u replaced by ``sub``,
-    brought to one side, divided by its common factor and signed so the square
-    term leads positive: the quadratic a memo writes down."""
-    u, v = letters(isolate)
-    side = exact(p) * Y + exact(q) * X - exact(k) * X * Y
-    poly = sympy.Poly(sympy.expand(side.subs(u, sub)), v)
-    _, prim = poly.primitive()
-    if prim.LC() < 0:
-        prim = -prim
-    return prim.as_expr()
+def substituted(p, q, sub, isolate: str) -> sympy.Expr:
+    """p/x + q/y with u replaced by ``sub``: the reciprocal equation's left side, in
+    v alone."""
+    u, _ = letters(isolate)
+    return (exact(p) / X + exact(q) / Y).subs(u, exact(sub))
+
+
+def cleared(in_one_letter, k, sub, isolate: str) -> tuple[sympy.Expr, sympy.Expr]:
+    """Both sides times xy (v and what replaced u), the brackets left as they are:
+    2/(2 - y) + 3/y = k gives 2y + 3(2 - y) and k*y*(2 - y)."""
+    _, v = letters(isolate)
+    sub = exact(sub)
+    terms = [_times_xy(t, v, sub) for t in sympy.Add.make_args(exact(in_one_letter))]
+    # unevaluated: SymPy would add 2y + (-2y - 9) up, which is the next step
+    return sympy.Add(*terms, evaluate=False), exact(k) * v * sub
+
+
+def _times_xy(term, v, sub) -> sympy.Expr:
+    """One fraction times v and ``sub``: the one it is over cancels, the other stays
+    as it is written. ``cancel`` rather than a product, since SymPy may have moved a
+    minus sign out of the denominator."""
+    for over, other in ((v, sub), (sub, v)):
+        top = sympy.cancel(term * over)
+        if sympy.fraction(top)[1].is_number:
+            # unevaluated: SymPy would multiply a number into a lone bracket
+            return other if top == 1 else sympy.Mul(top, other, evaluate=False)
+    return sympy.cancel(term * v * sub)
+
+
+def expanded(left, right, isolate: str) -> tuple[tuple, tuple]:
+    """Each side multiplied out and like terms added, as its coefficients (of v², of
+    v, constant). Not as an expression: that would equal the side it came from, so
+    a check could not tell it from the brackets copied out."""
+    _, v = letters(isolate)
+    return _coefficients(left, v), _coefficients(right, v)
+
+
+def _coefficients(side, v) -> tuple:
+    # doit: ``cleared`` leaves its sums and products unevaluated
+    poly = sympy.Poly(sympy.expand(exact(side).doit()), v)
+    if poly.degree() > 2:
+        raise quadratics.NotQuadraticError(f"{side} is past the square of {v}")
+    return tuple(poly.coeff_monomial(v**n) for n in (2, 1, 0))
+
+
+def one_side(left_terms, right_terms, isolate: str) -> sympy.Expr:
+    """The two sides' terms brought to one side, divided by the common factor and
+    signed so the square term leads positive: the quadratic a memo writes down."""
+    _, v = letters(isolate)
+    left, right = (
+        sum(exact(c) * v**n for c, n in zip(terms, (2, 1, 0), strict=True))
+        for terms in (left_terms, right_terms)
+    )
+    return quadratics.standard_form(left, right)
 
 
 def roots(quadratic, isolate: str) -> frozenset:
@@ -84,7 +128,12 @@ def coordinates(solution_pairs) -> tuple[frozenset, frozenset]:
 OPS: dict[str, Op] = {
     "equated": equated,
     "isolated": lambda b, c, isolate: (isolated(b, c, isolate),),
-    "cleared": lambda p, q, k, sub, isolate: (cleared(p, q, k, sub, isolate),),
+    "substituted": lambda p, q, sub, isolate: (substituted(p, q, sub, isolate),),
+    "cleared": cleared,
+    "expanded": expanded,
+    "one_side": lambda left_terms, right_terms, isolate: (
+        one_side(left_terms, right_terms, isolate),
+    ),
     "roots": lambda quadratic, isolate: (roots(quadratic, isolate),),
     "pairs": lambda values, sub, isolate: (pairs(values, sub, isolate),),
     "coordinates": coordinates,

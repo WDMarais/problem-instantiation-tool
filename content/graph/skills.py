@@ -30,13 +30,6 @@ NODES_OF: dict[str, dict[str, str]] = {
     "simultaneous.isolated": {
         "rearrange.make_subject": "u = c − b·v from the line",
     },
-    "simultaneous.cleared": {
-        "substitute.eliminate": "u replaced by the line's expression in v",
-        "rearrange.clear_fractions": "multiplied through by xy",
-        "rearrange.expand": "the brackets the substitution leaves multiplied out",
-        "algebra.collect_like_terms": "the x², x and constant terms gathered",
-        "rearrange.standard_form.quadratic": "brought to one side, square term first",
-    },
     "simultaneous.pairs": {
         "substitute.back": "each root put back into the line for the other letter",
     },
@@ -101,6 +94,20 @@ NODES_OF: dict[str, dict[str, str]] = {
     # nonlinear_simultaneous: a line and a parabola, both y = …
     "simultaneous.equated": {
         "substitute.eliminate": "y replaced by the line's expression in x",
+    },
+    # reciprocal_simultaneous's middle steps, once one step on five nodes
+    "simultaneous.substituted": {
+        "substitute.eliminate": "u replaced by the line's expression in v",
+    },
+    "simultaneous.cleared": {
+        "rearrange.clear_fractions": "multiplied through by xy",
+    },
+    "simultaneous.expanded": {
+        "rearrange.expand": "the brackets the substitution leaves multiplied out",
+        "algebra.collect_like_terms": "the left side always has two terms in v",
+    },
+    "simultaneous.one_side": {
+        "rearrange.standard_form.quadratic": "brought to one side, square term first",
     },
     # ── end of stream Q ──
     # ── run 8, stream E: exponents (write only under your own) ──
