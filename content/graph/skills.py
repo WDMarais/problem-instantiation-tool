@@ -85,6 +85,19 @@ NODES_OF: dict[str, dict[str, str]] = {
     "quadratics.where_holds": {
         "inequality.sign_analysis": "the critical values and the sign give the region",
     },
+    # surd_equation: √(ax + b) ∓ x = c
+    "quadratics.isolate_radical": {
+        "rearrange.isolate_radical": "the x term moved across, the surd left alone",
+    },
+    "quadratics.square_sides": {
+        "rearrange.square_both_sides": "√A = B gives A = B²",
+    },
+    "quadratics.standard_form": {
+        "rearrange.standard_form.quadratic": "every term on one side, = 0",
+    },
+    "quadratics.survivors": {
+        "select.reject_extraneous": "each candidate tested in the unsquared equation",
+    },
     # ── end of stream Q ──
     # ── run 8, stream E: exponents (write only under your own) ──
     # ── end of stream E ──
@@ -102,6 +115,7 @@ UNPLACED: dict[str, str] = {
     # ── run 8, stream Q: quadratic (write only under your own) ──
     "quadratics.factorised": "a common factor, a difference of squares or a "
     "trinomial, whichever the draw gives",
+    "quadratics.roots": "the squared equation's roots: by factorising or the formula",
     "quadratics.rounded": "rounding to 2 dp: the graph has no node for it",
     # ── end of stream Q ──
     # ── run 8, stream E: exponents (write only under your own) ──

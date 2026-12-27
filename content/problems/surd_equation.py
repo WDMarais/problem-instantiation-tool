@@ -32,9 +32,71 @@ import random
 
 import sympy
 
+from content.steps import quadratics
+from problem_instantiation_tool.model import Ask, Move, ProblemModel, replay
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
+OPS = quadratics.OPS
 _x = sympy.Symbol("x")
+
+
+def _asks(r: dict) -> tuple[Ask, ...]:
+    """The one ask, each move's results read from ``r`` by name."""
+    return (
+        Ask(
+            "solve",
+            (
+                Move(
+                    "isolate_radical",
+                    {"moved": "moved", "total": "total"},
+                    {"side": r.get("side")},
+                ),
+                Move(
+                    "square_sides",
+                    {"radicand": "radicand", "side": "side"},
+                    {
+                        "squared_left": r.get("squared_left"),
+                        "squared_right": r.get("squared_right"),
+                    },
+                ),
+                Move(
+                    "standard_form",
+                    {"left": "squared_left", "right": "squared_right"},
+                    {"quadratic": r.get("quadratic")},
+                ),
+                Move(
+                    "roots",
+                    {"quadratic": "quadratic"},
+                    {"candidate_roots": r.get("candidate_roots")},
+                ),
+                Move(
+                    "survivors",
+                    {
+                        "candidates": "candidate_roots",
+                        "radicand": "radicand",
+                        "side": "side",
+                    },
+                    {"valid_roots": r.get("valid_roots")},
+                ),
+            ),
+            answers=("candidate_roots", "valid_roots"),
+        ),
+    )
+
+
+def model(params: dict) -> ProblemModel:
+    """The surd equation as a problem model, from its longer printed form,
+    √(ax + b) + moved = total (the ``rearrange`` display: moved is −x or +x). The
+    ``standard`` display prints the surd already alone, so there the first move is
+    done for the student. The results are replayed from the givens, so the draw
+    stores nothing for them."""
+    givens = {
+        "radicand": params["a"] * _x + params["b"],
+        "moved": -params["s"] * _x,
+        "total": params["c"],
+    }
+    blank = ProblemModel("surd_equation", givens, _asks({}))
+    return ProblemModel("surd_equation", givens, _asks(replay(blank, OPS)))
 
 
 def _gen(rng: random.Random) -> dict:

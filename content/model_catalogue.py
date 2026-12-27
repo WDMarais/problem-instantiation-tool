@@ -106,6 +106,7 @@ from content.problems import (
     speed_distance,
     statistics_grouped,
     statistics_one_var,
+    surd_equation,
     tan_and_double_angle,
     tan_given_in_k,
     tangent_line,
@@ -349,6 +350,7 @@ MODELS: dict[str, Family] = {
     "speed_distance": Family(speed_distance.model, speed_distance.OPS),
     "stats_grouped": Family(statistics_grouped.model, statistics_grouped.OPS),
     "stats_one_var": Family(statistics_one_var.model, statistics_one_var.OPS),
+    "surd_equation": Family(surd_equation.model, surd_equation.OPS),
     "tan_and_double_angle": Family(
         tan_and_double_angle.model, tan_and_double_angle.OPS
     ),
