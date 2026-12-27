@@ -133,7 +133,8 @@ def copied(item: NextLines) -> bool:
     return all(any(_equal(v, r) for r in read) for v in item.expected().values())
 
 
-def _in_scope(pid: str, seed: int) -> bool:
+def in_scope(pid: str, seed: int) -> bool:
+    """Whether the family's own scope takes this draw (no predicate: always)."""
     return pid not in PREDICATES or bool(variants(pid, [seed]).variants)
 
 
@@ -153,6 +154,6 @@ def question(node_id: str, seed: int, nth: int = 0) -> Question:
         for pid in families:
             at = rng.randint(1, _LAST_SEED)
             fair = [i for i in _items(skills, pid, at) if not copied(i)]
-            if fair and _in_scope(pid, at):
+            if fair and in_scope(pid, at):
                 return Question(node_id, pid, at, rng.choice(fair))
     raise NoQuestionError(f"{node_id}: no fair item from {families or 'any family'}")
