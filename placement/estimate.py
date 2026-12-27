@@ -15,10 +15,11 @@ The questions come in two stages:
 Only the final answer is typed, and it is right or wrong. A real memo also pays for
 steps, so the estimate leans low; so does counting a stage that was not reached as 0.
 
-"Likely" means at least 30% of Question 1, a bare pass in one topic. A page must say
-that: it is no reason for a student to stop revising, and no sign that a parent could
-teach it. ``Estimate.kinds`` has what to say next: which kinds were right, and which
-to practise.
+"Likely" means 30% to half of Question 1, a bare pass in one topic. A page must say
+that; "half" and "most" are above it, so nobody who got nearly everything right is told
+only that they'd pass. No band is a reason for a student to stop revising, or a sign
+that a parent could teach it. ``Estimate.kinds`` has what to say next: which kinds
+were right, and which to practise.
 
 ``MARKS`` is Question 1 of the six papers from 2023 to 2025, by kind. Which kinds are
 easy is from the DBE's diagnostic reports and the Eastern Cape chief markers' reports:
@@ -166,11 +167,16 @@ WEIGHT: dict[str, float] = {
 }
 """Each kind's share of Question 1's marks, over the six papers."""
 
+MOST = "most"
+HALF = "half"
 LIKELY = "likely"
 BORDERLINE = "borderline"
 NOT_YET = "not_yet"
+BANDS = (MOST, HALF, LIKELY, BORDERLINE, NOT_YET)
 
 PASS_MARK = 0.30
+_HALF_FROM = 0.50
+_MOST_FROM = 0.80  # all seven right is 89%: the hardest marks are never credited
 _BORDERLINE_FROM = PASS_MARK / 2  # ours: step marks and a little revision can close it
 
 _EASY_MISSES_ALLOWED = 1
@@ -261,6 +267,10 @@ class Estimate:
 
 def band_of(share: float) -> str:
     """The band for a share of Question 1's marks."""
+    if share >= _MOST_FROM:
+        return MOST
+    if share >= _HALF_FROM:
+        return HALF
     if share >= PASS_MARK:
         return LIKELY
     return BORDERLINE if share >= _BORDERLINE_FROM else NOT_YET
@@ -279,7 +289,7 @@ def estimate(answers: Sequence[Answer]) -> Estimate:
 def chances(knows: Collection[str], slip: float = 0.0) -> dict[str, float]:
     """The exact chance of each band for someone who gets the kinds in ``knows`` right
     (but for a ``slip``) and the others wrong."""
-    out = dict.fromkeys((LIKELY, BORDERLINE, NOT_YET), 0.0)
+    out = dict.fromkeys(BANDS, 0.0)
 
     def walk(answers: list[Answer], p: float) -> None:
         kind = next_kind(answers)
@@ -301,8 +311,8 @@ def report(slip: float) -> str:
     lines = [
         f"slip {slip}",
         "",
-        "| knows | share of Q1 | so really | told likely | borderline | not yet |",
-        "|---|---|---|---|---|---|",
+        f"| knows | share of Q1 | so really | told {' | '.join(BANDS)} |",
+        "|---|---|---|" + "---|" * len(BANDS),
     ]
     for bits in product((False, True), repeat=len(KINDS)):
         knows = [k for k, on in zip(KINDS, bits) if on]

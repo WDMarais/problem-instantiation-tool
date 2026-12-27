@@ -176,12 +176,26 @@ def _take(right: set[str], seed: int = 7, writing: str = "no") -> str:
 
 
 @needs_deno
-def test_everything_right_is_likely_and_still_no_reason_to_stop():
+def test_everything_right_says_so_and_what_to_do_next():
     page = _take(set(KINDS), writing="yes")
-    assert "at least 30% for algebra" in page and "bare pass" in page
-    assert "not as a reason to stop" in page and "a whole Paper 1" in page
+    assert "get most of the marks for algebra" in page and "a whole Paper 1" in page
+    assert "30%" not in page and "only marked final answers" not in page
     assert "you'd pass" not in unescape(page).lower().replace("could you", "")
     assert f"{PATH}/result?r=1-1111111" in page
+
+
+@needs_deno
+def test_one_miss_is_not_told_only_that_it_passes():
+    page = _take(set(KINDS) - {"simultaneous"}, writing="yes")
+    assert "more than half the marks for algebra" in page and "30%" not in page
+    assert "only marked final answers" in page and "not a reason to stop" in page
+
+
+@needs_deno
+def test_just_over_the_pass_mark_is_told_so():
+    page = _take({*EASY, "exponential"}, writing="yes")
+    assert "between 30% and half the marks" in page and "no reason to stop" in page
+    assert "30% is the lowest pass mark" in page
 
 
 @needs_deno
@@ -252,7 +266,7 @@ def test_the_link_shows_the_result_and_nothing_for_its_owner():
     answers = [Answer(k, k != "surd") for k in KINDS]
     page = client.get(f"{PATH}/result", params={"r": share_code(answers)})
     assert page.status_code == 200
-    assert "at least 30% for algebra" in page.text
+    assert "Probably more than half the marks for algebra" in page.text
     assert page.text.count("✓") == 6 and page.text.count("✗") == 1
     for not_theirs in ("Share your result", "writing this year", "its working"):
         assert not_theirs not in page.text

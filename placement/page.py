@@ -13,9 +13,10 @@ An answer that can't be read asks the same question again. Only a readable wrong
 answer, or "I don't know", is a miss. Typed text goes through
 ``worksheets.grading.read_value``, which never evaluates it.
 
-What a result may say is on the board (placement-test.md, "Per topic"): "likely" is a
-bare pass in one topic, so never "you'd pass"; a student always gets something to
-practise; a parent is told that solving isn't explaining.
+What a result may say is on the board (placement-test.md, "Per topic"): it is about
+one topic, so never "you'd pass"; the headline says about how much of the marks, not
+only that 30% is reached; a student always gets something to practise; a parent is told
+that solving isn't explaining.
 """
 
 from __future__ import annotations
@@ -32,8 +33,10 @@ import sympy
 from placement.estimate import (
     BORDERLINE,
     EASY,
+    HALF,
     KINDS,
     LIKELY,
+    MOST,
     NOT_ASKED,
     NOT_YET,
     RIGHT,
@@ -434,21 +437,39 @@ def _question_page(
 
 
 _HEADLINE = {
-    LIKELY: "You'd probably get at least 30% for algebra.",
+    MOST: "You'd probably get most of the marks for algebra.",
+    HALF: "You'd probably get more than half the marks for algebra.",
+    LIKELY: "You'd probably get between 30% and half the marks for algebra.",
     BORDERLINE: "You'd be close to 30% for algebra. It could go either way.",
     NOT_YET: "Right now, you'd probably get less than 30% for algebra.",
 }
 _SHARED_HEADLINE = {
-    LIKELY: "Probably at least 30% for algebra.",
+    MOST: "Probably most of the marks for algebra.",
+    HALF: "Probably more than half the marks for algebra.",
+    LIKELY: "Probably between 30% and half the marks for algebra.",
     BORDERLINE: "Close to 30% for algebra. It could go either way.",
     NOT_YET: "Probably less than 30% for algebra, for now.",
 }
+_PASS_MARK = "30% is the lowest pass mark. "
 _SCOPE = (
-    "<p>30% is the lowest pass mark. <q>Algebra</q> here is Question 1 of Paper 1: "
-    "about 25 of its 150 marks, and there is a Paper 2 as well. So this says nothing "
-    "yet about the rest of matric maths. It's a rough estimate from a few "
-    "questions.</p>"
+    "<q>Algebra</q> here is Question 1 of Paper 1: about 25 of its 150 "
+    "marks, and there is a Paper 2 as well. So this says nothing yet about the rest of "
+    "matric maths. It's a rough estimate from a few questions."
 )
+_STEP_MARKS = (
+    "<p>We only marked final answers. In the exam, correct working earns marks even "
+    "when the answer is wrong, so a question marked wrong here might not have cost "
+    "all its marks.</p>"
+)
+
+
+def _about(result: Estimate) -> str:
+    near_a_pass = result.band not in (MOST, HALF)
+    return (
+        f"<p>{_PASS_MARK if near_a_pass else ''}{_SCOPE}</p>"
+        f"{_STEP_MARKS if WRONG in result.kinds.values() else ''}"
+    )
+
 
 _MARK = {
     RIGHT: '<span class="good" aria-label="right">✓</span>',
@@ -481,8 +502,11 @@ def _practice(kinds: Sequence[str], seed: int) -> str:
 
 
 _STUDENT = {
-    LIKELY: "Take this as the least you can expect, not as a reason to stop. 30% is a "
-    "bare pass, in one topic.",
+    MOST: "Algebra looks solid. It's one topic, so spend your time on the others, and "
+    "come back to this one before the exam.",
+    HALF: "That's a good base, not a reason to stop: the kinds you missed are marks "
+    "you can still get.",
+    LIKELY: "That's a pass in this topic, but not by much, so it's no reason to stop.",
     BORDERLINE: "You have the basics. One more kind of question would make a pass in "
     "this topic much safer.",
     NOT_YET: "These are the marks to get first: the same few kinds of question open "
@@ -500,7 +524,7 @@ def _for_a_student(result: Estimate, seed: int) -> str:
         )
     else:
         what = (
-            "<p>You got every kind right, so algebra is a strong start. Next, try "
+            "<p>You got every kind right. Next, try "
             f'<a href="/paper/2024_nov_p1?seed={seed}">a whole Paper 1</a>, to see '
             "how the other 125 marks go.</p>"
         )
@@ -555,7 +579,7 @@ def _result_page(
     who = _for_a_student if writing == "yes" else _for_an_adult
     return _document(
         f"<h1>{TITLE}</h1>"
-        f'<p class="answer"><b>{_HEADLINE[result.band]}</b></p>{_SCOPE}'
+        f'<p class="answer"><b>{_HEADLINE[result.band]}</b></p>{_about(result)}'
         f"<h2>How each kind went</h2>{_kinds_list(result, seed)}{stopped}"
         f"{who(result, seed)}{_share(answers, base)}"
         f'<p><a href="{PATH}">Take it again with new numbers</a></p>',
@@ -568,7 +592,7 @@ def render_shared(code: str) -> str:
     result = _finished(code)
     return _document(
         f"<h1>{TITLE}</h1><p>Someone took this test and shared how it went:</p>"
-        f'<p class="answer"><b>{_SHARED_HEADLINE[result.band]}</b></p>{_SCOPE}'
+        f'<p class="answer"><b>{_SHARED_HEADLINE[result.band]}</b></p>{_about(result)}'
         f"{_kinds_list(result, None)}"
         '<div class="actions">'
         f'<a class="button main" href="{PATH}">Could you? Try it</a></div>'

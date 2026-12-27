@@ -12,10 +12,12 @@ import pytest
 from placement.estimate import (
     BORDERLINE,
     EASY,
+    HALF,
     KINDS,
     LIKELY,
     MARKS,
     MEDIUM,
+    MOST,
     NOT_ASKED,
     NOT_YET,
     RIGHT,
@@ -121,7 +123,11 @@ def test_answers_the_check_cannot_have_are_refused():
         (set(EASY), BORDERLINE),
         ({*EASY, "exponential"}, LIKELY),  # the medium kind with the fewest marks
         ({"read_off", "factorise", "exponential"}, BORDERLINE),
-        (set(KINDS), LIKELY),
+        ({*EASY, "inequality"}, LIKELY),
+        ({*EASY, "inequality", "surd"}, HALF),
+        (set(KINDS) - {"simultaneous"}, HALF),  # one miss, of the most marks
+        (set(KINDS) - {"factorise"}, MOST),
+        (set(KINDS), MOST),
     ],
 )
 def test_the_band_for_each_outcome(right, band):
@@ -160,5 +166,5 @@ def test_an_unfinished_or_repeated_check_has_no_estimate():
 @pytest.mark.parametrize("slip", [0.0, 0.1])
 def test_the_ends_are_told_the_truth(slip):
     assert chances((), slip)[NOT_YET] == pytest.approx(1)
-    assert chances(tuple(KINDS), slip)[LIKELY] > 0.95
+    assert sum(chances(tuple(KINDS), slip)[b] for b in (MOST, HALF, LIKELY)) > 0.95
     assert sum(chances(tuple(EASY), slip).values()) == pytest.approx(1)
