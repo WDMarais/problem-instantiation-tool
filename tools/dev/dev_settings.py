@@ -33,6 +33,9 @@ MODEL_TESTS = (
     "tests/test_next_lines.py",
     "tests/test_graph_skills.py",
     "tests/test_scaffolds.py",
+    "tests/test_placement_search.py",
+    "tests/test_placement_estimate.py",
+    "tests/test_placement_page.py",
 )
 
 # finish.py's ignored-files warning: ignored on purpose and expected beside code
