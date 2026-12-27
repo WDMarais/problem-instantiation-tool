@@ -47,7 +47,9 @@ def _inst(seed: int):
 
 
 def _read(tex: str) -> sympy.Expr:
-    text = str(tex).removeprefix("= ").replace("^", "**")
+    """A printed line, its note and leading '=' dropped, read into SymPy."""
+    text = re.sub(r" \\quad \\text\{\(.*\)\}$", "", str(tex))
+    text = text.removeprefix("= ").replace("^", "**").strip("{").replace("}", "")
     assert "\\" not in text, text
     return parse_expr(text, local_dict={"x": x}, transformations=_READ)
 
@@ -89,7 +91,7 @@ def test_every_memo_line_reads_back_to_the_printed_trinomial():
     for seed in _SEEDS:
         card = template_trinomial_factorise(_inst(seed).params)
         printed = _read(card.display_math)
-        for line in card.worked_steps[1:]:
+        for line in card.worked_steps[2:]:
             assert sympy.expand(_read(line) - printed) == 0, (seed, line)
 
 
@@ -98,10 +100,14 @@ def test_the_two_numbers_have_the_printed_product_and_sum():
         a, b, c = _printed(seed)
         params = _inst(seed).params
         for detail in ("full", "short"):
-            line = str(template_trinomial_factorise(params, detail).worked_steps[0])
-            m, n = re.search(r"\(?(-?\d+)\)? \\times \(?(-?\d+)\)?", line).groups()
-            assert (int(m) * int(n), int(m) + int(n)) == (a * c, b), (seed, line)
-            assert line.startswith(rf"ac = {a * c}, \quad b = {b}:"), (seed, line)
+            steps = template_trinomial_factorise(params, detail).worked_steps
+            assert steps[0] == rf"ac = {a * c}, \quad b = {b}", seed
+            product, total = str(steps[1]).split(r" \quad \text{and} \quad ")
+            m, n = re.match(r"\(?(-?\d+)\)? \\times \(?(-?\d+)\)? =", product).groups()
+            assert (int(m) * int(n), int(m) + int(n)) == (a * c, b), (seed, product)
+            assert product.endswith(f"= {a * c}"), (seed, product)
+            left, right = total.split(" = ")
+            assert _read(left) == int(right) == b, (seed, total)
 
 
 def test_a_card_worked_by_hand():
@@ -111,8 +117,9 @@ def test_a_card_worked_by_hand():
     )
     assert card.display_math == "6x^2 + 11x - 10"
     assert [str(s) for s in card.worked_steps] == [
-        r"ac = -60, \quad b = 11: \quad (-4) \times 15 = -60, \quad -4 + 15 = 11",
-        "6x^2 - 4x + 15x - 10",
+        r"ac = -60, \quad b = 11",
+        r"(-4) \times 15 = -60 \quad \text{and} \quad {-4} + 15 = 11",
+        r"6x^2 - 4x + 15x - 10 \quad \text{(split the middle term)}",
         "= 2x(3x - 2) + 5(3x - 2)",
         "= (2x + 5)(3x - 2)",
     ]
