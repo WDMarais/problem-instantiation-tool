@@ -46,6 +46,7 @@ from content.problems import (
     double_angle_extreme,
     double_angle_in_p,
     double_angle_tan_graph,
+    exponent_laws,
     exponent_simplify_constant,
     exponential_and_line,
     exponential_common_base,
@@ -218,8 +219,14 @@ MODELS: dict[str, Family] = {
     "double_angle_tan_graph": Family(
         double_angle_tan_graph.model, double_angle_tan_graph.OPS
     ),
+    "exponent_algebraic_simplify": Family(
+        exponent_laws.algebraic_simplify_model, exponent_laws.OPS
+    ),
     "exponent_simplify_constant": Family(
         exponent_simplify_constant.model, exponent_simplify_constant.OPS
+    ),
+    "exponent_variable_simplify": Family(
+        exponent_laws.variable_simplify_model, exponent_laws.OPS
     ),
     "exponential_and_line": Family(
         exponential_and_line.model, exponential_and_line.OPS

@@ -190,6 +190,15 @@ MEANINGS: dict[str, str] = {
         "x from kˣ = u for each u: u as a power of k, then equal exponents"
     ),
     "exponents.cancelled": "a ratio once bˣ cancels top and bottom, in lowest terms",
+    "exponents.one_power": "the exponent when (bᵖ)ⁿ · bᵏ is written as one power of b",
+    "exponents.weighted_bracket": (
+        "the bracket's value once the lower power is taken out of k·b^i − m·b^j"
+    ),
+    "exponents.quotient": "a power of b over another, exponents subtracted: its value",
+    "exponents.times": "two numbers multiplied",
+    "exponents.monomial_power": "the number and index of (c·xⁱ)ᵖ",
+    "exponents.monomial_product": "the number and index of c·xⁱ · d·xʲ",
+    "exponents.less_a_power": "c·xⁱ − xⁱ as one term",
     # ── exponential ───────────────────────────────────────────────────────────
     "exponential.exp_range": "the range of ±bˣ + q: above or below its asymptote",
     "exponential.asymptote_through": (

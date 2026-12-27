@@ -18,6 +18,7 @@ import sympy
 from content.model_catalogue import MODELS
 from problem_instantiation_tool.model import check, replay, same
 from worksheets.generate import PROBLEMS
+from worksheets.grading import read_value
 from worksheets.variants import _engine
 
 _SEEDS = range(1, 201)
@@ -221,3 +222,91 @@ def test_simplify_constant_a_bracket_slip_is_followed_through():
     typed = {"top": r["top"] + 1, "answer": sympy.Rational(r["top"] + 1, r["bottom"])}
     got = _statuses(pid, m, typed)
     assert (got["top"], got["answer"]) == ("wrong", "follow_through")
+
+
+# ── exponent_variable_simplify: (k·b^(pn+a) − m·b^(pn+c)) / ((b^p)^n · b^d) ───
+
+_TERM = r"(?:(\d+) \\cdot )?(\d)\^\{(2?)n(?:\+(\d))?\}"
+
+
+def test_variable_simplify_steps_match_the_printed_expression():
+    pid = "exponent_variable_simplify"
+    _holds_together(pid)
+    n = sympy.Symbol("n")
+    left_out = 0
+    for seed, _, m, printed in _drawn(pid):
+        got = re.fullmatch(
+            rf"\\dfrac\{{{_TERM} - {_TERM}\}}"
+            r"\{(\d+)\^\{n\}(?: \\cdot (\d)\^\{(\d)\})?\}",
+            printed,
+        )
+        assert got, printed
+        k, b, p, hi, m_, b2, p2, lo, under, b3, d = (int(g or 0) for g in got.groups())
+        k, m_, p, p2 = k or 1, m_ or 1, p or 1, p2 or 1
+        assert b == b2 and p == p2 and under == b**p and b3 in (0, b), seed
+        r = m.results()
+        # nothing to write as one power when the denominator is printed as bⁿ
+        plain = under == b and not b3
+        left_out += plain
+        assert ("bottom" in r) is not plain, seed
+        bottom = r.get("bottom", n)
+        for v in range(4):
+            below = under**v * b**d
+            low = b ** (p * v + lo)
+            top = k * b ** (p * v + hi) - m_ * low
+            assert b ** bottom.subs(n, v) == below, seed
+            assert r["bracket"] * low == top, seed
+            assert r["power"] == sympy.Rational(low, below), seed
+            assert r["answer"] == sympy.Rational(top, below), seed
+    assert 0 < left_out < len(_SEEDS)
+
+
+def test_variable_simplify_a_bracket_slip_is_followed_through():
+    pid = "exponent_variable_simplify"
+    *_, m, _ = _drawn(pid)[0]
+    r = m.results()
+    typed = {"bracket": r["bracket"] + 1, "answer": r["power"] * (r["bracket"] + 1)}
+    got = _statuses(pid, m, typed)
+    assert (got["bracket"], got["answer"]) == ("wrong", "follow_through")
+
+
+# ── exponent_algebraic_simplify: (c·x^i)^(−1/k) · B·x^j − x^l ─────────────────
+
+
+def test_algebraic_simplify_steps_match_the_printed_expression():
+    pid = "exponent_algebraic_simplify"
+    _holds_together(pid)
+    x = sympy.Symbol("x")
+    for seed, _, m, printed in _drawn(pid):
+        got = re.fullmatch(
+            r"\\left\((\d+)x\^\{(\d+)\}\\right\)\^\{-\\frac\{1\}\{(\d)\}\} "
+            r"\\cdot (\d+)x\^\{-(\d+)\} - x\^\{-(\d+)\}",
+            printed,
+        )
+        assert got, printed
+        c, i, k, by, j, less = map(int, got.groups())
+        r = m.results()
+        for v in (1, 2, 3):
+            v = sympy.Integer(v)
+            first = r["root_coef"] * v ** r["root_index"]
+            # (c·vⁱ)^(−1/k) is the positive number whose k-th power is 1/(c·vⁱ)
+            assert first > 0 and first**k * c * v**i == 1, seed
+            product = r["product_coef"] * v ** r["product_index"]
+            assert product == first * by / v**j, seed
+            assert _plain(r["answer"]).subs(x, v) == product - 1 / v**less, seed
+
+
+def test_algebraic_simplify_reads_a_typed_answer_and_follows_a_slip():
+    pid = "exponent_algebraic_simplify"
+    m = next(m for *_, m, _ in _drawn(pid) if m.results()["answer"] != 0)
+    r = m.results()
+    # typed text reads to a plain x, which has to match the model's
+    typed = read_value(str(r["answer"]))
+    assert _statuses(pid, m, {"answer": typed})["answer"] == "correct"
+    # c^(−1/k) taken as c^(1/k): the number is upside down, the indices right
+    coef = 1 / r["root_coef"]
+    x = sympy.Symbol("x")
+    followed = (coef * m.givens["by"] - 1) * x ** r["product_index"]
+    got = _statuses(pid, m, {"root_coef": coef, "answer": followed})
+    assert (got["root_coef"], got["root_index"]) == ("wrong", "missing")
+    assert got["answer"] == "follow_through"

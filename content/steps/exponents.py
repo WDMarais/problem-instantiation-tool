@@ -19,10 +19,20 @@ from content.steps.exact import exact
 from problem_instantiation_tool.model import Op
 
 U = sympy.Symbol("u")  # u = k^x, in a quadratic in a power
+N = sympy.Symbol("n")  # the letter in an exponent
+X = sympy.Symbol("x")  # the letter a monomial is in
 
 
 class NotRationalRootsError(ValueError):
     """The quadratic in u has no real roots, or roots that are not rational."""
+
+
+class LetterLeftError(ValueError):
+    """The letter does not cancel between two exponents, so no number is left."""
+
+
+class UnlikeTermsError(ValueError):
+    """Two terms with different powers of x were to be collected into one."""
 
 
 def power_alone(total, coefficient) -> sympy.Expr:
@@ -79,6 +89,45 @@ def cancelled(top, bottom) -> sympy.Expr:
     return exact(top) / exact(bottom)
 
 
+def one_power(power_base: int, base: int, offset) -> sympy.Expr:
+    """(b^p)^n · b^offset as one power of b: its exponent, p·n + offset."""
+    return prime_powers.exact_power(int(power_base), int(base)) * N + exact(offset)
+
+
+def weighted_bracket(base, k, hi, m, lo) -> sympy.Expr:
+    """k·b^hi − m·b^lo = b^lo · (k·b^(hi − lo) − m): the bracket's value. The letter
+    in hi and lo has to cancel in hi − lo."""
+    gap = sympy.expand(exact(hi) - exact(lo))
+    if not gap.is_Integer:
+        raise LetterLeftError(f"{hi} less {lo} is {gap}, not a whole number")
+    return exact(k) * exact(base) ** gap - exact(m)
+
+
+def quotient(base, top, bottom) -> sympy.Expr:
+    """b^top / b^bottom = b^(top − bottom), its value: the letter has to cancel."""
+    gap = sympy.expand(exact(top) - exact(bottom))
+    if not gap.is_Integer:
+        raise LetterLeftError(f"{top} less {bottom} is {gap}, not a whole number")
+    return exact(base) ** gap
+
+
+def monomial_power(coef, index, power) -> tuple[sympy.Expr, sympy.Expr]:
+    """(c·x^i)^p = c^p · x^(ip), for x > 0: the new number and index."""
+    return exact(coef) ** exact(power), exact(index) * exact(power)
+
+
+def monomial_product(coef, index, by_coef, by_index) -> tuple[sympy.Expr, sympy.Expr]:
+    """c·x^i · d·x^j = cd · x^(i+j): the new number and index."""
+    return exact(coef) * exact(by_coef), exact(index) + exact(by_index)
+
+
+def less_a_power(coef, index, less_index) -> sympy.Expr:
+    """c·x^i − x^j with i = j, collected: (c − 1)·x^i."""
+    if exact(index) != exact(less_index):
+        raise UnlikeTermsError(f"x^({index}) and x^({less_index}) are not like terms")
+    return (exact(coef) - 1) * X ** exact(index)
+
+
 OPS: dict[str, Op] = {
     "power_alone": lambda total, coefficient: (power_alone(total, coefficient),),
     "split": lambda base, offset, sign: (split(base, offset, sign),),
@@ -87,4 +136,17 @@ OPS: dict[str, Op] = {
     "positive_only": lambda values: (positive_only(values),),
     "equate_each": lambda values, base: (equate_each(values, base),),
     "cancelled": lambda top, bottom: (cancelled(top, bottom),),
+    "one_power": lambda power_base, base, offset: (
+        one_power(power_base, base, offset),
+    ),
+    "weighted_bracket": lambda base, k, hi, m, lo: (
+        weighted_bracket(base, k, hi, m, lo),
+    ),
+    "quotient": lambda base, top, bottom: (quotient(base, top, bottom),),
+    "times": lambda a, b: (exact(a) * exact(b),),
+    "monomial_power": monomial_power,
+    "monomial_product": monomial_product,
+    "less_a_power": lambda coef, index, less_index: (
+        less_a_power(coef, index, less_index),
+    ),
 }
