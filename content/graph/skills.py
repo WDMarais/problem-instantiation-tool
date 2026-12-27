@@ -80,6 +80,10 @@ NODES_OF: dict[str, dict[str, str]] = {
     "zero_product.each_zero": {
         "solve.zero_product": "each factor of the product set to 0 and solved",
     },
+    # monic_factorise: x² + bx + c = 0 by way of m + n and mn
+    "factorising.m_and_n": {
+        "factorise.trinomial_monic": "m and n found from their product and sum",
+    },
     # ── end of stream F ──
     # ── run 8, stream L: linear (write only under your own) ──
     # ── end of stream L ──
@@ -95,6 +99,14 @@ UNPLACED: dict[str, str] = {
     "simultaneous.roots": "the quadratic in v: by factorising or by the formula",
     "cubic.zeros": "a cubic's roots: by the factor theorem, the graph or given factors",
     # ── run 8, stream F: factorising (write only under your own) ──
+    "factorising.sum_and_product": (
+        "m + n = −b and mn = c read off the coefficients: sets up "
+        "factorise.trinomial_monic, but a pass would credit its search and the factor "
+        "pairs under it"
+    ),
+    "factorising.brackets": (
+        "(x − m)(x − n) written from m and n already found: no search left in it"
+    ),
     # ── end of stream F ──
     # ── run 8, stream L: linear (write only under your own) ──
     # ── end of stream L ──

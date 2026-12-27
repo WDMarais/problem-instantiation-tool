@@ -70,7 +70,7 @@ NODES: list[Node] = [
             ),
         ),
         caps_grade=10,
-        probes=("quadratic_factor", "monic_factorise"),
+        probes=("quadratic_factor",),
     ),
     Node(
         "factorise.common",

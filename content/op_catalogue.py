@@ -209,6 +209,11 @@ MEANINGS: dict[str, str] = {
     "factorising.difference_of_squares": (
         "ax² + c as a constant and the brackets (x − r) and (x + r)"
     ),
+    "factorising.sum_and_product": (
+        "m + n = −b and mn = c, read off x² + bx + c = (x − m)(x − n)"
+    ),
+    "factorising.m_and_n": "the two whole numbers with a given product and sum",
+    "factorising.brackets": "the brackets (x − m) and (x − n) from m and n",
     # ── hyperbola (y = a/(x − m) + q) ──────────────────────────────────────────
     "hyperbola.read_asymptotes": "the two asymptotes, x = m and y = q, read off f",
     "hyperbola.intersect": "where the asymptotes cross, as a point",

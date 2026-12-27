@@ -9,7 +9,11 @@ so the quadratic copied off the page would pass for its own factorisation.
 
 How a quadratic ax² + bx + c factorises is three different moves by its shape, so it
 is three ops: ``common_factor`` (c = 0), ``difference_of_squares`` (b = 0) and
-``trinomial`` (neither). Each refuses the other shapes. Values are exact.
+``trinomial`` (neither). Each refuses the other shapes.
+
+The monic method, x² + bx + c = (x − m)(x − n), goes the long way round: m + n = −b
+and mn = c are read off the coefficients, m and n found from them, and the brackets
+written. m and n are held as a set, since either can be called m. Values are exact.
 """
 
 from __future__ import annotations
@@ -29,6 +33,10 @@ class FactoriseShapeError(ValueError):
 
 class NotFactorisableError(ValueError):
     """The quadratic has no linear factors over the rationals."""
+
+
+class NoWholePairError(ValueError):
+    """No two whole numbers have the product and the sum asked for."""
 
 
 def _linear_factors(a, b, c) -> tuple[sympy.Expr, frozenset]:
@@ -65,8 +73,31 @@ def difference_of_squares(a, c) -> tuple[sympy.Expr, frozenset]:
     return _linear_factors(a, 0, c)
 
 
+def sum_and_product(b, c) -> tuple[sympy.Expr, sympy.Expr]:
+    """m + n = −b and mn = c, from (x − m)(x − n) = x² − (m + n)x + mn."""
+    return -exact(b), exact(c)
+
+
+def m_and_n(mn, m_plus_n) -> frozenset:
+    """The two whole numbers with product mn and sum m + n (one, when they are
+    equal)."""
+    product, total = exact(mn), exact(m_plus_n)
+    found = sympy.roots(sympy.Poly(X**2 - total * X + product, X))
+    if not found or not all(r.is_Integer for r in found):
+        raise NoWholePairError(f"product {product}, sum {total}")
+    return frozenset(found)
+
+
+def brackets(pair) -> frozenset:
+    """The brackets (x − m) and (x − n), once when m = n."""
+    return frozenset(X - exact(r) for r in pair)
+
+
 OPS: dict[str, Op] = {
     "trinomial": trinomial,
     "common_factor": common_factor,
     "difference_of_squares": difference_of_squares,
+    "sum_and_product": sum_and_product,
+    "m_and_n": lambda mn, m_plus_n: (m_and_n(mn, m_plus_n),),
+    "brackets": lambda pair: (brackets(pair),),
 }
