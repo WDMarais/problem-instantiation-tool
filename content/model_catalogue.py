@@ -49,6 +49,7 @@ from content.problems import (
     exponential_and_line,
     exponential_equation_two_unknowns,
     exponential_point_image,
+    factorise_skills,
     factorised_roots,
     fraction_tree_complete,
     geo_sigma_upper_limit,
@@ -65,6 +66,7 @@ from content.problems import (
     linked_series_first_term,
     mast_area_angle,
     mean_stddev,
+    monic_factorise,
     monthly_growth_rate,
     motion_calculus,
     nonlinear_simultaneous,
@@ -85,6 +87,7 @@ from content.problems import (
     quad_pattern_show,
     quadratic_formula,
     quadratic_inequality,
+    quadratic_roots,
     quadratic_sequence,
     quotient_identity,
     ratio_double_reduction,
@@ -227,6 +230,12 @@ MODELS: dict[str, Family] = {
     "exponential_point_image": Family(
         exponential_point_image.model, exponential_point_image.OPS
     ),
+    "factorise_enumerate": Family(
+        factorise_skills.enumerate_model, factorise_skills.OPS
+    ),
+    "factorise_sign_case": Family(
+        factorise_skills.sign_case_model, factorise_skills.OPS
+    ),
     "factorised_roots": Family(factorised_roots.model, factorised_roots.OPS),
     "fraction_tree_complete": Family(
         fraction_tree_complete.model, fraction_tree_complete.OPS
@@ -270,6 +279,7 @@ MODELS: dict[str, Family] = {
     ),
     "mast_area_angle": Family(mast_area_angle.model, mast_area_angle.OPS),
     "mean_stddev": Family(mean_stddev.model, mean_stddev.OPS),
+    "monic_factorise": Family(monic_factorise.model, monic_factorise.OPS),
     "monthly_growth_rate": Family(monthly_growth_rate.model, monthly_growth_rate.OPS),
     "motion_calculus": Family(motion_calculus.model, motion_calculus.OPS),
     "nonlinear_simultaneous": Family(
@@ -319,6 +329,7 @@ MODELS: dict[str, Family] = {
     "quad_seq_shift_negative": Family(
         quadratic_sequence.shift_negative_model, quadratic_sequence.OPS
     ),
+    "quadratic_factor": Family(quadratic_roots.model, quadratic_roots.OPS),
     "quadratic_formula": Family(quadratic_formula.model, quadratic_formula.OPS),
     "quadratic_inequality": Family(
         quadratic_inequality.model, quadratic_inequality.OPS

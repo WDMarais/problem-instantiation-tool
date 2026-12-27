@@ -30,6 +30,11 @@ Design decisions demonstrated:
   accept them. Only r₁ = r₂ = 0 is excluded, because a·x² = 0 is already factorised
   and the first step would be unearnable — the same hollow mark this generator was
   changed to close.
+- **The method is also a model** (``model``): the factorising line, then the roots
+  off it. Which move the first line is depends on the draw: a zero root makes it
+  taking out a common factor, opposite roots a difference of squares, and any other
+  pair a trinomial, so each is an op of its own (``content.steps.factorising``).
+  The model is read from the params and changes nothing the card prints.
 - ``leading_coeff`` is in params but not in the answer set. set_equality extracts
   keys starting with "root"; a consumer rendering the question needs a, the
   verifier does not.
@@ -41,9 +46,47 @@ import random
 
 import sympy
 
+from content.steps import factorising, zero_product
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
 
 _x = sympy.Symbol("x")
+
+OPS = {**factorising.OPS, "each_zero": zero_product.OPS["each_zero"]}
+
+
+def _factorising_move(params: dict, results: dict) -> Move:
+    """The factorising line as the move its shape makes it."""
+    if params["c"] == 0:
+        return Move("common_factor", {"a": "a", "b": "b"}, results)
+    if params["b"] == 0:
+        return Move("difference_of_squares", {"a": "a", "c": "c"}, results)
+    return Move("trinomial", {"a": "a", "b": "b", "c": "c"}, results)
+
+
+def model(params: dict) -> ProblemModel:
+    """The printed ax² + bx + c = 0 as a problem model: factorise, then the roots."""
+    roots = (params["root1"], params["root2"])
+    factored = {
+        "k": params["leading_coeff"],
+        "factors": frozenset(zero_product.factor(r) for r in roots),
+    }
+    return ProblemModel(
+        "quadratic_factor",
+        {"a": params["leading_coeff"], "b": params["b"], "c": params["c"]},
+        (
+            Ask(
+                "solve",
+                (
+                    _factorising_move(params, factored),
+                    Move(
+                        "each_zero", {"factors": "factors"}, {"roots": frozenset(roots)}
+                    ),
+                ),
+                answers=("k", "factors", "roots"),
+            ),
+        ),
+    )
 
 
 def _generate(rng: random.Random) -> dict:
