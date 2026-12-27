@@ -70,6 +70,7 @@ NODES: list[Node] = [
             ),
         ),
         caps_grade=10,
+        probes=("trinomial_factorise",),
     ),
     Node(
         "factorise.common",

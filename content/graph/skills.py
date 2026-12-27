@@ -80,6 +80,10 @@ NODES_OF: dict[str, dict[str, str]] = {
     "zero_product.each_zero": {
         "solve.zero_product": "each factor of the product set to 0 and solved",
     },
+    # trinomial_factorise: ax² + bx + c, a > 1 and no common factor
+    "factorising.trinomial": {
+        "factorise.trinomial": "ax² + bx + c, a > 1, as (px + q)(rx + s)",
+    },
     # monic_factorise: x² + bx + c = 0 by way of m + n and mn
     "factorising.m_and_n": {
         "factorise.trinomial_monic": "m and n found from their product and sum",

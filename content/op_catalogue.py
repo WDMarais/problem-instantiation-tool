@@ -206,6 +206,9 @@ MEANINGS: dict[str, str] = {
     "factorising.scaled_trinomial": (
         "ax² + bx + c where a divides b and c, as a and the monic one's brackets"
     ),
+    "factorising.trinomial": (
+        "ax² + bx + c, a > 1 and no common factor, as its two brackets"
+    ),
     "factorising.common_factor": (
         "ax² + bx with its common factor taken out: a constant, x and a bracket"
     ),

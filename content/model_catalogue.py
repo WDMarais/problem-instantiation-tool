@@ -113,6 +113,7 @@ from content.problems import (
     terminal_arm_compound,
     trig_graph_analysis,
     trig_graph_properties,
+    trinomial_factorise,
     triple_angle_quotient,
     venn_totals_independence,
 )
@@ -372,6 +373,7 @@ MODELS: dict[str, Family] = {
     "trig_graph_range": Family(
         trig_graph_properties.range_model, trig_graph_properties.OPS
     ),
+    "trinomial_factorise": Family(trinomial_factorise.model, trinomial_factorise.OPS),
     "trig_graph_solve": Family(
         trig_graph_properties.solve_model, trig_graph_properties.OPS
     ),
