@@ -237,7 +237,8 @@ def read_value(text: str | int | float, *, decimal_comma: bool = True) -> sympy.
             raise ValueOverLimitError("digits", f"a number of {longest} digits")
     try:
         tree = ast.parse(s, mode="eval")
-    except SyntaxError as e:
+    # ValueError: half of a surrogate pair, which has no UTF-8 form to parse
+    except (SyntaxError, ValueError) as e:
         raise UnreadableValueError(f"{text!r} does not parse") from e
     if (depth := _depth(tree.body)) > LIMITS["depth"]:
         raise ValueOverLimitError("depth", f"nested {depth} deep")

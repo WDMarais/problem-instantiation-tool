@@ -51,12 +51,16 @@ from content.renderers.katex_static import inline_style, prerender_body
 from content.sheet import CollapsedEx
 from demo.api import ERROR_HANDLERS as API_ERROR_HANDLERS
 from demo.api import BodyLimit
+from demo.api import crashed as api_crashed
 from demo.api import router as api_router
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
+from demo.headers import content_policy, script_hashes
+from worksheets.entry import _SET_JS as ENTRY_SCRIPT
 from worksheets.entry import FORMS as ENTRY_FORMS
 from worksheets.entry import EntryActionError, render_entry_html
 from worksheets.paper import (
+    _TABS_JS,
     DRAFT_PAPERS,
     PAPERS,
     PaperSpec,
@@ -236,9 +240,6 @@ async def _headers(request, call_next):
     path = request.url.path
     if not _on_site(request):
         response = await call_next(request)
-        # The tool is shared by link, not found by search: every response says so,
-        # for crawlers that never read robots.txt.
-        response.headers["X-Robots-Tag"] = "noindex, nofollow"
     elif path == "/":
         # the landing page is the one page meant to be found
         response = _landing_page(tool=PUBLIC_URL, url=f"{SITE_URL}/")
@@ -249,12 +250,39 @@ async def _headers(request, call_next):
         # more pages of its own later
         query = f"?{request.url.query}" if request.url.query else ""
         response = RedirectResponse(f"{PUBLIC_URL}{path}{query}", status_code=302)
-    # The viewer frames the site's own pages; no other site may frame them.
+    return _with_safety_headers(request, response)
+
+
+# read from the file, so an edit during development counts too
+@lru_cache(maxsize=1)
+def _policy(index_mtime_ns: int) -> str:
+    """The Content-Security-Policy, allowing the site's inline scripts by hash."""
+    index = (_HERE / "index.html").read_text(encoding="utf-8")
+    sources = (_THEME_PICKED, _TABS_JS, ENTRY_SCRIPT, index)
+    return content_policy([h for source in sources for h in script_hashes(source)])
+
+
+def _with_safety_headers(request: Request, response: Response) -> Response:
+    """*response* with the headers every reply carries (see demo/headers.py)."""
+    # The tool is shared by link, not found by search, and on the bare domain only
+    # the landing page is meant to be found: every other reply says so, for crawlers
+    # that never read robots.txt.
+    if not (_on_site(request) and request.url.path == "/"):
+        response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    mtime = (_HERE / "index.html").stat().st_mtime_ns
+    response.headers["Content-Security-Policy"] = _policy(mtime)
+    # frame-ancestors again, for a browser too old to read it
     response.headers["X-Frame-Options"] = "SAMEORIGIN"
     response.headers["X-Content-Type-Options"] = "nosniff"
     # a link followed off the site carries the origin, not which paper and seed
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     return response
+
+
+@app.exception_handler(Exception)
+def _crashed(request: Request, e: Exception) -> Response:
+    # Starlette answers a crash outside every middleware, _headers included
+    return _with_safety_headers(request, api_crashed(request, e))
 
 
 class _HeadAsGet:
@@ -779,7 +807,8 @@ def paper_class_print(
         f"<p><b>{len(seeds)} {what}</b>, students #{seeds[0]:04d} to "
         f"#{seeds[-1]:04d}. Print double-sided: every student starts on a fresh "
         "sheet. Printing from Chrome or Edge keeps the sheets lined up.</p>"
-        '<button type="button" onclick="print()">Print</button></div>'
+        '<button type="button">Print</button></div>'
+        f'<script src="{_static("classprint.js")}" defer></script>'
     )
     return HTMLResponse(page.replace("<body>\n", f"<body>\n{bar}", 1))
 

@@ -521,6 +521,10 @@ def install_error_pages() -> None:
     run(["install", "-m", "644", *pages, str(ERROR_PAGES / "errors")], sudo=True)
 
 
+# The vhost for names that aren't ours. Not "default": install_vhost removes that one.
+CATCH_ALL = "catch-all"
+
+
 def install_vhost(domain: str, template: str, **more: str) -> None:
     site = Path("/etc/nginx/sites-available") / domain
     write_root_file(site, render(HERE / template, domain, **more))
@@ -655,6 +659,7 @@ def update(env: dict[str, str], *, pull: bool = True) -> None:
     install_vhost(domain, "nginx.conf.template")
     if site:
         install_vhost(site, "nginx-site.conf.template")
+    install_vhost(CATCH_ALL, "nginx-catch-all.conf.template")
     run(["systemctl", "reload", "nginx"], sudo=True)
 
     say("site service")

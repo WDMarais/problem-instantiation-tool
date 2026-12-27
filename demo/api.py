@@ -38,10 +38,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.encoders import jsonable_encoder
-from fastapi.exception_handlers import (
-    http_exception_handler,
-    request_validation_exception_handler,
-)
+from fastapi.exception_handlers import http_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
 from markdown_it import MarkdownIt
@@ -67,7 +64,7 @@ from worksheets.variants import Variant, variants
 # in every reply under /api, errors included; docs/api-brief.md "Changelog" says what
 # each one changed. The minor number moves when something is added or newly refused,
 # the major one when a request that worked would now be read differently.
-API_VERSION = "1.2"
+API_VERSION = "1.3"
 MAX_SEEDS = 200  # per request: every one of them is a live generation
 MAX_SEED_DIGITS = 9  # a seed is a number to type, not a payload
 # a /grade body at its largest (30 answers of 200-character values and 300-character
@@ -76,7 +73,9 @@ MAX_BODY_BYTES = 32 * 1024
 # a whole request's time, under nginx's 120 s for /api/; each draw or grading inside
 # it is held to the site's own per-page limit as well (PIT_GENERATION_TIMEOUT)
 MAX_REQUEST_SECONDS = 100
-_RANGE = re.compile(r"(\d+)-(\d+)")
+# ASCII digits only: "²" is a digit to str.isdigit and \d takes "٣"
+_ONE = re.compile(r"[0-9]+")
+_RANGE = re.compile(r"([0-9]+)-([0-9]+)")
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
@@ -94,7 +93,7 @@ def _versioned(body: dict) -> dict:
 # ── what an error looks like ──────────────────────────────────────────────────
 # Installed on the app (demo/app.py ERROR_HANDLERS), since a router has no handlers
 # of its own. Under /api an error is the usual {"detail": ...} plus the version;
-# anywhere else each one is FastAPI's or Starlette's default, unchanged.
+# anywhere else the body has no version, and is otherwise FastAPI's or Starlette's.
 
 
 async def refused(request: Request, e: StarletteHTTPException):
@@ -106,11 +105,13 @@ async def refused(request: Request, e: StarletteHTTPException):
 
 
 async def unreadable(request: Request, e: RequestValidationError):
-    if not _under_api(request.url.path):
-        return await request_validation_exception_handler(request, e)
-    return JSONResponse(
-        _versioned({"detail": jsonable_encoder(e.errors())}), status_code=422
-    )
+    # Without pydantic's "input", which repeats what was sent: a value JSON can't
+    # write back (NaN, half of a surrogate pair) would turn the refusal into a 500.
+    errors = [{k: v for k, v in err.items() if k != "input"} for err in e.errors()]
+    body = {"detail": jsonable_encoder(errors)}
+    if _under_api(request.url.path):
+        body = _versioned(body)
+    return JSONResponse(body, status_code=422)
 
 
 def crashed(request: Request, e: Exception):
@@ -199,6 +200,10 @@ def _replay(messages: list[dict], then=None):
 # ── who is asking ─────────────────────────────────────────────────────────────
 
 
+class BadTokensSetting(ValueError):
+    """``PIT_API_TOKENS`` has an entry that isn't ``name:token``."""
+
+
 def _tokens() -> dict[str, str]:
     """``PIT_API_TOKENS`` read as ``name:token`` pairs, comma-separated.
 
@@ -207,10 +212,12 @@ def _tokens() -> dict[str, str]:
     """
     raw = os.environ.get("PIT_API_TOKENS", "").strip()
     pairs = {}
-    for item in (i.strip() for i in raw.split(",") if i.strip()):
+    items = [i.strip() for i in raw.split(",") if i.strip()]
+    for n, item in enumerate(items, 1):
         name, sep, token = item.partition(":")
         if not sep or not token:
-            raise ValueError(f"PIT_API_TOKENS: {item!r} is not name:token")
+            # by position: the entry may be a bare token, and this goes to the log
+            raise BadTokensSetting(f"PIT_API_TOKENS: entry {n} is not name:token")
         pairs[name] = token
     return pairs
 
@@ -225,7 +232,10 @@ def caller(request: Request) -> str:
     if scheme.lower() != "bearer" or not offered:
         raise HTTPException(401, "send Authorization: Bearer <token>")
     # compare every token, so the reply time says nothing about which one matched
-    matched = [n for n, t in known.items() if secrets.compare_digest(t, offered)]
+    # As bytes (Starlette reads a header as Latin-1): compare_digest raises on a str
+    # that isn't ASCII.
+    sent = offered.encode("latin-1")
+    matched = [n for n, t in known.items() if secrets.compare_digest(t.encode(), sent)]
     if not matched:
         raise HTTPException(403, "that token is not one of ours")
     return matched[0]
@@ -343,7 +353,7 @@ def _seeds(spec: str) -> list[int]:
             if hi < lo:
                 raise HTTPException(422, f"seeds {piece!r} runs backwards")
             count = hi - lo + 1
-        elif piece.isdigit():
+        elif _ONE.fullmatch(piece):
             lo = hi = _seed(piece, piece)
             count = 1
         else:
