@@ -88,3 +88,19 @@ def test_base_falls_back_to_main_without_forgejo(repo):
     _git(repo, "switch", "-q", "-c", "card")
     _commit(repo, "b.py", "b = 1\n")
     assert finish.default_base() == root
+
+
+def test_a_model_file_brings_in_the_model_tests():
+    # run 8: a private `_model` helper and missing MEANINGS lines passed --quick
+    tests = finish.targeted_tests(["content/steps/linear.py"])
+    assert set(finish.MODEL_TESTS) <= set(tests)
+
+
+def test_a_file_outside_the_models_leaves_them_out():
+    tests = finish.targeted_tests(["worksheets/paper.py"])
+    assert not set(finish.MODEL_TESTS) & set(tests)
+
+
+def test_every_model_test_exists():
+    root = Path(__file__).resolve().parents[1]
+    assert all((root / t).exists() for t in finish.MODEL_TESTS)

@@ -38,6 +38,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
 from dev_settings import (  # noqa: E402
     ALWAYS_TESTS,
+    MODEL_PREFIXES,
+    MODEL_TESTS,
     SKIP_IGNORED_CONTAINS,
     SKIP_IGNORED_PARTS,
     SKIP_IGNORED_PREFIXES,
@@ -133,6 +135,8 @@ def warn_ignored(files: list[str]) -> None:
 
 def targeted_tests(files: list[str]) -> list[str]:
     tests = set(ALWAYS_TESTS)
+    if any(f.startswith(MODEL_PREFIXES) for f in files):
+        tests.update(MODEL_TESTS)
     for f in files:
         path = Path(f)
         if f.startswith("tests/") and path.name.startswith("test_"):
