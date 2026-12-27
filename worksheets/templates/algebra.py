@@ -55,6 +55,7 @@ from content.problems.root_formula_substitute_rearrange import (
 from content.problems.surd_equation import surd_equation
 from content.problems.surd_identity_coefficients import surd_identity_coefficients
 from content.problems.telescoping_product import telescoping_product
+from content.problems.trinomial_factorise import trinomial_factorise
 from content.problems.zero_product_rule import (
     atomic_shuffled_n,
     zero_product_atomic,
@@ -1479,3 +1480,32 @@ def _dp2_tex(v, conv: Conventions) -> str:
     if sympy.N(v - sympy.Rational(rounded), 30) == 0:
         return _dec_exact(v, conv)
     return conv.num_tex(rounded)
+
+
+@registers(trinomial_factorise)
+def template_trinomial_factorise(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Factorise ax² + bx + c, a ≠ 1: split bx by the two numbers with product ac and
+    sum b, group, then the shared bracket."""
+    a, b, c, p, q, r, s = (params[k] for k in ("a", "b", "c", "p", "q", "r", "s"))
+    m, n = p * s, q * r  # ax² + mx = px(rx + s) and nx + c = q(rx + s)
+    first = f"({_lead(p)}x {_add_const(q)})"
+    shared = f"({_lead(r)}x {_add_const(s)})"
+    product = f"{shared}^2" if (p, q) == (r, s) else f"{first}{shared}"
+    numbers = (
+        rf"ac = {a * c}, \quad b = {b}: \quad {_paren(m)} \times {_paren(n)} = {a * c}"
+        rf", \quad {m} {_add_const(n)} = {b}"
+    )
+    answer = MemoLine(f"= {product}", engine=1)
+    full = [
+        numbers,
+        f"{a}x^2 {_add_term(m, 'x')} {_add_term(n, 'x')} {_add_const(c)}",
+        f"= {_lead(p)}x{shared} {_add_term(q, shared)}",
+        answer,
+    ]
+    return ProblemCard(
+        instruction="Factorise:",
+        display_math=_poly_latex(b, c, a),
+        worked_steps=full if detail == "full" else [numbers, answer],
+    )

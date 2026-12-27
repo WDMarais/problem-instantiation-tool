@@ -25,7 +25,8 @@ from worksheets.variants import variant
 x = sympy.Symbol("x")
 _SEEDS = range(1, 301)
 # the first seeds of each shape (test_every_shape_is_drawn holds them to the card)
-TRINOMIAL, SQUARES, COMMON, REPEATED = 1, 6, 7, 26
+MONIC, SCALED, SQUARES, COMMON, REPEATED = 1, 3, 6, 7, 26
+_EACH = (MONIC, SCALED, SQUARES, COMMON, REPEATED)
 
 
 @cache
@@ -39,10 +40,15 @@ def _drawn(seed: int):
 
 
 def _shape(poly: sympy.Poly) -> str:
-    _, b, c = poly.all_coeffs()
+    a, b, c = poly.all_coeffs()
     if c == 0:
         return "common_factor"
-    return "difference_of_squares" if b == 0 else "trinomial"
+    if b == 0:
+        return "difference_of_squares"
+    if a == 1:
+        return "monic_trinomial"
+    assert b % a == 0 and c % a == 0, poly  # 2x² + 5x + 3 would need an op of its own
+    return "scaled_trinomial"
 
 
 def test_the_givens_are_the_printed_coefficients():
@@ -85,12 +91,13 @@ def test_replaying_the_ops_gives_every_stored_result():
 
 
 def test_every_shape_is_drawn():
-    shapes = {s: _shape(_drawn(s)[0]) for s in (TRINOMIAL, SQUARES, COMMON, REPEATED)}
+    shapes = {s: _shape(_drawn(s)[0]) for s in _EACH}
     assert shapes == {
-        TRINOMIAL: "trinomial",
+        MONIC: "monic_trinomial",
+        SCALED: "scaled_trinomial",
         SQUARES: "difference_of_squares",
         COMMON: "common_factor",
-        REPEATED: "trinomial",
+        REPEATED: "scaled_trinomial",
     }
     assert len(_drawn(REPEATED)[1].answers()["roots"]) == 1
 
@@ -103,7 +110,7 @@ def _factor_item(seed: int):
     return poly, next_lines(m, "solve", 0)
 
 
-@pytest.mark.parametrize("seed", [TRINOMIAL, SQUARES, COMMON, REPEATED])
+@pytest.mark.parametrize("seed", _EACH)
 def test_the_printed_quadratic_copied_back_is_not_a_factorisation(seed):
     poly, item = _factor_item(seed)
     a, b, c = poly.all_coeffs()
@@ -114,7 +121,7 @@ def test_the_printed_quadratic_copied_back_is_not_a_factorisation(seed):
 
 def test_sign_slips_in_the_brackets_are_followed_through_to_the_roots():
     # (x + r) written for (x − r), then solved honestly from those brackets
-    _, m = _drawn(TRINOMIAL)
+    _, m = _drawn(MONIC)
     want = m.answers()
     flipped = frozenset(x + r for r in want["roots"])
     typed = {
@@ -126,7 +133,7 @@ def test_sign_slips_in_the_brackets_are_followed_through_to_the_roots():
     assert status == {"k": "correct", "factors": "wrong", "roots": "follow_through"}
 
 
-@pytest.mark.parametrize("seed", [TRINOMIAL, SQUARES, COMMON, REPEATED])
+@pytest.mark.parametrize("seed", _EACH)
 def test_typed_brackets_and_roots_are_read_and_correct(seed):
     # through /api/check's reader, as text: the brackets an array, in any order
     _, m = _drawn(seed)
@@ -143,17 +150,22 @@ def test_typed_brackets_and_roots_are_read_and_correct(seed):
 # ── the ops on their own (worked by hand) ─────────────────────────────────────
 
 
-def test_a_leading_coefficient_that_is_not_common_stays_in_a_bracket():
-    # 6x² + 10x + 4 = 2(x + 1)(3x + 2)
-    assert fz.trinomial(6, 10, 4) == (2, {x + 1, 3 * x + 2})
+def test_the_trinomials_worked_by_hand():
+    # x² − 2x − 48 = (x − 8)(x + 6) and 2x² + 4x − 6 = 2(x + 3)(x − 1)
+    assert fz.monic_trinomial(1, -2, -48) == (1, {x - 8, x + 6})
+    assert fz.scaled_trinomial(2, 4, -6) == (2, {x + 3, x - 1})
 
 
 @pytest.mark.parametrize(
     "op, args",
     [
-        (fz.trinomial, (1, 0, -4)),
-        (fz.trinomial, (1, -4, 0)),
-        (fz.trinomial, (0, 1, 2)),
+        (fz.monic_trinomial, (1, 0, -4)),
+        (fz.monic_trinomial, (1, -4, 0)),
+        (fz.monic_trinomial, (2, 4, -6)),
+        (fz.scaled_trinomial, (2, 0, -8)),
+        (fz.scaled_trinomial, (1, -2, -48)),
+        (fz.scaled_trinomial, (2, 5, 3)),
+        (fz.scaled_trinomial, (0, 1, 2)),
         (fz.common_factor, (2, 0)),
         (fz.difference_of_squares, (2, 0)),
     ],
@@ -164,7 +176,7 @@ def test_an_op_refuses_another_shape(op, args):
 
 
 @pytest.mark.parametrize(
-    "op, args", [(fz.trinomial, (1, 1, 1)), (fz.difference_of_squares, (1, 4))]
+    "op, args", [(fz.monic_trinomial, (1, 1, 1)), (fz.difference_of_squares, (1, 4))]
 )
 def test_no_rational_factors_is_loud(op, args):
     with pytest.raises(fz.NotFactorisableError):

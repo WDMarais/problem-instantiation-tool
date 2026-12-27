@@ -219,8 +219,14 @@ MEANINGS: dict[str, str] = {
         "the gap between two graphs at one x, whichever is on top"
     ),
     # ── factorising ───────────────────────────────────────────────────────────
+    "factorising.monic_trinomial": (
+        "x² + bx + c, no term missing, as its linear brackets (constant 1)"
+    ),
+    "factorising.scaled_trinomial": (
+        "ax² + bx + c where a divides b and c, as a and the monic one's brackets"
+    ),
     "factorising.trinomial": (
-        "ax² + bx + c, no term missing, as a constant and its linear brackets"
+        "ax² + bx + c, a > 1 and no common factor, as its two brackets"
     ),
     "factorising.common_factor": (
         "ax² + bx with its common factor taken out: a constant, x and a bracket"

@@ -7,9 +7,11 @@ A factorised quadratic is held as its constant ``k`` and its linear factors as a
 Not as one expression: two expressions are the same value when their difference is 0,
 so the quadratic copied off the page would pass for its own factorisation.
 
-How a quadratic ax² + bx + c factorises is three different moves by its shape, so it
-is three ops: ``common_factor`` (c = 0), ``difference_of_squares`` (b = 0) and
-``trinomial`` (neither). Each refuses the other shapes.
+How a quadratic ax² + bx + c factorises is a different move by its shape, so each
+shape is an op, which refuses the others: ``common_factor`` (c = 0),
+``difference_of_squares`` (b = 0), and with all three terms ``monic_trinomial``
+(a = 1), ``scaled_trinomial`` (a divides b and c, so that a monic one is left once it
+is taken out) and ``trinomial`` (a ≠ 1 and nothing to take out: 2x² + 5x + 3).
 
 The monic method, x² + bx + c = (x − m)(x − n), goes the long way round: m + n = −b
 and mn = c are read off the coefficients, m and n found from them, and the brackets
@@ -33,7 +35,7 @@ BOTH_POSITIVE, BOTH_NEGATIVE = "both positive", "both negative"
 
 class FactoriseShapeError(ValueError):
     """The quadratic is not the shape the op factorises: a trinomial op given a
-    missing term, or a quadratic with no x² term."""
+    missing term or the wrong kind of a, or a quadratic with no x² term."""
 
 
 class NotFactorisableError(ValueError):
@@ -62,11 +64,38 @@ def _linear_factors(a, b, c) -> tuple[sympy.Expr, frozenset]:
     return k, frozenset(f for f, _ in powers)
 
 
-def trinomial(a, b, c) -> tuple[sympy.Expr, frozenset]:
-    """ax² + bx + c with all three terms, as k and its brackets."""
+def _three_terms(b, c) -> None:
     if exact(b) == 0 or exact(c) == 0:
         raise FactoriseShapeError(f"b = {b}, c = {c}: not three terms")
+
+
+def monic_trinomial(a, b, c) -> tuple[sympy.Expr, frozenset]:
+    """x² + bx + c with all three terms, as k = 1 and its brackets."""
+    _three_terms(b, c)
+    if exact(a) != 1:
+        raise FactoriseShapeError(f"a = {a}: not monic")
     return _linear_factors(a, b, c)
+
+
+def scaled_trinomial(a, b, c) -> tuple[sympy.Expr, frozenset]:
+    """a(x² + ux + v), a ≠ 1, printed multiplied out: k = a and the brackets."""
+    _three_terms(b, c)
+    a, b, c = exact(a), exact(b), exact(c)
+    if a in (0, 1) or not ((b / a).is_Integer and (c / a).is_Integer):
+        raise FactoriseShapeError(f"{a}x² + {b}x + {c}: not a monic one times a")
+    return _linear_factors(a, b, c)
+
+
+def trinomial(a, b, c) -> frozenset:
+    """ax² + bx + c, a > 1 and no number common to the three whole coefficients, as
+    its brackets: 2x² + 5x + 3 is {x + 1, 2x + 3}."""
+    _three_terms(b, c)
+    a, b, c = exact(a), exact(b), exact(c)
+    if not (a.is_Integer and b.is_Integer and c.is_Integer) or a <= 1:
+        raise FactoriseShapeError(f"{a}x² + {b}x + {c}: not whole with a > 1")
+    if sympy.igcd(a, b, c) != 1:
+        raise FactoriseShapeError(f"{a}x² + {b}x + {c}: a common factor to take out")
+    return _linear_factors(a, b, c)[1]
 
 
 def common_factor(a, b) -> tuple[sympy.Expr, frozenset]:
@@ -133,7 +162,9 @@ def brackets(pair) -> frozenset:
 
 
 OPS: dict[str, Op] = {
-    "trinomial": trinomial,
+    "monic_trinomial": monic_trinomial,
+    "scaled_trinomial": scaled_trinomial,
+    "trinomial": lambda a, b, c: (trinomial(a, b, c),),
     "common_factor": common_factor,
     "difference_of_squares": difference_of_squares,
     "sum_and_product": sum_and_product,

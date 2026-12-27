@@ -70,7 +70,7 @@ NODES: list[Node] = [
             ),
         ),
         caps_grade=10,
-        probes=("quadratic_factor",),
+        probes=("trinomial_factorise",),
     ),
     Node(
         "factorise.common",
@@ -343,7 +343,7 @@ NODES: list[Node] = [
         },
         attached=(Attachment("special_case_of", "factorise.trinomial", "a = 1"),),
         caps_grade=9,
-        probes=("monic_factorise", "factorise_enumerate"),
+        probes=("monic_factorise", "factorise_enumerate", "quadratic_factor"),
     ),
     Node(
         "fraction.lcd",

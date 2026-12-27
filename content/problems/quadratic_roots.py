@@ -33,7 +33,9 @@ Design decisions demonstrated:
 - **The method is also a model** (``model``): the factorising line, then the roots
   off it. Which move the first line is depends on the draw: a zero root makes it
   taking out a common factor, opposite roots a difference of squares, and any other
-  pair a trinomial, so each is an op of its own (``content.steps.factorising``).
+  pair a trinomial: monic, or a monic one times a. Each is an op of its own
+  (``content.steps.factorising``). The roots are whole, so a trinomial whose a is not
+  common to all three terms (2x² + 5x + 3) is never drawn.
   The model is read from the params and changes nothing the card prints.
 - ``leading_coeff`` is in params but not in the answer set. set_equality extracts
   keys starting with "root"; a consumer rendering the question needs a, the
@@ -61,7 +63,8 @@ def _factorising_move(params: dict, results: dict) -> Move:
         return Move("common_factor", {"a": "a", "b": "b"}, results)
     if params["b"] == 0:
         return Move("difference_of_squares", {"a": "a", "c": "c"}, results)
-    return Move("trinomial", {"a": "a", "b": "b", "c": "c"}, results)
+    op = "monic_trinomial" if params["leading_coeff"] == 1 else "scaled_trinomial"
+    return Move(op, {"a": "a", "b": "b", "c": "c"}, results)
 
 
 def model(params: dict) -> ProblemModel:

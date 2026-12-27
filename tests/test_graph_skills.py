@@ -14,8 +14,9 @@ from srs.items import qualify
 from worksheets.variants import variant
 
 # families whose moves depend on the draw: seeds that between them show every move
-# (quadratic_factor: a trinomial, a difference of squares, a common factor)
-_SHAPE_SEEDS = {"quadratic_factor": (1, 6, 7)}
+# (quadratic_factor: a monic trinomial, one times a, a difference of squares, a common
+# factor)
+_SHAPE_SEEDS = {"quadratic_factor": (1, 3, 6, 7)}
 
 
 @functools.cache
