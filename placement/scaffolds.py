@@ -19,6 +19,11 @@ A scaffold is data for a page to draw, with no words, LaTeX or layout in it: a
 - ``quadratic``: □x² + □x + □, one result. Roles ``square``, ``letter``,
   ``constant``. A term that isn't there is typed as 0.
 - ``linear``: □x + □, one result, the same without the square.
+- ``terms``: □x² + □x + □ for each result (the two sides of an equation), each held
+  as its three coefficients. Roles as for ``quadratic``.
+- ``pairs``: two points (□, □), read as a set, so either can come first; x and y
+  can't be swapped. Roles ``first.x``, ``first.y`` and the same for ``second``. One
+  point left wholly blank says there is one.
 - ``coefficients``: one box per result, the roles saying where each stands:
   ``letter`` and ``constant`` in □x + □, ``square`` and ``letter`` in □x² + □x,
   ``other_side`` in □x = □, ``index`` in □x^□.
@@ -31,7 +36,8 @@ would give that away, and x² − 16 still shows three.
 
 A blank box is never filled in by guessing: a blank coefficient is not read as 1,
 nor a blank term as 0. A part left wholly blank is missing. One left half done
-(``values`` apart) is ``unread``, with why, and its results count as missing.
+(``values`` apart, and a whole point of ``pairs``) is ``unread``, with why, and its
+results count as missing.
 
 The form is part of what a bare item tests, so a pass here is weaker evidence than a
 pass without the boxes. ``Graded.scaffolded`` says so, and ``evidence.from_check``
@@ -58,6 +64,7 @@ from worksheets.syllabus import syllabus_of
 
 PRODUCT, VALUES, ROOTS = "product", "values", "roots"
 QUADRATIC, LINEAR, COEFFICIENTS = "quadratic", "linear", "coefficients"
+TERMS, PAIRS = "terms", "pairs"
 BY_DEGREE = "by_degree"  # in FORMS only: a Part's form is what it comes to
 
 _TWO = ("first", "second")
@@ -118,6 +125,10 @@ FORMS: dict[str, Form] = {
     "exponents.in_u": _QUADRATIC,
     "parabola.expand": _QUADRATIC,
     "sequences.quad_general_term": _QUADRATIC,
+    # □x² + □x + □ on each side
+    "simultaneous.expanded": Form(TERMS),
+    # (□, □) and (□, □)
+    "simultaneous.pairs": Form(PAIRS),
     # □x² + □x + □ or □x + □
     "cubic.derivative": Form(BY_DEGREE),
     # a pair of coefficients
@@ -145,7 +156,7 @@ class Box:
 class Part:
     """One asked move's boxes. ``results`` are the names ``grade`` takes, in the
     move's order; ``letter`` is the unknown printed in a ``product``'s brackets, a
-    ``quadratic`` or a ``linear``."""
+    ``quadratic``, a ``linear`` or ``terms``."""
 
     form: str
     results: tuple[str, ...]
@@ -218,10 +229,10 @@ def scaffold(item: NextLines) -> Scaffold:
             f"{item.model.problem_id}/{item.ask}: no form for {bare} "
             "(placement.scaffolds.FORMS)"
         )
-    return Scaffold(item, tuple(_part(mv, f) for mv, f in zip(item.asked, forms)))
+    return Scaffold(item, tuple(_part(item, mv, f) for mv, f in zip(item.asked, forms)))
 
 
-def _part(move: Move, form: Form) -> Part:
+def _part(item: NextLines, move: Move, form: Form) -> Part:
     names = tuple(move.results)
     if form.kind == PRODUCT and len(names) in (1, 2):
         *constant, factors = names
@@ -245,6 +256,20 @@ def _part(move: Move, form: Form) -> Part:
         boxes = [Box(f"{names[0]}.{term}", term, "number") for term in terms]
         letter = _letter(move, move.results[names[0]])
         return Part(form.kind, names, tuple(boxes), letter)
+    if form.kind == TERMS and all(len(v) == 3 for v in move.results.values()):
+        boxes = [
+            Box(f"{name}.{term}", term, "number")
+            for name in names
+            for term in _TERMS[QUADRATIC]
+        ]
+        return Part(TERMS, names, tuple(boxes), _letter(move, *_read_by(item, move)))
+    if form.kind == PAIRS and len(names) == 1:
+        boxes = [
+            Box(f"{names[0]}.{which}.{c}", f"{which}.{c}", "number")
+            for which in _TWO
+            for c in ("x", "y")
+        ]
+        return Part(PAIRS, names, tuple(boxes))
     if form.kind == COEFFICIENTS and len(names) == len(form.roles):
         boxes = [
             Box(name, role, _takes(move.results[name]))
@@ -252,6 +277,13 @@ def _part(move: Move, form: Form) -> Part:
         ]
         return Part(COEFFICIENTS, names, tuple(boxes))
     raise ScaffoldError(f"{move.op}: results {names} don't fit the form {form}")
+
+
+def _read_by(item: NextLines, move: Move) -> list[sympy.Expr]:
+    """The expressions the move works on: coefficients alone don't say of what."""
+    env = {**item.givens, **item.shown, **item.expected()}
+    named = [env.get(v) if isinstance(v, str) else v for v in move.inputs.values()]
+    return [v for v in named if isinstance(v, sympy.Expr)]
 
 
 def _letter(move: Move, *polys: sympy.Expr) -> sympy.Symbol:
@@ -347,6 +379,23 @@ def _polynomial(part: Part, got: dict, unread: dict) -> dict[str, Any]:
     return {part.results[0]: total}
 
 
+def _terms(part: Part, got: dict, unread: dict) -> dict[str, Any]:
+    # each side is a result of its own, so one can be right with the other blank
+    out = {}
+    for i, name in enumerate(part.results):
+        side = _all_of(part.boxes[3 * i : 3 * i + 3], got, unread)
+        if side is not None:
+            out[name] = tuple(side)
+    return out
+
+
+def _pairs(part: Part, got: dict, unread: dict) -> dict[str, Any]:
+    points = [_all_of(part.boxes[i : i + 2], got, unread) for i in (0, 2)]
+    if any(b.key in unread for b in part.boxes) or points == [None, None]:
+        return {}
+    return {part.results[0]: frozenset(tuple(p) for p in points if p is not None)}
+
+
 def _coefficients(part: Part, got: dict, unread: dict) -> dict[str, Any]:
     # each box is a result of its own, so one can be right with the other blank
     return {b.key: got[b.key] for b in part.boxes if b.key in got}
@@ -358,6 +407,8 @@ _VALUE_OF = {
     ROOTS: _roots,
     QUADRATIC: _polynomial,
     LINEAR: _polynomial,
+    TERMS: _terms,
+    PAIRS: _pairs,
     COEFFICIENTS: _coefficients,
 }
 

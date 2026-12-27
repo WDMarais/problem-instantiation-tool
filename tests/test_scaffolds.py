@@ -18,9 +18,11 @@ from placement.scaffolds import (
     COEFFICIENTS,
     FORMS,
     LINEAR,
+    PAIRS,
     PRODUCT,
     QUADRATIC,
     ROOTS,
+    TERMS,
     VALUES,
     NoScaffoldError,
     ScaffoldError,
@@ -283,6 +285,89 @@ def test_a_derivative_that_is_not_a_polynomial_has_no_form():
         scaffold(item)
 
 
+# ── solution pairs: nonlinear_simultaneous seed 1, y = −2x − 1 at x = 4 or −3 ──
+
+
+def test_solution_pairs_have_an_x_and_a_y_box_each():
+    sc = _scaffold("nonlinear_simultaneous", 1, 3)
+    (part,) = sc.parts
+    assert part.form == PAIRS
+    assert [(b.key, b.role) for b in part.boxes] == [
+        ("solution_pairs.first.x", "first.x"),
+        ("solution_pairs.first.y", "first.y"),
+        ("solution_pairs.second.x", "second.x"),
+        ("solution_pairs.second.y", "second.y"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "typed, status",
+    [
+        (("4", "-9", "-3", "5"), "correct"),
+        (("-3", "5", "4", "-9"), "correct"),
+        (("4", "5", "-3", "-9"), "wrong"),  # the right numbers, paired wrongly
+        (("-9", "4", "5", "-3"), "wrong"),  # y before x
+        (("4", "-9", "", ""), "wrong"),  # says there is one solution
+        (("4", "-9", "4", "-9"), "wrong"),
+        (("4", "-9", "-3", ""), "missing"),
+        (("4", "-9", "-3", "y"), "missing"),
+        (("4", "-9", "y", "x"), "missing"),
+        (("", "", "", ""), "missing"),
+    ],
+)
+def test_two_solution_pairs(typed, status):
+    sc = _scaffold("nonlinear_simultaneous", 1, 3)
+    assert _marks("nonlinear_simultaneous", sc, *typed) == {"solution_pairs": status}
+
+
+def test_a_blank_second_pair_is_reported_and_a_half_pair_is_unread():
+    sc = _scaffold("nonlinear_simultaneous", 1, 3)
+    one = read(sc, dict(zip(_keys(sc), ("4", "-9"))))
+    assert one.unread == {}
+    assert one.blank == ("solution_pairs.second.x", "solution_pairs.second.y")
+    half = read(sc, dict(zip(_keys(sc), ("4", "-9", "-3"))))
+    assert half.unread == {"solution_pairs.second.y": "left blank"}
+
+
+# ── coefficient triples: x² + x(7 − 2x) − (7 − 2x)² = −5x² + 35x − 49, and 11 ──
+
+
+def test_each_expanded_side_is_a_result_with_three_boxes():
+    pid = "nonlinear_simultaneous_conic"
+    sc = _scaffold(pid, 1, 2)
+    (part,) = sc.parts
+    assert part.form == TERMS and part.letter == x
+    assert _keys(sc) == [
+        f"{side}_terms.{term}"
+        for side in ("left", "right")
+        for term in ("square", "letter", "constant")
+    ]
+    right = ("-5", "35", "-49", "0", "0", "11")
+    assert _marks(pid, sc, *right) == {
+        "left_terms": "correct",
+        "right_terms": "correct",
+    }
+    assert _marks(pid, sc, "-5", "35", "49", "", "", "11") == {
+        "left_terms": "wrong",
+        "right_terms": "missing",
+    }
+
+
+def test_the_triples_letter_is_the_one_the_draw_leaves():
+    # x is replaced at some seeds and y at others
+    for pid in ("nonlinear_simultaneous_conic", "reciprocal_simultaneous"):
+        seen = set()
+        for seed in range(1, 9):
+            for k, mv in enumerate(_drawn(pid, seed).asks[0].moves):
+                if mv.op == "expanded":
+                    (part,) = _scaffold(pid, seed, k).parts
+                    # the next line, the quadratic, is in the same letter
+                    (after,) = _scaffold(pid, seed, k + 1).parts
+                    assert part.letter == after.letter
+                    seen.add(part.letter.name)
+        assert seen == {"x", "y"}, pid
+
+
 # ── coefficient pairs ─────────────────────────────────────────────────────────
 
 
@@ -360,6 +445,12 @@ def _typed_right(sc):
             values = list(want[part.results[0]])
             assert 1 <= len(values) <= 2, part  # two boxes hold every draw
             out += (values * 2)[:2]
+        elif part.form == PAIRS:
+            pairs = list(want[part.results[0]])
+            assert len(pairs) == 2, part  # two points hold every draw
+            out += [c for pair in pairs for c in pair]
+        elif part.form == TERMS:
+            out += [c for n in part.results for c in want[n]]
         elif part.form in (QUADRATIC, LINEAR):
             q = sympy.expand(want[part.results[0]])
             powers = (2, 1, 0) if part.form == QUADRATIC else (1, 0)
