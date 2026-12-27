@@ -191,3 +191,33 @@ def test_a_sign_slip_in_the_split_is_followed_through():
     u, b, c = sympy.Symbol("u"), m.results()["b_coef"], m.givens["c_coef"]
     got = _statuses(pid, m, {"b_coef": -b, "in_u": u**2 - b * u + c})
     assert (got["b_coef"], got["in_u"]) == ("wrong", "follow_through")
+
+
+# ── exponent_simplify_constant: (a^(x+m) − a^x)/a^(x+k) ───────────────────────
+
+
+def test_simplify_constant_steps_match_the_printed_ratio():
+    pid = "exponent_simplify_constant"
+    _holds_together(pid)
+    for seed, _, m, printed in _drawn(pid):
+        got = re.fullmatch(
+            r"\\dfrac\{(\d)\^\{x\+(\d)\} - (\d)\^\{x\}\}\{(\d)\^\{x\+(\d)\}\}", printed
+        )
+        assert got, printed
+        a, hi, a2, a3, k = map(int, got.groups())
+        assert a == a2 == a3 and m.givens == {"a": a, "m": hi, "k": k}, seed
+        r = m.results()
+        for x in range(4):
+            top, bottom = a ** (x + hi) - a**x, a ** (x + k)
+            assert (r["top"] * a**x, r["bottom"] * a**x) == (top, bottom), seed
+            assert r["answer"] == sympy.Rational(top, bottom), seed
+
+
+def test_simplify_constant_a_bracket_slip_is_followed_through():
+    # a^x taken out of a^x leaving 0, not 1: aᵐ over aᵏ
+    pid = "exponent_simplify_constant"
+    *_, m, _ = _drawn(pid)[0]
+    r = m.results()
+    typed = {"top": r["top"] + 1, "answer": sympy.Rational(r["top"] + 1, r["bottom"])}
+    got = _statuses(pid, m, typed)
+    assert (got["top"], got["answer"]) == ("wrong", "follow_through")

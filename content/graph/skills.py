@@ -107,5 +107,6 @@ UNPLACED: dict[str, str] = {
     # ── end of stream Q ──
     # ── run 8, stream E: exponents (write only under your own) ──
     "exponents.u_roots": "the quadratic in u: by factorising or by the formula",
+    "exponents.cancelled": "a common factor cancelled in a fraction: no node yet",
     # ── end of stream E ──
 }

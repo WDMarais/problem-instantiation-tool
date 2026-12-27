@@ -189,6 +189,7 @@ MEANINGS: dict[str, str] = {
     "exponents.equate_each": (
         "x from kˣ = u for each u: u as a power of k, then equal exponents"
     ),
+    "exponents.cancelled": "a ratio once bˣ cancels top and bottom, in lowest terms",
     # ── exponential ───────────────────────────────────────────────────────────
     "exponential.exp_range": "the range of ±bˣ + q: above or below its asymptote",
     "exponential.asymptote_through": (

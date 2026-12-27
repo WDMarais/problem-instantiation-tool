@@ -72,6 +72,13 @@ def equate_each(values, base: int) -> frozenset:
     return frozenset(exponent_of(u, base) for u in values)
 
 
+def cancelled(top, bottom) -> sympy.Expr:
+    """(b^x · top)/(b^x · bottom): b^x cancels, and the number left in lowest terms."""
+    if exact(bottom) == 0:
+        raise ZeroDivisionError("nothing over 0")
+    return exact(top) / exact(bottom)
+
+
 OPS: dict[str, Op] = {
     "power_alone": lambda total, coefficient: (power_alone(total, coefficient),),
     "split": lambda base, offset, sign: (split(base, offset, sign),),
@@ -79,4 +86,5 @@ OPS: dict[str, Op] = {
     "u_roots": lambda quadratic: (u_roots(quadratic),),
     "positive_only": lambda values: (positive_only(values),),
     "equate_each": lambda values, base: (equate_each(values, base),),
+    "cancelled": lambda top, bottom: (cancelled(top, bottom),),
 }
