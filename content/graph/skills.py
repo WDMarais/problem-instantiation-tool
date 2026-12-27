@@ -69,6 +69,10 @@ NODES_OF: dict[str, dict[str, str]] = {
     # ── run 8, stream F: factorising (write only under your own) ──
     # ── end of stream F ──
     # ── run 8, stream L: linear (write only under your own) ──
+    # linear_add_pos: x + a = b
+    "linear.solve": {
+        "solve.linear": "the whole of a linear equation solved for x",
+    },
     # ── end of stream L ──
     # ── run 8, stream Q: quadratic (write only under your own) ──
     # ── end of stream Q ──

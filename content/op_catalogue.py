@@ -250,6 +250,8 @@ MEANINGS: dict[str, str] = {
     "inverse.y_squared": "y² made the subject of x = ay²",
     "inverse.both_roots": "y = ±√(y²)",
     "inverse.pick_branch": "the root with f⁻¹ ≤ 0 or f⁻¹ ≥ 0, as asked",
+    # ── linear ────────────────────────────────────────────────────────────────
+    "linear.solve": "the x that makes the two sides of a linear equation equal",
     # ── lines (analytical geometry) ───────────────────────────────────────────
     "lines.gradient": "the gradient of the line through two points",
     "lines.perpendicular": "the gradient perpendicular to a given one",
