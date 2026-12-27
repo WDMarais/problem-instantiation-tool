@@ -4,7 +4,7 @@ right, and the band it gives."""
 from __future__ import annotations
 
 import json
-from itertools import product
+from itertools import combinations, product
 from pathlib import Path
 
 import pytest
@@ -16,14 +16,17 @@ from placement.estimate import (
     LIKELY,
     MARKS,
     MEDIUM,
+    NOT_ASKED,
     NOT_YET,
+    RIGHT,
     WEIGHT,
+    WRONG,
     Answer,
     EstimateError,
+    band_of,
     chances,
     estimate,
     item,
-    medium_kinds,
     next_kind,
 )
 from srs.simulate import wrong
@@ -31,9 +34,9 @@ from srs.simulate import wrong
 SKELETONS = Path(__file__).parent / "skeletons"
 
 
-def _take(seed: int, right: set[str]) -> list[Answer]:
+def _take(right: set[str]) -> list[Answer]:
     answers: list[Answer] = []
-    while (kind := next_kind(seed, answers)) is not None:
+    while (kind := next_kind(answers)) is not None:
         answers.append(Answer(kind, kind in right))
     return answers
 
@@ -81,7 +84,6 @@ def test_a_final_answer_alone_is_marked_right_and_wrong(kind):
 def test_a_seed_always_asks_the_same_and_seeds_differ():
     assert item("formula", 5) == item("formula", 5)
     assert len({item("formula", s).seed for s in range(1, 9)}) > 1
-    assert {k for s in range(1, 40) for k in medium_kinds(s)} == set(MEDIUM)
 
 
 def test_an_unknown_kind_is_refused():
@@ -95,43 +97,61 @@ def test_an_unknown_kind_is_refused():
 @pytest.mark.parametrize("results", list(product((True, False), repeat=3)))
 def test_the_medium_questions_are_for_those_with_at_most_one_easy_miss(results):
     right = {k for k, ok in zip(EASY, results) if ok}
-    asked = [a.kind for a in _take(3, right)]
-    medium = list(medium_kinds(3)) if len(right) >= 2 else []
-    assert asked == [*EASY, *medium]
+    asked = [a.kind for a in _take(right)]
+    assert asked == [*EASY, *(MEDIUM if len(right) >= 2 else [])]
 
 
-def test_answers_this_seed_cannot_have_are_refused():
-    easy = _take(3, set())
+def test_answers_the_check_cannot_have_are_refused():
+    easy = _take(set())
     with pytest.raises(EstimateError):
-        next_kind(3, easy[1:])
+        next_kind(easy[1:])
     with pytest.raises(EstimateError):  # stopped after the easy ones, yet goes on
-        next_kind(3, [*easy, Answer(medium_kinds(3)[0], True)])
+        next_kind([*easy, Answer(next(iter(MEDIUM)), True)])
 
 
 # ── the band ─────────────────────────────────────────────────────────────────────
 
 
 @pytest.mark.parametrize(
-    "easy_missed, medium_right, band",
+    "right, band",
     [
-        ((), 2, LIKELY),
-        ((), 1, LIKELY),
-        ((), 0, BORDERLINE),
-        (("read_off",), 0, BORDERLINE),
-        (("factorise",), 0, BORDERLINE),
-        (("formula",), 0, NOT_YET),
-        (("formula",), 1, LIKELY),
-        (("read_off", "factorise"), 0, NOT_YET),
-        (tuple(EASY), 0, NOT_YET),
+        (set(), NOT_YET),
+        ({"formula"}, NOT_YET),
+        ({"read_off", "factorise"}, NOT_YET),
+        (set(EASY), BORDERLINE),
+        ({*EASY, "exponential"}, LIKELY),  # the medium kind with the fewest marks
+        ({"read_off", "factorise", "exponential"}, BORDERLINE),
+        (set(KINDS), LIKELY),
     ],
 )
-def test_the_band_for_each_outcome(easy_missed, medium_right, band):
-    right = (set(EASY) - set(easy_missed)) | set(medium_kinds(3)[:medium_right])
-    assert estimate(_take(3, right)).band == band
+def test_the_band_for_each_outcome(right, band):
+    assert estimate(_take(right)).band == band
+
+
+def test_without_slips_anyone_who_gets_the_medium_questions_is_told_the_truth():
+    for n in range(len(KINDS) + 1):
+        for knows in combinations(KINDS, n):
+            true = band_of(sum(WEIGHT[k] for k in knows))
+            told = estimate(_take(set(knows))).band
+            if len(EASY.keys() & set(knows)) >= 2:
+                assert told == true, knows
+            else:  # stopped early: what wasn't asked isn't credited
+                assert told == NOT_YET, knows
+
+
+def test_the_result_says_how_each_kind_went():
+    assert estimate(_take({"formula"})).kinds == {
+        "read_off": WRONG,
+        "factorise": WRONG,
+        "formula": RIGHT,
+        **dict.fromkeys(MEDIUM, NOT_ASKED),
+    }
+    kinds = estimate(_take(set(KINDS) - {"surd"})).kinds
+    assert kinds == {k: WRONG if k == "surd" else RIGHT for k in KINDS}
 
 
 def test_an_unfinished_or_repeated_check_has_no_estimate():
-    full = _take(3, set(KINDS))
+    full = _take(set(KINDS))
     for bad in ([], full[:2], full[:3], full[:4], [*full, full[0]]):
         with pytest.raises(EstimateError):
             estimate(bad)

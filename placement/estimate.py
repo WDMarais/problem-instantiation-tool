@@ -9,11 +9,16 @@ The questions come in two stages:
 
 1. **Easy**, one of each kind: the start of every Question 1, and what candidates
    answer best. Together they are about a quarter of its marks.
-2. **Medium**, two kinds out of four, only for someone with at most one easy miss, so
-   nobody who is struggling gets a longer test. They stand for all four kinds' marks.
+2. **Medium**, one of each of the other four kinds, only for someone with at most one
+   easy miss, so nobody who is struggling gets a longer test.
 
 Only the final answer is typed, and it is right or wrong. A real memo also pays for
 steps, so the estimate leans low; so does counting a stage that was not reached as 0.
+
+"Likely" means at least 30% of Question 1, a bare pass in one topic. A page must say
+that: it is no reason for a student to stop revising, and no sign that a parent could
+teach it. ``Estimate.kinds`` has what to say next: which kinds were right, and which
+to practise.
 
 ``MARKS`` is Question 1 of the six papers from 2023 to 2025, by kind. Which kinds are
 easy is from the DBE's diagnostic reports and the Eastern Cape chief markers' reports:
@@ -39,7 +44,7 @@ import argparse
 import random
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
-from itertools import combinations, product
+from itertools import product
 from typing import Any
 
 from content.model_catalogue import MODELS
@@ -50,7 +55,7 @@ from worksheets.variants import variant
 
 
 class EstimateError(ProblemEngineError):
-    """Answers that this seed's check can't have given, or no draw in scope."""
+    """Answers the check can't have given, an unknown kind, or no draw in scope."""
 
 
 @dataclass(frozen=True)
@@ -168,7 +173,6 @@ NOT_YET = "not_yet"
 PASS_MARK = 0.30
 _BORDERLINE_FROM = PASS_MARK / 2  # ours: step marks and a little revision can close it
 
-_MEDIUM_ASKED = 2
 _EASY_MISSES_ALLOWED = 1
 _DRAWS = 100
 _LAST_SEED = 9999  # the seeds a page can have
@@ -222,38 +226,37 @@ def item(kind: str, seed: int) -> Item:
     raise EstimateError(f"{pid}: no draw in scope in {_DRAWS} tries from seed {seed}")
 
 
-def medium_kinds(seed: int) -> tuple[str, ...]:
-    """The medium kinds this seed asks, if it gets that far."""
-    return tuple(random.Random(f"{seed}|medium").sample(list(MEDIUM), _MEDIUM_ASKED))
-
-
 def _goes_on(answers: Collection[Answer]) -> bool:
     misses = sum(a.kind in EASY and not a.passed for a in answers)
     return misses <= _EASY_MISSES_ALLOWED
 
 
-def next_kind(seed: int, answers: Sequence[Answer]) -> str | None:
+def next_kind(answers: Sequence[Answer]) -> str | None:
     """The kind to ask after ``answers``, or None when the check is over."""
-    order = (*EASY, *medium_kinds(seed))
+    order = tuple(KINDS)
     given = tuple(a.kind for a in answers)
-    if given != order[: len(given)] or (
-        len(given) > len(EASY) and not _goes_on(answers)
-    ):
-        raise EstimateError(f"seed {seed} asks {order} in turn, not {given}")
-    if len(given) == len(order):
+    n = len(given)
+    if given != order[:n] or (n > len(EASY) and not _goes_on(answers)):
+        raise EstimateError(f"the check asks {order} in turn, not {given}")
+    if n == len(order) or (n >= len(EASY) and not _goes_on(answers)):
         return None
-    if len(given) >= len(EASY) and not _goes_on(answers):
-        return None
-    return order[len(given)]
+    return order[n]
+
+
+RIGHT = "right"
+WRONG = "wrong"
+NOT_ASKED = "not_asked"
 
 
 @dataclass(frozen=True)
 class Estimate:
     """``share``: the part of Question 1's marks the answers point to, 0 to 1. Show the
-    ``band``, not the share: at most five questions can't support a percentage."""
+    ``band``, not the share: seven questions can't support a percentage. ``kinds``:
+    every kind in the order asked, as ``RIGHT``, ``WRONG`` or ``NOT_ASKED``."""
 
     band: str
     share: float
+    kinds: dict[str, str]
 
 
 def band_of(share: float) -> str:
@@ -263,73 +266,49 @@ def band_of(share: float) -> str:
     return BORDERLINE if share >= _BORDERLINE_FROM else NOT_YET
 
 
-def estimate(answers: Collection[Answer]) -> Estimate:
-    """The estimate from a finished check: each easy kind's marks if it was right, and
-    all the medium marks times the part of the medium questions that were right."""
-    right = {a.kind for a in answers if a.passed}
-    medium = [a for a in answers if a.kind in MEDIUM]
-    if len({a.kind for a in answers}) != len(answers) or not (
-        EASY.keys() <= {a.kind for a in answers} <= KINDS.keys()
-    ):
-        raise EstimateError("needs one answer for each easy kind, and none twice")
-    if len(medium) != (_MEDIUM_ASKED if _goes_on(answers) else 0):
-        raise EstimateError(f"the check is not finished: {len(medium)} medium answers")
-    share = sum(WEIGHT[k] for k in EASY if k in right)
-    if medium:
-        part = sum(a.passed for a in medium) / len(medium)
-        share += part * sum(WEIGHT[k] for k in MEDIUM)
-    return Estimate(band_of(share), share)
+def estimate(answers: Sequence[Answer]) -> Estimate:
+    """The estimate from a finished check: the marks of the kinds that were right."""
+    if (kind := next_kind(answers)) is not None:
+        raise EstimateError(f"the check is not finished: {kind} is next")
+    went = {a.kind: RIGHT if a.passed else WRONG for a in answers}
+    kinds = {k: went.get(k, NOT_ASKED) for k in KINDS}
+    share = sum(WEIGHT[k] for k, how in kinds.items() if how == RIGHT)
+    return Estimate(band_of(share), share, kinds)
 
 
 def chances(knows: Collection[str], slip: float = 0.0) -> dict[str, float]:
     """The exact chance of each band for someone who gets the kinds in ``knows`` right
-    (but for a ``slip``) and the others wrong, over every choice of medium kinds."""
+    (but for a ``slip``) and the others wrong."""
     out = dict.fromkeys((LIKELY, BORDERLINE, NOT_YET), 0.0)
 
-    def runs(kinds: Sequence[str]) -> list[tuple[float, list[Answer]]]:
-        rows = []
-        for results in product((True, False), repeat=len(kinds)):
-            p = 1.0
-            for k, ok in zip(kinds, results):
-                does = 1 - slip if k in knows else 0.0
-                p *= does if ok else 1 - does
-            rows.append((p, [Answer(k, ok) for k, ok in zip(kinds, results)]))
-        return rows
+    def walk(answers: list[Answer], p: float) -> None:
+        kind = next_kind(answers)
+        if kind is None:
+            out[estimate(answers).band] += p
+            return
+        does = 1 - slip if kind in knows else 0.0
+        for ok, chance in ((True, does), (False, 1 - does)):
+            if chance:
+                walk([*answers, Answer(kind, ok)], p * chance)
 
-    pairs = list(combinations(MEDIUM, _MEDIUM_ASKED))
-    for p, easy in runs(list(EASY)):
-        if not _goes_on(easy):
-            out[estimate(easy).band] += p
-            continue
-        for pair in pairs:
-            for q, medium in runs(pair):
-                out[estimate([*easy, *medium]).band] += p * q / len(pairs)
+    walk([], 1.0)
     return out
 
 
 def report(slip: float) -> str:
-    """What people who know given kinds are told, against the marks those kinds are."""
-    people: list[tuple[str, tuple[str, ...]]] = [
-        ("nothing", ()),
-        ("factors only", ("read_off", "factorise")),
-        ("the formula only", ("formula",)),
-        ("all the easy ones", tuple(EASY)),
-        *((f"easy + {k}", (*EASY, k)) for k in MEDIUM),
-        *(
-            (f"easy, {a} + {b}", (*EASY, a, b))
-            for a, b in combinations(MEDIUM, _MEDIUM_ASKED)
-        ),
-        ("all of them", tuple(KINDS)),
-    ]
+    """What people who know given kinds are told, against the marks those kinds are:
+    every set of kinds."""
     lines = [
         f"slip {slip}",
         "",
         "| knows | share of Q1 | so really | told likely | borderline | not yet |",
         "|---|---|---|---|---|---|",
     ]
-    for name, knows in people:
+    for bits in product((False, True), repeat=len(KINDS)):
+        knows = [k for k, on in zip(KINDS, bits) if on]
         share = sum(WEIGHT[k] for k in knows)
         told = " | ".join(f"{p:.0%}" for p in chances(knows, slip).values())
+        name = ", ".join(knows) or "nothing"
         lines.append(f"| {name} | {share:.0%} | {band_of(share)} | {told} |")
     return "\n".join(lines) + "\n"
 
