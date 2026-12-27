@@ -13,17 +13,22 @@ from placement.probes import items_for
 from srs.items import qualify
 from worksheets.variants import variant
 
+# families whose moves depend on the draw: seeds that between them show every move
+# (quadratic_factor: a trinomial, a difference of squares, a common factor)
+_SHAPE_SEEDS = {"quadratic_factor": (1, 6, 7)}
+
 
 @functools.cache
 def _used_skills() -> dict[str, set[str]]:
-    """Every skill some model's moves name (seed 1 draws), with its problems."""
+    """Every skill some model's moves name (seed 1 draws, or the family's
+    ``_SHAPE_SEEDS``), with its problems."""
     out: dict[str, set[str]] = {}
     for pid, fam in MODELS.items():
-        model = fam.model(variant(pid, 1).params)
         q = qualify(fam.ops, pid)
-        for a in model.asks:
-            for mv in a.moves:
-                out.setdefault(q[mv.op], set()).add(pid)
+        for seed in _SHAPE_SEEDS.get(pid, (1,)):
+            for a in fam.model(variant(pid, seed).params).asks:
+                for mv in a.moves:
+                    out.setdefault(q[mv.op], set()).add(pid)
     return out
 
 
@@ -64,7 +69,11 @@ def test_every_probe_with_a_model_has_a_move_that_is_its_node():
 
 def test_a_node_gives_next_line_items_from_its_probes():
     # factorised_roots, seed 1: x(x − 7) = 0; each factor set to 0 is the move
-    items = items_for("solve.zero_product", 1)
+    items = [
+        i
+        for i in items_for("solve.zero_product", 1)
+        if i.model.problem_id == "factorised_roots"
+    ]
     assert [i.asked_names() for i in items] == [("first_root",), ("second_root",)]
     first, second = items
     assert first.shown == {"k_nonzero": 1}
@@ -73,8 +82,9 @@ def test_a_node_gives_next_line_items_from_its_probes():
     assert grade(second, fam.ops, {"second_root": 7})[0].status == "correct"
 
 
-def test_a_node_whose_probes_have_no_model_gives_no_items():
-    assert items_for("factorise.trinomial_monic", 1) == []
+def test_a_node_no_skill_maps_to_gives_no_items():
+    mapped = {node for nodes in NODES_OF.values() for node in nodes}
+    assert items_for(min(set(ALGEBRA.nodes) - mapped), 1) == []
 
 
 def test_a_family_not_listed_as_a_probe_still_gives_items_when_its_moves_map():

@@ -67,6 +67,19 @@ NODES_OF: dict[str, dict[str, str]] = {
         "substitute.value": "y = mx + c at a given x",
     },
     # ── run 8, stream F: factorising (write only under your own) ──
+    # quadratic_factor: ax² + bx + c = 0, by factorising; the op is the draw's shape
+    "factorising.trinomial": {
+        "factorise.trinomial": "ax² + bx + c, no term missing, written as brackets",
+    },
+    "factorising.common_factor": {
+        "factorise.common": "ax² + bx = kx(x − r): the common factor taken out",
+    },
+    "factorising.difference_of_squares": {
+        "factorise.difference_of_squares": "k(x² − r²) = k(x − r)(x + r)",
+    },
+    "zero_product.each_zero": {
+        "solve.zero_product": "each factor of the product set to 0 and solved",
+    },
     # ── end of stream F ──
     # ── run 8, stream L: linear (write only under your own) ──
     # ── end of stream L ──
