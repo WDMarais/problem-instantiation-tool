@@ -18,6 +18,7 @@ from placement.scaffolds import (
     COEFFICIENTS,
     FORMS,
     PRODUCT,
+    QUADRATIC,
     ROOTS,
     VALUES,
     NoScaffoldError,
@@ -179,6 +180,63 @@ def test_a_lone_formula_root_or_one_that_is_not_real():
     assert set(_marks("quadratic_formula", sc, "√(-5)", "1").values()) == {"wrong"}
 
 
+# ── a whole quadratic: √(12 − x) = x squares to x² + x − 12 = 0 ──────────────
+
+
+def test_a_quadratic_has_a_box_per_term_and_one_result():
+    sc = _scaffold("surd_equation", 1, 2)
+    (part,) = sc.parts
+    assert part.form == QUADRATIC and part.letter == x
+    assert part.results == ("quadratic",)
+    assert [(b.key, b.role) for b in part.boxes] == [
+        ("quadratic.square", "square"),
+        ("quadratic.letter", "letter"),
+        ("quadratic.constant", "constant"),
+    ]
+
+
+@pytest.mark.parametrize(
+    "typed, status",
+    [
+        (("1", "1", "-12"), "correct"),
+        (("1", "-1", "-12"), "wrong"),
+        (("-1", "-1", "12"), "wrong"),  # not tidied: wrong typed bare too
+        (("0", "0", "0"), "wrong"),
+        (("", "1", "-12"), "missing"),
+        (("1", "x", "-12"), "missing"),
+        (("", "", ""), "missing"),
+    ],
+)
+def test_the_terms_of_a_quadratic(typed, status):
+    sc = _scaffold("surd_equation", 1, 2)
+    assert _marks("surd_equation", sc, *typed) == {"quadratic": status}
+
+
+def test_a_term_that_is_not_there_is_typed_as_nought():
+    # nonlinear_simultaneous seed 6 comes to x² − 16 = 0
+    sc = _scaffold("nonlinear_simultaneous", 6, 1)
+    assert _marks("nonlinear_simultaneous", sc, "1", "0", "-16") == {
+        "quadratic": "correct"
+    }
+    reading = read(sc, dict(zip(_keys(sc), ("1", "", "-16"))))
+    assert reading.values == {}
+    assert reading.unread == {"quadratic.letter": "left blank"}
+
+
+def test_roots_right_from_the_students_own_quadratic_are_follow_through():
+    # x² − x − 12 = (x − 4)(x + 3)
+    sc = _scaffold("surd_equation", 1, 2, 3)
+    got = _marks("surd_equation", sc, "1", "-1", "-12", "4", "-3")
+    assert got == {"quadratic": "wrong", "candidate_roots": "follow_through"}
+
+
+@pytest.mark.parametrize("terms", [("0", "0", "0"), ("0", "0", "5"), ("0", "1", "4")])
+def test_roots_after_a_quadratic_with_no_square_are_marked_not_a_crash(terms):
+    sc = _scaffold("surd_equation", 1, 2, 3)
+    got = _marks("surd_equation", sc, *terms, "3", "-4")
+    assert got == {"quadratic": "wrong", "candidate_roots": "correct"}
+
+
 # ── coefficient pairs ─────────────────────────────────────────────────────────
 
 
@@ -251,6 +309,9 @@ def _typed_right(sc):
             values = list(want[part.results[0]])
             assert 1 <= len(values) <= 2, part  # two boxes hold every draw
             out += (values * 2)[:2]
+        elif part.form == QUADRATIC:
+            q = want[part.results[0]]
+            out += [q.coeff(part.letter, n) for n in (2, 1, 0)]
         else:
             out += [want[n] for n in part.results]
     return [str(v) for v in out]

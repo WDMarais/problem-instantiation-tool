@@ -16,17 +16,19 @@ A scaffold is data for a page to draw, with no words, LaTeX or layout in it: a
   says so too.
 - ``roots``: two numbers in either order that the model names smaller and larger.
   Same roles; the typed numbers are put in order, so x₁ need not be the smaller.
+- ``quadratic``: □x² + □x + □, one result. Roles ``square``, ``letter``,
+  ``constant``. A term that isn't there is typed as 0.
 - ``coefficients``: one box per result, the roles saying where each stands:
-  ``square``, ``letter`` and ``constant`` in □x² + □x + □, ``other_side`` in
-  □x = □, ``index`` in □x^□.
+  ``letter`` and ``constant`` in □x + □, ``square`` and ``letter`` in □x² + □x,
+  ``other_side`` in □x = □, ``index`` in □x^□.
 
 Which form a step takes is written by hand per skill in ``FORMS``. The number of
 boxes is the form's, never the draw's: a quadratic with one root still shows two
-boxes, since a single box would give that away.
+boxes, since a single box would give that away, and x² − 16 still shows three.
 
-A blank box is never filled in by guessing: in a bracket, a blank coefficient is not
-read as 1. A part left wholly blank is missing. One left half done (``values``
-apart) is ``unread``, with why, and its results count as missing.
+A blank box is never filled in by guessing: a blank coefficient is not read as 1,
+nor a blank term as 0. A part left wholly blank is missing. One left half done
+(``values`` apart) is ``unread``, with why, and its results count as missing.
 
 The form is part of what a bare item tests, so a pass here is weaker evidence than a
 pass without the boxes. ``Graded.scaffolded`` says so, and ``evidence.from_check``
@@ -51,9 +53,11 @@ from worksheets.grading import UnreadableValueError, read_value
 from worksheets.maths_reader import notation_for
 from worksheets.syllabus import syllabus_of
 
-PRODUCT, VALUES, ROOTS, COEFFICIENTS = "product", "values", "roots", "coefficients"
+PRODUCT, VALUES, ROOTS = "product", "values", "roots"
+QUADRATIC, COEFFICIENTS = "quadratic", "coefficients"
 
 _TWO = ("first", "second")
+_TERMS = ("square", "letter", "constant")
 
 
 class NoScaffoldError(ProblemEngineError):
@@ -75,6 +79,7 @@ class Form:
 
 
 _PRODUCT, _VALUES, _ROOTS = Form(PRODUCT), Form(VALUES), Form(ROOTS)
+_QUADRATIC = Form(QUADRATIC)
 
 # skill (srs.items.qualify) -> form. Steps that content.graph.skills leaves UNPLACED
 # are here too: a run of moves k..m can include them.
@@ -99,6 +104,10 @@ FORMS: dict[str, Form] = {
     "exponents.equate_each": _VALUES,
     # two numbers, held as the smaller and the larger
     "quadratics.formula_roots": _ROOTS,
+    # □x² + □x + □, which is 0
+    "quadratics.standard_form": _QUADRATIC,
+    "simultaneous.one_side": _QUADRATIC,
+    "exponents.in_u": _QUADRATIC,
     # a pair of coefficients
     "linear.expand": Form(COEFFICIENTS, ("letter", "constant")),
     "linear.gather": Form(COEFFICIENTS, ("letter", "other_side")),
@@ -123,7 +132,8 @@ class Box:
 @dataclass(frozen=True)
 class Part:
     """One asked move's boxes. ``results`` are the names ``grade`` takes, in the
-    move's order; ``letter`` is the unknown printed in a ``product``'s brackets."""
+    move's order; ``letter`` is the unknown printed in a ``product``'s brackets or
+    a ``quadratic``."""
 
     form: str
     results: tuple[str, ...]
@@ -197,7 +207,7 @@ def _part(move: Move, form: Form) -> Part:
             for b in _TWO
             for part in ("coefficient", "constant")
         ]
-        letter = _letter(move, factors)
+        letter = _letter(move, *move.results[factors])
         return Part(PRODUCT, names, tuple(boxes), letter)
     if form.kind == VALUES and len(names) == 1:
         boxes = [Box(f"{names[0]}.{which}", which, "number") for which in _TWO]
@@ -206,6 +216,10 @@ def _part(move: Move, form: Form) -> Part:
         stem = "+".join(names)
         boxes = [Box(f"{stem}.{which}", which, "number") for which in _TWO]
         return Part(ROOTS, names, tuple(boxes))
+    if form.kind == QUADRATIC and len(names) == 1:
+        boxes = [Box(f"{names[0]}.{term}", term, "number") for term in _TERMS]
+        letter = _letter(move, move.results[names[0]])
+        return Part(QUADRATIC, names, tuple(boxes), letter)
     if form.kind == COEFFICIENTS and len(names) == len(form.roles):
         boxes = [
             Box(name, role, _takes(move.results[name]))
@@ -215,10 +229,12 @@ def _part(move: Move, form: Form) -> Part:
     raise ScaffoldError(f"{move.op}: results {names} don't fit the form {form}")
 
 
-def _letter(move: Move, factors: str) -> sympy.Symbol:
-    letters = set().union(*(f.free_symbols for f in move.results[factors]))
+def _letter(move: Move, *polys: sympy.Expr) -> sympy.Symbol:
+    letters = set().union(*(p.free_symbols for p in polys))
     if len(letters) != 1:
-        raise ScaffoldError(f"{move.op}: brackets in {sorted(map(str, letters))}")
+        raise ScaffoldError(
+            f"{move.op}: not in one letter: {sorted(map(str, letters))}"
+        )
     return letters.pop()
 
 
@@ -297,6 +313,14 @@ def _roots(part: Part, got: dict, unread: dict) -> dict[str, Any]:
     return dict(zip(part.results, pair))
 
 
+def _quadratic(part: Part, got: dict, unread: dict) -> dict[str, Any]:
+    terms = _all_of(part.boxes, got, unread)
+    if terms is None:
+        return {}
+    a, b, c = terms
+    return {part.results[0]: a * part.letter**2 + b * part.letter + c}
+
+
 def _coefficients(part: Part, got: dict, unread: dict) -> dict[str, Any]:
     # each box is a result of its own, so one can be right with the other blank
     return {b.key: got[b.key] for b in part.boxes if b.key in got}
@@ -306,6 +330,7 @@ _VALUE_OF = {
     PRODUCT: _product,
     VALUES: _values,
     ROOTS: _roots,
+    QUADRATIC: _quadratic,
     COEFFICIENTS: _coefficients,
 }
 
