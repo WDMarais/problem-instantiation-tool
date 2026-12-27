@@ -15,7 +15,7 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from demo.api import MAX_BODY_BYTES, MAX_SEEDS, _jsonable
+from demo.api import MAX_BODY_BYTES, MAX_SEEDS, BadTokensSetting, _jsonable
 from demo.app import app
 from worksheets.generate import PROBLEMS
 from worksheets.variants import variant
@@ -160,6 +160,55 @@ def test_a_malformed_token_setting_is_loud(monkeypatch):
     monkeypatch.setenv("PIT_API_TOKENS", "no-colon-here")
     with pytest.raises(ValueError, match="name:token"):
         client.get("/api/problems")
+
+
+def test_a_malformed_token_setting_keeps_the_token_out_of_the_log(monkeypatch):
+    monkeypatch.setenv("PIT_API_TOKENS", "sam:s3cret,bare-t0ken")
+    with pytest.raises(BadTokensSetting) as e:
+        client.get("/api/problems")
+    assert "entry 2" in str(e.value) and "t0ken" not in str(e.value)
+
+
+def test_a_token_that_is_not_ascii_is_a_wrong_token(token):
+    sent = {"Authorization": "Bearer s3crét".encode("latin-1")}
+    assert client.get("/api/problems", headers=sent).status_code == 403
+
+
+@pytest.mark.parametrize("spec", ["²", "٣", "1-٣"])
+def test_a_seed_is_written_in_the_digits_0_to_9(token, spec):
+    r = client.get(
+        "/api/variants/quadratic_inequality", params={"seeds": spec}, headers=token
+    )
+    assert r.status_code == 422 and "want" in r.json()["detail"]
+
+
+# what Python's JSON reader takes and its writer refuses, where the field can't hold it
+UNWRITABLE = {
+    "nan": '{"problem_id": "x", "seed": NaN, "answers": []}',
+    "infinity": '{"problem_id": "x", "seed": 1, "answers": Infinity}',
+    "surrogate": '{"problem_id": "\\ud800", "seed": 1, "answers": []}',
+}
+
+
+@pytest.mark.parametrize("body", UNWRITABLE.values(), ids=UNWRITABLE)
+def test_a_refusal_does_not_repeat_what_was_sent(token, body):
+    r = client.post("/api/grade", content=body, headers=token | JSON)
+    assert r.status_code == 422, r.text
+    (error,) = r.json()["detail"]
+    assert "input" not in error and error["loc"] and error["msg"]
+
+
+def test_a_value_with_no_utf8_form_is_unreadable_not_a_crash(token):
+    steps = client.get("/api/answer_format/quadratic_inequality", headers=token).json()[
+        "steps"
+    ]
+    answers = ", ".join(['{"value": "\\ud83d"}'] * len(steps))
+    body = (
+        f'{{"problem_id": "quadratic_inequality", "seed": 1, "answers": [{answers}]}}'
+    )
+    r = client.post("/api/grade", content=body, headers=token | JSON)
+    assert r.status_code == 200, r.text
+    assert not any(s["value_read"] for s in r.json()["steps"])
 
 
 def _grade_body(pad: int) -> str:

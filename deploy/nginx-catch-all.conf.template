@@ -1,0 +1,12 @@
+# Whoever asks for a name that isn't ours: the bare IP address, or somebody else's
+# domain pointed at this box. Without a default server nginx hands those to whichever
+# vhost it read first. HTTPS is refused before a certificate is shown (which would name
+# the site), and plain HTTP is closed without an answer. Our own names, on both ports,
+# have vhosts that match them first, certbot's challenge included.
+server {
+    listen 80 default_server;
+    listen 443 ssl http2 default_server;
+    server_name _;
+    ssl_reject_handshake on;
+    return 444;
+}

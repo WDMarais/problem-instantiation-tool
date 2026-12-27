@@ -409,6 +409,16 @@ Newest first. The minor number moves when something is added or a request is new
 refused; the major one would move if a request that worked were read differently,
 and none has been.
 
+### 1.3
+
+- A `422` for a field of the wrong type no longer repeats what you sent (`input`);
+  `loc` still says where it was, and `msg` what was wrong with it.
+- Seeds are written in the digits 0-9; other scripts' digits are refused (`422`).
+- Fixes: four requests that got a `500` are now refused properly. A token with a
+  non-ASCII character is a `403`, `seeds=²` a `422`, and a body with `NaN`,
+  `Infinity` or half of a surrogate pair where the field can't take it a `422`. A
+  typed value holding half of a surrogate pair scores as unreadable.
+
 ### 1.2
 
 - `GET /guide`: this brief as an HTML page, open without the token so a browser
