@@ -78,6 +78,13 @@ NODES_OF: dict[str, dict[str, str]] = {
     "quadratics.formula_roots": {
         "solve.quadratic_formula": "the step is the formula with a, b and D put in",
     },
+    # quadratic_inequality: ax² + bx + c against 0
+    "quadratics.critical_values": {
+        "inequality.critical_values": "each factor's zero, where the sign can change",
+    },
+    "quadratics.where_holds": {
+        "inequality.sign_analysis": "the critical values and the sign give the region",
+    },
     # ── end of stream Q ──
     # ── run 8, stream E: exponents (write only under your own) ──
     # ── end of stream E ──
@@ -93,6 +100,8 @@ UNPLACED: dict[str, str] = {
     # ── run 8, stream L: linear (write only under your own) ──
     # ── end of stream L ──
     # ── run 8, stream Q: quadratic (write only under your own) ──
+    "quadratics.factorised": "a common factor, a difference of squares or a "
+    "trinomial, whichever the draw gives",
     "quadratics.rounded": "rounding to 2 dp: the graph has no node for it",
     # ── end of stream Q ──
     # ── run 8, stream E: exponents (write only under your own) ──

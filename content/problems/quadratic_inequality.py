@@ -40,8 +40,11 @@ import random
 
 import sympy
 
+from content.steps import quadratics
+from problem_instantiation_tool.model import Ask, Move, ProblemModel, replay
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
+OPS = quadratics.OPS
 _x = sympy.Symbol("x")
 
 # direction → (LaTeX relation symbol, wants the polynomial positive?)
@@ -51,6 +54,54 @@ _DIRECTIONS = {
     ">": (r">", True),
     ">=": (r"\ge", True),
 }
+
+# direction → the relation's name in the model
+_RELATIONS = {"<": "lt", "<=": "le", ">": "gt", ">=": "ge"}
+
+
+def _asks(r: dict) -> tuple[Ask, ...]:
+    """The one ask, each move's results read from ``r`` by name."""
+    return (
+        Ask(
+            "solve",
+            (
+                Move(
+                    "factorised",
+                    {"quadratic": "quadratic"},
+                    {"constant": r.get("constant"), "factors": r.get("factors")},
+                ),
+                Move(
+                    "critical_values",
+                    {"factors": "factors"},
+                    {"critical_values": r.get("critical_values")},
+                ),
+                Move(
+                    "where_holds",
+                    {
+                        "quadratic": "quadratic",
+                        "critical": "critical_values",
+                        "relation": "relation",
+                    },
+                    {"solution_set": r.get("solution_set")},
+                ),
+            ),
+            answers=("critical_values", "solution_set"),
+        ),
+    )
+
+
+def model(params: dict) -> ProblemModel:
+    """The printed inequality (``quadratic_inequality``) as a problem model: factors,
+    critical values, then the sign analysis. It starts from the "against 0" form (the
+    ``standard`` display); the results are replayed from the givens, so the draw
+    stores nothing for them."""
+    a, b, c = params["a"], params["b"], params["c"]
+    givens = {
+        "quadratic": a * _x**2 + b * _x + c,
+        "relation": _RELATIONS[params["direction"]],
+    }
+    blank = ProblemModel("quadratic_inequality", givens, _asks({}))
+    return ProblemModel("quadratic_inequality", givens, _asks(replay(blank, OPS)))
 
 
 def _tex(v) -> str:

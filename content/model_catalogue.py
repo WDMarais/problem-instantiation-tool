@@ -83,6 +83,7 @@ from content.problems import (
     quad_pattern_in_x,
     quad_pattern_show,
     quadratic_formula,
+    quadratic_inequality,
     quadratic_sequence,
     quotient_identity,
     ratio_double_reduction,
@@ -311,6 +312,9 @@ MODELS: dict[str, Family] = {
         quadratic_sequence.shift_negative_model, quadratic_sequence.OPS
     ),
     "quadratic_formula": Family(quadratic_formula.model, quadratic_formula.OPS),
+    "quadratic_inequality": Family(
+        quadratic_inequality.model, quadratic_inequality.OPS
+    ),
     "quotient_identity": Family(quotient_identity.model, quotient_identity.OPS),
     "ratio_double_reduction": Family(
         ratio_double_reduction.model, ratio_double_reduction.OPS
