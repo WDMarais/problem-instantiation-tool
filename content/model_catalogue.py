@@ -265,6 +265,7 @@ MODELS: dict[str, Family] = {
     ),
     "linear_add_pos": Family(linear_equation.model, linear_equation.OPS),
     "linear_expand": Family(linear_equations.expand_model, linear_equations.OPS),
+    "linear_literal": Family(linear_equations.literal_model, linear_equations.OPS),
     "linked_series_first_term": Family(
         linked_series_first_term.model, linked_series_first_term.OPS
     ),

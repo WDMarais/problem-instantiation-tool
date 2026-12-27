@@ -61,4 +61,5 @@ OPS: dict[str, Op] = {
     "add_constants": lambda a, b: (exact(a) + exact(b),),
     "gather": gather,
     "divide": lambda coeff, rest: (divide(coeff, rest),),
+    "make_subject": lambda coeff, rest: (divide(coeff, rest),),
 }

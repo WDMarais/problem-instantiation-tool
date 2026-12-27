@@ -175,6 +175,39 @@ linear_literal = Problem(
 )
 
 
+def literal_model(p: dict) -> ProblemModel:
+    """ax − bq = cx: the x terms brought to the left and bq to the right, then x
+    made the subject."""
+    a, b, c = p["a"], p["b"], p["c"]
+    return ProblemModel(
+        problem_id=linear_literal.id,
+        givens={"left_x": a, "left_rest": -b * _q, "right_x": c, "right_rest": 0},
+        asks=(
+            Ask(
+                "solve",
+                (
+                    Move(
+                        "gather",
+                        {
+                            "left_x": "left_x",
+                            "left_rest": "left_rest",
+                            "right_x": "right_x",
+                            "right_rest": "right_rest",
+                        },
+                        {"x_coeff": a - c, "rest": b * _q},
+                    ),
+                    Move(
+                        "make_subject",
+                        {"coeff": "x_coeff", "rest": "rest"},
+                        {"answer": p["answer"]},
+                    ),
+                ),
+                answers=("answer",),
+            ),
+        ),
+    )
+
+
 # ---------------------------------------------------------------------------
 # 3. linear_rational
 #    Ax/(x−p) + Bx/(x−q) = ((A+B)x² + C) / ((x−p)(x−q))

@@ -86,6 +86,10 @@ NODES_OF: dict[str, dict[str, str]] = {
     "linear.divide": {
         "equation.balance": "both sides divided by the x coefficient",
     },
+    # linear_literal: ax − bq = cx
+    "linear.make_subject": {
+        "rearrange.make_subject": "(a − c)x = bq turned into x in terms of q",
+    },
     # ── end of stream L ──
     # ── run 8, stream Q: quadratic (write only under your own) ──
     # ── end of stream Q ──

@@ -25,7 +25,7 @@ from worksheets.generate import PROBLEMS
 from worksheets.variants import _engine, variant
 
 _SEEDS = range(1, 201)
-_IDS = ("linear_expand",)
+_IDS = ("linear_expand", "linear_literal")
 x, q = sympy.symbols("x q")
 
 
@@ -131,3 +131,35 @@ def test_expand_gives_items_for_its_nodes():
     ]
     assert _items("algebra.collect_like_terms", pid) == [("x_coeff", "rest")]
     assert _items("equation.balance", pid) == [("x_coeff", "rest"), ("answer",)]
+
+
+# ── linear_literal ────────────────────────────────────────────────────────────
+
+
+def test_literal_each_line_holds_the_printed_equation():
+    for seed in _SEEDS:
+        printed, m = _drawn("linear_literal", seed)
+        left, right = _sides(printed)
+        g, r = m.givens, m.results()
+        assert sympy.expand(g["left_x"] * x + g["left_rest"] - left) == 0, seed
+        assert sympy.expand(g["right_x"] * x + g["right_rest"] - right) == 0, seed
+        moved = sympy.Poly(left - right, x)
+        assert [r["x_coeff"], -r["rest"]] == moved.all_coeffs(), seed
+        assert [r["answer"]] == sympy.solve(left - right, x), seed
+
+
+def test_literal_x_terms_added_across_the_equals_are_followed_through():
+    # (a + c)x = bq, then x made the subject honestly
+    _, m = _drawn("linear_literal", 1)
+    k, rest = m.givens["left_x"] + m.givens["right_x"], m.results()["rest"]
+    assert _statuses(m, {"x_coeff": k, "rest": rest, "answer": rest / k}) == {
+        "x_coeff": "wrong",
+        "rest": "correct",
+        "answer": "follow_through",
+    }
+
+
+def test_literal_gives_items_for_its_nodes():
+    pid = "linear_literal"
+    assert _items("rearrange.make_subject", pid) == [("answer",)]
+    assert _items("equation.balance", pid) == [("x_coeff", "rest")]

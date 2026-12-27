@@ -262,6 +262,7 @@ MEANINGS: dict[str, str] = {
         "and one right-hand side"
     ),
     "linear.divide": "x from kx = m, by dividing both sides by k",
+    "linear.make_subject": "x from kx = m where m holds another letter, in terms of it",
     # ── lines (analytical geometry) ───────────────────────────────────────────
     "lines.gradient": "the gradient of the line through two points",
     "lines.perpendicular": "the gradient perpendicular to a given one",
