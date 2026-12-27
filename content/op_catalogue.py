@@ -339,6 +339,22 @@ MEANINGS: dict[str, str] = {
     ),
     "prime_powers.pair": "two values as one pair",
     "prime_powers.add": "two values added",
+    # ── quadratics (equations, inequalities, surds) ───────────────────────────
+    "quadratics.standard_form": (
+        "an equation brought to one side as a quadratic, square term positive"
+    ),
+    "quadratics.discriminant": "b² − 4ac of a quadratic with number coefficients",
+    "quadratics.formula_roots": "both roots by the quadratic formula, exact",
+    "quadratics.rounded": "a root to two decimal places",
+    "quadratics.factorised": "a quadratic's constant and its linear factors",
+    "quadratics.critical_values": "the values that make a factor 0",
+    "quadratics.where_holds": (
+        "where a quadratic is < 0, ≤ 0, > 0 or ≥ 0, from its critical values"
+    ),
+    "quadratics.isolate_radical": "what the surd equals once it is alone on its side",
+    "quadratics.square_sides": "both sides of √A = B squared: A and B²",
+    "quadratics.roots": "the quadratic's real roots",
+    "quadratics.survivors": "the candidate roots that satisfy √A = B itself",
     # ── reciprocal (y = d/x) ──────────────────────────────────────────────────
     "reciprocal.k_through": "k in y = k/x from one point: x·y",
     "reciprocal.reciprocal_of": "d/x",

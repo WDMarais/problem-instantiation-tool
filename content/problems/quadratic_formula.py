@@ -31,7 +31,59 @@ from __future__ import annotations
 import math
 import random
 
+import sympy
+
+from content.steps import quadratics
+from problem_instantiation_tool.model import Ask, Move, ProblemModel, replay
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
+
+OPS = quadratics.OPS
+_x = sympy.Symbol("x")
+
+
+def _asks(r: dict) -> tuple[Ask, ...]:
+    """The one ask, each move's results read from ``r`` by name."""
+    return (
+        Ask(
+            "solve",
+            (
+                Move(
+                    "discriminant",
+                    {"quadratic": "quadratic"},
+                    {"discriminant": r.get("discriminant")},
+                ),
+                Move(
+                    "formula_roots",
+                    {"quadratic": "quadratic", "disc": "discriminant"},
+                    {
+                        "exact_small": r.get("exact_small"),
+                        "exact_large": r.get("exact_large"),
+                    },
+                ),
+                Move(
+                    "rounded",
+                    {"value": "exact_small"},
+                    {"root_small": r.get("root_small")},
+                ),
+                Move(
+                    "rounded",
+                    {"value": "exact_large"},
+                    {"root_large": r.get("root_large")},
+                ),
+            ),
+            answers=("root_small", "root_large"),
+        ),
+    )
+
+
+def model(params: dict) -> ProblemModel:
+    """The printed quadratic, solved by the formula, as a problem model. It starts
+    from the "= 0" form (the ``standard`` display); the results are replayed from
+    the givens, so the draw stores nothing for them."""
+    a, b, c = params["a"], params["b"], params["c"]
+    givens = {"quadratic": a * _x**2 + b * _x + c}
+    blank = ProblemModel("quadratic_formula", givens, _asks({}))
+    return ProblemModel("quadratic_formula", givens, _asks(replay(blank, OPS)))
 
 
 def _fmt_signed(coef: int, var: str) -> str:
