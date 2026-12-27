@@ -50,7 +50,11 @@ def _bump(v: Any) -> Any:
     if isinstance(v, sympy.Interval):
         return sympy.Interval(v.start + 1, v.end + 1, v.left_open, v.right_open)
     if isinstance(v, sympy.Set):  # a union, a finite set: one more point in it
-        return sympy.Union(v, sympy.FiniteSet(sympy.Integer(10**6) + len(v.args)))
+        more = sympy.Union(v, sympy.FiniteSet(sympy.Integer(10**6) + len(v.args)))
+        if more != v:
+            return more
+        if isinstance(v, sympy.Union):  # it runs to ∞, past that point: move its ends
+            return sympy.Union(*(_bump(a) for a in v.args))
     if isinstance(v, (tuple, list)) and v:
         return type(v)([_bump(v[0]), *v[1:]])
     if isinstance(v, frozenset) and v:

@@ -33,6 +33,10 @@ ROOT = Path(__file__).parent.parent
 # Every module that calls model.check, and what its submitted values are built by.
 CHECK_CALLERS = {
     "worksheets/entry.py": "its own patterns: numbers, points and menu choices",
+    "placement/next_lines.py": (
+        "its callers': placement/page.py, by worksheets.grading.read_value; "
+        "placement/simulate.py, values the model drew"
+    ),
     "srs/simulate.py": "simulated students: values the model drew, no outside text",
     "worksheets/model_check.py": (
         "worksheets.grading.read_value by the model value's shape, and "
@@ -52,11 +56,19 @@ API_PATH = [
     "worksheets/variants.py",
     "worksheets/model_check.py",
     "worksheets/maths_reader.py",
+    "placement/page.py",
 ]
 
 
 def _modules() -> list[Path]:
-    dirs = ["demo", "worksheets", "srs", "content", "problem_instantiation_tool"]
+    dirs = [
+        "demo",
+        "worksheets",
+        "srs",
+        "placement",
+        "content",
+        "problem_instantiation_tool",
+    ]
     return [p for d in dirs for p in (ROOT / d).rglob("*.py")]
 
 
