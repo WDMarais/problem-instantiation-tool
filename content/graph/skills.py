@@ -68,8 +68,8 @@ NODES_OF: dict[str, dict[str, str]] = {
     },
     # ── run 8, stream F: factorising (write only under your own) ──
     # quadratic_factor: ax² + bx + c = 0, by factorising; the op is the draw's shape
-    "factorising.trinomial": {
-        "factorise.trinomial": "ax² + bx + c, no term missing, written as brackets",
+    "factorising.monic_trinomial": {
+        "factorise.trinomial_monic": "x² + bx + c, no term missing, as its brackets",
     },
     "factorising.common_factor": {
         "factorise.common": "ax² + bx = kx(x − r): the common factor taken out",
@@ -106,6 +106,10 @@ UNPLACED: dict[str, str] = {
     "simultaneous.roots": "the quadratic in v: by factorising or by the formula",
     "cubic.zeros": "a cubic's roots: by the factor theorem, the graph or given factors",
     # ── run 8, stream F: factorising (write only under your own) ──
+    "factorising.scaled_trinomial": (
+        "a divides b and c: a taken out and then a monic trinomial, or the brackets "
+        "found straight from ax² + bx + c, as in (2x + 6)(x − 1)"
+    ),
     "factorising.sum_and_product": (
         "m + n = −b and mn = c read off the coefficients: sets up "
         "factorise.trinomial_monic, but a pass would credit its search and the factor "
