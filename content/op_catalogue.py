@@ -456,6 +456,7 @@ MEANINGS: dict[str, str] = {
     ),
     # ── simultaneous equations ────────────────────────────────────────────────
     "simultaneous.isolated": "one letter made the subject of the linear equation",
+    "simultaneous.equated": "a curve y = f(x) with y replaced by the line's expression",
     "simultaneous.cleared": (
         "the other equation with that letter replaced, fractions cleared, as a "
         "quadratic"

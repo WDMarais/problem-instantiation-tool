@@ -98,6 +98,10 @@ NODES_OF: dict[str, dict[str, str]] = {
     "quadratics.survivors": {
         "select.reject_extraneous": "each candidate tested in the unsquared equation",
     },
+    # nonlinear_simultaneous: a line and a parabola, both y = …
+    "simultaneous.equated": {
+        "substitute.eliminate": "y replaced by the line's expression in x",
+    },
     # ── end of stream Q ──
     # ── run 8, stream E: exponents (write only under your own) ──
     # ── end of stream E ──

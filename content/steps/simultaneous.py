@@ -1,11 +1,12 @@
 """
-Steps for a line solved simultaneously with a reciprocal equation p/x + q/y = k,
-as an op catalogue (``OPS``) the problem models' moves name.
+Steps for a line solved simultaneously with a second equation, as an op catalogue
+(``OPS``) the problem models' moves name. The second is a curve y = f(x)
+(``equated``) or a reciprocal equation p/x + q/y = k.
 
-The line is u + b·v = c, with u (one of x, y) the letter whose coefficient is 1,
-so isolating it stays fraction-free. Substituting into the reciprocal equation and
-multiplying by xy leaves a quadratic in v; its roots, each put back into the line,
-give the solution pairs (x; y). Values are exact.
+With the reciprocal equation the line is u + b·v = c, with u (one of x, y) the
+letter whose coefficient is 1, so isolating it stays fraction-free. Substituting
+and multiplying by xy leaves a quadratic in v; its roots, each put back into the
+line, give the solution pairs (x; y). Values are exact.
 """
 
 from __future__ import annotations
@@ -31,6 +32,12 @@ def isolated(b, c, isolate: str) -> sympy.Expr:
     """u = c − b·v."""
     _, v = letters(isolate)
     return exact(c) - exact(b) * v
+
+
+def equated(curve, line) -> tuple[sympy.Expr, sympy.Expr]:
+    """y = curve with y replaced by the line's expression, as a memo writes it: the
+    curve's side, then the line's."""
+    return exact(curve), exact(line)
 
 
 def cleared(p, q, k, sub, isolate: str) -> sympy.Expr:
@@ -75,6 +82,7 @@ def coordinates(solution_pairs) -> tuple[frozenset, frozenset]:
 
 
 OPS: dict[str, Op] = {
+    "equated": equated,
     "isolated": lambda b, c, isolate: (isolated(b, c, isolate),),
     "cleared": lambda p, q, k, sub, isolate: (cleared(p, q, k, sub, isolate),),
     "roots": lambda quadratic, isolate: (roots(quadratic, isolate),),

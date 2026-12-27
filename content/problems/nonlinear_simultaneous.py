@@ -35,9 +35,60 @@ import random
 
 import sympy
 
+from content.steps import quadratics, simultaneous
+from problem_instantiation_tool.model import Ask, Move, ProblemModel, replay
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
+OPS = {
+    **{k: simultaneous.OPS[k] for k in ("equated", "roots", "pairs")},
+    "standard_form": quadratics.OPS["standard_form"],
+}
 _x, _y = sympy.symbols("x y")
+
+
+def _asks(r: dict) -> tuple[Ask, ...]:
+    """The one ask, each move's results read from ``r`` by name."""
+    return (
+        Ask(
+            "solve",
+            (
+                Move(
+                    "equated",
+                    {"curve": "parabola", "line": "line"},
+                    {"left": r.get("left"), "right": r.get("right")},
+                ),
+                Move(
+                    "standard_form",
+                    {"left": "left", "right": "right"},
+                    {"quadratic": r.get("quadratic")},
+                ),
+                Move(
+                    "roots",
+                    {"quadratic": "quadratic", "isolate": "isolate"},
+                    {"x_values": r.get("x_values")},
+                ),
+                Move(
+                    "pairs",
+                    {"values": "x_values", "sub": "line", "isolate": "isolate"},
+                    {"solution_pairs": r.get("solution_pairs")},
+                ),
+            ),
+            answers=("x_values", "solution_pairs"),
+        ),
+    )
+
+
+def model(params: dict) -> ProblemModel:
+    """The printed line and parabola (``nonlinear_simultaneous``) as a problem model.
+    Both print with y alone, so y is the isolated letter from the start. The results
+    are replayed from the givens, so the draw stores nothing for them."""
+    givens = {
+        "line": params["m"] * _x + params["k"],
+        "parabola": _x**2 + params["p"] * _x + params["q"],
+        "isolate": "y",
+    }
+    blank = ProblemModel("nonlinear_simultaneous", givens, _asks({}))
+    return ProblemModel("nonlinear_simultaneous", givens, _asks(replay(blank, OPS)))
 
 
 def _gen(rng: random.Random) -> dict:

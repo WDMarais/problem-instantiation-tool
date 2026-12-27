@@ -67,6 +67,7 @@ from content.problems import (
     mean_stddev,
     monthly_growth_rate,
     motion_calculus,
+    nonlinear_simultaneous,
     ogive_reading,
     parabola_and_exponential,
     parabola_and_line,
@@ -271,6 +272,9 @@ MODELS: dict[str, Family] = {
     "mean_stddev": Family(mean_stddev.model, mean_stddev.OPS),
     "monthly_growth_rate": Family(monthly_growth_rate.model, monthly_growth_rate.OPS),
     "motion_calculus": Family(motion_calculus.model, motion_calculus.OPS),
+    "nonlinear_simultaneous": Family(
+        nonlinear_simultaneous.model, nonlinear_simultaneous.OPS
+    ),
     "ogive_reading": Family(ogive_reading.model, ogive_reading.OPS),
     "parabola_and_exponential": Family(
         parabola_and_exponential.model, _PARABOLA_EXPONENTIAL
