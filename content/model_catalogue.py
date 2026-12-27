@@ -47,6 +47,7 @@ from content.problems import (
     double_angle_in_p,
     double_angle_tan_graph,
     exponential_and_line,
+    exponential_common_base,
     exponential_equation_two_unknowns,
     exponential_point_image,
     factorised_roots,
@@ -216,6 +217,9 @@ MODELS: dict[str, Family] = {
     ),
     "exponential_and_line": Family(
         exponential_and_line.model, exponential_and_line.OPS
+    ),
+    "exponential_common_base": Family(
+        exponential_common_base.model, exponential_common_base.OPS
     ),
     "exponential_equation_two_unknowns": Family(
         exponential_equation_two_unknowns.model, exponential_equation_two_unknowns.OPS

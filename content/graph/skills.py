@@ -73,6 +73,10 @@ NODES_OF: dict[str, dict[str, str]] = {
     # ── run 8, stream Q: quadratic (write only under your own) ──
     # ── end of stream Q ──
     # ── run 8, stream E: exponents (write only under your own) ──
+    # exponential_common_base: a^(x+k) + a^x = N (its other moves are prime_powers')
+    "exponents.power_alone": {
+        "equation.balance": "c · a^x = N with both sides divided by c",
+    },
     # ── end of stream E ──
 }
 

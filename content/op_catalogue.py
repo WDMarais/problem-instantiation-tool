@@ -180,6 +180,8 @@ MEANINGS: dict[str, str] = {
     ),
     "cubic.shift_right": "f(x − h): f moved h to the right",
     "cubic.product": "f·g, expanded",
+    # ── exponents ─────────────────────────────────────────────────────────────
+    "exponents.power_alone": "bˣ from c·bˣ = N: both sides divided by c",
     # ── exponential ───────────────────────────────────────────────────────────
     "exponential.exp_range": "the range of ±bˣ + q: above or below its asymptote",
     "exponential.asymptote_through": (

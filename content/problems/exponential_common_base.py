@@ -26,13 +26,21 @@ no verifier behind it, marked by hand (see the ``auto_marks`` split in
 a ∈ {2, 3, 5}, an answer exponent n (so a^n is an exam-sized power) and a gap
 k ≥ 1. Then a^k + 1 is a small integer coefficient and N = (a^k + 1)·a^n is an
 integer by construction, so the division a^x = N/(a^k + 1) is always exact.
+
+**The method as a model** (``model``) starts from the printed equation, not from the
+draw: the bracket a^k + 1, a^x alone, its value as a power of a, the exponents equal.
 """
 
 from __future__ import annotations
 
 import random
+from collections import defaultdict
 
+from content.steps import exponents, prime_powers
+from problem_instantiation_tool.model import Ask, Move, ProblemModel, replay
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
+
+OPS = {**prime_powers.OPS, **exponents.OPS}
 
 _BASES = (2, 3, 5)
 
@@ -63,6 +71,46 @@ def _gen(rng: random.Random) -> dict:
         "total": total,
         "equation_latex": equation_latex,
     }
+
+
+def _asks(r) -> tuple[Ask, ...]:
+    """The one ask, each move's results read from ``r`` by name (``None`` while
+    ``model`` replays them)."""
+    return (
+        Ask(
+            "solve",
+            (
+                # a^(x+k) + a^x = a^x(a^k + 1): the bracket's value
+                Move(
+                    "bracket",
+                    {"base": "base", "hi": "k", "lo": 0, "sign": 1},
+                    {"coeff": r["coeff"]},
+                ),
+                Move(
+                    "power_alone",
+                    {"total": "total", "coefficient": "coeff"},
+                    {"power": r["power"]},
+                ),
+                Move("exact_power", {"value": "power", "prime": "base"}, {"n": r["n"]}),
+                Move(
+                    "exponent",
+                    {"power": "n", "offset": 0},
+                    {"x_answer": r["x_answer"]},
+                ),
+            ),
+            answers=("power", "x_answer"),
+        ),
+    )
+
+
+def model(params: dict) -> ProblemModel:
+    """The printed equation as a problem model: a, k and N, one ask. The results are
+    the ops' own, worked forwards from those three."""
+    givens = {name: params[name] for name in ("base", "k", "total")}
+    blank = ProblemModel(
+        "exponential_common_base", givens, _asks(defaultdict(lambda: None))
+    )
+    return ProblemModel("exponential_common_base", givens, _asks(replay(blank, OPS)))
 
 
 exponential_common_base = Problem(
