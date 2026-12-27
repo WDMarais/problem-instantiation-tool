@@ -95,6 +95,13 @@ NODES_OF: dict[str, dict[str, str]] = {
     "simultaneous.equated": {
         "substitute.eliminate": "y replaced by the line's expression in x",
     },
+    # nonlinear_simultaneous_conic: a line and Ax² + Bxy + Cy² = D
+    "simultaneous.made_subject": {
+        "rearrange.make_subject": "x or y from ax + by = c",
+    },
+    "simultaneous.put_in": {
+        "substitute.eliminate": "u replaced by the line's expression in v",
+    },
     # reciprocal_simultaneous's middle steps, once one step on five nodes
     "simultaneous.substituted": {
         "substitute.eliminate": "u replaced by the line's expression in v",
@@ -104,7 +111,7 @@ NODES_OF: dict[str, dict[str, str]] = {
     },
     "simultaneous.expanded": {
         "rearrange.expand": "the brackets the substitution leaves multiplied out",
-        "algebra.collect_like_terms": "the left side always has two terms in v",
+        "algebra.collect_like_terms": "the left side always has like terms in v",
     },
     "simultaneous.one_side": {
         "rearrange.standard_form.quadratic": "brought to one side, square term first",

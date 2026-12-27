@@ -84,5 +84,5 @@ def test_a_family_not_listed_as_a_probe_still_gives_items_when_its_moves_map():
     assert (
         "reciprocal_simultaneous" not in ALGEBRA.nodes["rearrange.make_subject"].probes
     )
-    assert [i.model.problem_id for i in items] == ["reciprocal_simultaneous"]
+    assert "reciprocal_simultaneous" in [i.model.problem_id for i in items]
     assert items[0].k == 0

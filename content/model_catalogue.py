@@ -275,6 +275,9 @@ MODELS: dict[str, Family] = {
     "nonlinear_simultaneous": Family(
         nonlinear_simultaneous.model, nonlinear_simultaneous.OPS
     ),
+    "nonlinear_simultaneous_conic": Family(
+        nonlinear_simultaneous.conic_model, nonlinear_simultaneous.CONIC_OPS
+    ),
     "ogive_reading": Family(ogive_reading.model, ogive_reading.OPS),
     "parabola_and_exponential": Family(
         parabola_and_exponential.model, _PARABOLA_EXPONENTIAL

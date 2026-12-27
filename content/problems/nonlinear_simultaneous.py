@@ -196,6 +196,96 @@ def _reduced(expr: sympy.Expr, var: sympy.Symbol, sub: sympy.Expr) -> sympy.Expr
     return prim.as_expr()
 
 
+CONIC_OPS = {
+    k: simultaneous.OPS[k]
+    for k in (
+        "made_subject",
+        "put_in",
+        "expanded",
+        "one_side",
+        "roots",
+        "pairs",
+        "coordinates",
+    )
+}
+
+
+def _conic_asks(r: dict) -> tuple[Ask, ...]:
+    """The one ask, each move's results read from ``r`` by name."""
+    return (
+        Ask(
+            "solve",
+            (
+                Move(
+                    "made_subject",
+                    {"a": "a", "b": "b", "c": "c", "isolate": "isolate"},
+                    {"sub": r.get("sub")},
+                ),
+                Move(
+                    "put_in",
+                    {"expression": "conic", "sub": "sub", "isolate": "isolate"},
+                    {"in_one_letter": r.get("in_one_letter")},
+                ),
+                Move(
+                    "expanded",
+                    {
+                        "left": "in_one_letter",
+                        "right": "constant",
+                        "isolate": "isolate",
+                    },
+                    {
+                        "left_terms": r.get("left_terms"),
+                        "right_terms": r.get("right_terms"),
+                    },
+                ),
+                Move(
+                    "one_side",
+                    {
+                        "left_terms": "left_terms",
+                        "right_terms": "right_terms",
+                        "isolate": "isolate",
+                    },
+                    {"quadratic": r.get("quadratic")},
+                ),
+                Move(
+                    "roots",
+                    {"quadratic": "quadratic", "isolate": "isolate"},
+                    {"values": r.get("values")},
+                ),
+                Move(
+                    "pairs",
+                    {"values": "values", "sub": "sub", "isolate": "isolate"},
+                    {"solution_pairs": r.get("solution_pairs")},
+                ),
+                Move(
+                    "coordinates",
+                    {"solution_pairs": "solution_pairs"},
+                    {"x_values": r.get("x_values"), "y_values": r.get("y_values")},
+                ),
+            ),
+            answers=("x_values", "solution_pairs"),
+        ),
+    )
+
+
+def conic_model(params: dict) -> ProblemModel:
+    """The printed line and second-degree equation (``nonlinear_simultaneous_conic``)
+    as a problem model. The letter to isolate is the memo's, the one that leaves no
+    fractions; the results are replayed from the givens."""
+    a, b, c = params["a"], params["b"], params["c"]
+    givens = {
+        "a": a,
+        "b": b,
+        "c": c,
+        "conic": params["A"] * _x**2 + params["B"] * _x * _y + params["C"] * _y**2,
+        "constant": params["D"],
+        "isolate": _isolated(a, b, c)[0].name,
+    }
+    pid = "nonlinear_simultaneous_conic"
+    blank = ProblemModel(pid, givens, _conic_asks({}))
+    return ProblemModel(pid, givens, _conic_asks(replay(blank, CONIC_OPS)))
+
+
 def _gen_conic(rng: random.Random) -> dict:
     # Decide up front whether this instance's second solution is a fraction.
     # Both are the same chain — the papers pose it both ways — but a fraction

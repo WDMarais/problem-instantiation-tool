@@ -1,7 +1,8 @@
 """
 Steps for a line solved simultaneously with a second equation, as an op catalogue
 (``OPS``) the problem models' moves name. The second is a curve y = f(x)
-(``equated``) or a reciprocal equation p/x + q/y = k.
+(``equated``), a second-degree equation Ax² + Bxy + Cy² = D (``made_subject``,
+``put_in``) or a reciprocal equation p/x + q/y = k.
 
 With the reciprocal equation the line is u + b·v = c, with u (one of x, y) the
 letter whose coefficient is 1, so isolating it stays fraction-free. Substituting
@@ -33,6 +34,21 @@ def isolated(b, c, isolate: str) -> sympy.Expr:
     """u = c − b·v."""
     _, v = letters(isolate)
     return exact(c) - exact(b) * v
+
+
+def made_subject(a, b, c, isolate: str) -> sympy.Expr:
+    """What the isolated letter equals, from the line ax + by = c."""
+    of_x, of_y, c = exact(a), exact(b), exact(c)
+    if isolate == "x":
+        return sympy.expand((c - of_y * Y) / of_x)
+    return sympy.expand((c - of_x * X) / of_y)
+
+
+def put_in(expression, sub, isolate: str) -> sympy.Expr:
+    """An expression in x and y with u replaced by ``sub``, the brackets left as they
+    are: x² + xy with y = 3 - 2x gives x² + x(3 - 2x)."""
+    u, _ = letters(isolate)
+    return exact(expression).subs(u, exact(sub))
 
 
 def equated(curve, line) -> tuple[sympy.Expr, sympy.Expr]:
@@ -127,6 +143,8 @@ def coordinates(solution_pairs) -> tuple[frozenset, frozenset]:
 
 OPS: dict[str, Op] = {
     "equated": equated,
+    "made_subject": lambda a, b, c, isolate: (made_subject(a, b, c, isolate),),
+    "put_in": lambda expression, sub, isolate: (put_in(expression, sub, isolate),),
     "isolated": lambda b, c, isolate: (isolated(b, c, isolate),),
     "substituted": lambda p, q, sub, isolate: (substituted(p, q, sub, isolate),),
     "cleared": cleared,
