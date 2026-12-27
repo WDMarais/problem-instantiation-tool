@@ -67,6 +67,30 @@ NODES_OF: dict[str, dict[str, str]] = {
         "substitute.value": "y = mx + c at a given x",
     },
     # ── run 8, stream F: factorising (write only under your own) ──
+    # quadratic_factor: ax² + bx + c = 0, by factorising; the op is the draw's shape
+    "factorising.trinomial": {
+        "factorise.trinomial": "ax² + bx + c, no term missing, written as brackets",
+    },
+    "factorising.common_factor": {
+        "factorise.common": "ax² + bx = kx(x − r): the common factor taken out",
+    },
+    "factorising.difference_of_squares": {
+        "factorise.difference_of_squares": "k(x² − r²) = k(x − r)(x + r)",
+    },
+    "zero_product.each_zero": {
+        "solve.zero_product": "each factor of the product set to 0 and solved",
+    },
+    # monic_factorise: x² + bx + c = 0 by way of m + n and mn
+    "factorising.m_and_n": {
+        "factorise.trinomial_monic": "m and n found from their product and sum",
+    },
+    # factorise_enumerate and factorise_sign_case: steps inside that search
+    "factorising.factor_pairs": {
+        "number.factor_pairs": "every pair of whole numbers with product |mn| listed",
+    },
+    "factorising.signs_of_product": {
+        "idea.sign_of_product": "mn > 0: m and n have the same sign; mn < 0: opposite",
+    },
     # ── end of stream F ──
     # ── run 8, stream L: linear (write only under your own) ──
     # linear_add_pos: x + a = b
@@ -118,6 +142,18 @@ UNPLACED: dict[str, str] = {
     "simultaneous.roots": "the quadratic in v: by factorising or by the formula",
     "cubic.zeros": "a cubic's roots: by the factor theorem, the graph or given factors",
     # ── run 8, stream F: factorising (write only under your own) ──
+    "factorising.sum_and_product": (
+        "m + n = −b and mn = c read off the coefficients: sets up "
+        "factorise.trinomial_monic, but a pass would credit its search and the factor "
+        "pairs under it"
+    ),
+    "factorising.sign_case": (
+        "both positive or both negative from the sum's sign: no node for the sign of "
+        "a sum, and it finds neither m nor n"
+    ),
+    "factorising.brackets": (
+        "(x − m)(x − n) written from m and n already found: no search left in it"
+    ),
     # ── end of stream F ──
     # ── run 8, stream L: linear (write only under your own) ──
     "linear.excluded": "the values a denominator rules out: the graph has no node yet",

@@ -40,6 +40,12 @@ def zero_of(f) -> sympy.Expr:
     return root
 
 
+def each_zero(factors) -> frozenset:
+    """Each linear factor set to 0 and solved: the roots as a set (one, when a
+    factor is repeated)."""
+    return frozenset(zero_of(f) for f in factors)
+
+
 def either(first, second) -> frozenset:
     """x = first or x = second: the roots as a set (one, when they agree)."""
     return frozenset({first, second})
@@ -48,5 +54,6 @@ def either(first, second) -> frozenset:
 OPS: dict[str, Op] = {
     "nonzero": lambda k: (nonzero(k),),
     "zero_of": lambda f: (zero_of(f),),
+    "each_zero": lambda factors: (each_zero(factors),),
     "either": lambda first, second: (either(first, second),),
 }

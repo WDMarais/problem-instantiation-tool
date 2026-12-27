@@ -24,6 +24,10 @@ Design decisions demonstrated:
 - b == 0 is excluded (that's the difference of two squares case: x² - c,
   a separate generator). c == 0 is excluded (trivial: one root is 0, the
   factored form is just x(x - r)).
+- The method is also a model (``model``), one move per line of the memo: m + n and
+  mn off the coefficients, m and n, the brackets, the roots. It is read from the
+  params and changes nothing the card prints. The card asks for the roots too; the
+  verifier grades only the factors, so the roots are in the model alone.
 """
 
 from __future__ import annotations
@@ -32,9 +36,48 @@ import random
 
 import sympy
 
+from content.steps import factorising, zero_product
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
 
 _x = sympy.Symbol("x")
+
+OPS = {**factorising.OPS, "each_zero": zero_product.OPS["each_zero"]}
+
+
+def model(params: dict) -> ProblemModel:
+    """The printed x² + bx + c = 0 as a problem model: factorise, then solve."""
+    roots = (params["root1"], params["root2"])
+    return ProblemModel(
+        "monic_factorise",
+        {"b": params["b"], "c": params["c"]},
+        (
+            Ask(
+                "solve",
+                (
+                    Move(
+                        "sum_and_product",
+                        {"b": "b", "c": "c"},
+                        {"m_plus_n": sum(roots), "mn": roots[0] * roots[1]},
+                    ),
+                    Move(
+                        "m_and_n",
+                        {"mn": "mn", "m_plus_n": "m_plus_n"},
+                        {"pair": frozenset(roots)},
+                    ),
+                    Move(
+                        "brackets",
+                        {"pair": "pair"},
+                        {"factors": frozenset(zero_product.factor(r) for r in roots)},
+                    ),
+                    Move(
+                        "each_zero", {"factors": "factors"}, {"roots": frozenset(roots)}
+                    ),
+                ),
+                answers=("factors", "roots"),
+            ),
+        ),
+    )
 
 
 def _generate(rng: random.Random) -> dict:

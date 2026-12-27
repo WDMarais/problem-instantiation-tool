@@ -199,6 +199,30 @@ MEANINGS: dict[str, str] = {
     "exponential.vertical_distance": (
         "the gap between two graphs at one x, whichever is on top"
     ),
+    # ── factorising ───────────────────────────────────────────────────────────
+    "factorising.trinomial": (
+        "ax² + bx + c, no term missing, as a constant and its linear brackets"
+    ),
+    "factorising.common_factor": (
+        "ax² + bx with its common factor taken out: a constant, x and a bracket"
+    ),
+    "factorising.difference_of_squares": (
+        "ax² + c as a constant and the brackets (x − r) and (x + r)"
+    ),
+    "factorising.sum_and_product": (
+        "m + n = −b and mn = c, read off x² + bx + c = (x − m)(x − n)"
+    ),
+    "factorising.factor_pairs": (
+        "every pair of whole numbers with a given product, signs left off"
+    ),
+    "factorising.signs_of_product": (
+        "whether m and n have the same sign or opposite signs, from the sign of mn"
+    ),
+    "factorising.sign_case": (
+        "both positive, both negative or opposite signs: the same sign is the sum's"
+    ),
+    "factorising.m_and_n": "the two whole numbers with a given product and sum",
+    "factorising.brackets": "the brackets (x − m) and (x − n) from m and n",
     # ── hyperbola (y = a/(x − m) + q) ──────────────────────────────────────────
     "hyperbola.read_asymptotes": "the two asymptotes, x = m and y = q, read off f",
     "hyperbola.intersect": "where the asymptotes cross, as a point",
@@ -698,6 +722,7 @@ MEANINGS: dict[str, str] = {
         "the constant factor, checked non-zero, so it cannot make the product 0"
     ),
     "zero_product.zero_of": "the x that makes a linear factor zero",
+    "zero_product.each_zero": "each linear factor set to 0 and solved: the roots",
     "zero_product.either": "x = first or x = second: the roots as a set",
     # ── ops of one problem ────────────────────────────────────────────────────
     "ap_trig_general_solution.ap_quadratic": (

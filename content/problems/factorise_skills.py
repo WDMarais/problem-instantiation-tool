@@ -16,6 +16,9 @@ factorise_sign_case  — constraints → sign case (sign reasoning, MCQ, no arit
 factorise_enumerate  — factor enumeration (arithmetic)
   Given mn, m+n, and the sign case, find m and n by listing factor pairs.
   The sign case is given so Skill B reasoning is not re-tested here.
+
+Skills B and C are also problem models (``sign_case_model``, ``enumerate_model``),
+read from the params; they change nothing the cards print.
 """
 
 from __future__ import annotations
@@ -24,7 +27,11 @@ import random
 
 import sympy
 
+from content.steps import factorising
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
+
+OPS = factorising.OPS
 
 # ── shared helpers ────────────────────────────────────────────────────────────
 
@@ -126,6 +133,38 @@ factorise_sign_case = Problem(
 )
 
 
+def sign_case_model(params: dict) -> ProblemModel:
+    """mn and m + n as printed: same or opposite signs from mn, then which from
+    m + n. ``case`` is the graded choice (the verifier's ``correct``)."""
+    opposite = params["sign_case"] == "opposite_signs"
+    return ProblemModel(
+        "factorise_sign_case",
+        {"mn": params["mn"], "m_plus_n": params["m_plus_n"]},
+        (
+            Ask(
+                "signs",
+                (
+                    Move(
+                        "signs_of_product",
+                        {"mn": "mn"},
+                        {
+                            "signs": factorising.OPPOSITE
+                            if opposite
+                            else factorising.SAME
+                        },
+                    ),
+                    Move(
+                        "sign_case",
+                        {"signs": "signs", "m_plus_n": "m_plus_n"},
+                        {"case": params["correct"]},
+                    ),
+                ),
+                answers=("case",),
+            ),
+        ),
+    )
+
+
 # ── Skill C ───────────────────────────────────────────────────────────────────
 
 
@@ -151,6 +190,43 @@ factorise_enumerate = Problem(
     problem_spec=_gen_c,
     verifier_spec={"kind": "set_equality", "marks_possible": 2},
 )
+
+
+def enumerate_model(params: dict) -> ProblemModel:
+    """mn, m + n and the sign case as printed: the factor pairs listed, then the pair
+    that fits. The pairs are listed without signs, which the student puts in when
+    choosing (the memo's table has them in already)."""
+    return ProblemModel(
+        "factorise_enumerate",
+        {
+            "mn": params["mn"],
+            "m_plus_n": params["m_plus_n"],
+            "signs": params["sign_label"],
+        },
+        (
+            Ask(
+                "find",
+                (
+                    Move(
+                        "factor_pairs",
+                        {"mn": "mn"},
+                        {
+                            "pairs": frozenset(
+                                frozenset({abs(a), abs(b)})
+                                for a, b in params["factor_pairs"]
+                            )
+                        },
+                    ),
+                    Move(
+                        "m_and_n",
+                        {"mn": "mn", "m_plus_n": "m_plus_n"},
+                        {"pair": frozenset({params["root1"], params["root2"]})},
+                    ),
+                ),
+                answers=("pair",),
+            ),
+        ),
+    )
 
 
 # ── Demo ───────────────────────────────────────────────────────────────────────
