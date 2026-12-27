@@ -72,7 +72,7 @@ def test_a_copied_op_is_listed_under_its_cluster_only():
 
 def test_a_name_repeated_across_clusters_is_told_apart_by_its_table():
     expands = {e.id for e in catalogue() if e.name == "expand"}
-    assert expands >= {"cubic.expand", "parabola.expand"}
+    assert expands >= {"cubic.expand", "linear.expand"}
 
 
 @pytest.mark.parametrize("entry", catalogue(), ids=lambda e: e.id)

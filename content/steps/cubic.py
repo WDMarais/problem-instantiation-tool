@@ -7,7 +7,9 @@ A function is an expression in one letter: x for a graph, t for a model in time
 letter the expression uses, so one catalogue serves both. A function the graph only
 shows (its turning points and which way it opens, not its equation) is stood in for
 by a *shape*: an expression with the same zeros and signs as f′ (or f″), enough
-for every "where is f′ < 0" kind of ask. An op takes a move's resolved inputs as
+for every "where is f′ < 0" kind of ask. A cubic multiplied out is held as its four
+coefficients, since as an expression the brackets it came from would equal it
+(``content.steps.terms``). An op takes a move's resolved inputs as
 keyword arguments and returns one value per result.
 """
 
@@ -15,6 +17,7 @@ from __future__ import annotations
 
 import sympy
 
+from content.steps.terms import coefficients, polynomial
 from problem_instantiation_tool.model import Op
 
 _x = sympy.Symbol("x")
@@ -48,9 +51,17 @@ def _var(f) -> sympy.Symbol:
     return v
 
 
-def derivative(f) -> sympy.Expr:
-    """f′, expanded."""
+def derivative(f, letter: sympy.Symbol | None = None) -> sympy.Expr:
+    """f′, expanded. f is an expression, or its coefficients (highest power first)
+    with the ``letter`` they are of."""
+    if letter is not None:
+        return sympy.diff(polynomial(f, letter), letter)
     return sympy.expand(sympy.diff(f, _var(f)))
+
+
+def expand(f) -> tuple[sympy.Expr, ...]:
+    """f multiplied out: its coefficients, from the cube down to the constant."""
+    return coefficients(f, _var(f), 3)
 
 
 def evaluate(f, at) -> sympy.Expr:
@@ -242,8 +253,8 @@ def shift_right(f, h) -> sympy.Expr:
 
 
 OPS: dict[str, Op] = {
-    "derivative": lambda f: (derivative(f),),
-    "expand": lambda f: (sympy.expand(f),),
+    "derivative": lambda f, letter=None: (derivative(f, letter),),
+    "expand": expand,
     "evaluate": lambda f, at: (evaluate(f, at),),
     "zeros": lambda f: (zeros(f),),
     "only_zero": lambda f: (only_zero(f),),

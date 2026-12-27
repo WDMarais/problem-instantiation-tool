@@ -25,8 +25,9 @@ A scaffold is data for a page to draw, with no words, LaTeX or layout in it: a
   can't be swapped. Roles ``first.x``, ``first.y`` and the same for ``second``. One
   point left wholly blank says there is one.
 - ``coefficients``: one box per result, the roles saying where each stands:
-  ``letter`` and ``constant`` in □x + □, ``square`` and ``letter`` in □x² + □x,
-  ``other_side`` in □x = □, ``index`` in □x^□.
+  ``letter`` and ``constant`` in □x + □, ``square`` and ``letter`` in □x² + □x (with
+  ``constant``, and ``cube`` before them, for a whole expansion), ``other_side`` in
+  □x = □, ``index`` in □x^□. A term that isn't there is typed as 0.
 
 Which form a step takes is written by hand per skill in ``FORMS``. A derivative's is
 ``BY_DEGREE``: ``quadratic`` for a cubic's, ``linear`` for a quadratic's, and no
@@ -123,7 +124,6 @@ FORMS: dict[str, Form] = {
     "quadratics.standard_form": _QUADRATIC,
     "simultaneous.one_side": _QUADRATIC,
     "exponents.in_u": _QUADRATIC,
-    "parabola.expand": _QUADRATIC,
     "sequences.quad_general_term": _QUADRATIC,
     # □x² + □x + □ on each side
     "simultaneous.expanded": Form(TERMS),
@@ -132,6 +132,10 @@ FORMS: dict[str, Form] = {
     "cubic.points_on": Form(PAIRS),
     # □x² + □x + □ or □x + □
     "cubic.derivative": Form(BY_DEGREE),
+    # a whole expansion, each coefficient a result of its own
+    "parabola.expand_factored": Form(COEFFICIENTS, ("square", "letter", "constant")),
+    "parabola.expand_vertex_form": Form(COEFFICIENTS, ("square", "letter", "constant")),
+    "cubic.expand": Form(COEFFICIENTS, ("cube", "square", "letter", "constant")),
     # a pair of coefficients
     "linear.expand": Form(COEFFICIENTS, ("letter", "constant")),
     "linear.gather": Form(COEFFICIENTS, ("letter", "other_side")),

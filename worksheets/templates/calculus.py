@@ -15,7 +15,7 @@ import sympy
 from content.problems.common_tangent_parabolas import common_tangent_parabolas
 from content.problems.concavity_inflection import concavity_inflection
 from content.problems.concavity_inflection import model as concavity_model
-from content.problems.cubic_double_root import cubic_double_root
+from content.problems.cubic_double_root import cubic_double_root, h_of
 from content.problems.cubic_double_root import model as double_root_model
 from content.problems.cubic_graph_analysis import cubic_graph_analysis
 from content.problems.cubic_graph_analysis import model as graph_model
@@ -27,7 +27,7 @@ from content.problems.cubic_inflection_tangent import cubic_inflection_tangent
 from content.problems.cubic_inflection_tangent import (
     model as inflection_tangent_model,
 )
-from content.problems.cubic_level_model import cubic_level_model
+from content.problems.cubic_level_model import cubic_level_model, v_of
 from content.problems.cubic_level_model import model as level_model
 from content.problems.cubic_positive_gradient import RELATIONS, cubic_positive_gradient
 from content.problems.cubic_product_sign_line import cubic_product_sign_line
@@ -871,7 +871,7 @@ def _dr_coefficients(p: dict) -> PartText:
         [
             rf"h(x) = {lead}(x {_signed(-r)})^2(x {_signed(-s)})",
             rf"= {lead}({sympy.latex(sq)})(x {_signed(-s)})",
-            rf"= {sympy.latex(p['h_expanded'])}",
+            rf"= {sympy.latex(h_of(a, r, s))}",
             MemoLine.of(  # a tick per coefficient
                 Ticked(rf"p = {p['p']}", engine=1),
                 r",\quad ",
@@ -996,7 +996,7 @@ def _lv_start(p: dict) -> PartText:
 
 def _lv_extreme(p: dict) -> PartText:
     a, q, c = p["a"], p["q"], p["c"]
-    v = p["V_expanded"]
+    v = sympy.expand(v_of(a, q, c))
     te, ve = p["t_extreme"], p["v_extreme"]
     rel = "<" if a > 0 else ">"
     return PartText(

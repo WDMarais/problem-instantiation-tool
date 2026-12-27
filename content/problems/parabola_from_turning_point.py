@@ -61,8 +61,11 @@ def model(params: dict) -> ProblemModel:
     """The drawn instance as a problem model: the sketch's labels are the givens
     (the turning point and the y-intercept), and the one ask writes the vertex
     form, pins a with the y-intercept and expands. The same pinning step as
-    ``parabola_from_graph``, from a different form. Ops: ``content.steps.parabola``."""
+    ``parabola_from_graph``, from a different form. The model's answer is the
+    coefficients, as there. Ops: ``content.steps.parabola``."""
     a, vertex = params["a"], (params["vertex_x"], params["vertex_y"])
+    poly = sympy.Poly(params["answer"], _x)
+    expanded = dict(zip(("square_coeff", "x_coeff", "const"), poly.all_coeffs()))
     return ProblemModel(
         problem_id="parabola_from_turning_point",
         givens={"turning_point": vertex, "point": (0, params["y_intercept"])},
@@ -80,9 +83,9 @@ def model(params: dict) -> ProblemModel:
                         {"a": "a", "vertex": "turning_point"},
                         {"f": a * (_x - vertex[0]) ** 2 + vertex[1]},
                     ),
-                    Move("expand", {"f": "f"}, {"answer": params["answer"]}),
+                    Move("expand_vertex_form", {"f": "f"}, expanded),
                 ),
-                answers=("answer",),
+                answers=tuple(expanded),
             ),
         ),
     )

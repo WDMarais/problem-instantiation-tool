@@ -124,11 +124,36 @@ def _equal(a: Any, b: Any) -> bool:
         return False  # two kinds of value that don't compare
 
 
+def _printed_coefficients(item: NextLines) -> list[list[Any]]:
+    """The coefficients of each expanded polynomial the item prints, highest power
+    first, as they are read off it."""
+    out = []
+    for v in (*item.givens.values(), *item.shown.values()):
+        if not isinstance(v, sympy.Expr) or len(v.free_symbols) != 1:
+            continue
+        (letter,) = v.free_symbols
+        if v.is_polynomial(letter) and v == sympy.expand(v):
+            out.append(sympy.Poly(v, letter).all_coeffs())
+    return out
+
+
 def copied(item: NextLines) -> bool:
-    """Whether the asked results are values their move reads, in the order it reads
-    them, so that copying them off the page is marked right: the unexpanded brackets
-    sent as the expansion, or both roots kept where the step is to reject one. The same
-    values in another order (5 > x > −1 written −1 < x < 5) are not a copy."""
+    """Whether copying the asked results off the page is marked right. Three ways:
+
+    - they are values their move reads, in the order it reads them: both roots kept
+      where the step is to reject one. The same values in another order (5 > x > −1
+      written −1 < x < 5) are not a copy;
+    - an earlier ask did the same move, so its results are shown;
+    - they are the coefficients of a polynomial printed expanded (a "show that").
+    """
+    if set(item.asked_names()) <= item.shown.keys():
+        return True
+    asked = list(item.expected().values())
+    if len(asked) > 1 and any(
+        len(asked) == len(printed) and all(map(_equal, asked, printed))
+        for printed in _printed_coefficients(item)
+    ):
+        return True
     read = iter(_read(item))
     return all(any(_equal(v, r) for r in read) for v in item.expected().values())
 

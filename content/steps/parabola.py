@@ -5,7 +5,9 @@ Steps on a parabola, as an op catalogue (``OPS``) the problem models' moves name
 f is an expression in x. The paper writes it in whichever form the step needs:
 factored a(x − x₁)(x − x₂) from the x-intercepts, vertex form a(x − p)² + q from
 the turning point, or expanded ax² + bx + c. Those are the same f, so moves that
-produce different forms can still be compared. An op takes a move's resolved
+produce different forms can still be compared. An expansion is the exception: its
+results are the three coefficients, since as an expression the brackets it came from
+would equal it (``content.steps.terms``). An op takes a move's resolved
 inputs as keyword arguments and returns one value per result. Several parabola
 and quadratic families share this catalogue, so a move means the same thing in
 each of them.
@@ -15,6 +17,7 @@ from __future__ import annotations
 
 import sympy
 
+from content.steps.terms import coefficients
 from problem_instantiation_tool.model import Op
 
 
@@ -99,7 +102,9 @@ OPS: dict[str, Op] = {
     ),
     "write_factored": lambda a, roots: (_factored(a, roots),),
     "write_vertex_form": lambda a, vertex: (_vertex_form(a, vertex),),
-    "expand": lambda f: (sympy.expand(f),),
+    # one op per form multiplied out: two brackets, or a bracket squared
+    "expand_factored": lambda f: coefficients(f, _x, 2),
+    "expand_vertex_form": lambda f: coefficients(f, _x, 2),
     # the turning point read off f in any form, and what it decides
     "turning_x": lambda f: (_turning_x(f),),
     "extreme_value": lambda f: (f.subs(_x, _turning_x(f)),),

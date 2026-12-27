@@ -63,10 +63,14 @@ def _gen(rng: random.Random) -> dict:
 def model(params: dict) -> ProblemModel:
     """The drawn instance as a problem model: the sketch's labels are the givens
     (the two x-intercepts and the y-intercept), and the one ask writes the
-    factored form, pins a with the y-intercept and expands. Ops:
+    factored form, pins a with the y-intercept and expands. The model's answer is
+    the coefficients of ax² + bx + c, the form the card asks for: as an expression,
+    the brackets would equal it. The verifier still grades the one expression. Ops:
     ``content.steps.parabola``."""
     a, roots = params["a"], (params["root1"], params["root2"])
     factored = a * (_x - roots[0]) * (_x - roots[1])
+    poly = sympy.Poly(params["answer"], _x)
+    expanded = dict(zip(("square_coeff", "x_coeff", "const"), poly.all_coeffs()))
     return ProblemModel(
         problem_id="parabola_from_graph",
         givens={"roots": roots, "point": (0, params["y_intercept"])},
@@ -82,9 +86,9 @@ def model(params: dict) -> ProblemModel:
                     Move(
                         "write_factored", {"a": "a", "roots": "roots"}, {"f": factored}
                     ),
-                    Move("expand", {"f": "f"}, {"answer": params["answer"]}),
+                    Move("expand_factored", {"f": "f"}, expanded),
                 ),
-                answers=("answer",),
+                answers=tuple(expanded),
             ),
         ),
     )

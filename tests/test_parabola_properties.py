@@ -260,6 +260,7 @@ def test_a_slip_in_5_1_is_followed_there_but_not_into_5_2():
     from problem_instantiation_tool.model import check
 
     eng = _eng()
+    terms = ("square_coeff", "x_coeff", "const")
     for seed in range(40):
         p = eng.instantiate(parabola_properties.id, seed=seed).params
         h, q = p["h"], p["q"]
@@ -267,13 +268,13 @@ def test_a_slip_in_5_1_is_followed_there_but_not_into_5_2():
         typed = {
             "a_coeff": -p["a"],
             "f": f,
-            "f_expanded": sympy.expand(f),
+            **dict(zip(terms, sympy.Poly(f, _x).all_coeffs())),
             "k_set": sympy.Interval.open(-q, sympy.oo),
         }
         status = {v.name: v.status for v in check(_model(seed), OPS, typed)}
         assert status["a_coeff"] == "wrong", seed
         assert status["f"] == "follow_through", seed
-        assert status["f_expanded"] == "follow_through", seed
+        assert {status[t] for t in terms} == {"follow_through"}, seed
         assert status["k_set"] == "wrong", seed
         # the printed f still gives the right region
         typed["k_set"] = p["k_set"]

@@ -82,6 +82,8 @@ def model(params: dict) -> ProblemModel:
     carry into them. Ops: ``content.steps.parabola``."""
     a, h, q = params["a"], params["h"], params["q"]
     vertex_form = a * (_x - h) ** 2 + q
+    poly = sympy.Poly(params["f_expanded"], _x)
+    expanded = dict(zip(("square_coeff", "x_coeff", "const"), poly.all_coeffs()))
     return ProblemModel(
         problem_id="parabola_properties",
         givens={
@@ -103,7 +105,7 @@ def model(params: dict) -> ProblemModel:
                         {"a": "a_coeff", "vertex": "turning_point"},
                         {"f": vertex_form},
                     ),
-                    Move("expand", {"f": "f"}, {"f_expanded": params["f_expanded"]}),
+                    Move("expand_vertex_form", {"f": "f"}, expanded),
                 ),
                 answers=("a_coeff",),
             ),

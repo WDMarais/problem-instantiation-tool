@@ -44,8 +44,11 @@ NODES_OF: dict[str, dict[str, str]] = {
         "exponent.equate": "equal powers of one prime, so the exponents agree",
     },
     # shared by the function families
-    "parabola.expand": {
-        "rearrange.expand": "a vertex or factorised form multiplied out",
+    "parabola.expand_factored": {
+        "expand.binomial_product": "a(x − x₁)(x − x₂): the two brackets multiplied",
+    },
+    "parabola.expand_vertex_form": {
+        "expand.square_binomial": "a(x − p)² + q: the bracket squared",
     },
     "cubic.expand": {
         "rearrange.expand": "the brackets of the cubic multiplied out",

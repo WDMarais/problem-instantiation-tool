@@ -96,9 +96,11 @@ def model(p: dict) -> ProblemModel:
     """V(0) for the start; V′ = 0 inside the interval for the turning point;
     V″ = 0 for where V′ peaks."""
     v = v_of(p["a"], p["q"], p["c"])
-    expand = Move("expand", {"f": "V"}, {"V_expanded": sympy.expand(v)})
+    terms = ("cube_coeff", "square_coeff", "t_coeff", "const")
+    expanded = sympy.Poly(v, _t).all_coeffs()
+    expand = Move("expand", {"f": "V"}, dict(zip(terms, expanded)))
     differentiate = Move(
-        "derivative", {"f": "V_expanded"}, {"derivative": p["derivative"]}
+        "derivative", {"f": terms, "letter": _t}, {"derivative": p["derivative"]}
     )
     return ProblemModel(
         problem_id=cubic_level_model.id,

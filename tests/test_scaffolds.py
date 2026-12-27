@@ -240,12 +240,7 @@ def test_roots_after_a_quadratic_with_no_square_are_marked_not_a_crash(terms):
     assert got == {"quadratic": "wrong", "candidate_roots": "correct"}
 
 
-def test_an_expanded_parabola_and_a_general_term_take_the_same_boxes():
-    # −(x + 2)² − 3 = −x² − 4x − 7
-    sc = _scaffold("parabola_from_turning_point", 1, 2, ask="equation")
-    assert _marks("parabola_from_turning_point", sc, "-1", "-4", "-7") == {
-        "answer": "correct"
-    }
+def test_a_general_term_takes_the_same_boxes():
     sc = _scaffold("quad_seq_nth_term_formula", 1, 5, ask="general_term")
     (part,) = sc.parts
     assert part.form == QUADRATIC and part.letter.name == "n"
@@ -396,6 +391,30 @@ def test_a_coefficient_pair_is_two_results_each_marked_alone():
         "left_x": "wrong",
         "left_const": "missing",
     }
+
+
+def test_an_expanded_parabola_is_three_results_each_marked_alone():
+    # −(x + 2)² − 3 = −x² − 4x − 7
+    sc = _scaffold("parabola_from_turning_point", 1, 2, ask="equation")
+    assert [(b.key, b.role) for b in sc.boxes()] == [
+        ("square_coeff", "square"),
+        ("x_coeff", "letter"),
+        ("const", "constant"),
+    ]
+    # the middle term forgotten: −x² − 7
+    assert _marks("parabola_from_turning_point", sc, "-1", "0", "-7") == {
+        "square_coeff": "correct",
+        "x_coeff": "wrong",
+        "const": "correct",
+    }
+
+
+def test_an_expanded_cubic_has_four_boxes_and_nought_for_a_missing_term():
+    # −t²(t − 9) + 30 = −t³ + 9t² + 30
+    sc = _scaffold("cubic_level_model", 1, 0, ask="extreme")
+    assert [b.role for b in sc.boxes()] == ["cube", "square", "letter", "constant"]
+    got = _marks("cubic_level_model", sc, "-1", "9", "0", "30")
+    assert set(got.values()) == {"correct"}
 
 
 def test_a_side_with_a_letter_in_it_takes_an_expression():
