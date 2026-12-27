@@ -30,6 +30,9 @@ Design decisions demonstrated:
 - simultaneous_2x2: Integer solution (x_sol, y_sol) is picked first; RHS constants
   c and f are derived. Determinant check prevents degenerate (dependent/inconsistent)
   systems. Two symbolic_equality steps via param_key verify x and y independently.
+
+The first four also have their method as a model (``expand_model`` and so on): the
+givens the card prints, and one move per line of the memo.
 """
 
 from __future__ import annotations
@@ -39,7 +42,11 @@ from math import gcd
 
 import sympy
 
+from content.steps import linear
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
+
+OPS = linear.OPS
 
 _x = sympy.Symbol("x")
 _y = sympy.Symbol("y")
@@ -80,6 +87,60 @@ linear_expand = Problem(
     problem_spec=_gen_linear_expand,
     verifier_spec={"kind": "symbolic_equality", "marks_possible": 1},
 )
+
+
+def expand_model(p: dict) -> ProblemModel:
+    """a − b(cx − d) = −(x − e): both brackets multiplied out, the left side's
+    constants added, the x terms brought to the left, divided."""
+    a, b, c, d, e = (p[k] for k in ("a", "b", "c", "d", "e"))
+    return ProblemModel(
+        problem_id=linear_expand.id,
+        givens={
+            "a": a,
+            "left_factor": -b,
+            "left_bracket": c * _x - d,
+            "right_factor": -1,
+            "right_bracket": _x - e,
+        },
+        asks=(
+            Ask(
+                "solve",
+                (
+                    Move(
+                        "expand",
+                        {"factor": "left_factor", "bracket": "left_bracket"},
+                        {"left_x": -b * c, "left_const": b * d},
+                    ),
+                    Move(
+                        "expand",
+                        {"factor": "right_factor", "bracket": "right_bracket"},
+                        {"right_x": -1, "right_const": e},
+                    ),
+                    Move(
+                        "add_constants",
+                        {"a": "a", "b": "left_const"},
+                        {"left_total": a + b * d},
+                    ),
+                    Move(
+                        "gather",
+                        {
+                            "left_x": "left_x",
+                            "left_rest": "left_total",
+                            "right_x": "right_x",
+                            "right_rest": "right_const",
+                        },
+                        {"x_coeff": 1 - b * c, "rest": e - a - b * d},
+                    ),
+                    Move(
+                        "divide",
+                        {"coeff": "x_coeff", "rest": "rest"},
+                        {"answer": p["answer"]},
+                    ),
+                ),
+                answers=("answer",),
+            ),
+        ),
+    )
 
 
 # ---------------------------------------------------------------------------

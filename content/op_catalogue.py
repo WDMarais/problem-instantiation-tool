@@ -252,6 +252,16 @@ MEANINGS: dict[str, str] = {
     "inverse.pick_branch": "the root with f⁻¹ ≤ 0 or f⁻¹ ≥ 0, as asked",
     # ── linear ────────────────────────────────────────────────────────────────
     "linear.solve": "the x that makes the two sides of a linear equation equal",
+    "linear.expand": (
+        "a number times a bracket mx + n, multiplied out: the x coefficient and the "
+        "constant"
+    ),
+    "linear.add_constants": "two constants on one side of an equation added",
+    "linear.gather": (
+        "the x terms brought to the left and the rest to the right: one x coefficient "
+        "and one right-hand side"
+    ),
+    "linear.divide": "x from kx = m, by dividing both sides by k",
     # ── lines (analytical geometry) ───────────────────────────────────────────
     "lines.gradient": "the gradient of the line through two points",
     "lines.perpendicular": "the gradient perpendicular to a given one",

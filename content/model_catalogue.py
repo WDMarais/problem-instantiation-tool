@@ -63,6 +63,7 @@ from content.problems import (
     line_gap_arrangement,
     line_order_gap_arrangement,
     linear_equation,
+    linear_equations,
     linked_series_first_term,
     mast_area_angle,
     mean_stddev,
@@ -263,6 +264,7 @@ MODELS: dict[str, Family] = {
         line_order_gap_arrangement.model, line_order_gap_arrangement.OPS
     ),
     "linear_add_pos": Family(linear_equation.model, linear_equation.OPS),
+    "linear_expand": Family(linear_equations.expand_model, linear_equations.OPS),
     "linked_series_first_term": Family(
         linked_series_first_term.model, linked_series_first_term.OPS
     ),

@@ -73,6 +73,19 @@ NODES_OF: dict[str, dict[str, str]] = {
     "linear.solve": {
         "solve.linear": "the whole of a linear equation solved for x",
     },
+    # linear_expand: a − b(cx − d) = −(x − e); adding the left side's two constants
+    # is arithmetic, so it is in neither table
+    "linear.expand": {
+        "rearrange.expand": "a number times a bracket, multiplied out term by term",
+    },
+    "linear.gather": {
+        "equation.balance": "terms taken across = by doing the same to both sides",
+        "algebra.collect_like_terms": "the two x terms become one",
+    },
+    # kx = m has no constant to move, so it is not yet solve.linear
+    "linear.divide": {
+        "equation.balance": "both sides divided by the x coefficient",
+    },
     # ── end of stream L ──
     # ── run 8, stream Q: quadratic (write only under your own) ──
     # ── end of stream Q ──
