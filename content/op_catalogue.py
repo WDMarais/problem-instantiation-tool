@@ -180,6 +180,25 @@ MEANINGS: dict[str, str] = {
     ),
     "cubic.shift_right": "f(x − h): f moved h to the right",
     "cubic.product": "f·g, expanded",
+    # ── exponents ─────────────────────────────────────────────────────────────
+    "exponents.power_alone": "bˣ from c·bˣ = N: both sides divided by c",
+    "exponents.split": "the number in front of bˣ when ±bˣ⁺ᵏ is split as ±bᵏ·bˣ",
+    "exponents.in_u": "the quadratic in u that u = kˣ makes of a·k²ˣ + b·kˣ + c",
+    "exponents.u_roots": "the quadratic's rational roots in u, by any method",
+    "exponents.positive_only": "the u-values kept: kˣ > 0, so u ≤ 0 is rejected",
+    "exponents.equate_each": (
+        "x from kˣ = u for each u: u as a power of k, then equal exponents"
+    ),
+    "exponents.cancelled": "a ratio once bˣ cancels top and bottom, in lowest terms",
+    "exponents.one_power": "the exponent when (bᵖ)ⁿ · bᵏ is written as one power of b",
+    "exponents.weighted_bracket": (
+        "the bracket's value once the lower power is taken out of k·b^i − m·b^j"
+    ),
+    "exponents.quotient": "a power of b over another, exponents subtracted: its value",
+    "exponents.times": "two numbers multiplied",
+    "exponents.monomial_power": "the number and index of (c·xⁱ)ᵖ",
+    "exponents.monomial_product": "the number and index of c·xⁱ · d·xʲ",
+    "exponents.less_a_power": "c·xⁱ − xⁱ as one term",
     # ── exponential ───────────────────────────────────────────────────────────
     "exponential.exp_range": "the range of ±bˣ + q: above or below its asymptote",
     "exponential.asymptote_through": (

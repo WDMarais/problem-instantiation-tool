@@ -46,7 +46,12 @@ from content.problems import (
     double_angle_extreme,
     double_angle_in_p,
     double_angle_tan_graph,
+    exponent_laws,
+    exponent_simplify_constant,
     exponential_and_line,
+    exponential_common_base,
+    exponential_equation,
+    exponential_equation_lead,
     exponential_equation_two_unknowns,
     exponential_point_image,
     factorise_skills,
@@ -221,8 +226,29 @@ MODELS: dict[str, Family] = {
     "double_angle_tan_graph": Family(
         double_angle_tan_graph.model, double_angle_tan_graph.OPS
     ),
+    "exponent_algebraic_simplify": Family(
+        exponent_laws.algebraic_simplify_model, exponent_laws.OPS
+    ),
+    "exponent_simplify_constant": Family(
+        exponent_simplify_constant.model, exponent_simplify_constant.OPS
+    ),
+    "exponent_variable_simplify": Family(
+        exponent_laws.variable_simplify_model, exponent_laws.OPS
+    ),
     "exponential_and_line": Family(
         exponential_and_line.model, exponential_and_line.OPS
+    ),
+    "exponential_common_base": Family(
+        exponential_common_base.model, exponential_common_base.OPS
+    ),
+    "exponential_equation": Family(
+        exponential_equation.model, exponential_equation.OPS
+    ),
+    "exponential_equation_lead": Family(
+        exponential_equation_lead.model, exponential_equation_lead.OPS
+    ),
+    "exponential_equation_split": Family(
+        exponential_equation.split_model, exponential_equation.OPS
     ),
     "exponential_equation_two_unknowns": Family(
         exponential_equation_two_unknowns.model, exponential_equation_two_unknowns.OPS

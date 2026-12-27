@@ -41,15 +41,25 @@ Design decisions demonstrated:
   symbolic_equality is used for both problems. For the variable form, the
   canonical is a SymPy Integer; for the algebraic form it is a SymPy
   expression in x (possibly 0).
+
+- Each has a model (``variable_simplify_model``, ``algebraic_simplify_model``) that
+  starts from the printed expression, not from the draw, one move per memo line. A
+  move's result is a number or an exponent, never the rewritten expression, which
+  equals the line above it.
 """
 
 from __future__ import annotations
 
 import random
+from collections import defaultdict
 
 import sympy
 
+from content.steps import exponents
+from problem_instantiation_tool.model import Ask, Move, ProblemModel, replay
 from problem_instantiation_tool.schemas import Problem
+
+OPS = exponents.OPS
 
 _x = sympy.Symbol("x", positive=True)
 
@@ -100,6 +110,63 @@ def _gen_variable_simplify(rng: random.Random) -> dict:
         }
 
 
+def _solved(problem_id: str, givens: dict, moves) -> ProblemModel:
+    """The one ask with ``moves(r)`` as its method, each result the ops' own worked
+    forwards from the givens."""
+
+    def built(r) -> ProblemModel:
+        ask = Ask("simplify", moves(r), answers=("answer",))
+        return ProblemModel(problem_id, givens, (ask,))
+
+    return built(replay(built(defaultdict(lambda: None)), OPS))
+
+
+def variable_simplify_model(params: dict) -> ProblemModel:
+    """(k·b^hi − m·b^lo) / ((b^p)^n · b^d) as a problem model: the numerator's
+    numbers and exponents (hi and lo in n), the denominator's base and d, one ask.
+
+    With p = 1 and d = 0 the denominator is printed as b^n, one power already, so
+    its exponent is a given and the move that would write it is left out."""
+    p, d = params["p"], params["d"]
+    n = exponents.N
+    givens = {name: params[name] for name in ("base", "k", "m")}
+    givens |= {"hi": p * n + params["a"], "lo": p * n + params["c"]}
+    as_printed = p == 1 and d == 0
+    if as_printed:
+        givens["bottom"] = n
+    else:
+        givens |= {"denom_base": params["denom_base"], "d": d}
+
+    def moves(r) -> tuple[Move, ...]:
+        one_power = (
+            ()
+            if as_printed
+            else (
+                Move(
+                    "one_power",
+                    {"power_base": "denom_base", "base": "base", "offset": "d"},
+                    {"bottom": r["bottom"]},
+                ),
+            )
+        )
+        return (
+            Move(
+                "weighted_bracket",
+                {"base": "base", "k": "k", "hi": "hi", "m": "m", "lo": "lo"},
+                {"bracket": r["bracket"]},
+            ),
+            *one_power,
+            Move(
+                "quotient",
+                {"base": "base", "top": "lo", "bottom": "bottom"},
+                {"power": r["power"]},
+            ),
+            Move("times", {"a": "power", "b": "bracket"}, {"answer": r["answer"]}),
+        )
+
+    return _solved("exponent_variable_simplify", givens, moves)
+
+
 exponent_variable_simplify = Problem(
     id="exponent_variable_simplify",
     type_id="exponent_laws",
@@ -140,6 +207,48 @@ def _gen_algebraic_simplify(rng: random.Random) -> dict:
             "t": t,
             "answer": answer_expr,
         }
+
+
+def algebraic_simplify_model(params: dict) -> ProblemModel:
+    """(c·x^i)^(−1/k) · B·x^j − x^l as a problem model: the printed numbers and
+    indices, one ask."""
+    givens = {
+        "c": params["Ck"],
+        "i": params["ka"],
+        "root": sympy.Rational(-1, params["k"]),
+        "by": params["B"],
+        "j": -params["a"],
+        "l": -2 * params["a"],
+    }
+
+    def moves(r) -> tuple[Move, ...]:
+        return (
+            Move(
+                "monomial_power",
+                {"coef": "c", "index": "i", "power": "root"},
+                {"root_coef": r["root_coef"], "root_index": r["root_index"]},
+            ),
+            Move(
+                "monomial_product",
+                {
+                    "coef": "root_coef",
+                    "index": "root_index",
+                    "by_coef": "by",
+                    "by_index": "j",
+                },
+                {
+                    "product_coef": r["product_coef"],
+                    "product_index": r["product_index"],
+                },
+            ),
+            Move(
+                "less_a_power",
+                {"coef": "product_coef", "index": "product_index", "less_index": "l"},
+                {"answer": r["answer"]},
+            ),
+        )
+
+    return _solved("exponent_algebraic_simplify", givens, moves)
 
 
 exponent_algebraic_simplify = Problem(

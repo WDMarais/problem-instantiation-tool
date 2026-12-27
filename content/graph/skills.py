@@ -142,6 +142,43 @@ NODES_OF: dict[str, dict[str, str]] = {
     },
     # ── end of stream Q ──
     # ── run 8, stream E: exponents (write only under your own) ──
+    # exponential_common_base: a^(x+k) + a^x = N (its other moves are prime_powers')
+    "exponents.power_alone": {
+        "equation.balance": "c · a^x = N with both sides divided by c",
+    },
+    # exponential_equation, _split and _lead: a·k^(2x) + b·k^x + c = 0
+    "exponents.split": {
+        "exponent.split_power": "b^(x+k) written as b^k · b^x",
+    },
+    "exponents.in_u": {
+        "substitute.variable": "u = k^x, and k^(2x) = u²",
+    },
+    "exponents.positive_only": {
+        "select.reject_nonpositive_power": "k^x > 0 decides which u are kept",
+    },
+    "exponents.equate_each": {
+        "exponent.prime_base": "each u written as a power of the prime k",
+        "exponent.equate": "k^x = k^n, so x = n",
+    },
+    # exponent_variable_simplify and exponent_algebraic_simplify
+    "exponents.one_power": {
+        "exponent.product_law": "(b^p)^n · b^d = b^(pn+d)",
+    },
+    "exponents.weighted_bracket": {
+        "exponent.factor_common_power": "k·b^hi − m·b^lo = b^lo(k·b^(hi−lo) − m)",
+    },
+    "exponents.quotient": {
+        "exponent.product_law": "b^hi / b^lo = b^(hi−lo), the division law",
+    },
+    "exponents.monomial_power": {
+        "exponent.product_law": "(c·x^i)^p = c^p · x^(ip), the power law",
+    },
+    "exponents.monomial_product": {
+        "exponent.product_law": "x^i · x^j = x^(i+j)",
+    },
+    "exponents.less_a_power": {
+        "algebra.collect_like_terms": "c·x^i − x^i = (c − 1)x^i",
+    },
     # ── end of stream E ──
 }
 
@@ -173,5 +210,8 @@ UNPLACED: dict[str, str] = {
     "quadratics.rounded": "rounding to 2 dp: the graph has no node for it",
     # ── end of stream Q ──
     # ── run 8, stream E: exponents (write only under your own) ──
+    "exponents.u_roots": "the quadratic in u: by factorising or by the formula",
+    "exponents.cancelled": "a common factor cancelled in a fraction: no node yet",
+    "exponents.times": "two numbers multiplied: arithmetic, below this graph",
     # ── end of stream E ──
 }
