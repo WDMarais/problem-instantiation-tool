@@ -31,6 +31,8 @@ PAGES = (
     "/classset/sheet/linear_balance?seed=7",
     CLASS_PRINT,
     "/srs/simulated?day=0",
+    "/check/algebra",
+    "/check/algebra/result?r=1-1101010",
     "/api/guide",
 )
 

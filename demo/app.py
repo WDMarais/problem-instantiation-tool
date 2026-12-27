@@ -56,6 +56,9 @@ from demo.api import router as api_router
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
 from demo.headers import content_policy, script_hashes
+from placement.page import PATH as CHECK_PATH
+from placement.page import TITLE as CHECK_TITLE
+from placement.page import CheckRequestError, render_shared, render_start, render_step
 from worksheets.entry import _SET_JS as ENTRY_SCRIPT
 from worksheets.entry import FORMS as ENTRY_FORMS
 from worksheets.entry import EntryActionError, render_entry_html
@@ -528,6 +531,57 @@ async def srs_simulated(
     except RouteDayError as e:
         raise HTTPException(400, str(e)) from e
     return HTMLResponse(_linked_fonts(page))
+
+
+# ── the adults' algebra check (placement/page.py) ─────────────────────────────
+
+# served, but not linked from the front page until the user says so
+_CHECK_BODY_LIMIT = 4096  # a handful of short answers
+
+
+def _check_page(page: str, path: str) -> HTMLResponse:
+    if "</head>" not in page:
+        raise PageIsNotReportable(f"{path}: the rendered page has no </head>")
+    tags = _preview_tags(CHECK_TITLE, path)
+    return HTMLResponse(_linked_fonts(page).replace("</head>", f"{tags}</head>", 1))
+
+
+@app.get(CHECK_PATH)
+def check_start() -> Response:
+    seed = random.SystemRandom().randrange(1, MAX_SEED + 1)
+    return _check_page(render_start(seed), CHECK_PATH)
+
+
+@app.post(CHECK_PATH)
+async def check_step(request: Request) -> Response:
+    """Mark one answer and show the next question, or the result. A POST throughout,
+    so nothing typed and no result reaches the server's log."""
+    raw = await request.body()
+    if len(raw) > _CHECK_BODY_LIMIT:
+        raise HTTPException(413, "too much typed for one page")
+    try:
+        form = {k: v[0] for k, v in parse_qs(raw.decode("utf-8")).items()}
+    except UnicodeDecodeError:
+        raise HTTPException(400, "the form is not UTF-8 text") from None
+    script = f'<script src="{_static("check.js")}" defer></script>'
+    base = str(request.base_url).rstrip("/")
+    try:
+        page = await run_in_threadpool(
+            GUARD.run, render_step, form, base=base, script=script
+        )
+    except CheckRequestError as e:
+        raise HTTPException(400, str(e)) from None
+    return _check_page(page, CHECK_PATH)
+
+
+@app.get(f"{CHECK_PATH}/result")
+def check_result(r: Annotated[str, Query(max_length=20)]) -> Response:
+    """A shared result: which kinds were right, and nothing about whose it is."""
+    try:
+        page = render_shared(r)
+    except CheckRequestError as e:
+        raise HTTPException(404, str(e)) from None
+    return _check_page(page, f"{CHECK_PATH}/result?r={r}")
 
 
 # exam pace: 3 hours for a 150-mark paper

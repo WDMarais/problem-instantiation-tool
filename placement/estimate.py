@@ -69,7 +69,7 @@ class Kind:
 
 EASY: dict[str, Kind] = {
     "read_off": Kind(
-        "solve a product that is already 0", {"factorised_roots": ("roots",)}
+        "solve an equation that is already in factors", {"factorised_roots": ("roots",)}
     ),
     "factorise": Kind(
         "solve a quadratic by factorising",
