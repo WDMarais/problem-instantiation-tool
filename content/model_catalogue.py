@@ -264,6 +264,9 @@ MODELS: dict[str, Family] = {
         line_order_gap_arrangement.model, line_order_gap_arrangement.OPS
     ),
     "linear_add_pos": Family(linear_equation.model, linear_equation.OPS),
+    "linear_double_inequality": Family(
+        linear_equations.inequality_model, linear_equations.OPS
+    ),
     "linear_expand": Family(linear_equations.expand_model, linear_equations.OPS),
     "linear_literal": Family(linear_equations.literal_model, linear_equations.OPS),
     "linear_rational": Family(linear_equations.rational_model, linear_equations.OPS),

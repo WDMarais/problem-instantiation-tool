@@ -361,6 +361,53 @@ linear_double_inequality = Problem(
 )
 
 
+def inequality_model(params: dict) -> ProblemModel:
+    """p < ax + b < q: b taken from all three parts (no such line when b is 0),
+    all three divided by a, and the answer written smaller end first."""
+    a, b, p, q = (params[k] for k in ("a", "b", "p", "q"))
+    ends = (sympy.Rational(p - b, a), sympy.Rational(q - b, a))
+    subtract = Move(
+        "subtract_from_parts",
+        {"b": "b", "first": "p", "second": "q"},
+        {"first_part": p - b, "second_part": q - b},
+    )
+    first, second = ("first_part", "second_part") if b else ("p", "q")
+    return ProblemModel(
+        problem_id=linear_double_inequality.id,
+        givens={"a": a, "b": b, "p": p, "q": q},
+        asks=(
+            Ask(
+                "solve",
+                (
+                    *((subtract,) if b else ()),
+                    Move(
+                        "divide_parts",
+                        {"coeff": "a", "first": first, "second": second},
+                        {
+                            "first_end": ends[0],
+                            "second_end": ends[1],
+                            "signs": linear.REVERSED if a < 0 else linear.KEPT,
+                        },
+                    ),
+                    Move(
+                        "between",
+                        {
+                            "first": "first_end",
+                            "second": "second_end",
+                            "signs": "signs",
+                        },
+                        {
+                            "answer_lower": params["answer_lower"],
+                            "answer_upper": params["answer_upper"],
+                        },
+                    ),
+                ),
+                answers=("answer_lower", "answer_upper"),
+            ),
+        ),
+    )
+
+
 # ---------------------------------------------------------------------------
 # 5. simultaneous_2x2
 #    ax + by = c

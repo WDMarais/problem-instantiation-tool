@@ -275,6 +275,14 @@ MEANINGS: dict[str, str] = {
     "linear.cancel_squares": (
         "the same x² term taken from both sides, which leaves kx = m: k and m"
     ),
+    "linear.subtract_from_parts": (
+        "the same number taken from both outer parts of p < ax + b < q"
+    ),
+    "linear.divide_parts": (
+        "p < ax < q divided by a: the two ends in place, and whether the signs are "
+        "kept or reversed"
+    ),
+    "linear.between": "the two ends written smaller first: lower < x < upper",
     # ── lines (analytical geometry) ───────────────────────────────────────────
     "lines.gradient": "the gradient of the line through two points",
     "lines.perpendicular": "the gradient perpendicular to a given one",

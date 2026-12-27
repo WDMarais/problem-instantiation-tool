@@ -101,6 +101,10 @@ NODES_OF: dict[str, dict[str, str]] = {
     "linear.cancel_squares": {
         "equation.balance": "the same x² term taken from both sides",
     },
+    # linear_double_inequality: p < ax + b < q
+    "linear.between": {
+        "inequality.notation": "5 > x > −1 read, and written −1 < x < 5",
+    },
     # ── end of stream L ──
     # ── run 8, stream Q: quadratic (write only under your own) ──
     # ── end of stream Q ──
@@ -117,6 +121,12 @@ UNPLACED: dict[str, str] = {
     # ── end of stream F ──
     # ── run 8, stream L: linear (write only under your own) ──
     "linear.excluded": "the values a denominator rules out: the graph has no node yet",
+    "linear.subtract_from_parts": (
+        "an inequality's three parts, not an equation's two sides: no node yet"
+    ),
+    "linear.divide_parts": (
+        "the signs reverse when dividing by a negative: the graph has no node yet"
+    ),
     # ── end of stream L ──
     # ── run 8, stream Q: quadratic (write only under your own) ──
     # ── end of stream Q ──

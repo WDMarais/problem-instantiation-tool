@@ -19,6 +19,12 @@ from problem_instantiation_tool.model import Op
 
 X = sympy.Symbol("x")
 
+KEPT, REVERSED = "kept", "reversed"  # what dividing does to the inequality signs
+
+
+class EmptyRangeError(ValueError):
+    """lower < x < upper with lower not below upper: no x satisfies it."""
+
 
 class NotLinearError(ValueError):
     """The equation is not linear in x: it has no x term left, or a higher power."""
@@ -83,6 +89,22 @@ def cancel_squares(square, x_coeff, right) -> tuple[sympy.Expr, sympy.Expr]:
     return exact(x_coeff), poly.eval(0)
 
 
+def divide_parts(coeff, first, second) -> tuple[sympy.Expr, sympy.Expr, str]:
+    """first < coeff·x < second divided through: the two outer parts in the order
+    they stand, and whether the signs are kept or (a negative divisor) reversed."""
+    signs = REVERSED if exact(coeff) < 0 else KEPT
+    return divide(coeff, first), divide(coeff, second), signs
+
+
+def between(first, second, signs: str) -> tuple[sympy.Expr, sympy.Expr]:
+    """first < x < second, or first > x > second when the signs are reversed,
+    written smaller end first: lower < x < upper."""
+    lower, upper = (second, first) if signs == REVERSED else (first, second)
+    if not exact(lower) < exact(upper):
+        raise EmptyRangeError(f"{lower} < x < {upper}")
+    return lower, upper
+
+
 OPS: dict[str, Op] = {
     "solve": lambda left, right: (solve(left, right),),
     "expand": expand,
@@ -96,4 +118,10 @@ OPS: dict[str, Op] = {
     ),
     "expand_quadratic": expand_quadratic,
     "cancel_squares": cancel_squares,
+    "subtract_from_parts": lambda b, first, second: (
+        exact(first) - exact(b),
+        exact(second) - exact(b),
+    ),
+    "divide_parts": divide_parts,
+    "between": between,
 }

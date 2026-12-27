@@ -25,7 +25,12 @@ from worksheets.generate import PROBLEMS
 from worksheets.variants import _engine, variant
 
 _SEEDS = range(1, 201)
-_IDS = ("linear_expand", "linear_literal", "linear_rational")
+_IDS = (
+    "linear_expand",
+    "linear_literal",
+    "linear_rational",
+    "linear_double_inequality",
+)
 x, q = sympy.symbols("x q")
 
 
@@ -217,3 +222,72 @@ def test_rational_gives_items_for_its_nodes():
     assert _items("rearrange.clear_fractions", pid) == [("cleared_left",)]
     assert _items("rearrange.expand", pid) == [("square_coeff", "left_x")]
     assert _items("equation.balance", pid) == [("x_coeff", "rest"), ("answer",)]
+
+
+# ── linear_double_inequality ──────────────────────────────────────────────────
+
+
+def test_inequality_each_line_holds_the_printed_inequality():
+    kinds = set()
+    for seed in _SEEDS:
+        printed, m = _drawn("linear_double_inequality", seed)
+        p, middle, q = (_read(part) for part in printed.split(" < "))
+        a, b = sympy.Poly(middle, x).all_coeffs()
+        g, r = m.givens, m.results()
+        assert (g["p"], g["a"], g["b"], g["q"]) == (p, a, b, q), seed
+        # no line for b = 0: there is nothing to subtract
+        assert ("first_part" in r) is (b != 0), seed
+        if b != 0:
+            assert (r["first_part"], r["second_part"]) == (p - b, q - b), seed
+        # each end is where the middle part meets the outer part beside it
+        assert middle.subs(x, r["first_end"]) == p, seed
+        assert middle.subs(x, r["second_end"]) == q, seed
+        assert r["signs"] == ("reversed" if a < 0 else "kept"), seed
+        # ax + b is linear, so p < ax + b < q holds exactly between those two ends
+        lower, upper = r["answer_lower"], r["answer_upper"]
+        assert {lower, upper} == {r["first_end"], r["second_end"]}, seed
+        assert lower < upper, seed
+        assert p < middle.subs(x, (lower + upper) / 2) < q, seed
+        kinds.add((bool(a < 0), bool(b == 0)))
+    assert len(kinds) == 4  # both signs of a, with and without b
+
+
+def _negative_a():
+    """A draw divided by a negative, so its signs reverse."""
+    return next(
+        m
+        for seed in _SEEDS
+        for _, m in [_drawn("linear_double_inequality", seed)]
+        if m.givens["a"] < 0
+    )
+
+
+def test_inequality_signs_not_reversed_leave_no_range_to_follow():
+    m = _negative_a()
+    r = m.results()
+    typed = {
+        **r,
+        "signs": "kept",
+        "answer_lower": r["first_end"],
+        "answer_upper": r["second_end"],
+    }
+    got = _statuses(m, typed)
+    assert got["first_end"] == got["second_end"] == "correct"
+    assert got["signs"] == got["answer_lower"] == got["answer_upper"] == "wrong"
+
+
+def test_inequality_a_wrong_end_is_followed_through():
+    m = _negative_a()
+    r = m.results()
+    # reversed, so the first end is the upper one: one too big, and carried on
+    wrong = r["first_end"] + 1
+    got = _statuses(m, {**r, "first_end": wrong, "answer_upper": wrong})
+    assert got["first_end"] == "wrong"
+    assert got["answer_upper"] == "follow_through"
+    assert got["answer_lower"] == "correct"
+
+
+def test_inequality_gives_an_item_for_its_node():
+    assert _items("inequality.notation", "linear_double_inequality") == [
+        ("answer_lower", "answer_upper")
+    ]
