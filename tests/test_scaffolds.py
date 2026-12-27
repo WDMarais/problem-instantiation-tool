@@ -17,6 +17,7 @@ from placement.next_lines import next_lines
 from placement.scaffolds import (
     COEFFICIENTS,
     FORMS,
+    LINEAR,
     PRODUCT,
     QUADRATIC,
     ROOTS,
@@ -237,6 +238,51 @@ def test_roots_after_a_quadratic_with_no_square_are_marked_not_a_crash(terms):
     assert got == {"quadratic": "wrong", "candidate_roots": "correct"}
 
 
+def test_an_expanded_parabola_and_a_general_term_take_the_same_boxes():
+    # −(x + 2)² − 3 = −x² − 4x − 7
+    sc = _scaffold("parabola_from_turning_point", 1, 2, ask="equation")
+    assert _marks("parabola_from_turning_point", sc, "-1", "-4", "-7") == {
+        "answer": "correct"
+    }
+    sc = _scaffold("quad_seq_nth_term_formula", 1, 5, ask="general_term")
+    (part,) = sc.parts
+    assert part.form == QUADRATIC and part.letter.name == "n"
+
+
+# ── a derivative: cubic_inflection_tangent seed 1 is f = −x³ − 3x² + … ────────
+
+
+def test_a_first_derivative_has_three_boxes_and_a_second_has_two():
+    pid = "cubic_inflection_tangent"
+    sc = _scaffold(pid, 1, 0, 1, ask="tangent")
+    assert [p.form for p in sc.parts] == [QUADRATIC, LINEAR]
+    assert _keys(sc) == [
+        "f1.square",
+        "f1.letter",
+        "f1.constant",
+        "f2.letter",
+        "f2.constant",
+    ]
+    f = _drawn(pid, 1).givens["f"]
+    first, second = sympy.Poly(f.diff(x), x), sympy.Poly(f.diff(x, 2), x)
+    right = [str(first.coeff_monomial(x**n)) for n in (2, 1, 0)]
+    right += [str(second.coeff_monomial(x**n)) for n in (1, 0)]
+    assert _marks(pid, sc, *right) == {"f1": "correct", "f2": "correct"}
+    # f' with the x term's sign slipped, then f'' right for that f'
+    slipped = [right[0], str(-int(right[1])), right[2], right[3], str(-int(right[4]))]
+    assert _marks(pid, sc, *slipped) == {"f1": "wrong", "f2": "follow_through"}
+    # an f' of nothing but a constant is wrong, not a crash
+    assert _marks(pid, sc, "0", "0", "0", *right[3:])["f1"] == "wrong"
+
+
+def test_a_derivative_that_is_not_a_polynomial_has_no_form():
+    # poster_margins: A′ = 6 − 1350/x²
+    item = next_lines(_drawn("poster_margins", 1), "minimise", 0)
+    assert not has_scaffold(item)
+    with pytest.raises(NoScaffoldError, match="derivative"):
+        scaffold(item)
+
+
 # ── coefficient pairs ─────────────────────────────────────────────────────────
 
 
@@ -284,13 +330,18 @@ def _scaffolded_items():
             model = _drawn(pid, seed)
             for a in model.asks:
                 for k, mv in enumerate(a.moves):
-                    if skills[mv.op] in FORMS:
-                        out.append((skills[mv.op], pid, next_lines(model, a.key, k)))
+                    item = next_lines(model, a.key, k)
+                    if has_scaffold(item):
+                        out.append((skills[mv.op], pid, item))
     return out
 
 
+# calculus and sequences: not in the prerequisite graph yet, which is algebra only
+_OUTSIDE_THE_GRAPH = {"cubic.derivative", "sequences.quad_general_term"}
+
+
 def test_every_form_is_a_skill_the_graph_join_knows_and_some_draw_uses():
-    assert set(FORMS) <= set(NODES_OF) | set(UNPLACED)
+    assert set(FORMS) - set(NODES_OF) - set(UNPLACED) == _OUTSIDE_THE_GRAPH
     assert set(FORMS) == {skill for skill, _, _ in _scaffolded_items()}
 
 
@@ -309,12 +360,27 @@ def _typed_right(sc):
             values = list(want[part.results[0]])
             assert 1 <= len(values) <= 2, part  # two boxes hold every draw
             out += (values * 2)[:2]
-        elif part.form == QUADRATIC:
-            q = want[part.results[0]]
-            out += [q.coeff(part.letter, n) for n in (2, 1, 0)]
+        elif part.form in (QUADRATIC, LINEAR):
+            q = sympy.expand(want[part.results[0]])
+            powers = (2, 1, 0) if part.form == QUADRATIC else (1, 0)
+            out += [q.coeff(part.letter, n) for n in powers]
         else:
             out += [want[n] for n in part.results]
     return [str(v) for v in out]
+
+
+def test_only_poster_margins_has_a_skill_in_the_table_and_no_form():
+    bare = set()
+    for pid, fam in MODELS.items():
+        skills = qualify(fam.ops, pid)
+        if not FORMS.keys() & set(skills.values()):
+            continue
+        for a in _drawn(pid, 1).asks:
+            for k, mv in enumerate(a.moves):
+                item = next_lines(_drawn(pid, 1), a.key, k)
+                if skills[mv.op] in FORMS and not has_scaffold(item):
+                    bare.add(pid)
+    assert bare == {"poster_margins"}
 
 
 def test_the_right_answer_typed_into_its_boxes_is_correct_everywhere():

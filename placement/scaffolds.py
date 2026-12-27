@@ -18,13 +18,16 @@ A scaffold is data for a page to draw, with no words, LaTeX or layout in it: a
   Same roles; the typed numbers are put in order, so x₁ need not be the smaller.
 - ``quadratic``: □x² + □x + □, one result. Roles ``square``, ``letter``,
   ``constant``. A term that isn't there is typed as 0.
+- ``linear``: □x + □, one result, the same without the square.
 - ``coefficients``: one box per result, the roles saying where each stands:
   ``letter`` and ``constant`` in □x + □, ``square`` and ``letter`` in □x² + □x,
   ``other_side`` in □x = □, ``index`` in □x^□.
 
-Which form a step takes is written by hand per skill in ``FORMS``. The number of
-boxes is the form's, never the draw's: a quadratic with one root still shows two
-boxes, since a single box would give that away, and x² − 16 still shows three.
+Which form a step takes is written by hand per skill in ``FORMS``. A derivative's is
+``BY_DEGREE``: ``quadratic`` for a cubic's, ``linear`` for a quadratic's, and no
+form for one that is neither (6 − 1350/x²). The number of boxes is the form's, never
+the draw's: a quadratic with one root still shows two boxes, since a single box
+would give that away, and x² − 16 still shows three.
 
 A blank box is never filled in by guessing: a blank coefficient is not read as 1,
 nor a blank term as 0. A part left wholly blank is missing. One left half done
@@ -54,10 +57,15 @@ from worksheets.maths_reader import notation_for
 from worksheets.syllabus import syllabus_of
 
 PRODUCT, VALUES, ROOTS = "product", "values", "roots"
-QUADRATIC, COEFFICIENTS = "quadratic", "coefficients"
+QUADRATIC, LINEAR, COEFFICIENTS = "quadratic", "linear", "coefficients"
+BY_DEGREE = "by_degree"  # in FORMS only: a Part's form is what it comes to
 
 _TWO = ("first", "second")
-_TERMS = ("square", "letter", "constant")
+_TERMS = {
+    QUADRATIC: ("square", "letter", "constant"),
+    LINEAR: ("letter", "constant"),
+}
+_OF_DEGREE = {2: QUADRATIC, 1: LINEAR}
 
 
 class NoScaffoldError(ProblemEngineError):
@@ -104,10 +112,14 @@ FORMS: dict[str, Form] = {
     "exponents.equate_each": _VALUES,
     # two numbers, held as the smaller and the larger
     "quadratics.formula_roots": _ROOTS,
-    # □x² + □x + □, which is 0
+    # □x² + □x + □
     "quadratics.standard_form": _QUADRATIC,
     "simultaneous.one_side": _QUADRATIC,
     "exponents.in_u": _QUADRATIC,
+    "parabola.expand": _QUADRATIC,
+    "sequences.quad_general_term": _QUADRATIC,
+    # □x² + □x + □ or □x + □
+    "cubic.derivative": Form(BY_DEGREE),
     # a pair of coefficients
     "linear.expand": Form(COEFFICIENTS, ("letter", "constant")),
     "linear.gather": Form(COEFFICIENTS, ("letter", "other_side")),
@@ -132,8 +144,8 @@ class Box:
 @dataclass(frozen=True)
 class Part:
     """One asked move's boxes. ``results`` are the names ``grade`` takes, in the
-    move's order; ``letter`` is the unknown printed in a ``product``'s brackets or
-    a ``quadratic``."""
+    move's order; ``letter`` is the unknown printed in a ``product``'s brackets, a
+    ``quadratic`` or a ``linear``."""
 
     form: str
     results: tuple[str, ...]
@@ -176,7 +188,19 @@ class Graded:
 def _forms(item: NextLines) -> list[Form | None]:
     pid = item.model.problem_id
     skills = qualify(family(pid).ops, pid)
-    return [FORMS.get(skills[mv.op]) for mv in item.asked]
+    return [_form(skills[mv.op], mv) for mv in item.asked]
+
+
+def _form(skill: str, move: Move) -> Form | None:
+    form = FORMS.get(skill)
+    if form is None or form.kind != BY_DEGREE:
+        return form
+    (value,) = move.results.values()
+    letter = _letter(move, value)
+    if not value.is_polynomial(letter):
+        return None
+    kind = _OF_DEGREE.get(sympy.degree(value, letter))
+    return None if kind is None else Form(kind)
 
 
 def has_scaffold(item: NextLines) -> bool:
@@ -216,10 +240,11 @@ def _part(move: Move, form: Form) -> Part:
         stem = "+".join(names)
         boxes = [Box(f"{stem}.{which}", which, "number") for which in _TWO]
         return Part(ROOTS, names, tuple(boxes))
-    if form.kind == QUADRATIC and len(names) == 1:
-        boxes = [Box(f"{names[0]}.{term}", term, "number") for term in _TERMS]
+    if form.kind in _TERMS and len(names) == 1:
+        terms = _TERMS[form.kind]
+        boxes = [Box(f"{names[0]}.{term}", term, "number") for term in terms]
         letter = _letter(move, move.results[names[0]])
-        return Part(QUADRATIC, names, tuple(boxes), letter)
+        return Part(form.kind, names, tuple(boxes), letter)
     if form.kind == COEFFICIENTS and len(names) == len(form.roles):
         boxes = [
             Box(name, role, _takes(move.results[name]))
@@ -313,12 +338,13 @@ def _roots(part: Part, got: dict, unread: dict) -> dict[str, Any]:
     return dict(zip(part.results, pair))
 
 
-def _quadratic(part: Part, got: dict, unread: dict) -> dict[str, Any]:
+def _polynomial(part: Part, got: dict, unread: dict) -> dict[str, Any]:
     terms = _all_of(part.boxes, got, unread)
     if terms is None:
         return {}
-    a, b, c = terms
-    return {part.results[0]: a * part.letter**2 + b * part.letter + c}
+    powers = range(len(terms) - 1, -1, -1)
+    total = sum((c * part.letter**n for c, n in zip(terms, powers)), sympy.S.Zero)
+    return {part.results[0]: total}
 
 
 def _coefficients(part: Part, got: dict, unread: dict) -> dict[str, Any]:
@@ -330,7 +356,8 @@ _VALUE_OF = {
     PRODUCT: _product,
     VALUES: _values,
     ROOTS: _roots,
-    QUADRATIC: _quadratic,
+    QUADRATIC: _polynomial,
+    LINEAR: _polynomial,
     COEFFICIENTS: _coefficients,
 }
 
