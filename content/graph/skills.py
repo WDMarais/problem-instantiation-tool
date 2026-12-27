@@ -90,6 +90,17 @@ NODES_OF: dict[str, dict[str, str]] = {
     "linear.make_subject": {
         "rearrange.make_subject": "(a − c)x = bq turned into x in terms of q",
     },
+    # linear_rational: Ax/(x − p) + Bx/(x − q) = (kx² + C)/((x − p)(x − q))
+    "linear.clear_fractions": {
+        "rearrange.clear_fractions": "both sides multiplied by (x − p)(x − q)",
+    },
+    "linear.expand_quadratic": {
+        "rearrange.expand": "Ax(x − q) and Bx(x − p) multiplied out",
+        "algebra.collect_like_terms": "the two x² terms, and the two x terms, added",
+    },
+    "linear.cancel_squares": {
+        "equation.balance": "the same x² term taken from both sides",
+    },
     # ── end of stream L ──
     # ── run 8, stream Q: quadratic (write only under your own) ──
     # ── end of stream Q ──
@@ -105,6 +116,7 @@ UNPLACED: dict[str, str] = {
     # ── run 8, stream F: factorising (write only under your own) ──
     # ── end of stream F ──
     # ── run 8, stream L: linear (write only under your own) ──
+    "linear.excluded": "the values a denominator rules out: the graph has no node yet",
     # ── end of stream L ──
     # ── run 8, stream Q: quadratic (write only under your own) ──
     # ── end of stream Q ──

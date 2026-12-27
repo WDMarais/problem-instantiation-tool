@@ -263,6 +263,18 @@ MEANINGS: dict[str, str] = {
     ),
     "linear.divide": "x from kx = m, by dividing both sides by k",
     "linear.make_subject": "x from kx = m where m holds another letter, in terms of it",
+    "linear.excluded": "the x-values that make a denominator 0",
+    "linear.clear_fractions": (
+        "two fractions times the product of their denominators: each numerator times "
+        "the other denominator"
+    ),
+    "linear.expand_quadratic": (
+        "multiples of x times brackets, multiplied out and gathered: the x² and x "
+        "coefficients"
+    ),
+    "linear.cancel_squares": (
+        "the same x² term taken from both sides, which leaves kx = m: k and m"
+    ),
     # ── lines (analytical geometry) ───────────────────────────────────────────
     "lines.gradient": "the gradient of the line through two points",
     "lines.perpendicular": "the gradient perpendicular to a given one",

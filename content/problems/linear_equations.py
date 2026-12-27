@@ -251,6 +251,67 @@ linear_rational = Problem(
 )
 
 
+def rational_model(p: dict) -> ProblemModel:
+    """Ax/(x − p) + Bx/(x − q) = (kx² + C)/((x − p)(x − q)): the restrictions, the
+    fractions cleared, the left side multiplied out, the x² terms cancelled,
+    divided. The right side is its numerator once the fractions are cleared, so
+    that move's one result is the left side."""
+    A, B, first, second = p["A"], p["B"], _x - p["p"], _x - p["q"]
+    lin = -(A * p["q"] + B * p["p"])
+    return ProblemModel(
+        problem_id=linear_rational.id,
+        givens={
+            "num_1": A * _x,
+            "den_1": first,
+            "num_2": B * _x,
+            "den_2": second,
+            "right_num": p["rhs_quad_coeff"] * _x**2 + p["rhs_const"],
+        },
+        asks=(
+            Ask(
+                "solve",
+                (
+                    Move(
+                        "excluded",
+                        {"first": "den_1", "second": "den_2"},
+                        {"restrictions": frozenset(p["domain_excl"])},
+                    ),
+                    Move(
+                        "clear_fractions",
+                        {
+                            "num_1": "num_1",
+                            "den_1": "den_1",
+                            "num_2": "num_2",
+                            "den_2": "den_2",
+                        },
+                        {"cleared_left": A * _x * second + B * _x * first},
+                    ),
+                    Move(
+                        "expand_quadratic",
+                        {"expr": "cleared_left"},
+                        {"square_coeff": A + B, "left_x": lin},
+                    ),
+                    Move(
+                        "cancel_squares",
+                        {
+                            "square": "square_coeff",
+                            "x_coeff": "left_x",
+                            "right": "right_num",
+                        },
+                        {"x_coeff": lin, "rest": p["rhs_const"]},
+                    ),
+                    Move(
+                        "divide",
+                        {"coeff": "x_coeff", "rest": "rest"},
+                        {"answer": p["answer"]},
+                    ),
+                ),
+                answers=("answer",),
+            ),
+        ),
+    )
+
+
 # ---------------------------------------------------------------------------
 # 4. linear_double_inequality
 #    p < ax + b < q   →   answer_lower < x < answer_upper

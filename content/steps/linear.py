@@ -55,6 +55,34 @@ def divide(coeff, rest) -> sympy.Expr:
     return exact(rest) / exact(coeff)
 
 
+def excluded(first, second) -> frozenset:
+    """The x-values that make a denominator (each linear in x) 0."""
+    return frozenset(solve(d, 0) for d in (first, second))
+
+
+def clear_fractions(num_1, den_1, num_2, den_2) -> sympy.Expr:
+    """num_1/den_1 + num_2/den_2 times den_1·den_2, each bracket left as it is."""
+    return exact(num_1) * exact(den_2) + exact(num_2) * exact(den_1)
+
+
+def expand_quadratic(expr) -> tuple[sympy.Expr, sympy.Expr]:
+    """x-multiples of brackets multiplied out and gathered: the x² and x
+    coefficients. There is no constant, since every term has the factor x."""
+    poly = sympy.Poly(exact(expr), X)
+    if poly.degree() > 2 or poly.eval(0) != 0:
+        raise NotLinearError(f"{expr} is not ax² + bx")
+    return poly.coeff_monomial(X**2), poly.coeff_monomial(X)
+
+
+def cancel_squares(square, x_coeff, right) -> tuple[sympy.Expr, sympy.Expr]:
+    """square·x² + x_coeff·x = right, with the same x² term taken from both sides:
+    the x coefficient and the constant left on the right."""
+    poly = sympy.Poly(exact(right), X)
+    if poly.coeff_monomial(X**2) != square:
+        raise NotLinearError(f"{square}x² does not cancel in {right}")
+    return exact(x_coeff), poly.eval(0)
+
+
 OPS: dict[str, Op] = {
     "solve": lambda left, right: (solve(left, right),),
     "expand": expand,
@@ -62,4 +90,10 @@ OPS: dict[str, Op] = {
     "gather": gather,
     "divide": lambda coeff, rest: (divide(coeff, rest),),
     "make_subject": lambda coeff, rest: (divide(coeff, rest),),
+    "excluded": lambda first, second: (excluded(first, second),),
+    "clear_fractions": lambda num_1, den_1, num_2, den_2: (
+        clear_fractions(num_1, den_1, num_2, den_2),
+    ),
+    "expand_quadratic": expand_quadratic,
+    "cancel_squares": cancel_squares,
 }

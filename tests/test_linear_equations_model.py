@@ -25,7 +25,7 @@ from worksheets.generate import PROBLEMS
 from worksheets.variants import _engine, variant
 
 _SEEDS = range(1, 201)
-_IDS = ("linear_expand", "linear_literal")
+_IDS = ("linear_expand", "linear_literal", "linear_rational")
 x, q = sympy.symbols("x q")
 
 
@@ -163,3 +163,57 @@ def test_literal_gives_items_for_its_nodes():
     pid = "linear_literal"
     assert _items("rearrange.make_subject", pid) == [("answer",)]
     assert _items("equation.balance", pid) == [("x_coeff", "rest")]
+
+
+# ── linear_rational ───────────────────────────────────────────────────────────
+
+
+def test_rational_each_line_holds_the_printed_equation():
+    for seed in _SEEDS:
+        printed, m = _drawn("linear_rational", seed)
+        left, right = _sides(printed)
+        g, r = m.givens, m.results()
+        shown = g["num_1"] / g["den_1"] + g["num_2"] / g["den_2"]
+        assert sympy.cancel(shown - left) == 0, seed
+        lcd = sympy.denom(sympy.together(right))
+        assert sympy.cancel(right * lcd - g["right_num"]) == 0, seed
+        assert set(r["restrictions"]) == set(sympy.solve(lcd, x)), seed
+        # times the printed right side's denominator, the left side has no fractions
+        cleared = sympy.Poly(sympy.cancel(left * lcd), x)
+        assert sympy.expand(r["cleared_left"] - cleared.as_expr()) == 0, seed
+        assert [r["square_coeff"], r["left_x"], 0] == cleared.all_coeffs(), seed
+        line = cleared - sympy.Poly(g["right_num"], x)
+        assert [r["x_coeff"], -r["rest"]] == line.all_coeffs(), seed
+        # the cleared line is linear, so its one root that is allowed is the answer
+        assert line.degree() == 1 and line.eval(r["answer"]) == 0, seed
+        assert r["answer"] not in r["restrictions"], seed
+        assert left.subs(x, r["answer"]) == right.subs(x, r["answer"]), seed
+
+
+def test_rational_a_wrong_x_coefficient_is_followed_through():
+    # the brackets multiplied out with a plus: +(Aq + Bp)x; the rest worked honestly
+    _, m = _drawn("linear_rational", 1)
+    r = m.results()
+    typed = {n: v for n, v in r.items() if n not in ("left_x", "x_coeff", "answer")}
+    typed |= {"left_x": -r["left_x"], "x_coeff": -r["left_x"], "answer": -r["answer"]}
+    got = _statuses(m, typed)
+    assert got.pop("left_x") == "wrong"
+    assert got.pop("x_coeff") == got.pop("answer") == "follow_through"
+    assert set(got.values()) == {"correct"}
+
+
+def test_rational_squares_that_do_not_cancel_leave_nothing_to_follow():
+    # a wrong x² coefficient leaves a quadratic, so the linear line can't follow it
+    _, m = _drawn("linear_rational", 1)
+    r = m.results()
+    typed = {**r, "square_coeff": r["square_coeff"] + 1, "x_coeff": r["x_coeff"] + 1}
+    verdicts = {v.name: v for v in check(m, fam.OPS, typed)}
+    assert verdicts["square_coeff"].status == verdicts["x_coeff"].status == "wrong"
+    assert verdicts["x_coeff"].followed is None
+
+
+def test_rational_gives_items_for_its_nodes():
+    pid = "linear_rational"
+    assert _items("rearrange.clear_fractions", pid) == [("cleared_left",)]
+    assert _items("rearrange.expand", pid) == [("square_coeff", "left_x")]
+    assert _items("equation.balance", pid) == [("x_coeff", "rest"), ("answer",)]
