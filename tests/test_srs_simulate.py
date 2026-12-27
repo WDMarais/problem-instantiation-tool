@@ -23,6 +23,11 @@ from srs.simulate import Student, attempt, report, run, wrong
         ({"a": 1, "m": 2}, {"a": 1, "m": 2}),
         (sympy.Interval(1, 3, right_open=True), sympy.Interval(1, 3, right_open=True)),
         (sympy.Union(sympy.Interval(-5, 0), sympy.FiniteSet(3)), sympy.EmptySet),
+        # runs to ∞ both ways, so one more point far out is no change
+        (
+            sympy.Union(sympy.Interval(-sympy.oo, -4), sympy.Interval(-1, sympy.oo)),
+            sympy.Union(sympy.Interval(-sympy.oo, -4), sympy.Interval(-1, sympy.oo)),
+        ),
         (frozenset({1, 5}), frozenset({1, 5})),
         ("reflect_in_y_axis", "reflect_in_y_axis"),
     ],
