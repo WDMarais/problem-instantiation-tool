@@ -7,6 +7,7 @@ on every suite run, not only on the box.
 from __future__ import annotations
 
 import importlib.util
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -473,3 +474,27 @@ def test_the_log_is_read_with_its_rotated_days_oldest_first(tmp_path):
     ]
     since = box.datetime.fromisoformat("2026-10-05T00:00:00+00:00")
     assert "ten days ago\n" not in list(box.read_access_log(log, since=since))
+
+
+def test_every_zone_a_vhost_uses_is_declared_once():
+    """nginx refuses a config that uses an undeclared zone or declares one twice."""
+    text = "".join(
+        (box.HERE / name).read_text(encoding="utf-8")
+        for name in ("nginx.conf.template", "nginx-site.conf.template")
+    )
+    declared = re.findall(r"^limit_(?:req|conn)_zone .*zone=(\w+):", text, re.M)
+    used = re.findall(r"^\s+limit_req zone=(\w+)", text, re.M)
+    used += re.findall(r"^\s+limit_conn (\w+) \d+;", text, re.M)
+    assert len(declared) == len(set(declared))
+    assert set(used) == set(declared)
+
+
+def test_only_the_catch_all_is_a_default_server():
+    """nginx refuses two default servers for one port, so only one file may say it."""
+    says = {
+        path.name: re.findall(r"^\s*listen (\d+) .*default_server;", text, re.M)
+        for path in box.HERE.glob("nginx*.template")
+        if "default_server;" in (text := path.read_text(encoding="utf-8"))
+    }
+    assert says == {"nginx-catch-all.conf.template": ["80", "443"]}
+    assert box.CATCH_ALL != "default"  # install_vhost deletes that name
