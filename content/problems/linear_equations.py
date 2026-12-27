@@ -30,6 +30,9 @@ Design decisions demonstrated:
 - simultaneous_2x2: Integer solution (x_sol, y_sol) is picked first; RHS constants
   c and f are derived. Determinant check prevents degenerate (dependent/inconsistent)
   systems. Two symbolic_equality steps via param_key verify x and y independently.
+
+The first four also have their method as a model (``expand_model`` and so on): the
+givens the card prints, and one move per line of the memo.
 """
 
 from __future__ import annotations
@@ -39,7 +42,11 @@ from math import gcd
 
 import sympy
 
+from content.steps import linear
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
+
+OPS = linear.OPS
 
 _x = sympy.Symbol("x")
 _y = sympy.Symbol("y")
@@ -82,6 +89,60 @@ linear_expand = Problem(
 )
 
 
+def expand_model(p: dict) -> ProblemModel:
+    """a − b(cx − d) = −(x − e): both brackets multiplied out, the left side's
+    constants added, the x terms brought to the left, divided."""
+    a, b, c, d, e = (p[k] for k in ("a", "b", "c", "d", "e"))
+    return ProblemModel(
+        problem_id=linear_expand.id,
+        givens={
+            "a": a,
+            "left_factor": -b,
+            "left_bracket": c * _x - d,
+            "right_factor": -1,
+            "right_bracket": _x - e,
+        },
+        asks=(
+            Ask(
+                "solve",
+                (
+                    Move(
+                        "expand",
+                        {"factor": "left_factor", "bracket": "left_bracket"},
+                        {"left_x": -b * c, "left_const": b * d},
+                    ),
+                    Move(
+                        "expand",
+                        {"factor": "right_factor", "bracket": "right_bracket"},
+                        {"right_x": -1, "right_const": e},
+                    ),
+                    Move(
+                        "add_constants",
+                        {"a": "a", "b": "left_const"},
+                        {"left_total": a + b * d},
+                    ),
+                    Move(
+                        "gather",
+                        {
+                            "left_x": "left_x",
+                            "left_rest": "left_total",
+                            "right_x": "right_x",
+                            "right_rest": "right_const",
+                        },
+                        {"x_coeff": 1 - b * c, "rest": e - a - b * d},
+                    ),
+                    Move(
+                        "divide",
+                        {"coeff": "x_coeff", "rest": "rest"},
+                        {"answer": p["answer"]},
+                    ),
+                ),
+                answers=("answer",),
+            ),
+        ),
+    )
+
+
 # ---------------------------------------------------------------------------
 # 2. linear_literal
 #    ax − bq = cx   →   x = bq / (a − c)   (q is a symbolic literal)
@@ -112,6 +173,39 @@ linear_literal = Problem(
     problem_spec=_gen_linear_literal,
     verifier_spec={"kind": "symbolic_equality", "marks_possible": 1},
 )
+
+
+def literal_model(p: dict) -> ProblemModel:
+    """ax − bq = cx: the x terms brought to the left and bq to the right, then x
+    made the subject."""
+    a, b, c = p["a"], p["b"], p["c"]
+    return ProblemModel(
+        problem_id=linear_literal.id,
+        givens={"left_x": a, "left_rest": -b * _q, "right_x": c, "right_rest": 0},
+        asks=(
+            Ask(
+                "solve",
+                (
+                    Move(
+                        "gather",
+                        {
+                            "left_x": "left_x",
+                            "left_rest": "left_rest",
+                            "right_x": "right_x",
+                            "right_rest": "right_rest",
+                        },
+                        {"x_coeff": a - c, "rest": b * _q},
+                    ),
+                    Move(
+                        "make_subject",
+                        {"coeff": "x_coeff", "rest": "rest"},
+                        {"answer": p["answer"]},
+                    ),
+                ),
+                answers=("answer",),
+            ),
+        ),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -155,6 +249,67 @@ linear_rational = Problem(
     problem_spec=_gen_linear_rational,
     verifier_spec={"kind": "symbolic_equality", "marks_possible": 1},
 )
+
+
+def rational_model(p: dict) -> ProblemModel:
+    """Ax/(x − p) + Bx/(x − q) = (kx² + C)/((x − p)(x − q)): the restrictions, the
+    fractions cleared, the left side multiplied out, the x² terms cancelled,
+    divided. The right side is its numerator once the fractions are cleared, so
+    that move's one result is the left side."""
+    A, B, first, second = p["A"], p["B"], _x - p["p"], _x - p["q"]
+    lin = -(A * p["q"] + B * p["p"])
+    return ProblemModel(
+        problem_id=linear_rational.id,
+        givens={
+            "num_1": A * _x,
+            "den_1": first,
+            "num_2": B * _x,
+            "den_2": second,
+            "right_num": p["rhs_quad_coeff"] * _x**2 + p["rhs_const"],
+        },
+        asks=(
+            Ask(
+                "solve",
+                (
+                    Move(
+                        "excluded",
+                        {"first": "den_1", "second": "den_2"},
+                        {"restrictions": frozenset(p["domain_excl"])},
+                    ),
+                    Move(
+                        "clear_fractions",
+                        {
+                            "num_1": "num_1",
+                            "den_1": "den_1",
+                            "num_2": "num_2",
+                            "den_2": "den_2",
+                        },
+                        {"cleared_left": A * _x * second + B * _x * first},
+                    ),
+                    Move(
+                        "expand_quadratic",
+                        {"expr": "cleared_left"},
+                        {"square_coeff": A + B, "left_x": lin},
+                    ),
+                    Move(
+                        "cancel_squares",
+                        {
+                            "square": "square_coeff",
+                            "x_coeff": "left_x",
+                            "right": "right_num",
+                        },
+                        {"x_coeff": lin, "rest": p["rhs_const"]},
+                    ),
+                    Move(
+                        "divide",
+                        {"coeff": "x_coeff", "rest": "rest"},
+                        {"answer": p["answer"]},
+                    ),
+                ),
+                answers=("answer",),
+            ),
+        ),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -204,6 +359,53 @@ linear_double_inequality = Problem(
         },
     ],
 )
+
+
+def inequality_model(params: dict) -> ProblemModel:
+    """p < ax + b < q: b taken from all three parts (no such line when b is 0),
+    all three divided by a, and the answer written smaller end first."""
+    a, b, p, q = (params[k] for k in ("a", "b", "p", "q"))
+    ends = (sympy.Rational(p - b, a), sympy.Rational(q - b, a))
+    subtract = Move(
+        "subtract_from_parts",
+        {"b": "b", "first": "p", "second": "q"},
+        {"first_part": p - b, "second_part": q - b},
+    )
+    first, second = ("first_part", "second_part") if b else ("p", "q")
+    return ProblemModel(
+        problem_id=linear_double_inequality.id,
+        givens={"a": a, "b": b, "p": p, "q": q},
+        asks=(
+            Ask(
+                "solve",
+                (
+                    *((subtract,) if b else ()),
+                    Move(
+                        "divide_parts",
+                        {"coeff": "a", "first": first, "second": second},
+                        {
+                            "first_end": ends[0],
+                            "second_end": ends[1],
+                            "signs": linear.REVERSED if a < 0 else linear.KEPT,
+                        },
+                    ),
+                    Move(
+                        "between",
+                        {
+                            "first": "first_end",
+                            "second": "second_end",
+                            "signs": "signs",
+                        },
+                        {
+                            "answer_lower": params["answer_lower"],
+                            "answer_upper": params["answer_upper"],
+                        },
+                    ),
+                ),
+                answers=("answer_lower", "answer_upper"),
+            ),
+        ),
+    )
 
 
 # ---------------------------------------------------------------------------

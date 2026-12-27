@@ -86,6 +86,42 @@ NODES_OF: dict[str, dict[str, str]] = {
     },
     # ── end of stream F ──
     # ── run 8, stream L: linear (write only under your own) ──
+    # linear_add_pos: x + a = b
+    "linear.solve": {
+        "solve.linear": "the whole of a linear equation solved for x",
+    },
+    # linear_expand: a − b(cx − d) = −(x − e); adding the left side's two constants
+    # is arithmetic, so it is in neither table
+    "linear.expand": {
+        "rearrange.expand": "a number times a bracket, multiplied out term by term",
+    },
+    "linear.gather": {
+        "equation.balance": "terms taken across = by doing the same to both sides",
+        "algebra.collect_like_terms": "the two x terms become one",
+    },
+    # kx = m has no constant to move, so it is not yet solve.linear
+    "linear.divide": {
+        "equation.balance": "both sides divided by the x coefficient",
+    },
+    # linear_literal: ax − bq = cx
+    "linear.make_subject": {
+        "rearrange.make_subject": "(a − c)x = bq turned into x in terms of q",
+    },
+    # linear_rational: Ax/(x − p) + Bx/(x − q) = (kx² + C)/((x − p)(x − q))
+    "linear.clear_fractions": {
+        "rearrange.clear_fractions": "both sides multiplied by (x − p)(x − q)",
+    },
+    "linear.expand_quadratic": {
+        "rearrange.expand": "Ax(x − q) and Bx(x − p) multiplied out",
+        "algebra.collect_like_terms": "the two x² terms, and the two x terms, added",
+    },
+    "linear.cancel_squares": {
+        "equation.balance": "the same x² term taken from both sides",
+    },
+    # linear_double_inequality: p < ax + b < q
+    "linear.between": {
+        "inequality.notation": "5 > x > −1 read, and written −1 < x < 5",
+    },
     # ── end of stream L ──
     # ── run 8, stream Q: quadratic (write only under your own) ──
     # quadratic_formula: ax² + bx + c = 0 with irrational roots, to 2 dp
@@ -202,6 +238,13 @@ UNPLACED: dict[str, str] = {
     ),
     # ── end of stream F ──
     # ── run 8, stream L: linear (write only under your own) ──
+    "linear.excluded": "the values a denominator rules out: the graph has no node yet",
+    "linear.subtract_from_parts": (
+        "an inequality's three parts, not an equation's two sides: no node yet"
+    ),
+    "linear.divide_parts": (
+        "the signs reverse when dividing by a negative: the graph has no node yet"
+    ),
     # ── end of stream L ──
     # ── run 8, stream Q: quadratic (write only under your own) ──
     "quadratics.factorised": "a common factor, a difference of squares or a "

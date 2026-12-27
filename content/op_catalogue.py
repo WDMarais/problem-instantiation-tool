@@ -293,6 +293,39 @@ MEANINGS: dict[str, str] = {
     "inverse.y_squared": "y² made the subject of x = ay²",
     "inverse.both_roots": "y = ±√(y²)",
     "inverse.pick_branch": "the root with f⁻¹ ≤ 0 or f⁻¹ ≥ 0, as asked",
+    # ── linear ────────────────────────────────────────────────────────────────
+    "linear.solve": "the x that makes the two sides of a linear equation equal",
+    "linear.expand": (
+        "a number times a bracket mx + n, multiplied out: the x coefficient and the "
+        "constant"
+    ),
+    "linear.add_constants": "two constants on one side of an equation added",
+    "linear.gather": (
+        "the x terms brought to the left and the rest to the right: one x coefficient "
+        "and one right-hand side"
+    ),
+    "linear.divide": "x from kx = m, by dividing both sides by k",
+    "linear.make_subject": "x from kx = m where m holds another letter, in terms of it",
+    "linear.excluded": "the x-values that make a denominator 0",
+    "linear.clear_fractions": (
+        "two fractions times the product of their denominators: each numerator times "
+        "the other denominator"
+    ),
+    "linear.expand_quadratic": (
+        "multiples of x times brackets, multiplied out and gathered: the x² and x "
+        "coefficients"
+    ),
+    "linear.cancel_squares": (
+        "the same x² term taken from both sides, which leaves kx = m: k and m"
+    ),
+    "linear.subtract_from_parts": (
+        "the same number taken from both outer parts of p < ax + b < q"
+    ),
+    "linear.divide_parts": (
+        "p < ax < q divided by a: the two ends in place, and whether the signs are "
+        "kept or reversed"
+    ),
+    "linear.between": "the two ends written smaller first: lower < x < upper",
     # ── lines (analytical geometry) ───────────────────────────────────────────
     "lines.gradient": "the gradient of the line through two points",
     "lines.perpendicular": "the gradient perpendicular to a given one",

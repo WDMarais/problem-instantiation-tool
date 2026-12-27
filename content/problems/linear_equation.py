@@ -13,13 +13,20 @@ Design decisions demonstrated:
   A downstream consumer (PDF renderer, SRS card) needs to know the full
   equation "x + 5 = 15" to display the question; storing only the answer
   would make reconstruction impossible.
+- The method is a model (``model``): one move, the printed equation solved. The
+  memo's two lines, x = b − a and its value, are the same number, so they are one
+  step.
 """
 
 from __future__ import annotations
 
 import random
 
+from content.steps import linear
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
+
+OPS = linear.OPS
 
 _PROBLEM_SPEC = {
     "kind": "linear_add_pos",
@@ -42,6 +49,27 @@ problem = Problem(
     problem_spec=_generate,
     verifier_spec={"kind": "symbolic_equality", "marks_possible": 1},
 )
+
+
+def model(params: dict) -> ProblemModel:
+    """The printed equation x + a = b as a problem model."""
+    return ProblemModel(
+        "linear_add_pos",
+        {"left": linear.X + params["a"], "right": params["b"]},
+        (
+            Ask(
+                "solve",
+                (
+                    Move(
+                        "solve",
+                        {"left": "left", "right": "right"},
+                        {"answer": params["answer"]},
+                    ),
+                ),
+                answers=("answer",),
+            ),
+        ),
+    )
 
 
 if __name__ == "__main__":
