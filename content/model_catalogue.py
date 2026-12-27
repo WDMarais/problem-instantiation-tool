@@ -48,6 +48,7 @@ from content.problems import (
     double_angle_tan_graph,
     exponential_and_line,
     exponential_common_base,
+    exponential_equation,
     exponential_equation_two_unknowns,
     exponential_point_image,
     factorised_roots,
@@ -220,6 +221,12 @@ MODELS: dict[str, Family] = {
     ),
     "exponential_common_base": Family(
         exponential_common_base.model, exponential_common_base.OPS
+    ),
+    "exponential_equation": Family(
+        exponential_equation.model, exponential_equation.OPS
+    ),
+    "exponential_equation_split": Family(
+        exponential_equation.split_model, exponential_equation.OPS
     ),
     "exponential_equation_two_unknowns": Family(
         exponential_equation_two_unknowns.model, exponential_equation_two_unknowns.OPS

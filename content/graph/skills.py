@@ -77,6 +77,20 @@ NODES_OF: dict[str, dict[str, str]] = {
     "exponents.power_alone": {
         "equation.balance": "c · a^x = N with both sides divided by c",
     },
+    # exponential_equation, _split and _lead: a·k^(2x) + b·k^x + c = 0
+    "exponents.split": {
+        "exponent.split_power": "b^(x+k) written as b^k · b^x",
+    },
+    "exponents.in_u": {
+        "substitute.variable": "u = k^x, and k^(2x) = u²",
+    },
+    "exponents.positive_only": {
+        "select.reject_nonpositive_power": "k^x > 0 decides which u are kept",
+    },
+    "exponents.equate_each": {
+        "exponent.prime_base": "each u written as a power of the prime k",
+        "exponent.equate": "k^x = k^n, so x = n",
+    },
     # ── end of stream E ──
 }
 
@@ -92,5 +106,6 @@ UNPLACED: dict[str, str] = {
     # ── run 8, stream Q: quadratic (write only under your own) ──
     # ── end of stream Q ──
     # ── run 8, stream E: exponents (write only under your own) ──
+    "exponents.u_roots": "the quadratic in u: by factorising or by the formula",
     # ── end of stream E ──
 }

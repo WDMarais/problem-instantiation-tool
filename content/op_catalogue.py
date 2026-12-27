@@ -182,6 +182,13 @@ MEANINGS: dict[str, str] = {
     "cubic.product": "f·g, expanded",
     # ── exponents ─────────────────────────────────────────────────────────────
     "exponents.power_alone": "bˣ from c·bˣ = N: both sides divided by c",
+    "exponents.split": "the number in front of bˣ when ±bˣ⁺ᵏ is split as ±bᵏ·bˣ",
+    "exponents.in_u": "the quadratic in u that u = kˣ makes of a·k²ˣ + b·kˣ + c",
+    "exponents.u_roots": "the quadratic's rational roots in u, by any method",
+    "exponents.positive_only": "the u-values kept: kˣ > 0, so u ≤ 0 is rejected",
+    "exponents.equate_each": (
+        "x from kˣ = u for each u: u as a power of k, then equal exponents"
+    ),
     # ── exponential ───────────────────────────────────────────────────────────
     "exponential.exp_range": "the range of ±bˣ + q: above or below its asymptote",
     "exponential.asymptote_through": (

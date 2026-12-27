@@ -34,13 +34,22 @@ than the valid positive one, so "reject the smaller root" would pass every
 single-rejection item by accident. The generator therefore draws a both-valid
 case (~30%) — two positive powers of k, *both* kept, two x-answers — so the
 smaller root must sometimes be retained. Same honesty device as ``surd_equation``.
+
+**The method as a model** (``model``, ``split_model``) starts from the printed
+equation, not from the draw: the exponent split where it is folded, the quadratic in
+u, its roots, the positive ones, and x from each.
 """
 
 from __future__ import annotations
 
 import random
+from collections import defaultdict
 
+from content.steps import exponents
+from problem_instantiation_tool.model import Ask, Move, ProblemModel, replay
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
+
+OPS = exponents.OPS
 
 _BASES = (2, 3, 5)
 
@@ -163,6 +172,57 @@ def _gen_split(rng: random.Random) -> dict:
         "x_roots": frozenset((m,)),
         "equation_latex": equation_latex,
     }
+
+
+def _split_moves(r) -> tuple[Move, ...]:
+    """±k^(x+j) = ±k^j · k^x: the middle coefficient."""
+    return (
+        Move(
+            "split",
+            {"base": "base", "offset": "fold_exponent", "sign": "sign"},
+            {"b_coef": r["b_coef"]},
+        ),
+    )
+
+
+def _u_moves(r) -> tuple[Move, ...]:
+    """The substitution, from the coefficients of k^(2x) + b·k^x + c."""
+    return (
+        Move("in_u", {"a": 1, "b": "b_coef", "c": "c_coef"}, {"in_u": r["in_u"]}),
+        Move("u_roots", {"quadratic": "in_u"}, {"candidate_u": r["candidate_u"]}),
+        Move("positive_only", {"values": "candidate_u"}, {"valid_u": r["valid_u"]}),
+        Move(
+            "equate_each",
+            {"values": "valid_u", "base": "base"},
+            {"x_roots": r["x_roots"]},
+        ),
+    )
+
+
+def _solved(problem_id: str, givens: dict, moves) -> ProblemModel:
+    """The one ask with ``moves(r)`` as its method, each result the ops' own worked
+    forwards from the givens."""
+
+    def built(r) -> ProblemModel:
+        ask = Ask("solve", moves(r), answers=("candidate_u", "valid_u", "x_roots"))
+        return ProblemModel(problem_id, givens, (ask,))
+
+    return built(replay(built(defaultdict(lambda: None)), OPS))
+
+
+def model(params: dict) -> ProblemModel:
+    """k^(2x) + b·k^x + c = 0 as a problem model: k, b and c, one ask."""
+    givens = {name: params[name] for name in ("base", "b_coef", "c_coef")}
+    return _solved("exponential_equation", givens, _u_moves)
+
+
+def split_model(params: dict) -> ProblemModel:
+    """k^(2x) ± k^(x+j) + c = 0 as a problem model: k, j, the sign and c, one ask."""
+    givens = {name: params[name] for name in ("base", "fold_exponent", "c_coef")}
+    givens["sign"] = 1 if params["b_coef"] > 0 else -1
+    return _solved(
+        "exponential_equation_split", givens, lambda r: _split_moves(r) + _u_moves(r)
+    )
 
 
 exponential_equation = Problem(

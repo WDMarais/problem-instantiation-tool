@@ -87,3 +87,84 @@ def test_common_base_a_bracket_slip_is_followed_through():
     typed = {"coeff": c - 1, "power": sympy.Rational(total, c - 1)}
     got = _statuses(pid, m, typed)
     assert (got["coeff"], got["power"]) == ("wrong", "follow_through")
+
+
+# ── a quadratic in k^x: exponential_equation, _split ──────────────────────────
+
+
+def _signed(text: str | None, bare: int = 1) -> int:
+    """ "- 3", "+ 12", "-" or None (no such term) as a whole number."""
+    if text is None:
+        return 0
+    text = text.replace(" ", "").replace("\\cdot", "")
+    return bare * int(text + "1") if text in ("", "+", "-") else int(text)
+
+
+def _quadratic_steps_hold(seed, m, k: int, a: int, middle, c: int) -> None:
+    """``middle(x)`` is the printed middle term's value at x. The steps against the
+    equation itself: its value at x is the quadratic's at u = k^x, its solutions are
+    found by trying whole x, and each root of the quadratic is one of theirs or not
+    positive."""
+    r = m.results()
+    u = sympy.Symbol("u")
+    for x in range(4):
+        printed = a * k ** (2 * x) + middle(x) + c
+        assert r["in_u"].subs(u, k**x) == printed, seed
+    tried = {
+        x for x in range(-6, 9) if a * sympy.Integer(k) ** (2 * x) + middle(x) + c == 0
+    }
+    assert r["x_roots"] == tried and tried, seed
+    assert r["valid_u"] == {sympy.Integer(k) ** x for x in tried}, seed
+    rejected = r["candidate_u"] - r["valid_u"]
+    assert all(v <= 0 and r["in_u"].subs(u, v) == 0 for v in rejected), seed
+    # two roots in all: the draws have no repeated one
+    assert len(r["candidate_u"]) == 2, seed
+
+
+def test_quadratic_in_a_power_steps_match_the_printed_equation():
+    pid = "exponential_equation"
+    _holds_together(pid)
+    for seed, _, m, printed in _drawn(pid):
+        got = re.fullmatch(
+            r"(\d)\^\{2x\}(?: ([+-] (?:\d+ \\cdot )?)\d\^\{x\})?(?: ([+-] \d+))? = 0",
+            printed,
+        )
+        assert got, printed
+        k, b, c = int(got[1]), _signed(got[2]), _signed(got[3])
+        assert m.givens == {"base": k, "b_coef": b, "c_coef": c}, seed
+        _quadratic_steps_hold(seed, m, k, 1, lambda x: b * sympy.Integer(k) ** x, c)
+
+
+def test_split_steps_match_the_printed_equation():
+    pid = "exponential_equation_split"
+    _holds_together(pid)
+    for seed, _, m, printed in _drawn(pid):
+        got = re.fullmatch(
+            r"(\d)\^\{2x\} ([+-]) \d\^\{x \+ (\d)\}(?: ([+-] \d+))? = 0", printed
+        )
+        assert got, printed
+        k, sign, j, c = int(got[1]), int(got[2] + "1"), int(got[3]), _signed(got[4])
+        assert m.givens == {"base": k, "fold_exponent": j, "sign": sign, "c_coef": c}
+        middle = lambda x: sign * sympy.Integer(k) ** (x + j)  # noqa: E731
+        # the split: the coefficient times k^x is the printed term, for any x
+        assert all(m.results()["b_coef"] * k**x == middle(x) for x in range(4)), seed
+        _quadratic_steps_hold(seed, m, k, 1, middle, c)
+
+
+def test_keeping_a_negative_u_is_wrong_and_what_follows_it_is_judged_on_it():
+    pid = "exponential_equation"
+    m = next(m for *_, m, _ in _drawn(pid) if min(m.results()["candidate_u"]) < 0)
+    r = m.results()
+    kept = {"candidate_u": r["candidate_u"], "valid_u": r["candidate_u"]}
+    got = _statuses(pid, m, kept | {"x_roots": frozenset({97})})
+    # no x gives a negative power, so nothing follows from it
+    assert (got["valid_u"], got["x_roots"]) == ("wrong", "wrong")
+
+
+def test_a_sign_slip_in_the_split_is_followed_through():
+    # - 2^(x+1) split as + 2 · 2^x: the quadratic with that sign is follow-through
+    pid = "exponential_equation_split"
+    m = next(m for *_, m, _ in _drawn(pid) if m.givens["sign"] == -1)
+    u, b, c = sympy.Symbol("u"), m.results()["b_coef"], m.givens["c_coef"]
+    got = _statuses(pid, m, {"b_coef": -b, "in_u": u**2 - b * u + c})
+    assert (got["b_coef"], got["in_u"]) == ("wrong", "follow_through")
