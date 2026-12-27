@@ -27,7 +27,7 @@ from content.model_catalogue import MODELS
 from content.scope_predicates import PREDICATES
 from placement.next_lines import NextLines, grade, next_lines
 from problem_instantiation_tool.exceptions import ProblemEngineError
-from problem_instantiation_tool.model import same
+from problem_instantiation_tool.model import ProblemModel, same
 from srs.items import qualify
 from worksheets.variants import variant, variants
 
@@ -68,6 +68,26 @@ def items_for(node_id: str, seed: int) -> list[NextLines]:
     ``seed``, in catalogue order and then move order."""
     skills = {s for s, nodes in NODES_OF.items() if node_id in nodes}
     return [i for pid in _families(skills) for i in _items(skills, pid, seed)]
+
+
+def shapes(pid: str) -> dict[str, ProblemModel]:
+    """The family's model at each of its scenarios, by name, or at seed 1 where every
+    draw has the same moves: between them, every move it has."""
+    fam = MODELS[pid]
+    drawn = fam.scenarios or {"seed 1": variant(pid, 1).params}
+    return {name: fam.model(params) for name, params in drawn.items()}
+
+
+def coverage() -> dict[str, tuple[str, ...]]:
+    """Each algebra node, with the families that have a move that is it."""
+    out: dict[str, set[str]] = {n: set() for n in ALGEBRA.nodes}
+    for pid, fam in MODELS.items():
+        skills = qualify(fam.ops, pid)
+        moves = (mv for m in shapes(pid).values() for a in m.asks for mv in a.moves)
+        for skill in {skills[mv.op] for mv in moves}:
+            for node in NODES_OF.get(skill, {}):
+                out[node].add(pid)
+    return {n: tuple(sorted(pids)) for n, pids in out.items()}
 
 
 @dataclass(frozen=True)

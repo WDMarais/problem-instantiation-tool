@@ -52,28 +52,18 @@ def _b_interval(rng: random.Random, fn: str, value) -> tuple[int, int]:
     return rng.choice(fits)
 
 
-def _gen(rng: random.Random) -> dict:
-    a, b, _ = _leg_pair(rng)
-    sx, sy = _QUAD_SIGNS[rng.randint(1, 4)]
-    x, y = sx * a, sy * b
+def params_of(x, y, fn1, dbl, fn_b, value_b, lo, hi, comp_fn, op) -> dict:
+    """P(x; y) on A's terminal arm, fn_b B = value_b on (lo°; hi°), and the three
+    answers."""
     r = tr.radius(x, y)
-    fn1 = rng.choice(("cos", "sin"))
     fn1_other = "sin" if fn1 == "cos" else "cos"
     ratio = tr.point_ratio(fn1, x, y, r)
     other_a = tr.point_ratio(fn1_other, x, y, r)
     sa, ca = (ratio, other_a) if fn1 == "sin" else (other_a, ratio)
-    dbl = rng.choice(("cos", "sin"))
     answer_double = tr.cos_double(sa, ca) if dbl == "cos" else tr.sin_double(sa, ca)
-
-    m, _, n = _leg_pair(rng)
-    fn_b = rng.choice(("sin", "cos"))
-    value_b = rng.choice((1, -1)) * sympy.Rational(m, n)
-    lo, hi = _b_interval(rng, fn_b, value_b)
     quad_b = tr.quadrant(fn_b, value_b, lo, hi)
     other_b = tr.other_ratio(fn_b, value_b, quad_b)
     sb, cb = (value_b, other_b) if fn_b == "sin" else (other_b, value_b)
-    comp_fn = rng.choice(("sin", "cos"))
-    op = rng.choice((1, -1))
     return {
         "x": x,
         "y": y,
@@ -93,6 +83,28 @@ def _gen(rng: random.Random) -> dict:
         "answer_double": answer_double,  # 2
         "answer_compound": tr.compound(comp_fn, op, sa, ca, sb, cb),  # 3
     }
+
+
+_B = ("sin", sympy.Rational(15, 17), -90, 90)  # sin B = 15/17, −90° < B < 90°
+# one draw per run of moves the model can have (content.model_catalogue.Family)
+SCENARIOS = {
+    "cos of the double angle": params_of(12, 5, "sin", "cos", *_B, "sin", -1),
+    "sin of the double angle": params_of(-3, -4, "cos", "sin", *_B, "cos", 1),
+}
+
+
+def _gen(rng: random.Random) -> dict:
+    a, b, _ = _leg_pair(rng)
+    sx, sy = _QUAD_SIGNS[rng.randint(1, 4)]
+    fn1 = rng.choice(("cos", "sin"))
+    dbl = rng.choice(("cos", "sin"))
+    m, _, n = _leg_pair(rng)
+    fn_b = rng.choice(("sin", "cos"))
+    value_b = rng.choice((1, -1)) * sympy.Rational(m, n)
+    lo, hi = _b_interval(rng, fn_b, value_b)
+    comp_fn = rng.choice(("sin", "cos"))
+    op = rng.choice((1, -1))
+    return params_of(sx * a, sy * b, fn1, dbl, fn_b, value_b, lo, hi, comp_fn, op)
 
 
 def _step(marks: int, key: str, part: str) -> dict:

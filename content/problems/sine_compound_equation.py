@@ -48,10 +48,8 @@ def _whole(a: int, op: int, a_first: bool, rhs: str) -> bool:
     return all(base.is_integer for base, _ in _families(a, op, a_first, rhs))
 
 
-def _gen(rng: random.Random) -> dict:
-    op, a_first = rng.choice(LEFTS)
-    rhs = rng.choice(RIGHTS)
-    a = rng.choice([a for a in range(1, 90) if _whole(a, op, a_first, rhs)])
+def params_of(op: int, a_first: bool, rhs: str, a: int) -> dict:
+    """sin of the compound angle in a and x equal to cos 2x or sin 2x, solved."""
     u = tr.sine_of_compound(a, op, a_first)
     v = _right_arg(rhs)
     case1, case2 = tr.sine_cases(u, v)
@@ -70,6 +68,20 @@ def _gen(rng: random.Random) -> dict:
         "base2": base2,
         "period2": period2,
     }
+
+
+# one draw per run of moves the model can have (content.model_catalogue.Family)
+SCENARIOS = {
+    "cos on the right": params_of(-1, True, "cos", 27),
+    "sin on the right": params_of(-1, True, "sin", 12),
+}
+
+
+def _gen(rng: random.Random) -> dict:
+    op, a_first = rng.choice(LEFTS)
+    rhs = rng.choice(RIGHTS)
+    a = rng.choice([a for a in range(1, 90) if _whole(a, op, a_first, rhs)])
+    return params_of(op, a_first, rhs, a)
 
 
 sine_compound_equation = Problem(

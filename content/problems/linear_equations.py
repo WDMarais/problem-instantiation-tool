@@ -320,24 +320,34 @@ def rational_model(p: dict) -> ProblemModel:
 # ---------------------------------------------------------------------------
 
 
+def double_inequality_params(a: int, b: int, x_lo: int, x_hi: int) -> dict:
+    """p < ax + b < q with solution x_lo < x < x_hi."""
+    val_lo = a * x_lo + b
+    val_hi = a * x_hi + b
+    return {
+        "a": a,
+        "b": b,
+        "p": min(val_lo, val_hi),  # left bound of compound inequality
+        "q": max(val_lo, val_hi),  # right bound
+        "answer_lower": sympy.Integer(x_lo),
+        "answer_upper": sympy.Integer(x_hi),
+    }
+
+
+# one draw per run of moves the model can have (content.model_catalogue.Family)
+INEQUALITY_SCENARIOS = {
+    "a constant to subtract": double_inequality_params(-2, 3, -1, 3),
+    "no constant": double_inequality_params(3, 0, -2, 1),
+}
+
+
 def _gen_double_inequality(rng: random.Random) -> dict:
-    while True:
-        a = rng.choice([-3, -2, 2, 3])
-        b = rng.randint(-4, 4)
-        x_lo = rng.randint(-4, 2)
-        x_hi = x_lo + rng.randint(2, 5)
-        val_lo = a * x_lo + b
-        val_hi = a * x_hi + b
-        if val_lo == val_hi:
-            continue
-        return {
-            "a": a,
-            "b": b,
-            "p": min(val_lo, val_hi),  # left bound of compound inequality
-            "q": max(val_lo, val_hi),  # right bound
-            "answer_lower": sympy.Integer(x_lo),
-            "answer_upper": sympy.Integer(x_hi),
-        }
+    a = rng.choice([-3, -2, 2, 3])
+    b = rng.randint(-4, 4)
+    x_lo = rng.randint(-4, 2)
+    x_hi = x_lo + rng.randint(2, 5)
+    # x_hi > x_lo and a ≠ 0, so the two bounds always differ
+    return double_inequality_params(a, b, x_lo, x_hi)
 
 
 linear_double_inequality = Problem(

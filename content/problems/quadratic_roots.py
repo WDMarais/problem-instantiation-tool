@@ -92,15 +92,8 @@ def model(params: dict) -> ProblemModel:
     )
 
 
-def _generate(rng: random.Random) -> dict:
-    while True:
-        root1 = rng.randint(-10, 10)
-        root2 = rng.randint(-10, 10)
-        # a·x² = 0 is its own factorisation, so step 1 would be free
-        if root1 == 0 and root2 == 0:
-            continue
-        break
-    a = rng.randint(1, 3)
+def params_of(root1: int, root2: int, a: int) -> dict:
+    """a(x − root1)(x − root2) = 0 with its expanded coefficients."""
     return {
         "root1": root1,
         "root2": root2,
@@ -109,6 +102,26 @@ def _generate(rng: random.Random) -> dict:
         "c": a * root1 * root2,
         "factored": a * (_x - root1) * (_x - root2),
     }
+
+
+# one draw per run of moves the model can have (content.model_catalogue.Family)
+SCENARIOS = {
+    "monic trinomial": params_of(3, -5, 1),
+    "scaled trinomial": params_of(3, -5, 2),
+    "common factor": params_of(0, 4, 3),
+    "difference of squares": params_of(6, -6, 1),
+}
+
+
+def _generate(rng: random.Random) -> dict:
+    while True:
+        root1 = rng.randint(-10, 10)
+        root2 = rng.randint(-10, 10)
+        # a·x² = 0 is its own factorisation, so step 1 would be free
+        if root1 == 0 and root2 == 0:
+            continue
+        break
+    return params_of(root1, root2, rng.randint(1, 3))
 
 
 problem = Problem(

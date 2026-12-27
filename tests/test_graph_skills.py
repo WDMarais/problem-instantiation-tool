@@ -9,25 +9,19 @@ from content.graph.algebra import ALGEBRA
 from content.graph.skills import NODES_OF, UNPLACED
 from content.model_catalogue import MODELS
 from placement.next_lines import grade
-from placement.probes import items_for
+from placement.probes import coverage, items_for, shapes
 from srs.items import qualify
-from worksheets.variants import variant
-
-# families whose moves depend on the draw: seeds that between them show every move
-# (quadratic_factor: a monic trinomial, one times a, a difference of squares, a common
-# factor)
-_SHAPE_SEEDS = {"quadratic_factor": (1, 3, 6, 7)}
 
 
 @functools.cache
 def _used_skills() -> dict[str, set[str]]:
-    """Every skill some model's moves name (seed 1 draws, or the family's
-    ``_SHAPE_SEEDS``), with its problems."""
+    """Every skill some model's moves name (at the family's scenarios, or seed 1),
+    with its problems."""
     out: dict[str, set[str]] = {}
     for pid, fam in MODELS.items():
         q = qualify(fam.ops, pid)
-        for seed in _SHAPE_SEEDS.get(pid, (1,)):
-            for a in fam.model(variant(pid, seed).params).asks:
+        for model in shapes(pid).values():
+            for a in model.asks:
                 for mv in a.moves:
                     out.setdefault(q[mv.op], set()).add(pid)
     return out
@@ -86,6 +80,20 @@ def test_a_node_gives_next_line_items_from_its_probes():
 def test_a_node_no_skill_maps_to_gives_no_items():
     mapped = {node for nodes in NODES_OF.values() for node in nodes}
     assert items_for(min(set(ALGEBRA.nodes) - mapped), 1) == []
+
+
+def test_coverage_names_the_families_a_node_has_and_the_nodes_with_none():
+    got = coverage()
+    assert set(got) == set(ALGEBRA.nodes)
+    # shapes of quadratic_factor that few seeds draw
+    for node in ("factorise.common", "factorise.difference_of_squares"):
+        assert got[node] == ("quadratic_factor",)
+    assert got["expand.binomial_product"] == ("parabola_from_graph",)
+    assert got["expand.square_binomial"] == (
+        "parabola_from_turning_point",
+        "parabola_properties",
+    )
+    assert got["expand.distribute"] == ()
 
 
 def test_a_family_not_listed_as_a_probe_still_gives_items_when_its_moves_map():

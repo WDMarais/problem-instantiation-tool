@@ -37,6 +37,34 @@ def as_expr(c: int, e: int, d: int) -> sympy.Expr:
     return (c * x + e) / d
 
 
+def params_of(coeffs: dict, xv: int, maximum: int, target: str) -> dict:
+    """The diagram's four expressions ((c, e, d) for (cx + e)/d) at x = xv, its
+    maximum, and the value asked for."""
+    vals = {pos: (c * xv + e) // d for pos, (c, e, d) in coeffs.items()}
+    answer = {
+        "min": vals["min"],
+        "median": vals["median"],
+        "range": maximum - vals["min"],
+    }[target]
+    return {
+        "coeffs": coeffs,
+        "x": xv,
+        "values": vals,
+        "maximum": maximum,
+        "iqr": vals["q3"] - vals["q1"],
+        "target": target,
+        "answer": answer,
+    }
+
+
+_BOX = {"min": (1, -9, 1), "q1": (1, 9, 2), "median": (2, -3, 1), "q3": (2, 8, 1)}
+# one draw per run of moves the model can have (content.model_catalogue.Family)
+SCENARIOS = {
+    "one of the five": params_of(_BOX, 15, 58, "median"),
+    "the range": params_of(_BOX, 15, 58, "range"),
+}
+
+
 def _gen(rng: random.Random) -> dict:
     while True:
         xv = rng.randint(10, 40)
@@ -58,21 +86,7 @@ def _gen(rng: random.Random) -> dict:
                 continue
             break
     maximum = rng.randint(vals["q3"] + 3, 100)
-    target = rng.choice(TARGETS)
-    answer = {
-        "min": vals["min"],
-        "median": vals["median"],
-        "range": maximum - vals["min"],
-    }[target]
-    return {
-        "coeffs": coeffs,
-        "x": xv,
-        "values": vals,
-        "maximum": maximum,
-        "iqr": vals["q3"] - vals["q1"],
-        "target": target,
-        "answer": answer,
-    }
+    return params_of(coeffs, xv, maximum, rng.choice(TARGETS))
 
 
 box_whisker_in_x = Problem(
