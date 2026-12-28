@@ -18,6 +18,14 @@ from .choices import (
     full_count,
     marks_for,
 )
+from .clock import (
+    ClockReadError,
+    clock_times,
+    direction,
+    read_clock,
+    read_difference,
+    signed_difference,
+)
 from .exceptions import (
     AnswerFormError,
     AttemptValidationError,
@@ -705,6 +713,9 @@ class _StepSpec:
         # part earns all of its own. Wrong, the earlier steps keep their own marks.
         self.part: str | None = spec_dict.get("part")
         self.implies_earlier: bool = spec_dict.get("implies_earlier", False)
+        # the same, from part of the marks: the least number of its marks at which
+        # the step implies the earlier ones (Cambridge: "B2 for the size alone", of 3)
+        self.implies_from: int | None = spec_dict.get("implies_from")
         # rounded_equality: the accuracy asked for and the true value it rounds
         self.accuracy = accuracy_of(spec_dict)
         self.accept = accept_of(spec_dict)
@@ -759,6 +770,12 @@ class _StepSpec:
         # (problem_instantiation_tool.number_words); the canonical is the number
         if self.kind == "number_words":
             self.spoken = spoken(number_in_words(canonical))
+        # clock_time and time_difference (problem_instantiation_tool.clock): minutes
+        # after midnight, any of several right; signed minutes, + for ahead
+        if self.kind == "clock_time":
+            self.canonical = clock_times(canonical)
+        if self.kind == "time_difference":
+            self.canonical = signed_difference(canonical)
 
 
 def _value_facet_ok(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
@@ -969,6 +986,27 @@ def _rate_submitted_step(
             return MistakeType.correct, spec.marks_possible
         return MistakeType.computation_error, 0
 
+    if kind == "clock_time":
+        try:
+            right = read_clock(student_value) in spec.canonical
+        except ClockReadError:
+            right = False
+        if right:
+            return MistakeType.correct, spec.marks_possible
+        return MistakeType.computation_error, 0
+
+    if kind == "time_difference":
+        try:
+            size, named = read_difference(student_value)
+        except ClockReadError:
+            return MistakeType.computation_error, 0
+        if size != abs(spec.canonical):
+            return MistakeType.computation_error, 0
+        if named == direction(spec.canonical):
+            return MistakeType.correct, spec.marks_possible
+        # the right size, the direction wrong or not given: one mark off
+        return MistakeType.semantic_error, spec.marks_possible - 1
+
     if kind == "exact_equality":
         student_norm = _normalize_string(str(student_value), spec.normalize)
         canonical_norm = _normalize_string(str(spec.canonical), spec.normalize)
@@ -1163,15 +1201,22 @@ class VerifierChain:
         """``ratings`` with the steps a fully correct ``implies_earlier`` step
         implies (the earlier steps of its part) raised to their full marks. A step
         right only on the student's own earlier values (``ca_correct``) implies
-        nothing: its marks are the follow-through, not the earlier work."""
+        nothing: its marks are the follow-through, not the earlier work. A step with
+        ``implies_from`` implies them from that many of its marks up."""
         implied: set[int] = set()
         for r in ratings:
             spec = self._step_specs[r.index]
-            if (
+            in_full = (
                 spec.implies_earlier
                 and r.mistake_type is MistakeType.correct
                 and r.marks_awarded == r.marks_possible
-            ):
+            )
+            in_part = (
+                spec.implies_from is not None
+                and r.mistake_type is not MistakeType.ca_correct
+                and r.marks_awarded >= spec.implies_from
+            )
+            if in_full or in_part:
                 implied |= {
                     i for i in range(r.index) if self._step_specs[i].part == spec.part
                 }

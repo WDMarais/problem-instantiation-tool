@@ -15,8 +15,16 @@ from content.problems.order_of_operations_sum import order_of_operations_sum
 from content.problems.percentage_missing_part import percentage_missing_part
 from content.problems.ratio_simplest_form import ratio_simplest_form
 from content.problems.square_multiple_least import square_multiple_least
+from content.problems.time_zone_difference import DAYS, time_zone_difference
 from content.problems.unit_fraction_left import unit_fraction_left
 from content.problems.whole_number_part_rounded import whole_number_part_rounded
+from problem_instantiation_tool.clock import (
+    DAY,
+    clock_text,
+    difference_text,
+    direction,
+    duration_text,
+)
 from problem_instantiation_tool.number_words import number_in_words
 from worksheets.cards import MemoLine, ProblemCard
 from worksheets.conventions import NSC, Conventions
@@ -242,6 +250,56 @@ def template_ratio_simplest_form(
         display_math=rf"{first} : {second}",
         worked_steps=[*working, ticked] if detail == "full" else [ticked],
     )
+
+
+# ── times of day ─────────────────────────────────────────────────────────────
+
+
+@registers(time_zone_difference)
+def template_time_zone_difference(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0580 2025 Specimen P1 13: a flight's local times and its
+    length, asked the time difference (see
+    ``content/problems/time_zone_difference.py``)."""
+    start, end = params["start"], params["end"]
+    day = DAYS.index(params["day"])
+
+    def at(minutes: int) -> str:
+        return f"{clock_text(minutes)} on {DAYS[(day + minutes // DAY) % 7]}"
+
+    leaves, lands, flight = (params[k] for k in ("leaves", "lands", "flight"))
+    difference = params["difference"]
+    landed = leaves + flight  # on the clocks of the place it left
+    full = [
+        rf"\text{{it lands at }} {_clock_tex(leaves)} + "
+        rf"\text{{{duration_text(flight)}, on the clocks in {start}:}}",
+        MemoLine(rf"\text{{{at(landed)}}}", engine=1),
+        rf"\text{{the clocks in {end} show {at(lands)}}}",
+        MemoLine(rf"\text{{difference: {duration_text(abs(difference))}}}", engine=1),
+        MemoLine(
+            rf"\text{{{end} is {direction(difference)} (its clocks show the "
+            rf"{'later' if difference > 0 else 'earlier'} time)}}",
+            engine=1,
+        ),
+        rf"\text{{first mark also for }} {_clock_tex(lands - flight)}"
+        rf"\text{{, the time in {end} when it left}}",
+    ]
+    short = [MemoLine(rf"\text{{{end} is {difference_text(difference)}}}", engine=3)]
+    return ProblemCard(
+        instruction=(
+            f"A plane leaves {start} at {at(leaves)}, local time. It lands in {end} "
+            f"at {at(lands)}, local time. The flight takes {duration_text(flight)}. "
+            f"Work out the time difference between {start} and {end}, and state "
+            f"whether the time in {end} is ahead of or behind the time in {start}."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else short,
+    )
+
+
+def _clock_tex(minutes: int) -> str:
+    return rf"\text{{{clock_text(minutes)}}}"
 
 
 # ── short drills ─────────────────────────────────────────────────────────────

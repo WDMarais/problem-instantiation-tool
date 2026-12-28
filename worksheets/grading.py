@@ -47,6 +47,13 @@ from typing import Any
 import sympy
 
 from content.scope_predicates import PREDICATES
+from problem_instantiation_tool.clock import (
+    ClockReadError,
+    clock_text,
+    difference_text,
+    read_clock,
+    read_difference,
+)
 from problem_instantiation_tool.number_words import (
     NumberWordsReadError,
     number_in_words,
@@ -290,6 +297,28 @@ def read_number_words(text: str | int | float) -> str:
     return text
 
 
+def read_clock_value(kind: str, text: str | int | float) -> str:
+    """A typed time of day (``21 45``) or time difference (``4 hours 30 minutes
+    ahead``), checked to read as one and handed on as typed: the verifier reads it
+    again by the same patterns, never evaluating it.
+
+    Raises ``UnreadableValueError`` for anything else, and ``ValueOverLimitError``
+    past ``LIMITS``, as ``read_value`` does."""
+    if isinstance(text, str):
+        if len(text) > LIMITS["length"]:
+            raise ValueOverLimitError("length", f"{len(text)} characters")
+        longest = max((len(m) for m in re.findall(r"\d+", text)), default=0)
+        if longest > LIMITS["digits"]:
+            raise ValueOverLimitError("digits", f"a number of {longest} digits")
+    elif kind == "clock_time" and isinstance(text, int):
+        text = str(text)  # 2145 sent as a number
+    try:
+        (read_clock if kind == "clock_time" else read_difference)(text)
+    except ClockReadError as e:
+        raise UnreadableValueError(e.reason) from e
+    return text
+
+
 def _exact_number(m: re.Match) -> str:
     """An e-notation number written out exactly, as the grammar reads numbers:
     ``1e-5`` as ``(1/100000)``, ``2.5e3`` as ``2500``. The power is held to the
@@ -402,6 +431,8 @@ def _read(kind: str, raw: str | int | float, decimal_comma: bool) -> Any:
         return read_ratio_value(raw)
     if kind == "number_words":
         return read_number_words(raw)
+    if kind in ("clock_time", "time_difference"):
+        return read_clock_value(kind, raw)
     return read_value(raw, decimal_comma=decimal_comma)
 
 
@@ -500,6 +531,10 @@ def expected_text(slot: dict, spec: dict, expected: Any) -> str:
         return ratio_text(expected)
     if slot["kind"] == "number_words":
         return number_in_words(expected)
+    if slot["kind"] == "clock_time":
+        return " or ".join(clock_text(t) for t in expected)
+    if slot["kind"] == "time_difference":
+        return difference_text(expected)
     if slot["kind"] == "numeric_equality" and _terminates(expected):
         # a measured answer (33 ± 0.3 km) as a decimal, not 321/10
         return _dec_exact(expected, CAMBRIDGE)
