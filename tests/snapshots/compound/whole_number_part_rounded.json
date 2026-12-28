@@ -1,0 +1,2582 @@
+{
+ "0": {
+  "canonicals": [
+   "1163",
+   "34800"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 36\u00a0000 books. Of these, 34\u00a0837 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "36\\,000 - 34\\,837 = 1\\,163"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 34\u00a0837 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "34\\,800 < 34\\,837 < 34\\,900\\text{, nearer } 34\\,800",
+      "34\\,800"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 36\u00a0000 books. Of these, 34\u00a0837 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "36\\,000 - 34\\,837 = 1\\,163"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 34\u00a0837 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "34\\,800"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 34837,
+   "place": 100,
+   "rest": 1163,
+   "rounded": 34800,
+   "total": 36000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "674",
+   "19330"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 20\u00a0000 books. Of these, 19\u00a0326 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "20\\,000 - 19\\,326 = 674"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 19\u00a0326 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "19\\,320 < 19\\,326 < 19\\,330\\text{, nearer } 19\\,330",
+      "19\\,330"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 20\u00a0000 books. Of these, 19\u00a0326 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "20\\,000 - 19\\,326 = 674"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 19\u00a0326 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "19\\,330"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 19326,
+   "place": 10,
+   "rest": 674,
+   "rounded": 19330,
+   "total": 20000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "35864",
+   "12100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 48\u00a0000 books. Of these, 12\u00a0136 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "48\\,000 - 12\\,136 = 35\\,864"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 12\u00a0136 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "12\\,100 < 12\\,136 < 12\\,200\\text{, nearer } 12\\,100",
+      "12\\,100"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 48\u00a0000 books. Of these, 12\u00a0136 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "48\\,000 - 12\\,136 = 35\\,864"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 12\u00a0136 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "12\\,100"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 12136,
+   "place": 100,
+   "rest": 35864,
+   "rounded": 12100,
+   "total": 48000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "1631",
+   "38000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 40\u00a0000 books. Of these, 38\u00a0369 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "40\\,000 - 38\\,369 = 1\\,631"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 38\u00a0369 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "38\\,000 < 38\\,369 < 39\\,000\\text{, nearer } 38\\,000",
+      "38\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 40\u00a0000 books. Of these, 38\u00a0369 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "40\\,000 - 38\\,369 = 1\\,631"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 38\u00a0369 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "38\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 38369,
+   "place": 1000,
+   "rest": 1631,
+   "rounded": 38000,
+   "total": 40000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "23185",
+   "19000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 42\u00a0000 books. Of these, 18\u00a0815 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "42\\,000 - 18\\,815 = 23\\,185"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 18\u00a0815 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "18\\,000 < 18\\,815 < 19\\,000\\text{, nearer } 19\\,000",
+      "19\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 42\u00a0000 books. Of these, 18\u00a0815 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "42\\,000 - 18\\,815 = 23\\,185"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 18\u00a0815 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "19\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 18815,
+   "place": 1000,
+   "rest": 23185,
+   "rounded": 19000,
+   "total": 42000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "8472",
+   "20000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 28\u00a0000 books. Of these, 19\u00a0528 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "28\\,000 - 19\\,528 = 8\\,472"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 19\u00a0528 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "19\\,000 < 19\\,528 < 20\\,000\\text{, nearer } 20\\,000",
+      "20\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 28\u00a0000 books. Of these, 19\u00a0528 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "28\\,000 - 19\\,528 = 8\\,472"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 19\u00a0528 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "20\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 19528,
+   "place": 1000,
+   "rest": 8472,
+   "rounded": 20000,
+   "total": 28000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "2954",
+   "15000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 18\u00a0000 books. Of these, 15\u00a0046 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "18\\,000 - 15\\,046 = 2\\,954"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 15\u00a0046 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "15\\,000 < 15\\,046 < 16\\,000\\text{, nearer } 15\\,000",
+      "15\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 18\u00a0000 books. Of these, 15\u00a0046 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "18\\,000 - 15\\,046 = 2\\,954"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 15\u00a0046 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "15\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 15046,
+   "place": 1000,
+   "rest": 2954,
+   "rounded": 15000,
+   "total": 18000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "14809",
+   "10000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 25\u00a0000 books. Of these, 10\u00a0191 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "25\\,000 - 10\\,191 = 14\\,809"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 10\u00a0191 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "10\\,000 < 10\\,191 < 11\\,000\\text{, nearer } 10\\,000",
+      "10\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 25\u00a0000 books. Of these, 10\u00a0191 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "25\\,000 - 10\\,191 = 14\\,809"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 10\u00a0191 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "10\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 10191,
+   "place": 1000,
+   "rest": 14809,
+   "rounded": 10000,
+   "total": 25000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "9624",
+   "25400"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 35\u00a0000 books. Of these, 25\u00a0376 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "35\\,000 - 25\\,376 = 9\\,624"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 25\u00a0376 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "25\\,300 < 25\\,376 < 25\\,400\\text{, nearer } 25\\,400",
+      "25\\,400"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 35\u00a0000 books. Of these, 25\u00a0376 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "35\\,000 - 25\\,376 = 9\\,624"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 25\u00a0376 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "25\\,400"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 25376,
+   "place": 100,
+   "rest": 9624,
+   "rounded": 25400,
+   "total": 35000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "7857",
+   "37100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 45\u00a0000 books. Of these, 37\u00a0143 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "45\\,000 - 37\\,143 = 7\\,857"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 37\u00a0143 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "37\\,100 < 37\\,143 < 37\\,200\\text{, nearer } 37\\,100",
+      "37\\,100"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 45\u00a0000 books. Of these, 37\u00a0143 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "45\\,000 - 37\\,143 = 7\\,857"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 37\u00a0143 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "37\\,100"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 37143,
+   "place": 100,
+   "rest": 7857,
+   "rounded": 37100,
+   "total": 45000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "10987",
+   "12000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 23\u00a0000 books. Of these, 12\u00a0013 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "23\\,000 - 12\\,013 = 10\\,987"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 12\u00a0013 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "12\\,000 < 12\\,013 < 13\\,000\\text{, nearer } 12\\,000",
+      "12\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 23\u00a0000 books. Of these, 12\u00a0013 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "23\\,000 - 12\\,013 = 10\\,987"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 12\u00a0013 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "12\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 12013,
+   "place": 1000,
+   "rest": 10987,
+   "rounded": 12000,
+   "total": 23000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "785",
+   "13000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 14\u00a0000 books. Of these, 13\u00a0215 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "14\\,000 - 13\\,215 = 785"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 13\u00a0215 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "13\\,000 < 13\\,215 < 14\\,000\\text{, nearer } 13\\,000",
+      "13\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 14\u00a0000 books. Of these, 13\u00a0215 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "14\\,000 - 13\\,215 = 785"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 13\u00a0215 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "13\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 13215,
+   "place": 1000,
+   "rest": 785,
+   "rounded": 13000,
+   "total": 14000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "4249",
+   "10750"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 15\u00a0000 books. Of these, 10\u00a0751 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "15\\,000 - 10\\,751 = 4\\,249"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 10\u00a0751 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "10\\,750 < 10\\,751 < 10\\,760\\text{, nearer } 10\\,750",
+      "10\\,750"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 15\u00a0000 books. Of these, 10\u00a0751 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "15\\,000 - 10\\,751 = 4\\,249"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 10\u00a0751 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "10\\,750"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 10751,
+   "place": 10,
+   "rest": 4249,
+   "rounded": 10750,
+   "total": 15000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "6742",
+   "14000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 21\u00a0000 books. Of these, 14\u00a0258 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "21\\,000 - 14\\,258 = 6\\,742"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 14\u00a0258 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "14\\,000 < 14\\,258 < 15\\,000\\text{, nearer } 14\\,000",
+      "14\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 21\u00a0000 books. Of these, 14\u00a0258 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "21\\,000 - 14\\,258 = 6\\,742"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 14\u00a0258 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "14\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 14258,
+   "place": 1000,
+   "rest": 6742,
+   "rounded": 14000,
+   "total": 21000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "5151",
+   "17000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 22\u00a0000 books. Of these, 16\u00a0849 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "22\\,000 - 16\\,849 = 5\\,151"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 16\u00a0849 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "16\\,000 < 16\\,849 < 17\\,000\\text{, nearer } 17\\,000",
+      "17\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 22\u00a0000 books. Of these, 16\u00a0849 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "22\\,000 - 16\\,849 = 5\\,151"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 16\u00a0849 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "17\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 16849,
+   "place": 1000,
+   "rest": 5151,
+   "rounded": 17000,
+   "total": 22000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "6024",
+   "13980"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 20\u00a0000 books. Of these, 13\u00a0976 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "20\\,000 - 13\\,976 = 6\\,024"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 13\u00a0976 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "13\\,970 < 13\\,976 < 13\\,980\\text{, nearer } 13\\,980",
+      "13\\,980"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 20\u00a0000 books. Of these, 13\u00a0976 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "20\\,000 - 13\\,976 = 6\\,024"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 13\u00a0976 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "13\\,980"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 13976,
+   "place": 10,
+   "rest": 6024,
+   "rounded": 13980,
+   "total": 20000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "17262",
+   "12740"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 30\u00a0000 books. Of these, 12\u00a0738 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "30\\,000 - 12\\,738 = 17\\,262"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 12\u00a0738 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "12\\,730 < 12\\,738 < 12\\,740\\text{, nearer } 12\\,740",
+      "12\\,740"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 30\u00a0000 books. Of these, 12\u00a0738 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "30\\,000 - 12\\,738 = 17\\,262"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 12\u00a0738 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "12\\,740"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 12738,
+   "place": 10,
+   "rest": 17262,
+   "rounded": 12740,
+   "total": 30000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "6903",
+   "29100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 36\u00a0000 books. Of these, 29\u00a0097 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "36\\,000 - 29\\,097 = 6\\,903"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 29\u00a0097 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "29\\,090 < 29\\,097 < 29\\,100\\text{, nearer } 29\\,100",
+      "29\\,100"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 36\u00a0000 books. Of these, 29\u00a0097 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "36\\,000 - 29\\,097 = 6\\,903"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 29\u00a0097 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "29\\,100"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 29097,
+   "place": 10,
+   "rest": 6903,
+   "rounded": 29100,
+   "total": 36000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "818",
+   "35180"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 36\u00a0000 books. Of these, 35\u00a0182 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "36\\,000 - 35\\,182 = 818"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 35\u00a0182 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "35\\,180 < 35\\,182 < 35\\,190\\text{, nearer } 35\\,180",
+      "35\\,180"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 36\u00a0000 books. Of these, 35\u00a0182 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "36\\,000 - 35\\,182 = 818"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 35\u00a0182 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "35\\,180"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 35182,
+   "place": 10,
+   "rest": 818,
+   "rounded": 35180,
+   "total": 36000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "3194",
+   "20810"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 24\u00a0000 books. Of these, 20\u00a0806 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "24\\,000 - 20\\,806 = 3\\,194"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 20\u00a0806 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "20\\,800 < 20\\,806 < 20\\,810\\text{, nearer } 20\\,810",
+      "20\\,810"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 24\u00a0000 books. Of these, 20\u00a0806 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "24\\,000 - 20\\,806 = 3\\,194"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 20\u00a0806 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "20\\,810"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 20806,
+   "place": 10,
+   "rest": 3194,
+   "rounded": 20810,
+   "total": 24000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "9017",
+   "33000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 42\u00a0000 books. Of these, 32\u00a0983 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "42\\,000 - 32\\,983 = 9\\,017"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 32\u00a0983 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "32\\,900 < 32\\,983 < 33\\,000\\text{, nearer } 33\\,000",
+      "33\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 42\u00a0000 books. Of these, 32\u00a0983 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "42\\,000 - 32\\,983 = 9\\,017"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 32\u00a0983 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "33\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 32983,
+   "place": 100,
+   "rest": 9017,
+   "rounded": 33000,
+   "total": 42000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "6856",
+   "12000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 19\u00a0000 books. Of these, 12\u00a0144 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "19\\,000 - 12\\,144 = 6\\,856"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 12\u00a0144 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "12\\,000 < 12\\,144 < 13\\,000\\text{, nearer } 12\\,000",
+      "12\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 19\u00a0000 books. Of these, 12\u00a0144 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "19\\,000 - 12\\,144 = 6\\,856"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 12\u00a0144 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "12\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 12144,
+   "place": 1000,
+   "rest": 6856,
+   "rounded": 12000,
+   "total": 19000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "32011",
+   "15000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 47\u00a0000 books. Of these, 14\u00a0989 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "47\\,000 - 14\\,989 = 32\\,011"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 14\u00a0989 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "14\\,900 < 14\\,989 < 15\\,000\\text{, nearer } 15\\,000",
+      "15\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 47\u00a0000 books. Of these, 14\u00a0989 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "47\\,000 - 14\\,989 = 32\\,011"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 14\u00a0989 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "15\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 14989,
+   "place": 100,
+   "rest": 32011,
+   "rounded": 15000,
+   "total": 47000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "12726",
+   "14300"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 27\u00a0000 books. Of these, 14\u00a0274 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "27\\,000 - 14\\,274 = 12\\,726"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 14\u00a0274 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "14\\,200 < 14\\,274 < 14\\,300\\text{, nearer } 14\\,300",
+      "14\\,300"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 27\u00a0000 books. Of these, 14\u00a0274 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "27\\,000 - 14\\,274 = 12\\,726"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 14\u00a0274 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "14\\,300"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 14274,
+   "place": 100,
+   "rest": 12726,
+   "rounded": 14300,
+   "total": 27000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "7061",
+   "19940"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 27\u00a0000 books. Of these, 19\u00a0939 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "27\\,000 - 19\\,939 = 7\\,061"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 19\u00a0939 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "19\\,930 < 19\\,939 < 19\\,940\\text{, nearer } 19\\,940",
+      "19\\,940"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 27\u00a0000 books. Of these, 19\u00a0939 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "27\\,000 - 19\\,939 = 7\\,061"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 19\u00a0939 correct to the nearest ten.",
+     "marks": 1,
+     "memo_steps": [
+      "19\\,940"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 19939,
+   "place": 10,
+   "rest": 7061,
+   "rounded": 19940,
+   "total": 27000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "6251",
+   "22000"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 28\u00a0000 books. Of these, 21\u00a0749 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "28\\,000 - 21\\,749 = 6\\,251"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 21\u00a0749 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "21\\,000 < 21\\,749 < 22\\,000\\text{, nearer } 22\\,000",
+      "22\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 28\u00a0000 books. Of these, 21\u00a0749 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "28\\,000 - 21\\,749 = 6\\,251"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 21\u00a0749 correct to the nearest thousand.",
+     "marks": 1,
+     "memo_steps": [
+      "22\\,000"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 21749,
+   "place": 1000,
+   "rest": 6251,
+   "rounded": 22000,
+   "total": 28000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "32719",
+   "15300"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 48\u00a0000 books. Of these, 15\u00a0281 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "48\\,000 - 15\\,281 = 32\\,719"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 15\u00a0281 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "15\\,200 < 15\\,281 < 15\\,300\\text{, nearer } 15\\,300",
+      "15\\,300"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 48\u00a0000 books. Of these, 15\u00a0281 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "48\\,000 - 15\\,281 = 32\\,719"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 15\u00a0281 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "15\\,300"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 15281,
+   "place": 100,
+   "rest": 32719,
+   "rounded": 15300,
+   "total": 48000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "17056",
+   "14900"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 32\u00a0000 books. Of these, 14\u00a0944 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "32\\,000 - 14\\,944 = 17\\,056"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 14\u00a0944 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "14\\,900 < 14\\,944 < 15\\,000\\text{, nearer } 14\\,900",
+      "14\\,900"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 32\u00a0000 books. Of these, 14\u00a0944 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "32\\,000 - 14\\,944 = 17\\,056"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 14\u00a0944 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "14\\,900"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 14944,
+   "place": 100,
+   "rest": 17056,
+   "rounded": 14900,
+   "total": 32000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "9931",
+   "16100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 26\u00a0000 books. Of these, 16\u00a0069 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "26\\,000 - 16\\,069 = 9\\,931"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 16\u00a0069 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "16\\,000 < 16\\,069 < 16\\,100\\text{, nearer } 16\\,100",
+      "16\\,100"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 26\u00a0000 books. Of these, 16\u00a0069 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "26\\,000 - 16\\,069 = 9\\,931"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 16\u00a0069 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "16\\,100"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 16069,
+   "place": 100,
+   "rest": 9931,
+   "rounded": 16100,
+   "total": 26000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "10906",
+   "30100"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 41\u00a0000 books. Of these, 30\u00a0094 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "41\\,000 - 30\\,094 = 10\\,906"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 30\u00a0094 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "30\\,000 < 30\\,094 < 30\\,100\\text{, nearer } 30\\,100",
+      "30\\,100"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": null,
+   "instruction": "A library has 41\u00a0000 books. Of these, 30\u00a0094 are fiction.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Work out how many of the books are not fiction.",
+     "marks": 1,
+     "memo_steps": [
+      "41\\,000 - 30\\,094 = 10\\,906"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write the number 30\u00a0094 correct to the nearest hundred.",
+     "marks": 1,
+     "memo_steps": [
+      "30\\,100"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "part": 30094,
+   "place": 100,
+   "rest": 10906,
+   "rounded": 30100,
+   "total": 41000
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rest",
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "rounded",
+    "require_exact_form": true
+   }
+  ]
+ }
+}
