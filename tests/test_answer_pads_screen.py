@@ -1,0 +1,327 @@
+"""
+The answer pads in a phone's browser (``demo/static/pad.js``): the right answer, tapped
+in key by key, earns full marks on every family with a pad; a key that can't come next
+does nothing; an unfinished answer is asked for and never marked. Numbers only: the
+questions are generated, and requests go to the app in-process.
+"""
+
+from __future__ import annotations
+
+import re
+from fractions import Fraction
+
+import pytest
+import sympy
+from fastapi.testclient import TestClient
+
+import demo.app as app_module
+from content.renderers.katex_static import _deno_bin
+from worksheets.generate import _chrome_slot
+from worksheets.grading import answer_format, grade
+
+playwright = pytest.importorskip("playwright.sync_api")
+
+
+def _have_deno() -> bool:
+    try:
+        _deno_bin()
+    except RuntimeError:
+        return False
+    return True
+
+
+pytestmark = pytest.mark.skipif(not _have_deno(), reason="needs Deno (KaTeX)")
+
+client = TestClient(app_module.app)
+ORIGIN = "http://pit.test"
+FAMILIES = [
+    "digit_cards_in_interval",
+    "factorise_common_factor",
+    "linear_both_sides",
+    "linear_formula_subject",
+    "ratio_simplest_form",
+    "simultaneous_one_multiplier",
+    "time_zone_difference",
+    "whole_number_part_rounded",
+]
+SEEDS = (1, 2, 3)
+
+
+def _serve(route):
+    asked = route.request
+    path = asked.url.removeprefix(ORIGIN)
+    got = client.request(
+        asked.method,
+        path,
+        content=asked.post_data_buffer,
+        headers={"content-type": asked.headers.get("content-type", "")},
+    )
+    keep = ("content-type", "content-security-policy")
+    route.fulfill(
+        status=got.status_code,
+        body=got.content,
+        headers={k: got.headers[k] for k in keep if k in got.headers},
+    )
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with _chrome_slot(), playwright.sync_playwright() as p:
+        b = p.chromium.launch()
+        yield b
+        b.close()
+
+
+@pytest.fixture
+def phone(browser, monkeypatch):
+    monkeypatch.setattr(app_module, "DRAFTS", True)
+    context = browser.new_context(
+        viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True
+    )
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.said = []
+    page.on("pageerror", lambda e: page.said.append(str(e)))
+    page.on("console", lambda m: page.said.append(m.text) if m.type == "error" else 0)
+    yield page
+    assert page.said == []  # no script error, nothing the site's policy refused
+    context.close()
+
+
+def _open(page, problem_id, seed):
+    page.goto(f"{ORIGIN}/answer/{problem_id}?seed={seed}")
+    page.wait_for_selector("form[data-ready]")
+    return page.locator(".answer")
+
+
+def _tap(answer, *keys):
+    for key in keys:
+        answer.locator(f'.pad-key[data-key="{key}"]').tap()
+
+
+def _focus(answer):
+    answer.locator(".pad-cell, .pad-said, math-field").first.tap()
+
+
+def _check(page):
+    page.locator(".tally").evaluate("e => { e.textContent = ''; }")
+    page.get_by_role("button", name="Check", exact=True).tap()
+    page.wait_for_function(
+        "() => { const t = document.querySelector('.tally').textContent;"
+        " return (t && t !== 'Checking...') || document.querySelector('.unread'); }"
+    )
+    return page.locator(".tally").inner_text()
+
+
+def _number_keys(value, mixed=False) -> list[str]:
+    f = Fraction(str(value))
+    sign = ["-"] if f < 0 else []
+    whole, rest = divmod(abs(f.numerator), f.denominator)
+    if f.denominator == 1:
+        return [*sign, *str(whole)]
+    if mixed and whole:
+        return [*sign, *str(whole), "mixed", *str(rest), "next", *str(f.denominator)]
+    return [*sign, *str(abs(f.numerator)), "fraction", *str(f.denominator)]
+
+
+def _linear_keys(expr) -> list[str]:
+    """``6x - 5``, letter first, as typed on the expression pad."""
+    ((letter, a), (_, b)) = sorted(
+        expr.as_coefficients_dict().items(), key=lambda kv: kv[0] == 1
+    )
+    coefficient = [] if a == 1 else list(str(a))
+    return [*coefficient, str(letter), "+" if b > 0 else "-", *str(abs(b))]
+
+
+def _give(answer, pad: str, expected: str, *, mixed: bool = False) -> None:
+    """Tap *expected* (the reveal's wording) into *answer*'s pad."""
+    _focus(answer)
+    first = expected.split(" or ")[0]
+    if pad == "number":
+        _tap(answer, *_number_keys(first, mixed))
+    elif pad == "ratio":
+        a, b = first.split(" : ")
+        _tap(answer, *a, "next", *b)
+    elif pad == "clock":
+        _tap(answer, *first.replace(" ", ""))  # a full box hands on to the next
+    elif pad == "difference":
+        hours = re.search(r"(\d+) hour", first)
+        minutes = re.search(r"(\d+) minute", first)
+        hours, minutes = (m[1] if m else "" for m in (hours, minutes))
+        _tap(answer, *hours)
+        if minutes:
+            answer.locator(".pad-cell").nth(1).tap()
+            _tap(answer, *minutes)
+        answer.get_by_role("button", name=first.split()[-1], exact=True).tap()
+    elif pad == "named":
+        for n, value in enumerate(re.findall(r"= ([^,]+)", first)):
+            field = answer.locator(".pad-named").nth(n)
+            field.locator(".pad-cell").first.tap()
+            _tap(answer, *_number_keys(value))
+    elif pad == "words":
+        _tap(answer, *re.findall(r"[a-z]+", first))
+    elif "(" in first:  # 5*(6*x - 5)
+        factor, bracket = re.fullmatch(r"(\d+)\*\((.+)\)", first).groups()
+        _tap(answer, *factor, "brackets", *_linear_keys(sympy.sympify(bracket)))
+    else:  # d/4 - 2 as (d - 8)/4
+        top, bottom = sympy.fraction(sympy.together(sympy.sympify(first)))
+        _tap(answer, "fraction", *_linear_keys(sympy.expand(top)), "right")
+        _tap(answer, *str(bottom))
+
+
+def _expected(problem_id, seed) -> list[str]:
+    blank = [{"value": ""}] * len(answer_format(problem_id))
+    steps = grade(problem_id, seed, blank, reveal=True)["steps"]
+    return [s["expected_value"] for s in steps]
+
+
+@pytest.mark.parametrize("problem_id", FAMILIES)
+def test_the_right_answer_tapped_in_earns_full_marks(phone, problem_id):
+    steps = answer_format(problem_id)
+    most = sum(s["marks"] for s in steps)
+    for seed in SEEDS:
+        answers = _open(phone, problem_id, seed)
+        for n, (step, text) in enumerate(zip(steps, _expected(problem_id, seed))):
+            _give(answers.nth(n), step["pad"], text, mixed=seed % 2 == 0)
+        said = _check(phone)
+        assert said.startswith(f"{most} of {most} mark"), (seed, said)
+        assert phone.evaluate("document.documentElement.scrollWidth") <= 390
+
+
+def _line(answer) -> str:
+    """What a pad would send, with the boxes read as they show."""
+    return " ".join(answer.locator(".pad-line").inner_text().split())
+
+
+def _tex(answer) -> str:
+    return answer.locator("math-field").evaluate("m => m.getValue('latex')")
+
+
+def test_a_number_key_that_cant_come_next_does_nothing(phone):
+    (answer,) = _open(phone, "linear_both_sides", 3).all()
+    _focus(answer)
+    _tap(answer, ".", "mixed", "-", "-", "3", "-", ".", ".", "5", "fraction", "mixed")
+    assert _line(answer) == "− 3.5"
+    _tap(answer, *["delete"] * 4)
+    assert _line(answer) == ""
+
+
+def test_an_expression_key_that_cant_come_next_does_nothing(phone):
+    (answer,) = _open(phone, "linear_formula_subject", 3).all()
+    _focus(answer)
+    _tap(answer, "+", "times", "3", "+", "+", "times", "d", "4", ".")
+    assert _tex(answer) == "3+d"
+    # 4 1/2 would be read as 4 times 1/2, so the half can't be finished
+    _tap(answer, *["delete"] * 3, "4", "times", "fraction", "1", "right", "2")
+    assert _tex(answer).startswith("4\\times")
+    _tap(answer, *["left"] * 5, "delete")
+    assert _tex(answer).startswith("4\\times")
+
+
+@pytest.mark.parametrize(
+    "problem_id, keys, said",
+    [
+        ("linear_both_sides", ["-"], "Finish"),
+        ("linear_both_sides", ["3", "."], "Finish"),
+        ("linear_both_sides", ["3", "fraction"], "Finish"),
+        ("linear_both_sides", ["3", "fraction", "0"], "0 at the bottom"),
+        ("linear_both_sides", ["4", "mixed", "1"], "Finish"),
+        ("ratio_simplest_form", ["3"], "Finish"),
+        ("simultaneous_one_multiplier", ["3"], "Finish"),
+        ("factorise_common_factor", ["3", "brackets"], "Finish"),
+        ("factorise_common_factor", ["3", "x", "+"], "Finish"),
+        ("factorise_common_factor", ["3", "fraction"], "Finish"),
+        ("factorise_common_factor", ["root"], "Finish"),
+        ("time_zone_difference", ["7", "next", "5"], "two digits"),
+        ("time_zone_difference", ["2", "5", "1", "0"], "24-hour"),
+    ],
+)
+def test_an_unfinished_answer_is_asked_for_and_not_marked(
+    phone, problem_id, keys, said
+):
+    answer = _open(phone, problem_id, 3).first
+    sent = []
+    phone.on("request", lambda r: sent.append(r.url) if r.method == "POST" else None)
+    _focus(answer)
+    _tap(answer, *keys)
+    assert _check(phone) == ""
+    assert said in answer.locator(".result").inner_text()
+    assert sent == []
+
+
+def test_a_difference_needs_its_direction_and_minutes_under_sixty(phone):
+    answer = _open(phone, "time_zone_difference", 3).nth(1)
+    _focus(answer)
+    _tap(answer, "5")
+    _check(phone)
+    assert "ahead or behind" in answer.locator(".result").inner_text()
+    answer.get_by_role("button", name="ahead", exact=True).tap()
+    answer.locator(".pad-cell").nth(1).tap()
+    _tap(answer, "7", "5")
+    _check(phone)
+    assert "59" in answer.locator(".result").inner_text()
+
+
+def test_a_wrong_answer_is_marked_and_can_be_changed(phone):
+    (answer,) = _open(phone, "linear_both_sides", 3).all()  # -4/3
+    assert _check(phone) == "Fill in an answer first."
+    _focus(answer)
+    _tap(answer, *_number_keys("4/3"))
+    assert _check(phone) == "0 of 2 marks"
+    assert "Not right" in answer.locator(".result").inner_text()
+    _tap(answer, "delete", "delete", "delete", "-", "4", "fraction", "3")
+    assert answer.locator(".result").inner_text() == ""  # the old mark goes at once
+    assert _check(phone) == "2 of 2 marks"
+
+
+def test_a_part_left_blank_is_not_called_wrong(phone):
+    answers = _open(phone, "whole_number_part_rounded", 3)
+    expected = _expected("whole_number_part_rounded", 3)
+    _give(answers.nth(0), "number", expected[0])
+    assert _check(phone) == "1 of 3 marks"
+    assert answers.nth(1).locator(".result").inner_text() == "Not answered."
+
+
+@pytest.mark.parametrize(
+    "problem_id, typed",
+    [
+        ("linear_both_sides", "-4/3"),
+        ("linear_both_sides", "-1 1/3"),
+        ("ratio_simplest_form", "3:2"),
+        ("factorise_common_factor", "5(6x-5)"),
+        ("linear_formula_subject", "(d-8)/4"),
+        ("linear_formula_subject", "d/4"),
+    ],
+)
+def test_a_laptop_keyboard_types_the_same_keys(phone, problem_id, typed):
+    (answer,) = _open(phone, problem_id, 3).all()
+    _focus(answer)
+    # keys no pad has, and no digit, are not taken
+    phone.keyboard.type("$!q" + typed, delay=20)
+    if typed == "d/4":
+        phone.keyboard.press("ArrowRight")
+        phone.keyboard.type("-2", delay=20)
+    phone.keyboard.press("Enter")
+    phone.wait_for_function(
+        "() => document.querySelector('.tally').textContent.includes('mark')"
+    )
+    got, most = re.findall(r"\d+", phone.locator(".tally").inner_text())
+    assert got == most
+
+
+def test_number_words_can_be_typed_but_not_misspelt(phone):
+    answer = _open(phone, "whole_number_part_rounded", 3).nth(1)
+    _focus(answer)
+    phone.keyboard.type("fourteen thousand, two hundred and sevventy-four", delay=5)
+    assert _line(answer) == "fourteen thousand two hundred and seventy four"
+    assert _check(phone) == "1 of 3 marks"
+
+
+def test_the_keys_are_the_same_on_every_draw(phone):
+    keys = "e => [...e.querySelectorAll('.pad-key')].map(k => k.dataset.key).join()"
+    for problem_id in ("linear_both_sides", "whole_number_part_rounded"):
+        seen = {
+            tuple(a.evaluate(keys) for a in _open(phone, problem_id, seed).all())
+            for seed in SEEDS
+        }
+        assert len(seen) == 1
