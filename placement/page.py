@@ -253,7 +253,7 @@ PRACTICE: dict[str, tuple[str, str]] = {
     "inequality": ("2024_nov_p1", "1.1.3"),
     "exponential": ("2024_nov_p1", "1.1.4"),
     "surd": ("2024_nov_p1", "1.1.5"),
-    "simultaneous": ("2024_nov_p1", "1.2"),
+    "simultaneous": ("2025_mj_p1", "1.2"),
 }
 
 
