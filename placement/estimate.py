@@ -14,6 +14,8 @@ The questions come in two stages:
 
 Only the final answer is typed, and it is right or wrong. A real memo also pays for
 steps, so the estimate leans low; so does counting a stage that was not reached as 0.
+The simultaneous question leans the other way: it is gentler than the papers' (it tests
+the method, not the bookkeeping) but is credited with their marks.
 
 "Likely" means 30% to half of Question 1, a bare pass in one topic. A page must say
 that; "half" and "most" are above it, so nobody who got nearly everything right is told
@@ -43,7 +45,7 @@ from __future__ import annotations
 
 import argparse
 import random
-from collections.abc import Collection, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass
 from itertools import product
 from typing import Any
@@ -62,10 +64,24 @@ class EstimateError(ProblemEngineError):
 @dataclass(frozen=True)
 class Kind:
     """A kind of question. ``answers``: each family it is drawn from, with the results
-    that are its final answer."""
+    that are its final answer. ``gentle``: which draws (by their params) the check
+    asks, all of them if None. It limits the check only, never a paper."""
 
     title: str
     answers: dict[str, tuple[str, ...]]
+    gentle: Callable[[Mapping[str, Any]], bool] | None = None
+
+
+_GENTLE_MAX = 10
+
+
+def _gentle_pair(params: Mapping[str, Any]) -> bool:
+    """A line and a parabola whose numbers stay small: the ones printed, the ones in
+    the quadratic to factorise, and the answers."""
+    m, k, p, q = (params[n] for n in "mkpq")
+    numbers = [m, k, p, q, p - m, q - k]
+    numbers += [v for point in params["solution_pairs"] for v in point]
+    return all(abs(n) <= _GENTLE_MAX for n in numbers)
 
 
 EASY: dict[str, Kind] = {
@@ -96,10 +112,13 @@ MEDIUM: dict[str, Kind] = {
         },
     ),
     "surd": Kind("solve an equation with a surd", {"surd_equation": ("valid_roots",)}),
-    # Only the papers' usual shape: a line and a quadratic in both letters.
+    # Not nonlinear_simultaneous_conic, a quadratic in both letters: every draw of it
+    # has the square of a bracket to expand, so no filter makes it quick. A line and a
+    # parabola keep the method: one equation in x, its roots, a y for each.
     "simultaneous": Kind(
         "solve simultaneous equations, one of them quadratic",
-        {"nonlinear_simultaneous_conic": ("solution_pairs",)},
+        {"nonlinear_simultaneous": ("solution_pairs",)},
+        gentle=_gentle_pair,
     ),
 }
 
@@ -221,11 +240,15 @@ def item(kind: str, seed: int) -> Item:
     if kind not in KINDS:
         raise EstimateError(f"no kind {kind!r} (kinds: {list(KINDS)})")
     rng = random.Random(f"{seed}|{kind}")
+    gentle = KINDS[kind].gentle
     pid, names = rng.choice(list(KINDS[kind].answers.items()))
     for _ in range(_DRAWS):
         at = rng.randint(1, _LAST_SEED)
         if in_scope(pid, at):
-            model = MODELS[pid].model(variant(pid, at).params)
+            params = variant(pid, at).params
+            if gentle is not None and not gentle(params):
+                continue
+            model = MODELS[pid].model(params)
             ask = model.asks[-1]
             whole = next_lines(model, ask.key, 0, len(ask.moves) - 1)
             return Item(kind, pid, at, names, whole)

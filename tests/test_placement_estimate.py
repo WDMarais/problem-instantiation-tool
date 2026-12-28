@@ -4,10 +4,12 @@ right, and the band it gives."""
 from __future__ import annotations
 
 import json
+import re
 from itertools import combinations, product
 from pathlib import Path
 
 import pytest
+import sympy
 
 from placement.estimate import (
     BORDERLINE,
@@ -32,6 +34,7 @@ from placement.estimate import (
     next_kind,
 )
 from srs.simulate import wrong
+from worksheets.variants import variant
 
 SKELETONS = Path(__file__).parent / "skeletons"
 
@@ -81,6 +84,30 @@ def test_a_final_answer_alone_is_marked_right_and_wrong(kind):
             assert not it.passed({**right, name: wrong(value, value)}), it
             assert not it.passed({n: v for n, v in right.items() if n != name})
     assert drawn == set(KINDS[kind].answers), "a family is never drawn"
+
+
+def test_the_simultaneous_question_is_quick():
+    """Read from the printed equations: y = mx + k and y = x^2 + px + q, whole numbers
+    up to 10 there, in the quadratic that is left, and in the answers."""
+    x, y = sympy.symbols("x y")
+    for seed in range(1, 101):
+        it = item("simultaneous", seed)
+        printed = variant(it.problem_id, it.seed).display_math
+        line, curve = (
+            sympy.sympify(re.sub(r"(\d) x", r"\1*x", side).replace("^{2}", "**2"))
+            for side in re.findall(r"y = (.*?)(?: \\quad|$)", printed)
+        )
+        left = sympy.Poly(curve - line, x)
+        assert left.degree() == 2 and left.LC() == 1, printed
+        points = sympy.solve([y - line, y - curve], [x, y])
+        assert len(points) == 2 and it.passed({it.names[0]: frozenset(points)})
+        numbers = [
+            *sympy.Poly(line, x).coeffs(),
+            *sympy.Poly(curve, x).coeffs(),
+            *left.coeffs(),
+            *(v for point in points for v in point),
+        ]
+        assert all(n.is_integer and abs(n) <= 10 for n in numbers), printed
 
 
 def test_a_seed_always_asks_the_same_and_seeds_differ():
