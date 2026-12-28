@@ -13,6 +13,7 @@ from content.problems.algebraic_fraction_simplify import algebraic_fraction_simp
 from content.problems.bounds_greatest_speed import bounds_greatest_speed
 from content.problems.discriminant_nature import discriminant_nature
 from content.problems.factorise_by_grouping import factorise_by_grouping
+from content.problems.factorise_common_factor import factorise_common_factor
 from content.problems.factorise_skills import (
     factor_pairs_for_display,
     factorise_constraints,
@@ -25,6 +26,7 @@ from content.problems.fraction_equation_cross_multiply import (
 )
 from content.problems.integers_in_double_inequality import integers_in_double_inequality
 from content.problems.line_curve_meet_2dp import line_curve_meet_2dp
+from content.problems.linear_both_sides import linear_both_sides
 from content.problems.linear_equation import problem as linear_add_pos_problem
 from content.problems.linear_equations import (
     linear_double_inequality,
@@ -33,6 +35,7 @@ from content.problems.linear_equations import (
     linear_rational,
     simultaneous_2x2,
 )
+from content.problems.linear_formula_subject import linear_formula_subject
 from content.problems.linear_function_range import linear_function_range
 from content.problems.monic_factorise import problem as monic_factorise_problem
 from content.problems.nested_radical_equation import nested_radical_equation
@@ -52,6 +55,7 @@ from content.problems.reciprocal_simultaneous import reciprocal_simultaneous
 from content.problems.root_formula_substitute_rearrange import (
     root_formula_substitute_rearrange,
 )
+from content.problems.simultaneous_one_multiplier import simultaneous_one_multiplier
 from content.problems.surd_equation import surd_equation
 from content.problems.surd_identity_coefficients import surd_identity_coefficients
 from content.problems.telescoping_product import telescoping_product
@@ -1218,6 +1222,135 @@ def template_factorise_by_grouping(
         instruction="Factorise completely.",
         display_math=terms,
         worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+@registers(factorise_common_factor)
+def template_factorise_common_factor(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Factorise ax + b by its highest common factor (Cambridge 0580 2025 Specimen P1
+    12(a))."""
+    a, b, k, p, q = (params[n] for n in ("a", "b", "factor", "p", "q"))
+    terms = f"{a}x {_add_const(b)}"
+    sign = "+" if q > 0 else "-"
+    full = [
+        rf"\text{{highest common factor of {a} and {abs(b)}: {k}}}",
+        rf"{terms} = {k} \times {_term(p, 'x')} {sign} {k} \times {abs(q)}",
+        MemoLine(rf"= {k}({_term(p, 'x')} {_add_const(q)})", engine=1),
+    ]
+    return ProblemCard(
+        instruction="Factorise fully.",
+        display_math=terms,
+        worked_steps=full if detail == "full" else full[-1:],
+    )
+
+
+@registers(linear_both_sides)
+def template_linear_both_sides(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Solve ax + b = cx + d (Cambridge 0580 2025 Specimen P1 12(b))."""
+    a, b, c, d, ans = (params[n] for n in ("a", "b", "c", "d", "answer"))
+    sign = "-" if ans < 0 else ""
+    full = [
+        MemoLine(
+            rf"{a}x - {_term(c, 'x')} = {d} {_add_const(-b)}"
+            r" \quad \text{(}x\text{ terms left, numbers right)}",
+            engine=1,
+        ),
+        rf"{a - c}x = {d - b}",
+        MemoLine(rf"x = {sign}{_nr_frac(abs(ans))}", engine=1),
+    ]
+    return ProblemCard(
+        instruction="Solve for $x$.",
+        display_math=rf"{a}x {_add_const(b)} = {_term(c, 'x')} {_add_const(d)}",
+        worked_steps=full if detail == "full" else [full[0], full[2]],
+    )
+
+
+@registers(linear_formula_subject)
+def template_linear_formula_subject(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """w = at + b, t the subject (Cambridge 0580 2025 Specimen P1 19)."""
+    w, t, a, b = (params[n] for n in ("whole", "subject", "a", "b"))
+    left = f"{w} {_add_const(-b)}"
+    undo = f"add {-b} to" if b < 0 else f"subtract {b} from"
+    return ProblemCard(
+        instruction=f"Make ${t}$ the subject of the formula.",
+        display_math=rf"{w} = {a}{t} {_add_const(b)}",
+        worked_steps=[
+            MemoLine(
+                rf"{left} = {a}{t} \quad \text{{({undo} both sides)}}",
+                engine=1,
+            ),
+            MemoLine(rf"{t} = \dfrac{{{left}}}{{{a}}}", engine=1),
+        ],
+    )
+
+
+@registers(simultaneous_one_multiplier)
+def template_simultaneous_one_multiplier(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Two linear equations, one of them multiplied to eliminate a letter (Cambridge
+    0580 2025 Specimen P1 23)."""
+    rows = [params["first"], params["second"]]
+    k, i, out = params["multiplier"], params["scaled"] - 1, params["out"]
+    x, y = params["x"], params["y"]
+    value = {"x": x, "y": y}
+
+    def equation(row: tuple[int, int, int]) -> str:
+        return rf"{_term(row[0], 'x')} {_add_term(row[1], 'y')} = {row[2]}"
+
+    scaled = tuple(k * v for v in rows[i])
+    other = rows[1 - i]
+    gone = 0 if out == "x" else 1
+    left = "y" if out == "x" else "x"
+    names = [f"({i + 1}) \\times {k}", f"({2 - i})"]
+    if scaled[gone] == -other[gone]:
+        how = rf"{names[0]} + {names[1]}"
+        rest = [p + q for p, q in zip(scaled, other)]
+    else:
+        # the way round that leaves a positive coefficient
+        pairs = [(scaled, other), (other, scaled)]
+        order = 0 if scaled[1 - gone] > other[1 - gone] else 1
+        how = rf"{names[order]} - {names[1 - order]}"
+        rest = [p - q for p, q in zip(*pairs[order])]
+    lead, total = rest[1 - gone], rest[2]
+
+    # back into the equation that was multiplied, the smaller numbers
+    small = rows[i]
+    known = small[1 - gone] * value[left]
+    if gone:
+        put_in = rf"{known} {_add_term(small[1], 'y')} = {small[2]}"
+        if known == 0:
+            put_in = rf"{_term(small[1], 'y')} = {small[2]}"
+    else:
+        put_in = rf"{_term(small[0], 'x')} {_add_const(known)} = {small[2]}"
+    alone = rf"{how}\text{{: }} {_term(lead, left)} = {total}"
+    solved = (
+        [MemoLine(alone, engine=2)]  # nothing to divide by: method and value at once
+        if lead == 1
+        else [
+            MemoLine(alone, engine=1),
+            MemoLine(rf"{left} = {value[left]}", engine=1),
+        ]
+    )
+    full = [
+        rf"({i + 1}) \times {k}\text{{: }} {equation(scaled)}",
+        *solved,
+        rf"\text{{in }} ({i + 1})\text{{: }} {put_in}",
+        MemoLine(rf"{out} = {value[out]}", engine=1),
+    ]
+    return ProblemCard(
+        instruction="Solve the simultaneous equations.",
+        display_math=(
+            rf"\begin{{array}}{{ll}} {equation(rows[0])} & (1) \\ "
+            rf"{equation(rows[1])} & (2) \end{{array}}"
+        ),
+        worked_steps=full if detail == "full" else [*solved, full[-1]],
     )
 
 

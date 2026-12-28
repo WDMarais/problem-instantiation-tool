@@ -9,6 +9,7 @@ from typing import Any
 
 import sympy
 
+from .algebra_answers import factored_pair, named_values, split_factor, split_named
 from .choices import (
     ChoiceAttemptError,
     ChoiceSpecError,
@@ -678,6 +679,36 @@ def _normalize_string(value: str, normalize: list[str]) -> str:
     return s
 
 
+def _rate_common_factor(spec: "_StepSpec", student: Any) -> tuple[MistakeType, int]:
+    """A pair (factor, bracket), its text, or any other expression, which has no
+    factor taken out. An equal answer not fully factorised is the wrong form."""
+    factor, bracket = spec.canonical
+    if isinstance(student, str) and (split := split_factor(student)) is not None:
+        student = split
+    taken_out = isinstance(student, (tuple, list)) and len(student) == 2
+    value = student[0] * _to_sympy(student[1]) if taken_out else student
+    if not _sympy_equal(value, factor * bracket):
+        return MistakeType.computation_error, 0
+    if taken_out and abs(student[0]) == factor:
+        return MistakeType.correct, spec.marks_possible
+    return MistakeType.semantic_error, 0
+
+
+def _rate_named_values(spec: "_StepSpec", student: Any) -> tuple[MistakeType, int]:
+    """Every value right earns the marks; one right, or a full set that satisfies one
+    of the equations, earns one (Cambridge's A1, or its SC1)."""
+    if isinstance(student, str):
+        student = split_named(student)
+    if not isinstance(student, dict):
+        return MistakeType.computation_error, 0
+    wanted = spec.canonical
+    right = wanted.right(student)
+    if right == len(wanted.values) == len(student):
+        return MistakeType.correct, spec.marks_possible
+    some = right > 0 or wanted.fits_an_equation(student)
+    return MistakeType.computation_error, 1 if some else 0
+
+
 def _any_of(canonical: Any) -> tuple[int, ...]:
     """A ``one_of`` step's own right answers, smallest first, checked."""
     if not isinstance(canonical, (tuple, list, set, frozenset)) or not all(
@@ -791,6 +822,12 @@ class _StepSpec:
         # one_of: several whole numbers, any one of which is a full answer
         if self.kind == "one_of":
             self.canonical = _any_of(canonical)
+        # common_factor and named_values (problem_instantiation_tool.algebra_answers):
+        # a factor and its bracket kept apart; the solution of simultaneous equations
+        if self.kind == "common_factor":
+            self.canonical = factored_pair(canonical)
+        if self.kind == "named_values":
+            self.canonical = named_values(canonical)
 
 
 def _value_facet_ok(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
@@ -1021,6 +1058,12 @@ def _rate_submitted_step(
             return MistakeType.correct, spec.marks_possible
         # the right size, the direction wrong or not given: one mark off
         return MistakeType.semantic_error, spec.marks_possible - 1
+
+    if kind == "common_factor":
+        return _rate_common_factor(spec, student_value)
+
+    if kind == "named_values":
+        return _rate_named_values(spec, student_value)
 
     if kind == "one_of":
         if any(_sympy_equal(student_value, right) for right in spec.canonical):

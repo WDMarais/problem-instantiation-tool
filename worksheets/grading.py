@@ -47,6 +47,11 @@ from typing import Any
 import sympy
 
 from content.scope_predicates import PREDICATES
+from problem_instantiation_tool.algebra_answers import (
+    factored_text,
+    split_factor,
+    split_named,
+)
 from problem_instantiation_tool.clock import (
     ClockReadError,
     clock_text,
@@ -319,6 +324,35 @@ def read_clock_value(kind: str, text: str | int | float) -> str:
     return text
 
 
+def read_factored(text: str | int | float, *, decimal_comma: bool = True) -> Any:
+    """``3(3x + 4)`` as ``(3, 3x + 4)``, which SymPy would multiply out; anything else
+    as ``read_value`` reads it. The bracket goes through ``read_value`` too."""
+    if isinstance(text, str) and len(text) <= LIMITS["length"]:
+        split = split_factor(unicodedata.normalize("NFKC", text))
+        if split is not None:
+            try:
+                bracket = read_value(split[1], decimal_comma=decimal_comma)
+                return int(read_value(str(split[0]))), bracket
+            except UnreadableValueError:
+                pass  # 3(x + 1)(x + 2): brackets, but not one bracket
+    return read_value(text, decimal_comma=decimal_comma)
+
+
+def read_named_values(
+    text: str | int | float, *, decimal_comma: bool = True
+) -> dict[str, sympy.Expr]:
+    """``x = 4, y = -2`` as its values by letter, each read by ``read_value``.
+
+    Raises ``UnreadableValueError`` where the text is not letters with values, and
+    ``ValueOverLimitError`` past ``LIMITS``."""
+    if isinstance(text, str) and len(text) > LIMITS["length"]:
+        raise ValueOverLimitError("length", f"{len(text)} characters")
+    named = split_named(text) if isinstance(text, str) else None
+    if named is None:
+        raise UnreadableValueError(f"{text!r} is not letters with values (x = 4)")
+    return {k: read_value(v, decimal_comma=decimal_comma) for k, v in named.items()}
+
+
 def _exact_number(m: re.Match) -> str:
     """An e-notation number written out exactly, as the grammar reads numbers:
     ``1e-5`` as ``(1/100000)``, ``2.5e3`` as ``2500``. The power is held to the
@@ -433,6 +467,10 @@ def _read(kind: str, raw: str | int | float, decimal_comma: bool) -> Any:
         return read_number_words(raw)
     if kind in ("clock_time", "time_difference"):
         return read_clock_value(kind, raw)
+    if kind == "common_factor":
+        return read_factored(raw, decimal_comma=decimal_comma)
+    if kind == "named_values":
+        return read_named_values(raw, decimal_comma=decimal_comma)
     return read_value(raw, decimal_comma=decimal_comma)
 
 
@@ -535,6 +573,10 @@ def expected_text(slot: dict, spec: dict, expected: Any) -> str:
         return " or ".join(clock_text(t) for t in expected)
     if slot["kind"] == "time_difference":
         return difference_text(expected)
+    if slot["kind"] == "common_factor":
+        return factored_text(expected)
+    if slot["kind"] == "named_values":
+        return expected.text
     if slot["kind"] == "one_of":
         return " or ".join(str(v) for v in expected)
     if slot["kind"] == "numeric_equality" and _terminates(expected):
