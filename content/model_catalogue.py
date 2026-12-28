@@ -13,7 +13,7 @@ and checks each one by replaying its moves with the table named here.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Callable
 
 from content.problems import (
@@ -77,6 +77,7 @@ from content.problems import (
     monthly_growth_rate,
     motion_calculus,
     nonlinear_simultaneous,
+    nonlinear_simultaneous_words,
     ogive_reading,
     parabola_and_exponential,
     parabola_and_line,
@@ -140,10 +141,17 @@ class NoModelError(ProblemEngineError):
 
 @dataclass(frozen=True)
 class Family:
-    """A problem type's model function and the op table its moves are run with."""
+    """A problem type's model function and the op table its moves are run with.
+
+    ``scenarios`` are named params, one per run of moves the model can have, for a
+    type whose moves depend on the draw (a difference of squares and a trinomial are
+    factorised by different moves). They show what the model covers without a search
+    for seeds. Empty where every draw has the same moves. What is served still comes
+    from seeds."""
 
     model: Callable[[dict], ProblemModel]
     ops: dict[str, Op]
+    scenarios: dict[str, dict] = field(default_factory=dict)
 
 
 _LINES_CIRCLE = {**lines.OPS, **circle.OPS}
@@ -178,7 +186,9 @@ MODELS: dict[str, Family] = {
         arith_series_term_sum_sigma.model, arith_series_term_sum_sigma.OPS
     ),
     "arithmetic_series": Family(arithmetic_series.model, arithmetic_series.OPS),
-    "box_whisker_in_x": Family(box_whisker_in_x.model, box_whisker_in_x.OPS),
+    "box_whisker_in_x": Family(
+        box_whisker_in_x.model, box_whisker_in_x.OPS, box_whisker_in_x.SCENARIOS
+    ),
     "building_worker": Family(building_worker.model, building_worker.OPS),
     "circle_common_tangent": Family(
         circle_common_tangent.model, circle_common_tangent.OPS
@@ -194,7 +204,9 @@ MODELS: dict[str, Family] = {
     "circle_tangents_apex": Family(
         circle_tangents_apex.model, circle_tangents_apex.OPS
     ),
-    "code_slot_counting": Family(code_slot_counting.model, code_slot_counting.OPS),
+    "code_slot_counting": Family(
+        code_slot_counting.model, code_slot_counting.OPS, code_slot_counting.SCENARIOS
+    ),
     "concavity_inflection": Family(
         concavity_inflection.model, concavity_inflection.OPS
     ),
@@ -236,7 +248,9 @@ MODELS: dict[str, Family] = {
         exponent_simplify_constant.model, exponent_simplify_constant.OPS
     ),
     "exponent_variable_simplify": Family(
-        exponent_laws.variable_simplify_model, exponent_laws.OPS
+        exponent_laws.variable_simplify_model,
+        exponent_laws.OPS,
+        exponent_laws.VARIABLE_SIMPLIFY_SCENARIOS,
     ),
     "exponential_and_line": Family(
         exponential_and_line.model, exponential_and_line.OPS
@@ -257,7 +271,9 @@ MODELS: dict[str, Family] = {
         exponential_equation_two_unknowns.model, exponential_equation_two_unknowns.OPS
     ),
     "exponential_point_image": Family(
-        exponential_point_image.model, exponential_point_image.OPS
+        exponential_point_image.model,
+        exponential_point_image.OPS,
+        exponential_point_image.SCENARIOS,
     ),
     "factorise_enumerate": Family(
         factorise_skills.enumerate_model, factorise_skills.OPS
@@ -305,7 +321,9 @@ MODELS: dict[str, Family] = {
     ),
     "linear_add_pos": Family(linear_equation.model, linear_equation.OPS),
     "linear_double_inequality": Family(
-        linear_equations.inequality_model, linear_equations.OPS
+        linear_equations.inequality_model,
+        linear_equations.OPS,
+        linear_equations.INEQUALITY_SCENARIOS,
     ),
     "linear_expand": Family(linear_equations.expand_model, linear_equations.OPS),
     "linear_literal": Family(linear_equations.literal_model, linear_equations.OPS),
@@ -323,6 +341,9 @@ MODELS: dict[str, Family] = {
     ),
     "nonlinear_simultaneous_conic": Family(
         nonlinear_simultaneous.conic_model, nonlinear_simultaneous.CONIC_OPS
+    ),
+    "nonlinear_simultaneous_words": Family(
+        nonlinear_simultaneous_words.model, nonlinear_simultaneous_words.OPS
     ),
     "ogive_reading": Family(ogive_reading.model, ogive_reading.OPS),
     "parabola_and_exponential": Family(
@@ -365,7 +386,9 @@ MODELS: dict[str, Family] = {
     "quad_seq_shift_negative": Family(
         quadratic_sequence.shift_negative_model, quadratic_sequence.OPS
     ),
-    "quadratic_factor": Family(quadratic_roots.model, quadratic_roots.OPS),
+    "quadratic_factor": Family(
+        quadratic_roots.model, quadratic_roots.OPS, quadratic_roots.SCENARIOS
+    ),
     "quadratic_formula": Family(quadratic_formula.model, quadratic_formula.OPS),
     "quadratic_inequality": Family(
         quadratic_inequality.model, quadratic_inequality.OPS
@@ -400,7 +423,9 @@ MODELS: dict[str, Family] = {
         sine_and_shifted_cosine.model, sine_and_shifted_cosine.OPS
     ),
     "sine_compound_equation": Family(
-        sine_compound_equation.model, sine_compound_equation.OPS
+        sine_compound_equation.model,
+        sine_compound_equation.OPS,
+        sine_compound_equation.SCENARIOS,
     ),
     "sinusoid_and_tan": Family(sinusoid_and_tan.model, sinusoid_and_tan.OPS),
     "slow_clock_series": Family(slow_clock_series.model, slow_clock_series.OPS),
@@ -414,7 +439,9 @@ MODELS: dict[str, Family] = {
     "tan_given_in_k": Family(tan_given_in_k.model, tan_given_in_k.OPS),
     "tangent_line": Family(tangent_line.model, tangent_line.OPS),
     "terminal_arm_compound": Family(
-        terminal_arm_compound.model, terminal_arm_compound.OPS
+        terminal_arm_compound.model,
+        terminal_arm_compound.OPS,
+        terminal_arm_compound.SCENARIOS,
     ),
     "trig_graph_amplitude": Family(
         trig_graph_properties.amplitude_model, trig_graph_properties.OPS
@@ -431,7 +458,9 @@ MODELS: dict[str, Family] = {
         trig_graph_properties.solve_model, trig_graph_properties.OPS
     ),
     "triple_angle_quotient": Family(
-        triple_angle_quotient.model, triple_angle_quotient.OPS
+        triple_angle_quotient.model,
+        triple_angle_quotient.OPS,
+        triple_angle_quotient.SCENARIOS,
     ),
     "venn_totals_independence": Family(
         venn_totals_independence.model, venn_totals_independence.OPS

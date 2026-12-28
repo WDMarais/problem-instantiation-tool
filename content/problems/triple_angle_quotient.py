@@ -88,17 +88,36 @@ def _lead_first(rng: random.Random, lead: int, other: int) -> bool:
     return rng.random() < 0.5 if lead > 0 and other > 0 else lead > 0
 
 
+def params_of(num: tuple, den: tuple, num_lead_first, den_lead_first) -> dict:
+    """A numerator over a denominator (as in ``_results``), and which term of each
+    is printed first."""
+    return {
+        "num": num,
+        "den": den,
+        "num_lead_first": num_lead_first,
+        "den_lead_first": den_lead_first,
+        **_results(num, den),
+    }
+
+
+# one draw per run of moves the model can have (content.model_catalogue.Family)
+SCENARIOS = {
+    "cos 2x and a constant below": params_of(
+        ("cos", -1, 1), ("double", -1, 1), False, False
+    ),
+    "a sum about 2x below": params_of(
+        ("sin", -1, 1), ("sum", "cos", 1, 1), False, False
+    ),
+}
+
+
 def _gen(rng: random.Random) -> dict:
     kind = rng.choice(sorted(POOL))
     fn = rng.choice(sorted(POOL[kind]))
     num, den = rng.choice(POOL[kind][fn])
-    return {
-        "num": num,
-        "den": den,
-        "num_lead_first": _lead_first(rng, num[1], num[2]),
-        "den_lead_first": _lead_first(rng, den[-2], den[-1]),
-        **_results(num, den),
-    }
+    num_first = _lead_first(rng, num[1], num[2])
+    den_first = _lead_first(rng, den[-2], den[-1])
+    return params_of(num, den, num_first, den_first)
 
 
 triple_angle_quotient = Problem(

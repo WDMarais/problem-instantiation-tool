@@ -135,13 +135,19 @@ def model(p: dict) -> ProblemModel:
     """h written from its roots and expanded; OB from h(0); h″ = 0 for the point of
     inflection; h′ = m, the side the card names, the line through that point."""
     h = p["a"] * (_x - p["c_x"]) ** 2 * (_x - p["a_x"])
-    h_expanded = sympy.expand(h)
-    h1 = sympy.diff(h_expanded, _x)
+    h1 = sympy.diff(sympy.expand(h), _x)
     write = Move(
         "write_double_root", {"a": "a", "double": "c_x", "single": "a_x"}, {"h": h}
     )
-    expand = Move("expand", {"f": "h"}, {"h_expanded": h_expanded})
-    differentiate = Move("derivative", {"f": "h_expanded"}, {"h1": h1})
+    # ax³ + px² + qx + r, as the card writes it: the expansion is the coefficients
+    expand = Move(
+        "expand",
+        {"f": "h"},
+        {"cube_coeff": p["a"], "p": p["p"], "q": p["q"], "r": p["r"]},
+    )
+    differentiate = Move(
+        "derivative", {"f": ("cube_coeff", "p", "q", "r"), "letter": _x}, {"h1": h1}
+    )
     return ProblemModel(
         problem_id=cubic_double_root.id,
         givens={
@@ -154,13 +160,7 @@ def model(p: dict) -> ProblemModel:
         asks=(
             Ask(
                 "coefficients",
-                (
-                    write,
-                    expand,
-                    Move("coefficient", {"f": "h_expanded", "power": 2}, {"p": p["p"]}),
-                    Move("coefficient", {"f": "h_expanded", "power": 1}, {"q": p["q"]}),
-                    Move("coefficient", {"f": "h_expanded", "power": 0}, {"r": p["r"]}),
-                ),
+                (write, expand),
                 answers=("p", "q", "r"),
             ),
             Ask(

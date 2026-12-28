@@ -44,8 +44,11 @@ NODES_OF: dict[str, dict[str, str]] = {
         "exponent.equate": "equal powers of one prime, so the exponents agree",
     },
     # shared by the function families
-    "parabola.expand": {
-        "rearrange.expand": "a vertex or factorised form multiplied out",
+    "parabola.expand_factored": {
+        "expand.binomial_product": "a(x − x₁)(x − x₂): the two brackets multiplied",
+    },
+    "parabola.expand_vertex_form": {
+        "expand.square_binomial": "a(x − p)² + q: the bracket squared",
     },
     "cubic.expand": {
         "rearrange.expand": "the brackets of the cubic multiplied out",
@@ -166,6 +169,13 @@ NODES_OF: dict[str, dict[str, str]] = {
     "simultaneous.put_in": {
         "substitute.eliminate": "u replaced by the line's expression in v",
     },
+    # nonlinear_simultaneous_words: x = y + k and nxy = x² + d (or y² + d)
+    "simultaneous.put_in_sides": {
+        "substitute.eliminate": "x replaced by y + k on both sides",
+    },
+    "simultaneous.expanded_sides": {
+        "rearrange.expand": "n(y + k)y always leaves a bracket to multiply out",
+    },
     # reciprocal_simultaneous's middle steps, once one step on five nodes
     "simultaneous.substituted": {
         "substitute.eliminate": "u replaced by the line's expression in v",
@@ -225,6 +235,10 @@ NODES_OF: dict[str, dict[str, str]] = {
 UNPLACED: dict[str, str] = {
     "parabola.solve_zero": "a quadratic's roots: by factorising or by the formula",
     "parabola.solve_equal": "f = g: linear or quadratic, by any method",
+    "simultaneous.more_or_less": (
+        "a sentence written as an equation: model.equation_from_words, which this "
+        "cluster leaves out (content.graph.algebra.LEFT_OUT)"
+    ),
     "simultaneous.roots": "the quadratic in v: by factorising or by the formula",
     "cubic.zeros": "a cubic's roots: by the factor theorem, the graph or given factors",
     # ── run 8, stream F: factorising (write only under your own) ──

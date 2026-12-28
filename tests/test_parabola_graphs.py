@@ -135,6 +135,7 @@ def test_templates_emit_inline_graph_and_full_memo():
 # ── the problem models ──────────────────────────────────────────────────────────
 
 _FAMILIES = ("parabola_from_graph", "parabola_from_turning_point")
+_TERMS = ("square_coeff", "x_coeff", "const")
 
 
 def _model(pid, seed):
@@ -162,16 +163,19 @@ def test_model_answer_matches_the_labelled_features():
         for seed in range(60):
             p = _ENGINE.instantiate(pid, seed=seed).params
             got = _model(pid, seed).answers()
-            assert set(got) == {"answer"}
-            assert sympy.expand(got["answer"] - _fresh_curve(pid, p)) == 0, (pid, seed)
+            assert tuple(got) == _TERMS
+            f = sum(c * _x**n for c, n in zip(got.values(), (2, 1, 0)))
+            assert sympy.expand(f - _fresh_curve(pid, p)) == 0, (pid, seed)
 
 
-def test_the_one_ask_answers_the_graded_key():
+def test_the_one_ask_answers_the_coefficients_of_the_graded_expression():
+    # the verifier's one step (3 marks) takes the whole expression; the model holds
+    # its coefficients, so that the brackets are not their own expansion
     for pid, problem in zip(
         _FAMILIES, (parabola_from_graph, parabola_from_turning_point)
     ):
         assert [(a.key, a.answers) for a in _model(pid, 1).asks] == [
-            ("equation", ("answer",))
+            ("equation", _TERMS)
         ]
         assert problem.verifier_spec["param_key"] == "answer"
 
@@ -220,10 +224,15 @@ def test_a_left_as_1_is_followed_through_to_the_equation():
                 f = (_x - p["root1"]) * (_x - p["root2"])
             else:
                 f = (_x - p["vertex_x"]) ** 2 + p["vertex_y"]
-            typed = {"a": 1, "f": f, "answer": sympy.expand(f)}
+            slipped = sympy.Poly(f, _x).all_coeffs()
+            typed = {"a": 1, "f": f, **dict(zip(_TERMS, slipped))}
             status = {v.name: v.status for v in check(_model(pid, seed), OPS, typed)}
+            # opposite roots leave no x term, whatever a is
+            no_x_term = p.get("root1", 0) == -p.get("root2", 1)
             assert status == {
                 "a": "wrong",
                 "f": "follow_through",
-                "answer": "follow_through",
+                "square_coeff": "follow_through",
+                "x_coeff": "correct" if no_x_term else "follow_through",
+                "const": "follow_through",
             }, (pid, seed)

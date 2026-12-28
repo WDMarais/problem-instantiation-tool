@@ -136,7 +136,7 @@ MEANINGS: dict[str, str] = {
     ),
     # ── cubic (and any polynomial) ────────────────────────────────────────────
     "cubic.derivative": "f′, expanded",
-    "cubic.expand": "a polynomial multiplied out",
+    "cubic.expand": "a cubic multiplied out: its four coefficients",
     "cubic.evaluate": "f at a given value of its letter",
     "cubic.zeros": "every real zero of f",
     "cubic.only_zero": "the one real zero of f",
@@ -384,7 +384,8 @@ MEANINGS: dict[str, str] = {
     ),
     "parabola.write_factored": "f written as a(x − x₁)(x − x₂)",
     "parabola.write_vertex_form": "f written as a(x − p)² + q",
-    "parabola.expand": "f multiplied out",
+    "parabola.expand_factored": "a(x − x₁)(x − x₂) multiplied out: its coefficients",
+    "parabola.expand_vertex_form": "a(x − p)² + q multiplied out: its coefficients",
     "parabola.turning_x": "the x of the turning point, read off f in any form",
     "parabola.extreme_value": "the maximum or minimum value: f at its turning point",
     "parabola.shift_no_real_roots": (
@@ -541,6 +542,15 @@ MEANINGS: dict[str, str] = {
     "simultaneous.made_subject": "x or y in terms of the other, from ax + by = c",
     "simultaneous.put_in": (
         "an expression in x and y with one letter replaced, brackets kept"
+    ),
+    "simultaneous.more_or_less": (
+        "an amount more or less than something, in words, as an expression"
+    ),
+    "simultaneous.put_in_sides": (
+        "both sides of an equation in x and y with one letter replaced, brackets kept"
+    ),
+    "simultaneous.expanded_sides": (
+        "both sides multiplied out, as coefficients; there may be no like terms"
     ),
     "simultaneous.equated": "a curve y = f(x) with y replaced by the line's expression",
     "simultaneous.substituted": "p/x + q/y with one letter replaced, from the line",

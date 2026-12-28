@@ -180,6 +180,12 @@ def source_params() -> dict:
     )
 
 
+# one draw per run of moves the model can have (content.model_catalogue.Family)
+SCENARIOS = {
+    f"{drop} dropped": solve({**source_params(), "drop": drop}) for drop in DROPS
+}
+
+
 def _step(key: str, part: str) -> dict:
     return {
         "kind": "symbolic_equality",

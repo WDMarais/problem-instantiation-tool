@@ -55,7 +55,7 @@ LABELS: dict[str, str] = {
     # parabola
     "parabola.a_from_vertex_and_point": "a from the turning point and another point",
     "parabola.write_vertex_form": "write f(x) = a(x − p)² + q",
-    "parabola.expand": "expand to f(x) = ax² + bx + c",
+    "parabola.expand_vertex_form": "expand to f(x) = ax² + bx + c",
     "parabola.turning_x": "x-value of the turning point",
     "parabola.extreme_value": "minimum or maximum value",
     "parabola.shift_no_real_roots": "shift so there are no real roots",

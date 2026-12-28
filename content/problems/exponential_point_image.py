@@ -177,6 +177,13 @@ def source_params() -> dict:
     return draw(R(2, 3), -1, 2, -3)
 
 
+# one draw per run of moves the model can have (content.model_catalogue.Family)
+SCENARIOS = {
+    "an x-intercept": source_params(),
+    "no x-intercept": draw(2, 3, 2, -1),
+}
+
+
 def _step(kind: str, key: str, part: str) -> dict:
     return {"kind": kind, "marks_possible": 1, "param_key": key, "part": part}
 

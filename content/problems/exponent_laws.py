@@ -72,6 +72,28 @@ _BASES = [2, 3, 5, 7]
 # ---------------------------------------------------------------------------
 
 
+def variable_simplify_params(b, p, k, m, a, c, d) -> dict:
+    """(k·b^(pn+a) − m·b^(pn+c)) / ((b^p)^n · b^d) and its value."""
+    return {
+        "base": b,
+        "p": p,
+        "k": k,
+        "m": m,
+        "a": a,
+        "c": c,
+        "d": d,
+        "denom_base": b**p,  # (b^p)^n form for template display
+        "answer": sympy.Integer(b ** (c - d) * (k * b ** (a - c) - m)),
+    }
+
+
+# one draw per run of moves the model can have (content.model_catalogue.Family)
+VARIABLE_SIMPLIFY_SCENARIOS = {
+    "denominator to write as one power": variable_simplify_params(3, 2, 2, 1, 2, 1, 1),
+    "denominator b^n as printed": variable_simplify_params(2, 1, 3, 3, 2, 1, 0),
+}
+
+
 def _gen_variable_simplify(rng: random.Random) -> dict:
     while True:
         b = rng.choice(_BASES)
@@ -97,17 +119,7 @@ def _gen_variable_simplify(rng: random.Random) -> dict:
         if not (2 <= answer_val <= 100):
             continue
 
-        return {
-            "base": b,
-            "p": p,
-            "k": k,
-            "m": m,
-            "a": a,
-            "c": c,
-            "d": d,
-            "denom_base": b**p,  # (b^p)^n form for template display
-            "answer": sympy.Integer(answer_val),
-        }
+        return variable_simplify_params(b, p, k, m, a, c, d)
 
 
 def _solved(problem_id: str, givens: dict, moves) -> ProblemModel:

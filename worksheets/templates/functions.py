@@ -94,7 +94,7 @@ def template_parabola_from_graph(
     a_tex = "" if a == 1 else "-" if a == -1 else str(a)
     # coefficient of `a` in f(0) = (r1·r2)·a — render ±1 as (−)a, not "±1a"
     prod_a = "a" if prod == 1 else "-a" if prod == -1 else f"{prod}a"
-    expanded = sympy.latex(equation.result("answer"))
+    expanded = sympy.latex(params["answer"])
 
     svg = render_scene(parabola_scene(a, r1, r2, show_intercepts=True))
 
@@ -134,7 +134,7 @@ def template_parabola_from_turning_point(
     a_tex = "" if a == 1 else "-" if a == -1 else str(a)
     # coefficient of `a` in f(0) = p²·a + q — render 1·a as "a", never "1a"
     p2_a = "a" if p2 == 1 else f"{p2}a"
-    expanded = sympy.latex(equation.result("answer"))
+    expanded = sympy.latex(params["answer"])
 
     svg = render_scene(parabola_vertex_scene(a, p, q, show_vertex=True))
 
@@ -693,7 +693,7 @@ def _parabola_values(model: ProblemModel) -> _ParabolaValues:
         p=-h,
         bx=bx,
         by=by,
-        f=formula.result("f_expanded"),
+        f=model.givens["f_shown"],
         g_prime=model.ask("sketch_g").result("g_prime"),
     )
 
