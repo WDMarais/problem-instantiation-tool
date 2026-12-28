@@ -47,6 +47,11 @@ from typing import Any
 import sympy
 
 from content.scope_predicates import PREDICATES
+from problem_instantiation_tool.number_words import (
+    NumberWordsReadError,
+    number_in_words,
+    spoken,
+)
 from problem_instantiation_tool.ratios import RatioReadError, ratio_text, read_ratio
 from problem_instantiation_tool.schemas import (
     MistakeType,
@@ -270,6 +275,21 @@ def read_ratio_value(text: str | int | float) -> tuple[int, ...]:
         raise UnreadableValueError(e.reason) from e
 
 
+def read_number_words(text: str | int | float) -> str:
+    """A typed number in words, checked to be words and handed on as typed: the
+    verifier compares its letters and never evaluates it.
+
+    Raises ``UnreadableValueError`` for digits or signs, and ``ValueOverLimitError``
+    past the length limit."""
+    if isinstance(text, str) and len(text) > LIMITS["length"]:
+        raise ValueOverLimitError("length", f"{len(text)} characters")
+    try:
+        spoken(text)
+    except NumberWordsReadError as e:
+        raise UnreadableValueError(e.reason) from e
+    return text
+
+
 def _exact_number(m: re.Match) -> str:
     """An e-notation number written out exactly, as the grammar reads numbers:
     ``1e-5`` as ``(1/100000)``, ``2.5e3`` as ``2500``. The power is held to the
@@ -380,6 +400,8 @@ def _read(kind: str, raw: str | int | float, decimal_comma: bool) -> Any:
     """A typed answer read as its step's kind of value."""
     if kind == "ratio":
         return read_ratio_value(raw)
+    if kind == "number_words":
+        return read_number_words(raw)
     return read_value(raw, decimal_comma=decimal_comma)
 
 
@@ -476,6 +498,8 @@ def expected_text(slot: dict, spec: dict, expected: Any) -> str:
         return rounded_text(expected, accuracy_of(spec))
     if slot["kind"] == "ratio":
         return ratio_text(expected)
+    if slot["kind"] == "number_words":
+        return number_in_words(expected)
     if slot["kind"] == "numeric_equality" and _terminates(expected):
         # a measured answer (33 ± 0.3 km) as a decimal, not 321/10
         return _dec_exact(expected, CAMBRIDGE)

@@ -12,9 +12,9 @@ from problem_instantiation_tool.schemas import ProblemInstance
 @in_scope_of(whole_number_part_rounded)
 def whole_number_part_rounded_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: a total, a part of it and a place to round to. The tutee gives the
-    rest and the part to the nearest 10, 100 or 1000. In scope when the total is a
-    whole number of thousands from 12 000 to 50 000 and the part a five-digit whole
-    number below it, so there is something left
+    rest, the part in words and the part to the nearest 10, 100 or 1000. In scope
+    when the total is a whole number of thousands from 12 000 to 50 000 and the part a
+    five-digit whole number below it, so there is something left
     — checked independently of the generator."""
     p = instance.params
     total, part, place = p["total"], p["part"], p["place"]

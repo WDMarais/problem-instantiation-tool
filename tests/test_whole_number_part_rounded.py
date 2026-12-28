@@ -1,9 +1,10 @@
 """
-``whole_number_part_rounded`` (Cambridge 0580 2025 Specimen P1 1(a), 1(c)).
+``whole_number_part_rounded`` (Cambridge 0580 2025 Specimen P1 1(a) to 1(c)).
 Numbers only.
 
 The total and the part are read off the card. The rest is checked by adding it back,
-the rounding through ``decimal``; the marks go through the verifier and the F1
+the rounding through ``decimal``, the words by a word table of the test's
+own; the marks go through the verifier and the F1
 predicate is exercised both ways.
 """
 
@@ -24,6 +25,7 @@ from problem_instantiation_tool.schemas import (
 from problem_instantiation_tool.verifier import build_verifier_chain
 from worksheets.cards import line_ticks
 from worksheets.conventions import CAMBRIDGE, NSC
+from worksheets.grading import grade
 from worksheets.templates.number import template_whole_number_part_rounded
 
 _SEEDS = range(300)
@@ -63,7 +65,11 @@ def _int(text):
 
 def _printed(card):
     total, part = (_int(t) for t in _STEM.search(card.instruction).groups())
-    asked = card.subparts[1].instruction
+    assert (
+        _int(re.search(r"number ([\d\u00a0]+) in", card.subparts[1].instruction)[1])
+        == part
+    )
+    asked = card.subparts[2].instruction
     assert _int(re.search(r"number ([\d\u00a0]+) correct", asked)[1]) == part
     return total, part, re.search(r"nearest (\w+)\.", asked)[1]
 
@@ -78,7 +84,7 @@ def test_every_answer_matches_an_independent_solve():
         total, part, word = _printed(card)
         rest = _int(str(card.subparts[0].memo_steps[-1]).split("= ")[1])
         assert rest + part == total and rest == params["rest"], seed
-        rounded = _int(str(card.subparts[1].memo_steps[-1]))
+        rounded = _int(str(card.subparts[2].memo_steps[-1]))
         assert rounded == params["rounded"] == _rounded(part, word), seed
 
 
@@ -86,9 +92,54 @@ def test_the_source_numbers_reproduce_its_answers():
     # 20 000 and 17 875 to the nearest hundred: 2125 and 17 900
     p = {"total": 20000, "part": 17875, "place": 100, "rest": 2125, "rounded": 17900}
     assert _rounded(17875, "hundred") == 17900
-    assert _marks(p, "2125", "17900") == 2
-    assert _marks(p, "2125", "17800") == 1
-    assert _marks(p, "2126", "17901") == 0
+    words = "seventeen thousand eight hundred and seventy-five"
+    assert _marks(p, "2125", words, "17900") == 3
+    assert _marks(p, "2125", words, "17800") == 2
+    assert _marks(p, "2126", "17 thousand 875", "17901") == 0
+
+
+_UNITS = (
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen "
+    "fourteen fifteen sixteen seventeen eighteen nineteen"
+).split()
+_TENS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def _value(words):
+    """The number a wording says, read word by word."""
+    total = group = 0
+    for word in re.findall(r"[a-z]+", words):
+        if word in _UNITS:
+            group += _UNITS.index(word)
+        elif word in _TENS:
+            group += 10 * (_TENS.index(word) + 2)
+        elif word == "hundred":
+            group *= 100
+        elif word == "thousand":
+            total, group = total + 1000 * group, 0
+        else:
+            assert word == "and", word
+    return total + group
+
+
+def test_the_memo_words_say_the_printed_number():
+    for seed in _SEEDS:
+        params, card = _inst(seed).params, _card(seed)
+        _, part, _ = _printed(card)
+        words = re.fullmatch(r"\\text\{(.+)\}", card.subparts[1].memo_steps[-1])[1]
+        assert _value(words) == part, seed
+        typed = (str(params["rest"]), words, str(params["rounded"]))
+        assert _marks(params, *typed) == 3, seed
+
+
+def test_grade_reads_the_words_it_reveals():
+    pid = whole_number_part_rounded.id
+    shown = grade(pid, 1, [{"value": "0"}] * 3, reveal=True)["steps"]
+    typed = [{"value": s["expected_value"]} for s in shown]
+    again = grade(pid, 1, typed)
+    assert again["marks_awarded"] == again["marks_possible"] == 3
+    digits = grade(pid, 1, [typed[0], typed[0], typed[2]])["steps"][1]
+    assert (digits["marks_awarded"], digits["value_read"]) == (0, False)
 
 
 @pytest.mark.parametrize(
@@ -106,7 +157,7 @@ def test_the_memo_says_which_way_and_why(part, place, rounded, why):
     assert round_to(part, place) == rounded
     p = {"total": 40000, "part": part, "place": place}
     p |= {"rest": 40000 - part, "rounded": rounded}
-    memo = template_whole_number_part_rounded(p, conv=CAMBRIDGE).subparts[1].memo_steps
+    memo = template_whole_number_part_rounded(p, conv=CAMBRIDGE).subparts[2].memo_steps
     assert why in memo[0]
 
 

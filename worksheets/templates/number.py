@@ -17,6 +17,7 @@ from content.problems.ratio_simplest_form import ratio_simplest_form
 from content.problems.square_multiple_least import square_multiple_least
 from content.problems.unit_fraction_left import unit_fraction_left
 from content.problems.whole_number_part_rounded import whole_number_part_rounded
+from problem_instantiation_tool.number_words import number_in_words
 from worksheets.cards import MemoLine, ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
@@ -51,7 +52,7 @@ def _whole_text(n: int, conv: Conventions) -> str:
 def template_whole_number_part_rounded(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
-    """Compound (shared-stem) card for Cambridge 0580 2025 Specimen P1 1(a) and
+    """Compound (shared-stem) card for Cambridge 0580 2025 Specimen P1 1(a) to
     1(c): a total and a part of it (see
     ``content/problems/whole_number_part_rounded.py``)."""
     total = _whole_text(params["total"], conv)
@@ -74,6 +75,18 @@ def _whole_number_rest(p: dict, *, conv: Conventions) -> PartText:
     return PartText(
         "Work out how many of the books are not fiction.",
         [MemoLine(rf"{total} - {part} = {rest}", engine=1)],
+    )
+
+
+def _whole_number_words(p: dict, *, conv: Conventions) -> PartText:
+    part = p["part"]
+    thousands, rest = divmod(part, 1000)
+    groups = rf"{_whole_tex(part, conv)} = {thousands} \text{{ thousand}}"
+    if rest:
+        groups += rf" + {rest}"
+    return PartText(
+        f"Write the number {_whole_text(part, conv)} in words.",
+        [groups, MemoLine(rf"\text{{{number_in_words(part)}}}", engine=1)],
     )
 
 
@@ -101,6 +114,7 @@ def _whole_number_rounded(p: dict, *, conv: Conventions) -> PartText:
 
 WHOLE_NUMBER_PART_ROUNDED_PARTS = (
     PartSpec("rest", _whole_number_rest, default_marks=1),
+    PartSpec("words", _whole_number_words, default_marks=1),
     PartSpec("rounded", _whole_number_rounded, default_marks=1),
 )
 

@@ -25,6 +25,7 @@ from .exceptions import (
     RoundingRuleError,
     SetPartialRuleError,
 )
+from .number_words import NumberWordsReadError, number_in_words, spoken
 from .points import PointsAttemptError, check_marks, groups_of
 from .points import marks_for as points_marks_for
 from .ratios import RatioReadError, lowest_ratio, read_ratio, same_ratio
@@ -754,6 +755,10 @@ class _StepSpec:
         # ratio: whole numbers a : b in lowest terms (problem_instantiation_tool.ratios)
         if self.kind == "ratio":
             self.canonical = lowest_ratio(canonical)
+        # number_words: a whole number written in words
+        # (problem_instantiation_tool.number_words); the canonical is the number
+        if self.kind == "number_words":
+            self.spoken = spoken(number_in_words(canonical))
 
 
 def _value_facet_ok(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
@@ -953,6 +958,15 @@ def _rate_submitted_step(
         if same_ratio(parts, spec.canonical):
             # the right ratio, not in the simplest form the question asked for
             return MistakeType.semantic_error, 0
+        return MistakeType.computation_error, 0
+
+    if kind == "number_words":
+        try:
+            right = spoken(student_value) == spec.spoken
+        except NumberWordsReadError:
+            right = False
+        if right:
+            return MistakeType.correct, spec.marks_possible
         return MistakeType.computation_error, 0
 
     if kind == "exact_equality":

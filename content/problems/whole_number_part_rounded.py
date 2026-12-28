@@ -1,13 +1,15 @@
 """
-``whole_number_part_rounded`` (Cambridge 0580 2025 Specimen P1 1(a) and 1(c), 1 mark
+``whole_number_part_rounded`` (Cambridge 0580 2025 Specimen P1 1(a) to 1(c), 1 mark
 each): a total and a part of it, both whole numbers in the tens of thousands;
-asked, the rest of the total, and the part rounded to the nearest 10, 100 or 1000.
+asked, the rest of the total, the part written in words, and the part rounded to the
+nearest 10, 100 or 1000.
 
-The method: total − part; then the multiple of the place on each side of the part,
+The method: total − part; the thousands read as a number, then the hundreds, tens
+and units; the multiple of the place on each side of the part,
 and the nearer one (halfway goes up).
 
-**Marks**: B1 each, exact, engine-graded. The source's 1(b), the same number
-written in words (1 mark), is not here yet: it needs a number-to-words canonical.
+**Marks**: B1 each, engine-graded, the numbers exact. In words, "and", commas and
+hyphens are optional but the spelling must be right (a ``number_words`` step).
 
 **The draw.** The total is a whole number of thousands from 12 000 to 50 000 (the
 source: 20 000) and the part any whole number from 10 001 up to it (the source:
@@ -48,7 +50,7 @@ def _gen(rng: random.Random) -> dict:
 whole_number_part_rounded = Problem(
     id="whole_number_part_rounded",
     type_id="whole_number_part_rounded",
-    name="A whole number: what is left of a total, and rounding",
+    name="A whole number: what is left of a total, in words, and rounding",
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
@@ -60,6 +62,12 @@ whole_number_part_rounded = Problem(
             "part": "rest",
         },
         {
+            "kind": "number_words",
+            "marks_possible": 1,
+            "param_key": "part",
+            "part": "words",
+        },
+        {
             "kind": "symbolic_equality",
             "marks_possible": 1,
             "param_key": "rounded",
@@ -68,6 +76,6 @@ whole_number_part_rounded = Problem(
         },
     ],
     corpus_anchor=CorpusAnchor(
-        paper="Cambridge 0580 2025 Specimen P1", question="1", marks=2
+        paper="Cambridge 0580 2025 Specimen P1", question="1", marks=3
     ),
 )
