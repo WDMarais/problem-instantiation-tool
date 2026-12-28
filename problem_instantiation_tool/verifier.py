@@ -30,6 +30,7 @@ from .exceptions import (
     AnswerFormError,
     AttemptValidationError,
     CanonicalResolutionError,
+    OneOfSpecError,
     RoundingRuleError,
     SetPartialRuleError,
 )
@@ -677,6 +678,17 @@ def _normalize_string(value: str, normalize: list[str]) -> str:
     return s
 
 
+def _any_of(canonical: Any) -> tuple[int, ...]:
+    """A ``one_of`` step's own right answers, smallest first, checked."""
+    if not isinstance(canonical, (tuple, list, set, frozenset)) or not all(
+        type(v) is int for v in canonical
+    ):
+        raise OneOfSpecError(canonical)
+    if len(set(canonical)) != len(canonical) or len(canonical) < 2:
+        raise OneOfSpecError(canonical)
+    return tuple(sorted(canonical))
+
+
 class _StepSpec:
     def __init__(self, spec_dict: dict, canonical: Any) -> None:
         self.kind: str = spec_dict.get("kind", "symbolic_equality")
@@ -776,6 +788,9 @@ class _StepSpec:
             self.canonical = clock_times(canonical)
         if self.kind == "time_difference":
             self.canonical = signed_difference(canonical)
+        # one_of: several whole numbers, any one of which is a full answer
+        if self.kind == "one_of":
+            self.canonical = _any_of(canonical)
 
 
 def _value_facet_ok(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
@@ -1006,6 +1021,11 @@ def _rate_submitted_step(
             return MistakeType.correct, spec.marks_possible
         # the right size, the direction wrong or not given: one mark off
         return MistakeType.semantic_error, spec.marks_possible - 1
+
+    if kind == "one_of":
+        if any(_sympy_equal(student_value, right) for right in spec.canonical):
+            return MistakeType.correct, spec.marks_possible
+        return MistakeType.computation_error, 0
 
     if kind == "exact_equality":
         student_norm = _normalize_string(str(student_value), spec.normalize)

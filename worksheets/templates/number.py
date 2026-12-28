@@ -5,10 +5,12 @@ fractions of an amount, the order of operations, negatives and indices.
 
 from __future__ import annotations
 
+import itertools
 import math
 
 import sympy
 
+from content.problems.digit_cards_in_interval import digit_cards_in_interval
 from content.problems.negative_index_value import negative_index_value
 from content.problems.negative_minus_negative import negative_minus_negative
 from content.problems.order_of_operations_sum import order_of_operations_sum
@@ -171,6 +173,38 @@ def template_square_multiple_least(
         ),
         display_math="",
         worked_steps=[*lines, ticked, note] if detail == "full" else [ticked],
+    )
+
+
+# ── place value ──────────────────────────────────────────────────────────────
+
+
+@registers(digit_cards_in_interval)
+def template_digit_cards_in_interval(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0580 2025 Specimen P1 5: four digit cards and an
+    interval, asked one number in it (see
+    ``content/problems/digit_cards_in_interval.py``)."""
+    low, high = params["low"], params["high"]
+    lead, *rest = str(params["answers"][0])
+    made = sorted(int(lead + "".join(p)) for p in itertools.permutations(rest))
+    listed = ",\\; ".join(_whole_tex(n, conv) for n in made)
+    right = r" \text{ or } ".join(_whole_tex(n, conv) for n in params["answers"])
+    working = [
+        rf"\text{{between {_whole_text(low, conv)} and {_whole_text(high, conv)}, "
+        rf"so the first digit is {lead}}}",
+        rf"\text{{in order: }} {listed}",
+    ]
+    ticked = MemoLine(rf"{right} \text{{ (any one)}}", engine=1)
+    return ProblemCard(
+        instruction=(
+            "Each card has one digit on it. Use all four cards, each of them once, to "
+            f"make a number between {_whole_text(low, conv)} and "
+            f"{_whole_text(high, conv)}."
+        ),
+        display_math=r" \quad ".join(rf"\boxed{{{d}}}" for d in params["cards"]),
+        worked_steps=[*working, ticked] if detail == "full" else [ticked],
     )
 
 

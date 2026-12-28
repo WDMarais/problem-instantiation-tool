@@ -126,3 +126,12 @@ class RoundingRuleError(ProblemEngineError):
         super().__init__(rule, reason)
         self.rule = rule
         self.reason = reason
+
+
+class OneOfSpecError(ProblemEngineError):
+    """A ``one_of`` step's own right answers are not two or more different whole
+    numbers. An authoring bug in the content, raised when the step is built."""
+
+    def __init__(self, answers: object) -> None:
+        super().__init__(f"{answers!r} is not two or more different whole numbers")
+        self.answers = answers

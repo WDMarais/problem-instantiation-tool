@@ -535,6 +535,8 @@ def expected_text(slot: dict, spec: dict, expected: Any) -> str:
         return " or ".join(clock_text(t) for t in expected)
     if slot["kind"] == "time_difference":
         return difference_text(expected)
+    if slot["kind"] == "one_of":
+        return " or ".join(str(v) for v in expected)
     if slot["kind"] == "numeric_equality" and _terminates(expected):
         # a measured answer (33 ± 0.3 km) as a decimal, not 321/10
         return _dec_exact(expected, CAMBRIDGE)
