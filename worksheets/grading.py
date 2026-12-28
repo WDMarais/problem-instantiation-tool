@@ -76,6 +76,7 @@ from problem_instantiation_tool.schemas import (
 from problem_instantiation_tool.verifier import accuracy_of, reasons_named, rounded_text
 from worksheets.conventions import CAMBRIDGE
 from worksheets.generate import PROBLEMS
+from worksheets.pads import pad_of
 from worksheets.templates._format import _dec_exact
 from worksheets.variants import _draw, _engine, _entry
 
@@ -404,8 +405,9 @@ def answer_format(problem_id: str) -> list[dict]:
 
     A property of the problem type, not the seed: the part a step belongs to, its
     marks and, for a ``value_and_reason`` step, its split and its reason menu
-    (``id`` and a wording for each). ``suffix`` is the printed part number ("2"
-    for 9.2) where the type is a compound, else None. Raises
+    (``id`` and a wording for each). ``pad`` names the answer pad the step takes
+    (``worksheets.pads``), None where it has none yet. ``suffix`` is the printed part
+    number ("2" for 9.2) where the type is a compound, else None. Raises
     ``ProblemNotFoundError`` for a type we do not have.
     """
     _, card = _draw(_entry(problem_id), 1)
@@ -419,6 +421,7 @@ def answer_format(problem_id: str) -> list[dict]:
             "suffix": suffix.get(step.get("part")),
             "kind": kind,
             "marks": step.get("marks_possible", 1),
+            "pad": pad_of(step),
         }
         if kind == "value_and_reason":
             value_marks = step.get("value_marks", 1)

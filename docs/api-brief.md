@@ -409,6 +409,13 @@ Newest first. The minor number moves when something is added or a request is new
 refused; the major one would move if a request that worked were read differently,
 and none has been.
 
+### 2.2
+
+- `GET /answer_format/{problem_id}`: each step has a `pad`, the kind of answer pad our own
+  page gives it (`number`, `expression`, `ratio`, `clock`, `difference`, `named`,
+  `words`), or `null` where it has none yet. How answers are typed and marked is
+  unchanged.
+
 ### 2.1
 
 - Fourteen new types, for the 0580 Paper 1 specimen's Number questions and four short

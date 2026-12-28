@@ -60,6 +60,7 @@ whole_number_part_rounded = Problem(
             "param_key": "rest",
             "require_exact_form": True,
             "part": "rest",
+            "pad": "number",
         },
         {
             "kind": "number_words",
@@ -73,6 +74,7 @@ whole_number_part_rounded = Problem(
             "param_key": "rounded",
             "require_exact_form": True,
             "part": "rounded",
+            "pad": "number",
         },
     ],
     corpus_anchor=CorpusAnchor(

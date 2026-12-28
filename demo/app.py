@@ -59,9 +59,12 @@ from demo.headers import content_policy, script_hashes
 from placement.page import PATH as CHECK_PATH
 from placement.page import TITLE as CHECK_TITLE
 from placement.page import CheckRequestError, render_shared, render_start, render_step
+from worksheets.answer_page import NoAnswerPadError, render_answer_html
+from worksheets.answer_page import slots as answer_slots
 from worksheets.entry import _SET_JS as ENTRY_SCRIPT
 from worksheets.entry import FORMS as ENTRY_FORMS
 from worksheets.entry import EntryActionError, render_entry_html
+from worksheets.grading import GradeRequestError, SeedOutOfScopeError
 from worksheets.paper import (
     _TABS_JS,
     DRAFT_PAPERS,
@@ -486,6 +489,8 @@ def paper_page(
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
 
 
+# the maths editor of the expression pad, loaded by pad.js where a page has one
+MATHLIVE = "mathlive/mathlive.min.mjs"
 _ENTRY_BODY_LIMIT = 4096  # a dozen short answers; anything bigger is not a student
 
 
@@ -509,6 +514,45 @@ async def entry(problem_id: str, request: Request, seed: Seed = None) -> Respons
         )
     except EntryActionError as e:
         raise HTTPException(400, str(e)) from e
+    return HTMLResponse(_linked_fonts(page))
+
+
+@app.api_route("/answer/{problem_id}", methods=["GET", "POST"])
+async def answer(problem_id: str, request: Request, seed: Seed = None) -> Response:
+    """One question answered on screen with the answer pads (a draft). GET asks it;
+    POST marks what was entered, so no answer reaches the server's log."""
+    if not DRAFTS:
+        raise HTTPException(404, f"no question {problem_id!r} to answer")
+    try:
+        answer_slots(problem_id)
+    except NoAnswerPadError as e:
+        raise HTTPException(404, str(e)) from e
+    if seed is None:
+        return _pin(f"/answer/{problem_id}")
+    typed = None
+    if request.method == "POST":
+        raw = await request.body()
+        if len(raw) > _ENTRY_BODY_LIMIT:
+            raise HTTPException(413, "too much typed for one page")
+        try:
+            typed = {k: v[0] for k, v in parse_qs(raw.decode("utf-8")).items()}
+        except UnicodeDecodeError:
+            raise HTTPException(400, "the form is not UTF-8 text") from None
+    try:
+        page = await run_in_threadpool(
+            GUARD.run,
+            render_answer_html,
+            problem_id,
+            seed,
+            typed,
+            head=f'<link rel="stylesheet" href="{_static("pad.css")}">',
+            script=f'<script type="module" src="{_static("pad.js")}" '
+            f'data-mathlive="{_static(MATHLIVE)}"></script>',
+        )
+    except SeedOutOfScopeError as e:
+        raise HTTPException(404, str(e)) from e
+    except GradeRequestError as e:
+        raise HTTPException(422, str(e)) from e
     return HTMLResponse(_linked_fonts(page))
 
 
