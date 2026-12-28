@@ -40,7 +40,7 @@ linear_both_sides = Problem(
     name="Solve a linear equation with x on both sides",
     artifact_type="practice",
     problem_spec=_gen,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 2},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 2, "pad": "number"},
     corpus_anchor=CorpusAnchor(
         paper="Cambridge 0580 2025 Specimen P1", question="12(b)", marks=2
     ),

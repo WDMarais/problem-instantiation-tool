@@ -1,0 +1,80 @@
+"""
+Which answer pad a graded step takes: the keys a student gets, so that only valid
+input can be entered.
+
+A pad is a property of the problem *type*, never of a draw: what a student is offered
+must not say what the answer is. So a step's ``kind`` picks its pad, and a kind that
+covers more than one sort of answer (``symbolic_equality``: a number or an expression)
+has to be told which, by the step's own ``pad`` entry in its ``verifier_spec``. A step
+with neither has no pad yet, and says so with None.
+
+An expression pad's letters do come from the draw, but from its question: every letter
+the question prints, whether or not the answer has it.
+"""
+
+from __future__ import annotations
+
+import re
+
+from problem_instantiation_tool.exceptions import ProblemEngineError
+from worksheets.cards import ProblemCard
+
+NUMBER = "number"  # one number: digits, point, minus, fraction, mixed number
+EXPRESSION = "expression"  # numbers and the question's letters, with brackets
+RATIO = "ratio"  # two whole numbers with ":" between
+CLOCK = "clock"  # hours and minutes of a 24-hour time
+DIFFERENCE = "difference"  # hours, minutes, ahead or behind
+NAMED = "named"  # a number for each of the question's letters
+WORDS = "words"  # number words
+PADS = frozenset({NUMBER, EXPRESSION, RATIO, CLOCK, DIFFERENCE, NAMED, WORDS})
+
+_PAD_OF_KIND = {
+    "one_of": NUMBER,
+    "common_factor": EXPRESSION,
+    "ratio": RATIO,
+    "clock_time": CLOCK,
+    "time_difference": DIFFERENCE,
+    "named_values": NAMED,
+    "number_words": WORDS,
+}
+
+
+class PadSpecError(ProblemEngineError):
+    """A step names a pad that doesn't exist, or one its kind already decides. An
+    authoring bug in the content."""
+
+
+def pad_of(step: dict) -> str | None:
+    """The pad for one ``verifier_spec`` step, or None where it has none yet."""
+    kind = step.get("kind", "symbolic_equality")
+    given = step.get("pad")
+    if given is None:
+        return _PAD_OF_KIND.get(kind)
+    if given not in PADS:
+        raise PadSpecError(f"no pad {given!r}; one of {sorted(PADS)}")
+    if kind in _PAD_OF_KIND:
+        raise PadSpecError(f"a {kind!r} step's pad is {_PAD_OF_KIND[kind]!r} already")
+    return given
+
+
+_INLINE = re.compile(r"\$([^$]+)\$")
+_NOT_LETTERS = re.compile(
+    r"\\(?:begin|end)\{[^}]*\}(?:\{[^}]*\})?"  # \begin{array}{ll}
+    r"|\\(?:text|mathrm|operatorname)\{[^}]*\}|\\[A-Za-z]+"
+)
+
+
+def printed_letters(card: ProblemCard) -> list[str]:
+    """The letters in a question's maths, in the order it first prints them."""
+    maths = " ".join([*_INLINE.findall(card.instruction), card.display_math])
+    found = re.findall(r"[A-Za-z]", _NOT_LETTERS.sub(" ", maths))
+    # the equations' order, not the instruction's: "make r the subject" of d = 4r + 8
+    in_equation = re.findall(r"[A-Za-z]", _NOT_LETTERS.sub(" ", card.display_math))
+    return list(dict.fromkeys([*in_equation, *found]))
+
+
+def asked_letter(instruction: str) -> str | None:
+    """The one letter an instruction asks for ("Solve for $x$", "Make $r$ the
+    subject"), which the answer line starts with; None where it names no one letter."""
+    named = {m for m in _INLINE.findall(instruction) if re.fullmatch("[A-Za-z]", m)}
+    return named.pop() if len(named) == 1 else None

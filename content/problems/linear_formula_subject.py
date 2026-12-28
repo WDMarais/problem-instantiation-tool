@@ -40,7 +40,11 @@ linear_formula_subject = Problem(
     name="Make a letter the subject of a linear formula",
     artifact_type="practice",
     problem_spec=_gen,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 2},
+    verifier_spec={
+        "kind": "symbolic_equality",
+        "marks_possible": 2,
+        "pad": "expression",
+    },
     corpus_anchor=CorpusAnchor(
         paper="Cambridge 0580 2025 Specimen P1", question="19", marks=2
     ),
