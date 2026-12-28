@@ -105,6 +105,30 @@ def test_a_display_wider_than_a_phone_scrolls_in_its_own_box(phone):
     assert table.evaluate("e => e.scrollWidth > e.clientWidth")  # still all there
 
 
+@pytest.mark.parametrize("width", [390, 600, 667, 780])
+def test_a_true_size_drawing_shrinks_to_a_narrow_screen(browser, width):
+    # 0580 P4's Q2 prints its construction to size, 146 mm wide: at 390 px the memo's
+    # copy widened the page to 609 px, and at 600 px (a phone on its side) to 677 px
+    context = browser.new_context(
+        viewport={"width": width, "height": 700}, is_mobile=True, has_touch=True
+    )
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.goto(ORIGIN + "/paper/0580_2025_specimen_p4?seed=1")
+    for tab, figure in (
+        ("q2", "#q2 .slot-graph svg"),
+        ("memo", "#m2 .memo-figure svg"),
+    ):
+        page.select_option(".qnav select", tab)
+        column = page.locator(figure).evaluate(
+            "e => [e.getBoundingClientRect().right,"
+            " e.parentElement.getBoundingClientRect().right]"
+        )
+        assert column[0] <= column[1] + 1, tab
+        assert _sideways(page) == 0, tab
+    context.close()
+
+
 def test_a_keyboard_reaches_the_displays_that_scroll_and_only_those(phone):
     # one of Q1's displays runs past the column: a keyboard can scroll it only once
     # it takes focus, and the displays that fit add no tab stop

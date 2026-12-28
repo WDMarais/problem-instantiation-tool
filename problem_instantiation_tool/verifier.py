@@ -9,6 +9,7 @@ from typing import Any
 
 import sympy
 
+from .algebra_answers import factored_pair, named_values, split_factor, split_named
 from .choices import (
     ChoiceAttemptError,
     ChoiceSpecError,
@@ -18,15 +19,26 @@ from .choices import (
     full_count,
     marks_for,
 )
+from .clock import (
+    ClockReadError,
+    clock_times,
+    direction,
+    read_clock,
+    read_difference,
+    signed_difference,
+)
 from .exceptions import (
     AnswerFormError,
     AttemptValidationError,
     CanonicalResolutionError,
+    OneOfSpecError,
     RoundingRuleError,
     SetPartialRuleError,
 )
+from .number_words import NumberWordsReadError, number_in_words, spoken
 from .points import PointsAttemptError, check_marks, groups_of
 from .points import marks_for as points_marks_for
+from .ratios import RatioReadError, lowest_ratio, read_ratio, same_ratio
 from .schemas import (
     MistakeType,
     ProvidedStep,
@@ -667,6 +679,47 @@ def _normalize_string(value: str, normalize: list[str]) -> str:
     return s
 
 
+def _rate_common_factor(spec: "_StepSpec", student: Any) -> tuple[MistakeType, int]:
+    """A pair (factor, bracket), its text, or any other expression, which has no
+    factor taken out. An equal answer not fully factorised is the wrong form."""
+    factor, bracket = spec.canonical
+    if isinstance(student, str) and (split := split_factor(student)) is not None:
+        student = split
+    taken_out = isinstance(student, (tuple, list)) and len(student) == 2
+    value = student[0] * _to_sympy(student[1]) if taken_out else student
+    if not _sympy_equal(value, factor * bracket):
+        return MistakeType.computation_error, 0
+    if taken_out and abs(student[0]) == factor:
+        return MistakeType.correct, spec.marks_possible
+    return MistakeType.semantic_error, 0
+
+
+def _rate_named_values(spec: "_StepSpec", student: Any) -> tuple[MistakeType, int]:
+    """Every value right earns the marks; one right, or a full set that satisfies one
+    of the equations, earns one (Cambridge's A1, or its SC1)."""
+    if isinstance(student, str):
+        student = split_named(student)
+    if not isinstance(student, dict):
+        return MistakeType.computation_error, 0
+    wanted = spec.canonical
+    right = wanted.right(student)
+    if right == len(wanted.values) == len(student):
+        return MistakeType.correct, spec.marks_possible
+    some = right > 0 or wanted.fits_an_equation(student)
+    return MistakeType.computation_error, 1 if some else 0
+
+
+def _any_of(canonical: Any) -> tuple[int, ...]:
+    """A ``one_of`` step's own right answers, smallest first, checked."""
+    if not isinstance(canonical, (tuple, list, set, frozenset)) or not all(
+        type(v) is int for v in canonical
+    ):
+        raise OneOfSpecError(canonical)
+    if len(set(canonical)) != len(canonical) or len(canonical) < 2:
+        raise OneOfSpecError(canonical)
+    return tuple(sorted(canonical))
+
+
 class _StepSpec:
     def __init__(self, spec_dict: dict, canonical: Any) -> None:
         self.kind: str = spec_dict.get("kind", "symbolic_equality")
@@ -703,6 +756,9 @@ class _StepSpec:
         # part earns all of its own. Wrong, the earlier steps keep their own marks.
         self.part: str | None = spec_dict.get("part")
         self.implies_earlier: bool = spec_dict.get("implies_earlier", False)
+        # the same, from part of the marks: the least number of its marks at which
+        # the step implies the earlier ones (Cambridge: "B2 for the size alone", of 3)
+        self.implies_from: int | None = spec_dict.get("implies_from")
         # rounded_equality: the accuracy asked for and the true value it rounds
         self.accuracy = accuracy_of(spec_dict)
         self.accept = accept_of(spec_dict)
@@ -750,6 +806,28 @@ class _StepSpec:
         if self.kind == "points":
             self.canonical = groups_of(canonical)
             check_marks(self.canonical, self.marks_possible)
+        # ratio: whole numbers a : b in lowest terms (problem_instantiation_tool.ratios)
+        if self.kind == "ratio":
+            self.canonical = lowest_ratio(canonical)
+        # number_words: a whole number written in words
+        # (problem_instantiation_tool.number_words); the canonical is the number
+        if self.kind == "number_words":
+            self.spoken = spoken(number_in_words(canonical))
+        # clock_time and time_difference (problem_instantiation_tool.clock): minutes
+        # after midnight, any of several right; signed minutes, + for ahead
+        if self.kind == "clock_time":
+            self.canonical = clock_times(canonical)
+        if self.kind == "time_difference":
+            self.canonical = signed_difference(canonical)
+        # one_of: several whole numbers, any one of which is a full answer
+        if self.kind == "one_of":
+            self.canonical = _any_of(canonical)
+        # common_factor and named_values (problem_instantiation_tool.algebra_answers):
+        # a factor and its bracket kept apart; the solution of simultaneous equations
+        if self.kind == "common_factor":
+            self.canonical = factored_pair(canonical)
+        if self.kind == "named_values":
+            self.canonical = named_values(canonical)
 
 
 def _value_facet_ok(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
@@ -936,6 +1014,59 @@ def _rate_submitted_step(
 
     if kind == "mcq":
         if str(student_value) == str(spec.canonical):
+            return MistakeType.correct, spec.marks_possible
+        return MistakeType.computation_error, 0
+
+    if kind == "ratio":
+        try:
+            parts = read_ratio(student_value)
+        except RatioReadError:
+            return MistakeType.computation_error, 0
+        if parts == spec.canonical:
+            return MistakeType.correct, spec.marks_possible
+        if same_ratio(parts, spec.canonical):
+            # the right ratio, not in the simplest form the question asked for
+            return MistakeType.semantic_error, 0
+        return MistakeType.computation_error, 0
+
+    if kind == "number_words":
+        try:
+            right = spoken(student_value) == spec.spoken
+        except NumberWordsReadError:
+            right = False
+        if right:
+            return MistakeType.correct, spec.marks_possible
+        return MistakeType.computation_error, 0
+
+    if kind == "clock_time":
+        try:
+            right = read_clock(student_value) in spec.canonical
+        except ClockReadError:
+            right = False
+        if right:
+            return MistakeType.correct, spec.marks_possible
+        return MistakeType.computation_error, 0
+
+    if kind == "time_difference":
+        try:
+            size, named = read_difference(student_value)
+        except ClockReadError:
+            return MistakeType.computation_error, 0
+        if size != abs(spec.canonical):
+            return MistakeType.computation_error, 0
+        if named == direction(spec.canonical):
+            return MistakeType.correct, spec.marks_possible
+        # the right size, the direction wrong or not given: one mark off
+        return MistakeType.semantic_error, spec.marks_possible - 1
+
+    if kind == "common_factor":
+        return _rate_common_factor(spec, student_value)
+
+    if kind == "named_values":
+        return _rate_named_values(spec, student_value)
+
+    if kind == "one_of":
+        if any(_sympy_equal(student_value, right) for right in spec.canonical):
             return MistakeType.correct, spec.marks_possible
         return MistakeType.computation_error, 0
 
@@ -1133,15 +1264,22 @@ class VerifierChain:
         """``ratings`` with the steps a fully correct ``implies_earlier`` step
         implies (the earlier steps of its part) raised to their full marks. A step
         right only on the student's own earlier values (``ca_correct``) implies
-        nothing: its marks are the follow-through, not the earlier work."""
+        nothing: its marks are the follow-through, not the earlier work. A step with
+        ``implies_from`` implies them from that many of its marks up."""
         implied: set[int] = set()
         for r in ratings:
             spec = self._step_specs[r.index]
-            if (
+            in_full = (
                 spec.implies_earlier
                 and r.mistake_type is MistakeType.correct
                 and r.marks_awarded == r.marks_possible
-            ):
+            )
+            in_part = (
+                spec.implies_from is not None
+                and r.mistake_type is not MistakeType.ca_correct
+                and r.marks_awarded >= spec.implies_from
+            )
+            if in_full or in_part:
                 implied |= {
                     i for i in range(r.index) if self._step_specs[i].part == spec.part
                 }

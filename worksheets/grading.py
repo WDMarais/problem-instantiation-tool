@@ -47,6 +47,24 @@ from typing import Any
 import sympy
 
 from content.scope_predicates import PREDICATES
+from problem_instantiation_tool.algebra_answers import (
+    factored_text,
+    split_factor,
+    split_named,
+)
+from problem_instantiation_tool.clock import (
+    ClockReadError,
+    clock_text,
+    difference_text,
+    read_clock,
+    read_difference,
+)
+from problem_instantiation_tool.number_words import (
+    NumberWordsReadError,
+    number_in_words,
+    spoken,
+)
+from problem_instantiation_tool.ratios import RatioReadError, ratio_text, read_ratio
 from problem_instantiation_tool.schemas import (
     MistakeType,
     SolutionAttempt,
@@ -251,6 +269,90 @@ def read_value(text: str | int | float, *, decimal_comma: bool = True) -> sympy.
 _NUMERAL = re.compile(r"\d[\d.]*")
 
 
+def read_ratio_value(text: str | int | float) -> tuple[int, ...]:
+    """A typed ratio, ``3 : 4``, as its parts: matched by a pattern, never evaluated.
+
+    Raises ``UnreadableValueError`` for anything else, and ``ValueOverLimitError``
+    past ``LIMITS``, as ``read_value`` does."""
+    if not isinstance(text, str):
+        raise UnreadableValueError(f"{text!r} is not a ratio")
+    if len(text) > LIMITS["length"]:
+        raise ValueOverLimitError("length", f"{len(text)} characters")
+    longest = max((len(m) for m in re.findall(r"\d+", text)), default=0)
+    if longest > LIMITS["digits"]:
+        raise ValueOverLimitError("digits", f"a number of {longest} digits")
+    try:
+        return read_ratio(text)
+    except RatioReadError as e:
+        raise UnreadableValueError(e.reason) from e
+
+
+def read_number_words(text: str | int | float) -> str:
+    """A typed number in words, checked to be words and handed on as typed: the
+    verifier compares its letters and never evaluates it.
+
+    Raises ``UnreadableValueError`` for digits or signs, and ``ValueOverLimitError``
+    past the length limit."""
+    if isinstance(text, str) and len(text) > LIMITS["length"]:
+        raise ValueOverLimitError("length", f"{len(text)} characters")
+    try:
+        spoken(text)
+    except NumberWordsReadError as e:
+        raise UnreadableValueError(e.reason) from e
+    return text
+
+
+def read_clock_value(kind: str, text: str | int | float) -> str:
+    """A typed time of day (``21 45``) or time difference (``4 hours 30 minutes
+    ahead``), checked to read as one and handed on as typed: the verifier reads it
+    again by the same patterns, never evaluating it.
+
+    Raises ``UnreadableValueError`` for anything else, and ``ValueOverLimitError``
+    past ``LIMITS``, as ``read_value`` does."""
+    if isinstance(text, str):
+        if len(text) > LIMITS["length"]:
+            raise ValueOverLimitError("length", f"{len(text)} characters")
+        longest = max((len(m) for m in re.findall(r"\d+", text)), default=0)
+        if longest > LIMITS["digits"]:
+            raise ValueOverLimitError("digits", f"a number of {longest} digits")
+    elif kind == "clock_time" and isinstance(text, int):
+        text = str(text)  # 2145 sent as a number
+    try:
+        (read_clock if kind == "clock_time" else read_difference)(text)
+    except ClockReadError as e:
+        raise UnreadableValueError(e.reason) from e
+    return text
+
+
+def read_factored(text: str | int | float, *, decimal_comma: bool = True) -> Any:
+    """``3(3x + 4)`` as ``(3, 3x + 4)``, which SymPy would multiply out; anything else
+    as ``read_value`` reads it. The bracket goes through ``read_value`` too."""
+    if isinstance(text, str) and len(text) <= LIMITS["length"]:
+        split = split_factor(unicodedata.normalize("NFKC", text))
+        if split is not None:
+            try:
+                bracket = read_value(split[1], decimal_comma=decimal_comma)
+                return int(read_value(str(split[0]))), bracket
+            except UnreadableValueError:
+                pass  # 3(x + 1)(x + 2): brackets, but not one bracket
+    return read_value(text, decimal_comma=decimal_comma)
+
+
+def read_named_values(
+    text: str | int | float, *, decimal_comma: bool = True
+) -> dict[str, sympy.Expr]:
+    """``x = 4, y = -2`` as its values by letter, each read by ``read_value``.
+
+    Raises ``UnreadableValueError`` where the text is not letters with values, and
+    ``ValueOverLimitError`` past ``LIMITS``."""
+    if isinstance(text, str) and len(text) > LIMITS["length"]:
+        raise ValueOverLimitError("length", f"{len(text)} characters")
+    named = split_named(text) if isinstance(text, str) else None
+    if named is None:
+        raise UnreadableValueError(f"{text!r} is not letters with values (x = 4)")
+    return {k: read_value(v, decimal_comma=decimal_comma) for k, v in named.items()}
+
+
 def _exact_number(m: re.Match) -> str:
     """An e-notation number written out exactly, as the grammar reads numbers:
     ``1e-5`` as ``(1/100000)``, ``2.5e3`` as ``2500``. The power is held to the
@@ -357,6 +459,21 @@ def _terminates(value: Any) -> bool:
     return den == 1
 
 
+def _read(kind: str, raw: str | int | float, decimal_comma: bool) -> Any:
+    """A typed answer read as its step's kind of value."""
+    if kind == "ratio":
+        return read_ratio_value(raw)
+    if kind == "number_words":
+        return read_number_words(raw)
+    if kind in ("clock_time", "time_difference"):
+        return read_clock_value(kind, raw)
+    if kind == "common_factor":
+        return read_factored(raw, decimal_comma=decimal_comma)
+    if kind == "named_values":
+        return read_named_values(raw, decimal_comma=decimal_comma)
+    return read_value(raw, decimal_comma=decimal_comma)
+
+
 def _submitted(slot: dict, answer: Any, decimal_comma: bool) -> tuple[Any, bool]:
     """One answer entry as the value the verifier grades, and whether the typed
     value could be read at all (``decimal_comma`` as ``read_value`` takes it)."""
@@ -370,7 +487,7 @@ def _submitted(slot: dict, answer: Any, decimal_comma: bool) -> tuple[Any, bool]
     if not isinstance(raw, str | int | float) or isinstance(raw, bool):
         raise GradeRequestError(f"{where}: 'value' is a string or a number")
     try:
-        value, read = read_value(raw, decimal_comma=decimal_comma), True
+        value, read = _read(slot["kind"], raw, decimal_comma), True
     except UnreadableValueError:
         value, read = _NEVER_EQUAL, False
     except ValueOverLimitError as e:
@@ -448,6 +565,20 @@ def expected_text(slot: dict, spec: dict, expected: Any) -> str:
     if slot["kind"] == "rounded_equality":
         # the rounded answer, as the paper wants it written
         return rounded_text(expected, accuracy_of(spec))
+    if slot["kind"] == "ratio":
+        return ratio_text(expected)
+    if slot["kind"] == "number_words":
+        return number_in_words(expected)
+    if slot["kind"] == "clock_time":
+        return " or ".join(clock_text(t) for t in expected)
+    if slot["kind"] == "time_difference":
+        return difference_text(expected)
+    if slot["kind"] == "common_factor":
+        return factored_text(expected)
+    if slot["kind"] == "named_values":
+        return expected.text
+    if slot["kind"] == "one_of":
+        return " or ".join(str(v) for v in expected)
     if slot["kind"] == "numeric_equality" and _terminates(expected):
         # a measured answer (33 ± 0.3 km) as a decimal, not 321/10
         return _dec_exact(expected, CAMBRIDGE)
