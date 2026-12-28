@@ -64,7 +64,7 @@ from worksheets.variants import Variant, variants
 # in every reply under /api, errors included; docs/api-brief.md "Changelog" says what
 # each one changed. The minor number moves when something is added or newly refused,
 # the major one when a request that worked would now be read differently.
-API_VERSION = "1.3"
+API_VERSION = "2.0"
 MAX_SEEDS = 200  # per request: every one of them is a live generation
 MAX_SEED_DIGITS = 9  # a seed is a number to type, not a payload
 # a /grade body at its largest (30 answers of 200-character values and 300-character

@@ -409,6 +409,20 @@ Newest first. The minor number moves when something is added or a request is new
 refused; the major one would move if a request that worked were read differently,
 and none has been.
 
+### 2.0
+
+- Requests that named these are now read differently, hence the major number. In the
+  five families that multiply out (parabola_from_graph, parabola_from_turning_point,
+  parabola_properties, cubic_double_root, cubic_level_model) an expansion's results
+  are its coefficients, highest power first, and the results `answer`, `f_expanded`,
+  `h_expanded` and `V_expanded` are gone: `GET /models/{problem_id}` has the new
+  names. `cubic.expand` keeps its name and now gives four coefficients. The brackets
+  no longer count as their own expansion in `/check`.
+- The op `parabola.expand` is split by what is multiplied out:
+  `parabola.expand_factored` (two brackets) and `parabola.expand_vertex_form` (a
+  bracket squared).
+- `nonlinear_simultaneous_words` has a step model.
+
 ### 1.3
 
 - A `422` for a field of the wrong type no longer repeats what you sent (`input`);
