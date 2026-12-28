@@ -409,6 +409,15 @@ Newest first. The minor number moves when something is added or a request is new
 refused; the major one would move if a request that worked were read differently,
 and none has been.
 
+### 2.1
+
+- Fourteen new types, for the 0580 Paper 1 specimen's Number questions and four short
+  algebra ones (see `GET /problems`).
+- `/grade` takes seven new kinds of step answer, each described under `answers[i].value`:
+  `ratio` (`3 : 4`), `number_words`, `clock_time`, `time_difference` (with `ahead` or
+  `behind`), `one_of`, `common_factor` (`3(3x + 4)`) and `named_values`
+  (`x = 4, y = -2`). Nothing that was accepted before is read differently.
+
 ### 2.0
 
 - Requests that named these are now read differently, hence the major number. In the
