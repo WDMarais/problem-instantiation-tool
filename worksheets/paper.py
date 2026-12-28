@@ -796,6 +796,11 @@ body.tabbed .qsection.active { display: block; }
               padding: 1px 4px; border-radius: 3px; margin-left: 2mm; }
 .memo-badge.static { background: var(--badge-bg); color: var(--badge-ink); }
 
+/* a screen narrower than the A4 sheet (a phone, upright or on its side, or a small
+   tablet): a diagram, in a question or under its memo lines, shrinks to the column */
+@media screen and (max-width: 210mm) {
+    :is(.slot-graph, .memo-figure) svg { max-width: 100%; height: auto; }
+}
 /* a phone: the column is the screen, without the margins and gutters an A4 page
    needs. Screen only, so print and PDF are unchanged. */
 @media screen and (max-width: 560px) {
@@ -804,8 +809,6 @@ body.tabbed .qsection.active { display: block; }
     .paper-id { white-space: nowrap; }
     .slot { padding: 2.5mm 9mm 2.5mm 11mm; }
     .slot.depth-3 { margin-left: 3mm; }
-    /* a diagram, in a question or under its memo lines, shrinks to the column */
-    :is(.slot-graph, .memo-figure) svg { max-width: 100%; height: auto; }
     /* a display wider than the column (a data table: maths won't wrap an array)
        scrolls in its own box, as a memo step does, rather than widening the page */
     .slot-eq { overflow-x: auto; overflow-y: hidden; }
