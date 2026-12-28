@@ -27,6 +27,7 @@ from .exceptions import (
 )
 from .points import PointsAttemptError, check_marks, groups_of
 from .points import marks_for as points_marks_for
+from .ratios import RatioReadError, lowest_ratio, read_ratio, same_ratio
 from .schemas import (
     MistakeType,
     ProvidedStep,
@@ -750,6 +751,9 @@ class _StepSpec:
         if self.kind == "points":
             self.canonical = groups_of(canonical)
             check_marks(self.canonical, self.marks_possible)
+        # ratio: whole numbers a : b in lowest terms (problem_instantiation_tool.ratios)
+        if self.kind == "ratio":
+            self.canonical = lowest_ratio(canonical)
 
 
 def _value_facet_ok(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
@@ -937,6 +941,18 @@ def _rate_submitted_step(
     if kind == "mcq":
         if str(student_value) == str(spec.canonical):
             return MistakeType.correct, spec.marks_possible
+        return MistakeType.computation_error, 0
+
+    if kind == "ratio":
+        try:
+            parts = read_ratio(student_value)
+        except RatioReadError:
+            return MistakeType.computation_error, 0
+        if parts == spec.canonical:
+            return MistakeType.correct, spec.marks_possible
+        if same_ratio(parts, spec.canonical):
+            # the right ratio, not in the simplest form the question asked for
+            return MistakeType.semantic_error, 0
         return MistakeType.computation_error, 0
 
     if kind == "exact_equality":

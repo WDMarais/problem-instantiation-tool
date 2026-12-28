@@ -13,6 +13,7 @@ from content.problems.negative_index_value import negative_index_value
 from content.problems.negative_minus_negative import negative_minus_negative
 from content.problems.order_of_operations_sum import order_of_operations_sum
 from content.problems.percentage_missing_part import percentage_missing_part
+from content.problems.ratio_simplest_form import ratio_simplest_form
 from content.problems.square_multiple_least import square_multiple_least
 from content.problems.unit_fraction_left import unit_fraction_left
 from content.problems.whole_number_part_rounded import whole_number_part_rounded
@@ -204,6 +205,28 @@ def template_unit_fraction_left(
         ),
         display_math="",
         worked_steps=full,
+    )
+
+
+@registers(ratio_simplest_form)
+def template_ratio_simplest_form(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """The card for Cambridge 0580 2025 Specimen P1 6: a ratio of two whole numbers
+    to cancel (see ``content/problems/ratio_simplest_form.py``)."""
+    first, second = params["first"], params["second"]
+    p, q = params["simplest"]
+    factor = first // p
+    ticked = MemoLine(rf"{first} : {second} = {p} : {q}", engine=1)
+    working = [
+        rf"\text{{highest common factor of }} {first} \text{{ and }} {second}"
+        rf"\text{{: }} {factor}",
+        rf"{first} \div {factor} = {p}, \quad {second} \div {factor} = {q}",
+    ]
+    return ProblemCard(
+        instruction="Simplify this ratio fully.",
+        display_math=rf"{first} : {second}",
+        worked_steps=[*working, ticked] if detail == "full" else [ticked],
     )
 
 

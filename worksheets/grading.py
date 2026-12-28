@@ -47,6 +47,7 @@ from typing import Any
 import sympy
 
 from content.scope_predicates import PREDICATES
+from problem_instantiation_tool.ratios import RatioReadError, ratio_text, read_ratio
 from problem_instantiation_tool.schemas import (
     MistakeType,
     SolutionAttempt,
@@ -251,6 +252,24 @@ def read_value(text: str | int | float, *, decimal_comma: bool = True) -> sympy.
 _NUMERAL = re.compile(r"\d[\d.]*")
 
 
+def read_ratio_value(text: str | int | float) -> tuple[int, ...]:
+    """A typed ratio, ``3 : 4``, as its parts: matched by a pattern, never evaluated.
+
+    Raises ``UnreadableValueError`` for anything else, and ``ValueOverLimitError``
+    past ``LIMITS``, as ``read_value`` does."""
+    if not isinstance(text, str):
+        raise UnreadableValueError(f"{text!r} is not a ratio")
+    if len(text) > LIMITS["length"]:
+        raise ValueOverLimitError("length", f"{len(text)} characters")
+    longest = max((len(m) for m in re.findall(r"\d+", text)), default=0)
+    if longest > LIMITS["digits"]:
+        raise ValueOverLimitError("digits", f"a number of {longest} digits")
+    try:
+        return read_ratio(text)
+    except RatioReadError as e:
+        raise UnreadableValueError(e.reason) from e
+
+
 def _exact_number(m: re.Match) -> str:
     """An e-notation number written out exactly, as the grammar reads numbers:
     ``1e-5`` as ``(1/100000)``, ``2.5e3`` as ``2500``. The power is held to the
@@ -357,6 +376,13 @@ def _terminates(value: Any) -> bool:
     return den == 1
 
 
+def _read(kind: str, raw: str | int | float, decimal_comma: bool) -> Any:
+    """A typed answer read as its step's kind of value."""
+    if kind == "ratio":
+        return read_ratio_value(raw)
+    return read_value(raw, decimal_comma=decimal_comma)
+
+
 def _submitted(slot: dict, answer: Any, decimal_comma: bool) -> tuple[Any, bool]:
     """One answer entry as the value the verifier grades, and whether the typed
     value could be read at all (``decimal_comma`` as ``read_value`` takes it)."""
@@ -370,7 +396,7 @@ def _submitted(slot: dict, answer: Any, decimal_comma: bool) -> tuple[Any, bool]
     if not isinstance(raw, str | int | float) or isinstance(raw, bool):
         raise GradeRequestError(f"{where}: 'value' is a string or a number")
     try:
-        value, read = read_value(raw, decimal_comma=decimal_comma), True
+        value, read = _read(slot["kind"], raw, decimal_comma), True
     except UnreadableValueError:
         value, read = _NEVER_EQUAL, False
     except ValueOverLimitError as e:
@@ -448,6 +474,8 @@ def expected_text(slot: dict, spec: dict, expected: Any) -> str:
     if slot["kind"] == "rounded_equality":
         # the rounded answer, as the paper wants it written
         return rounded_text(expected, accuracy_of(spec))
+    if slot["kind"] == "ratio":
+        return ratio_text(expected)
     if slot["kind"] == "numeric_equality" and _terminates(expected):
         # a measured answer (33 ± 0.3 km) as a decimal, not 321/10
         return _dec_exact(expected, CAMBRIDGE)

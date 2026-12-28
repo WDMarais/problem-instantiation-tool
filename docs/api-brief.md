@@ -331,7 +331,7 @@ nothing, not even the token.
 | `problem_id` | at most 100 characters, one of the library's ids (`404`) |
 | `seed` | a whole number, at least 1; a seed whose draw the type's own check refuses is a `422` |
 | `answers` | a list, one entry per graded step in `answer_format` order (at most 30; the largest type has 14) |
-| `answers[i].value` | a string or a number, read by a whitelist (numbers, one-letter names, `+ − × ÷`, powers, brackets, `sqrt`, e-notation such as `1e-5`), never evaluated; text outside it scores as unreadable (`value_read: false`). Inside it, at most 200 characters, 60 digits in one number, nesting 20 deep, powers with numerator and denominator at most 10 and no power of a power, and at most about 200 terms when expanded (`(a+b+c+d)**10` is 286) |
+| `answers[i].value` | a string or a number, read by a whitelist (numbers, one-letter names, `+ − × ÷`, powers, brackets, `sqrt`, e-notation such as `1e-5`), never evaluated; text outside it scores as unreadable (`value_read: false`). Inside it, at most 200 characters, 60 digits in one number, nesting 20 deep, powers with numerator and denominator at most 10 and no power of a power, and at most about 200 terms when expanded (`(a+b+c+d)**10` is 286). A step of kind `ratio` takes `3 : 4` instead: whole numbers with `:` between, matched by a pattern, under the same length and digits limits |
 | `answers[i].reason` | free text, at most 300 characters, matched against the accepted wordings (substring matching, nothing run) |
 | `answers[i].reason_id` | a string; one off the menu is a wrong reason, not an error |
 | `reveal` | a boolean |
