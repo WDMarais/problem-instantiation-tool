@@ -9,6 +9,7 @@ import traceback
 from datetime import date
 
 import pytest
+from botocore.stub import Stubber
 
 from accounts import limits, mail
 from accounts.errors import (
@@ -838,6 +839,22 @@ def test_ses_is_asked_to_send_one_plain_mail_to_one_address():
     assert simple["Subject"]["Data"] == "Your login link"
     assert list(simple["Body"]) == ["Text"]
     assert "https://x.org/me/link#t" in simple["Body"]["Text"]["Data"]
+
+
+def test_amazons_own_library_takes_the_request_and_its_refusal(monkeypatch):
+    """botocore checks the request against its description of SES; nothing is sent."""
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "none")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "none")
+    client = mail.ses_client()
+    assert client.meta.region_name == "af-south-1"
+    letter = mail.unused("a@x.org")
+    with Stubber(client) as ses:
+        ses.add_response("send_email", {"MessageId": "1"})
+        mail.SesMailer(client).send(letter)
+        ses.add_client_error("send_email", "MessageRejected", "a@x.org")
+        with pytest.raises(MailNotSentError, match="^MessageRejected$"):
+            mail.SesMailer(client).send(letter)
+        ses.assert_no_pending_responses()
 
 
 def test_a_refusal_by_ses_names_its_code_and_not_the_address():

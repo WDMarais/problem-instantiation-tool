@@ -119,7 +119,7 @@ profile; the browser is never trusted.
 ## To settle before it is switched on
 
 - The user's go/no-go (8 January), the final wording, and `/help`'s privacy text first.
-- A setting that uses `mail.SesMailer`, and the AWS library it needs. A mailer that
+- A setting that uses `mail.SesMailer(mail.ses_client())`. A mailer that
   delivers can't be set up without the site's fixed address for its links
   (`setup.Accounts`); only the local stand-in takes the request's Host. The box's role
   should be allowed `ses:SendEmail` only, from the one sender address. SES must keep no
