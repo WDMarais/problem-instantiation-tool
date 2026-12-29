@@ -25,6 +25,7 @@ from placement.sequences_check import (
     UNSURE,
     Outcome,
     SequencesCheckError,
+    cannot,
     decode,
     encode,
     item,
@@ -184,8 +185,20 @@ def test_a_blank_takes_nothing_from_a_line_that_was_marked():
 def test_nothing_right_credits_nothing():
     done = []
     while (key := next_question(done)) is not None:
-        done.append(skipped(key))
+        done.append(cannot(key))
     assert {s.state for s in result(done).values()} == {MISSED, UNSURE}
+
+
+def test_a_skip_is_never_right_never_missed_and_never_kept():
+    done = []
+    while (key := next_question(done)) is not None:
+        done.append(skipped(key))
+        assert records(done[-1], 26) == []
+    assert len(done) == len(QUESTIONS), "a skipped sum still asks the one after it"
+    assert {s.state for s in result(done).values()} == {UNSURE}
+    # and it doesn't soften a miss elsewhere
+    got = result(_done(geo_term=(UNSURE, UNSURE), geo_sum=(MISSED, MISSED)))
+    assert got["series.geo.sum"].state == MISSED
 
 
 def test_the_state_goes_round_and_a_made_up_one_is_refused():
@@ -233,6 +246,32 @@ def test_a_whole_check_through_the_site():
     assert {r["skill"] for r in kept} == {f"node:{a}" for a in ASKED}
     said = html.unescape(re.sub(r"<[^>]+>", " ", got.text))
     assert not re.search(r"you('d| would| will) pass", said)
+
+
+def _last_page(**buttons):
+    """The result page, pressing "cannot" on every question but these."""
+    got = _post(do="start")
+    for key in QUESTIONS:
+        if "so_far" not in got.text:
+            break
+        so_far = re.search(r'name="so_far" value="([rmu.]*)"', got.text)[1]
+        got = _post(do=buttons.get(key, "cannot"), so_far=so_far)
+    return got.text
+
+
+def test_the_result_opens_with_the_one_step_to_start_with():
+    page = _last_page(arith_term="skip")
+    heads = re.findall(r"<h2>(.*?)</h2>", page)
+    assert heads[:3] == ["Start with this", "Missed", "Not sure yet"]
+    assert "question below" in page.replace("\n", " ")
+
+
+def test_skipping_everything_says_what_to_do_and_keeps_nothing():
+    page = _last_page(**dict.fromkeys(QUESTIONS, "skip"))
+    heads = re.findall(r"<h2>(.*?)</h2>", page)
+    assert heads[:2] == ["What to do next", "Not sure yet"]
+    assert "Missed" not in heads and "Right" not in heads
+    assert 'id="check-results">[]<' in page
 
 
 @pytest.mark.parametrize("typed", ["2 3", "x + 1", "1/0", "__import__('os')", "$5$"])

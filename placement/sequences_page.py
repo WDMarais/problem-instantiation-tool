@@ -36,6 +36,7 @@ from placement.sequences_check import (
     Outcome,
     Said,
     SequencesCheckError,
+    cannot,
     decode,
     encode,
     item,
@@ -83,7 +84,8 @@ def read_lines(it: Item, form: Mapping[str, str]) -> dict[str, Any]:
     got = {ln.name: _read(ln, typed[ln.name]) for ln in it.lines if typed[ln.name]}
     if not got:
         raise AnswerUnreadError(
-            "Type the lines you can do. If you can't do any, press the other button."
+            "Type the lines you can do. If you can't do any, press "
+            "'I can't do any of this one'."
         )
     return got
 
@@ -148,7 +150,7 @@ _ANSWER_NOTE = {
 _MARK = {
     RIGHT: '<span class="good">✓ Right</span>',
     MISSED: '<span class="bad">✗ Not right</span>',
-    UNSURE: "<span>? Can't tell</span>",
+    UNSURE: "<span>? Not sure yet</span>",
 }
 
 
@@ -223,8 +225,10 @@ def _question_page(
         # Enter in a box presses the form's first button
         + '<div class="actions">'
         '<button class="main" name="do" value="answer">Check my lines</button>'
-        '<button name="do" value="skip">I can\'t do any of this one</button>'
-        "</div></form>"
+        '<button name="do" value="cannot">I can\'t do any of this one</button>'
+        '<button name="do" value="skip">Skip this one</button>'
+        '</div><p class="small">What you skip shows as <q>not sure yet</q>, even if '
+        "you know how to do it.</p></form>"
     )
     return _document("".join(out), script)
 
@@ -250,11 +254,13 @@ def _moves(title: str, note: str, moves: Mapping[str, Said]) -> str:
 def _next(missed: Sequence[str], unsure: Sequence[str]) -> str:
     # the first missed move that no other missed one sits under: where to start
     start = [n for n in missed if not SEQUENCES.below(n) & set(missed)]
+    title = "What to do next"
     if start:
+        title = "Start with this"
         does = SEQUENCES.nodes[start[0]].does
         what = (
-            f"<p>Start with this one: <b>{html.escape(does)}</b>. Open the working of "
-            "its question above, do it again on paper without looking, then take this "
+            f"<p><b>{html.escape(does[0].upper() + does[1:])}</b>. Open the working of "
+            "its question below, do it again on paper without looking, then take this "
             "check again: the numbers will be new.</p>"
         )
     elif unsure:
@@ -269,7 +275,7 @@ def _next(missed: Sequence[str], unsure: Sequence[str]) -> str:
             "next.</p>"
         )
     return (
-        f"<h2>What to do next</h2>{what}"
+        f"<h2>{title}</h2>{what}"
         f'<div class="actions"><a class="button main" href="{REPORT}">See my report</a>'
         f'<a class="button" href="{PATH}">Take it again with new numbers</a></div>'
     )
@@ -289,17 +295,17 @@ def _result_page(seed: int, done: Sequence[Outcome], script: str) -> str:
     return _document(
         f"<h1>{TITLE}</h1>"
         f"{_kept(done[-1], seed)}"
+        + _next(list(missed), list(unsure))
         + _moves("Missed", "These are the steps to work on.", missed)
         + _moves(
             "Not sure yet",
-            "Left blank, not asked, right once and wrong once, or lost behind an "
-            "earlier line.",
+            "Left blank, skipped, not asked, right once and wrong once, or lost behind "
+            "an earlier line.",
             unsure,
         )
         + _moves("Right", "You did these.", having(RIGHT))
         + _last(done[-1], seed)
         + f'<h2>The questions</h2><ul class="moves">{workings}</ul>'
-        + _next(list(missed), list(unsure))
         + '<p class="small">This was one short check, so one slip can look like a gap. '
         "It says nothing about a whole exam paper, or about the parts of sequences it "
         "didn't ask, such as sigma notation.</p>",
@@ -325,7 +331,9 @@ def render_step(form: Mapping[str, str], *, script: str = "") -> str:
     do = form.get("do", "")
     if do == "start" and not done:
         return _question_page(seed, done, key, {}, script)
-    if do == "skip":
+    if do == "cannot":
+        outcome = cannot(key)
+    elif do == "skip":
         outcome = skipped(key)
     elif do == "answer":
         it = item(key, seed)

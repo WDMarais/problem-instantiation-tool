@@ -10,7 +10,7 @@ miss says where it was. Each line is marked on the student's own earlier lines
 
 "Not sure yet" (``UNSURE``) is what we say whenever a line doesn't settle the move:
 
-- it was left blank, or not asked;
+- it was left blank or skipped, or not asked;
 - it is wrong, but so was (or is blank) a line above it, and we can't work out what this
   line should have been from what was typed;
 - two questions asked the move and it went both ways.
@@ -197,10 +197,17 @@ def mark(it: Item, typed: Mapping[str, Any]) -> Outcome:
     return Outcome(it.key, tuple(said))
 
 
-def skipped(key: str) -> Outcome:
+def cannot(key: str) -> Outcome:
     """The outcome when the student says they can't do any of it: a miss on every line.
     Someone who can do a line types it, and leaves the others blank."""
     return Outcome(key, (MISSED,) * len(QUESTIONS[key].lines))
+
+
+def skipped(key: str) -> Outcome:
+    """The outcome when the student passes the question over, for any reason: nothing is
+    settled. It is never right, however sure they are, and as nothing is kept of it, it
+    can't clear an earlier miss."""
+    return Outcome(key, (UNSURE,) * len(QUESTIONS[key].lines))
 
 
 def next_question(done: Sequence[Outcome]) -> str | None:
