@@ -48,6 +48,7 @@ from accounts.records import Record, key, record
 from accounts.setup import Accounts, accounts
 from accounts.store import SESSION_MAX, Link, Profile, Session
 from accounts.wording import CONSENT, CONSENT_NOW, TUTOR_TERMS, TUTOR_TERMS_NOW
+from demo import shell
 
 log = logging.getLogger(__name__)
 
@@ -66,21 +67,30 @@ _esc = html.escape
 # ── pages ─────────────────────────────────────────────────────────────────────
 
 
-def _page(title: str, body: str, status: int = 200) -> HTMLResponse:
-    # <!--nav-->: the site's own navigation fills this in once it has landed
+def _page(title: str, body: str, status: int = 200, script: str = "") -> HTMLResponse:
     return HTMLResponse(
-        '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>{_esc(title)} · Chunking Tools</title>"
-        '<link rel="stylesheet" href="/static/home.css">'
-        '<link rel="stylesheet" href="/static/me.css"></head><body><!--nav-->'
-        f'<main class="help me"><h1>{_esc(title)}</h1>{body}</main></body></html>',
+        shell.page(
+            title,
+            f'<div class="me">{body}</div>',
+            area=shell.ME,
+            head='<link rel="stylesheet" href="/static/me.css">',
+            script=script,
+        ),
         status_code=status,
     )
 
 
-def _notice(title: str, text: str, status: int = 200, more: str = "") -> HTMLResponse:
-    return _page(title, f"<p>{_esc(text)}</p>{more}", status)
+# results.js is the report's, and the only thing that touches the device's list
+_SYNC_JS = (
+    '<script src="/static/results.js" defer></script>'
+    '<script src="/static/sync.js" defer></script>'
+)
+
+
+def _notice(
+    title: str, text: str, status: int = 200, more: str = "", script: str = ""
+) -> HTMLResponse:
+    return _page(title, f"<p>{_esc(text)}</p>{more}", status, script)
 
 
 _LOGIN_AGAIN = '<p><a href="/me/login">Get a login link</a></p>'
@@ -239,12 +249,14 @@ def _hidden(csrf: str, **fields: str) -> str:
     )
 
 
-def _form_page(visitor: Visitor, title: str, body: Callable[[str], str]) -> Response:
+def _form_page(
+    visitor: Visitor, title: str, body: Callable[[str], str], script: str = ""
+) -> Response:
     """A page whose forms carry this browser's token; *body* is given it."""
     fresh_cookie = visitor.csrf is None
     if fresh_cookie:
         visitor.form_secret = secrets.token_urlsafe(32)
-    page = _page(title, body(visitor.csrf))
+    page = _page(title, body(visitor.csrf), script=script)
     if fresh_cookie:
         _cookie(page, FORM_COOKIE, visitor.form_secret, None)
     return page
@@ -399,8 +411,8 @@ def link_page(visitor: AnyVisitor) -> Response:
             '<label>Paste the whole link from the email<input name="token" '
             'autocomplete="off" maxlength="300" required></label>'
             "<button>Go on</button></form>"
-            '<script src="/static/me.js" defer></script>'
         ),
+        script='<script src="/static/me.js" defer></script>',
     )
 
 
@@ -445,7 +457,13 @@ def enter(on: On, visitor: AnyVisitor, form: Form) -> Response:
 @router.post("/logout")
 def log_out(on: On, visitor: LoggedIn, form: Form) -> Response:
     on.store.log_out(visitor.token, everywhere=form.get("everywhere") == "yes")
-    response = _notice("Logged out", "You are logged out on this device.")
+    clear = form.get("clear") == "yes"
+    response = _notice(
+        "Logged out",
+        "You are logged out on this device.",
+        more='<p id="clear-device">Its results are cleared too.</p>' if clear else "",
+        script=_SYNC_JS if clear else "",
+    )
     response.delete_cookie(SESSION_COOKIE, path="/", secure=True, httponly=True)
     return response
 
@@ -665,7 +683,11 @@ def account_page(on: On, visitor: LoggedIn) -> Response:
             + '<p><a href="/me/tutor">For tutors: invite a student</a></p>'
             f'<form method="post" action="/me/logout">{_hidden(csrf)}'
             '<label class="tick"><input type="checkbox" name="everywhere" value="yes">'
-            " On all my devices</label><button>Log out</button></form>"
+            " On all my devices</label>"
+            '<label class="tick"><input type="checkbox" name="clear" value="yes">'
+            " Clear the results on this device, for a phone or computer others use. "
+            "Any you haven't saved to a profile are lost.</label>"
+            "<button>Log out</button></form>"
             "<h2>Delete this account</h2><p>This deletes your address, and every "
             "profile you are the parent or guardian of. It can't be undone.</p>"
             f'<form method="post" action="/me/account/delete">{_hidden(csrf)}'
@@ -746,7 +768,8 @@ def profile_page(pid: str, on: On, visitor: LoggedIn) -> Response:
             )
         here = visitor.session.device_profile == p.id
         out += "<h2>This device</h2>" + (
-            "<p>Results on this device are saved to this profile.</p>"
+            '<p id="sync-state">Results on this device are saved to this profile '
+            "whenever you open this page.</p>"
             if here
             else "<p>To save practice from this device here, say so. What is on the "
             "device already goes along, so check that it is this student's.</p>"
@@ -792,7 +815,8 @@ def profile_page(pid: str, on: On, visitor: LoggedIn) -> Response:
             "</p>" + form(csrf, "delete", f"{_TYPE_DELETE}<button>Delete it</button>")
         )
 
-    return _form_page(visitor, p.label, body)
+    here = visitor.session.device_profile == p.id
+    return _form_page(visitor, p.label, body, _SYNC_JS if here else "")
 
 
 @router.post("/profile/{pid}/device")
@@ -869,7 +893,11 @@ def saved(on: On, device: Device) -> Response:
     visitor, profile = device
     records = on.store.results(visitor.session.account_id, profile)
     return JSONResponse(
-        {"csrf": visitor.csrf, "results": [r.as_json() for r in records]}
+        {
+            "csrf": visitor.csrf,
+            "profile": profile,
+            "results": [r.as_json() for r in records],
+        }
     )
 
 

@@ -56,15 +56,18 @@ set of characters; the site's CSP allows no inline script but its own hashes.
 **Using us to spam.** A mail repeats nothing anyone typed, a nickname or a tutor's
 address included. Limits (`accounts/limits.py`): a parent's address 2 a day whoever
 asks, one client 20 confirmations an hour, a tutor 40 a day, 500 mails a day over all. A
-parent can refuse for good. One recipient per mail; an address with a comma, space,
+parent can refuse for good. nginx also holds the forms that mail to 30 requests a minute
+per address. One recipient per mail; an address with a comma, space,
 newline or non-ASCII is refused.
 
 **Finding out who has an account.** The login reply is the same for a known and an
 unknown address, the limit counts both, and the mail goes out after the reply.
 
 **Someone holding a phone that is logged in.** Downloading and deleting need a login from
-the last hour. A device's results go nowhere until someone there chooses the profile, so
-a sibling's results aren't swept up by a login.
+the last hour. A device's results go nowhere until someone there joins it to a profile.
+A device joined to a second profile sends that one only what the first hadn't already
+saved (`static/sync.js`). Results never saved anywhere can't be told apart, so the join
+button says that what is on the device goes along. Logging out offers to clear them.
 
 **Someone who gets the database file.** Tokens and session ids are SHA-256 of 256 random
 bits, so the file logs nobody in. Addresses, nicknames and results are in the clear. The
@@ -95,6 +98,9 @@ profile; the browser is never trusted.
 8. **A student can delete the profile without the parent.** Deliberate: it is their data.
 9. **SQLite's journal** is deleted, not overwritten, so disk forensics may find old rows.
 10. **Students of 18 and over** have no route yet: every profile needs a parent.
+
+11. **Sync runs only on the profile's page,** when it is opened. Until then results are on
+    the device alone, and clearing the browser loses them.
 
 ## To settle before it is switched on
 

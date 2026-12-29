@@ -21,6 +21,7 @@ import demo.me as me
 from accounts.mail import FolderMailer
 from accounts.setup import Accounts
 from accounts.store import DAY, HOUR, Store
+from demo import shell
 
 app = FastAPI()
 app.include_router(me.router)
@@ -375,9 +376,9 @@ def test_no_page_is_kept_or_runs_an_inline_script(site):
     ):
         r = parent.http.get(at)
         assert r.headers["cache-control"] == "no-store", at
-        assert "<script>" not in r.text and not re.search(
-            r"<[a-z][^<>]*\son[a-z]+=", r.text
-        )
+        inline = re.findall(r"<script>.*?</script>", r.text)
+        assert set(inline) <= {shell.THEME_PICKED, shell.FRAMED}
+        assert not re.search(r"<[a-z][^<>]*\son[a-z]+=", r.text)
 
 
 def test_a_nickname_is_shown_as_text(site):

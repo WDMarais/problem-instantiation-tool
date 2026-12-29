@@ -411,9 +411,16 @@ def test_results_are_saved_replaced_and_removed(store):
         TODAY,
     )
     assert store.save(account, profile, [first, marked], []) == [first, marked]
-    assert store.save(account, profile, [again], []) == [again, marked]
+    assert store.save(account, profile, [again], []) == [marked, again]
     assert store.save(account, profile, [], [(again.source, again.skill)]) == [marked]
     assert store.results(account, profile) == [marked]
+
+
+def test_results_keep_the_order_they_were_done_in(store):
+    account, profile, _ = _family(store)
+    a, b, c = (record({**RAW, "from": f"check/{n}"}, TODAY) for n in "zya")
+    store.save(account, profile, [a, b], [])
+    assert store.save(account, profile, [c, a], []) == [b, c, a]
 
 
 def test_a_profile_holds_only_so_many(store):

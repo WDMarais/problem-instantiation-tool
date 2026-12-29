@@ -139,6 +139,7 @@ CREATE TABLE results (
     got INTEGER,
     out_of INTEGER,
     scaffolded INTEGER NOT NULL,
+    seq INTEGER NOT NULL,  -- the order they were done in, as the device's list has it
     PRIMARY KEY (profile_id, source, skill)
 ) STRICT, WITHOUT ROWID;
 
@@ -746,8 +747,7 @@ class Store:
                 scaffolded=bool(r["scaffolded"]),
             )
             for r in db.execute(
-                "SELECT * FROM results WHERE profile_id = ? ORDER BY day, source, "
-                "skill",
+                "SELECT * FROM results WHERE profile_id = ? ORDER BY seq",
                 (profile,),
             )
         ]
@@ -767,8 +767,12 @@ class Store:
                 "DELETE FROM results WHERE profile_id = ? AND source = ? AND skill = ?",
                 [(profile, *key) for key in removed],
             )
+            last = db.execute(
+                "SELECT coalesce(max(seq), 0) FROM results WHERE profile_id = ?",
+                (profile,),
+            ).fetchone()[0]
             db.executemany(
-                "INSERT OR REPLACE INTO results VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT OR REPLACE INTO results VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 [
                     (
                         profile,
@@ -779,8 +783,9 @@ class Store:
                         r.how,
                         *(r.marks or (None, None)),
                         int(r.scaffolded),
+                        seq,
                     )
-                    for r in put
+                    for seq, r in enumerate(put, last + 1)
                 ],
             )
             out = self._results(db, profile)

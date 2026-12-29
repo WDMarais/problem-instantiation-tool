@@ -1,6 +1,5 @@
 /* The account pages (demo/me.py), over home.css. */
-.me { max-width: 640px; padding-top: 28px; padding-bottom: 48px; font-family: var(--ui); }
-.me h1 { font-size: 26px; line-height: 1.25; margin-bottom: 14px; }
+.me { max-width: 640px; padding-bottom: 48px; font-family: var(--ui); }
 .me h2 { font-size: 18px; margin: 28px 0 8px; }
 .me p, .me ul, .me form { margin: 10px 0; }
 .me ul { padding-left: 22px; }
