@@ -418,6 +418,10 @@ and none has been.
 - `/check` and `/grade` read a number to a whole power above 10 (e.g. `(1/3)^13`) while
   the result stays within 60 digits; it was refused before. Letters keep the limit of 10.
   Nothing accepted before is read differently.
+- A whole-number answer is marked exactly: 3268 no longer passes for 3267 (it was within
+  the 0.1% a rounded decimal is allowed). A step that sets a tolerance of its own keeps
+  it, and fractions and surds still take a rounded decimal. This is the one change in
+  2.3 that refuses an answer accepted before.
 
 ### 2.2
 
