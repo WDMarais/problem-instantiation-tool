@@ -64,9 +64,15 @@ arith_series_term_sum_sigma = Problem(
     # Three answer marks; the paper layer adds the hand-marked lines (equating
     # Tₙ, substituting into Sₙ, substituting into S_N − S_(m−1)).
     verifier_spec=[
-        _step("numeric_equality", "n_term", "term"),
-        _step("symbolic_equality", "sum_expr", "sum_formula", answer_form="sum"),
-        _step("numeric_equality", "sigma", "sigma"),
+        _step("numeric_equality", "n_term", "term", pad="number"),
+        _step(
+            "symbolic_equality",
+            "sum_expr",
+            "sum_formula",
+            answer_form="sum",
+            pad="expression",
+        ),
+        _step("numeric_equality", "sigma", "sigma", pad="number"),
     ],
     corpus_anchor=CorpusAnchor(
         paper="2026 May/June P1",

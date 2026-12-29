@@ -12,8 +12,9 @@ canonicals; per paper × seed, every rendered slot. One file per record:
 ``tests/snapshots/compound/<id>.json`` and ``compound/papers/<paper>.json``, so a
 test reads only its own and a change re-pins only its own.
 
-A verifier step's ``part`` key is stripped before recording: tagging steps with
-their sub-part is metadata the refactor adds, not a change in what is graded.
+A verifier step's ``part``, ``pad`` and ``asks`` keys are stripped before recording:
+which sub-part a step belongs to, the keys its answer is typed with and the label on its
+box are not a change in what is graded.
 
 Regenerate (only when a change is *meant* to alter output, and say so):
 
@@ -42,6 +43,7 @@ SNAPSHOTS = Path(__file__).parent / "snapshots" / "compound"
 PAPER_SNAPSHOTS = SNAPSHOTS / "papers"
 
 SEEDS = range(30)
+UNGRADED_KEYS = ("part", "pad", "asks")
 PAPERS = {"2025_mj_p1": _MJ2025_P1, "2025_mj_p2": _MJ2025_P2}
 PAPER_SEEDS = range(3)
 
@@ -111,7 +113,7 @@ def _compound_record(engine: Engine, pid: str, seed: int) -> dict:
             "card": _card_record(template(inst.params, detail="full")),
             "card_short": _card_record(template(inst.params, detail="short")),
             "verifier_steps": [
-                {k: v for k, v in s.items() if k != "part"} for s in steps
+                {k: v for k, v in s.items() if k not in UNGRADED_KEYS} for s in steps
             ],
             "canonicals": [str(c) for c in inst.verifier.canonicals],
         }

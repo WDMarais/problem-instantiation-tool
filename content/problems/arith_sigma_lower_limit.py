@@ -121,12 +121,13 @@ def model(p: dict) -> ProblemModel:
     )
 
 
-def _step(key: str, part: str, marks: int = 1) -> dict:
+def _step(key: str, part: str, marks: int = 1, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": marks,
         "param_key": key,
         "part": part,
+        **extra,
     }
 
 
@@ -137,10 +138,15 @@ arith_sigma_lower_limit = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("diff", "diff", marks=2),
-        _step("n_terms", "k"),
-        _step("last", "k"),
-        _step("k", "k"),
+        _step("diff", "diff", marks=2, pad="number"),
+        _step(
+            "n_terms",
+            "k",
+            pad="expression",
+            asks="the number of terms, in terms of $k$",
+        ),
+        _step("last", "k", pad="number", asks="the last term"),
+        _step("k", "k", pad="number", asks="$k$"),
     ],
     corpus_anchor=CorpusAnchor(paper="2025 November P1", question="2.2", marks=7),
 )

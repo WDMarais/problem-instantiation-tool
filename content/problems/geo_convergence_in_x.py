@@ -76,7 +76,12 @@ geo_convergence_in_x = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "r"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "r",
+            "pad": "expression",
+        },
         {"kind": "set_solution", "marks_possible": 2, "param_key": "values"},
     ],
 )

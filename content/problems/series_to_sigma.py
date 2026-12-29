@@ -108,6 +108,11 @@ series_to_sigma = Problem(
     problem_spec=_gen,
     verifier_spec=[
         {"kind": "symbolic_equality", "marks_possible": 2, "param_key": "T_n"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "upper"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "upper",
+            "pad": "number",
+        },
     ],
 )

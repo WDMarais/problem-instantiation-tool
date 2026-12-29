@@ -123,7 +123,7 @@ def model(p: dict) -> ProblemModel:
     )
 
 
-def _step(key: str, marks: int) -> dict:
+def _step(key: str, marks: int, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": marks,
@@ -131,6 +131,7 @@ def _step(key: str, marks: int) -> dict:
         # a decimal is right to 0,005, however large the sum: the default 0,1% band
         # would take 3 268 for 3 267
         "rel_tol": 1e-9,
+        **extra,
     }
 
 
@@ -141,8 +142,8 @@ geo_series_sigma = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("first", 1),
-        _step("n_terms", 1),
-        _step("answer", 2),
+        _step("first", 1, pad="number", asks="the first term"),
+        _step("n_terms", 1, pad="number", asks="the number of terms"),
+        _step("answer", 2, pad="number", asks="the value"),
     ],
 )

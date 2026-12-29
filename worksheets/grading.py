@@ -93,7 +93,9 @@ LIMITS = {
     "length": 200,  # characters: an answer, not an essay
     "digits": 60,  # in one number (an exact rational the reveal prints runs to 41)
     "depth": 20,  # nesting of the expression
-    "exponent": 10,  # a power's numerator and denominator, and no power of a power
+    # a power's numerator and denominator, and no power of a power; a whole power of a
+    # number may go past it while the result stays inside "digits": (1/3)^13
+    "exponent": 10,
     "terms": 200,  # what the value would expand to
 }
 
@@ -176,6 +178,19 @@ _BINARY = {
 }
 
 
+def _short_power(base: sympy.Expr, exponent: sympy.Rational) -> bool:
+    """Whether a number to a whole power stays inside the ``digits`` limit, told
+    without working the power out."""
+    if not (base.is_Rational and exponent.is_Integer):
+        return False
+    size = max(abs(base.p), base.q)
+    return (
+        size > 1
+        and abs(exponent.p) <= 4 * LIMITS["digits"]  # 2**199 has 60 digits
+        and abs(exponent.p) * math.log10(size) < LIMITS["digits"]
+    )
+
+
 def _walk(node: ast.AST) -> sympy.Expr:
     if isinstance(node, ast.Expression):
         return _walk(node.body)
@@ -201,10 +216,11 @@ def _walk(node: ast.AST) -> sympy.Expr:
         exponent = _walk(node.right)
         if not exponent.is_Rational:
             raise UnreadableValueError("a power is a whole number or a fraction")
-        top = LIMITS["exponent"]
-        if abs(exponent.p) > top or exponent.q > top:
+        base, top = _walk(node.left), LIMITS["exponent"]
+        past = abs(exponent.p) > top or exponent.q > top
+        if past and not _short_power(base, exponent):
             raise ValueOverLimitError("exponent", f"a power of {exponent}")
-        return _walk(node.left) ** exponent
+        return base**exponent
     if (
         isinstance(node, ast.Call)
         and isinstance(node.func, ast.Name)

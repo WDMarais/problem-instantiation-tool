@@ -68,12 +68,13 @@ def _gen(rng: random.Random) -> dict:
     return drawn(ps, [a + i * d - p * value for i, p in enumerate(ps)])
 
 
-def _step(key: str, marks: int) -> dict:
+def _step(key: str, marks: int, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": marks,
         "param_key": key,
         "rel_tol": 1e-9,  # x exactly, or a decimal right to 0,005
+        **extra,
     }
 
 
@@ -83,5 +84,9 @@ arith_terms_in_x = Problem(
     name="Find x from three consecutive terms of an arithmetic sequence",
     artifact_type="practice",
     problem_spec=_gen,
-    verifier_spec=[_step("gap_1", 1), _step("gap_2", 1), _step("x", 1)],
+    verifier_spec=[
+        _step("gap_1", 1, pad="expression", asks="$T_2 - T_1$"),
+        _step("gap_2", 1, pad="expression", asks="$T_3 - T_2$"),
+        _step("x", 1, pad="number", asks="$x$"),
+    ],
 )

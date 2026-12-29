@@ -118,12 +118,13 @@ def model(p: dict) -> ProblemModel:
     )
 
 
-def _step(key: str, part: str) -> dict:
+def _step(key: str, part: str, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": 1,
         "param_key": key,
         "part": part,
+        **extra,
     }
 
 
@@ -134,9 +135,10 @@ geo_series_in_t = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("r", "term"),
-        _step("term", "term"),
-        _step("s_inf", "s_inf"),
+        _step("r", "term", pad="number", asks="$r$"),
+        # up to 19 digits as a fraction: typed as a power
+        _step("term", "term", pad="expression", asks="the term"),
+        _step("s_inf", "s_inf", pad="number"),
     ],
     corpus_anchor=CorpusAnchor(paper="2025 November P1", question="2.1", marks=8),
 )

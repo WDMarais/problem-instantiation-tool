@@ -140,13 +140,14 @@ def _gen(rng: random.Random) -> dict:
     )
 
 
-def _step(key: str, part: str, marks: int = 1) -> dict:
+def _step(key: str, part: str, marks: int = 1, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": marks,
         "param_key": key,
         "part": part,
         "rel_tol": 1e-9,  # a decimal is right to 0,005, however large
+        **extra,
     }
 
 
@@ -157,18 +158,19 @@ interleaved_sequences_in_x = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("next_x", "next"),
-        _step("next_num", "next"),
-        _step("T_n", "general", 2),
-        _step("j", "far_term"),
-        _step("r", "far_term"),
+        _step("next_x", "next", pad="expression", asks="the next term"),
+        _step("next_num", "next", pad="number", asks="the term after that"),
+        _step("T_n", "general", 2, pad="expression"),
+        _step("j", "far_term", pad="number", asks="its place among the numbers"),
+        _step("r", "far_term", pad="number", asks="$r$"),
         # (1/q)^j is smaller than the 0,005 a decimal is allowed
-        _step("far", "far_term") | {"require_exact_form": True},
-        _step("n_x", "x"),
-        _step("n_num", "x"),
-        _step("sum_x", "x"),
-        _step("sum_num", "x"),
-        _step("x", "x"),
+        _step("far", "far_term", pad="expression", asks="the term")
+        | {"require_exact_form": True},
+        _step("n_x", "x", pad="number", asks="how many terms have $x$"),
+        _step("n_num", "x", pad="number", asks="how many are numbers"),
+        _step("sum_x", "x", pad="expression", asks="the sum of the terms with $x$"),
+        _step("sum_num", "x", pad="number", asks="the sum of the numbers"),
+        _step("x", "x", pad="number", asks="$x$"),
     ],
     corpus_anchor=CorpusAnchor(paper="2023 May/June P1", question="2.2", marks=13),
 )

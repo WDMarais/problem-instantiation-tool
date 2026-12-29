@@ -161,12 +161,13 @@ def model(p: dict) -> ProblemModel:
     )
 
 
-def _step(key: str, part: str) -> dict:
+def _step(key: str, part: str, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": 1,
         "param_key": key,
         "part": part,
+        **extra,
     }
 
 
@@ -178,10 +179,10 @@ quad_pattern_context_max = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("next", "next"),
-        _step("n_max", "max"),
-        _step("max", "max"),
-        _step("again", "again"),
+        _step("next", "next", pad="number"),
+        _step("n_max", "max", pad="number", asks="$n$ at the maximum"),
+        _step("max", "max", pad="number", asks="the maximum"),
+        _step("again", "again", pad="number"),
     ],
     corpus_anchor=CorpusAnchor(paper="2025 November P1", question="3", marks=10),
 )

@@ -104,7 +104,7 @@ find_term = Problem(
     name="Calculate a specific term Tₙ of a geometric sequence",
     artifact_type="practice",
     problem_spec=_gen_find_term,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 2},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 2, "pad": "number"},
 )
 
 
@@ -136,7 +136,7 @@ find_missing = Problem(
     name="Find the positive geometric mean between two terms",
     artifact_type="practice",
     problem_spec=_gen_find_missing,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 2},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 2, "pad": "number"},
 )
 
 
@@ -174,7 +174,7 @@ find_n = Problem(
     name="Find which term of a geometric sequence equals a given value",
     artifact_type="practice",
     problem_spec=_gen_find_n,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3, "pad": "number"},
 )
 
 
@@ -205,8 +205,20 @@ next_terms = Problem(
     artifact_type="practice",
     problem_spec=_gen_next_terms,
     verifier_spec=[
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "next_1"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "next_2"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "next_1",
+            "pad": "number",
+            "asks": "the next term",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "next_2",
+            "pad": "number",
+            "asks": "the term after that",
+        },
     ],
 )
 
@@ -243,8 +255,20 @@ from_two_terms = Problem(
     artifact_type="practice",
     problem_spec=_gen_from_two_terms,
     verifier_spec=[
-        {"kind": "symbolic_equality", "marks_possible": 2, "param_key": "r"},
-        {"kind": "symbolic_equality", "marks_possible": 2, "param_key": "a"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 2,
+            "param_key": "r",
+            "pad": "number",
+            "asks": "$r$",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 2,
+            "param_key": "a",
+            "pad": "number",
+            "asks": "$a$",
+        },
     ],
 )
 

@@ -144,12 +144,13 @@ def _gen(rng: random.Random) -> dict:
     return {**drawn, **replay(blank, OPS)}
 
 
-def _step(key: str, part: str) -> dict:
+def _step(key: str, part: str, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": 1,
         "param_key": key,
         "part": part,
+        **extra,
     }
 
 
@@ -160,9 +161,19 @@ quad_pattern_show = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("f_last", "show_term"),
-        _step("dT", "show_monotone"),
-        _step("n_bound", "show_monotone"),
+        _step(
+            "f_last",
+            "show_term",
+            pad="number",
+            asks="the last first difference you add",
+        ),
+        _step("dT", "show_monotone", pad="expression", asks="$T_n'$"),
+        _step(
+            "n_bound",
+            "show_monotone",
+            pad="number",
+            asks="the value of $n$ where $T_n'$ is 0",
+        ),
     ],
     corpus_anchor=CorpusAnchor(paper="2023 November P1", question="2.2", marks=8),
 )
