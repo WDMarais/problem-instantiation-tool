@@ -2,7 +2,32 @@
 :root {
     --ink: #111; --muted: #555; --faint: #6b6b6b; --rule: #e3e3e3;
     --ground: #f4f4f1; --panel: #fff; --accent: #2563EB; --accent-soft: #e8eefc;
+    --on-accent: #fff; --accent-strong: #1d4ed8; --rule-soft: #f0f0ee; --fresh: #fff8d6;
+    --text: #333; --chip-on: #fff;
     --ui: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+/* dark: the system's choice until the reader picks one (pit-theme); the shades of the
+   tool and the papers. Screen only, so a page prints light. */
+@media screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --ink: #e5e5e5; --muted: #a8a8a8; --faint: #9c9c9c; --rule: #2d3139;
+        --ground: #0e1013; --panel: #1a1d22; --accent: #7aa2f7; --accent-soft: #1e2a44;
+        --on-accent: #0e1013; --accent-strong: #9bb8fa; --rule-soft: #2a2e35;
+        --fresh: #3a3310; --text: #d4d4d4; --chip-on: #141414;
+    }
+    :root:not([data-theme="light"]) .graph svg { background: #fff; border-radius: 4px; }
+}
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --ink: #e5e5e5; --muted: #a8a8a8; --faint: #9c9c9c; --rule: #2d3139;
+        --ground: #0e1013; --panel: #1a1d22; --accent: #7aa2f7; --accent-soft: #1e2a44;
+        --on-accent: #0e1013; --accent-strong: #9bb8fa; --rule-soft: #2a2e35;
+        --fresh: #3a3310; --text: #d4d4d4; --chip-on: #141414;
+    }
+    /* figures keep their own (printed) colours, on a light card */
+    :root[data-theme="dark"] .graph svg { background: #fff; border-radius: 4px; }
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -15,7 +40,7 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 
 .hero { padding: 36px 0 20px; }
 .hero h1 { font-size: clamp(24px, 4.2vw, 34px); line-height: 1.2; max-width: 30ch; }
-.lede { margin-top: 12px; font-size: 17px; color: #333; max-width: 60ch; }
+.lede { margin-top: 12px; font-size: 17px; color: var(--text); max-width: 60ch; }
 .hero-go {
     display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 18px;
     font: 15px var(--ui); color: var(--muted);
@@ -55,29 +80,29 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 .student { display: flex; gap: 10px; align-items: center; font: 14px var(--ui); color: var(--muted); }
 .student b { color: var(--ink); font-variant-numeric: tabular-nums; }
 #next {
-    padding: 7px 14px; border: 0; color: #fff; background: var(--accent);
+    padding: 7px 14px; border: 0; color: var(--on-accent); background: var(--accent);
 }
-#next:hover { background: #1d4ed8; }
+#next:hover { background: var(--accent-strong); }
 
 .chips {
     display: flex; gap: 6px; padding: 10px 14px; overflow-x: auto;
     border-bottom: 1px solid var(--rule);
 }
 .chips button {
-    flex: none; padding: 4px 10px; border: 1px solid var(--rule); background: var(--panel);
+    color: var(--ink); flex: none; padding: 4px 10px; border: 1px solid var(--rule); background: var(--panel);
 }
-.chips button[aria-pressed="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
+.chips button[aria-pressed="true"] { color: var(--chip-on); background: var(--ink); border-color: var(--ink); }
 
 .question { padding: 8px 18px 14px; min-height: 260px; transition: opacity .15s; }
 .question.loading { opacity: .45; }
 .question.fresh { animation: fresh 1.1s ease-out; }
-@keyframes fresh { from { background: #fff8d6; } to { background: transparent; } }
+@keyframes fresh { from { background: var(--fresh); } to { background: transparent; } }
 .question .error, .question .busy { padding: 20px 0; color: var(--muted); font-family: var(--ui); }
 
 .stem { padding: 10px 0 6px; }
 .part {
     display: grid; grid-template-columns: 3.2em 1fr auto; gap: 0 8px;
-    padding: 10px 0; border-top: 1px solid #f0f0ee;
+    padding: 10px 0; border-top: 1px solid var(--rule-soft);
 }
 .stem + .part { border-top: 0; }
 .part .body { min-width: 0; }
@@ -90,7 +115,7 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 .memo-tag {
     display: inline-block; margin-right: 8px; padding: 0 6px; vertical-align: 2px;
     font: 600 10.5px/1.7 var(--ui); letter-spacing: .06em; text-transform: uppercase;
-    color: #1d4ed8; background: var(--accent-soft); border-radius: 4px;
+    color: var(--accent-strong); background: var(--accent-soft); border-radius: 4px;
 }
 .memo details { margin-top: 4px; color: var(--ink); }
 .memo summary { font: 13px var(--ui); color: var(--muted); cursor: pointer; width: max-content; }
@@ -105,19 +130,19 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 36px 0 12px;
 }
 .why h2 { font-size: 18px; line-height: 1.3; margin-bottom: 6px; }
-.why p { color: #333; font-size: 15.5px; }
+.why p { color: var(--text); font-size: 15.5px; }
 
 .cta { padding: 20px 0 32px; }
 .primary {
     display: inline-block; padding: 11px 22px; border-radius: 8px;
-    font: 600 16px var(--ui); color: #fff; background: var(--accent); text-decoration: none;
+    font: 600 16px var(--ui); color: var(--on-accent); background: var(--accent); text-decoration: none;
 }
 .cta p { margin-top: 10px; color: var(--muted); font-size: 15px; }
 
 .news { padding: 8px 0 40px; max-width: 680px; }
 .news h2 { font-size: 20px; margin-bottom: 8px; }
 .news ul { list-style: none; }
-.news li { padding: 8px 0; border-top: 1px solid var(--rule); font-size: 15.5px; color: #333; }
+.news li { padding: 8px 0; border-top: 1px solid var(--rule); font-size: 15.5px; color: var(--text); }
 .news time {
     display: block; font: 600 12px/1.6 var(--ui); letter-spacing: .04em; color: var(--faint);
 }
@@ -141,12 +166,19 @@ footer {
 }
 .help h2 { font-size: 22px; line-height: 1.3; margin-bottom: 8px; }
 .help h3 { font: 600 15px var(--ui); margin: 18px 0 6px; }
-.help p, .help li { font-size: 16px; color: #222; }
+.help p, .help li { font-size: 16px; color: var(--text); }
 .help p + p, .help p + ul, .help p + ol { margin-top: 8px; }
 .help ol, .help ul { padding-left: 1.4em; }
 .help li { margin: 6px 0; }
 .help b { font-family: var(--ui); font-weight: 600; font-size: .93em; }
 .help + footer { margin-top: 24px; }
+
+/* a setting: its choices, one a line, each line the target */
+.choice { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer;
+    font: 16px var(--ui); }
+.choice input { width: 20px; height: 20px; accent-color: var(--accent); }
+.help fieldset { border: 0; }
+.help legend { font: 600 15px var(--ui); margin-bottom: 4px; }
 
 @media (max-width: 680px) {
     .help > section:not(.hero) { padding: 16px 14px; }

@@ -221,3 +221,50 @@ def test_a_class_set_opens_in_the_teachers_viewer(open_page):
     assert "/classset/paper/2025_mj_p1?seed=7" in page.locator("#frame").get_attribute(
         "src"
     )
+
+
+# ── light or dark, set once for every page ────────────────────────────────────
+
+_GROUND = "getComputedStyle(document.body).backgroundColor"
+THEMED = ["/", "/teachers", "/home", "/help", "/me", "/settings", PAPER]
+THEMED += ["/classset/sheet/linear_balance?seed=7", "/check/algebra"]
+THEMED += ["/srs/simulated?day=0"]
+
+
+def _is_dark(page) -> bool:
+    red, green, blue = map(int, re.findall(r"\d+", page.evaluate(_GROUND))[:3])
+    return red + green + blue < 3 * 64
+
+
+@needs_deno
+def test_the_theme_set_in_settings_holds_on_every_page_until_it_is_unset(open_page):
+    page = open_page("/settings", LAPTOP)
+    assert page.locator('input[value=""]').is_checked()
+    page.get_by_label("Dark", exact=True).check()
+    assert _is_dark(page)
+    for path in THEMED:
+        page.goto(ORIGIN + path)
+        assert _is_dark(page), path
+    page.goto(ORIGIN + "/settings")
+    assert page.get_by_label("Dark", exact=True).is_checked()
+    page.get_by_label("The same as this device").check()
+    page.goto(ORIGIN + PAPER)
+    assert not _is_dark(page)
+    assert page.evaluate("localStorage.getItem('pit-theme')") is None
+
+
+@needs_deno
+def test_light_set_in_settings_wins_over_a_dark_device(open_page):
+    page = open_page("/settings", {**LAPTOP, "color_scheme": "dark"})
+    assert _is_dark(page)
+    page.get_by_label("Light", exact=True).check()
+    for path in THEMED:
+        page.goto(ORIGIN + path)
+        assert not _is_dark(page), path
+
+
+@needs_deno
+def test_a_dark_page_prints_light(open_page):
+    page = open_page("/help", {**LAPTOP, "color_scheme": "dark"})
+    page.emulate_media(media="print", color_scheme="dark")
+    assert not _is_dark(page)

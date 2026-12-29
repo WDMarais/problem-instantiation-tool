@@ -59,7 +59,7 @@ from demo.assets import with_asset_versions as _with_asset_versions
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
 from demo.headers import content_policy, script_hashes
-from demo.shell import FRAMED, HELP, TEACHERS, nav, with_nav
+from demo.shell import FRAMED, HELP, TEACHERS, nav, with_nav, with_theme
 from demo.shell import PAPERS as PAPERS_AREA
 from demo.shell import THEME_PICKED as _THEME_PICKED
 from placement.page import PATH as CHECK_PATH
@@ -1125,8 +1125,8 @@ def _news_items() -> list[str]:
 def _landing_page(*, tool: str, url: str) -> HTMLResponse:
     """The front page, its links into the tool prefixed with *tool*: nothing on the
     tool's own host, the tool's address on the landing host."""
-    page = _with_asset_versions(
-        (_HERE / "home.html").read_text(encoding="utf-8")
+    page = with_theme(
+        _with_asset_versions((_HERE / "home.html").read_text(encoding="utf-8"))
     ).replace("__TOOL__", tool)
     # one <select> rather than a tab per paper: a row of tabs ran off a phone's
     # screen (and off the card on a desktop) once there were ten papers
@@ -1160,7 +1160,9 @@ def _landing_page(*, tool: str, url: str) -> HTMLResponse:
 
 @app.get("/help")
 def help_page() -> HTMLResponse:
-    page = _with_asset_versions((_HERE / "help.html").read_text(encoding="utf-8"))
+    page = with_theme(
+        _with_asset_versions((_HERE / "help.html").read_text(encoding="utf-8"))
+    )
     return HTMLResponse(
         page.replace("<!--nav-->", nav(HELP)).replace(
             "<!--preview-->", _preview_tags("How to use the exam papers", "/help")

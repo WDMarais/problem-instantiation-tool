@@ -196,3 +196,19 @@ def test_a_class_set_printed_from_a_phone_is_the_printed_table(phone):
     assert phone.locator("thead").evaluate("e => getComputedStyle(e).display") == (
         "table-header-group"
     )
+
+
+@pytest.mark.parametrize("path", ["/", "/teachers"])
+def test_the_viewer_s_toolbar_is_44px_targets_by_touch(phone, path):
+    phone.goto(ORIGIN + path)
+    assert _sideways(phone) == 0
+    controls = phone.locator(
+        ".toolbar > :is(button, a, .seed input), .choose > button,"
+        " .view button, .bulk > button"
+    )
+    count = controls.count()
+    # chooser, New variant, Print, Open, More; the teachers' also have class controls
+    assert count == {"/": 5, "/teachers": 8}[path]
+    for i in range(count):
+        control = controls.nth(i)
+        assert control.evaluate(_REACH) >= TARGET, control.inner_text()

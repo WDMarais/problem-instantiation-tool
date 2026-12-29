@@ -25,8 +25,17 @@ _ME = """
 _SETTINGS = """
 <section>
   <h2>Light or dark</h2>
-  <p>The switch is at the top of each paper for now. It is kept in this browser, for
-     every paper.</p>
+  <fieldset>
+    <legend>Show pages</legend>
+    <label class="choice"><input type="radio" name="theme" value="" checked>
+      The same as this device</label>
+    <label class="choice"><input type="radio" name="theme" value="light">
+      Light</label>
+    <label class="choice"><input type="radio" name="theme" value="dark"> Dark</label>
+  </fieldset>
+  <p id="theme-said" role="status"></p>
+  <p>Kept in this browser. Practice sheets stay light, and so does anything you
+     print.</p>
 </section>
 """
 
@@ -38,4 +47,5 @@ def me() -> HTMLResponse:
 
 @router.get(SETTINGS)
 def settings() -> HTMLResponse:
-    return HTMLResponse(page("Settings", _SETTINGS, area=SETTINGS))
+    script = '<script src="/static/settings.js" defer></script>\n'
+    return HTMLResponse(page("Settings", _SETTINGS, area=SETTINGS, script=script))

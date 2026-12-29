@@ -222,7 +222,8 @@ def test_an_unreadable_answer_asks_again_and_keeps_what_was_typed():
     assert page.status_code == 200
     assert 'name="so_far" value="1"' in page.text and "Question 2 of 3" in page.text
     assert 'role="alert"' in page.text
-    assert '"><script>' not in page.text
+    # below the nav: the site's own scripts come before it
+    assert '"><script>' not in page.text.partition("</nav>")[2]
     typed = re.search(r'<input name="a" value="([^"]*)"', page.text)[1]
     assert unescape(typed) == '$x$"><script>'
 
