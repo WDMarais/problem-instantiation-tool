@@ -60,6 +60,8 @@ from demo.assets import with_asset_versions as _with_asset_versions
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
 from demo.headers import content_policy, script_hashes
+from demo.me import purging
+from demo.me import router as me_router
 from demo.my_report import report_router
 from demo.shell import FRAMED, HELP, nav, with_nav
 from demo.shell import PAPERS as PAPERS_AREA
@@ -134,7 +136,8 @@ GUARD = Guard(timeout_from(os.environ.get(GUARD_ENV, "").strip()))
 @asynccontextmanager
 async def _lifespan(_app):
     GUARD.start()
-    yield
+    async with purging():  # nothing while accounts are off
+        yield
     GUARD.stop()
 
 
@@ -208,6 +211,8 @@ def katex_font(version: str, name: str) -> Response:
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 # the same generators, answered as values rather than as a page, for an auditor
 app.include_router(api_router)
+# accounts: every route is a 404 unless PIT_ACCOUNTS is set (demo/me.py)
+app.include_router(me_router)
 # the areas of the nav: /teachers, /me, /settings
 app.include_router(areas_router)
 app.include_router(report_router(SITE_PAPERS))
