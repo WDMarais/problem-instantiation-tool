@@ -30,6 +30,7 @@ from placement.sequences_check import (
     MISSED,
     QUESTIONS,
     RIGHT,
+    SET_UP_ONLY,
     UNSURE,
     Item,
     Line,
@@ -81,10 +82,17 @@ def _read(line: Line, text: str) -> sympy.Expr:
 def read_lines(it: Item, form: Mapping[str, str]) -> dict[str, Any]:
     """The typed lines by result name, blank ones left out."""
     typed = {ln.name: form.get(ln.name, "").strip() for ln in it.lines}
-    got = {ln.name: _read(ln, typed[ln.name]) for ln in it.lines if typed[ln.name]}
+    got: dict[str, Any] = {}
+    for ln in it.lines:
+        text = typed[ln.name]
+        if not text:
+            continue
+        if ln.options and text not in ln.options:
+            raise CheckRequestError(f"not a choice for {ln.name}: {text[:20]!r}")
+        got[ln.name] = text if ln.options else _read(ln, text)
     if not got:
         raise AnswerUnreadError(
-            "Type the lines you can do. If you can't do any, press "
+            "Fill in the lines you can do. If you can't do any, press "
             "'I can't do any of this one'."
         )
     return got
@@ -96,6 +104,11 @@ _CSS = """
 .check .lines { display: grid; grid-template-columns: max-content 1fr;
   gap: .6em .7em; align-items: center; margin: 1em 0; }
 .check .lines input.long { width: 9em; }
+.check .formulas { grid-column: 1 / -1; border: 0; padding: 0; margin: 0 0 .4em; }
+.check .formulas legend { padding: 0; margin-bottom: .3em; }
+.check .formulas label { display: flex; align-items: center; gap: .7em;
+  min-height: 2.75em; cursor: pointer; }
+.check .formulas input { width: 1.2em; height: 1.2em; min-height: 0; margin: 0; }
 .check .moves { list-style: none; padding: 0; }
 .check .moves li { border-top: 1px solid var(--rule-soft); padding: .45em 0; }
 """
@@ -110,9 +123,9 @@ def render_start(seed: int) -> str:
     return _document(
         f"<h1>{TITLE}</h1>"
         f"<p>Up to {len(QUESTIONS)} short questions on arithmetic, geometric and "
-        "quadratic patterns. We ask for the lines of your working, not only the "
-        "answer, so you find out which step to work on.</p>"
-        "<p>You'll need paper and a calculator. It should take about 20 minutes. You "
+        "quadratic patterns. Mostly we ask which formula fits and what goes into it, "
+        "not for the final answer, so you find out which step to work on.</p>"
+        "<p>You'll need paper. It should take about 15 minutes. You "
         "can stop after any question: what you've done so far is kept.</p>"
         "<p>Leave a line blank if you can't do it. We'd rather say "
         "<q>not sure yet</q> than guess.</p>"
@@ -126,12 +139,42 @@ def render_start(seed: int) -> str:
     )
 
 
+def _formulas(line: Line, typed: Mapping[str, str]) -> str:
+    picked = typed.get(line.name, "")
+    choices = {**{k: f"${tex}$" for k, tex in line.options.items()}, "": "Not sure"}
+    return (
+        '<fieldset class="formulas"><legend>Which formula do you need?</legend>'
+        + "".join(
+            f'<label><input type="radio" name="{line.name}" value="{k}"'
+            f"{' checked' if k == picked else ''}><span>{shown}</span></label>"
+            for k, shown in choices.items()
+        )
+        + "</fieldset>"
+    )
+
+
+def _menu(line: Line, typed: Mapping[str, str], label: str) -> str:
+    picked = typed.get(line.name, "")
+    options = "".join(
+        f'<option value="{k}"{" selected" if k == picked else ""}>{shown}</option>'
+        for k, shown in {"": "Not sure", **line.options}.items()
+    )
+    return (
+        f'<span>${line.label} =$</span><span><select name="{line.name}" '
+        f'aria-label="{label}">{options}</select></span>'
+    )
+
+
 def _box(line: Line, typed: Mapping[str, str]) -> str:
+    if line.options and not line.menu:
+        return _formulas(line, typed)
     # "$" would be read as maths by the KaTeX pass, attributes included
     value = html.escape(typed.get(line.name, ""), quote=True).replace("$", "&#36;")
     label = {"S_inf": "sum to infinity", "general_term": "T n"}.get(
-        line.name, re.sub(r"\\text\{(.*)\}", r"\1", line.label)
+        line.name, re.sub(r"\\text\{(.*?)\}", r"\1", line.label).replace("_", " ")
     )
+    if line.menu:
+        return _menu(line, typed, label)
     size = "long" if line.in_n else "short"
     return (
         f'<span>${line.label} =$</span><span><input class="{size}" '
@@ -142,9 +185,14 @@ def _box(line: Line, typed: Mapping[str, str]) -> str:
 
 _ANSWER_NOTE = {
     "arith_term": "$T_n$ is the formula for any term; $n$ is which term it is.",
-    "geo_term": "$n$ is which term it is.",
-    "geo_infinity": "Leave a fraction as a fraction: 8/3, not 2,67.",
-    "quadratic": "$T_n = an^2 + bn + c$. Type a, b and c.",
+    "arith_sum": "Don't work out the sum.",
+    "arith_terms": "Don't work out $n$.",
+    "geo_term": "Don't work out $n$. Leave a fraction as a fraction: 1/3, not 0,33.",
+    "geo_sum": "Don't work out the sum.",
+    "geo_infinity": "Don't work out the sum. Leave a fraction as a fraction: 1/3, not "
+    "0,33.",
+    "quadratic": "Take $T_n = an^2 + bn + c$, and pick what each one is for every such "
+    "pattern. Don't work out a, b and c.",
 }
 
 _MARK = {
@@ -220,8 +268,9 @@ def _question_page(
         f'<form method="post" action="{PATH}">'
         f'<input type="hidden" name="seed" value="{seed}">'
         f'<input type="hidden" name="so_far" value="{encode(done)}">'
-        f'<div class="lines">{"".join(_box(ln, typed) for ln in it.lines)}</div>'
+        # above the boxes: what not to work out is read before it is worked out
         + (f'<p class="hint">{note}</p>' if note else "")
+        + f'<div class="lines">{"".join(_box(ln, typed) for ln in it.lines)}</div>'
         # Enter in a box presses the form's first button
         + '<div class="actions">'
         '<button class="main" name="do" value="answer">Check my lines</button>'
@@ -249,6 +298,16 @@ def _moves(title: str, note: str, moves: Mapping[str, Said]) -> str:
         return ""
     rows = "".join(_move(n, s) for n, s in moves.items())
     return f'<h2>{title}</h2><p>{note}</p><ul class="moves">{rows}</ul>'
+
+
+def _right_note(right: Mapping[str, Said]) -> str:
+    note = "You did these."
+    if any(n in SET_UP_ONLY and not s.credited for n, s in right.items()):
+        note += (
+            " Where there is a formula, that means you set it up right: we didn't ask "
+            "you to work it out."
+        )
+    return note
 
 
 def _next(missed: Sequence[str], unsure: Sequence[str]) -> str:
@@ -303,7 +362,7 @@ def _result_page(seed: int, done: Sequence[Outcome], script: str) -> str:
             "an earlier line.",
             unsure,
         )
-        + _moves("Right", "You did these.", having(RIGHT))
+        + _moves("Right", _right_note(having(RIGHT)), having(RIGHT))
         + _last(done[-1], seed)
         + f'<h2>The questions</h2><ul class="moves">{workings}</ul>'
         + '<p class="small">This was one short check, so one slip can look like a gap. '

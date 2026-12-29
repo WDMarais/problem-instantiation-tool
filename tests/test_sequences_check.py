@@ -19,6 +19,7 @@ import demo.app as app_module
 from content.graph.sequences import SEQUENCES
 from placement.sequences_check import (
     ASKED,
+    IN_LETTERS,
     MISSED,
     QUESTIONS,
     RIGHT,
@@ -66,29 +67,35 @@ def _by_hand(it) -> dict:
         at = next(k for k in range(1, 500) if t1 + (k - 1) * d == asked[0])
         return {"d": d, "general_term": t1 + (n - 1) * d, "n_value": at}
     if it.key == "arith_sum":
-        return {"d": d, "S_k": sum(t1 + i * d for i in range(int(asked[0])))}
+        return {"formula": "arith_sum", "a": t1, "d": d, "n": asked[0]}
     if it.key == "arith_terms":
-        fits = [
-            k for k in range(1, 200) if sum(t1 + i * d for i in range(k)) == asked[0]
-        ]
-        assert len(fits) == 1
-        return {"d": d, "n_value": fits[0]}
+        return {"formula": "arith_sum", "a": t1, "d": d, "value": asked[0]}
     if it.key == "geo_term":
-        at = next(k for k in range(1, 60) if t1 * r ** (k - 1) == asked[0])
-        return {"r": r, "n_value": at}
+        return {"formula": "geo_term", "a": t1, "r": r, "value": asked[0]}
     if it.key == "geo_sum":
-        return {"r": r, "S_k": sum(t1 * r**i for i in range(int(asked[0])))}
+        return {"formula": "geo_sum", "a": t1, "r": r, "n": asked[0]}
     if it.key == "geo_infinity":
         assert abs(r) < 1
-        return {"r": r, "S_inf": t1 / (1 - r)}
+        return {"formula": "geo_infinity", "a": t1, "r": r}
     a, b, c = sympy.symbols("a b c")
-    fit = sympy.solve([a * k * k + b * k + c - terms[k - 1] for k in (1, 2, 3)])
+    u1, u2, u3 = (a * k * k + b * k + c for k in (1, 2, 3))
     return {
         "s": terms[2] - 2 * terms[1] + terms[0],
-        "a": fit[a],
-        "b": fit[b],
-        "c": fit[c],
+        "s_is": _key(u3 - 2 * u2 + u1),
+        "t1_is": _key(u1),
+        "step_is": _key(u2 - u1),
     }
+
+
+def _key(expression) -> str:
+    """The one choice in letters that is this expression."""
+    fits = [
+        k
+        for k in IN_LETTERS
+        if sympy.expand(sympy.sympify(re.sub(r"(\d)", r"\1*", k)) - expression) == 0
+    ]
+    assert len(fits) == 1
+    return fits[0]
 
 
 @pytest.mark.parametrize("key", QUESTIONS)
@@ -102,26 +109,54 @@ def test_the_answers_worked_out_from_the_question_are_right(key):
 def test_a_wrong_last_line_is_that_lines_miss_alone(key):
     it = item(key, 7)
     typed = _by_hand(it)
-    last = it.lines[-1].name
-    typed[last] = typed[last] + 1
+    last = it.lines[-1]
+    typed[last.name] = "a" if last.options else typed[last.name] + 1
     said = mark(it, typed).lines
     assert said == (RIGHT,) * (len(said) - 1) + (MISSED,)
 
 
 def test_one_slip_is_one_miss():
-    # the sum worked out properly from a wrong d: the adding was right
-    it = item("arith_sum", 7)
-    (t1, *_), (k,) = _printed(it)
+    # T_n written properly from a wrong d, with d one out: the writing was right
+    it = item("arith_term", 7)
+    (t1, *_), _ = _printed(it)
     d = _by_hand(it)["d"] + 1
-    typed = {"d": d, "S_k": sum(t1 + i * d for i in range(int(k)))}
-    assert mark(it, typed).lines == (MISSED, RIGHT)
+    typed = {"d": d, "general_term": t1 + (n - 1) * d}
+    assert mark(it, typed).lines == (MISSED, RIGHT, UNSURE)
+    # and a wrong d doesn't touch the rest of a formula's letters
+    it = item("arith_sum", 7)
+    typed = _by_hand(it)
+    typed["d"] += 1
+    assert mark(it, typed).lines == (RIGHT, RIGHT, MISSED, RIGHT)
 
 
 def test_a_wrong_line_under_a_blank_one_is_not_called_a_miss():
-    it = item("arith_sum", 7)
-    assert mark(it, {"S_k": _by_hand(it)["S_k"] + 1}).lines == (UNSURE, UNSURE)
+    it = item("arith_term", 7)
+    at = _by_hand(it)["n_value"]
+    assert mark(it, {"n_value": at + 1}).lines == (UNSURE, UNSURE, UNSURE)
     # but a right one counts, however it was found
-    assert mark(it, {"S_k": _by_hand(it)["S_k"]}).lines == (UNSURE, RIGHT)
+    assert mark(it, {"n_value": at}).lines == (UNSURE, UNSURE, RIGHT)
+
+
+@pytest.mark.parametrize("key", [k for k, q in QUESTIONS.items() if q.set_up])
+def test_every_other_choice_of_formula_or_letters_is_a_miss(key):
+    it = item(key, 7)
+    right = _by_hand(it)
+    picks = [ln for ln in it.lines if ln.options]
+    assert picks
+    for ln in picks:
+        for other in set(ln.options) - {right[ln.name]}:
+            said = mark(it, right | {ln.name: other})
+            assert said.lines.count(MISSED) == 1, (ln.name, other)
+            assert said.nodes()[ln.node] == MISSED
+    # a letter left blank leaves the move open, whatever else is right
+    ln = picks[0]
+    blank = {k: v for k, v in right.items() if k != ln.name}
+    assert mark(it, blank).nodes()[ln.node] == UNSURE
+
+
+def test_the_sum_itself_is_never_asked_for():
+    asked = {ln.name for q in QUESTIONS.values() if q.set_up for ln in q.lines}
+    assert not asked & {"S_k", "S_inf", "n_value", "b", "c"}
 
 
 def test_a_line_that_cannot_be_followed_from_a_wrong_one_is_not_called_a_miss():
@@ -161,7 +196,7 @@ def test_all_right_is_every_move_right_and_nothing_else_claimed():
 
 
 def test_a_missed_sum_leaves_out_the_question_that_runs_it_backwards():
-    done = _done(arith_sum=(RIGHT, MISSED))
+    done = _done(arith_sum=(RIGHT, RIGHT, RIGHT, MISSED))
     assert "arith_terms" not in [o.key for o in done]
     assert len(done) == len(QUESTIONS) - 1
     got = result(done)
@@ -170,15 +205,16 @@ def test_a_missed_sum_leaves_out_the_question_that_runs_it_backwards():
 
 
 def test_right_once_and_wrong_once_is_not_sure():
-    got = result(_done(geo_term=(RIGHT, MISSED)))
-    assert got["series.term_position"].state == UNSURE
+    got = result(_done(geo_term=(RIGHT, RIGHT, MISSED, RIGHT)))
+    assert got["series.geo.common_ratio"].state == UNSURE
+    assert got["series.geo.general_term"].state == RIGHT
     # and is not credited from above: what they did outranks what we infer
-    got = result(_done(geo_sum=(MISSED, RIGHT)))
+    got = result(_done(geo_sum=(RIGHT, RIGHT, MISSED, RIGHT)))
     assert got["series.geo.common_ratio"].state == UNSURE
 
 
 def test_a_blank_takes_nothing_from_a_line_that_was_marked():
-    got = result(_done(geo_sum=(UNSURE, RIGHT)))
+    got = result(_done(geo_sum=(RIGHT, RIGHT, UNSURE, RIGHT)))
     assert got["series.geo.common_ratio"].state == RIGHT
 
 
@@ -197,14 +233,14 @@ def test_a_skip_is_never_right_never_missed_and_never_kept():
     assert len(done) == len(QUESTIONS), "a skipped sum still asks the one after it"
     assert {s.state for s in result(done).values()} == {UNSURE}
     # and it doesn't soften a miss elsewhere
-    got = result(_done(geo_term=(UNSURE, UNSURE), geo_sum=(MISSED, MISSED)))
+    got = result(_done(geo_term=(UNSURE,) * 4, geo_sum=(MISSED,) * 4))
     assert got["series.geo.sum"].state == MISSED
 
 
 def test_the_state_goes_round_and_a_made_up_one_is_refused():
-    for done in (_done(), _done(arith_sum=(MISSED, MISSED)), []):
+    for done in (_done(), _done(arith_sum=(MISSED,) * 4), []):
         assert list(decode(encode(done))) == done
-    for bad in ("r", "rrrr", "xyz", "rrr.rr.rr.rr.rr.rr.rrrr.rr", "."):
+    for bad in ("r", "rrrr", "xyz", encode(_done()) + ".rr", "."):
         with pytest.raises(SequencesCheckError):
             decode(bad)
 
@@ -242,6 +278,7 @@ def test_a_whole_check_through_the_site():
         data = re.search(r'id="check-results">(.*?)</script>', got.text)[1]
         kept += json.loads(data)
     assert "What to do next" in got.text and "You got every step we asked" in got.text
+    assert "we didn&#x27;t ask you to work it out" in got.text.replace("'", "&#x27;")
     assert {r["result"] for r in kept} == {"passed"}
     assert {r["skill"] for r in kept} == {f"node:{a}" for a in ASKED}
     said = html.unescape(re.sub(r"<[^>]+>", " ", got.text))
@@ -283,7 +320,16 @@ def test_an_unreadable_line_asks_again_and_keeps_what_was_typed(typed):
     assert 'name="n_value" value="4"' in got.text
 
 
+def test_a_pick_is_kept_when_another_line_cannot_be_read():
+    got = _post(do="answer", so_far="uuu", formula="geo_sum", d="2 3")
+    assert "Question 2, of up to 7" in got.text
+    assert re.findall(r'value="(\w*)" checked', got.text) == ["geo_sum"]
+    # "Not sure" is a blank, not a choice
+    assert "Fill in the lines" in _post(do="answer", so_far="uuu", formula="").text
+
+
 def test_a_form_the_page_did_not_make_is_refused():
+    assert _post(do="answer", so_far="uuu", formula="zz").status_code == 400
     assert _post(do="answer", so_far="zz").status_code == 400
     assert _post(do="dance").status_code == 400
     assert client.post(PATH, data={"seed": "0", "do": "start"}).status_code == 400
@@ -322,8 +368,18 @@ def test_the_browser_keeps_what_was_marked_and_the_report_shows_it():
         kept = page.evaluate("pitResults.all()")
         assert len(kept) == 3 and {r["result"] for r in kept} == {"passed"}
         assert {r["date"] for r in kept} == {page.evaluate("pitResults.today()")}
+        # the next question is a pick and its letters
+        typed = _typed(item("arith_sum", seed))
+        page.check(f"[name=formula][value={typed.pop('formula')}]")
+        for name, value in typed.items():
+            page.fill(f"[name={name}]", value)
+        page.click("text=Check my lines")
+        page.wait_for_selector("text=Question 3")
+        kept = page.evaluate("pitResults.all()")
+        assert "node:series.arith.sum" in {r["skill"] for r in kept}
+        assert len(kept) == 5 and {r["result"] for r in kept} == {"passed"}
         page.goto("http://pit.test/me/report")
         said = page.locator("#my-report").inner_text()
-        assert "3 steps checked" in said and "3 marked by the site" in said
+        assert "5 steps checked" in said and "5 marked by the site" in said
         assert f"Sequences check #{seed:04}" in said
         browser.close()
