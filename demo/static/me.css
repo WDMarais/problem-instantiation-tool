@@ -1,0 +1,23 @@
+/* The account pages (demo/me.py), over home.css. */
+.me { max-width: 640px; padding-top: 28px; padding-bottom: 48px; font-family: var(--ui); }
+.me h1 { font-size: 26px; line-height: 1.25; margin-bottom: 14px; }
+.me h2 { font-size: 18px; margin: 28px 0 8px; }
+.me p, .me ul, .me form { margin: 10px 0; }
+.me ul { padding-left: 22px; }
+.me li { margin: 6px 0; }
+.me label { display: block; margin: 14px 0; }
+.me input:not([type="checkbox"], [type="radio"], [type="hidden"]) {
+  display: block; width: 100%; margin-top: 4px; padding: 10px;
+  font: 16px var(--ui); color: var(--ink); background: var(--panel);
+  border: 1px solid #767676; border-radius: 6px;
+}
+.me .tick { display: flex; gap: 10px; align-items: baseline; }
+.me button {
+  min-height: 44px; padding: 9px 18px; font: 500 16px var(--ui); color: #fff;
+  background: var(--accent); border: 1px solid var(--accent); border-radius: 6px;
+  cursor: pointer;
+}
+.me button.plain { color: var(--ink); background: var(--panel); border-color: #767676; }
+.me .scroll { overflow-x: auto; }
+.me table { border-collapse: collapse; font-size: 14px; }
+.me th, .me td { padding: 6px 12px 6px 0; text-align: left; border-bottom: 1px solid var(--rule); }

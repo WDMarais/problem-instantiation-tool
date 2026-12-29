@@ -145,6 +145,14 @@ server {
         proxy_pass http://127.0.0.1:8000;
     }
 
+    # The account pages: no page is generated, and the app has its own limits on what
+    # it mails. 256k is a sync of 1000 results (demo/me.py SYNC_LIMIT).
+    location /me/ {
+        limit_req zone=pit_page burst=100 nodelay;
+        client_max_body_size 256k;
+        proxy_pass http://127.0.0.1:8000;
+    }
+
     location = /report {
         limit_req zone=pit_report burst=10 nodelay;
         client_max_body_size 4k;  # the form caps the text at 500 characters

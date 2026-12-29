@@ -56,6 +56,8 @@ from demo.api import router as api_router
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
 from demo.headers import content_policy, script_hashes
+from demo.me import purging
+from demo.me import router as me_router
 from placement.page import PATH as CHECK_PATH
 from placement.page import TITLE as CHECK_TITLE
 from placement.page import CheckRequestError, render_shared, render_start, render_step
@@ -121,7 +123,8 @@ GUARD = Guard(timeout_from(os.environ.get(GUARD_ENV, "").strip()))
 @asynccontextmanager
 async def _lifespan(_app):
     GUARD.start()
-    yield
+    async with purging():  # nothing while accounts are off
+        yield
     GUARD.stop()
 
 
@@ -228,6 +231,8 @@ def _with_asset_versions(page: str) -> str:
 app.mount("/static", StaticFiles(directory=_STATIC), name="static")
 # the same generators, answered as values rather than as a page, for an auditor
 app.include_router(api_router)
+# accounts: every route is a 404 unless PIT_ACCOUNTS is set (demo/me.py)
+app.include_router(me_router)
 # its errors carry api_version; the site's keep the defaults (demo/api.py)
 for _error, _handler in API_ERROR_HANDLERS.items():
     app.add_exception_handler(_error, _handler)
