@@ -19,7 +19,7 @@ _ME = """
   <p>What you've got right, what you've missed and what to work on next, from the
      papers you've marked against their memos. One page, to print or to show a
      tutor.</p>
-  <p><a href="/me/report">See your report →</a></p>
+  <p class="go"><a href="/me/report">See your report →</a></p>
   <p>It's made from what is kept in this browser. Nothing is sent to us.</p>
 </section>
 """

@@ -145,8 +145,9 @@ def _document(served: str) -> str:
     if found:
         served = clock + rest.partition("</script>")[2]
     marking, found, rest = served.partition(SELF_MARKING)
-    if found:
-        served = marking + rest.partition("</script>")[2]
+    if found:  # its block ends with selfmark.js, after results.js
+        end = f'<script type="module" src="{_static("selfmark.js")}"></script>'
+        served = marking + rest.partition(end)[2]
     before, form, after = served.partition(
         f'<link rel="stylesheet" href="{_static("report.css")}">'
     )
