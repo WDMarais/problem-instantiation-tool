@@ -535,7 +535,7 @@ MEANINGS: dict[str, str] = {
     "sequences.equal_ratios": (
         "T₂² − T₁T₃ expanded, with no common factor: 0 where T₂/T₁ = T₃/T₂"
     ),
-    "sequences.roots_in_x": "the real values of x that make an expression 0",
+    "sequences.roots_in_x": "the real values of the letter that make an expression 0",
     "sequences.keep_geometric": "the values of x that leave no term 0",
     "sequences.converges_for": "the x with −1 < r < 1, for a ratio r in x",
     "sequences.split_places": (
@@ -546,6 +546,22 @@ MEANINGS: dict[str, str] = {
     "sequences.x_from_total": (
         "x, to 1 decimal place, from a sum in x plus a number equal to a rounded total"
     ),
+    "sequences.put_in": "the terms with their letter's value put in",
+    "sequences.first_two": "T₁ and T₂, read off the terms",
+    "sequences.terms_apart": "Tⱼ − Tᵢ = (j − i)d",
+    "sequences.linear_at": "a summand αp + β at one value of p",
+    "sequences.lower_limit": (
+        "the whole k > 0 with n/2 (first + last) = S, n and the first term in k"
+    ),
+    "sequences.turning_n": "n = −b/(2a), where a quadratic pattern turns",
+    "sequences.mirror_n": "the other n with the same value: as far past the turn",
+    "sequences.differences_of": "the differences between consecutive terms",
+    "sequences.ratios": "the ratios of consecutive terms; none if a term is 0",
+    "sequences.sequence_type": (
+        "arithmetic, geometric, quadratic or neither, from which test is constant"
+    ),
+    "sequences.types_that_fit": "every type the terms shown could still be",
+    "sequences.type_of": "which type a sequence is, told from its terms",
     "sequences.pair_sum": "one term of Sₙ plus its partner in Sₙ written backwards",
     "sequences.all_pairs": "2Sₙ: n pairs, each with the same sum",
     "sequences.half_of": "Sₙ from 2Sₙ",

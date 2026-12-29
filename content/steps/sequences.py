@@ -499,11 +499,19 @@ def x_from_equal(left, right):
     return _whole(found[0])
 
 
+def _letter(*exprs) -> sympy.Symbol:
+    """The one letter in some expressions."""
+    letters = set().union(*(sympy.sympify(e).free_symbols for e in exprs))
+    if len(letters) != 1:
+        raise NoUniqueXError(f"{exprs}: letters {sorted(map(str, letters))}, not one")
+    return letters.pop()
+
+
 def equal_ratios(terms) -> sympy.Expr:
     """T₂² − T₁T₃, expanded, with no common factor and a positive leading
     coefficient: 0 when the three terms' two ratios are equal."""
     t1, t2, t3 = terms
-    poly = sympy.Poly(sympy.expand(t2**2 - t1 * t3), pattern_x)
+    poly = sympy.Poly(sympy.expand(t2**2 - t1 * t3), _letter(*terms))
     if poly.is_ground:
         raise NoUniqueXError(f"{terms}: the ratios give no equation in x")
     _, primitive = poly.primitive()
@@ -511,8 +519,9 @@ def equal_ratios(terms) -> sympy.Expr:
 
 
 def roots_in_x(equation) -> frozenset:
-    """The real values of x that make an expression 0."""
-    return frozenset(_exact(v) for v in sympy.solve(equation, pattern_x) if v.is_real)
+    """The real values of the letter that make an expression 0."""
+    found = sympy.solve(equation, _letter(equation))
+    return frozenset(_exact(v) for v in found if v.is_real)
 
 
 def keep_geometric(terms, roots) -> frozenset:
@@ -558,6 +567,75 @@ def x_from_total(in_x, number, total):
     if len(found) != 1:
         raise NoUniqueXError(f"{in_x} + {number} = {total} gives x in {found}")
     return _whole(sympy.floor(found[0] * 10 + sympy.Rational(1, 2)) / 10)
+
+
+# ── an unknown lower limit, a turning point, telling the type ─────────────────────
+
+
+def put_in(terms, values) -> tuple:
+    """The terms with their letter's one value put in."""
+    (value,) = values
+    return tuple(_exact(sympy.sympify(t).subs(_letter(t), value)) for t in terms)
+
+
+def linear_at(alpha, beta, at):
+    """A summand αp + β at one value of p, a letter or a number."""
+    return alpha * at + beta
+
+
+def lower_limit(count, first, last, total):
+    """The lower limit k from S = n/2 (first + last), n and the first term in k: the
+    positive whole root, and the root rejected."""
+    k = _letter(count)
+    roots = sympy.solve(sympy.Eq(count * (first + last), 2 * total), k)
+    kept = [v for v in roots if v.is_integer and v > 0]
+    if len(roots) != 2 or len(kept) != 1:
+        raise NotATermError(f"a sum of {total} gives a lower limit in {roots}")
+    (other,) = [v for v in roots if v != kept[0]]
+    return int(kept[0]), other
+
+
+def turning_n(a, b):
+    """n = −b/(2a), where a quadratic pattern turns."""
+    return _whole(sympy.Rational(-b, 2 * a))
+
+
+def ratios(terms) -> tuple:
+    """T₂/T₁, T₃/T₂, ...; none at all when a term is 0."""
+    if 0 in terms:
+        return ()
+    return tuple(_exact(sympy.Rational(b, a)) for a, b in zip(terms, terms[1:]))
+
+
+def _types(differences, quotients, second) -> list[str]:
+    fits = {
+        "arithmetic": len(set(differences)) == 1,
+        "geometric": len(set(quotients)) == 1,
+        "quadratic": len(set(second)) == 1 and second[0] != 0,
+    }
+    return [name for name, yes in fits.items() if yes]
+
+
+def sequence_type(differences, quotients, second) -> str:
+    """The first of arithmetic, geometric and quadratic whose test is constant, else
+    ``neither``."""
+    return next(iter(_types(differences, quotients, second)), "neither")
+
+
+def types_that_fit(differences, quotients, second) -> frozenset:
+    """Every type whose test is constant on the terms shown."""
+    return frozenset(_types(differences, quotients, second))
+
+
+def type_of(terms) -> str:
+    """``sequence_type`` straight from the terms."""
+    d = differences_of(terms)
+    return sequence_type(d, ratios(terms), differences_of(d))
+
+
+def differences_of(terms) -> tuple:
+    """T₂ − T₁, T₃ − T₂, ..."""
+    return tuple(b - a for a, b in zip(terms, terms[1:]))
 
 
 # ── the sum formulas' proofs ────────────────────────────────────────────────────
@@ -693,4 +771,26 @@ OPS: dict[str, Op] = {
         shifted_difference(a, beyond, form),
     ),
     "divide_out": lambda left, r, form: (divide_out(left, r, form),),
+    "put_in": lambda terms, values: (put_in(terms, values),),
+    "first_two": lambda terms: (terms[0], terms[1]),
+    # the terms step by d wherever the series starts
+    "terms_apart": lambda d, i, j: ((j - i) * d,),
+    "linear_at": lambda alpha, beta, at: (linear_at(alpha, beta, at),),
+    # a quadratic in k: a lower limit is a positive whole number
+    "lower_limit": lambda count, first, last, total: lower_limit(
+        count, first, last, total
+    ),
+    "turning_n": lambda a, b: (turning_n(a, b),),
+    # equal values are equally far from the turning point
+    "mirror_n": lambda n_turn, i: (2 * n_turn - i,),
+    "differences_of": lambda terms: (differences_of(terms),),
+    "ratios": lambda terms: (ratios(terms),),
+    "sequence_type": lambda differences, quotients, second: (
+        sequence_type(differences, quotients, second),
+    ),
+    "types_that_fit": lambda differences, quotients, second: (
+        types_that_fit(differences, quotients, second),
+    ),
+    # the student's first decision where the question doesn't name the type
+    "type_of": lambda terms: (type_of(terms),),
 }

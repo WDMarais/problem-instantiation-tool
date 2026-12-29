@@ -29,7 +29,11 @@ import random
 
 import sympy
 
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
+
+OPS = sequences.OPS
 
 K = sympy.Symbol("k")
 
@@ -59,6 +63,62 @@ def _gen(rng: random.Random) -> dict:
         "k": k,
         "other": sympy.Rational(alpha - 2 * beta, alpha) - k,
     }
+
+
+def model(p: dict) -> ProblemModel:
+    """The Σ as printed, its lower limit the letter k: the gap between two terms, then
+    k from the sum."""
+    alpha, beta = p["alpha"], p["beta"]
+    line = {"alpha": "alpha", "beta": "beta"}
+    return ProblemModel(
+        problem_id="arith_sigma_lower_limit",
+        givens={
+            "alpha": alpha,
+            "beta": beta,
+            "lower": K,
+            **{name: p[name] for name in ("upper", "i", "j", "S")},
+        },
+        asks=(
+            Ask(
+                "diff",
+                (
+                    Move(
+                        "terms_apart",
+                        {"d": "alpha", "i": "i", "j": "j"},
+                        {"diff": p["diff"]},
+                    ),
+                ),
+                answers=("diff",),
+            ),
+            Ask(
+                "k",
+                (
+                    Move(
+                        "sigma_count",
+                        {"low": "lower", "high": "upper"},
+                        {"n_terms": p["n_terms"]},
+                    ),
+                    Move(
+                        "linear_at",
+                        {**line, "at": "lower"},
+                        {"first": alpha * K + beta},
+                    ),
+                    Move("linear_at", {**line, "at": "upper"}, {"last": p["last"]}),
+                    Move(
+                        "lower_limit",
+                        {
+                            "count": "n_terms",
+                            "first": "first",
+                            "last": "last",
+                            "total": "S",
+                        },
+                        {"k": p["k"], "other": p["other"]},
+                    ),
+                ),
+                answers=("n_terms", "last", "k"),
+            ),
+        ),
+    )
 
 
 def _step(key: str, part: str, marks: int = 1) -> dict:

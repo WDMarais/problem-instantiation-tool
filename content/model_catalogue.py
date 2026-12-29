@@ -19,6 +19,7 @@ from typing import Callable
 from content.problems import (
     ap_trig_general_solution,
     arith_series_term_sum_sigma,
+    arith_sigma_lower_limit,
     arith_terms_in_x,
     arithmetic_sequence,
     arithmetic_series,
@@ -59,6 +60,7 @@ from content.problems import (
     factorised_roots,
     fraction_tree_complete,
     geo_convergence_in_x,
+    geo_series_in_t,
     geo_series_sigma,
     geo_sigma_upper_limit,
     geo_terms_in_x,
@@ -95,6 +97,7 @@ from content.problems import (
     poster_margins,
     premium_increase_analysis,
     puppet_stage,
+    quad_pattern_context_max,
     quad_pattern_from_differences,
     quad_pattern_in_x,
     quad_pattern_show,
@@ -114,6 +117,7 @@ from content.problems import (
     right_triangle_circumcentre,
     root_trig_quadratic,
     segment_length_perpendicular,
+    sequence_classification,
     series,
     series_to_sigma,
     shrinking_circles,
@@ -134,6 +138,7 @@ from content.problems import (
     trig_graph_properties,
     trinomial_factorise,
     triple_angle_quotient,
+    unlabeled_sequences,
     venn_totals_independence,
 )
 from content.steps import circle, exponential, hyperbola, lines, parabola
@@ -191,6 +196,15 @@ MODELS: dict[str, Family] = {
     "arith_series_sum": Family(series.arith_sum_model, series.OPS),
     "arith_series_term_sum_sigma": Family(
         arith_series_term_sum_sigma.model, arith_series_term_sum_sigma.OPS
+    ),
+    "arith_seq_find_term_unlabeled": Family(
+        unlabeled_sequences.arith_find_term_model, unlabeled_sequences.OPS
+    ),
+    "arith_seq_nth_term_unlabeled": Family(
+        unlabeled_sequences.arith_nth_model, unlabeled_sequences.OPS
+    ),
+    "arith_sigma_lower_limit": Family(
+        arith_sigma_lower_limit.model, arith_sigma_lower_limit.OPS
     ),
     "arith_sum_proof": Family(
         sum_formula_proofs.arith_model,
@@ -319,6 +333,13 @@ MODELS: dict[str, Family] = {
     ),
     "geo_series_finite": Family(series.geo_finite_model, series.OPS),
     "geo_series_infinite": Family(series.geo_infinite_model, series.OPS),
+    "geo_seq_find_term_unlabeled": Family(
+        unlabeled_sequences.geo_find_term_model, unlabeled_sequences.OPS
+    ),
+    "geo_seq_nth_term_unlabeled": Family(
+        unlabeled_sequences.geo_nth_model, unlabeled_sequences.OPS
+    ),
+    "geo_series_in_t": Family(geo_series_in_t.model, geo_series_in_t.OPS),
     "geo_series_sigma": Family(geo_series_sigma.model, geo_series_sigma.OPS),
     "geo_sum_proof": Family(sum_formula_proofs.geo_model, sum_formula_proofs.OPS),
     "geo_terms_in_x": Family(geo_terms_in_x.model, geo_terms_in_x.OPS),
@@ -347,6 +368,12 @@ MODELS: dict[str, Family] = {
     "linear_expand": Family(linear_equations.expand_model, linear_equations.OPS),
     "linear_literal": Family(linear_equations.literal_model, linear_equations.OPS),
     "linear_rational": Family(linear_equations.rational_model, linear_equations.OPS),
+    "identify_sequence_type": Family(
+        sequence_classification.identify_model, sequence_classification.OPS
+    ),
+    "possible_sequence_types": Family(
+        sequence_classification.possible_model, sequence_classification.OPS
+    ),
     "interleaved_sequences_in_x": Family(
         interleaved_sequences_in_x.model, interleaved_sequences_in_x.OPS
     ),
@@ -394,6 +421,12 @@ MODELS: dict[str, Family] = {
     "quad_pattern_show": Family(quad_pattern_show.model, quad_pattern_show.OPS),
     "quad_seq_consecutive_diff": Family(
         quadratic_sequence.consecutive_diff_model, quadratic_sequence.OPS
+    ),
+    "quad_pattern_context_max": Family(
+        quad_pattern_context_max.model, quad_pattern_context_max.OPS
+    ),
+    "quad_seq_nth_term_unlabeled": Family(
+        unlabeled_sequences.quad_nth_model, unlabeled_sequences.OPS
     ),
     "quad_seq_find_n": Family(quadratic_sequence.find_n_model, quadratic_sequence.OPS),
     "quad_seq_find_term": Family(

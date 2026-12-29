@@ -83,8 +83,14 @@ from content.problems.shrinking_circles import model as shrinking_circles_model
 from content.problems.shrinking_circles import shrinking_circles
 from content.problems.slow_clock_series import FRACTIONS, slow_clock_series
 from content.problems.slow_clock_series import model as slow_clock_series_model
+from content.problems.unlabeled_sequences import (
+    arith_find_term_unlabeled,
+    arith_nth_unlabeled,
+    geo_find_term_unlabeled,
+    geo_nth_unlabeled,
+    quad_nth_unlabeled,
+)
 from content.steps.sequences import first as sequences_first
-from problem_instantiation_tool.schemas import Problem
 from worksheets.cards import (
     MemoLine,
     ProblemCard,
@@ -1303,38 +1309,6 @@ ARITH_SERIES_PARTS = (
 
 
 # ── type-unlabelled variants ──
-
-
-def _unlabeled_variant(problem, new_id: str):
-    """A solving problem re-registered under a new id with its type word withheld
-    from the prompt. Same generator, same verifier — only the instruction changes
-    (via a labeled=False template), so the student must classify before solving."""
-    return Problem(
-        id=new_id,
-        type_id=problem.type_id,
-        name=f"{problem.name} (type unlabelled)",
-        artifact_type=problem.artifact_type,
-        problem_spec=problem.problem_spec,
-        verifier_spec=problem.verifier_spec,
-    )
-
-
-arith_nth_unlabeled = _unlabeled_variant(
-    arith_nth_term_formula, "arith_seq_nth_term_unlabeled"
-)
-geo_nth_unlabeled = _unlabeled_variant(
-    geo_nth_term_formula, "geo_seq_nth_term_unlabeled"
-)
-arith_find_term_unlabeled = _unlabeled_variant(
-    arith_find_term, "arith_seq_find_term_unlabeled"
-)
-geo_find_term_unlabeled = _unlabeled_variant(
-    geo_find_term, "geo_seq_find_term_unlabeled"
-)
-quad_nth_unlabeled = _unlabeled_variant(
-    quad_nth_term_formula, "quad_seq_nth_term_unlabeled"
-)
-
 
 register(arith_nth_unlabeled, partial(template_arith_nth_term_formula, labeled=False))
 register(geo_nth_unlabeled, partial(template_geo_nth_term_formula, labeled=False))

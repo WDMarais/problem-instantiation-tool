@@ -21,7 +21,11 @@ from __future__ import annotations
 import random
 from fractions import Fraction
 
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import Problem
+
+OPS = sequences.OPS
 
 TYPES = ("arithmetic", "geometric", "quadratic", "neither")
 
@@ -221,6 +225,51 @@ possible_sequence_types = Problem(
         "param_key": "answer_set",
     },
 )
+
+
+# ── the problem models: the three tests, then what they say ────────────────────
+
+
+def _tests(terms: tuple) -> tuple[Move, ...]:
+    d = sequences.differences_of(terms)
+    return (
+        Move("differences_of", {"terms": "terms"}, {"differences": d}),
+        Move("ratios", {"terms": "terms"}, {"quotients": sequences.ratios(terms)}),
+        Move(
+            "differences_of",
+            {"terms": "differences"},
+            {"second": sequences.differences_of(d)},
+        ),
+    )
+
+
+_READ = {"differences": "differences", "quotients": "quotients", "second": "second"}
+
+
+def identify_model(p: dict) -> ProblemModel:
+    """Four terms: their differences, ratios and second differences, then the type
+    whose test is constant."""
+    terms = (p["t1"], p["t2"], p["t3"], p["t4"])
+    moves = (*_tests(terms), Move("sequence_type", _READ, {"answer": p["answer"]}))
+    return ProblemModel(
+        identify_sequence_type.id,
+        {"terms": terms},
+        (Ask("type", moves, answers=("answer",)),),
+    )
+
+
+def possible_model(p: dict) -> ProblemModel:
+    """Three terms: the same tests, then every type they leave possible."""
+    terms = (p["t1"], p["t2"], p["t3"])
+    moves = (
+        *_tests(terms),
+        Move("types_that_fit", _READ, {"answer_set": p["answer_set"]}),
+    )
+    return ProblemModel(
+        possible_sequence_types.id,
+        {"terms": terms},
+        (Ask("types", moves, answers=("answer_set",)),),
+    )
 
 
 if __name__ == "__main__":
