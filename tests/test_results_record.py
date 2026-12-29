@@ -16,7 +16,7 @@ from fastapi.testclient import TestClient
 
 import demo.app as app_module
 from content.renderers.katex_static import _deno_bin
-from demo.app import _STATIC as STATIC
+from demo.assets import STATIC
 from placement.skill_names import (
     TOPICS,
     UnnamedTopicError,
