@@ -27,6 +27,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 import demo.app as app_module
+import demo.assets as assets
 from content.generators import SHEETS
 from content.renderers.a4 import build_html
 from content.renderers.katex_static import _deno_bin, inline_style
@@ -1160,12 +1161,12 @@ def test_every_link_to_our_own_files_names_their_contents(path):
 
 
 def test_a_changed_file_gets_a_new_address(tmp_path, monkeypatch):
-    monkeypatch.setattr(app_module, "_STATIC", tmp_path)
+    monkeypatch.setattr(assets, "STATIC", tmp_path)
     f = tmp_path / "x.js"
     f.write_text("one")
-    first = app_module._static("x.js")
+    first = assets.static("x.js")
     f.write_text("two")
     os.utime(f, ns=(f.stat().st_atime_ns, f.stat().st_mtime_ns + 1_000_000))
-    assert app_module._static("x.js") != first
-    with pytest.raises(app_module.StaticAssetNotFound):
-        app_module._static("missing.js")
+    assert assets.static("x.js") != first
+    with pytest.raises(assets.StaticAssetNotFound):
+        assets.static("missing.js")
