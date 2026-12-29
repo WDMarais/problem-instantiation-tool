@@ -115,6 +115,11 @@ def _seq_display(terms: list) -> str:
     return body + r";\ \dots"
 
 
+def _coef(k: int) -> str:
+    """*k* in front of a letter or a bracket: 3 in 3d, nothing in d."""
+    return "" if k == 1 else str(k)
+
+
 def _seq_noun(word: str, labeled: bool) -> str:
     """ "the arithmetic sequence" when labelled, else "the sequence" — so an
     unlabelled variant forces the student to classify before choosing a method."""
@@ -476,10 +481,11 @@ def template_quad_next_terms(
     d1 = [shown[i + 1] - shown[i] for i in range(3)]
     sd, f4, f5 = ask.result("s"), ask.result("f4"), ask.result("f5")
     if detail == "full":
+        change = f"- {-sd}" if sd < 0 else f"+ {sd}"
         steps = [
             rf"\Delta:\ {d1[0]},\ {d1[1]},\ {d1[2]}\qquad \Delta^2 = {sd}",
-            MemoLine(rf"T_5 = {shown[-1]} + ({f4} + {sd}) = {n1}", engine=1),
-            MemoLine(rf"T_6 = {n1} + ({f5} + {sd}) = {n2}", engine=1),
+            MemoLine(rf"T_5 = {shown[-1]} + ({f4} {change}) = {n1}", engine=1),
+            MemoLine(rf"T_6 = {n1} + ({f5} {change}) = {n2}", engine=1),
         ]
     else:
         steps = [
@@ -780,12 +786,12 @@ def template_arith_from_two_terms(
     d, a = m.ask("a_and_d").result("d"), m.ask("a_and_d").result("a")
     if detail == "full":
         steps = [
-            rf"T_{{{p}}} = a + {p - 1}d = {tp}",
-            rf"T_{{{q}}} = a + {q - 1}d = {tq}",
+            rf"T_{{{p}}} = a + {_coef(p - 1)}d = {tp}",
+            rf"T_{{{q}}} = a + {_coef(q - 1)}d = {tq}",
             MemoLine(
                 rf"({q} - {p})d = {tq} - ({tp}) \;\Rightarrow\; d = {d}", engine=2
             ),
-            MemoLine(rf"a = {tp} - {p - 1}({d}) = {a}", engine=2),
+            MemoLine(rf"a = {tp} - {_coef(p - 1)}({d}) = {a}", engine=2),
         ]
     else:
         steps = [
@@ -815,13 +821,19 @@ def template_geo_from_two_terms(
     a, r, ratio = ask.result("a"), ask.result("r"), ask.result("power")
     gap = q - p
     if detail == "full":
+        # r^1 is written r, and T_1 is a itself: no power of 1 or 0 is printed
+        root = rf"r = {r}"
+        if gap > 1:
+            root = rf"r^{{{gap}}} = {sympy.latex(ratio)} \;\Rightarrow\; {root}"
+        first = rf"T_{{{p}}}"
+        if p > 1:
+            power = "r" if p == 2 else rf"r^{{{p - 1}}}"
+            first = rf"\frac{{{first}}}{{{power}}}"
         steps = [
             rf"\frac{{T_{{{q}}}}}{{T_{{{p}}}}} = r^{{{q}-{p}}} "
             rf"= \frac{{{tq}}}{{{tp}}} = {sympy.latex(ratio)}",
-            MemoLine(
-                rf"r^{{{gap}}} = {sympy.latex(ratio)} \;\Rightarrow\; r = {r}", engine=2
-            ),
-            MemoLine(rf"a = \frac{{T_{{{p}}}}}{{r^{{{p - 1}}}}} = {a}", engine=2),
+            MemoLine(root, engine=2),
+            MemoLine(rf"a = {first} = {a}", engine=2),
         ]
     else:
         steps = [

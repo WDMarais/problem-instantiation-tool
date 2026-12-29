@@ -4,12 +4,16 @@ The practice worksheets (``worksheets/practice_sets.py``) and their draft page,
 questions for the same seed, and nothing served without the drafts. Numbers only.
 """
 
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
 import demo.app as app_module
 from content.renderers.katex_static import _deno_bin
-from worksheets.generate import BUNDLES, PROBLEMS
+from problem_instantiation_tool.engine import Engine
+from problem_instantiation_tool.registry import InMemoryRegistry
+from worksheets.generate import BUNDLES, PROBLEMS, REGISTRY
 from worksheets.paper import PAPERS, build_paper
 from worksheets.practice_sets import TITLES, UnknownWorksheetError, worksheet
 from worksheets.ticks import check_slot, is_ticked
@@ -48,6 +52,18 @@ def test_every_question_builds_with_its_marks_accounted_for(name):
             # the memo shows where each mark is earned
             assert is_ticked(rs.memo_steps), (seed, rs.slot.problem_id)
             check_slot(rs, where=f"{name} seed {seed} ")
+
+
+@pytest.mark.parametrize(
+    "pid", ["arith_seq_from_two_terms", "geo_seq_from_two_terms", "quad_seq_next_terms"]
+)
+def test_a_memo_writes_no_idle_ones_or_double_signs(pid):
+    """d and not 1d, r and not r^1, a - 2 and not a + -2."""
+    engine = Engine(registry=InMemoryRegistry(REGISTRY))
+    for seed in range(1, 201):
+        card = PROBLEMS[pid].template(engine.instantiate(pid, seed=seed).params)
+        memo = " ".join(str(line) for line in card.worked_steps)
+        assert not re.search(r"(?<!\d)[01][a-z(]|\^\{[01]\}|[+-] -", memo), (seed, memo)
 
 
 @pytest.mark.parametrize("name", TITLES)
