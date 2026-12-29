@@ -342,6 +342,7 @@ class RenderedSlot:
     memo_svg: str | None = None  # a figure under the memo lines
     # the kind of answer it takes (worksheets.items); None → working space
     response: Taps | Explain | Placeholder | None = None
+    part: str | None = None  # a compound sub-part's key (SubPart.part)
 
     @property
     def manual_marks(self) -> int:
@@ -495,6 +496,7 @@ def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
                 auto_marks=sp.auto_marks,
                 memo_svg=sp.memo_svg,
                 response=sp.response,
+                part=sp.part,
             )
         )
     return rendered
