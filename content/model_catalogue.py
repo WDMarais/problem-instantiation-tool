@@ -57,6 +57,7 @@ from content.problems import (
     factorise_skills,
     factorised_roots,
     fraction_tree_complete,
+    geo_series_sigma,
     geo_sigma_upper_limit,
     geometric_sequence,
     grouped_absent,
@@ -110,6 +111,7 @@ from content.problems import (
     root_trig_quadratic,
     segment_length_perpendicular,
     series,
+    series_to_sigma,
     shrinking_circles,
     sine_and_shifted_cosine,
     sine_compound_equation,
@@ -303,6 +305,7 @@ MODELS: dict[str, Family] = {
     ),
     "geo_series_finite": Family(series.geo_finite_model, series.OPS),
     "geo_series_infinite": Family(series.geo_infinite_model, series.OPS),
+    "geo_series_sigma": Family(geo_series_sigma.model, geo_series_sigma.OPS),
     "geo_sigma_upper_limit": Family(
         geo_sigma_upper_limit.model, geo_sigma_upper_limit.OPS
     ),
@@ -428,6 +431,9 @@ MODELS: dict[str, Family] = {
         sine_compound_equation.SCENARIOS,
     ),
     "sinusoid_and_tan": Family(sinusoid_and_tan.model, sinusoid_and_tan.OPS),
+    "series_to_sigma": Family(
+        series_to_sigma.model, series_to_sigma.OPS, series_to_sigma.SCENARIOS
+    ),
     "slow_clock_series": Family(slow_clock_series.model, slow_clock_series.OPS),
     "speed_distance": Family(speed_distance.model, speed_distance.OPS),
     "stats_grouped": Family(statistics_grouped.model, statistics_grouped.OPS),

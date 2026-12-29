@@ -342,6 +342,11 @@ def sigma_term(coefficient, base, p):
     return _exact(sympy.Rational(coefficient) * sympy.Rational(base) ** p)
 
 
+def sigma_count(low, high):
+    """How many terms a Σ from low to high adds: both ends count."""
+    return high - low + 1
+
+
 def geo_sum_power(a, r, total):
     """rᵏ from Sₖ = a(rᵏ − 1)/(r − 1) = total: rᵏ = total(r − 1)/a + 1."""
     r = sympy.Rational(r)
@@ -557,6 +562,8 @@ OPS: dict[str, Op] = {
     "first_from_geo_term": lambda k, t_k, r: (first_from_geo_term(k, t_k, r),),
     # put p = 1, 2, … into the summand to see the series it adds
     "sigma_term": lambda coefficient, base, p: (sigma_term(coefficient, base, p),),
+    # both limits are terms, so one more than their difference
+    "sigma_count": lambda low, high: (sigma_count(low, high),),
     # equate Sₖ to the total and make rᵏ the subject
     "geo_sum_power": lambda a, r, total: (geo_sum_power(a, r, total),),
     # read the exponent off as a power of r

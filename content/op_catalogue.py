@@ -530,6 +530,7 @@ MEANINGS: dict[str, str] = {
     "sequences.ratio_from_power": "r from r^(q − p) = a power: take the root",
     "sequences.first_from_geo_term": "a from Tₖ = a·r^(k − 1)",
     "sequences.sigma_term": "one term of Σ c·baseᵖ",
+    "sequences.sigma_count": "how many terms Σ from low to high adds: high − low + 1",
     "sequences.geo_sum_power": "rᵏ from Sₖ equal to a total",
     "sequences.exponent_of": "the k with rᵏ equal to a power",
     "sequences.arith_sum_of_first": "Sₖ with the first term unknown, expanded",
