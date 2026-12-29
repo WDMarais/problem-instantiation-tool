@@ -401,10 +401,14 @@ def template_arith_sum_proof(
         given = "first term $a$, common difference $d$ and last term $l$"
         last, before, pair = "l", "(l - d)", "(a + l)"
     steps = [
-        rf"S_n = a + (a + d) + \dots + {before} + {last}\quad\dots(1)",
-        rf"S_n = {last} + {before} + \dots + (a + d) + a\quad\dots(2)",
-        rf"(1) + (2):\quad 2S_n = {pair} + {pair} + \dots + {pair}",
-        rf"2S_n = n{pair}\quad(n \text{{ equal terms}})",
+        MemoLine(
+            rf"S_n = a + (a + d) + \dots + {before} + {last}\quad\dots(1)", hand=1
+        ),
+        MemoLine(
+            rf"S_n = {last} + {before} + \dots + (a + d) + a\quad\dots(2)", hand=1
+        ),
+        MemoLine(rf"(1) + (2):\quad 2S_n = {pair} + {pair} + \dots + {pair}", hand=1),
+        MemoLine(rf"2S_n = n{pair}\quad(n \text{{ equal terms}})", hand=1),
         rf"\therefore\ {statement}",
     ]
     return ProblemCard(
@@ -429,10 +433,15 @@ def template_geo_sum_proof(
         order, left, right = "(1) - (2)", "S_n - rS_n", "a - ar^n"
         factored = "S_n(1 - r) = a(1 - r^n)"
     steps = [
-        r"S_n = a + ar + ar^2 + \dots + ar^{n - 2} + ar^{n - 1}\quad\dots(1)",
-        r"rS_n = ar + ar^2 + ar^3 + \dots + ar^{n - 1} + ar^n\quad\dots(2)",
-        rf"{order}:\quad {left} = {right}",
-        factored,
+        MemoLine(
+            r"S_n = a + ar + ar^2 + \dots + ar^{n - 2} + ar^{n - 1}\quad\dots(1)",
+            hand=1,
+        ),
+        MemoLine(
+            r"rS_n = ar + ar^2 + ar^3 + \dots + ar^{n - 1} + ar^n\quad\dots(2)", hand=1
+        ),
+        MemoLine(rf"{order}:\quad {left} = {right}", hand=1),
+        MemoLine(factored, hand=1),
         rf"\therefore\ {statement}\quad(r \neq 1)",
     ]
     return ProblemCard(
