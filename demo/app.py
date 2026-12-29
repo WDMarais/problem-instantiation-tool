@@ -141,6 +141,8 @@ app = FastAPI(
 )
 # the API runs its draws and gradings through the same guard (demo/api.py _guard)
 app.state.guard = GUARD
+# unlisted checks and draft pages are linked from /me only when this is on
+app.state.drafts = DRAFTS
 
 
 @app.exception_handler(GenerationTimedOut)

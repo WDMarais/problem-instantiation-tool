@@ -12,7 +12,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from content.renderers.katex_static import _deno_bin
-from demo import shell
+from demo import checks, shell
 from demo.app import PUBLIC_URL, SITE_HOST, app
 from worksheets.generate import _chrome_slot
 
@@ -268,3 +268,29 @@ def test_a_dark_page_prints_light(open_page):
     page = open_page("/help", {**LAPTOP, "color_scheme": "dark"})
     page.emulate_media(media="print", color_scheme="dark")
     assert not _is_dark(page)
+
+
+# ── the checks, listed on /me once the user says so ───────────────────────────
+
+
+def test_an_unlisted_check_is_linked_only_where_drafts_are_on(monkeypatch):
+    monkeypatch.setattr(app.state, "drafts", False)
+    assert "/check/" not in client.get("/me").text
+    monkeypatch.setattr(app.state, "drafts", True)
+    with_drafts = client.get("/me").text
+    for entry in checks.CHECKS + checks.DRAFT_PAGES:
+        assert f'href="{entry.path}"' in with_drafts
+
+
+def test_a_listed_check_is_linked_for_everyone():
+    entry = checks.Entry("/check/x", "A <check>", "Short.", listed=True)
+    shown = checks.checks_html(drafts=False, checks=(entry,))
+    assert '<a href="/check/x">A &lt;check&gt;</a>' in shown
+    assert "Drafts" not in shown
+
+
+@needs_deno
+def test_every_check_and_draft_page_listed_opens(monkeypatch):
+    monkeypatch.setattr("demo.app.DRAFTS", True)
+    for entry in checks.CHECKS + checks.DRAFT_PAGES:
+        assert client.get(entry.path).status_code == 200, entry.path

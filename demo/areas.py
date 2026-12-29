@@ -5,9 +5,10 @@ login) gets its own module and paths under the area's, made with
 
 from __future__ import annotations
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 
+from demo.checks import checks_html
 from demo.shell import ME, SETTINGS, page
 
 router = APIRouter()
@@ -41,8 +42,9 @@ _SETTINGS = """
 
 
 @router.get(ME)
-def me() -> HTMLResponse:
-    return HTMLResponse(page("My page", _ME, area=ME))
+def me(request: Request) -> HTMLResponse:
+    body = _ME + checks_html(drafts=request.app.state.drafts)
+    return HTMLResponse(page("My page", body, area=ME))
 
 
 @router.get(SETTINGS)
