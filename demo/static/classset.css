@@ -4,6 +4,8 @@ body {
     margin: 0; padding: 20px 24px 32px;
     font: 15px/1.45 Georgia, "Times New Roman", serif; color: #111; background: #fff;
 }
+/* the nav runs the page's full width, over the body's margins */
+.site-nav { margin: -20px -24px 16px; }
 h1 { margin: 0; font-size: 19px; }
 h1 .katex { font-size: 1.05em; }
 .lede { margin: 4px 0 16px; max-width: 72ch; font-size: 14px; color: #555; }
@@ -42,6 +44,7 @@ td .ask { margin-bottom: 4px; }
    the students' papers are a grid of buttons over the cards. Screen only. */
 @media screen and (max-width: 600px) {
     body { padding: 14px 12px 76px; }   /* the report button's corner stays clear */
+    .site-nav { margin: -14px -12px 12px; }
     .scroll { overflow: visible; }
     table, thead, tbody, tr, th, td { display: block; }
     table { min-width: 0; }

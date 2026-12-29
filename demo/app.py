@@ -52,12 +52,16 @@ from demo.api import ERROR_HANDLERS as API_ERROR_HANDLERS
 from demo.api import BodyLimit
 from demo.api import crashed as api_crashed
 from demo.api import router as api_router
+from demo.areas import router as areas_router
 from demo.assets import STATIC
 from demo.assets import static as _static
 from demo.assets import with_asset_versions as _with_asset_versions
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
 from demo.headers import content_policy, script_hashes
+from demo.shell import FRAMED, HELP, nav, with_nav
+from demo.shell import PAPERS as PAPERS_AREA
+from demo.shell import THEME_PICKED as _THEME_PICKED
 from placement.page import PATH as CHECK_PATH
 from placement.page import TITLE as CHECK_TITLE
 from placement.page import CheckRequestError, render_shared, render_start, render_step
@@ -197,6 +201,8 @@ def katex_font(version: str, name: str) -> Response:
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 # the same generators, answered as values rather than as a page, for an auditor
 app.include_router(api_router)
+# the areas of the nav: /teachers, /me, /settings
+app.include_router(areas_router)
 # its errors carry api_version; the site's keep the defaults (demo/api.py)
 for _error, _handler in API_ERROR_HANDLERS.items():
     app.add_exception_handler(_error, _handler)
@@ -233,7 +239,7 @@ async def _headers(request, call_next):
 def _policy(index_mtime_ns: int) -> str:
     """The Content-Security-Policy, allowing the site's inline scripts by hash."""
     index = (_HERE / "index.html").read_text(encoding="utf-8")
-    sources = (_THEME_PICKED, _TABS_JS, ENTRY_SCRIPT, index)
+    sources = (_THEME_PICKED, FRAMED, _TABS_JS, ENTRY_SCRIPT, index)
     return content_policy([h for source in sources for h in script_hashes(source)])
 
 
@@ -387,6 +393,7 @@ def sheet(name: str, seed: Seed = None) -> Response:
     if seed is None:
         return _pin(f"/sheet/{name}")
     page = _linked_fonts(build_html(_build_sheet(name, seed)))
+    page = with_nav(page, PAPERS_AREA)
     return HTMLResponse(_with_report_form(page, f"sheet/{name}", seed))
 
 
@@ -455,6 +462,7 @@ def paper_page(
     page = _with_explain(page, f"paper/{pid}", seed)
     page = _with_theme_switch(page, f"paper/{pid}")
     page = _with_phone_viewport(page, f"paper/{pid}")
+    page = with_nav(page, PAPERS_AREA)
     return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
 
 
@@ -483,7 +491,7 @@ async def entry(problem_id: str, request: Request, seed: Seed = None) -> Respons
         )
     except EntryActionError as e:
         raise HTTPException(400, str(e)) from e
-    return HTMLResponse(_linked_fonts(page))
+    return HTMLResponse(with_nav(_linked_fonts(page)))
 
 
 @app.api_route("/answer/{problem_id}", methods=["GET", "POST"])
@@ -522,7 +530,7 @@ async def answer(problem_id: str, request: Request, seed: Seed = None) -> Respon
         raise HTTPException(404, str(e)) from e
     except GradeRequestError as e:
         raise HTTPException(422, str(e)) from e
-    return HTMLResponse(_linked_fonts(page))
+    return HTMLResponse(with_nav(_linked_fonts(page)))
 
 
 @app.get("/srs/simulated")
@@ -543,7 +551,7 @@ async def srs_simulated(
         page = await run_in_threadpool(GUARD.run, render_route_html, student, day)
     except RouteDayError as e:
         raise HTTPException(400, str(e)) from e
-    return HTMLResponse(_linked_fonts(page))
+    return HTMLResponse(with_nav(_linked_fonts(page)))
 
 
 # ── the adults' algebra check (placement/page.py) ─────────────────────────────
@@ -556,7 +564,8 @@ def _check_page(page: str, path: str) -> HTMLResponse:
     if "</head>" not in page:
         raise PageIsNotReportable(f"{path}: the rendered page has no </head>")
     tags = _preview_tags(CHECK_TITLE, path)
-    return HTMLResponse(_linked_fonts(page).replace("</head>", f"{tags}</head>", 1))
+    page = _linked_fonts(page).replace("</head>", f"{tags}</head>", 1)
+    return HTMLResponse(with_nav(page))
 
 
 @app.get(CHECK_PATH)
@@ -620,14 +629,6 @@ def _with_timer(page: str, doc: str, seed: int, marks: int, parts: str | None) -
         f'<script src="{_static("timer.js")}" defer></script>'
     )
     return page.replace("</body>", f"{clock}</body>", 1)
-
-
-# a theme picked on an earlier page, applied before this one first paints
-_THEME_PICKED = (
-    "<script>try{var t=localStorage.getItem('pit-theme');"
-    "if(t==='dark'||t==='light')document.documentElement.dataset.theme=t"
-    "}catch(e){}</script>"
-)
 
 
 def _with_theme_switch(page: str, doc: str) -> str:
@@ -877,7 +878,8 @@ def paper_class_print(
         '<button type="button">Print</button></div>'
         f'<script src="{_static("classprint.js")}" defer></script>'
     )
-    return HTMLResponse(page.replace("<body>\n", f"<body>\n{bar}", 1))
+    page = page.replace("<body>\n", f"<body>\n{bar}", 1)
+    return HTMLResponse(with_nav(page))
 
 
 def _pin_print(pid: str, count: int, copy: str) -> RedirectResponse:
@@ -980,6 +982,7 @@ def _class_set_page(
         + f'<link rel="stylesheet" href="{_static("classset.css")}">'
         f"</head><body>{prerender_body(content)}</body></html>"
     )
+    page = with_nav(page, PAPERS_AREA)
     # reported against as a set, from the student it starts at
     return _with_report_form(page, f"classset/{doc}", seeds[0])
 
@@ -1142,6 +1145,8 @@ def _landing_page(*, tool: str, url: str) -> HTMLResponse:
     )
     return HTMLResponse(
         page.replace("<!--katex-style-->", KATEX_LINK)
+        # on the tool's host the brand leads here, to /home; on its own, to /
+        .replace("<!--nav-->", nav(tool=tool, home="/" if tool else "/home"))
         .replace("<!--papers-->", papers)
         .replace("<!--news-->\n", "".join(_news_items()))
         .replace(
@@ -1157,7 +1162,7 @@ def _landing_page(*, tool: str, url: str) -> HTMLResponse:
 def help_page() -> HTMLResponse:
     page = _with_asset_versions((_HERE / "help.html").read_text(encoding="utf-8"))
     return HTMLResponse(
-        page.replace(
+        page.replace("<!--nav-->", nav(HELP)).replace(
             "<!--preview-->", _preview_tags("How to use the exam papers", "/help")
         )
     )
@@ -1173,6 +1178,7 @@ def index() -> HTMLResponse:
     page = _with_asset_versions((_HERE / "index.html").read_text(encoding="utf-8"))
     return HTMLResponse(
         page.replace("<!--katex-style-->", KATEX_LINK)
+        .replace("<!--nav-->", nav(PAPERS_AREA))
         .replace("<!--menu-->", _menu_html())
         .replace("<!--news-->\n", "".join(_news_items()[:NEWS_IN_TOOL]))
         .replace(
