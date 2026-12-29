@@ -36,7 +36,8 @@ _AREAS = (
     (HELP, "Help", ""),
 )
 
-# a theme picked on an earlier page, applied before this one first paints
+# the light/dark pick made in Settings or on a paper, applied before a page first
+# paints
 THEME_PICKED = (
     "<script>try{var t=localStorage.getItem('pit-theme');"
     "if(t==='dark'||t==='light')document.documentElement.dataset.theme=t"
@@ -51,6 +52,10 @@ FRAMED = (
 
 class UnknownAreaError(ValueError):
     """A page names an area that the nav doesn't list."""
+
+
+class PageHasNoHeadError(ValueError):
+    """A rendered page has no ``</head>`` to put the light/dark pick before."""
 
 
 class PageHasNoBodyError(ValueError):
@@ -83,11 +88,21 @@ def nav(area: str | None = None, *, tool: str = "", home: str = "/home") -> str:
     )
 
 
+def with_theme(page: str) -> str:
+    """*page* with the reader's light/dark pick applied before it first paints."""
+    if THEME_PICKED in page:
+        return page
+    if "</head>" not in page:
+        raise PageHasNoHeadError(f"no </head> in {page[:60]!r}")
+    return page.replace("</head>", f"{THEME_PICKED}</head>", 1)
+
+
 def with_nav(page: str, area: str | None = None) -> str:
-    """*page*, a rendered document, with the nav at the top of its body."""
+    """*page*, a rendered document, with the nav at the top of its body, and the
+    reader's light/dark pick applied."""
     if "<body>" not in page:
         raise PageHasNoBodyError(f"no <body> in {page[:60]!r}")
-    return page.replace("<body>", f"<body>{nav(area)}", 1)
+    return with_theme(page).replace("<body>", f"<body>{nav(area)}", 1)
 
 
 def page(
@@ -102,7 +117,7 @@ def page(
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f"<title>{name} · Chunking Tools</title>\n"
             f'<link rel="stylesheet" href="/static/home.css">\n{head}'
-            f"{THEME_PICKED}\n</head>\n<body>\n"
+            "</head>\n<body>\n"
             f'<main class="help">\n<div class="hero"><h1>{name}</h1></div>\n'
             f"{body}\n</main>\n{script}</body>\n</html>\n"
         ),

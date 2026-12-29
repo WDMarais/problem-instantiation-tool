@@ -75,7 +75,7 @@ body {
 .toolbar .view button:first-child { border-radius: 4px 0 0 4px; }
 .toolbar .view button + button { margin-left: -1px; border-radius: 0 4px 4px 0; }
 .toolbar .view button[aria-pressed="true"] {
-    position: relative; color: var(--accent);
+    position: relative; color: var(--accent-strong);
     background: var(--accent-soft); border-color: var(--accent);
 }
 #next { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }

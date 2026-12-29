@@ -12,7 +12,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from content.renderers.katex_static import _deno_bin
-from demo import shell
+from demo import checks, shell
 from demo.app import PUBLIC_URL, SITE_HOST, app
 from worksheets.generate import _chrome_slot
 
@@ -32,8 +32,8 @@ PAGES = {
     PAPER: "/",
     f"{PAPER}&memo=only": "/",
     "/sheet/linear_balance?seed=7": "/",
-    "/classset/sheet/linear_balance?seed=7": "/",
-    "/print/paper/2025_mj_p1?seed=7&count=1": None,
+    "/classset/sheet/linear_balance?seed=7": "/teachers",
+    "/print/paper/2025_mj_p1?seed=7&count=1": "/teachers",
     "/srs/simulated?day=0": None,
     "/check/algebra": None,
     "/check/algebra/result?r=1-1101010": None,
@@ -173,3 +173,124 @@ def test_a_paper_and_a_class_set_with_the_nav_fit_a_phone(open_page):
         assert page.evaluate("document.documentElement.scrollWidth") == 390, path
         box = page.locator(".site-nav").bounding_box()
         assert (box["x"], box["y"], box["width"]) == (0, 0, 390), path
+
+
+# ── the class controls, on the teachers' page only ────────────────────────────
+
+CLASS_CONTROLS = ['data-view="class"', 'id="bulk"', "/static/handout.js"]
+
+
+@needs_deno
+def test_the_class_controls_are_on_the_teachers_page_and_not_the_reader_s():
+    reader, teacher = client.get("/").text, client.get("/teachers").text
+    for control in CLASS_CONTROLS:
+        assert control in teacher and control not in reader, control
+    for page in (reader, teacher):
+        # each has the papers, one heading, and none of the template's marks
+        assert 'data-doc="paper/2025_mj_p1"' in page
+        assert page.count("<h1>") == 1
+        assert not re.search(r"<!--/?(students|teachers)-->", page)
+    assert 'href="/teachers"' in reader.partition("<main")[0].partition("</nav>")[2]
+
+
+@needs_deno
+def test_an_old_class_set_link_opens_on_the_teachers_page():
+    old = "/?doc=paper/2025_mj_p1&seed=7&view=class"
+    r = client.get(old, follow_redirects=False)
+    assert r.status_code == 307
+    assert r.headers["location"] == f"/teachers{old[1:]}"
+
+
+@needs_deno
+def test_handing_out_links_each_student_to_the_reader_s_page(open_page):
+    page = open_page("/teachers?doc=paper/2025_mj_p1&seed=9998", LAPTOP)
+    page.click("#bulk-open")
+    page.fill("#bulk-count", "3")
+    page.press("#bulk-count", "Tab")
+    links = re.findall(r"http\S+", page.input_value("#bulk-list"))
+    # down the class list, wrapping past the last ID
+    assert links == [
+        f"{ORIGIN}/?doc=paper/2025_mj_p1&seed={s}" for s in (9998, 9999, 1)
+    ]
+
+
+@needs_deno
+def test_a_class_set_opens_in_the_teachers_viewer(open_page):
+    page = open_page("/teachers?doc=paper/2025_mj_p1&seed=7&view=class", LAPTOP)
+    assert page.locator('[data-view="class"]').get_attribute("aria-pressed") == "true"
+    assert "/classset/paper/2025_mj_p1?seed=7" in page.locator("#frame").get_attribute(
+        "src"
+    )
+
+
+# ── light or dark, set once for every page ────────────────────────────────────
+
+_GROUND = "getComputedStyle(document.body).backgroundColor"
+THEMED = ["/", "/teachers", "/home", "/help", "/me", "/settings", PAPER]
+THEMED += ["/classset/sheet/linear_balance?seed=7", "/check/algebra"]
+THEMED += ["/srs/simulated?day=0"]
+
+
+def _is_dark(page) -> bool:
+    red, green, blue = map(int, re.findall(r"\d+", page.evaluate(_GROUND))[:3])
+    return red + green + blue < 3 * 64
+
+
+@needs_deno
+def test_the_theme_set_in_settings_holds_on_every_page_until_it_is_unset(open_page):
+    page = open_page("/settings", LAPTOP)
+    assert page.locator('input[value=""]').is_checked()
+    page.get_by_label("Dark", exact=True).check()
+    assert _is_dark(page)
+    for path in THEMED:
+        page.goto(ORIGIN + path)
+        assert _is_dark(page), path
+    page.goto(ORIGIN + "/settings")
+    assert page.get_by_label("Dark", exact=True).is_checked()
+    page.get_by_label("The same as this device").check()
+    page.goto(ORIGIN + PAPER)
+    assert not _is_dark(page)
+    assert page.evaluate("localStorage.getItem('pit-theme')") is None
+
+
+@needs_deno
+def test_light_set_in_settings_wins_over_a_dark_device(open_page):
+    page = open_page("/settings", {**LAPTOP, "color_scheme": "dark"})
+    assert _is_dark(page)
+    page.get_by_label("Light", exact=True).check()
+    for path in THEMED:
+        page.goto(ORIGIN + path)
+        assert not _is_dark(page), path
+
+
+@needs_deno
+def test_a_dark_page_prints_light(open_page):
+    page = open_page("/help", {**LAPTOP, "color_scheme": "dark"})
+    page.emulate_media(media="print", color_scheme="dark")
+    assert not _is_dark(page)
+
+
+# ── the checks, listed on /me once the user says so ───────────────────────────
+
+
+def test_an_unlisted_check_is_linked_only_where_drafts_are_on(monkeypatch):
+    monkeypatch.setattr(app.state, "drafts", False)
+    assert "/check/" not in client.get("/me").text
+    monkeypatch.setattr(app.state, "drafts", True)
+    with_drafts = client.get("/me").text
+    for entry in checks.CHECKS + checks.DRAFT_PAGES:
+        assert f'href="{entry.path}"' in with_drafts
+
+
+def test_a_listed_check_is_linked_for_everyone():
+    entry = checks.Entry("/check/x", "A <check>", "Short.", listed=True)
+    shown = checks.checks_html(drafts=False, checks=(entry,))
+    assert '<a href="/check/x">A &lt;check&gt;</a>' in shown
+    assert "Drafts" not in shown
+
+
+@needs_deno
+def test_every_check_and_draft_page_listed_opens(monkeypatch):
+    monkeypatch.setattr("demo.app.DRAFTS", True)
+    for entry in checks.CHECKS + checks.DRAFT_PAGES:
+        assert client.get(entry.path).status_code == 200, entry.path

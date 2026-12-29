@@ -1,14 +1,41 @@
 /* A class set: one row per question, one column per student. */
+:root {
+    --ink: #111; --sheet: #fff; --muted: #555; --faint: #888; --rule: #e3e3e3;
+    --tint: #fafaf8; --accent: #2563EB; --link-line: #c9d6f5; --link-bg: #f5f8ff;
+}
+/* dark, as the papers are: the system's choice until the reader picks one. Screen only. */
+@media screen and (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --ink: #e5e5e5; --ink-on: #141414; --sheet: #1a1d22; --muted: #a8a8a8;
+        --faint: #9c9c9c; --rule: #2d3139; --tint: #21252b; --accent: #7aa2f7;
+        --link-line: #2f4270; --link-bg: #1e2a44;
+        /* the report form's (report.css), as on a paper */
+        --ui-line: #475569; --ui-muted: #cbd5e1; --ui-line-strong: #64748b;
+        --ui-faint: #94a3b8;
+    }
+}
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --ink: #e5e5e5; --ink-on: #141414; --sheet: #1a1d22; --muted: #a8a8a8;
+        --faint: #9c9c9c; --rule: #2d3139; --tint: #21252b; --accent: #7aa2f7;
+        --link-line: #2f4270; --link-bg: #1e2a44;
+        /* the report form's (report.css), as on a paper */
+        --ui-line: #475569; --ui-muted: #cbd5e1; --ui-line-strong: #64748b;
+        --ui-faint: #94a3b8;
+    }
+}
 * { box-sizing: border-box; }
 body {
     margin: 0; padding: 20px 24px 32px;
-    font: 15px/1.45 Georgia, "Times New Roman", serif; color: #111; background: #fff;
+    font: 15px/1.45 Georgia, "Times New Roman", serif; color: var(--ink); background: var(--sheet);
 }
 /* the nav runs the page's full width, over the body's margins */
 .site-nav { margin: -20px -24px 16px; }
 h1 { margin: 0; font-size: 19px; }
 h1 .katex { font-size: 1.05em; }
-.lede { margin: 4px 0 16px; max-width: 72ch; font-size: 14px; color: #555; }
+.lede { margin: 4px 0 16px; max-width: 72ch; font-size: 14px; color: var(--muted); }
 
 .scroll { overflow-x: auto; }
 /* equal student columns that wrap, rather than one wide formula pushing the last
@@ -17,26 +44,26 @@ table { border-collapse: collapse; width: 100%; min-width: 60em; table-layout: f
 thead th:first-child { width: 10em; }
 th, td {
     padding: 8px 14px; text-align: left; vertical-align: top;
-    border-bottom: 1px solid #e3e3e3;
+    border-bottom: 1px solid var(--rule);
 }
 thead th {
     font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif;
-    white-space: nowrap; border-bottom: 2px solid #111;
+    white-space: nowrap; border-bottom: 2px solid var(--ink);
 }
-thead a { color: #2563EB; text-decoration: none; }
+thead a { color: var(--accent); text-decoration: none; }
 thead a:hover { text-decoration: underline; }
 tbody th {
     font: 600 13px system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: #555; white-space: nowrap;
+    color: var(--muted); white-space: nowrap;
 }
-tbody tr:nth-child(even) { background: #fafaf8; }
+tbody tr:nth-child(even) { background: var(--tint); }
 td .katex { font-size: 1.1em; }
 .ask {
     display: block; max-width: 20em; white-space: normal;
-    font: 400 13px/1.35 Georgia, "Times New Roman", serif; color: #555;
+    font: 400 13px/1.35 Georgia, "Times New Roman", serif; color: var(--muted);
 }
 td .ask { margin-bottom: 4px; }
-.ans { margin-top: 4px; color: #2563EB; }
+.ans { margin-top: 4px; color: var(--accent); }
 .nowrap { white-space: nowrap; }
 
 /* A phone: no room for four columns, so each question is a card, its students'
@@ -50,26 +77,26 @@ td .ask { margin-bottom: 4px; }
     table { min-width: 0; }
     thead tr {
         display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-        padding-bottom: 10px; border-bottom: 2px solid #111;
+        padding-bottom: 10px; border-bottom: 2px solid var(--ink);
     }
     thead th { padding: 0; border: 0; }
     thead th:first-child { display: none; }
     thead a {
         display: flex; align-items: center; justify-content: center; min-height: 44px;
-        border: 1px solid #c9d6f5; border-radius: 6px; background: #f5f8ff;
+        border: 1px solid var(--link-line); border-radius: 6px; background: var(--link-bg);
     }
-    tbody tr { padding: 10px 0 8px; border-bottom: 1px solid #e3e3e3; }
+    tbody tr { padding: 10px 0 8px; border-bottom: 1px solid var(--rule); }
     tbody tr:nth-child(even) { background: none; }
     th, td { border: 0; }
-    tbody th { padding: 0 0 6px; white-space: normal; color: #111; }
+    tbody th { padding: 0 0 6px; white-space: normal; color: var(--ink); }
     .ask { max-width: none; }
     td { position: relative; padding: 5px 0 5px 4.6em; }
     /* a long formula scrolls in its own line, the student's number staying put */
     td > div { overflow-x: auto; overflow-y: hidden; }
-    td + td { border-top: 1px dotted #e3e3e3; }
+    td + td { border-top: 1px dotted var(--rule); }
     td::before {
         content: attr(data-student); position: absolute; left: 0; top: 7px;
-        font: 600 12px system-ui, -apple-system, "Segoe UI", sans-serif; color: #888;
+        font: 600 12px system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--faint);
     }
 }
 

@@ -92,6 +92,8 @@ SMALL_CONTROLS = """
 
 
 def test_every_control_is_a_fingers_size_on_a_phone(phone):
+    if "/teachers" in phone.url:
+        pytest.skip("the viewer's targets reach past their boxes: test_demo_phone")
     for summary in phone.locator("#question details summary").all()[:1]:
         summary.click()  # the open state too
     assert phone.evaluate(SMALL_CONTROLS) == []
@@ -191,6 +193,8 @@ def test_a_failure_without_retry_after_is_not_retried(browser):
 axe = pytest.importorskip("axe_playwright_python.sync_playwright").Axe()
 
 
-def test_axe_passes_on_a_phone(phone):
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_axe_passes_on_a_phone(phone, scheme):
+    phone.emulate_media(color_scheme=scheme)
     found = axe.run(phone).response["violations"]
     assert [f"{v['id']}: {[n['target'] for n in v['nodes'][:3]]}" for v in found] == []
