@@ -336,6 +336,11 @@ export function unfinished(tex) {
     || plain.split('(').length !== plain.split(')').length;
 }
 
+// two letters side by side are a product, which the marking wants said: nx is n*x
+export function withTimes(text) {
+  return text.replace(/sqrt|[A-Za-z](?=\s*[A-Za-z(])/g, m => (m === 'sqrt' ? m : `${m}*`));
+}
+
 async function expressionPad(letters, changed) {
   const { MathfieldElement } = await import(mathlive);
   MathfieldElement.soundsDirectory = null;
@@ -391,7 +396,7 @@ async function expressionPad(letters, changed) {
     },
     blank: () => !read(),
     problem: () => (unfinished(read()) ? FINISH : ''),
-    text: () => mf.getValue('ascii-math'),
+    text: () => withTimes(mf.getValue('ascii-math')),
     focus: () => mf.focus(),
     typed: () => false, // the line reads its own keys
   };

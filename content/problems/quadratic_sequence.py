@@ -82,8 +82,20 @@ next_terms = Problem(
     artifact_type="practice",
     problem_spec=_gen_next_terms,
     verifier_spec=[
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "next_1"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "next_2"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "next_1",
+            "pad": "number",
+            "asks": "the next term",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "next_2",
+            "pad": "number",
+            "asks": "the term after that",
+        },
     ],
 )
 
@@ -123,7 +135,11 @@ nth_term_formula = Problem(
     # 3 marks matches the NSC allocation for a "determine Tₙ" item (e.g. 2025 M/J
     # P1 Q3.1); the earlier 4 was an ad-hoc single-answer weight (no corpus anchor
     # pinned it) — recalibrated down, like arith_seq's nth-term.
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3},
+    verifier_spec={
+        "kind": "symbolic_equality",
+        "marks_possible": 3,
+        "pad": "expression",
+    },
 )
 
 
@@ -158,7 +174,7 @@ find_term = Problem(
     name="Calculate a specific term Tₙ of a quadratic sequence",
     artifact_type="practice",
     problem_spec=_gen_find_term,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3, "pad": "number"},
 )
 
 
@@ -199,7 +215,7 @@ find_n = Problem(
     name="Find which term of a quadratic sequence equals a given value",
     artifact_type="practice",
     problem_spec=_gen_find_n,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 4},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 4, "pad": "number"},
 )
 
 
@@ -250,8 +266,20 @@ consecutive_diff = Problem(
     # Mirrors the NSC 3-mark split: the index n from the first-difference equation
     # (1) and the larger term itself (2).
     verifier_spec=[
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "n_index"},
-        {"kind": "symbolic_equality", "marks_possible": 2, "param_key": "larger_term"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "n_index",
+            "pad": "number",
+            "asks": "which term the smaller one is",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 2,
+            "param_key": "larger_term",
+            "pad": "number",
+            "asks": "the larger term",
+        },
     ],
     corpus_anchor=CorpusAnchor(
         paper="2025 May/June P1",

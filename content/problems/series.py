@@ -56,7 +56,7 @@ arithmetic_series_sum = Problem(
     name="Sum the first n terms of an arithmetic series",
     artifact_type="practice",
     problem_spec=_gen_arith_series_sum,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3, "pad": "number"},
 )
 
 
@@ -97,7 +97,7 @@ geometric_series_finite = Problem(
     name="Sum the first n terms of a geometric series",
     artifact_type="practice",
     problem_spec=_gen_geo_series_finite,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3, "pad": "number"},
 )
 
 
@@ -126,7 +126,7 @@ geometric_series_infinite = Problem(
     name="Sum to infinity of a convergent geometric series",
     artifact_type="practice",
     problem_spec=_gen_geo_series_infinite,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3, "pad": "number"},
 )
 
 
@@ -161,7 +161,7 @@ find_n_from_sum = Problem(
     name="Find the number of terms of an arithmetic series from its sum",
     artifact_type="practice",
     problem_spec=_gen_find_n_from_sum,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 4},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 4, "pad": "number"},
 )
 
 
@@ -192,7 +192,7 @@ sigma_evaluate = Problem(
     name="Evaluate a linear series given in sigma notation",
     artifact_type="practice",
     problem_spec=_gen_sigma_evaluate,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 3, "pad": "number"},
 )
 
 

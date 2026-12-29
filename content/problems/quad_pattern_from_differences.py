@@ -129,12 +129,13 @@ def _gen(rng: random.Random) -> dict:
     return {**drawn, **replay(blank, OPS)}
 
 
-def _step(key: str, part: str) -> dict:
+def _step(key: str, part: str, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": 1,
         "param_key": key,
         "part": part,
+        **extra,
     }
 
 
@@ -145,11 +146,16 @@ quad_pattern_from_differences = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("f_into", "previous"),
-        _step("T_prev", "previous"),
-        _step("a", "general_term"),
-        _step("b", "general_term"),
-        _step("general_term", "general_term"),
+        _step(
+            "f_into",
+            "previous",
+            pad="number",
+            asks="the difference between the two terms",
+        ),
+        _step("T_prev", "previous", pad="number", asks="the term"),
+        _step("a", "general_term", pad="number", asks="$a$"),
+        _step("b", "general_term", pad="number", asks="$b$"),
+        _step("general_term", "general_term", pad="expression", asks="$T_n$"),
     ],
     corpus_anchor=CorpusAnchor(paper="2024 November P1", question="2.2", marks=8),
 )

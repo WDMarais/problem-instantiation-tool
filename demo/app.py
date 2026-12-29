@@ -95,6 +95,7 @@ from worksheets.paper import (
     render_paper_html,
     select_parts,
 )
+from worksheets.practice_sets import UnknownWorksheetError, worksheet
 
 MAX_SEED = 9999  # a paper prints its seed as a four-digit ID
 
@@ -373,6 +374,15 @@ def _paper_spec(pid: str) -> PaperSpec:
     return spec
 
 
+def _worksheet_spec(name: str) -> PaperSpec:
+    if not DRAFTS:
+        raise HTTPException(404, f"no worksheet {name!r}")
+    try:
+        return worksheet(name)
+    except UnknownWorksheetError as e:
+        raise HTTPException(404, str(e)) from None
+
+
 def _check_doc(doc: str) -> None:
     """A page that can be reported against: one this site actually serves.
 
@@ -384,6 +394,8 @@ def _check_doc(doc: str) -> None:
         _check_sheet(name)
     elif kind == "paper":
         _paper_spec(name)
+    elif kind == "worksheet":
+        _worksheet_spec(name)
     else:
         raise HTTPException(404, f"no document {doc!r}")
 
@@ -442,9 +454,11 @@ def paper_page(
     rendered: list[RenderedSlot],
     memo: str = "1",
     parts: str | None = None,
+    kind: str = "paper",
 ) -> Response:
     """The /paper page for a paper already built at *seed* (the seed sweep builds it
-    once, to pin and to render)."""
+    once, to pin and to render), or the /worksheet page: *kind* starts its address."""
+    doc = f"{kind}/{pid}"
     sub = None
     if parts:
         # The same document at this seed, only fewer of its parts: a report or a
@@ -470,16 +484,30 @@ def paper_page(
     page = _linked_fonts(page)
     if memo != "only":
         marks = sum(rs.slot.marks for rs in rendered)
-        page = _with_timer(page, f"paper/{pid}", seed, marks, parts)
+        page = _with_timer(page, doc, seed, marks, parts)
     if memo != "0":
         skills = paper_skills(rendered)
-        page = _with_self_marking(page, f"paper/{pid}", seed, skills)
-    page = _with_taps(page, f"paper/{pid}", seed)
-    page = _with_explain(page, f"paper/{pid}", seed)
-    page = _with_theme_switch(page, f"paper/{pid}")
-    page = _with_phone_viewport(page, f"paper/{pid}")
+        page = _with_self_marking(page, doc, seed, skills)
+    page = _with_taps(page, doc, seed)
+    page = _with_explain(page, doc, seed)
+    page = _with_theme_switch(page, doc)
+    page = _with_phone_viewport(page, doc)
     page = with_nav(page, PAPERS_AREA)
-    return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
+    return HTMLResponse(_with_report_form(page, doc, seed))
+
+
+@app.get("/worksheet/{name}")
+def practice_worksheet(
+    name: str, seed: Seed = None, memo: MemoSetting = "1", parts: Parts = None
+) -> Response:
+    """A practice worksheet on one topic (a draft: worksheets/practice_sets.py)."""
+    spec = _worksheet_spec(name)
+    if seed is None:
+        if parts:
+            raise HTTPException(422, "a redo set names its seed")
+        return _pin(f"/worksheet/{name}")
+    rendered = _build_paper(name, spec, seed)
+    return paper_page(name, spec, seed, rendered, memo, parts, kind="worksheet")
 
 
 # the maths editor of the expression pad, loaded by pad.js where a page has one

@@ -50,6 +50,7 @@ class Slot:
     pad: str
     marks: int
     optional: bool  # working that a right final answer makes up for
+    asks: str = ""  # which answer goes here, where the question takes several
 
 
 @dataclass(frozen=True)
@@ -84,7 +85,14 @@ def slots(problem_id: str) -> list[Slot]:
     if without := [s["index"] for s in steps if s["pad"] is None]:
         raise NoAnswerPadError(f"{problem_id}: no pad yet for steps {without}")
     return [
-        Slot(s["index"], s["part"], s["pad"], s["marks"], _made_up_for(specs, i))
+        Slot(
+            s["index"],
+            s["part"],
+            s["pad"],
+            s["marks"],
+            _made_up_for(specs, i),
+            specs[i].get("asks", ""),
+        )
         for i, s in enumerate(steps)
     ]
 
@@ -127,6 +135,15 @@ _HINT = {
 _VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">'
 
 
+# a part with nothing to type, such as a "show that"
+_ON_PAPER = '<p class="hint">Work this one out on paper: it isn\'t marked here.</p>'
+
+
+def _shown(tex: str) -> str:
+    """Maths on a line of its own, or nothing where there is none."""
+    return f"<p>$${_tex_html(tex)}$$</p>" if tex else ""
+
+
 def _marks(n: int) -> str:
     return f"{n} mark{'' if n == 1 else 's'}"
 
@@ -167,11 +184,13 @@ def _answer_html(
     name = f"a{slot.index}"
     lead = (
         pads.asked_letter(card.instruction)
-        if slot.pad in (pads.NUMBER, pads.EXPRESSION)
+        if slot.pad in (pads.NUMBER, pads.EXPRESSION) and not slot.asks
         else None
     )
     if slot.optional:
         label = "Working, if you want to show it: a time you worked out"
+    elif slot.asks:
+        label = f"Your answer: {slot.asks}"
     else:
         label = "Your answer"
     # "$" would be read as maths by the KaTeX pass, attributes included
@@ -248,16 +267,16 @@ def render_answer_html(
         )
 
     body = [f'<p class="stem">{card.instruction}</p>']
-    if card.display_math:
-        body.append(f"<p>$${_tex_html(card.display_math)}$$</p>")
+    body.append(_shown(card.display_math))
     parts = {sp.part: sp for sp in card.subparts or []}
     if stray := {s.part for s in asked} - parts.keys() - {None}:
         raise NoAnswerPadError(f"{problem_id}: steps for parts not on the card {stray}")
     body.append(answers(None))
     for sp in parts.values():
         body.append(
-            f"<section><p><b>{sp.suffix}</b> {sp.instruction}</p>{answers(sp.part)}"
-            "</section>"
+            f"<section><p><b>{sp.suffix}</b> {sp.instruction}</p>"
+            f"{_shown(sp.display_math)}"
+            f"{answers(sp.part) or _ON_PAPER}</section>"
         )
     page = _html_document(
         "Answer a question",

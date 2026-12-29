@@ -85,8 +85,8 @@ def _gen(rng: random.Random) -> dict:
     return {**drawn, **replay(blank, OPS)}
 
 
-def _step(key: str) -> dict:
-    return {"kind": "symbolic_equality", "marks_possible": 1, "param_key": key}
+def _step(key: str, **extra) -> dict:
+    return {"kind": "symbolic_equality", "marks_possible": 1, "param_key": key, **extra}
 
 
 linked_series_first_term = Problem(
@@ -95,6 +95,10 @@ linked_series_first_term = Problem(
     name="An arithmetic and a geometric series with one first term: find it",
     artifact_type="practice",
     problem_spec=_gen,
-    verifier_spec=[_step("S_N"), _step("S_inf"), _step("a")],
+    verifier_spec=[
+        _step("S_N", pad="expression", asks="the arithmetic sum, in terms of $a$"),
+        _step("S_inf", pad="expression", asks="the sum to infinity, in terms of $a$"),
+        _step("a", pad="number", asks="$a$"),
+    ],
     corpus_anchor=CorpusAnchor(paper="2023 November P1", question="3.2", marks=5),
 )
