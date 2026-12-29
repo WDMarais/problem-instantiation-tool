@@ -267,6 +267,9 @@ KINDS = {
     "report": "report",
     "home": "front page",
     "help": "help",
+    "teachers": "teachers",
+    "me": "my page",
+    "settings": "settings",
 }
 PROBE = "probe"  # a path the site has never had: someone scanning for a weakness
 _UNCOUNTED = ("/static/", "/healthz", "/robots.txt", "/favicon")
