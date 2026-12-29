@@ -174,10 +174,10 @@ def template_arith_find_term(
             rf"a = {a}, \quad d = {d}",
             r"T_n = a + (n-1)d",
             rf"T_{{{nt}}} = {a} + ({nt}-1)({d})",
-            rf"T_{{{nt}}} = {ans}",
+            MemoLine(rf"T_{{{nt}}} = {ans}", engine=2),
         ]
     else:
-        steps = [rf"T_{{{nt}}} = {a} + ({nt}-1)({d}) = {ans}"]
+        steps = [MemoLine(rf"T_{{{nt}}} = {a} + ({nt}-1)({d}) = {ans}", engine=2)]
     return ProblemCard(
         instruction=(
             rf"Calculate the ${nt}^{{\text{{th}}}}$ term, $T_{{{nt}}}$, "
@@ -224,10 +224,10 @@ def template_arith_find_missing(
         steps = [
             r"x = \frac{T_{k-1} + T_{k+1}}{2} \quad (\text{arithmetic mean})",
             rf"x = \frac{{{tb} + ({ta})}}{{2}}",
-            rf"x = {ans}",
+            MemoLine(rf"x = {ans}", engine=2),
         ]
     else:
-        steps = [rf"x = \frac{{{tb} + ({ta})}}{{2}} = {ans}"]
+        steps = [MemoLine(rf"x = \frac{{{tb} + ({ta})}}{{2}} = {ans}", engine=2)]
     return ProblemCard(
         instruction="Determine the missing term $x$ in the arithmetic sequence:",
         display_math=rf"{tb};\ x;\ {ta}",
@@ -245,11 +245,18 @@ def template_arith_next_terms(
     if detail == "full":
         steps = [
             rf"d = {shown[1]} - ({shown[0]}) = {d}",
-            rf"T_{{next}} = {last} + ({d}) = {n1}",
-            rf"{n1} + ({d}) = {n2}",
+            MemoLine(rf"T_{{next}} = {last} + ({d}) = {n1}", engine=1),
+            MemoLine(rf"{n1} + ({d}) = {n2}", engine=1),
         ]
     else:
-        steps = [rf"d = {d}; \quad {n1},\ {n2}"]
+        steps = [
+            MemoLine.of(
+                rf"d = {d}; \quad ",
+                Ticked(str(n1), engine=1),
+                r",\ ",
+                Ticked(str(n2), engine=1),
+            )
+        ]
     return ProblemCard(
         instruction="Write down the next two terms of the arithmetic sequence:",
         display_math=_seq_display(shown),
@@ -300,10 +307,14 @@ def template_geo_find_term(
             rf"a = {a}, \quad r = {r_l}",
             r"T_n = a \cdot r^{\,n-1}",
             rf"T_{{{nt}}} = ({a})\left({r_l}\right)^{{{nt}-1}}",
-            rf"T_{{{nt}}} = {ans_l}",
+            MemoLine(rf"T_{{{nt}}} = {ans_l}", engine=2),
         ]
     else:
-        steps = [rf"T_{{{nt}}} = ({a})\left({r_l}\right)^{{{nt}-1}} = {ans_l}"]
+        steps = [
+            MemoLine(
+                rf"T_{{{nt}}} = ({a})\left({r_l}\right)^{{{nt}-1}} = {ans_l}", engine=2
+            )
+        ]
     return ProblemCard(
         instruction=(
             rf"Calculate the ${nt}^{{\text{{th}}}}$ term, $T_{{{nt}}}$, "
@@ -370,10 +381,10 @@ def template_quad_find_term(
             rf"\Delta:\ {d1},\ {d2}\qquad \Delta^2 = {d2 - d1} \;\Rightarrow\; a = {a}",
             rf"3a + b = {d1},\ \ a + b + c = {t1} \;\Rightarrow\; b = {b},\ c = {c}",
             rf"T_n = {f_l}",
-            rf"T_{{{nt}}} = {ans}",
+            MemoLine(rf"T_{{{nt}}} = {ans}", engine=3),
         ]
     else:
-        steps = [rf"T_n = {f_l}", rf"T_{{{nt}}} = {ans}"]
+        steps = [rf"T_n = {f_l}", MemoLine(rf"T_{{{nt}}} = {ans}", engine=3)]
     return ProblemCard(
         instruction=(
             rf"Calculate the ${nt}^{{\text{{th}}}}$ term, $T_{{{nt}}}$, "
@@ -467,11 +478,18 @@ def template_quad_next_terms(
     if detail == "full":
         steps = [
             rf"\Delta:\ {d1[0]},\ {d1[1]},\ {d1[2]}\qquad \Delta^2 = {sd}",
-            rf"T_5 = {shown[-1]} + ({f4} + {sd}) = {n1}",
-            rf"T_6 = {n1} + ({f5} + {sd}) = {n2}",
+            MemoLine(rf"T_5 = {shown[-1]} + ({f4} + {sd}) = {n1}", engine=1),
+            MemoLine(rf"T_6 = {n1} + ({f5} + {sd}) = {n2}", engine=1),
         ]
     else:
-        steps = [rf"\Delta^2 = {sd};\quad {n1},\ {n2}"]
+        steps = [
+            MemoLine.of(
+                rf"\Delta^2 = {sd};\quad ",
+                Ticked(str(n1), engine=1),
+                r",\ ",
+                Ticked(str(n2), engine=1),
+            )
+        ]
     return ProblemCard(
         instruction="Write down the next two terms of the quadratic sequence:",
         display_math=_seq_display(shown),
@@ -496,10 +514,10 @@ def template_quad_find_n(
             rf"T_n = {f_l}",
             rf"{f_l} = {target} \;\Rightarrow\; {quad_l} = 0",
             rf"n = {ans} \quad\text{{or}}\quad n = {or_l}\ (\text{{reject}},\ n>0)",
-            rf"n = {ans}",
+            MemoLine(rf"n = {ans}", engine=4),
         ]
     else:
-        steps = [rf"{f_l} = {target} \;\Rightarrow\; n = {ans}"]
+        steps = [MemoLine(rf"{f_l} = {target} \;\Rightarrow\; n = {ans}", engine=4)]
     return ProblemCard(
         instruction=rf"Which term of the quadratic sequence is equal to ${target}$?",
         display_math=_seq_display([t1, t2, t3]),
@@ -568,6 +586,7 @@ def template_identify_sequence_type(
 ) -> ProblemCard:
     terms = [params["t1"], params["t2"], params["t3"], params["t4"]]
     reason = _classify_reason(terms, params["answer"])
+    reason[-1] = MemoLine(reason[-1], engine=1)
     steps = reason if detail == "full" else [reason[-1]]
     return ProblemCard(
         instruction=(
@@ -625,6 +644,7 @@ def template_possible_sequence_types(
 ) -> ProblemCard:
     terms = [params["t1"], params["t2"], params["t3"]]
     reason = _possible_reason(terms)
+    reason[-1] = MemoLine(reason[-1], engine=2)
     steps = reason if detail == "full" else [reason[-1]]
     return ProblemCard(
         instruction=(
@@ -762,11 +782,19 @@ def template_arith_from_two_terms(
         steps = [
             rf"T_{{{p}}} = a + {p - 1}d = {tp}",
             rf"T_{{{q}}} = a + {q - 1}d = {tq}",
-            rf"({q} - {p})d = {tq} - ({tp}) \;\Rightarrow\; d = {d}",
-            rf"a = {tp} - {p - 1}({d}) = {a}",
+            MemoLine(
+                rf"({q} - {p})d = {tq} - ({tp}) \;\Rightarrow\; d = {d}", engine=2
+            ),
+            MemoLine(rf"a = {tp} - {p - 1}({d}) = {a}", engine=2),
         ]
     else:
-        steps = [rf"d = {d}, \quad a = {a}"]
+        steps = [
+            MemoLine.of(
+                Ticked(rf"d = {d}", engine=2),
+                r", \quad ",
+                Ticked(rf"a = {a}", engine=2),
+            )
+        ]
     return ProblemCard(
         instruction=(
             rf"In an arithmetic sequence $T_{{{p}}} = {tp}$ and $T_{{{q}}} = {tq}$. "
@@ -790,11 +818,19 @@ def template_geo_from_two_terms(
         steps = [
             rf"\frac{{T_{{{q}}}}}{{T_{{{p}}}}} = r^{{{q}-{p}}} "
             rf"= \frac{{{tq}}}{{{tp}}} = {sympy.latex(ratio)}",
-            rf"r^{{{gap}}} = {sympy.latex(ratio)} \;\Rightarrow\; r = {r}",
-            rf"a = \frac{{T_{{{p}}}}}{{r^{{{p - 1}}}}} = {a}",
+            MemoLine(
+                rf"r^{{{gap}}} = {sympy.latex(ratio)} \;\Rightarrow\; r = {r}", engine=2
+            ),
+            MemoLine(rf"a = \frac{{T_{{{p}}}}}{{r^{{{p - 1}}}}} = {a}", engine=2),
         ]
     else:
-        steps = [rf"r = {r}, \quad a = {a}"]
+        steps = [
+            MemoLine.of(
+                Ticked(rf"r = {r}", engine=2),
+                r", \quad ",
+                Ticked(rf"a = {a}", engine=2),
+            )
+        ]
     return ProblemCard(
         instruction=(
             rf"In a geometric sequence $T_{{{p}}} = {tp}$ and $T_{{{q}}} = {tq}$. "
@@ -815,10 +851,10 @@ def template_geo_find_missing(
         steps = [
             r"x^2 = T_{k-1} \cdot T_{k+1} \quad (\text{geometric mean})",
             rf"x^2 = ({tb})({ta}) = {tb * ta}",
-            rf"x = \sqrt{{{tb * ta}}} = {ans}",
+            MemoLine(rf"x = \sqrt{{{tb * ta}}} = {ans}", engine=2),
         ]
     else:
-        steps = [rf"x = \sqrt{{({tb})({ta})}} = {ans}"]
+        steps = [MemoLine(rf"x = \sqrt{{({tb})({ta})}} = {ans}", engine=2)]
     return ProblemCard(
         instruction=(
             "Determine the positive value of $x$ for which the following are three "
@@ -878,11 +914,18 @@ def template_geo_next_terms(
     if detail == "full":
         steps = [
             rf"r = \frac{{{shown[1]}}}{{{shown[0]}}} = {r}",
-            rf"T_{{next}} = ({last})({r}) = {n1}",
-            rf"({n1})({r}) = {n2}",
+            MemoLine(rf"T_{{next}} = ({last})({r}) = {n1}", engine=1),
+            MemoLine(rf"({n1})({r}) = {n2}", engine=1),
         ]
     else:
-        steps = [rf"r = {r}; \quad {n1},\ {n2}"]
+        steps = [
+            MemoLine.of(
+                rf"r = {r}; \quad ",
+                Ticked(str(n1), engine=1),
+                r",\ ",
+                Ticked(str(n2), engine=1),
+            )
+        ]
     return ProblemCard(
         instruction="Write down the next two terms of the geometric sequence:",
         display_math=_seq_display(shown),
@@ -902,10 +945,15 @@ def template_arith_series_find_n(
             rf"a = {a}, \quad d = {d}",
             r"S_n = \frac{n}{2}\left[\,2a + (n-1)d\,\right]",
             rf"{sn} = \frac{{n}}{{2}}\left[\,2({a}) + (n-1)({d})\,\right]",
-            rf"n = {ans} \quad (n > 0)",
+            MemoLine(rf"n = {ans} \quad (n > 0)", engine=4),
         ]
     else:
-        steps = [rf"\tfrac{{n}}{{2}}[2({a}) + (n-1)({d})] = {sn} \Rightarrow n = {ans}"]
+        steps = [
+            MemoLine(
+                rf"\tfrac{{n}}{{2}}[2({a}) + (n-1)({d})] = {sn} \Rightarrow n = {ans}",
+                engine=4,
+            )
+        ]
     return ProblemCard(
         instruction=(
             rf"The sum of the first $n$ terms of an arithmetic series is ${sn}$. "
@@ -941,10 +989,10 @@ def template_arith_series_sigma(
                 if p != 1 or q
                 else [rf"{sigma} = {value}"]
             ),
-            rf"= {ans}",
+            MemoLine(rf"= {ans}", engine=3),
         ]
     else:
-        steps = [rf"{sigma} = {ans}"]
+        steps = [MemoLine(rf"{sigma} = {ans}", engine=3)]
     return ProblemCard(
         instruction="Evaluate:",
         display_math=sigma,

@@ -12,6 +12,7 @@ from content.renderers.katex_static import _deno_bin
 from worksheets.generate import BUNDLES, PROBLEMS
 from worksheets.paper import PAPERS, build_paper
 from worksheets.practice_sets import TITLES, UnknownWorksheetError, worksheet
+from worksheets.ticks import check_slot, is_ticked
 
 
 def _have_deno() -> bool:
@@ -44,6 +45,9 @@ def test_every_question_builds_with_its_marks_accounted_for(name):
         for rs in questions:
             assert rs.slot.marks > 0 and rs.memo_steps, (seed, rs.slot.number)
             assert rs.auto_marks <= rs.slot.marks
+            # the memo shows where each mark is earned
+            assert is_ticked(rs.memo_steps), (seed, rs.slot.problem_id)
+            check_slot(rs, where=f"{name} seed {seed} ")
 
 
 @pytest.mark.parametrize("name", TITLES)
