@@ -40,6 +40,7 @@ from accounts.errors import (
     LinkSpentError,
     NoTermsError,
     NotYoursError,
+    SameAddressError,
     TooManyMailsError,
     TooManyRecordsError,
 )
@@ -128,7 +129,7 @@ def _refusal(e: AccountsError) -> HTMLResponse:
             403,
             '<p><a href="/me/tutor">To the terms</a></p>',
         )
-    if isinstance(e, BadAddressError | BadLabelError):
+    if isinstance(e, BadAddressError | BadLabelError | SameAddressError):
         return _notice("Something to fix", f"{e} Go back and try again.", 422)
     raise e
 
@@ -507,12 +508,15 @@ def save_page(visitor: AnyVisitor) -> Response:
         "Save your practice",
         lambda csrf: (
             "<p>Your results stay on this device until a parent or guardian says we "
-            "may keep them. Type their email address, and we'll ask them. We don't ask "
-            "for anything about you here, and we forget the address after 7 days if "
-            "they don't answer.</p>"
+            "may keep them. We email them once to ask. When they say yes, we email you "
+            "a link to log in. If they say no, or don't answer in 7 days, we forget "
+            "both addresses.</p>"
             f'<form method="post" action="/me/save">{_hidden(csrf)}'
             f"{_email_box('Your parent or guardian’s email address', auto='off')}"
-            "<button>Ask them</button></form>"
+            "<label>Your own email address, so you can log in yourself. No address of "
+            "your own? Leave it empty, and log in with your parent's."
+            '<input type="email" name="student" maxlength="254" autocomplete="email">'
+            "</label><button>Ask them</button></form>"
             "<h2>If you are 18 or older</h2><p>You can agree for yourself. We email "
             "you a link, and keep nothing until you have read what we would keep and "
             "said yes.</p>"
@@ -575,15 +579,21 @@ def allow_tutor(on: On, visitor: AnyVisitor, form: Form) -> Response:
     return _with_session(_to("/me/account"), session)
 
 
+def _address_or_none(typed: str) -> str | None:
+    return mail.address(typed) if typed.strip() else None
+
+
 def _ask_parent(
     request: Request,
     on: Accounts,
     later: BackgroundTasks,
     typed: str,
-    tutor: int | None,
+    *,
+    tutor: int | None = None,
+    student: str | None = None,
 ) -> Response:
     email = mail.address(typed)
-    token = on.store.ask_parent(email, _client(request), tutor)
+    token = on.store.ask_parent(email, _client(request), tutor, student)
     if token is not None:
         _send(on, later, mail.confirm(email, mail.link(_base(request, on), token)))
     return _notice(
@@ -597,7 +607,13 @@ def _ask_parent(
 def ask_parent(
     request: Request, on: On, form: Form, later: BackgroundTasks
 ) -> Response:
-    return _ask_parent(request, on, later, form.get("email", ""), None)
+    return _ask_parent(
+        request,
+        on,
+        later,
+        form.get("email", ""),
+        student=_address_or_none(form.get("student", "")),
+    )
 
 
 def _consent_form(csrf: str, token: str, link: Link) -> str:
@@ -621,6 +637,9 @@ def _consent_form(csrf: str, token: str, link: Link) -> str:
             + '<label class="tick"><input type="radio" name="profile" value="new" '
             "required> Another student (fill in the boxes below)</label>"
         )
+    given = (
+        "" if link.student is None else "They gave this one: check that it is theirs. "
+    )
     needed = "" if link.profiles else " required"
     own = ""
     if link.own is not None:
@@ -634,14 +653,15 @@ def _consent_form(csrf: str, token: str, link: Link) -> str:
             "<h2>For a child of yours</h2>"
         )
     return own + (
-        "<p>A student wants to save their maths practice here. We keep nothing about "
-        "them unless you agree. Please read this first.</p>"
+        "<p>A student wants to save their maths practice here. We save nothing "
+        "unless you agree. Please read this first.</p>"
         f'<form method="post" action="/me/confirm">'
         f"{_hidden(csrf, token=token, wording=CONSENT_NOW)}<ul>{points}</ul>{choice}"
         "<label>A nickname for the student (not their full name)"
         f'<input name="nickname" maxlength="30" autocomplete="off"{needed}></label>'
-        "<label>The student's email address, so they can log in themselves. Leave it "
-        'empty to log in for them with yours.<input type="email" name="student" '
+        f"<label>The student's email address, so they can log in themselves. {given}"
+        "Leave it empty to log in for them with yours."
+        f'<input type="email" name="student" value="{_esc(link.student or "")}" '
         f'maxlength="254" autocomplete="off"></label>{tutor}'
         '<label class="tick"><input type="checkbox" name="agree" value="yes" required> '
         "I have read the points above and I agree</label>"
@@ -659,9 +679,8 @@ def confirm(
     request: Request, on: On, visitor: AnyVisitor, form: Form, later: BackgroundTasks
 ) -> Response:
     _agreed(form)
-    student = form.get("student", "").strip()
     chosen = form.get("profile", "new")
-    email = mail.address(student) if student else None
+    email = _address_or_none(form.get("student", ""))
     session, welcome = on.store.confirm(
         _token(form),
         wording=form.get("wording", ""),
@@ -751,7 +770,7 @@ def invite(
     request: Request, on: On, visitor: LoggedIn, form: Form, later: BackgroundTasks
 ) -> Response:
     tutor = visitor.session.account_id
-    return _ask_parent(request, on, later, form.get("email", ""), tutor)
+    return _ask_parent(request, on, later, form.get("email", ""), tutor=tutor)
 
 
 # ── the account and its profiles ──────────────────────────────────────────────

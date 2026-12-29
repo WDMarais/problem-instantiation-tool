@@ -20,6 +20,7 @@ from accounts.errors import (
     MailNotSentError,
     NoTermsError,
     NotYoursError,
+    SameAddressError,
     TooManyMailsError,
     TooManyRecordsError,
 )
@@ -137,6 +138,75 @@ def test_a_no_forgets_the_request_and_can_stop_later_mail(store):
     assert _rows(store, "requests") == _rows(store, "links") == []
     store.decline(store.ask_parent("parent@x.org", "c"), never_again=True)
     assert b"parent@x.org" not in store.path.read_bytes()
+
+
+def _asked(store, student="student@x.org", client="c"):
+    """A student of under 18 asks, giving their own address too."""
+    return store.ask_parent("parent@x.org", client, student=student)
+
+
+def _yes(store, token, student="student@x.org"):
+    return store.confirm(
+        token,
+        wording=CONSENT_NOW,
+        nickname="Sam",
+        student_email=student,
+        allow_tutor=False,
+    )
+
+
+def test_a_students_own_address_waits_for_the_answer_and_no_longer(store, clock):
+    token = _asked(store)
+    assert store.look_at_link(token).student == "student@x.org"
+    assert store.ask_login("student@x.org", "c") is None  # no account before a yes
+    clock.at += CONFIRM_LINK
+    store.purge()
+    assert b"student@x.org" not in store.path.read_bytes()
+
+
+@pytest.mark.parametrize("never", [False, True])
+def test_a_no_forgets_the_students_address_however_often_they_asked(store, never):
+    first, _ = _asked(store), _asked(store)
+    store.decline(first, never_again=never)
+    assert _rows(store, "requests") == _rows(store, "links") == []
+    assert b"student@x.org" not in store.path.read_bytes()
+
+
+def test_a_no_about_one_student_leaves_the_question_about_another(store):
+    first, other = _asked(store), _asked(store, "sister@x.org")
+    store.decline(first, never_again=False)
+    assert store.look_at_link(other).student == "sister@x.org"
+
+
+def test_a_yes_lets_the_student_in_and_drops_the_question(store):
+    first, second = _asked(store), _asked(store)
+    _, welcome = _yes(store, first)
+    assert _rows(store, "requests") == []
+    with pytest.raises(LinkSpentError):
+        store.look_at_link(second)
+    [profile] = store.profiles(_who(store, store.log_in(welcome)))
+    assert profile.role == "student"
+
+
+def test_the_address_the_parent_leaves_in_the_box_is_the_one_used(store):
+    _, welcome = _yes(store, _asked(store, "wrong@x.org"), "right@x.org")
+    assert store.look_at_link(welcome).email == "right@x.org"
+    assert b"wrong@x.org" not in store.path.read_bytes()
+    _, welcome = _yes(store, _asked(store, client="d"), None)
+    assert welcome is None
+
+
+def test_a_student_cannot_give_one_address_for_both(store):
+    with pytest.raises(SameAddressError):
+        _asked(store, "parent@x.org")
+    assert _rows(store, "requests") == _rows(store, "sends") == []
+
+
+def test_deleting_an_account_drops_a_request_that_names_it(store):
+    _family(store)
+    store.ask_parent("other@x.org", "c", student="student@x.org")
+    store.delete_account(_student(store))
+    assert _rows(store, "requests") == []
 
 
 def test_a_blocked_address_gets_no_more_requests(store, clock):

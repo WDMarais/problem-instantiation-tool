@@ -35,6 +35,7 @@ from accounts.errors import (
     LinkSpentError,
     NoTermsError,
     NotYoursError,
+    SameAddressError,
     TooManyMailsError,
     TooManyRecordsError,
 )
@@ -55,7 +56,7 @@ WARN_AT_ONCE = 10  # profiles warned about in one go, so a backlog trickles out
 FRESH = HOUR  # how recent a login must be to download or delete
 MAX_LABEL = 30
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 _SCHEMA = """
 CREATE TABLE settings (name TEXT PRIMARY KEY, value BLOB NOT NULL) STRICT;
 
@@ -69,10 +70,12 @@ CREATE TABLE accounts (
 CREATE TRIGGER links_go_with_the_account AFTER DELETE ON accounts BEGIN
     DELETE FROM links WHERE email = old.email AND purpose != 'confirm'; END;
 
--- a parent has been asked and has not answered: nothing here is about the student
+-- a parent has been asked and has not answered. student_email is what the student gave
+-- as their own: held only for the parent's answer, and never written to before a yes
 CREATE TABLE requests (
     id INTEGER PRIMARY KEY,
     parent_email TEXT NOT NULL,
+    student_email TEXT,
     tutor_id INTEGER REFERENCES accounts(id) ON DELETE CASCADE,
     asked_at INTEGER NOT NULL,
     expires_at INTEGER NOT NULL
@@ -181,13 +184,15 @@ class Session:
 class Link:
     """What a link is for, seen without using it up. ``profiles`` is what a parent who
     already has some could add the tutor to: (id, nickname). ``own`` is the profile the
-    address's holder agreed to for themselves, as someone of 18 or over."""
+    address's holder agreed to for themselves, as someone of 18 or over. ``student`` is
+    the address the student who asked gave as their own."""
 
     purpose: str
     email: str
     tutor: str | None = None
     profiles: tuple[tuple[str, str], ...] = ()
     own: tuple[str, str] | None = None
+    student: str | None = None
 
 
 @dataclass(frozen=True)
@@ -473,9 +478,20 @@ class Store:
             return self._new_link(db, purpose, email, LOGIN_LINK)
 
     def ask_parent(
-        self, parent_email: str, client: str, tutor: int | None = None
+        self,
+        parent_email: str,
+        client: str,
+        tutor: int | None = None,
+        student: str | None = None,
     ) -> str | None:
-        """A token to mail to a parent, or None if they asked never to be written to."""
+        """A token to mail to a parent, or None if they asked never to be written to.
+        *student*, the student's own address, is kept with the request until the parent
+        answers or it runs out."""
+        if student == parent_email:
+            raise SameAddressError(
+                "Your own address and your parent's must be different. If you share "
+                "one, leave yours empty."
+            )
         self.purge()
         with self._write() as db:
             who: dict[str, object] = {"address": parent_email, "client": client}
@@ -487,9 +503,10 @@ class Store:
                 return None
             now = self.now()
             request = db.execute(
-                "INSERT INTO requests (parent_email, tutor_id, asked_at, expires_at) "
-                "VALUES (?, ?, ?, ?)",
-                (parent_email, tutor, now, now + CONFIRM_LINK),
+                "INSERT INTO requests "
+                "(parent_email, student_email, tutor_id, asked_at, expires_at) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (parent_email, student, tutor, now, now + CONFIRM_LINK),
             ).lastrowid
             return self._new_link(db, "confirm", parent_email, CONFIRM_LINK, request)
 
@@ -497,8 +514,9 @@ class Store:
 
     def _link(self, db, token: str) -> sqlite3.Row:
         row = db.execute(
-            "SELECT links.*, accounts.id AS tutor_id, accounts.email AS tutor "
-            "FROM links LEFT JOIN requests ON requests.id = request_id "
+            "SELECT links.*, student_email, accounts.id AS tutor_id, "
+            "accounts.email AS tutor FROM links "
+            "LEFT JOIN requests ON requests.id = request_id "
             "LEFT JOIN accounts ON accounts.id = requests.tutor_id "
             "WHERE token_hash = ? AND links.expires_at > ?",
             (_hash(token), self.now()),
@@ -522,7 +540,14 @@ class Store:
                     )
                 )
                 own = self._own(db, row["email"])
-            return Link(row["purpose"], row["email"], row["tutor"], profiles, own)
+            return Link(
+                row["purpose"],
+                row["email"],
+                row["tutor"],
+                profiles,
+                own,
+                row["student_email"],
+            )
 
     def log_in(self, token: str, old_session: str | None = None) -> str:
         """Use up a login link; the new session's id. *old_session*, the one this
@@ -638,10 +663,18 @@ class Store:
             self._agree(db, profile, row["email"], wording)
             if allow_tutor and row["tutor_id"] is not None:
                 self._let_in(db, profile, row["tutor_id"])
-            # the request takes its link with it
-            db.execute("DELETE FROM requests WHERE id = ?", (row["request_id"],))
+            self._forget_request(db, row)
             self._end_session(db, old_session)
             return self._new_session(db, parent), welcome
+
+    def _forget_request(self, db, link: sqlite3.Row) -> None:
+        """The parent answered: drop the request, which takes its link with it, and any
+        other they got about the same student, so that address isn't held on."""
+        db.execute(
+            "DELETE FROM requests WHERE id = ? "
+            "OR (parent_email = ? AND student_email = ?)",
+            (link["request_id"], link["email"], link["student_email"]),
+        )
 
     def decline(self, token: str, *, never_again: bool) -> None:
         """A parent's no: forget the request, and the address too unless it asks to be
@@ -650,8 +683,11 @@ class Store:
             row = self._link(db, token)
             if row["purpose"] != "confirm":
                 raise LinkSpentError("not a confirmation link")
-            db.execute("DELETE FROM requests WHERE id = ?", (row["request_id"],))
+            self._forget_request(db, row)
             if never_again:
+                db.execute(
+                    "DELETE FROM requests WHERE parent_email = ?", (row["email"],)
+                )
                 db.execute(
                     "INSERT OR IGNORE INTO blocked VALUES (?, ?)",
                     (self._who("blocked", row["email"]), self.now()),
@@ -822,7 +858,8 @@ class Store:
             db.execute("DELETE FROM accounts WHERE id = ?", (account,))
             if email is not None:
                 db.execute(
-                    "DELETE FROM requests WHERE parent_email = ?", (email["email"],)
+                    "DELETE FROM requests WHERE :e IN (parent_email, student_email)",
+                    {"e": email["email"]},
                 )
             self._drop_if_unused(db, [s["student_id"] for s in students])
 

@@ -183,6 +183,28 @@ def test_from_a_students_request_to_a_saved_result(site):
     assert student.page.url.path == "/me/login"
 
 
+def test_a_student_gives_both_addresses_and_the_parent_only_says_yes(site):
+    child = Browser(site)
+    child.get("/me/save")
+    child.post("/me/save", email="parent@x.org", student="Student@x.org")
+    [asked] = site.mails()  # the student hears nothing before the yes
+    assert asked["To"] == "parent@x.org"
+    assert "student@x.org" not in asked.get_payload(decode=True).decode()
+    parent = Browser(site)
+    page = parent.open_link(site.last_link("parent@x.org")).text
+    assert 'name="student" value="student@x.org"' in page
+    parent.post("/me/confirm", nickname="Sam", student="student@x.org", agree="yes")
+    child.open_link(site.last_link("student@x.org"))
+    assert "Sam" in child.post("/me/enter").text
+
+
+def test_one_address_for_student_and_parent_is_refused(site):
+    child = Browser(site)
+    child.get("/me/save")
+    child.post("/me/save", status=422, email="p@x.org", student="P@x.org ")
+    assert site.mails() == []
+
+
 def test_a_tutor_sees_a_student_once_the_parent_ticks_and_until_removed(site):
     tutor = _tutor(site)
     parent, path = _family(site, tutor)

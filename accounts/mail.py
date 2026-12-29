@@ -137,9 +137,10 @@ def confirm(to: str, url: str) -> Mail:
         "Someone typed in your address as the parent or guardian of a student who "
         "wants to save their maths practice on Chunking Tools.\n\n"
         f"To read what would be kept, and say yes or no, open:\n\n{url}\n\n"
-        "The link works for 7 days. We keep nothing about the student unless you say "
-        "yes. If this isn't for you, ignore this mail, or open the link to tell us not "
-        "to write again." + _FOOT,
+        "The link works for 7 days. Unless you say yes, we save no practice, and we "
+        "forget the request when you say no or the 7 days are over. If this isn't for "
+        "you, ignore this mail, or open the link to tell us not to write again."
+        + _FOOT,
     )
 
 

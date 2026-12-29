@@ -16,6 +16,10 @@ class BadAddressError(AccountsError):
     """What was typed isn't an email address we can send to."""
 
 
+class SameAddressError(AccountsError):
+    """A student gave one address as both their own and their parent's."""
+
+
 class BadLabelError(AccountsError):
     """A profile's nickname is empty, too long, or holds something unprintable."""
 

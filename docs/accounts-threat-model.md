@@ -19,15 +19,16 @@ can go live by a setting alone.
 | Nickname, results (skill, passed/missed, day, source), last use to the day | `profiles`, `results` | the profile is deleted, or 12 months without use |
 | The address of someone who says they are 18, before they agree | `links` | they agree, or 15 minutes |
 | Who agreed, when, to which wording | `consents`, `tutor_terms` | the profile (or the tutor's account) is deleted |
-| A parent's address before they answer | `requests`, `links` | they answer, or 7 days |
+| A parent's address before they answer, and the student's own if they gave it | `requests`, `links` | they answer, or 7 days |
 | Link tokens, session ids | `links`, `sessions` | hashes only; 15 min or 7 days; 30 days idle, 180 at most |
 | Who asked for mail (keyed hash) | `sends` | 24 hours |
 | Addresses that said "never again" (keyed hash) | `blocked` | kept |
 
 Expired rows are dropped hourly while the site runs, and whenever a mail is asked for.
-Never held: a surname, ID number, school, phone number, what was typed as an answer, or
-anything about a student before a parent's yes (or their own, if they say they are 18 or
-over).
+Never held: a surname, ID number, school, phone number, or what was typed as an answer.
+Before a parent's yes, the only thing held about a student is the address they gave as
+their own. It is held so that the student can be let in, gets no mail, and makes no
+account. A student who says they are 18 or over gives their own yes.
 
 ## Who we defend against, and how
 
@@ -88,14 +89,15 @@ profile; the browser is never trusted.
 ## Known and left open
 
 1. **A student can type their own second address as the parent's.** An emailed link proves
-   a mailbox, not a parent. A question for the lawyer (privacy draft, point 1).
+   a mailbox, not a parent. The same address for both is refused, which stops only the
+   simplest case. A question for the lawyer (privacy draft, point 1).
 2. **Mailbox access is account access.** Whoever reads the mail can log in. No second
    factor.
 3. **Locking someone out of logging in.** Anyone can use up an address's 6 login mails an
    hour, or, from many clients, the 500 a day for everyone. Existing sessions keep
    working; the log shows a warning.
-4. **A parent who mistypes the student's address** gives a stranger the nickname and later
-   results. The profile page shows the address and can change it, which shuts the old one
+4. **A mistyped student's address** gives a stranger the nickname and later results,
+   whoever typed it. The parent sees it before saying yes, and is asked to check it. The profile page shows the address and can change it, which shuts the old one
    out at once.
 5. **"Already refused" isn't visible.** Someone asked to confirm again after "never again"
    gets no mail, and the page says only that this may be so.
