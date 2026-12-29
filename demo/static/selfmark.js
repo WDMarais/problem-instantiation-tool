@@ -21,6 +21,26 @@ function save(marks) {
   try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch { /* not kept */ }
 }
 
+// each mark is also kept as a result for the report (/me/report): what the line
+// tests, and whether it got full marks. A line that names no skill has none.
+const SKILLS = mount ? JSON.parse(mount.dataset.skills) : {};
+const source = num => `${mount.dataset.doc}/${mount.dataset.seed}/${num}`;
+function keepResults(lines, marks) {
+  const results = window.pitResults;
+  if (!results) return;  // results.js didn't load; marking works without it
+  const known = lines.filter(p => SKILLS[p.num]);
+  results.put(known.filter(p => marks[p.num] !== undefined).map(p => ({
+    skill: SKILLS[p.num],
+    result: marks[p.num] === p.out ? 'passed' : 'missed',
+    date: results.today(),
+    how: 'self',
+    from: source(p.num),
+    marks: [marks[p.num], p.out],
+  })));
+  known.filter(p => marks[p.num] === undefined)
+    .forEach(p => results.remove(source(p.num), SKILLS[p.num]));
+}
+
 const parts = rows.map(row => {
   const num = row.querySelector('.memo-num').textContent.trim();
   const out = Number(row.querySelector('.memo-marks').textContent.replace(/\D/g, ''));
@@ -88,6 +108,7 @@ if (mount && parts.length) {
   function clearMarks() {
     marks = {};
     save(marks);
+    keepResults(parts, marks);
     parts.forEach(paint);
     sum();
   }
@@ -106,6 +127,7 @@ if (mount && parts.length) {
     if (!p || (marks[num] !== undefined && !replace)) return;
     marks[num] = Math.min(mark, p.out);
     save(marks);
+    keepResults([p], marks);
     paint(p);
     sum();
   });
@@ -121,6 +143,7 @@ if (mount && parts.length) {
       b.addEventListener('click', () => {
         if (marks[p.num] === m) delete marks[p.num]; else marks[p.num] = m;
         save(marks);
+        keepResults([p], marks);
         paint(p);
         sum();
       });

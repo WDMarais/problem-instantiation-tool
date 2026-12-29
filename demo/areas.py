@@ -29,11 +29,12 @@ _TEACHERS = """
 
 _ME = """
 <section>
-  <h2>Nothing here yet</h2>
-  <p>This is where your results will be. For now, the marks you give yourself on a
-     paper stay on that paper, in this browser: open it again at the same number to
-     see them.</p>
-  <p class="go"><a href="/">Choose a paper →</a></p>
+  <h2>Your report</h2>
+  <p>What you've got right, what you've missed and what to work on next, from the
+     papers you've marked against their memos. One page, to print or to show a
+     tutor.</p>
+  <p><a href="/me/report">See your report →</a></p>
+  <p>It's made from what is kept in this browser. Nothing is sent to us.</p>
 </section>
 """
 

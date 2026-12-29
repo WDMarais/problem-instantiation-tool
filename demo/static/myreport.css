@@ -1,0 +1,41 @@
+/* The report on a student's own results (/me/report): a column on screen, one A4 page
+   in print. Colours are the page's own (home.css), so it follows them. */
+#my-report { font: 15px/1.45 var(--ui); max-width: 46em; padding-bottom: 32px; }
+#my-report h2 { font: 600 17px/1.3 var(--ui); margin: 20px 0 6px; }
+#my-report p { margin: 6px 0; }
+#my-report .mr-list { margin: 6px 0; }
+#my-report .mr-note, #my-report .mr-where { color: var(--muted); font-size: 13.5px; }
+#my-report .mr-list { list-style: none; padding: 0; }
+.mr-list li { padding: 6px 0; border-top: 1px solid var(--rule); }
+.mr-name { display: block; }
+.mr-again { font-size: 13.5px; margin-left: 6px; }
+.mr-topics { border-collapse: collapse; width: 100%; }
+.mr-topics th, .mr-topics td { text-align: right; padding: 4px 0 4px 10px; border-top: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums; }
+.mr-topics th:first-child { text-align: left; padding-left: 0; font-weight: 400; }
+.mr-topics thead th { border-top: 0; font-weight: 600; font-size: 13.5px; }
+.mr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.mr-actions button {
+    font: 500 14px var(--ui); min-height: 44px; padding: 8px 14px; cursor: pointer;
+    color: var(--ink); background: var(--panel); border: 1px solid var(--faint); border-radius: 6px;
+}
+.mr-actions p { flex-basis: 100%; }
+.mr-actions textarea { width: 100%; padding: 10px; font: 13px/1.45 ui-monospace, Consolas, monospace;
+    color: var(--ink); background: var(--panel); border: 1px solid var(--rule); }
+
+@media print {
+    @page { size: A4; margin: 12mm 14mm; }
+    body { background: #fff; }
+    header, nav, .mr-actions, .mr-again { display: none !important; }
+    main { max-width: none; padding: 0; }
+    .hero { padding: 0; }
+    .hero h1 { font-size: 16pt; }
+    #my-report { font-size: 9pt; line-height: 1.3; max-width: none; padding: 0; margin: 0; border: 0; }
+    #my-report h2 { font-size: 11pt; margin: 7pt 0 2pt; break-after: avoid; }
+    #my-report p { font-size: 9pt; margin: 2pt 0; }
+    #my-report .mr-note, #my-report .mr-where { font-size: 8pt; color: #444; }
+    #my-report .mr-list { margin: 0; }
+    #my-report .mr-list li { font-size: 9pt; margin: 0; padding: 1.5pt 0; break-inside: avoid; }
+    .mr-name { display: inline; margin-right: 6pt; }
+    .mr-topics th, .mr-topics td { padding: 1pt 0 1pt 10pt; }
+}

@@ -24,6 +24,7 @@ import os
 import random
 import re
 import urllib.request
+from collections.abc import Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -59,12 +60,18 @@ from demo.assets import with_asset_versions as _with_asset_versions
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
 from demo.headers import content_policy, script_hashes
+from demo.my_report import report_router
 from demo.shell import FRAMED, HELP, nav, with_nav
 from demo.shell import PAPERS as PAPERS_AREA
 from demo.shell import THEME_PICKED as _THEME_PICKED
 from placement.page import PATH as CHECK_PATH
 from placement.page import TITLE as CHECK_TITLE
 from placement.page import CheckRequestError, render_shared, render_start, render_step
+from placement.sequences_page import PATH as SEQUENCES_PATH
+from placement.sequences_page import TITLE as SEQUENCES_TITLE
+from placement.sequences_page import render_start as render_sequences_start
+from placement.sequences_page import render_step as render_sequences_step
+from placement.skill_names import paper_skills
 from worksheets.answer_page import NoAnswerPadError, render_answer_html
 from worksheets.answer_page import slots as answer_slots
 from worksheets.entry import _SET_JS as ENTRY_SCRIPT
@@ -203,6 +210,7 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 app.include_router(api_router)
 # the areas of the nav: /teachers, /me, /settings
 app.include_router(areas_router)
+app.include_router(report_router(SITE_PAPERS))
 # its errors carry api_version; the site's keep the defaults (demo/api.py)
 for _error, _handler in API_ERROR_HANDLERS.items():
     app.add_exception_handler(_error, _handler)
@@ -457,7 +465,8 @@ def paper_page(
         marks = sum(rs.slot.marks for rs in rendered)
         page = _with_timer(page, f"paper/{pid}", seed, marks, parts)
     if memo != "0":
-        page = _with_self_marking(page, f"paper/{pid}", seed)
+        skills = paper_skills(rendered)
+        page = _with_self_marking(page, f"paper/{pid}", seed, skills)
     page = _with_taps(page, f"paper/{pid}", seed)
     page = _with_explain(page, f"paper/{pid}", seed)
     page = _with_theme_switch(page, f"paper/{pid}")
@@ -560,10 +569,10 @@ async def srs_simulated(
 _CHECK_BODY_LIMIT = 4096  # a handful of short answers
 
 
-def _check_page(page: str, path: str) -> HTMLResponse:
+def _check_page(page: str, path: str, title: str = CHECK_TITLE) -> HTMLResponse:
     if "</head>" not in page:
         raise PageIsNotReportable(f"{path}: the rendered page has no </head>")
-    tags = _preview_tags(CHECK_TITLE, path)
+    tags = _preview_tags(title, path)
     page = _linked_fonts(page).replace("</head>", f"{tags}</head>", 1)
     return HTMLResponse(with_nav(page))
 
@@ -574,17 +583,22 @@ def check_start() -> Response:
     return _check_page(render_start(seed), CHECK_PATH)
 
 
-@app.post(CHECK_PATH)
-async def check_step(request: Request) -> Response:
-    """Mark one answer and show the next question, or the result. A POST throughout,
-    so nothing typed and no result reaches the server's log."""
+async def _check_form(request: Request) -> dict[str, str]:
+    """A check's posted form: a handful of short answers, or a refusal."""
     raw = await request.body()
     if len(raw) > _CHECK_BODY_LIMIT:
         raise HTTPException(413, "too much typed for one page")
     try:
-        form = {k: v[0] for k, v in parse_qs(raw.decode("utf-8")).items()}
+        return {k: v[0] for k, v in parse_qs(raw.decode("utf-8")).items()}
     except UnicodeDecodeError:
         raise HTTPException(400, "the form is not UTF-8 text") from None
+
+
+@app.post(CHECK_PATH)
+async def check_step(request: Request) -> Response:
+    """Mark one answer and show the next question, or the result. A POST throughout,
+    so nothing typed and no result reaches the server's log."""
+    form = await _check_form(request)
     script = f'<script src="{_static("check.js")}" defer></script>'
     base = str(request.base_url).rstrip("/")
     try:
@@ -604,6 +618,34 @@ def check_result(r: Annotated[str, Query(max_length=20)]) -> Response:
     except CheckRequestError as e:
         raise HTTPException(404, str(e)) from None
     return _check_page(page, f"{CHECK_PATH}/result?r={r}")
+
+
+# ── the sequences check (placement/sequences_page.py) ─────────────────────────
+
+
+@app.get(SEQUENCES_PATH)
+def sequences_start() -> Response:
+    """Served, but not linked until the user says so, as the algebra check is."""
+    seed = random.SystemRandom().randrange(1, MAX_SEED + 1)
+    return _check_page(render_sequences_start(seed), SEQUENCES_PATH, SEQUENCES_TITLE)
+
+
+@app.post(SEQUENCES_PATH)
+async def sequences_step(request: Request) -> Response:
+    """Mark one question's lines and show the next, or the result. A POST
+    throughout, so nothing typed and no result reaches the server's log."""
+    form = await _check_form(request)
+    script = (
+        f'<script src="{_static("results.js")}" defer></script>'
+        f'<script src="{_static("sequences-check.js")}" defer></script>'
+    )
+    try:
+        page = await run_in_threadpool(
+            GUARD.run, render_sequences_step, form, script=script
+        )
+    except CheckRequestError as e:
+        raise HTTPException(400, str(e)) from None
+    return _check_page(page, SEQUENCES_PATH, SEQUENCES_TITLE)
 
 
 # exam pace: 3 hours for a 150-mark paper
@@ -657,8 +699,11 @@ def _with_phone_viewport(page: str, doc: str) -> str:
     return page.replace("</head>", f"{_PHONE_VIEWPORT}</head>", 1)
 
 
-def _with_self_marking(page: str, doc: str, seed: int) -> str:
-    """Let a student mark their own paper against the memo on the page.
+def _with_self_marking(
+    page: str, doc: str, seed: int, skills: Mapping[str, str]
+) -> str:
+    """Let a student mark their own paper against the memo on the page. *skills* says
+    what each memo line tests, by number, for the marks kept for the report.
 
     Like the report form, it is added here and not by the renderer: the marks are
     the reader's, kept in their browser, and a printed memo stays the memo.
@@ -667,7 +712,9 @@ def _with_self_marking(page: str, doc: str, seed: int) -> str:
         raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
     marking = (
         f'<link rel="stylesheet" href="{_static("selfmark.css")}">'
-        f'<div class="pit-selfmark" data-doc="{doc}" data-seed="{seed}" hidden></div>'
+        f'<div class="pit-selfmark" data-doc="{doc}" data-seed="{seed}" '
+        f'data-skills="{html.escape(json.dumps(skills))}" hidden></div>'
+        f'<script src="{_static("results.js")}" defer></script>'
         f'<script type="module" src="{_static("selfmark.js")}"></script>'
     )
     return page.replace("</body>", f"{marking}</body>", 1)
