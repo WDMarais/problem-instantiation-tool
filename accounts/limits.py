@@ -19,6 +19,7 @@ LIMITS: dict[str, tuple[tuple[str, int, int], ...]] = {
     # a class behind one school address logs in within minutes of each other
     "login": (("address", 6, HOUR), ("address", 20, DAY), ("client", 60, HOUR)),
     "tutor": (("address", 3, DAY), ("client", 10, HOUR)),
+    "adult": (("address", 3, DAY), ("client", 10, HOUR)),
     # to a parent, who may never have heard of us: the strictest
     "confirm": (("address", 2, DAY), ("client", 20, HOUR), ("account", 40, DAY)),
     # to a student, at the address their parent typed

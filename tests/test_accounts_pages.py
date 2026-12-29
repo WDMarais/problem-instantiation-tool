@@ -20,7 +20,7 @@ from fastapi.testclient import TestClient
 import demo.me as me
 from accounts.mail import FolderMailer
 from accounts.setup import Accounts
-from accounts.store import DAY, HOUR, Store
+from accounts.store import DAY, HOUR, UNUSED, WARNING, Store
 from demo import shell
 
 app = FastAPI()
@@ -192,6 +192,75 @@ def test_a_tutor_sees_a_student_once_the_parent_ticks_and_until_removed(site):
     assert "download" not in seen and "/delete" not in seen
     parent.post(f"{path}/tutor/remove")
     tutor.get(path, status=404)
+
+
+def _adult(site):
+    b = Browser(site)
+    b.get("/me/save")
+    b.post("/me/adult", email="adult@x.org", adult="yes")
+    b.open_link(site.last_link("adult@x.org"))
+    assert "adult@x.org" in b.page.text and "I am 18 or older" in b.page.text
+    b.post("/me/adult/agree", nickname="Ann", agree="yes")
+    return b, re.search(r'href="(/me/profile/[^"]+)"', b.page.text)[1]
+
+
+def test_a_student_of_18_signs_up_without_a_parent(site):
+    b, path = _adult(site)
+    assert "This is yours" in b.get(path).text
+    held = b.get(f"{path}/download").json()
+    assert held["parent"] is None
+    [wording] = held["agreement_texts"].values()
+    assert wording[0].startswith("I am 18 or older")
+
+
+def test_signing_up_alone_needs_the_tick_that_says_18(site):
+    b = Browser(site)
+    b.get("/me/save")
+    b.post("/me/adult", 422, email="adult@x.org")
+    assert site.mails() == []
+
+
+def test_a_student_of_18_lets_a_tutor_in_from_the_invitation(site):
+    b, path = _adult(site)
+    tutor = _tutor(site)
+    tutor.get("/me/tutor")
+    tutor.post("/me/tutor/invite", email="adult@x.org")
+    tutor.get(path, 404)
+    b.open_link(site.last_link("adult@x.org"))
+    b.post("/me/adult/tutor")
+    assert "Ann" in tutor.get(path).text
+
+
+def test_the_family_is_warned_before_an_unused_profile_goes(site, monkeypatch):
+    _family(site)
+    before = len(site.mails())
+    site.clock.at += UNUSED - WARNING
+    send = site.accounts.mailer.send
+
+    def fail(mail):
+        raise OSError("no route")
+
+    monkeypatch.setattr(site.accounts.mailer, "send", fail)
+    me._warn_unused(site.accounts)
+    monkeypatch.setattr(site.accounts.mailer, "send", send)
+    me._warn_unused(site.accounts)  # the round that failed didn't count
+    me._warn_unused(site.accounts)
+    warned = site.mails()[before:]
+    assert sorted(m["To"] for m in warned) == ["parent@x.org", "student@x.org"]
+    assert "Sam" not in warned[0].get_payload(decode=True).decode()
+
+
+def test_links_lead_to_the_sites_own_address_when_it_is_set(site):
+    site.accounts = Accounts(site.store, site.accounts.mailer, "https://ours.example")
+    b = Browser(site)
+    b.get("/me/save")
+    b.http.post(
+        "/me/save",
+        data={**b.fields("/me/save"), "email": "parent@x.org"},
+        headers={"Host": "evil.example"},
+    )
+    text = site.mails()[-1].get_payload(decode=True).decode()
+    assert "https://ours.example/me/link#" in text and "evil" not in text
 
 
 def test_a_parent_says_no(site):
