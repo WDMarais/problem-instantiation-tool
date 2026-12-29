@@ -25,6 +25,7 @@ import os
 import random
 import re
 import urllib.request
+from collections.abc import Mapping
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -59,6 +60,7 @@ from demo.headers import content_policy, script_hashes
 from placement.page import PATH as CHECK_PATH
 from placement.page import TITLE as CHECK_TITLE
 from placement.page import CheckRequestError, render_shared, render_start, render_step
+from placement.skill_names import paper_skills
 from worksheets.answer_page import NoAnswerPadError, render_answer_html
 from worksheets.answer_page import slots as answer_slots
 from worksheets.entry import _SET_JS as ENTRY_SCRIPT
@@ -481,7 +483,8 @@ def paper_page(
         marks = sum(rs.slot.marks for rs in rendered)
         page = _with_timer(page, f"paper/{pid}", seed, marks, parts)
     if memo != "0":
-        page = _with_self_marking(page, f"paper/{pid}", seed)
+        skills = paper_skills(rendered)
+        page = _with_self_marking(page, f"paper/{pid}", seed, skills)
     page = _with_taps(page, f"paper/{pid}", seed)
     page = _with_explain(page, f"paper/{pid}", seed)
     page = _with_theme_switch(page, f"paper/{pid}")
@@ -687,8 +690,11 @@ def _with_phone_viewport(page: str, doc: str) -> str:
     return page.replace("</head>", f"{_PHONE_VIEWPORT}</head>", 1)
 
 
-def _with_self_marking(page: str, doc: str, seed: int) -> str:
-    """Let a student mark their own paper against the memo on the page.
+def _with_self_marking(
+    page: str, doc: str, seed: int, skills: Mapping[str, str]
+) -> str:
+    """Let a student mark their own paper against the memo on the page. *skills* says
+    what each memo line tests, by number, for the marks kept for the report.
 
     Like the report form, it is added here and not by the renderer: the marks are
     the reader's, kept in their browser, and a printed memo stays the memo.
@@ -697,7 +703,9 @@ def _with_self_marking(page: str, doc: str, seed: int) -> str:
         raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
     marking = (
         f'<link rel="stylesheet" href="{_static("selfmark.css")}">'
-        f'<div class="pit-selfmark" data-doc="{doc}" data-seed="{seed}" hidden></div>'
+        f'<div class="pit-selfmark" data-doc="{doc}" data-seed="{seed}" '
+        f'data-skills="{html.escape(json.dumps(skills))}" hidden></div>'
+        f'<script src="{_static("results.js")}" defer></script>'
         f'<script type="module" src="{_static("selfmark.js")}"></script>'
     )
     return page.replace("</body>", f"{marking}</body>", 1)
