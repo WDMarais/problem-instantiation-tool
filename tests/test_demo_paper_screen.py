@@ -94,8 +94,11 @@ def _go(page, span: str) -> None:
 
 def _still(page) -> None:
     """Hold the fake clock still between steps: on a busy machine, real seconds
-    passing between them would otherwise show up in times read to the second."""
-    page.clock.pause_at(page.evaluate("Date.now()") + 1000)
+    passing between them would otherwise show up in times read to the second.
+    A number given to pause_at is seconds, not Date.now()'s milliseconds; read as
+    milliseconds the clock lands in the year 58964, and results.js rightly refuses
+    that date."""
+    page.clock.pause_at((page.evaluate("Date.now()") + 1000) / 1000)
 
 
 def _marks_of(page, question: str) -> int:
