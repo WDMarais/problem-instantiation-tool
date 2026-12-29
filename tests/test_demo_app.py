@@ -27,6 +27,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 import demo.app as app_module
+import demo.assets as assets
+import demo.shell as shell
 from content.generators import SHEETS
 from content.renderers.a4 import build_html
 from content.renderers.katex_static import _deno_bin, inline_style
@@ -130,13 +132,15 @@ def _document(served: str) -> str:
     """The served page with the site's own controls taken back off it, and the
     KaTeX fonts it links put back inline.
 
-    The site adds a report form (and, to a paper, a clock, a phone's viewport and,
-    under a memo, self-marking) to a document it serves, and links the fonts every
-    page shares; everything else about the page has to be the generators' output,
-    byte for byte.
+    The site adds its nav and a report form (and, to a paper, a clock, a phone's
+    viewport and, under a memo, self-marking) to a document it serves, and links the
+    fonts every page shares; everything else about the page has to be the generators'
+    output, byte for byte.
     """
     served = served.replace(THEME_PICKED, "", 1).replace(THEME_SWITCH, "", 1)
     served = served.replace(PHONE_VIEWPORT, "", 1)
+    assert served.count(NAV) == 1, "the served page carries no nav"
+    served = served.replace(NAV, "", 1)
     clock, found, rest = served.partition(TIMER)
     if found:
         served = clock + rest.partition("</script>")[2]
@@ -184,6 +188,7 @@ def test_a_paper_handed_out_before_its_memo_carries_none():
     assert question.findall(held) == question.findall(whole)
 
 
+NAV = shell.nav(shell.PAPERS)
 SELF_MARKING = f'<link rel="stylesheet" href="{_static("selfmark.css")}">'
 TIMER = f'<link rel="stylesheet" href="{_static("timer.css")}">'
 THEME_SWITCH = (
@@ -995,7 +1000,8 @@ def test_the_bare_domain_is_the_landing_page_and_links_into_the_tool():
     assert 'data-tool="https://beta.chunkingtools.com"' in page.text
     links = set(re.findall(r'<a [^>]*href="([^"]+)"', page.text))
     assert "https://beta.chunkingtools.com/" in links
-    assert not {a for a in links if a.startswith("/")}
+    # but the brand, which leads to this page itself
+    assert {a for a in links if a.startswith("/")} == {"/"}
     assert 'content="https://chunkingtools.com/"' in page.text  # og:url
 
 
@@ -1160,12 +1166,12 @@ def test_every_link_to_our_own_files_names_their_contents(path):
 
 
 def test_a_changed_file_gets_a_new_address(tmp_path, monkeypatch):
-    monkeypatch.setattr(app_module, "_STATIC", tmp_path)
+    monkeypatch.setattr(assets, "STATIC", tmp_path)
     f = tmp_path / "x.js"
     f.write_text("one")
-    first = app_module._static("x.js")
+    first = assets.static("x.js")
     f.write_text("two")
     os.utime(f, ns=(f.stat().st_atime_ns, f.stat().st_mtime_ns + 1_000_000))
-    assert app_module._static("x.js") != first
-    with pytest.raises(app_module.StaticAssetNotFound):
-        app_module._static("missing.js")
+    assert assets.static("x.js") != first
+    with pytest.raises(assets.StaticAssetNotFound):
+        assets.static("missing.js")
