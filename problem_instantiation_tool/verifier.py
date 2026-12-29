@@ -172,7 +172,8 @@ def _answer_form_ok(value: Any, form: str | None) -> bool:
 # Generous defaults for the symbolic grader's decimal fallback (see
 # _numeric_close). Chosen to accept a calculator answer rounded to 2 decimals
 # (e.g. 7.07 for √50, 1.41 for √2) while rejecting a sloppier 1-dp value. A
-# problem that tests exact/surd form sets ``require_exact_form`` to opt out.
+# problem that tests exact/surd form sets ``require_exact_form`` to opt out. A whole
+# number has nothing to round, so it gets neither default (see _whole_close).
 _DECIMAL_ABS_TOL = 5e-3
 _DECIMAL_REL_TOL = 1e-3
 # Room for the float error in a difference, so a bound is met when it is met
@@ -182,6 +183,27 @@ _FLOAT_SLACK = 1e-9
 
 # set_equality partial-credit rules (a step's "set_partial")
 SET_PARTIAL_RULES = frozenset({"per_element", "mark_off_per_error"})
+
+
+def _is_whole(value: Any) -> bool:
+    """Whether a canonical is a whole number known exactly: 12 or √144, but not the
+    float 12.0, which a calculation may only have landed on."""
+    s = _to_sympy(value)
+    return isinstance(s, sympy.Expr) and s.is_integer is True and s.is_number
+
+
+def _whole_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
+    """``_numeric_close`` for a whole-number canonical: exact (3268 is not 3267),
+    bar the float error of a computed answer, unless the step sets a ``tolerance``
+    or ``rel_tol`` of its own. Compared exactly, as floats run out of digits."""
+    s = _exact_number(student)
+    if s is None:
+        return False
+    c = _to_sympy(canonical)
+    diff = abs(sympy.N(s - c, _ROUNDING_DIGITS))
+    if not (diff.is_real and diff.is_finite):
+        return False
+    return bool(diff <= max(_FLOAT_SLACK, spec.tolerance, spec.rel_tol * abs(c)))
 
 
 def _numeric_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
@@ -194,7 +216,7 @@ def _numeric_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
     strictly symbolic. This is how "√50 and 7.07 both score" without loosening
     equation/expression grading. A point is compared coordinate by coordinate,
     each coordinate passing exactly or within tolerance, so (2.375; −3) scores for
-    (19/8; −3).
+    (19/8; −3). A whole-number canonical has no room at all: see _whole_close.
     """
     try:
         ps, pc = _as_point(student), _as_point(canonical)
@@ -217,6 +239,8 @@ def _numeric_close(student: Any, canonical: Any, spec: "_StepSpec") -> bool:
         # 0,00 is a two-place rounding of 0,004, but an answer that isn't zero
         # never scores as zero: it says the event can't happen
         return False
+    if _is_whole(canonical):
+        return _whole_close(student, canonical, spec)
     abs_tol = spec.tolerance or _DECIMAL_ABS_TOL
     rel_tol = spec.rel_tol or _DECIMAL_REL_TOL
     diff = abs(s - c) - _FLOAT_SLACK * max(1.0, abs(c))

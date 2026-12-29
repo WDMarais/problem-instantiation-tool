@@ -84,6 +84,74 @@ def test_two_places_of_an_exact_half_hundredth_score():
     )
 
 
+# --- a whole number is exact ------------------------------------------------
+
+
+def test_a_whole_answer_has_no_room():
+    for whole in (3267, sympy.Integer(3267), sympy.sqrt(3267**2)):
+        prob = _problem("whole", whole)
+        for good in ("3267", "3267.00", "6534/2", 3267.0):
+            assert _rate(prob, good).marks_awarded == 1, good
+        for bad in ("3268", "3266", "3267.004", "3266.996", "-3267"):
+            assert _rate(prob, bad).marks_awarded == 0, bad
+
+
+def test_a_large_whole_answer_is_exact_past_a_floats_digits():
+    prob = _problem("whole_big", 2**60)
+    assert _rate(prob, str(2**60)).marks_awarded == 1
+    assert _rate(prob, str(2**60 + 1)).marks_awarded == 0
+
+
+def test_a_whole_answer_forgives_only_float_error():
+    prob = _problem("whole_float", 3)
+    assert _rate(prob, 0.1 * 30.000000000000004).marks_awarded == 1
+    assert _rate(prob, 3.00001).marks_awarded == 0
+
+
+def test_a_whole_answer_keeps_the_band_its_step_sets():
+    prob = _problem("whole_band", 200, {"rel_tol": 0.005})
+    assert _rate(prob, "201").marks_awarded == 1
+    assert _rate(prob, "202").marks_awarded == 0
+
+
+def test_a_point_is_exact_in_its_whole_coordinate_only():
+    prob = _problem("pt_whole", (sympy.Rational(1, 3), 2000))
+    assert _rate(prob, "(0.33, 2000)").marks_awarded == 1
+    assert _rate(prob, "(0.33, 2001)").marks_awarded == 0
+
+
+def test_a_carried_whole_answer_is_exact_too():
+    specs = [
+        {"kind": "symbolic_equality", "param_key": "a"},
+        {
+            "kind": "symbolic_equality",
+            "param_key": "b",
+            "depends_on": [0],
+            "symbolic_expr": "100*step0_result",
+        },
+    ]
+    prob = Problem(
+        id="whole_carried",
+        type_id="whole_carried",
+        name="whole_carried",
+        artifact_type="practice",
+        problem_spec=lambda rng: {"a": 40, "b": 4000},
+        verifier_spec=specs,
+    )
+    inst = Engine(registry=InMemoryRegistry({prob.id: prob})).instantiate(
+        prob.id, seed=0
+    )
+
+    def marks(*answers):
+        steps = [SubmittedStep(a) for a in answers]
+        return inst.verifier.rate(SolutionAttempt(steps=steps)).marks_awarded
+
+    assert marks("40", "4000") == 2
+    assert marks("40", "4001") == 1
+    assert marks("41", "4100") == 1  # carried from the slip
+    assert marks("41", "4101") == 0
+
+
 # --- expression answers stay strict ----------------------------------------
 
 
