@@ -126,6 +126,13 @@ profile; the browser is never trusted.
 13. **Someone can be talked out of their code.** An attacker asks for a login in their own
     browser and gets the owner to read them the code. The mail says never to pass it on;
     nothing else stops it. A link can be forwarded in the same way.
+14. **A deleted profile stays in the backups for up to 30 days,** and longer if backups
+    stop working, since old ones go only once a new one is made. A restore brings it back,
+    with any "never again" said since the backup forgotten, so deletions have to be
+    repeated by hand.
+15. **Whoever holds the backups' private key can read them all,** and losing it loses them
+    all. They are encrypted to public keys only, so a break-in on the box reads the live
+    database but not old backups. They hold no sessions, links or unanswered requests.
 
 ## To settle before it is switched on
 
@@ -136,8 +143,10 @@ profile; the browser is never trusted.
   should be allowed `ses:SendEmail` only, from the one sender address. SES must keep no
   open or click tracking, and it keeps addresses that bounced until they are removed: the
   privacy text must say so.
-- Encrypted backups: needs a tool and the user's yes. A deleted profile lives on in old
-  backups until they expire, and the privacy text must say for how long.
+- Backups: `accounts/backup.py` is written and nothing runs it. Still needed: where they
+  are stored (the user's decision; a folder on the box alone doesn't survive losing the
+  box), a timer, `age` on the box, a key pair whose private half never goes there, and one
+  restore done for real. 30 days is a proposal; the privacy text must say the same.
 - Client addresses: uvicorn trusts `X-Forwarded-For` from 127.0.0.1 only and nginx
   appends the real address, so the last entry counts. Check on the box that the limits
   see readers' addresses and not 127.0.0.1.
