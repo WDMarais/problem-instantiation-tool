@@ -128,7 +128,7 @@ def test_check_then_accept_writes_what_the_check_found(tmp_path, monkeypatch):
 # ── the committed pins, at a few seeds ───────────────────────────────────────
 
 
-@pytest.mark.parametrize("doc", po.docs(po.KINDS), ids=lambda d: d.name)
+@pytest.mark.parametrize("doc", po.docs(po.SERVED), ids=lambda d: d.name)
 def test_served_links_match_their_pins(doc):
     assert po.read_compact(doc) is not None, (
         f"{doc.name} is served but not pinned: run pin_outputs"
@@ -140,6 +140,13 @@ def test_served_links_match_their_pins(doc):
         "`pin_outputs check` (heavy.sh) and then `pin_outputs accept`: "
         + "; ".join(report(m, 3))
     )
+
+
+def test_a_draft_worksheet_is_checked_only_when_asked_for():
+    from worksheets.practice_sets import TITLES
+
+    assert {d.name for d in po.docs(["worksheet"])} == set(TITLES)
+    assert set(po.HASHERS) == set(po.KINDS) and "worksheet" not in po.SERVED
 
 
 # ── compact pins ──────────────────────────────────────────────────────────────

@@ -15,6 +15,11 @@ the whole sheet's data (a sheet). A CSS or page-template change moves no pin; a
 reworded or re-laid-out question does. Generation is deterministic across processes
 and hash seeds (checked 2026-10-28), so an unchanged generator always pins the same.
 
+A practice worksheet is hashed as a paper is, but only when asked for (``--kind
+worksheet``) while it is a draft: a draft's seeds can change freely. Serving the
+worksheets means pinning them and adding their kind to ``SERVED``, which the plain
+check and the suite cover.
+
     uv run python -m worksheets.pin_outputs check
     uv run python -m worksheets.pin_outputs check --only 2025_mj_p2 --last 200
     uv run python -m worksheets.pin_outputs check --accept
@@ -57,7 +62,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PIN_DIR = ROOT / "tests" / "pins"
 FOUND_DIR = ROOT / "var" / "pins-found"  # what the last check found (accept)
 CACHE_DIR = ROOT / "var" / "pins-full"  # full tables, used while they agree
-KINDS = ("paper", "sheet")
+KINDS = ("paper", "sheet", "worksheet")
+SERVED = ("paper", "sheet")  # checked unless --kind says; worksheets are drafts
 WIDTH = 7  # hex digits per hash: a changed item slips through 1 time in 268 million
 
 
@@ -71,7 +77,7 @@ class StaleCheckError(RuntimeError):
 
 @dataclass(frozen=True)
 class Doc:
-    kind: str  # paper | sheet
+    kind: str  # paper | sheet | worksheet
     name: str
 
     def path_in(self, folder: Path) -> Path:
@@ -134,7 +140,15 @@ def hash_sheet(data) -> dict[str, str]:
     return {"sheet": _h(repr(data))}
 
 
-HASHERS = {"paper": paper_hashes, "sheet": sheet_hashes}
+def worksheet_hashes(name: str, seed: int) -> dict[str, str]:
+    """{question: hash} for a practice worksheet at *seed*."""
+    from worksheets.paper import build_paper
+    from worksheets.practice_sets import worksheet
+
+    return hash_paper(build_paper(worksheet(name), seed=seed))
+
+
+HASHERS = {"paper": paper_hashes, "sheet": sheet_hashes, "worksheet": worksheet_hashes}
 
 
 def _job(item: tuple[Doc, int]) -> tuple[Doc, int, dict[str, str]]:
@@ -524,12 +538,17 @@ def accepted(doc: Doc, now: Pins) -> tuple[Compact, Pins | None]:
 def docs(kinds: Iterable[str], only: Iterable[str] = ()) -> list[Doc]:
     from content.generators import SHEETS
     from worksheets.paper import PAPERS
+    from worksheets.practice_sets import TITLES
 
-    served = {"paper": tuple(PAPERS), "sheet": tuple(SHEETS)}
+    known = {
+        "paper": tuple(PAPERS),
+        "sheet": tuple(SHEETS),
+        "worksheet": tuple(TITLES),
+    }
     only = set(only)
-    if unknown := only - {n for k in kinds for n in served[k]}:
-        raise ValueError(f"--only names no served document: {sorted(unknown)}")
-    return [Doc(k, n) for k in kinds for n in served[k] if not only or n in only]
+    if unknown := only - {n for k in kinds for n in known[k]}:
+        raise ValueError(f"--only names no such document: {sorted(unknown)}")
+    return [Doc(k, n) for k in kinds for n in known[k] if not only or n in only]
 
 
 def generate(todo: list[Doc], seeds: range, workers: int) -> dict[Doc, Pins]:
@@ -603,7 +622,7 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     parser.add_argument("command", choices=["check", "accept"])
-    parser.add_argument("--kind", nargs="*", choices=KINDS, default=list(KINDS))
+    parser.add_argument("--kind", nargs="*", choices=KINDS, default=list(SERVED))
     parser.add_argument("--first", type=int, default=1)
     parser.add_argument("--last", type=int, default=MAX_SEED)
     parser.add_argument("--only", nargs="*", default=(), help="these documents only")
