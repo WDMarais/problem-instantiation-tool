@@ -34,7 +34,8 @@ ROOT = Path(__file__).parent.parent
 CHECK_CALLERS = {
     "worksheets/entry.py": "its own patterns: numbers, points and menu choices",
     "placement/next_lines.py": (
-        "its callers': placement/page.py, by worksheets.grading.read_value; "
+        "its callers': placement/page.py and placement/sequences_page.py, by "
+        "worksheets.grading.read_value; "
         "placement/simulate.py, values the model drew"
     ),
     "srs/simulate.py": "simulated students: values the model drew, no outside text",
@@ -57,6 +58,7 @@ API_PATH = [
     "worksheets/model_check.py",
     "worksheets/maths_reader.py",
     "placement/page.py",
+    "placement/sequences_page.py",
 ]
 
 

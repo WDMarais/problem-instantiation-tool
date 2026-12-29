@@ -344,9 +344,15 @@ class PageHasNoHeadError(ValueError):
     """The rendered document has no ``<head>`` to put the viewport tag in."""
 
 
-def _document(body: str, script: str = "") -> str:
+def document(
+    body: str, script: str = "", *, title: str = TITLE, extra_css: str = ""
+) -> str:
+    """A check's page around *body* (this one, and placement/sequences_page.py)."""
     page = _html_document(
-        TITLE, f'<div class="doc check">{body}</div>', script=script, extra_css=_CSS
+        title,
+        f'<div class="doc check">{body}</div>',
+        script=script,
+        extra_css=_CSS + extra_css,
     )
     if "<head>\n" not in page:
         raise PageHasNoHeadError("the check page has no <head> for the viewport tag")
@@ -355,7 +361,7 @@ def _document(body: str, script: str = "") -> str:
 
 def render_start(seed: int) -> str:
     """The first page: what the test is, and the one thing we ask."""
-    return _document(
+    return document(
         f"<h1>{TITLE}</h1>"
         "<p>Three questions of the kind that open Paper 1. If those go well, four "
         "harder ones. Then you see roughly where you stand, and what you've kept or "
@@ -433,7 +439,7 @@ def _question_page(
         '<button name="do" value="skip">I don\'t know</button>'
         "</div></form>"
     )
-    return _document("".join(out))
+    return document("".join(out))
 
 
 _HEADLINE = {
@@ -577,7 +583,7 @@ def _result_page(
         else ""
     )
     who = _for_a_student if writing == "yes" else _for_an_adult
-    return _document(
+    return document(
         f"<h1>{TITLE}</h1>"
         f'<p class="answer"><b>{_HEADLINE[result.band]}</b></p>{_about(result)}'
         f"<h2>How each kind went</h2>{_kinds_list(result, seed)}{stopped}"
@@ -590,7 +596,7 @@ def _result_page(
 def render_shared(code: str) -> str:
     """The page a result's link opens, for anyone."""
     result = _finished(code)
-    return _document(
+    return document(
         f"<h1>{TITLE}</h1><p>Someone took this test and shared how it went:</p>"
         f'<p class="answer"><b>{_SHARED_HEADLINE[result.band]}</b></p>{_about(result)}'
         f"{_kinds_list(result, None)}"
