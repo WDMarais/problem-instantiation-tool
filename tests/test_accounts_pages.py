@@ -20,7 +20,7 @@ from fastapi.testclient import TestClient
 import demo.me as me
 from accounts.mail import FolderMailer
 from accounts.setup import Accounts
-from accounts.store import DAY, HOUR, UNUSED, WARNING, Store
+from accounts.store import CODE_LETTERS, DAY, HOUR, UNUSED, WARNING, Store
 from demo import shell
 
 app = FastAPI()
@@ -318,6 +318,44 @@ def test_the_login_page_says_the_same_for_an_address_it_does_not_know(site):
         replies.append(b.post("/me/login", email=address).text)
     assert replies[0] == replies[1]
     assert [m["To"] for m in site.mails()].count("nobody@x.org") == 0
+
+
+def _code_in_last_mail(site):
+    text = site.mails()[-1].get_payload(decode=True).decode()
+    return re.search(rf"^[{CODE_LETTERS}]{{6}}$", text, re.MULTILINE)[0]
+
+
+def test_the_code_in_the_mail_logs_in_the_browser_that_asked(site):
+    _family(site)
+    school = Browser(site)
+    school.get("/me/login")
+    school.post("/me/login", email="student@x.org")
+    code = _code_in_last_mail(site)
+    other = Browser(site)
+    other.get("/me/login")
+    other.post("/me/login", email="nobody@x.org")
+    refused = other.post("/me/code", status=422, code=code).text
+    # the page can be tried again, and says the same whether or not a mail went out
+    school.post("/me/code", status=422, code="wrong")
+    unsigned = [re.sub(r'value="\w+"', "", t) for t in (refused, school.page.text)]
+    assert unsigned[0] == unsigned[1]
+    assert "Sam" in school.post("/me/code", code=code.lower()).text
+
+
+def test_a_tutor_and_someone_logged_in_can_use_a_code(site):
+    tutor = Browser(site)
+    tutor.get("/me/tutor")
+    tutor.post("/me/tutor", email="tutor@x.org")
+    tutor.post("/me/code", code=_code_in_last_mail(site))
+    assert "Terms for tutors" in tutor.page.text
+    # logging in afresh, to download or delete
+    before = tutor.http.cookies[me.SESSION_COOKIE]
+    tutor.get("/me/login")
+    tutor.post("/me/login", email="tutor@x.org")
+    tutor.post("/me/code", code=_code_in_last_mail(site))
+    assert tutor.page.url.path == "/me/account"
+    assert tutor.http.cookies[me.SESSION_COOKIE] != before
+    assert site.store.session(before) is None
 
 
 def test_no_mail_repeats_what_someone_typed(site):

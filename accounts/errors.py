@@ -33,6 +33,11 @@ class LinkSpentError(AccountsError):
     """A link's token is unknown, used, or out of date. Which one isn't said."""
 
 
+class WrongCodeError(AccountsError):
+    """A typed login code is wrong, used, out of date, tried too often, or was asked for
+    in another browser. Which one isn't said."""
+
+
 class TooManyMailsError(AccountsError):
     """A sending limit was reached (``accounts.limits``)."""
 

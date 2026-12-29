@@ -43,11 +43,12 @@ from accounts.errors import (
     SameAddressError,
     TooManyMailsError,
     TooManyRecordsError,
+    WrongCodeError,
 )
 from accounts.limits import client_of
 from accounts.records import Record, key, record
 from accounts.setup import Accounts, accounts
-from accounts.store import SESSION_MAX, Link, Profile, Session
+from accounts.store import CODE_TRIES, SESSION_MAX, Link, Profile, Session
 from accounts.wording import (
     ADULT_CONSENT,
     ADULT_CONSENT_NOW,
@@ -275,13 +276,17 @@ def _hidden(csrf: str, **fields: str) -> str:
 
 
 def _form_page(
-    visitor: Visitor, title: str, body: Callable[[str], str], script: str = ""
+    visitor: Visitor,
+    title: str,
+    body: Callable[[str], str],
+    script: str = "",
+    status: int = 200,
 ) -> Response:
     """A page whose forms carry this browser's token; *body* is given it."""
     fresh_cookie = visitor.csrf is None
     if fresh_cookie:
         visitor.form_secret = secrets.token_urlsafe(32)
-    page = _page(title, body(visitor.csrf), script=script)
+    page = _page(title, body(visitor.csrf), status, script)
     if fresh_cookie:
         _cookie(page, FORM_COOKIE, visitor.form_secret, None)
     return page
@@ -351,15 +356,33 @@ def _client(request: Request) -> str:
 
 def _send(on: Accounts, later: BackgroundTasks, letter: mail.Mail) -> None:
     """Send after the reply has gone, so its timing doesn't tell whether we did."""
+    later.add_task(_deliver, on, letter.subject, lambda: letter)
 
-    def send() -> None:
-        try:
-            on.mailer.send(letter)
-        except Exception:
-            # no address in the log
-            log.exception("accounts: a mail was not sent (%s)", letter.subject)
 
-    later.add_task(send)
+def _deliver(on: Accounts, name: str, letter: Callable[[], mail.Mail]) -> None:
+    try:
+        on.mailer.send(letter())
+    except Exception:
+        # no address in the log
+        log.exception("accounts: a mail was not sent (%s)", name)
+
+
+def _send_login(
+    request: Request,
+    on: Accounts,
+    later: BackgroundTasks,
+    visitor: Visitor,
+    email: str,
+    token: str,
+) -> None:
+    """Mail a login link, and a code for the browser that asked. The code is made after
+    the reply too: an address with no account has none, and that must not show."""
+    url, browser = mail.link(_base(request, on), token), visitor.csrf
+
+    def letter() -> mail.Mail:
+        return mail.login(email, url, on.store.add_code(token, browser))
+
+    later.add_task(_deliver, on, "login", letter)
 
 
 def _base(request: Request, on: Accounts) -> str:
@@ -407,19 +430,57 @@ def login_page(visitor: AnyVisitor, again: str = "") -> Response:
 
 
 _SENT = (
-    "Check your email",
-    "If that address has an account, a login link is on its way. It works once, for "
-    "15 minutes. Look in the spam folder too.",
+    "If that address has an account, a login mail is on its way. Look in the spam "
+    "folder too."
 )
 
 
+def _code_page(visitor: Visitor, text: str, status: int = 200) -> Response:
+    return _form_page(
+        visitor,
+        "Check your email",
+        lambda csrf: (
+            f"<p>{_esc(text)}</p>"
+            "<p>Open the link in the mail to log in on the device you read it on. To "
+            "log in here instead, type the code from the newest mail.</p>"
+            f'<form method="post" action="/me/code">{_hidden(csrf)}'
+            '<label>Code<input name="code" autocomplete="one-time-code" '
+            'autocapitalize="characters" spellcheck="false" maxlength="12" required>'
+            "</label><button>Log in here</button></form>"
+            "<p>The link or the code works once, for 15 minutes. On a computer that "
+            "others use, log out when you are done.</p>"
+            '<p><a href="/me/login">Ask for a new mail</a></p>'
+        ),
+        status=status,
+    )
+
+
+@router.post("/code")
+def enter_code(on: On, visitor: AnyVisitor, form: Form) -> Response:
+    try:
+        session, purpose = on.store.log_in_by_code(
+            visitor.csrf, form.get("code", ""), visitor.token
+        )
+    except WrongCodeError:
+        # the same for every reason, so it doesn't say whether a mail was sent
+        return _code_page(
+            visitor,
+            "That code didn't work. Check it, or ask for a new mail: a code stops "
+            f"working after {CODE_TRIES} wrong tries.",
+            422,
+        )
+    return _entered(session, purpose)
+
+
 @router.post("/login")
-def ask_login(request: Request, on: On, form: Form, later: BackgroundTasks) -> Response:
+def ask_login(
+    request: Request, on: On, visitor: AnyVisitor, form: Form, later: BackgroundTasks
+) -> Response:
     email = mail.address(form.get("email", ""))
     token = on.store.ask_login(email, _client(request))
     if token is not None:
-        _send(on, later, mail.login(email, mail.link(_base(request, on), token)))
-    return _notice(*_SENT)
+        _send_login(request, on, later, visitor, email, token)
+    return _code_page(visitor, _SENT)
 
 
 @router.get("/link")
@@ -478,7 +539,10 @@ def open_link(on: On, visitor: AnyVisitor, form: Form) -> Response:
 def enter(on: On, visitor: AnyVisitor, form: Form) -> Response:
     token = _token(form)
     purpose = on.store.look_at_link(token).purpose
-    session = on.store.log_in(token, visitor.token)
+    return _entered(on.store.log_in(token, visitor.token), purpose)
+
+
+def _entered(session: str, purpose: str) -> Response:
     return _with_session(
         _to("/me/tutor" if purpose == "tutor" else "/me/account"), session
     )
@@ -749,12 +813,14 @@ def tutor_page(on: On, visitor: AnyVisitor) -> Response:
 
 
 @router.post("/tutor")
-def ask_tutor(request: Request, on: On, form: Form, later: BackgroundTasks) -> Response:
+def ask_tutor(
+    request: Request, on: On, visitor: AnyVisitor, form: Form, later: BackgroundTasks
+) -> Response:
     email = mail.address(form.get("email", ""))
     token = on.store.ask_tutor(email, _client(request))
-    _send(on, later, mail.login(email, mail.link(_base(request, on), token)))
-    return _notice(
-        "Check your email", "A login link is on its way. It works once, for 15 minutes."
+    _send_login(request, on, later, visitor, email, token)
+    return _code_page(
+        visitor, "A login mail is on its way. Look in the spam folder too."
     )
 
 

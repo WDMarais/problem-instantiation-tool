@@ -135,13 +135,16 @@ def link(base: str, token: str) -> str:
 _FOOT = f"\n\nChunking Tools\n{SITE}/help\n"
 
 
-def login(to: str, url: str) -> Mail:
+def login(to: str, url: str, code: str) -> Mail:
     return Mail(
         to,
         "Your login link",
         f"Open this link to log in to Chunking Tools:\n\n{url}\n\n"
-        "It works once, for 15 minutes. If you didn't ask for it, ignore this mail: "
-        "nobody can log in without it, so don't pass it on." + _FOOT,
+        "Logging in on another device? Type this code there, on the page where you "
+        f"asked for this mail:\n\n{code}\n\n"
+        "One of the two works once, for 15 minutes. If you didn't ask for this mail, "
+        "ignore it: nobody can log in without it. Don't pass on the link or the code. "
+        "We will never ask you for them." + _FOOT,
     )
 
 

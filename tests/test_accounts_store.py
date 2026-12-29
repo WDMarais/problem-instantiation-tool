@@ -24,10 +24,12 @@ from accounts.errors import (
     SameAddressError,
     TooManyMailsError,
     TooManyRecordsError,
+    WrongCodeError,
 )
 from accounts.records import MAX_PER_PROFILE, key, record
 from accounts.setup import Accounts, accounts
 from accounts.store import (
+    CODE_TRIES,
     CONFIRM_LINK,
     DAY,
     HOUR,
@@ -230,6 +232,80 @@ def test_a_login_link_works_once_and_not_after_its_time(store, clock):
     clock.at += LOGIN_LINK
     with pytest.raises(LinkSpentError):
         store.log_in(late)
+
+
+def _code(store, browser="b", email="parent@x.org"):
+    token = store.ask_login(email, "c")
+    return token, store.add_code(token, browser)
+
+
+def _wrong(code):
+    return ("C" if code[0] == "B" else "B") + code[1:]
+
+
+def _fails(store, browser, code):
+    with pytest.raises(WrongCodeError):
+        store.log_in_by_code(browser, code)
+    return True
+
+
+def test_a_code_logs_in_the_browser_that_asked_and_no_other(store):
+    account, _, _ = _family(store)
+    token, code = _code(store)
+    assert _fails(store, "another", code)
+    session, purpose = store.log_in_by_code("b", f" {code[:3].lower()} {code[3:]}")
+    assert (_who(store, session), purpose) == (account, "login")
+    assert _fails(store, "b", code)  # once
+    with pytest.raises(LinkSpentError):  # and the link went with it
+        store.log_in(token)
+
+
+def test_using_the_link_uses_up_the_code(store):
+    _family(store)
+    token, code = _code(store)
+    store.log_in(token)
+    assert _fails(store, "b", code)
+
+
+def test_a_code_ends_with_its_time(store, clock):
+    _family(store)
+    _, code = _code(store)
+    clock.at += LOGIN_LINK
+    assert _fails(store, "b", code)
+
+
+def test_a_code_stops_after_so_many_wrong_tries_and_its_link_does_not(store):
+    _family(store)
+    token, code = _code(store)
+    for _ in range(CODE_TRIES - 1):
+        assert _fails(store, "b", _wrong(code))
+    assert store.log_in_by_code("b", code)
+    token, code = _code(store)
+    for _ in range(CODE_TRIES):
+        assert _fails(store, "b", _wrong(code))
+    assert _fails(store, "b", code)
+    store.log_in(token)
+
+
+def test_only_a_browsers_newest_code_works(store):
+    _family(store)
+    _, old = _code(store)
+    _, new = _code(store)
+    assert _fails(store, "b", old)
+    assert store.log_in_by_code("b", new)
+
+
+def test_a_code_and_its_browser_are_not_in_the_file(store):
+    _family(store)
+    _, code = _code(store, "browser-secret")
+    held = store.path.read_bytes()
+    assert code.encode() not in held and b"browser-secret" not in held
+
+
+def test_only_a_login_link_gets_a_code(store):
+    for token in (store.ask_parent("p@x.org", "c"), store.ask_adult("a@x.org", "c")):
+        with pytest.raises(LinkSpentError):
+            store.add_code(token, "b")
 
 
 def test_two_people_with_one_link_get_one_session(store):
@@ -831,7 +907,7 @@ class FakeSes:
 
 def test_ses_is_asked_to_send_one_plain_mail_to_one_address():
     ses = FakeSes()
-    mail.SesMailer(ses).send(mail.login("a@x.org", "https://x.org/me/link#t"))
+    mail.SesMailer(ses).send(mail.login("a@x.org", "https://x.org/me/link#t", "BCD234"))
     [sent] = ses.sent
     assert sent["FromEmailAddress"] == mail.SENDER
     assert sent["Destination"] == {"ToAddresses": ["a@x.org"]}

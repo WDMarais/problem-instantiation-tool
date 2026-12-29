@@ -20,7 +20,7 @@ can go live by a setting alone.
 | The address of someone who says they are 18, before they agree | `links` | they agree, or 15 minutes |
 | Who agreed, when, to which wording | `consents`, `tutor_terms` | the profile (or the tutor's account) is deleted |
 | A parent's address before they answer, and the student's own if they gave it | `requests`, `links` | they answer, or 7 days |
-| Link tokens, session ids | `links`, `sessions` | hashes only; 15 min or 7 days; 30 days idle, 180 at most |
+| Link tokens, login codes, session ids | `links`, `sessions` | hashes only; 15 min or 7 days; 30 days idle, 180 at most |
 | Who asked for mail (keyed hash) | `sends` | 24 hours |
 | Addresses that said "never again" (keyed hash) | `blocked` | kept |
 
@@ -50,6 +50,14 @@ writing. The parent, the student or the tutor can end it, and it ends at once.
 deleted in the transaction that uses it). The token follows a `#`, so it isn't in
 nginx's log, a Referer header or a proxy's log, and `me.js` takes it out of the address
 bar. Opening a link uses nothing up, so mail scanners can't spend it.
+
+**Someone who guesses a login code.** A login mail also carries 6 characters to type, for
+someone who reads mail on one device and logs in on another. A code works only in the
+browser that asked (it is stored under a hash that needs that browser's cookie), for the
+same 15 minutes, once, and stops after 5 wrong tries or when that browser asks again.
+There are 28^6, about 480 million, codes, and the sending limits allow at most 500 mails
+a day, so 2500 guesses: about 1 chance in 190,000 a day of getting into any account. A
+wrong code gets the same page whether or not a mail was sent.
 
 **Someone who sends you THEIR login link,** to have your results land in their account.
 The page names the address before the tap that logs in.
@@ -115,6 +123,9 @@ profile; the browser is never trusted.
 11. **Sync runs only on the profile's page,** when it is opened. Until then results are on
     the device alone, and clearing the browser loses them.
 12. **A tutor's account that is never used again is kept,** with its address and terms.
+13. **Someone can be talked out of their code.** An attacker asks for a login in their own
+    browser and gets the owner to read them the code. The mail says never to pass it on;
+    nothing else stops it. A link can be forwarded in the same way.
 
 ## To settle before it is switched on
 

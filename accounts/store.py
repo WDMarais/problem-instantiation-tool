@@ -38,6 +38,7 @@ from accounts.errors import (
     SameAddressError,
     TooManyMailsError,
     TooManyRecordsError,
+    WrongCodeError,
 )
 from accounts.records import MAX_PER_PROFILE, Record
 from accounts.wording import ADULT_CONSENT_NOW, CONSENT_NOW, TUTOR_TERMS_NOW
@@ -56,7 +57,14 @@ WARN_AT_ONCE = 10  # profiles warned about in one go, so a backlog trickles out
 FRESH = HOUR  # how recent a login must be to download or delete
 MAX_LABEL = 30
 
-SCHEMA_VERSION = 3
+# a login code is short enough to type, so it could be guessed where a link can't: it
+# works only in the browser that asked, and for so many tries. No vowels, so it spells
+# nothing, and nothing that looks like something else.
+CODE_LETTERS = "BCDFGHJKMNPQRSTVWXYZ23456789"
+CODE_LENGTH = 6
+CODE_TRIES = 5
+
+SCHEMA_VERSION = 4
 _SCHEMA = """
 CREATE TABLE settings (name TEXT PRIMARY KEY, value BLOB NOT NULL) STRICT;
 
@@ -88,6 +96,9 @@ CREATE TABLE links (
     email TEXT NOT NULL,
     request_id INTEGER REFERENCES requests(id) ON DELETE CASCADE,
     expires_at INTEGER NOT NULL,
+    browser BLOB,  -- the browser that asked, and the code that works in it
+    code_hash BLOB,
+    tries INTEGER NOT NULL DEFAULT 0,
     CHECK ((purpose = 'confirm') = (request_id IS NOT NULL))
 ) STRICT;
 
@@ -303,7 +314,8 @@ class Store:
     ) -> str:
         token = secrets.token_urlsafe(32)
         db.execute(
-            "INSERT INTO links VALUES (?, ?, ?, ?, ?)",
+            "INSERT INTO links (token_hash, purpose, email, request_id, expires_at) "
+            "VALUES (?, ?, ?, ?, ?)",
             (_hash(token), purpose, email, request, self.now() + life),
         )
         return token
@@ -550,24 +562,71 @@ class Store:
             )
 
     def log_in(self, token: str, old_session: str | None = None) -> str:
-        """Use up a login link; the new session's id. *old_session*, the one this
-        browser held, ends."""
+        """Use up a login link, and its code with it; the new session's id.
+        *old_session*, the one this browser held, ends."""
         with self._write() as db:
             row = self._link(db, token)
             if row["purpose"] not in ("login", "tutor"):
                 raise LinkSpentError("not a login link")
-            db.execute("DELETE FROM links WHERE token_hash = ?", (_hash(token),))
-            if row["purpose"] == "tutor":
-                account = self._account(db, row["email"])
-            else:
-                found = db.execute(
-                    "SELECT id FROM accounts WHERE email = ?", (row["email"],)
-                ).fetchone()
-                if found is None:  # deleted since the link was sent
-                    raise LinkSpentError("no such account")
-                account = found["id"]
-            self._end_session(db, old_session)
-            return self._new_session(db, account)
+            return self._enter(db, row, old_session)
+
+    def _enter(self, db, link: sqlite3.Row, old_session: str | None) -> str:
+        db.execute("DELETE FROM links WHERE token_hash = ?", (link["token_hash"],))
+        if link["purpose"] == "tutor":
+            account = self._account(db, link["email"])
+        else:
+            found = db.execute(
+                "SELECT id FROM accounts WHERE email = ?", (link["email"],)
+            ).fetchone()
+            if found is None:  # deleted since the link was sent
+                raise LinkSpentError("no such account")
+            account = found["id"]
+        self._end_session(db, old_session)
+        return self._new_session(db, account)
+
+    def add_code(self, token: str, browser: str) -> str:
+        """A code that does what the login link *token* does, but only in *browser* (a
+        secret that browser holds). A code it was given before stops working."""
+        code = "".join(secrets.choice(CODE_LETTERS) for _ in range(CODE_LENGTH))
+        whose = self._who("browser", browser)
+        with self._write() as db:
+            if self._link(db, token)["purpose"] not in ("login", "tutor"):
+                raise LinkSpentError("not a login link")
+            db.execute("UPDATE links SET code_hash = NULL WHERE browser = ?", (whose,))
+            db.execute(
+                "UPDATE links SET browser = ?, code_hash = ? WHERE token_hash = ?",
+                (whose, self._code_hash(browser, code), _hash(token)),
+            )
+        return code
+
+    def _code_hash(self, browser: str, code: str) -> bytes:
+        # with the browser's secret, which isn't in the file, so that the file alone
+        # can't be used to test every code
+        return self._who("code", f"{browser}:{code}")
+
+    def log_in_by_code(
+        self, browser: str, typed: str, old_session: str | None = None
+    ) -> tuple[str, str]:
+        """Use up the login that *browser* asked for, by its code: the new session's id
+        and the link's purpose."""
+        code = "".join(typed.split()).upper()
+        with self._write() as db:
+            row = db.execute(
+                "SELECT * FROM links WHERE browser = ? AND code_hash IS NOT NULL "
+                "AND tries < ? AND expires_at > ?",
+                (self._who("browser", browser), CODE_TRIES, self.now()),
+            ).fetchone()
+            if row is not None:
+                if hmac.compare_digest(
+                    row["code_hash"], self._code_hash(browser, code)
+                ):
+                    return self._enter(db, row, old_session), row["purpose"]
+                db.execute(
+                    "UPDATE links SET tries = tries + 1 WHERE token_hash = ?",
+                    (row["token_hash"],),
+                )
+        # raised out here, as an error inside would take the counted try back
+        raise WrongCodeError("wrong, used or out of date")
 
     def _add_profile(
         self, db, nickname: str, parent: int | None, student: int | None
