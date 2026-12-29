@@ -6,8 +6,9 @@ a prerequisite graph, or ``part:<problem_id>`` / ``part:<problem_id>/<key>``, a 
 exam question or one of its parts. An id is never widened: a question got right is not
 recorded as the moves in its method.
 
-A question is called what the paper's slot calls it (``PaperSlot.topic``). Its parts
-share that name; the report tells them apart by the question number in ``from``.
+A question goes by its plain name (``placement.question_names``), or by the paper's slot
+title (``PaperSlot.topic``) if it has none yet. Its parts share that name; the report
+tells them apart by the question number in ``from``.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from functools import partial
 from content.graph import Graph
 from content.graph.algebra import ALGEBRA
 from content.graph.sequences import SEQUENCES
+from placement.question_names import QUESTION_NAMES
 from problem_instantiation_tool.exceptions import ProblemEngineError
 from worksheets.generate import PROBLEMS
 from worksheets.paper import PaperSpec, RenderedSlot
@@ -82,7 +84,7 @@ def names(papers: Mapping[str, PaperSpec]) -> dict[str, tuple[str, str]]:
     """(name, topic) of every skill a record can hold: the graphs' moves, and the
     questions of these ``papers`` (an id without its part key)."""
     out = {
-        f"node:{n.id}": (n.does, topic)
+        f"node:{n.id}": (n.does[0].upper() + n.does[1:], topic)
         for topic, graph in GRAPHS.items()
         for n in graph.nodes.values()
     }
@@ -90,6 +92,7 @@ def names(papers: Mapping[str, PaperSpec]) -> dict[str, tuple[str, str]]:
         for slot in spec.slots:
             pid = slot.problem_id
             if pid is not None and f"part:{pid}" not in out:
-                name = slot.topic.replace(" (hand-marked)", "")
+                title = slot.topic.replace(" (hand-marked)", "")
+                name = QUESTION_NAMES.get(pid, title)
                 out[f"part:{pid}"] = (name, topic_of(pid))
     return out
