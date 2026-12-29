@@ -12,6 +12,9 @@ from dataclasses import dataclass
 
 from placement.page import PATH as ALGEBRA_PATH
 from placement.page import TITLE as ALGEBRA_TITLE
+from placement.sequences_check import QUESTIONS as SEQUENCES_QUESTIONS
+from placement.sequences_page import PATH as SEQUENCES_PATH
+from placement.sequences_page import TITLE as SEQUENCES_TITLE
 
 
 @dataclass(frozen=True)
@@ -27,6 +30,13 @@ CHECKS = (
         ALGEBRA_PATH,
         ALGEBRA_TITLE,
         "Three to seven questions, up to 30 minutes, on paper.",
+        listed=True,
+    ),
+    Entry(
+        SEQUENCES_PATH,
+        SEQUENCES_TITLE,
+        f"Up to {len(SEQUENCES_QUESTIONS)} short questions, about 20 minutes, "
+        "on paper.",
         listed=True,
     ),
 )

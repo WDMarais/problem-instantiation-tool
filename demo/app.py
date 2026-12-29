@@ -600,7 +600,7 @@ async def srs_simulated(
 
 # ── the adults' algebra check (placement/page.py) ─────────────────────────────
 
-# served, but not linked from the front page until the user says so
+# linked from /me (demo/checks.py), not from the front page
 _CHECK_BODY_LIMIT = 4096  # a handful of short answers
 
 
@@ -660,7 +660,7 @@ def check_result(r: Annotated[str, Query(max_length=20)]) -> Response:
 
 @app.get(SEQUENCES_PATH)
 def sequences_start() -> Response:
-    """Served, but not linked until the user says so, as the algebra check is."""
+    """The start of the check; /me links to it (demo/checks.py)."""
     seed = random.SystemRandom().randrange(1, MAX_SEED + 1)
     return _check_page(render_sequences_start(seed), SEQUENCES_PATH, SEQUENCES_TITLE)
 
