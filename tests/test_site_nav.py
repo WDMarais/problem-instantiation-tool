@@ -32,8 +32,8 @@ PAGES = {
     PAPER: "/",
     f"{PAPER}&memo=only": "/",
     "/sheet/linear_balance?seed=7": "/",
-    "/classset/sheet/linear_balance?seed=7": "/",
-    "/print/paper/2025_mj_p1?seed=7&count=1": None,
+    "/classset/sheet/linear_balance?seed=7": "/teachers",
+    "/print/paper/2025_mj_p1?seed=7&count=1": "/teachers",
     "/srs/simulated?day=0": None,
     "/check/algebra": None,
     "/check/algebra/result?r=1-1101010": None,
@@ -173,3 +173,51 @@ def test_a_paper_and_a_class_set_with_the_nav_fit_a_phone(open_page):
         assert page.evaluate("document.documentElement.scrollWidth") == 390, path
         box = page.locator(".site-nav").bounding_box()
         assert (box["x"], box["y"], box["width"]) == (0, 0, 390), path
+
+
+# ── the class controls, on the teachers' page only ────────────────────────────
+
+CLASS_CONTROLS = ['data-view="class"', 'id="bulk"', "/static/handout.js"]
+
+
+@needs_deno
+def test_the_class_controls_are_on_the_teachers_page_and_not_the_reader_s():
+    reader, teacher = client.get("/").text, client.get("/teachers").text
+    for control in CLASS_CONTROLS:
+        assert control in teacher and control not in reader, control
+    for page in (reader, teacher):
+        # each has the papers, one heading, and none of the template's marks
+        assert 'data-doc="paper/2025_mj_p1"' in page
+        assert page.count("<h1>") == 1
+        assert not re.search(r"<!--/?(students|teachers)-->", page)
+    assert 'href="/teachers"' in reader.partition("<main")[0].partition("</nav>")[2]
+
+
+@needs_deno
+def test_an_old_class_set_link_opens_on_the_teachers_page():
+    old = "/?doc=paper/2025_mj_p1&seed=7&view=class"
+    r = client.get(old, follow_redirects=False)
+    assert r.status_code == 307
+    assert r.headers["location"] == f"/teachers{old[1:]}"
+
+
+@needs_deno
+def test_handing_out_links_each_student_to_the_reader_s_page(open_page):
+    page = open_page("/teachers?doc=paper/2025_mj_p1&seed=9998", LAPTOP)
+    page.click("#bulk-open")
+    page.fill("#bulk-count", "3")
+    page.press("#bulk-count", "Tab")
+    links = re.findall(r"http\S+", page.input_value("#bulk-list"))
+    # down the class list, wrapping past the last ID
+    assert links == [
+        f"{ORIGIN}/?doc=paper/2025_mj_p1&seed={s}" for s in (9998, 9999, 1)
+    ]
+
+
+@needs_deno
+def test_a_class_set_opens_in_the_teachers_viewer(open_page):
+    page = open_page("/teachers?doc=paper/2025_mj_p1&seed=7&view=class", LAPTOP)
+    assert page.locator('[data-view="class"]').get_attribute("aria-pressed") == "true"
+    assert "/classset/paper/2025_mj_p1?seed=7" in page.locator("#frame").get_attribute(
+        "src"
+    )

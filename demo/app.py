@@ -59,7 +59,7 @@ from demo.assets import with_asset_versions as _with_asset_versions
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
 from demo.headers import content_policy, script_hashes
-from demo.shell import FRAMED, HELP, nav, with_nav
+from demo.shell import FRAMED, HELP, TEACHERS, nav, with_nav
 from demo.shell import PAPERS as PAPERS_AREA
 from demo.shell import THEME_PICKED as _THEME_PICKED
 from placement.page import PATH as CHECK_PATH
@@ -201,7 +201,7 @@ def katex_font(version: str, name: str) -> Response:
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 # the same generators, answered as values rather than as a page, for an auditor
 app.include_router(api_router)
-# the areas of the nav: /teachers, /me, /settings
+# the areas of the nav that are pages of text: /me, /settings
 app.include_router(areas_router)
 # its errors carry api_version; the site's keep the defaults (demo/api.py)
 for _error, _handler in API_ERROR_HANDLERS.items():
@@ -879,7 +879,7 @@ def paper_class_print(
         f'<script src="{_static("classprint.js")}" defer></script>'
     )
     page = page.replace("<body>\n", f"<body>\n{bar}", 1)
-    return HTMLResponse(with_nav(page))
+    return HTMLResponse(with_nav(page, TEACHERS))
 
 
 def _pin_print(pid: str, count: int, copy: str) -> RedirectResponse:
@@ -949,7 +949,7 @@ def _class_set_page(
 ) -> str:
     kind = doc.split("/")[0]
     heads = "".join(
-        f'<th scope="col"><a href="/?doc={doc}&amp;seed={s}" target="_top">'
+        f'<th scope="col"><a href="/teachers?doc={doc}&amp;seed={s}" target="_top">'
         f"Student #{s:04d}</a></th>"
         for s in seeds
     )
@@ -982,7 +982,7 @@ def _class_set_page(
         + f'<link rel="stylesheet" href="{_static("classset.css")}">'
         f"</head><body>{prerender_body(content)}</body></html>"
     )
-    page = with_nav(page, PAPERS_AREA)
+    page = with_nav(page, TEACHERS)
     # reported against as a set, from the student it starts at
     return _with_report_form(page, f"classset/{doc}", seeds[0])
 
@@ -1171,23 +1171,47 @@ def help_page() -> HTMLResponse:
 # ── the picker page ───────────────────────────────────────────────────────────
 
 
-@app.get("/")
-def index() -> HTMLResponse:
+# demo/index.html is two pages: the reader's, and the teachers' with the class
+# controls. What only one of them shows is between <!--students--> or <!--teachers-->
+# and its closing mark.
+_ONLY = {PAPERS_AREA: "students", TEACHERS: "teachers"}
+
+
+def _tool_page(area: str) -> str:
     # Read per request so `--reload` shows template edits; the menu only changes
     # with the code, which a reload restarts anyway.
-    page = _with_asset_versions((_HERE / "index.html").read_text(encoding="utf-8"))
-    return HTMLResponse(
-        page.replace("<!--katex-style-->", KATEX_LINK)
-        .replace("<!--nav-->", nav(PAPERS_AREA))
+    page = (_HERE / "index.html").read_text(encoding="utf-8")
+    for other, mark in _ONLY.items():
+        if other == area:
+            page = page.replace(f"<!--{mark}-->", "").replace(f"<!--/{mark}-->", "")
+        else:
+            page = re.sub(f"<!--{mark}-->.*?<!--/{mark}-->", "", page, flags=re.DOTALL)
+    return (
+        _with_asset_versions(page)
+        .replace("<!--katex-style-->", KATEX_LINK)
+        .replace("<!--nav-->", nav(area))
         .replace("<!--menu-->", _menu_html())
         .replace("<!--news-->\n", "".join(_news_items()[:NEWS_IN_TOOL]))
         .replace(
             "<!--preview-->",
             _preview_tags(
-                "Gr 12 NSC Maths Papers - new numbers + memo every time", "/"
+                "Gr 12 NSC Maths Papers - new numbers + memo every time", area
             ),
         )
     )
+
+
+@app.get("/")
+def index(request: Request) -> Response:
+    # a class set opened here until /teachers took the class controls
+    if request.query_params.get("view") == "class":
+        return RedirectResponse(f"{TEACHERS}?{request.url.query}", status_code=307)
+    return HTMLResponse(_tool_page(PAPERS_AREA))
+
+
+@app.get(TEACHERS)
+def teachers() -> HTMLResponse:
+    return HTMLResponse(_tool_page(TEACHERS))
 
 
 class UnlabelledPaper(ValueError):

@@ -1,31 +1,16 @@
-"""The front page of each area in the nav that isn't the papers themselves: teachers
-and tutors, the reader's own page, settings. What an area grows (a report, a login)
-gets its own module and paths under the area's, made with ``demo.shell.page``."""
+"""The front page of each area in the nav that isn't the viewer (/ and /teachers, in
+demo/app.py): the reader's own page, and settings. What an area grows (a report, a
+login) gets its own module and paths under the area's, made with
+``demo.shell.page``."""
 
 from __future__ import annotations
 
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
 
-from demo.shell import ME, SETTINGS, TEACHERS, page
+from demo.shell import ME, SETTINGS, page
 
 router = APIRouter()
-
-_TEACHERS = """
-<section>
-  <h2>Hand a paper out to a class</h2>
-  <p>Every student gets the same questions with their own numbers, and a memo to
-     match.</p>
-  <ol>
-    <li>Choose the paper on <a href="/">the papers page</a>.</li>
-    <li>Press <b>Hand out a class</b> for a link per student, or a few versions to
-        print.</li>
-    <li>Press <b>Class set</b> to see four students side by side, with their
-        answers.</li>
-  </ol>
-  <p class="go"><a href="/help#teachers">The guide for teachers →</a></p>
-</section>
-"""
 
 _ME = """
 <section>
@@ -44,11 +29,6 @@ _SETTINGS = """
      every paper.</p>
 </section>
 """
-
-
-@router.get(TEACHERS)
-def teachers() -> HTMLResponse:
-    return HTMLResponse(page("Teachers and tutors", _TEACHERS, area=TEACHERS))
 
 
 @router.get(ME)

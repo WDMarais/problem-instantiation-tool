@@ -16,7 +16,7 @@ const chosen = document.getElementById('chosen');
 const menu = document.getElementById('menu');
 const slimDoc = document.getElementById('slim-doc');
 const more = document.getElementById('more');
-let doc = null;
+let doc = null;  // views is empty on the reader's page, which shows one student
 let seed = null;
 let view = 'one';
 // a paper with its memo ('1'), handed out before the memo is released ('0'), or
@@ -152,5 +152,5 @@ memo = MEMO_SETTINGS.includes(params.get('memo')) ? params.get('memo') : '1';
 show(
   wanted.dataset.doc,
   validSeed(s0) ? s0 : randomSeed(),
-  params.get('view') === 'class' ? 'class' : 'one',
+  views.length && params.get('view') === 'class' ? 'class' : 'one',
 );

@@ -9,8 +9,8 @@
 <link rel="stylesheet" href="/static/demo.css">
 <script>
 // a link to a document (a student's hand-out link, a shared page) opens on the page
-// itself, the header folded; folded here, before first paint, so it doesn't flash
-if (new URLSearchParams(location.search).has('doc')) document.documentElement.classList.add('slim');
+// itself, the header folded (not on /teachers, whose controls are the point); folded here, before first paint, so it doesn't flash
+if (location.pathname === '/' && new URLSearchParams(location.search).has('doc')) document.documentElement.classList.add('slim');
 // the light/dark pick made on a paper (pit-theme) holds for the header too, from first
 // paint, and follows a new pick made in the paper below
 function pitTheme() {
@@ -27,19 +27,22 @@ addEventListener('storage', e => { if (e.key === 'pit-theme' || e.key === null) 
 <body>
 <!--nav-->
 <header class="masthead">
-  <h1>Maths exam papers and sheets with new numbers every time</h1>
+<!--students-->  <h1>Maths exam papers and sheets with new numbers every time</h1>
   <p class="pitch">The same questions and the same method, with fresh numbers and a
      memo to match. Working a paper again means doing the method again, not
-     remembering the answers. Hand out a class, and every student gets their own
-     version. No sign-up.</p>
-  <details class="guide">
+     remembering the answers. No sign-up.</p>
+<!--/students--><!--teachers-->  <h1>Teachers and tutors: a paper for every student</h1>
+  <p class="pitch">Every student gets the same questions with their own numbers, and a
+     memo to match. Choose a paper, then <b>Hand out a class</b> for a link each, or a
+     few versions to print.</p>
+<!--/teachers-->  <details class="guide">
     <summary>How to use this</summary>
     <ol>
       <li><b>Choose</b> a sheet or an exam paper from the menu.</li>
       <li><b>New variant</b> draws new numbers for the same questions. The variant
           number is the student ID printed on a paper: type it back in to get that
           exact one again.</li>
-      <li><b>Class set</b> shows four students side by side, from the variant number
+<!--teachers-->      <li><b>Class set</b> shows four students side by side, from the variant number
           on, each with their own answers: a marking key for the four. Give each
           student their own number and print their page from it.</li>
       <li><b>Hand out a class</b>, on an exam paper, lists a link for each student
@@ -52,7 +55,9 @@ addEventListener('storage', e => { if (e.key === 'pit-theme' || e.key === null) 
           students side by side have different papers, and there are only that many
           memos to mark from.
           Up to five papers, or their memos, also print together.</li>
-      <li><b>The memo</b> for an exam paper is at its end. A sheet has the answers to
+<!--/teachers--><!--students-->      <li><b>Teaching a class?</b> <a href="/teachers">Teachers and tutors</a> has a
+          paper for each student, and their memos.</li>
+<!--/students-->      <li><b>The memo</b> for an exam paper is at its end. A sheet has the answers to
           its starred problems at the bottom.</li>
       <li><b>Mark your own paper</b> on its Memo tab: tap the marks you earned on
           each line, and the total adds up as you go. The marks stay in your
@@ -88,18 +93,18 @@ addEventListener('storage', e => { if (e.key === 'pit-theme' || e.key === null) 
         <!--menu-->
       </nav>
     </div>
-    <div class="view" role="group" aria-label="View">
+<!--teachers-->    <div class="view" role="group" aria-label="View">
       <button type="button" data-view="one">One student</button>
       <button type="button" data-view="class">Class set</button>
     </div>
-    <label class="seed"><span id="seed-label">Variant #</span><input id="seed"
+<!--/teachers-->    <label class="seed"><span id="seed-label">Variant #</span><input id="seed"
            type="number" min="1" max="9999" inputmode="numeric"
            aria-label="Variant number"></label>
     <button id="next" type="button">New variant</button>
     <span class="spacer"></span>
     <span id="status" class="status" aria-live="polite"></span>
     <button id="print" type="button">Print<span class="long"> / PDF</span></button>
-    <div class="bulk" id="bulk" hidden>
+<!--teachers-->    <div class="bulk" id="bulk" hidden>
       <button id="bulk-open" type="button" aria-expanded="false"
               aria-controls="bulk-panel">Hand out a class</button>
       <div id="bulk-panel" class="bulk-panel" hidden>
@@ -150,13 +155,13 @@ addEventListener('storage', e => { if (e.key === 'pit-theme' || e.key === null) 
            <a id="bulk-memos" target="_blank" rel="noopener">memos</a></p>
       </div>
     </div>
-    <a id="open" target="_blank" rel="noopener">Open<span class="long"> in new tab</span></a>
+<!--/teachers-->    <a id="open" target="_blank" rel="noopener">Open<span class="long"> in new tab</span></a>
     <button id="more" type="button" aria-expanded="false">More</button>
   </div>
   <iframe id="frame" title="Generated sheet or paper"></iframe>
 </main>
-<script src="/static/classes.js"></script>
-<script src="/static/demo.js"></script>
-<script src="/static/handout.js"></script>
-</body>
+<!--teachers--><script src="/static/classes.js"></script>
+<!--/teachers--><script src="/static/demo.js"></script>
+<!--teachers--><script src="/static/handout.js"></script>
+<!--/teachers--></body>
 </html>
