@@ -273,9 +273,18 @@ def test_a_dark_page_prints_light(open_page):
 # ── the checks, listed on /me once the user says so ───────────────────────────
 
 
-def test_an_unlisted_check_is_linked_only_where_drafts_are_on(monkeypatch):
+def test_visitors_see_the_algebra_check_and_nothing_unlisted(monkeypatch):
     monkeypatch.setattr(app.state, "drafts", False)
-    assert "/check/" not in client.get("/me").text
+    page = client.get("/me").text
+    assert 'href="/check/algebra"' in page
+    for entry in checks.CHECKS + checks.DRAFT_PAGES:
+        assert (f'href="{entry.path}"' in page) == entry.listed, entry.path
+
+
+def test_an_unlisted_check_is_linked_only_where_drafts_are_on(monkeypatch):
+    entry = checks.Entry("/check/x", "A check", "Short.")
+    assert checks.checks_html(drafts=False, checks=(entry,)) == ""
+    assert 'href="/check/x"' in checks.checks_html(drafts=True, checks=(entry,))
     monkeypatch.setattr(app.state, "drafts", True)
     with_drafts = client.get("/me").text
     for entry in checks.CHECKS + checks.DRAFT_PAGES:

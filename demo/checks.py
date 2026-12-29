@@ -27,6 +27,7 @@ CHECKS = (
         ALGEBRA_PATH,
         ALGEBRA_TITLE,
         "Three to seven questions, up to 30 minutes, on paper.",
+        listed=True,
     ),
 )
 
