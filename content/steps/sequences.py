@@ -478,6 +478,103 @@ def reaches(limit, minutes) -> str:
     return "yes" if minutes < limit else "no"
 
 
+# ── unknowns in the terms ───────────────────────────────────────────────────────
+
+
+class NoConvergenceBoundsError(ValueError):
+    """``converges_for`` was given a ratio that is not linear in x."""
+
+
+def gaps_in_x(terms):
+    """T₂ − T₁ and T₃ − T₂, simplified, for three terms in x."""
+    t1, t2, t3 = terms
+    return sympy.expand(t2 - t1), sympy.expand(t3 - t2)
+
+
+def x_from_equal(left, right):
+    """x from two expressions set equal, linear in x."""
+    found = sympy.solve(sympy.Eq(left, right), pattern_x)
+    if len(found) != 1:
+        raise NoUniqueXError(f"{left} = {right} gives x in {found}")
+    return _whole(found[0])
+
+
+def equal_ratios(terms) -> sympy.Expr:
+    """T₂² − T₁T₃, expanded, with no common factor and a positive leading
+    coefficient: 0 when the three terms' two ratios are equal."""
+    t1, t2, t3 = terms
+    poly = sympy.Poly(sympy.expand(t2**2 - t1 * t3), pattern_x)
+    if poly.is_ground:
+        raise NoUniqueXError(f"{terms}: the ratios give no equation in x")
+    _, primitive = poly.primitive()
+    return (-primitive if primitive.LC() < 0 else primitive).as_expr()
+
+
+def roots_in_x(equation) -> frozenset:
+    """The real values of x that make an expression 0."""
+    return frozenset(_exact(v) for v in sympy.solve(equation, pattern_x) if v.is_real)
+
+
+def keep_geometric(terms, roots) -> frozenset:
+    """The values of x that leave no term 0: a 0 term has no ratio."""
+    return frozenset(v for v in roots if 0 not in substitute_x(terms, v))
+
+
+def converges_for(r) -> sympy.Interval:
+    """The x with −1 < r < 1, for a ratio linear in x."""
+    r = sympy.expand(r)
+    if sympy.degree(r, pattern_x) != 1:
+        raise NoConvergenceBoundsError(f"r = {r} is not linear in x")
+    ends = [sympy.solve(sympy.Eq(r, v), pattern_x)[0] for v in (-1, 1)]
+    return sympy.Interval.open(min(ends), max(ends))
+
+
+# ── two sequences taken in turn ─────────────────────────────────────────────────
+
+
+def split_places(terms):
+    """The terms in odd places and those in even places, and what each sequence
+    starts from: the first odd term, and the first two even ones."""
+    odd, even = tuple(terms[::2]), tuple(terms[1::2])
+    return odd, even, odd[0], even[0], even[1]
+
+
+def place_among_even(place) -> int:
+    """Which of the even places a place is: place 2j is the j-th."""
+    if place % 2:
+        raise NotATermError(f"place {place} is odd")
+    return place // 2
+
+
+def count_places(places):
+    """How many of the first ``places`` places are odd, and how many even."""
+    return (places + 1) // 2, places // 2
+
+
+def x_from_total(in_x, number, total):
+    """x from a sum in x and a sum of numbers that add to a rounded total, to one
+    decimal place."""
+    found = sympy.solve(sympy.Eq(in_x + number, total), pattern_x)
+    if len(found) != 1:
+        raise NoUniqueXError(f"{in_x} + {number} = {total} gives x in {found}")
+    return _whole(sympy.floor(found[0] * 10 + sympy.Rational(1, 2)) / 10)
+
+
+# ── the sum formulas' proofs ────────────────────────────────────────────────────
+
+
+def shifted_difference(a, beyond, form) -> sympy.Expr:
+    """What subtracting Sₙ and rSₙ leaves: arⁿ − a from rSₙ − Sₙ, or a − arⁿ from
+    Sₙ − rSₙ."""
+    return beyond - a if form == "r_minus_1" else a - beyond
+
+
+def divide_out(left, r, form) -> sympy.Expr:
+    """Sₙ: the bracket (r − 1), or (1 − r), taken out of the left side and divided
+    away."""
+    return sympy.factor(left) / (r - 1 if form == "r_minus_1" else 1 - r)
+
+
 OPS: dict[str, Op] = {
     "common_difference": lambda terms: (common_difference(terms),),
     "arith_term": lambda a, d, k: (arith_term(a, d, k),),
@@ -573,4 +670,27 @@ OPS: dict[str, Op] = {
     "geo_inf_of_first": lambda r: (geo_inf_of_first(r),),
     # set one sum equal to the other plus the gap and solve for a
     "solve_first_term": lambda left, right, gap: (solve_first_term(left, right, gap),),
+    # T₂ − T₁ and T₃ − T₂, still in x
+    "gaps_in_x": lambda terms: gaps_in_x(terms),
+    "x_from_equal": lambda left, right: (x_from_equal(left, right),),
+    # T₂/T₁ = T₃/T₂, multiplied out and taken to one side
+    "equal_ratios": lambda terms: (equal_ratios(terms),),
+    "roots_in_x": lambda equation: (roots_in_x(equation),),
+    # put each root back: a term of 0 has no ratio
+    "keep_geometric": lambda terms, roots: (keep_geometric(terms, roots),),
+    "converges_for": lambda r: (converges_for(r),),
+    # the odd places and the even places, each a sequence of its own
+    "split_places": lambda terms: split_places(terms),
+    "place_among_even": lambda place: (place_among_even(place),),
+    "count_places": lambda places: count_places(places),
+    "x_from_total": lambda in_x, number, total: (x_from_total(in_x, number, total),),
+    # the first term and the last: every pair adds to the same
+    "pair_sum": lambda first, last: (first + last,),
+    # Sₙ written both ways round and added
+    "all_pairs": lambda pair, k: (k * pair,),
+    "half_of": lambda twice: (twice / 2,),
+    "shifted_difference": lambda a, beyond, form: (
+        shifted_difference(a, beyond, form),
+    ),
+    "divide_out": lambda left, r, form: (divide_out(left, r, form),),
 }

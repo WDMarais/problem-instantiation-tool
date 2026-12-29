@@ -19,6 +19,7 @@ from typing import Callable
 from content.problems import (
     ap_trig_general_solution,
     arith_series_term_sum_sigma,
+    arith_terms_in_x,
     arithmetic_sequence,
     arithmetic_series,
     box_whisker_in_x,
@@ -57,8 +58,10 @@ from content.problems import (
     factorise_skills,
     factorised_roots,
     fraction_tree_complete,
+    geo_convergence_in_x,
     geo_series_sigma,
     geo_sigma_upper_limit,
+    geo_terms_in_x,
     geometric_sequence,
     grouped_absent,
     grouped_mean_solve,
@@ -67,6 +70,7 @@ from content.problems import (
     hyperbola_from_features,
     hyperbola_from_graph,
     hyperbola_properties,
+    interleaved_sequences_in_x,
     line_gap_arrangement,
     line_order_gap_arrangement,
     linear_equation,
@@ -120,6 +124,7 @@ from content.problems import (
     speed_distance,
     statistics_grouped,
     statistics_one_var,
+    sum_formula_proofs,
     surd_equation,
     tan_and_double_angle,
     tan_given_in_k,
@@ -187,6 +192,12 @@ MODELS: dict[str, Family] = {
     "arith_series_term_sum_sigma": Family(
         arith_series_term_sum_sigma.model, arith_series_term_sum_sigma.OPS
     ),
+    "arith_sum_proof": Family(
+        sum_formula_proofs.arith_model,
+        sum_formula_proofs.OPS,
+        sum_formula_proofs.ARITH_SCENARIOS,
+    ),
+    "arith_terms_in_x": Family(arith_terms_in_x.model, arith_terms_in_x.OPS),
     "arithmetic_series": Family(arithmetic_series.model, arithmetic_series.OPS),
     "box_whisker_in_x": Family(
         box_whisker_in_x.model, box_whisker_in_x.OPS, box_whisker_in_x.SCENARIOS
@@ -287,6 +298,9 @@ MODELS: dict[str, Family] = {
     "fraction_tree_complete": Family(
         fraction_tree_complete.model, fraction_tree_complete.OPS
     ),
+    "geo_convergence_in_x": Family(
+        geo_convergence_in_x.model, geo_convergence_in_x.OPS
+    ),
     "geo_seq_find_missing": Family(
         geometric_sequence.find_missing_model, geometric_sequence.OPS
     ),
@@ -306,6 +320,8 @@ MODELS: dict[str, Family] = {
     "geo_series_finite": Family(series.geo_finite_model, series.OPS),
     "geo_series_infinite": Family(series.geo_infinite_model, series.OPS),
     "geo_series_sigma": Family(geo_series_sigma.model, geo_series_sigma.OPS),
+    "geo_sum_proof": Family(sum_formula_proofs.geo_model, sum_formula_proofs.OPS),
+    "geo_terms_in_x": Family(geo_terms_in_x.model, geo_terms_in_x.OPS),
     "geo_sigma_upper_limit": Family(
         geo_sigma_upper_limit.model, geo_sigma_upper_limit.OPS
     ),
@@ -331,6 +347,9 @@ MODELS: dict[str, Family] = {
     "linear_expand": Family(linear_equations.expand_model, linear_equations.OPS),
     "linear_literal": Family(linear_equations.literal_model, linear_equations.OPS),
     "linear_rational": Family(linear_equations.rational_model, linear_equations.OPS),
+    "interleaved_sequences_in_x": Family(
+        interleaved_sequences_in_x.model, interleaved_sequences_in_x.OPS
+    ),
     "linked_series_first_term": Family(
         linked_series_first_term.model, linked_series_first_term.OPS
     ),

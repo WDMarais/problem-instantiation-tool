@@ -530,6 +530,27 @@ MEANINGS: dict[str, str] = {
     "sequences.ratio_from_power": "r from r^(q − p) = a power: take the root",
     "sequences.first_from_geo_term": "a from Tₖ = a·r^(k − 1)",
     "sequences.sigma_term": "one term of Σ c·baseᵖ",
+    "sequences.gaps_in_x": "T₂ − T₁ and T₃ − T₂ for three terms in x, simplified",
+    "sequences.x_from_equal": "x from two differences in x set equal",
+    "sequences.equal_ratios": (
+        "T₂² − T₁T₃ expanded, with no common factor: 0 where T₂/T₁ = T₃/T₂"
+    ),
+    "sequences.roots_in_x": "the real values of x that make an expression 0",
+    "sequences.keep_geometric": "the values of x that leave no term 0",
+    "sequences.converges_for": "the x with −1 < r < 1, for a ratio r in x",
+    "sequences.split_places": (
+        "two sequences taken in turn: the odd places, the even places, the first terms"
+    ),
+    "sequences.place_among_even": "place 2j is the j-th even place",
+    "sequences.count_places": "how many of the first N places are odd, how many even",
+    "sequences.x_from_total": (
+        "x, to 1 decimal place, from a sum in x plus a number equal to a rounded total"
+    ),
+    "sequences.pair_sum": "one term of Sₙ plus its partner in Sₙ written backwards",
+    "sequences.all_pairs": "2Sₙ: n pairs, each with the same sum",
+    "sequences.half_of": "Sₙ from 2Sₙ",
+    "sequences.shifted_difference": "what is left when Sₙ and rSₙ are subtracted",
+    "sequences.divide_out": "Sₙ from (r − 1)Sₙ or (1 − r)Sₙ",
     "sequences.sigma_count": "how many terms Σ from low to high adds: high − low + 1",
     "sequences.geo_sum_power": "rᵏ from Sₖ equal to a total",
     "sequences.exponent_of": "the k with rᵏ equal to a power",
