@@ -17,6 +17,7 @@ from functools import partial
 
 from content.graph import Graph
 from content.graph.algebra import ALGEBRA
+from content.graph.sequences import SEQUENCES
 from problem_instantiation_tool.exceptions import ProblemEngineError
 from worksheets.generate import PROBLEMS
 from worksheets.paper import PaperSpec, RenderedSlot
@@ -46,7 +47,7 @@ TOPICS: dict[str, str] = {
 }
 """Each template module's topic, in the order the report lists them."""
 
-GRAPHS: dict[str, Graph] = {"Algebra": ALGEBRA}
+GRAPHS: dict[str, Graph] = {"Algebra": ALGEBRA, "Sequences and series": SEQUENCES}
 """The prerequisite graph of each topic that has one."""
 
 
