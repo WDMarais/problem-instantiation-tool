@@ -26,7 +26,8 @@ from problem_instantiation_tool.schemas import CorpusAnchor, Problem
 
 RATES = (9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13)
 
-_MONEY = {"kind": "numeric_equality", "tolerance": 0.01, "rel_tol": 1e-4}
+# The loan and the two totals are whole rands worked without rounding: exact.
+_MONEY = {"kind": "numeric_equality", "tolerance": 0}
 
 
 def months_to_clear(loan: float, x: float, rate: float) -> float:

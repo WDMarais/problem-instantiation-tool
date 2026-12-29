@@ -103,6 +103,9 @@ def test_all_correct_scores_full_and_a_wrong_answer_loses_only_its_mark():
     assert _rate(inst, {"total": p["paid"]}).marks_awarded == 4
     # a calculator's two decimal places are right
     assert _rate(inst, {"years": round(p["years"], 2)}).marks_awarded == 5
+    # whole rands from exact working: R1 out is wrong, however large the total
+    for key in ("loan", "paid", "total"):
+        assert _rate(inst, {key: p[key] + 1}).marks_awarded == 4, key
 
 
 # --- F1 predicate (independent, both directions) ----------------------------
