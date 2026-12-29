@@ -25,8 +25,8 @@ addEventListener('storage', e => { if (e.key === 'pit-theme' || e.key === null) 
 </script>
 </head>
 <body>
+<!--nav-->
 <header class="masthead">
-  <p class="brand">Chunking Tools <span class="product">· Exam Papers</span> <span class="beta">Beta</span></p>
   <h1>Maths exam papers and sheets with new numbers every time</h1>
   <p class="pitch">The same questions and the same method, with fresh numbers and a
      memo to match. Working a paper again means doing the method again, not
@@ -79,8 +79,7 @@ addEventListener('storage', e => { if (e.key === 'pit-theme' || e.key === null) 
 </header>
 <main class="demo">
   <div class="toolbar" id="toolbar">
-    <p class="slim-title"><span class="slim-brand">Chunking Tools</span>
-       <span id="slim-doc"></span></p>
+    <p class="slim-title"><span id="slim-doc"></span></p>
     <div class="choose">
       <button id="choose" type="button" aria-expanded="false" aria-controls="menu">
         <span id="chosen" class="chosen"></span><span class="caret" aria-hidden="true">▾</span>
