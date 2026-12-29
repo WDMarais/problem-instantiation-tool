@@ -7,6 +7,8 @@ generator's own arithmetic, then round-tripping it through the verifier, and the
 template is smoke-rendered.
 """
 
+import re
+
 import pytest
 
 from content.problems.arithmetic_sequence import from_two_terms as arith_from_two
@@ -182,3 +184,19 @@ def test_all_new_types_registered_and_in_full_bundle():
     assert ids <= set(PROBLEMS)
     full = {pid for pid, _ in BUNDLES["sequences_full"]}
     assert ids <= full
+
+
+def test_the_sigma_prints_no_coefficient_of_one_and_no_zero_term():
+    for p in range(1, 5):
+        for q in range(-5, 6):
+            total = sum(p * k + q for k in range(1, 7))
+            card = template_arith_series_sigma(
+                {"p": p, "q": q, "n": 6, "answer": total}
+            )
+            for line in (card.display_math, *card.worked_steps):
+                assert not re.search(r"(?<!\d)1k|= 1\\|\+ 0|\(0\)|\} 0", line), line
+            coef, sign, const = re.search(
+                r"\((\d*)k(?: ([+-]) (\d+))?\\right", card.display_math
+            ).groups()
+            assert int(coef or 1) == p
+            assert int(f"{sign or '+'}{const or 0}") == q

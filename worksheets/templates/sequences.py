@@ -917,12 +917,24 @@ def template_arith_series_sigma(
     m = series_fam.sigma_model(params)
     p, q, n = m.givens["p"], m.givens["q"], m.givens["k"]
     ans = m.ask("sigma").result("value")
-    term = rf"{p}k {'+' if q >= 0 else '-'} {abs(q)}" if q else rf"{p}k"
-    sigma = rf"\sum_{{k=1}}^{{{n}}}\left({term}\right)"
+    times = "" if p == 1 else str(p)  # k, not 1k
+    term = rf"{times}k {'+' if q >= 0 else '-'} {abs(q)}" if q else rf"{times}k"
+    top = rf"\sum_{{k=1}}^{{{n}}}"
+    sigma = rf"{top}\left({term}\right)"
+    split, value = rf"{times}{top} k", rf"\frac{{{n}({n}+1)}}{{2}}"
+    if p != 1:
+        value = rf"{p}\cdot{value}"
+    if q:
+        split += rf" + {top} {q if q > 0 else f'({q})'}"
+        value += rf" + ({q})({n})"
     if detail == "full":
         steps = [
-            rf"{sigma} = {p}\sum_{{k=1}}^{{{n}}} k + \sum_{{k=1}}^{{{n}}} {q}",
-            rf"= {p}\cdot\frac{{{n}({n}+1)}}{{2}} + ({q})({n})",
+            # Σk alone has nothing to split
+            *(
+                [rf"{sigma} = {split}", rf"= {value}"]
+                if p != 1 or q
+                else [rf"{sigma} = {value}"]
+            ),
             rf"= {ans}",
         ]
     else:
