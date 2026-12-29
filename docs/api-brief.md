@@ -409,6 +409,16 @@ Newest first. The minor number moves when something is added or a request is new
 refused; the major one would move if a request that worked were read differently,
 and none has been.
 
+### 2.3
+
+- Eight new sequence types: geometric sums in sigma notation, writing a series in sigma
+  notation, unknowns in arithmetic and geometric terms, convergence of a geometric series
+  in x, a mixed arithmetic and geometric question, and proofs of the two sum formulas
+  (marked by hand). Every sequence type now has a model and pads.
+- `/check` and `/grade` read a number to a whole power above 10 (e.g. `(1/3)^13`) while
+  the result stays within 60 digits; it was refused before. Letters keep the limit of 10.
+  Nothing accepted before is read differently.
+
 ### 2.2
 
 - `GET /answer_format/{problem_id}`: each step has a `pad`, the kind of answer pad our own

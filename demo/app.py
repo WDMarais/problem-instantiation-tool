@@ -60,8 +60,10 @@ from demo.assets import with_asset_versions as _with_asset_versions
 from demo.guard import ENV as GUARD_ENV
 from demo.guard import GenerationTimedOut, Guard, timeout_from
 from demo.headers import content_policy, script_hashes
+from demo.me import purging
+from demo.me import router as me_router
 from demo.my_report import report_router
-from demo.shell import FRAMED, HELP, nav, with_nav
+from demo.shell import FRAMED, HELP, TEACHERS, nav, with_nav, with_theme
 from demo.shell import PAPERS as PAPERS_AREA
 from demo.shell import THEME_PICKED as _THEME_PICKED
 from placement.page import PATH as CHECK_PATH
@@ -93,6 +95,7 @@ from worksheets.paper import (
     render_paper_html,
     select_parts,
 )
+from worksheets.practice_sets import UnknownWorksheetError, worksheet
 
 MAX_SEED = 9999  # a paper prints its seed as a four-digit ID
 
@@ -134,7 +137,8 @@ GUARD = Guard(timeout_from(os.environ.get(GUARD_ENV, "").strip()))
 @asynccontextmanager
 async def _lifespan(_app):
     GUARD.start()
-    yield
+    async with purging():  # nothing while accounts are off
+        yield
     GUARD.stop()
 
 
@@ -148,6 +152,8 @@ app = FastAPI(
 )
 # the API runs its draws and gradings through the same guard (demo/api.py _guard)
 app.state.guard = GUARD
+# unlisted checks and draft pages are linked from /me only when this is on
+app.state.drafts = DRAFTS
 
 
 @app.exception_handler(GenerationTimedOut)
@@ -208,7 +214,9 @@ def katex_font(version: str, name: str) -> Response:
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 # the same generators, answered as values rather than as a page, for an auditor
 app.include_router(api_router)
-# the areas of the nav: /teachers, /me, /settings
+# accounts: every route is a 404 unless PIT_ACCOUNTS is set (demo/me.py)
+app.include_router(me_router)
+# the areas of the nav that are pages of text: /me, /settings
 app.include_router(areas_router)
 app.include_router(report_router(SITE_PAPERS))
 # its errors carry api_version; the site's keep the defaults (demo/api.py)
@@ -366,6 +374,15 @@ def _paper_spec(pid: str) -> PaperSpec:
     return spec
 
 
+def _worksheet_spec(name: str) -> PaperSpec:
+    if not DRAFTS:
+        raise HTTPException(404, f"no worksheet {name!r}")
+    try:
+        return worksheet(name)
+    except UnknownWorksheetError as e:
+        raise HTTPException(404, str(e)) from None
+
+
 def _check_doc(doc: str) -> None:
     """A page that can be reported against: one this site actually serves.
 
@@ -377,6 +394,8 @@ def _check_doc(doc: str) -> None:
         _check_sheet(name)
     elif kind == "paper":
         _paper_spec(name)
+    elif kind == "worksheet":
+        _worksheet_spec(name)
     else:
         raise HTTPException(404, f"no document {doc!r}")
 
@@ -435,9 +454,11 @@ def paper_page(
     rendered: list[RenderedSlot],
     memo: str = "1",
     parts: str | None = None,
+    kind: str = "paper",
 ) -> Response:
     """The /paper page for a paper already built at *seed* (the seed sweep builds it
-    once, to pin and to render)."""
+    once, to pin and to render), or the /worksheet page: *kind* starts its address."""
+    doc = f"{kind}/{pid}"
     sub = None
     if parts:
         # The same document at this seed, only fewer of its parts: a report or a
@@ -463,16 +484,30 @@ def paper_page(
     page = _linked_fonts(page)
     if memo != "only":
         marks = sum(rs.slot.marks for rs in rendered)
-        page = _with_timer(page, f"paper/{pid}", seed, marks, parts)
+        page = _with_timer(page, doc, seed, marks, parts)
     if memo != "0":
         skills = paper_skills(rendered)
-        page = _with_self_marking(page, f"paper/{pid}", seed, skills)
-    page = _with_taps(page, f"paper/{pid}", seed)
-    page = _with_explain(page, f"paper/{pid}", seed)
-    page = _with_theme_switch(page, f"paper/{pid}")
-    page = _with_phone_viewport(page, f"paper/{pid}")
+        page = _with_self_marking(page, doc, seed, skills)
+    page = _with_taps(page, doc, seed)
+    page = _with_explain(page, doc, seed)
+    page = _with_theme_switch(page, doc)
+    page = _with_phone_viewport(page, doc)
     page = with_nav(page, PAPERS_AREA)
-    return HTMLResponse(_with_report_form(page, f"paper/{pid}", seed))
+    return HTMLResponse(_with_report_form(page, doc, seed))
+
+
+@app.get("/worksheet/{name}")
+def practice_worksheet(
+    name: str, seed: Seed = None, memo: MemoSetting = "1", parts: Parts = None
+) -> Response:
+    """A practice worksheet on one topic (a draft: worksheets/practice_sets.py)."""
+    spec = _worksheet_spec(name)
+    if seed is None:
+        if parts:
+            raise HTTPException(422, "a redo set names its seed")
+        return _pin(f"/worksheet/{name}")
+    rendered = _build_paper(name, spec, seed)
+    return paper_page(name, spec, seed, rendered, memo, parts, kind="worksheet")
 
 
 # the maths editor of the expression pad, loaded by pad.js where a page has one
@@ -565,7 +600,7 @@ async def srs_simulated(
 
 # ── the adults' algebra check (placement/page.py) ─────────────────────────────
 
-# served, but not linked from the front page until the user says so
+# linked from /me (demo/checks.py), not from the front page
 _CHECK_BODY_LIMIT = 4096  # a handful of short answers
 
 
@@ -625,7 +660,7 @@ def check_result(r: Annotated[str, Query(max_length=20)]) -> Response:
 
 @app.get(SEQUENCES_PATH)
 def sequences_start() -> Response:
-    """Served, but not linked until the user says so, as the algebra check is."""
+    """The start of the check; /me links to it (demo/checks.py)."""
     seed = random.SystemRandom().randrange(1, MAX_SEED + 1)
     return _check_page(render_sequences_start(seed), SEQUENCES_PATH, SEQUENCES_TITLE)
 
@@ -926,7 +961,7 @@ def paper_class_print(
         f'<script src="{_static("classprint.js")}" defer></script>'
     )
     page = page.replace("<body>\n", f"<body>\n{bar}", 1)
-    return HTMLResponse(with_nav(page))
+    return HTMLResponse(with_nav(page, TEACHERS))
 
 
 def _pin_print(pid: str, count: int, copy: str) -> RedirectResponse:
@@ -996,7 +1031,7 @@ def _class_set_page(
 ) -> str:
     kind = doc.split("/")[0]
     heads = "".join(
-        f'<th scope="col"><a href="/?doc={doc}&amp;seed={s}" target="_top">'
+        f'<th scope="col"><a href="/teachers?doc={doc}&amp;seed={s}" target="_top">'
         f"Student #{s:04d}</a></th>"
         for s in seeds
     )
@@ -1029,7 +1064,7 @@ def _class_set_page(
         + f'<link rel="stylesheet" href="{_static("classset.css")}">'
         f"</head><body>{prerender_body(content)}</body></html>"
     )
-    page = with_nav(page, PAPERS_AREA)
+    page = with_nav(page, TEACHERS)
     # reported against as a set, from the student it starts at
     return _with_report_form(page, f"classset/{doc}", seeds[0])
 
@@ -1172,8 +1207,8 @@ def _news_items() -> list[str]:
 def _landing_page(*, tool: str, url: str) -> HTMLResponse:
     """The front page, its links into the tool prefixed with *tool*: nothing on the
     tool's own host, the tool's address on the landing host."""
-    page = _with_asset_versions(
-        (_HERE / "home.html").read_text(encoding="utf-8")
+    page = with_theme(
+        _with_asset_versions((_HERE / "home.html").read_text(encoding="utf-8"))
     ).replace("__TOOL__", tool)
     # one <select> rather than a tab per paper: a row of tabs ran off a phone's
     # screen (and off the card on a desktop) once there were ten papers
@@ -1207,7 +1242,9 @@ def _landing_page(*, tool: str, url: str) -> HTMLResponse:
 
 @app.get("/help")
 def help_page() -> HTMLResponse:
-    page = _with_asset_versions((_HERE / "help.html").read_text(encoding="utf-8"))
+    page = with_theme(
+        _with_asset_versions((_HERE / "help.html").read_text(encoding="utf-8"))
+    )
     return HTMLResponse(
         page.replace("<!--nav-->", nav(HELP)).replace(
             "<!--preview-->", _preview_tags("How to use the exam papers", "/help")
@@ -1218,23 +1255,47 @@ def help_page() -> HTMLResponse:
 # ── the picker page ───────────────────────────────────────────────────────────
 
 
-@app.get("/")
-def index() -> HTMLResponse:
+# demo/index.html is two pages: the reader's, and the teachers' with the class
+# controls. What only one of them shows is between <!--students--> or <!--teachers-->
+# and its closing mark.
+_ONLY = {PAPERS_AREA: "students", TEACHERS: "teachers"}
+
+
+def _tool_page(area: str) -> str:
     # Read per request so `--reload` shows template edits; the menu only changes
     # with the code, which a reload restarts anyway.
-    page = _with_asset_versions((_HERE / "index.html").read_text(encoding="utf-8"))
-    return HTMLResponse(
-        page.replace("<!--katex-style-->", KATEX_LINK)
-        .replace("<!--nav-->", nav(PAPERS_AREA))
+    page = (_HERE / "index.html").read_text(encoding="utf-8")
+    for other, mark in _ONLY.items():
+        if other == area:
+            page = page.replace(f"<!--{mark}-->", "").replace(f"<!--/{mark}-->", "")
+        else:
+            page = re.sub(f"<!--{mark}-->.*?<!--/{mark}-->", "", page, flags=re.DOTALL)
+    return (
+        _with_asset_versions(page)
+        .replace("<!--katex-style-->", KATEX_LINK)
+        .replace("<!--nav-->", nav(area))
         .replace("<!--menu-->", _menu_html())
         .replace("<!--news-->\n", "".join(_news_items()[:NEWS_IN_TOOL]))
         .replace(
             "<!--preview-->",
             _preview_tags(
-                "Gr 12 NSC Maths Papers - new numbers + memo every time", "/"
+                "Gr 12 NSC Maths Papers - new numbers + memo every time", area
             ),
         )
     )
+
+
+@app.get("/")
+def index(request: Request) -> Response:
+    # a class set opened here until /teachers took the class controls
+    if request.query_params.get("view") == "class":
+        return RedirectResponse(f"{TEACHERS}?{request.url.query}", status_code=307)
+    return HTMLResponse(_tool_page(PAPERS_AREA))
+
+
+@app.get(TEACHERS)
+def teachers() -> HTMLResponse:
+    return HTMLResponse(_tool_page(TEACHERS))
 
 
 class UnlabelledPaper(ValueError):

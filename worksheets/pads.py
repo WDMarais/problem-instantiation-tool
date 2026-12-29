@@ -8,6 +8,9 @@ covers more than one sort of answer (``symbolic_equality``: a number or an expre
 has to be told which, by the step's own ``pad`` entry in its ``verifier_spec``. A step
 with neither has no pad yet, and says so with None.
 
+Where one question takes several answers, a step's ``asks`` says which one goes in its
+box ("the number of terms", "$d$"), in words that could be said of any draw.
+
 An expression pad's letters do come from the draw, but from its question: every letter
 the question prints, whether or not the answer has it.
 """
@@ -65,8 +68,12 @@ _NOT_LETTERS = re.compile(
 
 
 def printed_letters(card: ProblemCard) -> list[str]:
-    """The letters in a question's maths, in the order it first prints them."""
-    maths = " ".join([*_INLINE.findall(card.instruction), card.display_math])
+    """The letters in a question's maths, its parts' included, in the order it first
+    prints them."""
+    parts = card.subparts or []
+    asked = [card.instruction, *(sp.instruction for sp in parts)]
+    inline = [m for text in asked for m in _INLINE.findall(text)]
+    maths = " ".join([*inline, card.display_math, *(sp.display_math for sp in parts)])
     found = re.findall(r"[A-Za-z]", _NOT_LETTERS.sub(" ", maths))
     # the equations' order, not the instruction's: "make r the subject" of d = 4r + 8
     in_equation = re.findall(r"[A-Za-z]", _NOT_LETTERS.sub(" ", card.display_math))

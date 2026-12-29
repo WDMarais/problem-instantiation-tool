@@ -52,7 +52,7 @@ function retryAfter(r) {
 async function load() {
   seedShow.textContent = `#${pad(seed)}`;
   whole.href = `${tool}/?doc=paper/${pid}&seed=${seed}`;
-  classset.href = `${tool}/?doc=paper/${pid}&seed=${seed}&view=class`;
+  classset.href = `${tool}/teachers?doc=paper/${pid}&seed=${seed}&view=class`;
   const ask = `/home/paper/${pid}?seed=${seed}&q=${encodeURIComponent(q)}`;
   pending = ask;
   box.classList.add('loading');

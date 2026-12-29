@@ -131,12 +131,13 @@ def _gen(rng: random.Random) -> dict:
     return {**drawn, **replay(blank, OPS)}
 
 
-def _step(key: str, part: str) -> dict:
+def _step(key: str, part: str, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": 1,
         "param_key": key,
         "part": part,
+        **extra,
     }
 
 
@@ -147,12 +148,14 @@ arithmetic_series = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("d", "term"),
-        _step("T_k", "term"),
-        _step("S_k", "sum"),
-        _step("general_term", "which_term"),
-        _step("n_value", "which_term"),
-        _step("added", "added_sigma"),
+        _step("d", "term", pad="number", asks="$d$"),
+        _step("T_k", "term", pad="number", asks="the term"),
+        _step("S_k", "sum", pad="number"),
+        _step("general_term", "which_term", pad="expression", asks="$T_n$"),
+        _step("n_value", "which_term", pad="number", asks="$n$"),
+        _step(
+            "added", "added_sigma", pad="number", asks="what the added terms add up to"
+        ),
     ],
     corpus_anchor=CorpusAnchor(paper="2023 November P1", question="2.1", marks=8),
 )

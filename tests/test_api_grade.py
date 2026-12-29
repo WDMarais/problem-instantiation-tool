@@ -320,6 +320,10 @@ def test_text_outside_the_grammar_is_unreadable_and_never_run(typed):
         ("(2**3)**4", "exponent"),
         ("x**11", "exponent"),
         ("x**(1/11)", "exponent"),
+        ("2**200", "exponent"),  # 61 digits
+        ("(1/3)**999999999999", "exponent"),
+        ("9**(1/11)", "exponent"),
+        ("sqrt(2)**11", "exponent"),
         ("(a+b+c+d+e+f+g+h+i+j)**10", "terms"),  # 25 characters, minutes of simplify
         ("(a+b+c+d)**10", "terms"),
         ("(a+b+c)**10*(d+e)**10", "terms"),
@@ -339,6 +343,9 @@ def test_a_value_past_a_limit_is_refused_by_name_before_any_work(typed, limit):
         "1e59",
         "-" * 19 + "1",
         "x**10",
+        "2**199",  # a number's power, by its size: 60 digits
+        "81(1/3)**28",
+        "(-1/5)**-27",
         "x**(9/7)",
         "(a+b+c)**10",
         "(2x - 3)**3",

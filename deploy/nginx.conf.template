@@ -46,6 +46,12 @@ limit_req_zone $binary_remote_addr zone=pit_report:1m rate=3r/m;
 # control that matters.
 limit_req_zone $binary_remote_addr zone=pit_api:1m rate=30r/m;
 
+# The /me/ pages whose forms send mail. The app limits the mails themselves, by address
+# and by client (accounts/limits.py); this keeps one address from hammering the forms.
+# A page and its form share a path, so 30 a minute and the burst let a class log in
+# from behind one school address.
+limit_req_zone $binary_remote_addr zone=pit_mail:1m rate=30r/m;
+
 limit_req_status 429;
 
 # The per-address limits above don't bound the total: many visitors at once (a link
@@ -154,6 +160,20 @@ server {
     }
     location = /robots.txt {
         limit_req zone=pit_page burst=100 nodelay;
+        proxy_pass http://127.0.0.1:8000;
+    }
+
+    location ~ ^/me/(login|save|adult|confirm|tutor|tutor/invite|profile/[^/]+/student)$ {
+        limit_req zone=pit_mail burst=60 nodelay;
+        client_max_body_size 16k;
+        proxy_pass http://127.0.0.1:8000;
+    }
+
+    # The other account pages: no page is generated, and the app has its own limits on what
+    # it mails. 256k is a sync of 1000 results (demo/me.py SYNC_LIMIT).
+    location /me/ {
+        limit_req zone=pit_page burst=100 nodelay;
+        client_max_body_size 256k;
         proxy_pass http://127.0.0.1:8000;
     }
 

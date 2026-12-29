@@ -1,0 +1,104 @@
+"""
+The practice worksheets (``worksheets/practice_sets.py``) and their draft page,
+``/worksheet/<name>``: every question printed and marked, a memo that adds up, the same
+questions for the same seed, and nothing served without the drafts. Numbers only.
+"""
+
+import pytest
+from fastapi.testclient import TestClient
+
+import demo.app as app_module
+from content.renderers.katex_static import _deno_bin
+from worksheets.generate import BUNDLES, PROBLEMS
+from worksheets.paper import PAPERS, build_paper
+from worksheets.practice_sets import TITLES, UnknownWorksheetError, worksheet
+
+
+def _have_deno() -> bool:
+    try:
+        _deno_bin()
+    except RuntimeError:
+        return False
+    return True
+
+
+needs_deno = pytest.mark.skipif(not _have_deno(), reason="needs Deno (KaTeX)")
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setattr(app_module, "DRAFTS", True)
+    return TestClient(app_module.app)
+
+
+@pytest.mark.parametrize("name", TITLES)
+def test_every_question_builds_with_its_marks_accounted_for(name):
+    spec = worksheet(name)
+    asked = [s.problem_id for s in spec.slots]
+    assert asked == [pid for pid, n in BUNDLES[name] for _ in range(n)]
+    for seed in range(1, 9):
+        rendered = build_paper(spec, seed=seed)
+        assert [w for rs in rendered for w in rs.warnings] == [], seed
+        questions = [rs for rs in rendered if not rs.is_stem]
+        assert sum(rs.slot.marks for rs in questions) == spec.total_marks
+        for rs in questions:
+            assert rs.slot.marks > 0 and rs.memo_steps, (seed, rs.slot.number)
+            assert rs.auto_marks <= rs.slot.marks
+
+
+@pytest.mark.parametrize("name", TITLES)
+def test_a_seed_brings_the_same_questions_back_and_another_new_ones(name):
+    def shown(seed):
+        return [
+            (rs.instruction, rs.display_math)
+            for rs in build_paper(worksheet(name), seed=seed)
+        ]
+
+    assert shown(5) == shown(5) != shown(6)
+
+
+def test_between_them_the_worksheets_ask_every_sequence_family():
+    """All but those a paper's compound question brings with its own story."""
+    import worksheets.templates.sequences as school
+    import worksheets.templates.sequences_practice as practice
+
+    asked = {pid for name in TITLES for pid, _ in BUNDLES[name]}
+    ours = {
+        pid
+        for pid, e in PROBLEMS.items()
+        if e.template.__module__ in (school.__name__, practice.__name__)
+    }
+    compound = {
+        pid
+        for pid in ours - asked
+        if isinstance(PROBLEMS[pid].problem.verifier_spec, list)
+        and PROBLEMS[pid].problem.corpus_anchor is not None
+    }
+    assert ours - asked == compound
+
+
+def test_a_worksheet_is_not_a_paper():
+    assert not set(TITLES) & set(PAPERS)
+    with pytest.raises(UnknownWorksheetError):
+        worksheet("2025_nov_p1")
+
+
+@needs_deno
+def test_the_page_has_the_questions_the_memo_and_a_report_form(client):
+    page = client.get("/worksheet/sequences_sigma?seed=3")
+    assert page.status_code == 200
+    assert TITLES["sequences_sigma"] in page.text
+    assert 'data-doc="worksheet/sequences_sigma"' in page.text
+    assert "paper/worksheet" not in page.text and "Not an official" in page.text
+    sent = client.get("/worksheet/sequences_sigma", follow_redirects=False)
+    assert sent.status_code == 307
+    assert sent.headers["location"].startswith("/worksheet/sequences_sigma?seed=")
+    assert client.get("/worksheet/2025_nov_p1?seed=1").status_code == 404
+
+
+def test_without_the_drafts_no_worksheet_is_served_or_reported(monkeypatch):
+    monkeypatch.setattr(app_module, "DRAFTS", False)
+    client = TestClient(app_module.app)
+    assert client.get("/worksheet/sequences?seed=1").status_code == 404
+    with pytest.raises(app_module.HTTPException):
+        app_module._check_doc("worksheet/sequences")

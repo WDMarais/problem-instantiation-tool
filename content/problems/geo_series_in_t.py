@@ -31,7 +31,12 @@ import random
 
 import sympy
 
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
+
+OPS = sequences.OPS
+T = sympy.Symbol("t")
 
 _A_MAX = 128
 
@@ -60,12 +65,66 @@ def _gen(rng: random.Random) -> dict:
     }
 
 
-def _step(key: str, part: str) -> dict:
+def model(p: dict) -> ProblemModel:
+    """The three terms in t. The t part is a show-that, so nothing in it is graded; the
+    later parts read its value, which the question prints."""
+    terms = tuple(T + u for u in p["u"])
+    a, r = p["a"], p["r"]
+    values = {"t_values": frozenset({p["t"]})}
+    put = Move(
+        "put_in",
+        {"terms": "terms", "values": "t_values"},
+        {"numbers": (a, int(a * r), int(a * r * r))},
+    )
+    ratio = Move("ratio_of", {"first": "first", "second": "second"}, {"r": r})
+    ends = Move("first_two", {"terms": "numbers"}, {"first": a, "second": int(a * r)})
+    return ProblemModel(
+        problem_id="geo_series_in_t",
+        givens={"terms": terms, "n": p["n"]},
+        asks=(
+            Ask(
+                "t",
+                (
+                    Move("equal_ratios", {"terms": "terms"}, {"equation": T - p["t"]}),
+                    Move("roots_in_x", {"equation": "equation"}, values),
+                ),
+                answers=(),
+            ),
+            Ask(
+                "term",
+                (
+                    put,
+                    ends,
+                    ratio,
+                    Move(
+                        "geo_term",
+                        {"a": "first", "r": "r", "k": "n"},
+                        {"term": p["term"]},
+                    ),
+                ),
+                answers=("r", "term"),
+            ),
+            Ask(
+                "s_inf",
+                (
+                    put,
+                    ends,
+                    ratio,
+                    Move("geo_inf", {"a": "first", "r": "r"}, {"s_inf": p["s_inf"]}),
+                ),
+                answers=("s_inf",),
+            ),
+        ),
+    )
+
+
+def _step(key: str, part: str, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": 1,
         "param_key": key,
         "part": part,
+        **extra,
     }
 
 
@@ -76,9 +135,10 @@ geo_series_in_t = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("r", "term"),
-        _step("term", "term"),
-        _step("s_inf", "s_inf"),
+        _step("r", "term", pad="number", asks="$r$"),
+        # up to 19 digits as a fraction: typed as a power
+        _step("term", "term", pad="expression", asks="the term"),
+        _step("s_inf", "s_inf", pad="number"),
     ],
     corpus_anchor=CorpusAnchor(paper="2025 November P1", question="2.1", marks=8),
 )
