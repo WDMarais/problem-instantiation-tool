@@ -5,6 +5,7 @@ from __future__ import annotations
 import sqlite3
 import stat
 import threading
+import traceback
 from datetime import date
 
 import pytest
@@ -16,13 +17,14 @@ from accounts.errors import (
     BadRecordError,
     BadSettingError,
     LinkSpentError,
+    MailNotSentError,
     NoTermsError,
     NotYoursError,
     TooManyMailsError,
     TooManyRecordsError,
 )
 from accounts.records import MAX_PER_PROFILE, key, record
-from accounts.setup import accounts
+from accounts.setup import Accounts, accounts
 from accounts.store import (
     CONFIRM_LINK,
     DAY,
@@ -30,9 +32,11 @@ from accounts.store import (
     LOGIN_LINK,
     SESSION_IDLE,
     SESSION_MAX,
+    UNUSED,
+    WARNING,
     Store,
 )
-from accounts.wording import CONSENT_NOW, TUTOR_TERMS_NOW
+from accounts.wording import ADULT_CONSENT_NOW, CONSENT_NOW, TUTOR_TERMS_NOW
 
 TODAY = date(2026, 12, 29)
 RAW = {
@@ -392,6 +396,167 @@ def test_a_tutor_who_also_has_a_child_keeps_the_account(store):
     assert store.has_terms(account)
 
 
+# ── students of 18 and over ───────────────────────────────────────────────────
+
+
+def _adult(store, email="adult@x.org"):
+    """(account, profile id) of a student who agreed for themselves."""
+    session = store.agree_for_self(
+        store.ask_adult(email, "c"), wording=ADULT_CONSENT_NOW, nickname="Ann"
+    )
+    account = _who(store, session)
+    return account, store.profiles(account)[0].id
+
+
+def test_an_adult_agrees_for_themselves_and_nothing_is_kept_before(store, clock):
+    store.ask_adult("adult@x.org", "c")
+    for table in ("accounts", "profiles", "consents", "requests"):
+        assert _rows(store, table) == []
+    clock.at += LOGIN_LINK
+    store.purge()
+    assert _rows(store, "links") == []
+
+    account, profile = _adult(store)
+    held = store.download(account, profile)
+    assert (held["parent"], held["student"]) == (None, "adult@x.org")
+    [agreed] = held["agreements"]
+    assert (agreed["by"], agreed["wording"]) == ("adult@x.org", ADULT_CONSENT_NOW)
+
+
+def test_an_adult_can_use_and_delete_their_profile(store):
+    account, profile = _adult(store)
+    store.save(account, profile, [record(RAW, TODAY)], [])
+    store.rename(account, profile, "Bo")
+    store.delete_profile(account, profile)
+    assert _rows(store, "profiles") == _rows(store, "accounts") == []
+
+
+def test_an_adult_deleting_their_account_takes_their_profile(store):
+    account, profile = _adult(store)
+    store.save(account, profile, [record(RAW, TODAY)], [])
+    store.delete_account(account)
+    for table in ("accounts", "profiles", "consents", "results"):
+        assert _rows(store, table) == [], table
+
+
+def test_an_adults_link_agrees_once_and_does_no_other_links_work(store):
+    token, second = store.ask_adult("a@x.org", "c"), store.ask_adult("a@x.org", "c")
+    with pytest.raises(LinkSpentError):
+        store.log_in(token)
+    with pytest.raises(LinkSpentError):
+        store.confirm(
+            token,
+            wording=CONSENT_NOW,
+            nickname="S",
+            student_email=None,
+            allow_tutor=False,
+        )
+    with pytest.raises(LinkSpentError):
+        store.agree_for_self(token, wording="old", nickname="S")
+    store.agree_for_self(token, wording=ADULT_CONSENT_NOW, nickname="S")
+    for spent in (token, second):
+        with pytest.raises(LinkSpentError):
+            store.agree_for_self(spent, wording=ADULT_CONSENT_NOW, nickname="S")
+    # asking again logs them in, rather than making a second profile
+    assert store.look_at_link(store.ask_adult("a@x.org", "c")).purpose == "login"
+    assert len(_rows(store, "profiles")) == 1
+
+
+def test_a_parents_link_cannot_be_used_to_agree_as_an_adult(store):
+    for token in (store.ask_parent("p@x.org", "c"), store.ask_tutor("t@x.org", "c")):
+        with pytest.raises(LinkSpentError):
+            store.agree_for_self(token, wording=ADULT_CONSENT_NOW, nickname="S")
+
+
+def test_an_address_that_said_never_again_gets_no_adult_mail(store):
+    store.decline(store.ask_parent("p@x.org", "c"), never_again=True)
+    assert store.ask_adult("p@x.org", "c") is None
+
+
+def test_an_adult_lets_a_tutor_in_and_ends_it(store):
+    account, profile = _adult(store)
+    tutor = _tutor(store)
+    token = store.ask_parent("adult@x.org", "c", tutor)
+    assert store.look_at_link(token).own == (profile, "Ann")
+    with pytest.raises(NotYoursError):
+        store.results(tutor, profile)
+    store.allow_tutor(token)
+    assert store.results(tutor, profile) == []
+    with pytest.raises(LinkSpentError):
+        store.allow_tutor(token)
+    store.remove_tutor(account, profile, tutor)
+    with pytest.raises(NotYoursError):
+        store.results(tutor, profile)
+
+
+def test_a_student_with_a_parent_cannot_let_a_tutor_in(store):
+    parent, profile, _ = _family(store)
+    tutor = _tutor(store)
+    token = store.ask_parent("student@x.org", "c", tutor)
+    assert store.look_at_link(token).own is None
+    with pytest.raises(LinkSpentError):
+        store.allow_tutor(token)
+    with pytest.raises(NotYoursError):
+        store.results(tutor, profile)
+
+
+# ── unused profiles ───────────────────────────────────────────────────────────
+
+
+def test_an_unused_profile_goes_after_a_warning_and_not_without_one(store, clock):
+    _, profile, _ = _family(store)
+    clock.at += UNUSED - WARNING - 1
+    assert store.to_warn() == []
+    clock.at += 1
+    assert store.to_warn() == [(profile, ("parent@x.org", "student@x.org"))]
+    assert store.to_warn() == []  # once
+    clock.at += WARNING - 1
+    store.purge()
+    assert len(_rows(store, "profiles")) == 1
+    clock.at += 1
+    store.purge()
+    for table in ("profiles", "consents", "accounts"):
+        assert _rows(store, table) == [], table
+
+
+def test_a_warning_that_failed_keeps_the_profile_and_is_tried_again(store, clock):
+    _, profile, _ = _family(store)
+    clock.at += UNUSED * 2
+    [(warned, _)] = store.to_warn()
+    store.not_warned(warned)
+    store.purge()
+    assert [p for p, _ in store.to_warn()] == [profile]
+    clock.at += WARNING - 1  # the full month counts from the warning that went out
+    store.purge()
+    assert len(_rows(store, "profiles")) == 1
+
+
+@pytest.mark.parametrize("who", ["parent@x.org", "student@x.org"])
+def test_logging_in_after_the_warning_keeps_the_profile(store, clock, who):
+    _family(store)
+    clock.at += UNUSED - WARNING
+    assert store.to_warn()
+    store.log_in(store.ask_login(who, "c"))
+    clock.at += WARNING
+    store.purge()
+    assert len(_rows(store, "profiles")) == 1 and store.to_warn() == []
+
+
+def test_a_session_in_use_keeps_the_profile_but_a_tutors_does_not(store, clock):
+    tutor = _tutor(store)
+    _, _, session = _family(store, tutor=tutor, allow=True)
+    watching = store.log_in(store.ask_login("tutor@x.org", "c"))
+    start = clock.at
+    clock.at += 20 * DAY
+    store.session(session)
+    [row] = _rows(store, "profiles")
+    assert clock.at in row
+    clock.at += 20 * DAY
+    store.session(watching)
+    [row] = _rows(store, "profiles")
+    assert start + 20 * DAY in row and clock.at not in row
+
+
 # ── results ───────────────────────────────────────────────────────────────────
 
 
@@ -578,3 +743,45 @@ def test_accounts_are_off_unless_asked_for_and_never_local_on_a_server():
         accounts({"PIT_ACCOUNTS": "1"})
     with pytest.raises(BadSettingError):
         accounts({"PIT_ACCOUNTS": "local", "STATE_DIRECTORY": "/var/lib/pit-demo"})
+
+
+# ── Amazon SES ────────────────────────────────────────────────────────────────
+
+
+class FakeSes:
+    def __init__(self, error=None):
+        self.sent, self.error = [], error
+
+    def send_email(self, **request):
+        if self.error:
+            raise self.error
+        self.sent.append(request)
+
+
+def test_ses_is_asked_to_send_one_plain_mail_to_one_address():
+    ses = FakeSes()
+    mail.SesMailer(ses).send(mail.login("a@x.org", "https://x.org/me/link#t"))
+    [sent] = ses.sent
+    assert sent["FromEmailAddress"] == mail.SENDER
+    assert sent["Destination"] == {"ToAddresses": ["a@x.org"]}
+    simple = sent["Content"]["Simple"]
+    assert simple["Subject"]["Data"] == "Your login link"
+    assert list(simple["Body"]) == ["Text"]
+    assert "https://x.org/me/link#t" in simple["Body"]["Text"]["Data"]
+
+
+def test_a_refusal_by_ses_names_its_code_and_not_the_address():
+    letter = mail.unused("a@x.org")  # apart, as a traceback quotes the line it is on
+    refused = RuntimeError("Email address is not verified: a@x.org")
+    refused.response = {"Error": {"Code": "MessageRejected", "Message": "a@x.org"}}
+    for error, code in ((refused, "MessageRejected"), (OSError("a@x.org"), "OSError")):
+        with pytest.raises(MailNotSentError) as caught:
+            mail.SesMailer(FakeSes(error)).send(letter)
+        shown = "".join(traceback.format_exception(caught.value))
+        assert str(caught.value) == code and "a@x.org" not in shown
+
+
+def test_a_mailer_that_delivers_needs_the_sites_own_address(store):
+    with pytest.raises(BadSettingError):
+        Accounts(store, mail.SesMailer(FakeSes()))
+    Accounts(store, mail.SesMailer(FakeSes()), mail.SITE)

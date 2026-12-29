@@ -20,6 +20,11 @@ class BadLabelError(AccountsError):
     """A profile's nickname is empty, too long, or holds something unprintable."""
 
 
+class MailNotSentError(AccountsError):
+    """The mail service refused a mail or couldn't be reached. Names its error code
+    only: its own message can hold the address, which must not reach the log."""
+
+
 class LinkSpentError(AccountsError):
     """A link's token is unknown, used, or out of date. Which one isn't said."""
 

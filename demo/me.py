@@ -47,7 +47,14 @@ from accounts.limits import client_of
 from accounts.records import Record, key, record
 from accounts.setup import Accounts, accounts
 from accounts.store import SESSION_MAX, Link, Profile, Session
-from accounts.wording import CONSENT, CONSENT_NOW, TUTOR_TERMS, TUTOR_TERMS_NOW
+from accounts.wording import (
+    ADULT_CONSENT,
+    ADULT_CONSENT_NOW,
+    CONSENT,
+    CONSENT_NOW,
+    TUTOR_TERMS,
+    TUTOR_TERMS_NOW,
+)
 from demo import shell
 
 log = logging.getLogger(__name__)
@@ -155,10 +162,26 @@ class _Route(APIRoute):
 PURGE_EVERY = 3600  # seconds
 
 
+def _warn_unused(on: Accounts) -> None:
+    """Tell the family of each profile that will soon go for want of use. If no mail
+    went out for one, it isn't counted as warned, and the next round tries again."""
+    for profile, addresses in on.store.to_warn():
+        sent = 0
+        for to in addresses:
+            try:
+                on.mailer.send(mail.unused(to))
+                sent += 1
+            except Exception:
+                log.exception("accounts: a warning of deletion was not sent")
+        if not sent:
+            on.store.not_warned(profile)
+
+
 @contextlib.asynccontextmanager
 async def purging() -> AsyncIterator[None]:
-    """While the site runs, drop what is past its time every hour, starting now. Does
-    nothing while accounts are off; a bad setting stops the site from starting."""
+    """While the site runs, drop what is past its time every hour, starting now, and
+    warn of what soon will be. Does nothing while accounts are off; a bad setting stops
+    the site from starting."""
     on = accounts()
     if on is None:
         yield
@@ -168,6 +191,7 @@ async def purging() -> AsyncIterator[None]:
         while True:
             try:
                 await run_in_threadpool(on.store.purge)
+                await run_in_threadpool(_warn_unused, on)
             except Exception:  # a busy database now is no reason to stop for good
                 log.exception("accounts: the purge failed")
             await asyncio.sleep(PURGE_EVERY)
@@ -337,10 +361,9 @@ def _send(on: Accounts, later: BackgroundTasks, letter: mail.Mail) -> None:
     later.add_task(send)
 
 
-def _base(request: Request) -> str:
-    # Only right for the local stand-in: a mailer that really sends must use the
-    # site's own fixed address, never the Host a request claims.
-    return str(request.base_url).rstrip("/")
+def _base(request: Request, on: Accounts) -> str:
+    # the request's own Host only for the local stand-in (accounts.setup.Accounts)
+    return on.base or str(request.base_url).rstrip("/")
 
 
 router = APIRouter(
@@ -394,7 +417,7 @@ def ask_login(request: Request, on: On, form: Form, later: BackgroundTasks) -> R
     email = mail.address(form.get("email", ""))
     token = on.store.ask_login(email, _client(request))
     if token is not None:
-        _send(on, later, mail.login(email, mail.link(_base(request), token)))
+        _send(on, later, mail.login(email, mail.link(_base(request, on), token)))
     return _notice(*_SENT)
 
 
@@ -429,6 +452,12 @@ def open_link(on: On, visitor: AnyVisitor, form: Form) -> Response:
             visitor,
             "A student asks for your permission",
             lambda csrf: _consent_form(csrf, token, link),
+        )
+    if link.purpose == "adult":
+        return _form_page(
+            visitor,
+            "Save your practice",
+            lambda csrf: _adult_form(csrf, token, link),
         )
     # the address is shown so nobody is logged in to someone else's account by a
     # link that person sent them
@@ -484,8 +513,66 @@ def save_page(visitor: AnyVisitor) -> Response:
             f'<form method="post" action="/me/save">{_hidden(csrf)}'
             f"{_email_box('Your parent or guardian’s email address', auto='off')}"
             "<button>Ask them</button></form>"
+            "<h2>If you are 18 or older</h2><p>You can agree for yourself. We email "
+            "you a link, and keep nothing until you have read what we would keep and "
+            "said yes.</p>"
+            f'<form method="post" action="/me/adult">{_hidden(csrf)}'
+            f"{_email_box('Your own email address')}"
+            '<label class="tick"><input type="checkbox" name="adult" value="yes" '
+            "required> I am 18 or older</label><button>Email me a link</button></form>"
         ),
     )
+
+
+@router.post("/adult")
+def ask_adult(request: Request, on: On, form: Form, later: BackgroundTasks) -> Response:
+    if form.get("adult") != "yes":
+        raise HTTPException(
+            422, "If you are under 18, a parent or guardian has to agree. Go back."
+        )
+    email = mail.address(form.get("email", ""))
+    token = on.store.ask_adult(email, _client(request))
+    if token is not None:
+        _send(on, later, mail.adult(email, mail.link(_base(request, on), token)))
+    return _notice(
+        "Check your email",
+        "Unless that address has told us not to write, a link is on its way. It works "
+        "once, for 15 minutes. Look in the spam folder too.",
+    )
+
+
+def _adult_form(csrf: str, token: str, link: Link) -> str:
+    points = "".join(f"<li>{_esc(p)}</li>" for p in ADULT_CONSENT[ADULT_CONSENT_NOW])
+    return (
+        f"<p>This sets up a profile for <b>{_esc(link.email)}</b>. If that isn't you, "
+        "close this page. We keep nothing unless you agree, so please read this "
+        "first.</p>"
+        '<form method="post" action="/me/adult/agree">'
+        f"{_hidden(csrf, token=token, wording=ADULT_CONSENT_NOW)}<ul>{points}</ul>"
+        "<label>A nickname (not your full name)"
+        '<input name="nickname" maxlength="30" autocomplete="off" required></label>'
+        '<label class="tick"><input type="checkbox" name="agree" value="yes" required> '
+        "I have read the points above and I agree</label>"
+        "<button>Yes, set it up</button></form>"
+    )
+
+
+@router.post("/adult/agree")
+def agree_for_self(on: On, visitor: AnyVisitor, form: Form) -> Response:
+    _agreed(form)
+    session = on.store.agree_for_self(
+        _token(form),
+        wording=form.get("wording", ""),
+        nickname=form.get("nickname", ""),
+        old_session=visitor.token,
+    )
+    return _with_session(_to("/me/account"), session)
+
+
+@router.post("/adult/tutor")
+def allow_tutor(on: On, visitor: AnyVisitor, form: Form) -> Response:
+    session = on.store.allow_tutor(_token(form), visitor.token)
+    return _with_session(_to("/me/account"), session)
 
 
 def _ask_parent(
@@ -498,7 +585,7 @@ def _ask_parent(
     email = mail.address(typed)
     token = on.store.ask_parent(email, _client(request), tutor)
     if token is not None:
-        _send(on, later, mail.confirm(email, mail.link(_base(request), token)))
+        _send(on, later, mail.confirm(email, mail.link(_base(request, on), token)))
     return _notice(
         "We've asked",
         "Unless that address has told us not to write, a mail is on its way to it. "
@@ -535,7 +622,18 @@ def _consent_form(csrf: str, token: str, link: Link) -> str:
             "required> Another student (fill in the boxes below)</label>"
         )
     needed = "" if link.profiles else " required"
-    return (
+    own = ""
+    if link.own is not None:
+        own = (
+            f"<h2>For your own profile</h2><p>The tutor <b>{_esc(link.tutor)}</b> "
+            "asks to see results. You have a profile of your own here, "
+            f"<b>{_esc(link.own[1])}</b>. Only agree if you know them; you can end it "
+            "at any time.</p>"
+            f'<form method="post" action="/me/adult/tutor">{_hidden(csrf, token=token)}'
+            "<button>Let this tutor see my results</button></form>"
+            "<h2>For a child of yours</h2>"
+        )
+    return own + (
         "<p>A student wants to save their maths practice here. We keep nothing about "
         "them unless you agree. Please read this first.</p>"
         f'<form method="post" action="/me/confirm">'
@@ -574,7 +672,7 @@ def confirm(
         old_session=visitor.token,
     )
     if welcome is not None:
-        _send(on, later, mail.welcome(email, mail.link(_base(request), welcome)))
+        _send(on, later, mail.welcome(email, mail.link(_base(request, on), welcome)))
     return _with_session(_to("/me/account"), session)
 
 
@@ -635,7 +733,7 @@ def tutor_page(on: On, visitor: AnyVisitor) -> Response:
 def ask_tutor(request: Request, on: On, form: Form, later: BackgroundTasks) -> Response:
     email = mail.address(form.get("email", ""))
     token = on.store.ask_tutor(email, _client(request))
-    _send(on, later, mail.login(email, mail.link(_base(request), token)))
+    _send(on, later, mail.login(email, mail.link(_base(request, on), token)))
     return _notice(
         "Check your email", "A login link is on its way. It works once, for 15 minutes."
     )
@@ -688,8 +786,9 @@ def account_page(on: On, visitor: LoggedIn) -> Response:
             " Clear the results on this device, for a phone or computer others use. "
             "Any you haven't saved to a profile are lost.</label>"
             "<button>Log out</button></form>"
-            "<h2>Delete this account</h2><p>This deletes your address, and every "
-            "profile you are the parent or guardian of. It can't be undone.</p>"
+            "<h2>Delete this account</h2><p>This deletes your address, every profile "
+            "you are the parent or guardian of, and your own if you set it up "
+            "yourself. It can't be undone.</p>"
             f'<form method="post" action="/me/account/delete">{_hidden(csrf)}'
             f"{_TYPE_DELETE}<button>Delete my account</button></form>"
         ),
@@ -842,7 +941,7 @@ def set_student(
 ) -> Response:
     email = mail.address(form.get("email", ""))
     token = on.store.set_student(visitor.session.account_id, pid, email)
-    _send(on, later, mail.welcome(email, mail.link(_base(request), token)))
+    _send(on, later, mail.welcome(email, mail.link(_base(request, on), token)))
     return _to(f"/me/profile/{pid}")
 
 
@@ -859,7 +958,8 @@ def remove_tutor(pid: str, on: On, visitor: LoggedIn, form: Form) -> Response:
 def download(pid: str, on: On, visitor: Fresh) -> Response:
     data = on.store.download(visitor.session.account_id, pid)
     data["agreement_texts"] = {
-        a["wording"]: CONSENT[a["wording"]] for a in data["agreements"]
+        a["wording"]: (CONSENT | ADULT_CONSENT)[a["wording"]]
+        for a in data["agreements"]
     }
     return Response(
         json.dumps(data, ensure_ascii=False, indent=2),

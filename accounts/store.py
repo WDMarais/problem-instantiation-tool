@@ -39,7 +39,7 @@ from accounts.errors import (
     TooManyRecordsError,
 )
 from accounts.records import MAX_PER_PROFILE, Record
-from accounts.wording import CONSENT_NOW, TUTOR_TERMS_NOW
+from accounts.wording import ADULT_CONSENT_NOW, CONSENT_NOW, TUTOR_TERMS_NOW
 
 MINUTE = 60
 HOUR = 60 * MINUTE
@@ -49,10 +49,13 @@ LOGIN_LINK = 15 * MINUTE
 CONFIRM_LINK = 7 * DAY
 SESSION_IDLE = 30 * DAY
 SESSION_MAX = 180 * DAY
+UNUSED = 365 * DAY  # a profile nobody in the family has opened for this long goes
+WARNING = 30 * DAY  # and they are told this long before
+WARN_AT_ONCE = 10  # profiles warned about in one go, so a backlog trickles out
 FRESH = HOUR  # how recent a login must be to download or delete
 MAX_LABEL = 30
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 _SCHEMA = """
 CREATE TABLE settings (name TEXT PRIMARY KEY, value BLOB NOT NULL) STRICT;
 
@@ -77,19 +80,25 @@ CREATE TABLE requests (
 
 CREATE TABLE links (
     token_hash BLOB PRIMARY KEY,
-    purpose TEXT NOT NULL CHECK (purpose IN ('login', 'tutor', 'confirm')),
+    purpose TEXT NOT NULL CHECK (purpose IN
+        ('login', 'tutor', 'adult', 'confirm')),
     email TEXT NOT NULL,
     request_id INTEGER REFERENCES requests(id) ON DELETE CASCADE,
     expires_at INTEGER NOT NULL,
     CHECK ((purpose = 'confirm') = (request_id IS NOT NULL))
 ) STRICT;
 
+-- no parent: the student said they are 18 or over, and agreed for themselves
+-- used_at: when the parent or student last had an account page open, to the day
 CREATE TABLE profiles (
     id TEXT PRIMARY KEY,
     label TEXT NOT NULL,
-    parent_id INTEGER NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    parent_id INTEGER REFERENCES accounts(id) ON DELETE CASCADE,
     student_id INTEGER REFERENCES accounts(id) ON DELETE SET NULL,
-    created_at INTEGER NOT NULL
+    created_at INTEGER NOT NULL,
+    used_at INTEGER NOT NULL,
+    warned_at INTEGER,
+    CHECK (parent_id IS NOT NULL OR student_id IS NOT NULL)
 ) STRICT;
 CREATE INDEX profiles_parent ON profiles(parent_id);
 CREATE INDEX profiles_student ON profiles(student_id);
@@ -98,7 +107,7 @@ CREATE INDEX profiles_student ON profiles(student_id);
 CREATE TABLE consents (
     id INTEGER PRIMARY KEY,
     profile_id TEXT NOT NULL REFERENCES profiles(id) ON DELETE CASCADE,
-    parent_email TEXT NOT NULL,
+    agreed_by TEXT NOT NULL,
     wording TEXT NOT NULL,
     agreed_at INTEGER NOT NULL
 ) STRICT;
@@ -171,12 +180,14 @@ class Session:
 @dataclass(frozen=True)
 class Link:
     """What a link is for, seen without using it up. ``profiles`` is what a parent who
-    already has some could add the tutor to: (id, nickname)."""
+    already has some could add the tutor to: (id, nickname). ``own`` is the profile the
+    address's holder agreed to for themselves, as someone of 18 or over."""
 
     purpose: str
     email: str
     tutor: str | None = None
     profiles: tuple[tuple[str, str], ...] = ()
+    own: tuple[str, str] | None = None
 
 
 @dataclass(frozen=True)
@@ -309,7 +320,34 @@ class Store:
             "INSERT INTO sessions VALUES (?, ?, NULL, ?, ?)",
             (_hash(token), account, now, now),
         )
+        self._used(db, account)
         return token
+
+    def _used(self, db, account: int) -> None:
+        """A tutor looking doesn't count: the family's own use is what keeps it."""
+        db.execute(
+            "UPDATE profiles SET used_at = ?, warned_at = NULL "
+            "WHERE parent_id = ? OR student_id = ?",
+            (self.now(), account, account),
+        )
+
+    def _own(self, db, email: str) -> tuple[str, str] | None:
+        """The profile (id, nickname) *email* agreed to for themselves, if any."""
+        row = db.execute(
+            "SELECT profiles.id, label FROM profiles JOIN accounts "
+            "ON accounts.id = student_id WHERE parent_id IS NULL AND email = ?",
+            (email,),
+        ).fetchone()
+        return None if row is None else (row["id"], row["label"])
+
+    def _blocked(self, db, email: str) -> bool:
+        return (
+            db.execute(
+                "SELECT 1 FROM blocked WHERE address_hash = ?",
+                (self._who("blocked", email),),
+            ).fetchone()
+            is not None
+        )
 
     def _role(self, db, account: int, profile: str) -> str:
         """What *account* is to *profile*; NotYoursError if nothing. Someone who is
@@ -364,6 +402,42 @@ class Store:
                 (now - 7 * DAY,),
             ).fetchall()
             self._drop_if_unused(db, [r["id"] for r in idle])
+            # a profile nobody opened, though they were told in good time
+            unused = db.execute(
+                "SELECT id, parent_id, student_id FROM profiles "
+                "WHERE used_at <= ? AND warned_at <= ?",
+                (now - UNUSED, now - WARNING),
+            ).fetchall()
+            for p in unused:
+                db.execute("DELETE FROM profiles WHERE id = ?", (p["id"],))
+                self._drop_if_unused(db, (p["parent_id"], p["student_id"]))
+
+    def to_warn(self) -> list[tuple[str, tuple[str, ...]]]:
+        """Profiles soon to go for want of use: (id, the family's addresses). Each is
+        marked as warned here, so the site's two workers don't both write; say
+        ``not_warned`` if no mail went out."""
+        now = self.now()
+        with self._write() as db:
+            rows = db.execute(
+                "SELECT p.id, a.email AS parent, s.email AS student FROM profiles p "
+                "LEFT JOIN accounts a ON a.id = p.parent_id "
+                "LEFT JOIN accounts s ON s.id = p.student_id "
+                "WHERE used_at <= ? AND warned_at IS NULL ORDER BY used_at LIMIT ?",
+                (now - (UNUSED - WARNING), WARN_AT_ONCE),
+            ).fetchall()
+            db.executemany(
+                "UPDATE profiles SET warned_at = ? WHERE id = ?",
+                [(now, r["id"]) for r in rows],
+            )
+        # one address may be both
+        return [
+            (r["id"], tuple(sorted({e for e in (r["parent"], r["student"]) if e})))
+            for r in rows
+        ]
+
+    def not_warned(self, profile: str) -> None:
+        with self._write() as db:
+            db.execute("UPDATE profiles SET warned_at = NULL WHERE id = ?", (profile,))
 
     # ── asking for a link ─────────────────────────────────────────────────────
 
@@ -386,6 +460,18 @@ class Store:
             self._count_mail(db, "tutor", address=email, client=client)
             return self._new_link(db, "tutor", email, LOGIN_LINK)
 
+    def ask_adult(self, email: str, client: str) -> str | None:
+        """A token for a student who says they are 18 or over, to agree for themselves;
+        one that logs them in if they already did. None if the address asked never to
+        be written to."""
+        self.purge()
+        with self._write() as db:
+            self._count_mail(db, "adult", address=email, client=client)
+            if self._blocked(db, email):
+                return None
+            purpose = "adult" if self._own(db, email) is None else "login"
+            return self._new_link(db, purpose, email, LOGIN_LINK)
+
     def ask_parent(
         self, parent_email: str, client: str, tutor: int | None = None
     ) -> str | None:
@@ -397,10 +483,7 @@ class Store:
                 self._need_terms(db, tutor)
                 who["account"] = tutor
             self._count_mail(db, "confirm", **who)
-            if db.execute(
-                "SELECT 1 FROM blocked WHERE address_hash = ?",
-                (self._who("blocked", parent_email),),
-            ).fetchone():
+            if self._blocked(db, parent_email):
                 return None
             now = self.now()
             request = db.execute(
@@ -427,7 +510,7 @@ class Store:
     def look_at_link(self, token: str) -> Link:
         with self._read() as db:
             row = self._link(db, token)
-            profiles = ()
+            profiles, own = (), None
             if row["tutor_id"] is not None:
                 profiles = tuple(
                     (p["id"], p["label"])
@@ -438,7 +521,8 @@ class Store:
                         (row["email"],),
                     )
                 )
-            return Link(row["purpose"], row["email"], row["tutor"], profiles)
+                own = self._own(db, row["email"])
+            return Link(row["purpose"], row["email"], row["tutor"], profiles, own)
 
     def log_in(self, token: str, old_session: str | None = None) -> str:
         """Use up a login link; the new session's id. *old_session*, the one this
@@ -457,11 +541,71 @@ class Store:
                 if found is None:  # deleted since the link was sent
                     raise LinkSpentError("no such account")
                 account = found["id"]
-            if old_session:
-                db.execute(
-                    "DELETE FROM sessions WHERE id_hash = ?", (_hash(old_session),)
-                )
+            self._end_session(db, old_session)
             return self._new_session(db, account)
+
+    def _add_profile(
+        self, db, nickname: str, parent: int | None, student: int | None
+    ) -> str:
+        profile, now = secrets.token_urlsafe(12), self.now()
+        db.execute(
+            "INSERT INTO profiles VALUES (?, ?, ?, ?, ?, ?, NULL)",
+            (profile, label(nickname), parent, student, now, now),
+        )
+        return profile
+
+    def _agree(self, db, profile: str, email: str, wording: str) -> None:
+        db.execute(
+            "INSERT INTO consents (profile_id, agreed_by, wording, agreed_at) "
+            "VALUES (?, ?, ?, ?)",
+            (profile, email, wording, self.now()),
+        )
+
+    def _end_session(self, db, token: str | None) -> None:
+        if token:
+            db.execute("DELETE FROM sessions WHERE id_hash = ?", (_hash(token),))
+
+    def agree_for_self(
+        self,
+        token: str,
+        *,
+        wording: str,
+        nickname: str,
+        old_session: str | None = None,
+    ) -> str:
+        """The yes of a student of 18 or over: use up the link and make their profile,
+        which has no parent. Returns their new session id."""
+        if wording != ADULT_CONSENT_NOW:
+            raise LinkSpentError("the wording has changed since the page was opened")
+        with self._write() as db:
+            row = self._link(db, token)
+            if row["purpose"] != "adult" or self._own(db, row["email"]) is not None:
+                raise LinkSpentError("not a link to agree with, or already agreed")
+            db.execute("DELETE FROM links WHERE token_hash = ?", (_hash(token),))
+            student = self._account(db, row["email"])
+            profile = self._add_profile(db, nickname, None, student)
+            self._agree(db, profile, row["email"], wording)
+            self._end_session(db, old_session)
+            return self._new_session(db, student)
+
+    def allow_tutor(self, token: str, old_session: str | None = None) -> str:
+        """A tutor's invitation reached a student of 18 or over who has a profile of
+        their own: let the tutor see it. Returns the student's new session id."""
+        with self._write() as db:
+            row = self._link(db, token)
+            own = self._own(db, row["email"])
+            if row["purpose"] != "confirm" or row["tutor_id"] is None or own is None:
+                raise LinkSpentError("not a tutor's invitation to such a student")
+            self._let_in(db, own[0], row["tutor_id"])
+            db.execute("DELETE FROM requests WHERE id = ?", (row["request_id"],))
+            self._end_session(db, old_session)
+            return self._new_session(db, self._account(db, row["email"]))
+
+    def _let_in(self, db, profile: str, tutor: int) -> None:
+        db.execute(
+            "INSERT OR IGNORE INTO tutor_access VALUES (?, ?, ?)",
+            (profile, tutor, self.now()),
+        )
 
     def confirm(
         self,
@@ -483,34 +627,20 @@ class Store:
             row = self._link(db, token)
             if row["purpose"] != "confirm":
                 raise LinkSpentError("not a confirmation link")
-            now, parent = self.now(), self._account(db, row["email"])
+            parent = self._account(db, row["email"])
             welcome = None
             if profile is None:
-                profile = secrets.token_urlsafe(12)
-                db.execute(
-                    "INSERT INTO profiles VALUES (?, ?, ?, NULL, ?)",
-                    (profile, label(nickname), parent, now),
-                )
+                profile = self._add_profile(db, nickname, parent, None)
                 if student_email is not None:
                     welcome = self._set_student(db, parent, profile, student_email)
             else:
                 self._require(db, parent, profile, "parent")
-            db.execute(
-                "INSERT INTO consents (profile_id, parent_email, wording, agreed_at) "
-                "VALUES (?, ?, ?, ?)",
-                (profile, row["email"], wording, now),
-            )
+            self._agree(db, profile, row["email"], wording)
             if allow_tutor and row["tutor_id"] is not None:
-                db.execute(
-                    "INSERT OR IGNORE INTO tutor_access VALUES (?, ?, ?)",
-                    (profile, row["tutor_id"], now),
-                )
+                self._let_in(db, profile, row["tutor_id"])
             # the request takes its link with it
             db.execute("DELETE FROM requests WHERE id = ?", (row["request_id"],))
-            if old_session:
-                db.execute(
-                    "DELETE FROM sessions WHERE id_hash = ?", (_hash(old_session),)
-                )
+            self._end_session(db, old_session)
             return self._new_session(db, parent), welcome
 
     def decline(self, token: str, *, never_again: bool) -> None:
@@ -547,6 +677,7 @@ class Store:
                     "UPDATE sessions SET seen_at = ? WHERE id_hash = ?",
                     (now, _hash(token)),
                 )
+                self._used(db, row["account_id"])
         return Session(
             row["account_id"],
             row["email"],
@@ -674,8 +805,9 @@ class Store:
             self._drop_if_unused(db, people)
 
     def delete_account(self, account: int) -> None:
-        """Delete an account, and every profile it is the parent of. A student's own
-        profile stays with their parent, without the student's address."""
+        """Delete an account, every profile it is the parent of, and one it agreed to
+        for itself. A profile a parent agreed to stays with the parent, without the
+        student's address."""
         with self._write() as db:
             students = db.execute(
                 "SELECT student_id FROM profiles WHERE parent_id = ?", (account,)
@@ -683,6 +815,10 @@ class Store:
             email = db.execute(
                 "SELECT email FROM accounts WHERE id = ?", (account,)
             ).fetchone()
+            db.execute(
+                "DELETE FROM profiles WHERE parent_id IS NULL AND student_id = ?",
+                (account,),
+            )
             db.execute("DELETE FROM accounts WHERE id = ?", (account,))
             if email is not None:
                 db.execute(
@@ -799,7 +935,7 @@ class Store:
             self._require(db, account, profile, "parent", "student")
             row = db.execute(
                 "SELECT label, p.created_at, a.email AS parent, s.email AS student "
-                "FROM profiles p JOIN accounts a ON a.id = p.parent_id "
+                "FROM profiles p LEFT JOIN accounts a ON a.id = p.parent_id "
                 "LEFT JOIN accounts s ON s.id = p.student_id WHERE p.id = ?",
                 (profile,),
             ).fetchone()
@@ -810,7 +946,7 @@ class Store:
                 "student": row["student"],
                 "agreements": [
                     {
-                        "by": c["parent_email"],
+                        "by": c["agreed_by"],
                         "at": _iso(c["agreed_at"]),
                         "wording": c["wording"],
                     }

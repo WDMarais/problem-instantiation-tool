@@ -28,6 +28,27 @@ CONSENT: dict[str, tuple[str, ...]] = {
 }
 CONSENT_NOW = "consent-draft-1"
 
+# for a student who says they are 18 or over, and so agrees for themselves
+ADULT_CONSENT: dict[str, tuple[str, ...]] = {
+    "adult-draft-1": (
+        "I am 18 or older, and this profile is for my own practice.",
+        "I agree that Chunking Tools ([SELLER NAME, STREET ADDRESS]) may keep my "
+        "profile: a nickname, my email address, and a record of which maths questions "
+        "I got right or wrong, with the dates and where each came from.",
+        "It is used to show me what to practise next, and to show the results to any "
+        "tutor I allow. It is not sold or used for advertising. It is kept in South "
+        "Africa.",
+        "Chunking Tools also keeps the date and wording of this agreement, as proof "
+        "that I agreed.",
+        "I don't have to agree. The free pages work without it. I can see, download, "
+        "correct or delete the profile at any time, and deleting it takes back this "
+        "agreement.",
+        "I can read the full privacy policy at [LINK], and complain to the Information "
+        "Regulator.",
+    ),
+}
+ADULT_CONSENT_NOW = "adult-draft-1"
+
 TUTOR_TERMS: dict[str, tuple[str, ...]] = {
     "tutor-draft-1": (
         "I am 18 or older, and I tutor or teach the students I invite.",

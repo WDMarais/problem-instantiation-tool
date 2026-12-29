@@ -7,15 +7,17 @@ is protected, from whom, by what, and what is left open. Update it with the code
 
 Off by default. With `PIT_ACCOUNTS` unset every route below `/me/` is a 404 and sets no
 cookie. The only other value, `local`, writes the database and the mail to files under
-`var/accounts/`, and refuses to run where systemd set `STATE_DIRECTORY` (the box). There
-is no mailer that sends, so nothing can go live by a setting alone.
+`var/accounts/`, and refuses to run where systemd set `STATE_DIRECTORY` (the box). The
+mailer for Amazon SES is written (`mail.SesMailer`), but no setting reaches it, so nothing
+can go live by a setting alone.
 
 ## What is held
 
 | Data | Where | Until |
 |---|---|---|
 | Parent's, student's, tutor's email address | `accounts` | the account has no role left, or is deleted |
-| Nickname, results (skill, passed/missed, day, source) | `profiles`, `results` | the profile is deleted |
+| Nickname, results (skill, passed/missed, day, source), last use to the day | `profiles`, `results` | the profile is deleted, or 12 months without use |
+| The address of someone who says they are 18, before they agree | `links` | they agree, or 15 minutes |
 | Who agreed, when, to which wording | `consents`, `tutor_terms` | the profile (or the tutor's account) is deleted |
 | A parent's address before they answer | `requests`, `links` | they answer, or 7 days |
 | Link tokens, session ids | `links`, `sessions` | hashes only; 15 min or 7 days; 30 days idle, 180 at most |
@@ -24,9 +26,15 @@ is no mailer that sends, so nothing can go live by a setting alone.
 
 Expired rows are dropped hourly while the site runs, and whenever a mail is asked for.
 Never held: a surname, ID number, school, phone number, what was typed as an answer, or
-anything about a student before a parent's yes.
+anything about a student before a parent's yes (or their own, if they say they are 18 or
+over).
 
 ## Who we defend against, and how
+
+**An unused profile** is deleted 12 months after the parent or student last logged in or
+opened an account page. A tutor looking doesn't count. Both get a mail 30 days before; if
+none could be sent, the profile stays and the mail is tried again. A mail that bounces
+later still counts as sent.
 
 **A stranger wanting a student's results.** Every read and write of a profile goes
 through `Store._role`, inside the same transaction as the work. A profile that isn't
@@ -95,21 +103,28 @@ profile; the browser is never trusted.
    the hashed addresses can be tested.
 7. **A yes from a confirmation link logs that browser in,** and the link lives 7 days, not
    15 minutes. It is one-use, and goes only to the parent's mailbox.
-8. **A student can delete the profile without the parent.** Deliberate: it is their data.
+8. **A student can delete the profile without the parent.** The user's decision,
+   2026-12-29.
 9. **SQLite's journal** is deleted, not overwritten, so disk forensics may find old rows.
-10. **Students of 18 and over** have no route yet: every profile needs a parent.
-
+10. **A student under 18 can say they are 18.** They tick a box and agree by a link to
+    their own address; no parent hears of it. We ask for no proof and no date of birth. A
+    question for the lawyer (privacy draft, point 3), as is what happens when a student
+    whose parent agreed turns 18: nothing changes in the code.
 11. **Sync runs only on the profile's page,** when it is opened. Until then results are on
     the device alone, and clearing the browser loses them.
+12. **A tutor's account that is never used again is kept,** with its address and terms.
 
 ## To settle before it is switched on
 
 - The user's go/no-go (8 January), the final wording, and `/help`'s privacy text first.
-- A mailer that sends, with links built from the site's fixed address. `_base` in
-  `demo/me.py` uses the request's Host, which is safe only for the local stand-in.
+- A setting that uses `mail.SesMailer`, and the AWS library it needs. A mailer that
+  delivers can't be set up without the site's fixed address for its links
+  (`setup.Accounts`); only the local stand-in takes the request's Host. The box's role
+  should be allowed `ses:SendEmail` only, from the one sender address. SES must keep no
+  open or click tracking, and it keeps addresses that bounced until they are removed: the
+  privacy text must say so.
 - Encrypted backups: needs a tool and the user's yes. A deleted profile lives on in old
   backups until they expire, and the privacy text must say for how long.
 - Client addresses: uvicorn trusts `X-Forwarded-For` from 127.0.0.1 only and nginx
   appends the real address, so the last entry counts. Check on the box that the limits
   see readers' addresses and not 127.0.0.1.
-- How long an unused profile is kept (12 months proposed, not built).

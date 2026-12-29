@@ -3,8 +3,8 @@
 The only other value is ``local``, for a developer's machine: the database and the
 "sent" mail are files under ``var/``. It refuses to run as the box's service, so
 nothing can be stored on a served page by setting a variable. Turning accounts on for
-real takes code that isn't here: a mailer that sends, the final wording, and the new
-/help text.
+real takes code that isn't here: a value that uses ``mail.SesMailer``, the final
+wording, and the new /help text.
 """
 
 from __future__ import annotations
@@ -27,6 +27,13 @@ _VAR = Path(__file__).resolve().parents[1] / "var" / "accounts"
 class Accounts:
     store: Store
     mailer: Mailer
+    # the address links in mail lead to; None takes the request's, which anyone can
+    # claim, so it is for the local stand-in alone
+    base: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.mailer.delivers and self.base is None:
+            raise BadSettingError("a mailer that delivers needs the site's own address")
 
 
 @lru_cache(maxsize=None)
