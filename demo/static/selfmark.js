@@ -25,7 +25,15 @@ function save(marks) {
 // tests, and whether it got full marks. A line that names no skill has none.
 const SKILLS = mount ? JSON.parse(mount.dataset.skills) : {};
 const source = num => `${mount.dataset.doc}/${mount.dataset.seed}/${num}`;
+// A record results.js refuses (a device whose clock is far out gives no real day) is
+// not kept, and the console says so; the marking goes on.
 function keepResults(lines, marks) {
+  try { putResults(lines, marks); } catch (e) {
+    if (!(e instanceof window.pitResults.ResultRecordError)) throw e;
+    console.error('This mark is not kept for the report:', e);
+  }
+}
+function putResults(lines, marks) {
   const results = window.pitResults;
   if (!results) return;  // results.js didn't load; marking works without it
   const known = lines.filter(p => SKILLS[p.num]);

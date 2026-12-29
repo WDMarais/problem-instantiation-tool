@@ -244,3 +244,24 @@ def test_marking_a_paper_keeps_a_result_per_line(page):
     page.on("dialog", lambda d: d.accept())
     page.click(".sm-clear")
     assert _all(page) == []
+
+
+@needs_deno
+def test_a_refused_result_does_not_stop_the_marking(page):
+    said, broke = [], []
+    page.on("console", lambda m: said.append(m.text) if m.type == "error" else None)
+    page.on("pageerror", lambda e: broke.append(str(e)))
+    page.clock.set_fixed_time(400_000_000_000)  # seconds: a clock past the year 9999
+    page.goto(ORIGIN + PAPER)
+    page.click('.qnav a[data-target="memo"]')
+    page.evaluate(
+        "document.addEventListener('pit:scores', () => { window.scored = 1; })"
+    )
+    before = page.locator(".sm-tally").inner_text()
+    row = page.locator("#memo .memo-row", has=page.locator('text="1.1.5"'))
+    row.locator("button", has_text="3").click()
+    assert page.evaluate("window.scored") == 1
+    assert page.locator(".sm-tally").inner_text() != before
+    assert _all(page) == []
+    assert any("not kept for the report" in t for t in said)
+    assert broke == []
