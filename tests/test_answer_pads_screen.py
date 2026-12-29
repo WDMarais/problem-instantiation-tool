@@ -43,6 +43,11 @@ FAMILIES = [
     "simultaneous_one_multiplier",
     "time_zone_difference",
     "whole_number_part_rounded",
+    # sequences: a power of n, an answer in x with one that is a number, several boxes
+    "quad_seq_nth_term_formula",
+    "arith_terms_in_x",
+    "geo_series_sigma",
+    "interleaved_sequences_in_x",
 ]
 SEEDS = (1, 2, 3)
 
@@ -124,13 +129,23 @@ def _number_keys(value, mixed=False) -> list[str]:
     return [*sign, *str(abs(f.numerator)), "fraction", *str(f.denominator)]
 
 
-def _linear_keys(expr) -> list[str]:
-    """``6x - 5``, letter first, as typed on the expression pad."""
-    ((letter, a), (_, b)) = sorted(
-        expr.as_coefficients_dict().items(), key=lambda kv: kv[0] == 1
-    )
-    coefficient = [] if a == 1 else list(str(a))
-    return [*coefficient, str(letter), "+" if b > 0 else "-", *str(abs(b))]
+def _sum_keys(expr) -> list[str]:
+    """``2n^2 - 6n + 5``: highest power first, each term as typed on the expression
+    pad, products of letters (``3nx``) included."""
+    keys = []
+    for term in sympy.Add.make_args(sympy.expand(expr)):
+        a, rest = term.as_coeff_Mul()
+        powers = rest.as_powers_dict() if rest != 1 else {}
+        size = [] if abs(a) == 1 and powers else list(str(abs(a)))
+        body = [*size]
+        for letter in sorted(powers, key=str):
+            raised = powers[letter]
+            body += [str(letter)]
+            body += ["power", *str(raised), "right"] if raised != 1 else []
+        degree = sum(powers.values())
+        keys.append((-degree, ["-" if a < 0 else "+", *body]))
+    typed = [k for _, term in sorted(keys, key=lambda t: t[0]) for k in term]
+    return typed[1:] if typed[0] == "+" else typed
 
 
 def _give(answer, pad: str, expected: str, *, mixed: bool = False) -> None:
@@ -162,10 +177,13 @@ def _give(answer, pad: str, expected: str, *, mixed: bool = False) -> None:
         _tap(answer, *re.findall(r"[a-z]+", first))
     elif "(" in first:  # 5*(6*x - 5)
         factor, bracket = re.fullmatch(r"(\d+)\*\((.+)\)", first).groups()
-        _tap(answer, *factor, "brackets", *_linear_keys(sympy.sympify(bracket)))
+        _tap(answer, *factor, "brackets", *_sum_keys(sympy.sympify(bracket)))
     else:  # d/4 - 2 as (d - 8)/4
         top, bottom = sympy.fraction(sympy.together(sympy.sympify(first)))
-        _tap(answer, "fraction", *_linear_keys(sympy.expand(top)), "right")
+        if bottom == 1:
+            _tap(answer, *_sum_keys(top))
+            return
+        _tap(answer, "fraction", *_sum_keys(top), "right")
         _tap(answer, *str(bottom))
 
 

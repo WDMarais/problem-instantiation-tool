@@ -1,0 +1,7022 @@
+{
+ "0": {
+  "canonicals": [
+   "16*x",
+   "1/16",
+   "4*n*x",
+   "12",
+   "1/2",
+   "1/4096",
+   "13",
+   "12",
+   "364*x",
+   "4095/4096",
+   "13/2"
+  ],
+  "card": {
+   "display_math": "4 x;\\ \\frac{1}{2};\\ 8 x;\\ \\frac{1}{4};\\ 12 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 4 x;\\ 8 x;\\ 12 x;\\ \\dots\\quad d = 4 x",
+      "T_7 = 16 x",
+      "\\text{numbers: } \\frac{1}{2};\\ \\frac{1}{4};\\ \\frac{1}{8};\\ \\dots\\quad r = \\frac{1}{2}",
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "4 x + (n - 1)(4 x)",
+      "= 4nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{24} \\text{ is term } 12 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{2}",
+      "\\frac{1}{2}\\left(\\frac{1}{2}\\right)^{11}",
+      "= \\left(\\frac{1}{2}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 25 terms of the given sequence is $2367{,}00$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "13 \\text{ terms in } x,\\quad 12 \\text{ numbers}",
+      "S_{13} = \\frac{13}{2}\\left[2(4 x) + 12(4 x)\\right] = 364 x",
+      "S_{12} = \\frac{\\frac{1}{2}\\left(1 - \\left(\\frac{1}{2}\\right)^{12}\\right)}{1 - \\frac{1}{2}} \\approx 0{,}9998",
+      "364 x + 0{,}9998 = 2367{,}00",
+      "x = 6{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "4 x;\\ \\frac{1}{2};\\ 8 x;\\ \\frac{1}{4};\\ 12 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{2}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 25 terms of the given sequence is $2367{,}00$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 6{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 25,
+   "T_n": "4*n*x",
+   "a_num": "1/2",
+   "a_x": "4*x",
+   "c": 4,
+   "d": "4*x",
+   "e": 4,
+   "far": "1/4096",
+   "in_x": [
+    "4*x",
+    "8*x",
+    "12*x"
+   ],
+   "j": 12,
+   "n_num": 12,
+   "n_x": 13,
+   "next_num": "1/16",
+   "next_x": "16*x",
+   "numbers": [
+    "1/2",
+    "1/4",
+    "1/8"
+   ],
+   "place": 24,
+   "q": 2,
+   "r": "1/2",
+   "second_num": "1/4",
+   "sum_num": "4095/4096",
+   "sum_x": "364*x",
+   "terms": [
+    "4*x",
+    "1/2",
+    "8*x",
+    "1/4",
+    "12*x",
+    "1/8"
+   ],
+   "total": "2367",
+   "x": "13/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "5*x",
+   "1/256",
+   "n*x + x",
+   "9",
+   "1/4",
+   "1/262144",
+   "13",
+   "12",
+   "104*x",
+   "5592405/16777216",
+   "15/2"
+  ],
+  "card": {
+   "display_math": "2 x;\\ \\frac{1}{4};\\ 3 x;\\ \\frac{1}{16};\\ 4 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 2 x;\\ 3 x;\\ 4 x;\\ \\dots\\quad d = x",
+      "T_7 = 5 x",
+      "\\text{numbers: } \\frac{1}{4};\\ \\frac{1}{16};\\ \\frac{1}{64};\\ \\dots\\quad r = \\frac{1}{4}",
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "2 x + (n - 1)(x)",
+      "= (n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{18}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{18} \\text{ is term } 9 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{4}",
+      "\\frac{1}{4}\\left(\\frac{1}{4}\\right)^{8}",
+      "= \\left(\\frac{1}{4}\\right)^{9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 25 terms of the given sequence is $780{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "13 \\text{ terms in } x,\\quad 12 \\text{ numbers}",
+      "S_{13} = \\frac{13}{2}\\left[2(2 x) + 12(x)\\right] = 104 x",
+      "S_{12} = \\frac{\\frac{1}{4}\\left(1 - \\left(\\frac{1}{4}\\right)^{12}\\right)}{1 - \\frac{1}{4}} \\approx 0{,}3333",
+      "104 x + 0{,}3333 = 780{,}33",
+      "x = 7{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "2 x;\\ \\frac{1}{4};\\ 3 x;\\ \\frac{1}{16};\\ 4 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{18}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{4}\\right)^{9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 25 terms of the given sequence is $780{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 7{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 25,
+   "T_n": "n*x + x",
+   "a_num": "1/4",
+   "a_x": "2*x",
+   "c": 2,
+   "d": "x",
+   "e": 1,
+   "far": "1/262144",
+   "in_x": [
+    "2*x",
+    "3*x",
+    "4*x"
+   ],
+   "j": 9,
+   "n_num": 12,
+   "n_x": 13,
+   "next_num": "1/256",
+   "next_x": "5*x",
+   "numbers": [
+    "1/4",
+    "1/16",
+    "1/64"
+   ],
+   "place": 18,
+   "q": 4,
+   "r": "1/4",
+   "second_num": "1/16",
+   "sum_num": "5592405/16777216",
+   "sum_x": "104*x",
+   "terms": [
+    "2*x",
+    "1/4",
+    "3*x",
+    "1/16",
+    "4*x",
+    "1/64"
+   ],
+   "total": "78033/100",
+   "x": "15/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "13*x",
+   "1/625",
+   "4*n*x - 3*x",
+   "8",
+   "1/5",
+   "1/390625",
+   "9",
+   "8",
+   "153*x",
+   "97656/390625",
+   "15/2"
+  ],
+  "card": {
+   "display_math": "x;\\ \\frac{1}{5};\\ 5 x;\\ \\frac{1}{25};\\ 9 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ x;\\ 5 x;\\ 9 x;\\ \\dots\\quad d = 4 x",
+      "T_7 = 13 x",
+      "\\text{numbers: } \\frac{1}{5};\\ \\frac{1}{25};\\ \\frac{1}{125};\\ \\dots\\quad r = \\frac{1}{5}",
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "x + (n - 1)(4 x)",
+      "= (4n - 3)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{16} \\text{ is term } 8 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{5}",
+      "\\frac{1}{5}\\left(\\frac{1}{5}\\right)^{7}",
+      "= \\left(\\frac{1}{5}\\right)^{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $1147{,}75$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "9 \\text{ terms in } x,\\quad 8 \\text{ numbers}",
+      "S_{9} = \\frac{9}{2}\\left[2(x) + 8(4 x)\\right] = 153 x",
+      "S_{8} = \\frac{\\frac{1}{5}\\left(1 - \\left(\\frac{1}{5}\\right)^{8}\\right)}{1 - \\frac{1}{5}} \\approx 0{,}2500",
+      "153 x + 0{,}2500 = 1147{,}75",
+      "x = 7{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "x;\\ \\frac{1}{5};\\ 5 x;\\ \\frac{1}{25};\\ 9 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (4n - 3)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{5}\\right)^{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $1147{,}75$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 7{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 17,
+   "T_n": "4*n*x - 3*x",
+   "a_num": "1/5",
+   "a_x": "x",
+   "c": 1,
+   "d": "4*x",
+   "e": 4,
+   "far": "1/390625",
+   "in_x": [
+    "x",
+    "5*x",
+    "9*x"
+   ],
+   "j": 8,
+   "n_num": 8,
+   "n_x": 9,
+   "next_num": "1/625",
+   "next_x": "13*x",
+   "numbers": [
+    "1/5",
+    "1/25",
+    "1/125"
+   ],
+   "place": 16,
+   "q": 5,
+   "r": "1/5",
+   "second_num": "1/25",
+   "sum_num": "97656/390625",
+   "sum_x": "153*x",
+   "terms": [
+    "x",
+    "1/5",
+    "5*x",
+    "1/25",
+    "9*x",
+    "1/125"
+   ],
+   "total": "4591/4",
+   "x": "15/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "16*x",
+   "1/625",
+   "4*n*x",
+   "11",
+   "1/5",
+   "1/48828125",
+   "8",
+   "7",
+   "144*x",
+   "19531/78125",
+   "17/2"
+  ],
+  "card": {
+   "display_math": "4 x;\\ \\frac{1}{5};\\ 8 x;\\ \\frac{1}{25};\\ 12 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 4 x;\\ 8 x;\\ 12 x;\\ \\dots\\quad d = 4 x",
+      "T_7 = 16 x",
+      "\\text{numbers: } \\frac{1}{5};\\ \\frac{1}{25};\\ \\frac{1}{125};\\ \\dots\\quad r = \\frac{1}{5}",
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "4 x + (n - 1)(4 x)",
+      "= 4nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{22}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{22} \\text{ is term } 11 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{5}",
+      "\\frac{1}{5}\\left(\\frac{1}{5}\\right)^{10}",
+      "= \\left(\\frac{1}{5}\\right)^{11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $1224{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "8 \\text{ terms in } x,\\quad 7 \\text{ numbers}",
+      "S_{8} = \\frac{8}{2}\\left[2(4 x) + 7(4 x)\\right] = 144 x",
+      "S_{7} = \\frac{\\frac{1}{5}\\left(1 - \\left(\\frac{1}{5}\\right)^{7}\\right)}{1 - \\frac{1}{5}} \\approx 0{,}2500",
+      "144 x + 0{,}2500 = 1224{,}25",
+      "x = 8{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "4 x;\\ \\frac{1}{5};\\ 8 x;\\ \\frac{1}{25};\\ 12 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= 4nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{22}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{5}\\right)^{11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $1224{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 8{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 15,
+   "T_n": "4*n*x",
+   "a_num": "1/5",
+   "a_x": "4*x",
+   "c": 4,
+   "d": "4*x",
+   "e": 4,
+   "far": "1/48828125",
+   "in_x": [
+    "4*x",
+    "8*x",
+    "12*x"
+   ],
+   "j": 11,
+   "n_num": 7,
+   "n_x": 8,
+   "next_num": "1/625",
+   "next_x": "16*x",
+   "numbers": [
+    "1/5",
+    "1/25",
+    "1/125"
+   ],
+   "place": 22,
+   "q": 5,
+   "r": "1/5",
+   "second_num": "1/25",
+   "sum_num": "19531/78125",
+   "sum_x": "144*x",
+   "terms": [
+    "4*x",
+    "1/5",
+    "8*x",
+    "1/25",
+    "12*x",
+    "1/125"
+   ],
+   "total": "4897/4",
+   "x": "17/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "13*x",
+   "1/256",
+   "3*n*x + x",
+   "10",
+   "1/4",
+   "1/1048576",
+   "12",
+   "11",
+   "246*x",
+   "1398101/4194304",
+   "1/2"
+  ],
+  "card": {
+   "display_math": "4 x;\\ \\frac{1}{4};\\ 7 x;\\ \\frac{1}{16};\\ 10 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 4 x;\\ 7 x;\\ 10 x;\\ \\dots\\quad d = 3 x",
+      "T_7 = 13 x",
+      "\\text{numbers: } \\frac{1}{4};\\ \\frac{1}{16};\\ \\frac{1}{64};\\ \\dots\\quad r = \\frac{1}{4}",
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "4 x + (n - 1)(3 x)",
+      "= (3n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{20}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{20} \\text{ is term } 10 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{4}",
+      "\\frac{1}{4}\\left(\\frac{1}{4}\\right)^{9}",
+      "= \\left(\\frac{1}{4}\\right)^{10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 23 terms of the given sequence is $123{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "12 \\text{ terms in } x,\\quad 11 \\text{ numbers}",
+      "S_{12} = \\frac{12}{2}\\left[2(4 x) + 11(3 x)\\right] = 246 x",
+      "S_{11} = \\frac{\\frac{1}{4}\\left(1 - \\left(\\frac{1}{4}\\right)^{11}\\right)}{1 - \\frac{1}{4}} \\approx 0{,}3333",
+      "246 x + 0{,}3333 = 123{,}33",
+      "x = 0{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "4 x;\\ \\frac{1}{4};\\ 7 x;\\ \\frac{1}{16};\\ 10 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (3n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{20}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{4}\\right)^{10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 23 terms of the given sequence is $123{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 0{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 23,
+   "T_n": "3*n*x + x",
+   "a_num": "1/4",
+   "a_x": "4*x",
+   "c": 4,
+   "d": "3*x",
+   "e": 3,
+   "far": "1/1048576",
+   "in_x": [
+    "4*x",
+    "7*x",
+    "10*x"
+   ],
+   "j": 10,
+   "n_num": 11,
+   "n_x": 12,
+   "next_num": "1/256",
+   "next_x": "13*x",
+   "numbers": [
+    "1/4",
+    "1/16",
+    "1/64"
+   ],
+   "place": 20,
+   "q": 4,
+   "r": "1/4",
+   "second_num": "1/16",
+   "sum_num": "1398101/4194304",
+   "sum_x": "246*x",
+   "terms": [
+    "4*x",
+    "1/4",
+    "7*x",
+    "1/16",
+    "10*x",
+    "1/64"
+   ],
+   "total": "12333/100",
+   "x": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "12*x",
+   "1/81",
+   "3*n*x",
+   "11",
+   "1/3",
+   "1/177147",
+   "8",
+   "7",
+   "108*x",
+   "1093/2187",
+   "4"
+  ],
+  "card": {
+   "display_math": "3 x;\\ \\frac{1}{3};\\ 6 x;\\ \\frac{1}{9};\\ 9 x;\\ \\frac{1}{27};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 3 x;\\ 6 x;\\ 9 x;\\ \\dots\\quad d = 3 x",
+      "T_7 = 12 x",
+      "\\text{numbers: } \\frac{1}{3};\\ \\frac{1}{9};\\ \\frac{1}{27};\\ \\dots\\quad r = \\frac{1}{3}",
+      "T_8 = \\frac{1}{81}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "3 x + (n - 1)(3 x)",
+      "= 3nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{22}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{22} \\text{ is term } 11 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{3}",
+      "\\frac{1}{3}\\left(\\frac{1}{3}\\right)^{10}",
+      "= \\left(\\frac{1}{3}\\right)^{11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $432{,}50$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "8 \\text{ terms in } x,\\quad 7 \\text{ numbers}",
+      "S_{8} = \\frac{8}{2}\\left[2(3 x) + 7(3 x)\\right] = 108 x",
+      "S_{7} = \\frac{\\frac{1}{3}\\left(1 - \\left(\\frac{1}{3}\\right)^{7}\\right)}{1 - \\frac{1}{3}} \\approx 0{,}4998",
+      "108 x + 0{,}4998 = 432{,}50",
+      "x = 4"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "3 x;\\ \\frac{1}{3};\\ 6 x;\\ \\frac{1}{9};\\ 9 x;\\ \\frac{1}{27};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{81}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= 3nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{22}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{3}\\right)^{11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $432{,}50$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 4"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 15,
+   "T_n": "3*n*x",
+   "a_num": "1/3",
+   "a_x": "3*x",
+   "c": 3,
+   "d": "3*x",
+   "e": 3,
+   "far": "1/177147",
+   "in_x": [
+    "3*x",
+    "6*x",
+    "9*x"
+   ],
+   "j": 11,
+   "n_num": 7,
+   "n_x": 8,
+   "next_num": "1/81",
+   "next_x": "12*x",
+   "numbers": [
+    "1/3",
+    "1/9",
+    "1/27"
+   ],
+   "place": 22,
+   "q": 3,
+   "r": "1/3",
+   "second_num": "1/9",
+   "sum_num": "1093/2187",
+   "sum_x": "108*x",
+   "terms": [
+    "3*x",
+    "1/3",
+    "6*x",
+    "1/9",
+    "9*x",
+    "1/27"
+   ],
+   "total": "865/2",
+   "x": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "7*x",
+   "1/256",
+   "2*n*x - x",
+   "12",
+   "1/4",
+   "1/16777216",
+   "10",
+   "9",
+   "100*x",
+   "87381/262144",
+   "3/2"
+  ],
+  "card": {
+   "display_math": "x;\\ \\frac{1}{4};\\ 3 x;\\ \\frac{1}{16};\\ 5 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ x;\\ 3 x;\\ 5 x;\\ \\dots\\quad d = 2 x",
+      "T_7 = 7 x",
+      "\\text{numbers: } \\frac{1}{4};\\ \\frac{1}{16};\\ \\frac{1}{64};\\ \\dots\\quad r = \\frac{1}{4}",
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "x + (n - 1)(2 x)",
+      "= (2n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{24} \\text{ is term } 12 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{4}",
+      "\\frac{1}{4}\\left(\\frac{1}{4}\\right)^{11}",
+      "= \\left(\\frac{1}{4}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 19 terms of the given sequence is $150{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "10 \\text{ terms in } x,\\quad 9 \\text{ numbers}",
+      "S_{10} = \\frac{10}{2}\\left[2(x) + 9(2 x)\\right] = 100 x",
+      "S_{9} = \\frac{\\frac{1}{4}\\left(1 - \\left(\\frac{1}{4}\\right)^{9}\\right)}{1 - \\frac{1}{4}} \\approx 0{,}3333",
+      "100 x + 0{,}3333 = 150{,}33",
+      "x = 1{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "x;\\ \\frac{1}{4};\\ 3 x;\\ \\frac{1}{16};\\ 5 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (2n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{4}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 19 terms of the given sequence is $150{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 1{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 19,
+   "T_n": "2*n*x - x",
+   "a_num": "1/4",
+   "a_x": "x",
+   "c": 1,
+   "d": "2*x",
+   "e": 2,
+   "far": "1/16777216",
+   "in_x": [
+    "x",
+    "3*x",
+    "5*x"
+   ],
+   "j": 12,
+   "n_num": 9,
+   "n_x": 10,
+   "next_num": "1/256",
+   "next_x": "7*x",
+   "numbers": [
+    "1/4",
+    "1/16",
+    "1/64"
+   ],
+   "place": 24,
+   "q": 4,
+   "r": "1/4",
+   "second_num": "1/16",
+   "sum_num": "87381/262144",
+   "sum_x": "100*x",
+   "terms": [
+    "x",
+    "1/4",
+    "3*x",
+    "1/16",
+    "5*x",
+    "1/64"
+   ],
+   "total": "15033/100",
+   "x": "3/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "5*x",
+   "1/16",
+   "n*x + x",
+   "10",
+   "1/2",
+   "1/1024",
+   "9",
+   "8",
+   "54*x",
+   "255/256",
+   "1/2"
+  ],
+  "card": {
+   "display_math": "2 x;\\ \\frac{1}{2};\\ 3 x;\\ \\frac{1}{4};\\ 4 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 2 x;\\ 3 x;\\ 4 x;\\ \\dots\\quad d = x",
+      "T_7 = 5 x",
+      "\\text{numbers: } \\frac{1}{2};\\ \\frac{1}{4};\\ \\frac{1}{8};\\ \\dots\\quad r = \\frac{1}{2}",
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "2 x + (n - 1)(x)",
+      "= (n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{20}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{20} \\text{ is term } 10 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{2}",
+      "\\frac{1}{2}\\left(\\frac{1}{2}\\right)^{9}",
+      "= \\left(\\frac{1}{2}\\right)^{10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $28{,}00$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "9 \\text{ terms in } x,\\quad 8 \\text{ numbers}",
+      "S_{9} = \\frac{9}{2}\\left[2(2 x) + 8(x)\\right] = 54 x",
+      "S_{8} = \\frac{\\frac{1}{2}\\left(1 - \\left(\\frac{1}{2}\\right)^{8}\\right)}{1 - \\frac{1}{2}} \\approx 0{,}9961",
+      "54 x + 0{,}9961 = 28{,}00",
+      "x = 0{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "2 x;\\ \\frac{1}{2};\\ 3 x;\\ \\frac{1}{4};\\ 4 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{20}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{2}\\right)^{10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $28{,}00$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 0{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 17,
+   "T_n": "n*x + x",
+   "a_num": "1/2",
+   "a_x": "2*x",
+   "c": 2,
+   "d": "x",
+   "e": 1,
+   "far": "1/1024",
+   "in_x": [
+    "2*x",
+    "3*x",
+    "4*x"
+   ],
+   "j": 10,
+   "n_num": 8,
+   "n_x": 9,
+   "next_num": "1/16",
+   "next_x": "5*x",
+   "numbers": [
+    "1/2",
+    "1/4",
+    "1/8"
+   ],
+   "place": 20,
+   "q": 2,
+   "r": "1/2",
+   "second_num": "1/4",
+   "sum_num": "255/256",
+   "sum_x": "54*x",
+   "terms": [
+    "2*x",
+    "1/2",
+    "3*x",
+    "1/4",
+    "4*x",
+    "1/8"
+   ],
+   "total": "28",
+   "x": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "15*x",
+   "1/625",
+   "4*n*x - x",
+   "12",
+   "1/5",
+   "1/244140625",
+   "12",
+   "11",
+   "300*x",
+   "12207031/48828125",
+   "4"
+  ],
+  "card": {
+   "display_math": "3 x;\\ \\frac{1}{5};\\ 7 x;\\ \\frac{1}{25};\\ 11 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 3 x;\\ 7 x;\\ 11 x;\\ \\dots\\quad d = 4 x",
+      "T_7 = 15 x",
+      "\\text{numbers: } \\frac{1}{5};\\ \\frac{1}{25};\\ \\frac{1}{125};\\ \\dots\\quad r = \\frac{1}{5}",
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "3 x + (n - 1)(4 x)",
+      "= (4n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{24} \\text{ is term } 12 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{5}",
+      "\\frac{1}{5}\\left(\\frac{1}{5}\\right)^{11}",
+      "= \\left(\\frac{1}{5}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 23 terms of the given sequence is $1200{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "12 \\text{ terms in } x,\\quad 11 \\text{ numbers}",
+      "S_{12} = \\frac{12}{2}\\left[2(3 x) + 11(4 x)\\right] = 300 x",
+      "S_{11} = \\frac{\\frac{1}{5}\\left(1 - \\left(\\frac{1}{5}\\right)^{11}\\right)}{1 - \\frac{1}{5}} \\approx 0{,}2500",
+      "300 x + 0{,}2500 = 1200{,}25",
+      "x = 4"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "3 x;\\ \\frac{1}{5};\\ 7 x;\\ \\frac{1}{25};\\ 11 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (4n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{5}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 23 terms of the given sequence is $1200{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 4"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 23,
+   "T_n": "4*n*x - x",
+   "a_num": "1/5",
+   "a_x": "3*x",
+   "c": 3,
+   "d": "4*x",
+   "e": 4,
+   "far": "1/244140625",
+   "in_x": [
+    "3*x",
+    "7*x",
+    "11*x"
+   ],
+   "j": 12,
+   "n_num": 11,
+   "n_x": 12,
+   "next_num": "1/625",
+   "next_x": "15*x",
+   "numbers": [
+    "1/5",
+    "1/25",
+    "1/125"
+   ],
+   "place": 24,
+   "q": 5,
+   "r": "1/5",
+   "second_num": "1/25",
+   "sum_num": "12207031/48828125",
+   "sum_x": "300*x",
+   "terms": [
+    "3*x",
+    "1/5",
+    "7*x",
+    "1/25",
+    "11*x",
+    "1/125"
+   ],
+   "total": "4801/4",
+   "x": 4
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "13*x",
+   "1/256",
+   "3*n*x + x",
+   "12",
+   "1/4",
+   "1/16777216",
+   "8",
+   "7",
+   "116*x",
+   "5461/16384",
+   "9"
+  ],
+  "card": {
+   "display_math": "4 x;\\ \\frac{1}{4};\\ 7 x;\\ \\frac{1}{16};\\ 10 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 4 x;\\ 7 x;\\ 10 x;\\ \\dots\\quad d = 3 x",
+      "T_7 = 13 x",
+      "\\text{numbers: } \\frac{1}{4};\\ \\frac{1}{16};\\ \\frac{1}{64};\\ \\dots\\quad r = \\frac{1}{4}",
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "4 x + (n - 1)(3 x)",
+      "= (3n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{24} \\text{ is term } 12 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{4}",
+      "\\frac{1}{4}\\left(\\frac{1}{4}\\right)^{11}",
+      "= \\left(\\frac{1}{4}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $1044{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "8 \\text{ terms in } x,\\quad 7 \\text{ numbers}",
+      "S_{8} = \\frac{8}{2}\\left[2(4 x) + 7(3 x)\\right] = 116 x",
+      "S_{7} = \\frac{\\frac{1}{4}\\left(1 - \\left(\\frac{1}{4}\\right)^{7}\\right)}{1 - \\frac{1}{4}} \\approx 0{,}3333",
+      "116 x + 0{,}3333 = 1044{,}33",
+      "x = 9"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "4 x;\\ \\frac{1}{4};\\ 7 x;\\ \\frac{1}{16};\\ 10 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (3n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{4}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $1044{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 9"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 15,
+   "T_n": "3*n*x + x",
+   "a_num": "1/4",
+   "a_x": "4*x",
+   "c": 4,
+   "d": "3*x",
+   "e": 3,
+   "far": "1/16777216",
+   "in_x": [
+    "4*x",
+    "7*x",
+    "10*x"
+   ],
+   "j": 12,
+   "n_num": 7,
+   "n_x": 8,
+   "next_num": "1/256",
+   "next_x": "13*x",
+   "numbers": [
+    "1/4",
+    "1/16",
+    "1/64"
+   ],
+   "place": 24,
+   "q": 4,
+   "r": "1/4",
+   "second_num": "1/16",
+   "sum_num": "5461/16384",
+   "sum_x": "116*x",
+   "terms": [
+    "4*x",
+    "1/4",
+    "7*x",
+    "1/16",
+    "10*x",
+    "1/64"
+   ],
+   "total": "104433/100",
+   "x": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "5*x",
+   "1/625",
+   "n*x + x",
+   "13",
+   "1/5",
+   "1/1220703125",
+   "9",
+   "8",
+   "54*x",
+   "97656/390625",
+   "7/2"
+  ],
+  "card": {
+   "display_math": "2 x;\\ \\frac{1}{5};\\ 3 x;\\ \\frac{1}{25};\\ 4 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 2 x;\\ 3 x;\\ 4 x;\\ \\dots\\quad d = x",
+      "T_7 = 5 x",
+      "\\text{numbers: } \\frac{1}{5};\\ \\frac{1}{25};\\ \\frac{1}{125};\\ \\dots\\quad r = \\frac{1}{5}",
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "2 x + (n - 1)(x)",
+      "= (n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{26}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{26} \\text{ is term } 13 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{5}",
+      "\\frac{1}{5}\\left(\\frac{1}{5}\\right)^{12}",
+      "= \\left(\\frac{1}{5}\\right)^{13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $189{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "9 \\text{ terms in } x,\\quad 8 \\text{ numbers}",
+      "S_{9} = \\frac{9}{2}\\left[2(2 x) + 8(x)\\right] = 54 x",
+      "S_{8} = \\frac{\\frac{1}{5}\\left(1 - \\left(\\frac{1}{5}\\right)^{8}\\right)}{1 - \\frac{1}{5}} \\approx 0{,}2500",
+      "54 x + 0{,}2500 = 189{,}25",
+      "x = 3{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "2 x;\\ \\frac{1}{5};\\ 3 x;\\ \\frac{1}{25};\\ 4 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{26}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{5}\\right)^{13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $189{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 3{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 17,
+   "T_n": "n*x + x",
+   "a_num": "1/5",
+   "a_x": "2*x",
+   "c": 2,
+   "d": "x",
+   "e": 1,
+   "far": "1/1220703125",
+   "in_x": [
+    "2*x",
+    "3*x",
+    "4*x"
+   ],
+   "j": 13,
+   "n_num": 8,
+   "n_x": 9,
+   "next_num": "1/625",
+   "next_x": "5*x",
+   "numbers": [
+    "1/5",
+    "1/25",
+    "1/125"
+   ],
+   "place": 26,
+   "q": 5,
+   "r": "1/5",
+   "second_num": "1/25",
+   "sum_num": "97656/390625",
+   "sum_x": "54*x",
+   "terms": [
+    "2*x",
+    "1/5",
+    "3*x",
+    "1/25",
+    "4*x",
+    "1/125"
+   ],
+   "total": "757/4",
+   "x": "7/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "4*x",
+   "1/81",
+   "n*x",
+   "14",
+   "1/3",
+   "1/4782969",
+   "11",
+   "10",
+   "66*x",
+   "29524/59049",
+   "17/2"
+  ],
+  "card": {
+   "display_math": "x;\\ \\frac{1}{3};\\ 2 x;\\ \\frac{1}{9};\\ 3 x;\\ \\frac{1}{27};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ x;\\ 2 x;\\ 3 x;\\ \\dots\\quad d = x",
+      "T_7 = 4 x",
+      "\\text{numbers: } \\frac{1}{3};\\ \\frac{1}{9};\\ \\frac{1}{27};\\ \\dots\\quad r = \\frac{1}{3}",
+      "T_8 = \\frac{1}{81}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "x + (n - 1)(x)",
+      "= nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{28}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{28} \\text{ is term } 14 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{3}",
+      "\\frac{1}{3}\\left(\\frac{1}{3}\\right)^{13}",
+      "= \\left(\\frac{1}{3}\\right)^{14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 21 terms of the given sequence is $561{,}50$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "11 \\text{ terms in } x,\\quad 10 \\text{ numbers}",
+      "S_{11} = \\frac{11}{2}\\left[2(x) + 10(x)\\right] = 66 x",
+      "S_{10} = \\frac{\\frac{1}{3}\\left(1 - \\left(\\frac{1}{3}\\right)^{10}\\right)}{1 - \\frac{1}{3}} \\approx 0{,}5000",
+      "66 x + 0{,}5000 = 561{,}50",
+      "x = 8{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "x;\\ \\frac{1}{3};\\ 2 x;\\ \\frac{1}{9};\\ 3 x;\\ \\frac{1}{27};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{81}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{28}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{3}\\right)^{14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 21 terms of the given sequence is $561{,}50$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 8{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 21,
+   "T_n": "n*x",
+   "a_num": "1/3",
+   "a_x": "x",
+   "c": 1,
+   "d": "x",
+   "e": 1,
+   "far": "1/4782969",
+   "in_x": [
+    "x",
+    "2*x",
+    "3*x"
+   ],
+   "j": 14,
+   "n_num": 10,
+   "n_x": 11,
+   "next_num": "1/81",
+   "next_x": "4*x",
+   "numbers": [
+    "1/3",
+    "1/9",
+    "1/27"
+   ],
+   "place": 28,
+   "q": 3,
+   "r": "1/3",
+   "second_num": "1/9",
+   "sum_num": "29524/59049",
+   "sum_x": "66*x",
+   "terms": [
+    "x",
+    "1/3",
+    "2*x",
+    "1/9",
+    "3*x",
+    "1/27"
+   ],
+   "total": "1123/2",
+   "x": "17/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "4*x",
+   "1/16",
+   "n*x",
+   "13",
+   "1/2",
+   "1/8192",
+   "8",
+   "7",
+   "36*x",
+   "127/128",
+   "5"
+  ],
+  "card": {
+   "display_math": "x;\\ \\frac{1}{2};\\ 2 x;\\ \\frac{1}{4};\\ 3 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ x;\\ 2 x;\\ 3 x;\\ \\dots\\quad d = x",
+      "T_7 = 4 x",
+      "\\text{numbers: } \\frac{1}{2};\\ \\frac{1}{4};\\ \\frac{1}{8};\\ \\dots\\quad r = \\frac{1}{2}",
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "x + (n - 1)(x)",
+      "= nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{26}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{26} \\text{ is term } 13 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{2}",
+      "\\frac{1}{2}\\left(\\frac{1}{2}\\right)^{12}",
+      "= \\left(\\frac{1}{2}\\right)^{13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $180{,}99$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "8 \\text{ terms in } x,\\quad 7 \\text{ numbers}",
+      "S_{8} = \\frac{8}{2}\\left[2(x) + 7(x)\\right] = 36 x",
+      "S_{7} = \\frac{\\frac{1}{2}\\left(1 - \\left(\\frac{1}{2}\\right)^{7}\\right)}{1 - \\frac{1}{2}} \\approx 0{,}9922",
+      "36 x + 0{,}9922 = 180{,}99",
+      "x = 5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "x;\\ \\frac{1}{2};\\ 2 x;\\ \\frac{1}{4};\\ 3 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{26}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{2}\\right)^{13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $180{,}99$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 15,
+   "T_n": "n*x",
+   "a_num": "1/2",
+   "a_x": "x",
+   "c": 1,
+   "d": "x",
+   "e": 1,
+   "far": "1/8192",
+   "in_x": [
+    "x",
+    "2*x",
+    "3*x"
+   ],
+   "j": 13,
+   "n_num": 7,
+   "n_x": 8,
+   "next_num": "1/16",
+   "next_x": "4*x",
+   "numbers": [
+    "1/2",
+    "1/4",
+    "1/8"
+   ],
+   "place": 26,
+   "q": 2,
+   "r": "1/2",
+   "second_num": "1/4",
+   "sum_num": "127/128",
+   "sum_x": "36*x",
+   "terms": [
+    "x",
+    "1/2",
+    "2*x",
+    "1/4",
+    "3*x",
+    "1/8"
+   ],
+   "total": "18099/100",
+   "x": 5
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "11*x",
+   "1/16",
+   "3*n*x - x",
+   "13",
+   "1/2",
+   "1/8192",
+   "8",
+   "7",
+   "100*x",
+   "127/128",
+   "1/2"
+  ],
+  "card": {
+   "display_math": "2 x;\\ \\frac{1}{2};\\ 5 x;\\ \\frac{1}{4};\\ 8 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 2 x;\\ 5 x;\\ 8 x;\\ \\dots\\quad d = 3 x",
+      "T_7 = 11 x",
+      "\\text{numbers: } \\frac{1}{2};\\ \\frac{1}{4};\\ \\frac{1}{8};\\ \\dots\\quad r = \\frac{1}{2}",
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "2 x + (n - 1)(3 x)",
+      "= (3n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{26}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{26} \\text{ is term } 13 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{2}",
+      "\\frac{1}{2}\\left(\\frac{1}{2}\\right)^{12}",
+      "= \\left(\\frac{1}{2}\\right)^{13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $50{,}99$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "8 \\text{ terms in } x,\\quad 7 \\text{ numbers}",
+      "S_{8} = \\frac{8}{2}\\left[2(2 x) + 7(3 x)\\right] = 100 x",
+      "S_{7} = \\frac{\\frac{1}{2}\\left(1 - \\left(\\frac{1}{2}\\right)^{7}\\right)}{1 - \\frac{1}{2}} \\approx 0{,}9922",
+      "100 x + 0{,}9922 = 50{,}99",
+      "x = 0{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "2 x;\\ \\frac{1}{2};\\ 5 x;\\ \\frac{1}{4};\\ 8 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (3n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{26}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{2}\\right)^{13}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $50{,}99$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 0{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 15,
+   "T_n": "3*n*x - x",
+   "a_num": "1/2",
+   "a_x": "2*x",
+   "c": 2,
+   "d": "3*x",
+   "e": 3,
+   "far": "1/8192",
+   "in_x": [
+    "2*x",
+    "5*x",
+    "8*x"
+   ],
+   "j": 13,
+   "n_num": 7,
+   "n_x": 8,
+   "next_num": "1/16",
+   "next_x": "11*x",
+   "numbers": [
+    "1/2",
+    "1/4",
+    "1/8"
+   ],
+   "place": 26,
+   "q": 2,
+   "r": "1/2",
+   "second_num": "1/4",
+   "sum_num": "127/128",
+   "sum_x": "100*x",
+   "terms": [
+    "2*x",
+    "1/2",
+    "5*x",
+    "1/4",
+    "8*x",
+    "1/8"
+   ],
+   "total": "5099/100",
+   "x": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "14*x",
+   "1/625",
+   "4*n*x - 2*x",
+   "12",
+   "1/5",
+   "1/244140625",
+   "13",
+   "12",
+   "338*x",
+   "61035156/244140625",
+   "7/2"
+  ],
+  "card": {
+   "display_math": "2 x;\\ \\frac{1}{5};\\ 6 x;\\ \\frac{1}{25};\\ 10 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 2 x;\\ 6 x;\\ 10 x;\\ \\dots\\quad d = 4 x",
+      "T_7 = 14 x",
+      "\\text{numbers: } \\frac{1}{5};\\ \\frac{1}{25};\\ \\frac{1}{125};\\ \\dots\\quad r = \\frac{1}{5}",
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "2 x + (n - 1)(4 x)",
+      "= (4n - 2)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{24} \\text{ is term } 12 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{5}",
+      "\\frac{1}{5}\\left(\\frac{1}{5}\\right)^{11}",
+      "= \\left(\\frac{1}{5}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 25 terms of the given sequence is $1183{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "13 \\text{ terms in } x,\\quad 12 \\text{ numbers}",
+      "S_{13} = \\frac{13}{2}\\left[2(2 x) + 12(4 x)\\right] = 338 x",
+      "S_{12} = \\frac{\\frac{1}{5}\\left(1 - \\left(\\frac{1}{5}\\right)^{12}\\right)}{1 - \\frac{1}{5}} \\approx 0{,}2500",
+      "338 x + 0{,}2500 = 1183{,}25",
+      "x = 3{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "2 x;\\ \\frac{1}{5};\\ 6 x;\\ \\frac{1}{25};\\ 10 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (4n - 2)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{5}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 25 terms of the given sequence is $1183{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 3{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 25,
+   "T_n": "4*n*x - 2*x",
+   "a_num": "1/5",
+   "a_x": "2*x",
+   "c": 2,
+   "d": "4*x",
+   "e": 4,
+   "far": "1/244140625",
+   "in_x": [
+    "2*x",
+    "6*x",
+    "10*x"
+   ],
+   "j": 12,
+   "n_num": 12,
+   "n_x": 13,
+   "next_num": "1/625",
+   "next_x": "14*x",
+   "numbers": [
+    "1/5",
+    "1/25",
+    "1/125"
+   ],
+   "place": 24,
+   "q": 5,
+   "r": "1/5",
+   "second_num": "1/25",
+   "sum_num": "61035156/244140625",
+   "sum_x": "338*x",
+   "terms": [
+    "2*x",
+    "1/5",
+    "6*x",
+    "1/25",
+    "10*x",
+    "1/125"
+   ],
+   "total": "4733/4",
+   "x": "7/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "8*x",
+   "1/16",
+   "2*n*x",
+   "15",
+   "1/2",
+   "1/32768",
+   "8",
+   "7",
+   "72*x",
+   "127/128",
+   "2"
+  ],
+  "card": {
+   "display_math": "2 x;\\ \\frac{1}{2};\\ 4 x;\\ \\frac{1}{4};\\ 6 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 2 x;\\ 4 x;\\ 6 x;\\ \\dots\\quad d = 2 x",
+      "T_7 = 8 x",
+      "\\text{numbers: } \\frac{1}{2};\\ \\frac{1}{4};\\ \\frac{1}{8};\\ \\dots\\quad r = \\frac{1}{2}",
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "2 x + (n - 1)(2 x)",
+      "= 2nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{30}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{30} \\text{ is term } 15 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{2}",
+      "\\frac{1}{2}\\left(\\frac{1}{2}\\right)^{14}",
+      "= \\left(\\frac{1}{2}\\right)^{15}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $144{,}99$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "8 \\text{ terms in } x,\\quad 7 \\text{ numbers}",
+      "S_{8} = \\frac{8}{2}\\left[2(2 x) + 7(2 x)\\right] = 72 x",
+      "S_{7} = \\frac{\\frac{1}{2}\\left(1 - \\left(\\frac{1}{2}\\right)^{7}\\right)}{1 - \\frac{1}{2}} \\approx 0{,}9922",
+      "72 x + 0{,}9922 = 144{,}99",
+      "x = 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "2 x;\\ \\frac{1}{2};\\ 4 x;\\ \\frac{1}{4};\\ 6 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{30}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{2}\\right)^{15}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $144{,}99$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 2"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 15,
+   "T_n": "2*n*x",
+   "a_num": "1/2",
+   "a_x": "2*x",
+   "c": 2,
+   "d": "2*x",
+   "e": 2,
+   "far": "1/32768",
+   "in_x": [
+    "2*x",
+    "4*x",
+    "6*x"
+   ],
+   "j": 15,
+   "n_num": 7,
+   "n_x": 8,
+   "next_num": "1/16",
+   "next_x": "8*x",
+   "numbers": [
+    "1/2",
+    "1/4",
+    "1/8"
+   ],
+   "place": 30,
+   "q": 2,
+   "r": "1/2",
+   "second_num": "1/4",
+   "sum_num": "127/128",
+   "sum_x": "72*x",
+   "terms": [
+    "2*x",
+    "1/2",
+    "4*x",
+    "1/4",
+    "6*x",
+    "1/8"
+   ],
+   "total": "14499/100",
+   "x": 2
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "6*x",
+   "1/16",
+   "n*x + 2*x",
+   "12",
+   "1/2",
+   "1/4096",
+   "12",
+   "11",
+   "102*x",
+   "2047/2048",
+   "13/2"
+  ],
+  "card": {
+   "display_math": "3 x;\\ \\frac{1}{2};\\ 4 x;\\ \\frac{1}{4};\\ 5 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 3 x;\\ 4 x;\\ 5 x;\\ \\dots\\quad d = x",
+      "T_7 = 6 x",
+      "\\text{numbers: } \\frac{1}{2};\\ \\frac{1}{4};\\ \\frac{1}{8};\\ \\dots\\quad r = \\frac{1}{2}",
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "3 x + (n - 1)(x)",
+      "= (n + 2)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{24} \\text{ is term } 12 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{2}",
+      "\\frac{1}{2}\\left(\\frac{1}{2}\\right)^{11}",
+      "= \\left(\\frac{1}{2}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 23 terms of the given sequence is $664{,}00$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "12 \\text{ terms in } x,\\quad 11 \\text{ numbers}",
+      "S_{12} = \\frac{12}{2}\\left[2(3 x) + 11(x)\\right] = 102 x",
+      "S_{11} = \\frac{\\frac{1}{2}\\left(1 - \\left(\\frac{1}{2}\\right)^{11}\\right)}{1 - \\frac{1}{2}} \\approx 0{,}9995",
+      "102 x + 0{,}9995 = 664{,}00",
+      "x = 6{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "3 x;\\ \\frac{1}{2};\\ 4 x;\\ \\frac{1}{4};\\ 5 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (n + 2)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{2}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 23 terms of the given sequence is $664{,}00$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 6{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 23,
+   "T_n": "n*x + 2*x",
+   "a_num": "1/2",
+   "a_x": "3*x",
+   "c": 3,
+   "d": "x",
+   "e": 1,
+   "far": "1/4096",
+   "in_x": [
+    "3*x",
+    "4*x",
+    "5*x"
+   ],
+   "j": 12,
+   "n_num": 11,
+   "n_x": 12,
+   "next_num": "1/16",
+   "next_x": "6*x",
+   "numbers": [
+    "1/2",
+    "1/4",
+    "1/8"
+   ],
+   "place": 24,
+   "q": 2,
+   "r": "1/2",
+   "second_num": "1/4",
+   "sum_num": "2047/2048",
+   "sum_x": "102*x",
+   "terms": [
+    "3*x",
+    "1/2",
+    "4*x",
+    "1/4",
+    "5*x",
+    "1/8"
+   ],
+   "total": "664",
+   "x": "13/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "10*x",
+   "1/81",
+   "2*n*x + 2*x",
+   "10",
+   "1/3",
+   "1/59049",
+   "9",
+   "8",
+   "108*x",
+   "3280/6561",
+   "3"
+  ],
+  "card": {
+   "display_math": "4 x;\\ \\frac{1}{3};\\ 6 x;\\ \\frac{1}{9};\\ 8 x;\\ \\frac{1}{27};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 4 x;\\ 6 x;\\ 8 x;\\ \\dots\\quad d = 2 x",
+      "T_7 = 10 x",
+      "\\text{numbers: } \\frac{1}{3};\\ \\frac{1}{9};\\ \\frac{1}{27};\\ \\dots\\quad r = \\frac{1}{3}",
+      "T_8 = \\frac{1}{81}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "4 x + (n - 1)(2 x)",
+      "= (2n + 2)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{20}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{20} \\text{ is term } 10 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{3}",
+      "\\frac{1}{3}\\left(\\frac{1}{3}\\right)^{9}",
+      "= \\left(\\frac{1}{3}\\right)^{10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $324{,}50$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "9 \\text{ terms in } x,\\quad 8 \\text{ numbers}",
+      "S_{9} = \\frac{9}{2}\\left[2(4 x) + 8(2 x)\\right] = 108 x",
+      "S_{8} = \\frac{\\frac{1}{3}\\left(1 - \\left(\\frac{1}{3}\\right)^{8}\\right)}{1 - \\frac{1}{3}} \\approx 0{,}4999",
+      "108 x + 0{,}4999 = 324{,}50",
+      "x = 3"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "4 x;\\ \\frac{1}{3};\\ 6 x;\\ \\frac{1}{9};\\ 8 x;\\ \\frac{1}{27};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{81}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (2n + 2)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{20}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{3}\\right)^{10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $324{,}50$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 3"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 17,
+   "T_n": "2*n*x + 2*x",
+   "a_num": "1/3",
+   "a_x": "4*x",
+   "c": 4,
+   "d": "2*x",
+   "e": 2,
+   "far": "1/59049",
+   "in_x": [
+    "4*x",
+    "6*x",
+    "8*x"
+   ],
+   "j": 10,
+   "n_num": 8,
+   "n_x": 9,
+   "next_num": "1/81",
+   "next_x": "10*x",
+   "numbers": [
+    "1/3",
+    "1/9",
+    "1/27"
+   ],
+   "place": 20,
+   "q": 3,
+   "r": "1/3",
+   "second_num": "1/9",
+   "sum_num": "3280/6561",
+   "sum_x": "108*x",
+   "terms": [
+    "4*x",
+    "1/3",
+    "6*x",
+    "1/9",
+    "8*x",
+    "1/27"
+   ],
+   "total": "649/2",
+   "x": 3
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "7*x",
+   "1/81",
+   "n*x + 3*x",
+   "12",
+   "1/3",
+   "1/531441",
+   "13",
+   "12",
+   "130*x",
+   "265720/531441",
+   "1"
+  ],
+  "card": {
+   "display_math": "4 x;\\ \\frac{1}{3};\\ 5 x;\\ \\frac{1}{9};\\ 6 x;\\ \\frac{1}{27};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 4 x;\\ 5 x;\\ 6 x;\\ \\dots\\quad d = x",
+      "T_7 = 7 x",
+      "\\text{numbers: } \\frac{1}{3};\\ \\frac{1}{9};\\ \\frac{1}{27};\\ \\dots\\quad r = \\frac{1}{3}",
+      "T_8 = \\frac{1}{81}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "4 x + (n - 1)(x)",
+      "= (n + 3)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{24} \\text{ is term } 12 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{3}",
+      "\\frac{1}{3}\\left(\\frac{1}{3}\\right)^{11}",
+      "= \\left(\\frac{1}{3}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 25 terms of the given sequence is $130{,}50$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "13 \\text{ terms in } x,\\quad 12 \\text{ numbers}",
+      "S_{13} = \\frac{13}{2}\\left[2(4 x) + 12(x)\\right] = 130 x",
+      "S_{12} = \\frac{\\frac{1}{3}\\left(1 - \\left(\\frac{1}{3}\\right)^{12}\\right)}{1 - \\frac{1}{3}} \\approx 0{,}5000",
+      "130 x + 0{,}5000 = 130{,}50",
+      "x = 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "4 x;\\ \\frac{1}{3};\\ 5 x;\\ \\frac{1}{9};\\ 6 x;\\ \\frac{1}{27};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{81}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (n + 3)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{24}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{3}\\right)^{12}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 25 terms of the given sequence is $130{,}50$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 25,
+   "T_n": "n*x + 3*x",
+   "a_num": "1/3",
+   "a_x": "4*x",
+   "c": 4,
+   "d": "x",
+   "e": 1,
+   "far": "1/531441",
+   "in_x": [
+    "4*x",
+    "5*x",
+    "6*x"
+   ],
+   "j": 12,
+   "n_num": 12,
+   "n_x": 13,
+   "next_num": "1/81",
+   "next_x": "7*x",
+   "numbers": [
+    "1/3",
+    "1/9",
+    "1/27"
+   ],
+   "place": 24,
+   "q": 3,
+   "r": "1/3",
+   "second_num": "1/9",
+   "sum_num": "265720/531441",
+   "sum_x": "130*x",
+   "terms": [
+    "4*x",
+    "1/3",
+    "5*x",
+    "1/9",
+    "6*x",
+    "1/27"
+   ],
+   "total": "261/2",
+   "x": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "8*x",
+   "1/625",
+   "2*n*x",
+   "8",
+   "1/5",
+   "1/390625",
+   "8",
+   "7",
+   "72*x",
+   "19531/78125",
+   "8"
+  ],
+  "card": {
+   "display_math": "2 x;\\ \\frac{1}{5};\\ 4 x;\\ \\frac{1}{25};\\ 6 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 2 x;\\ 4 x;\\ 6 x;\\ \\dots\\quad d = 2 x",
+      "T_7 = 8 x",
+      "\\text{numbers: } \\frac{1}{5};\\ \\frac{1}{25};\\ \\frac{1}{125};\\ \\dots\\quad r = \\frac{1}{5}",
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "2 x + (n - 1)(2 x)",
+      "= 2nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{16} \\text{ is term } 8 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{5}",
+      "\\frac{1}{5}\\left(\\frac{1}{5}\\right)^{7}",
+      "= \\left(\\frac{1}{5}\\right)^{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $576{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "8 \\text{ terms in } x,\\quad 7 \\text{ numbers}",
+      "S_{8} = \\frac{8}{2}\\left[2(2 x) + 7(2 x)\\right] = 72 x",
+      "S_{7} = \\frac{\\frac{1}{5}\\left(1 - \\left(\\frac{1}{5}\\right)^{7}\\right)}{1 - \\frac{1}{5}} \\approx 0{,}2500",
+      "72 x + 0{,}2500 = 576{,}25",
+      "x = 8"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "2 x;\\ \\frac{1}{5};\\ 4 x;\\ \\frac{1}{25};\\ 6 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{5}\\right)^{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $576{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 8"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 15,
+   "T_n": "2*n*x",
+   "a_num": "1/5",
+   "a_x": "2*x",
+   "c": 2,
+   "d": "2*x",
+   "e": 2,
+   "far": "1/390625",
+   "in_x": [
+    "2*x",
+    "4*x",
+    "6*x"
+   ],
+   "j": 8,
+   "n_num": 7,
+   "n_x": 8,
+   "next_num": "1/625",
+   "next_x": "8*x",
+   "numbers": [
+    "1/5",
+    "1/25",
+    "1/125"
+   ],
+   "place": 16,
+   "q": 5,
+   "r": "1/5",
+   "second_num": "1/25",
+   "sum_num": "19531/78125",
+   "sum_x": "72*x",
+   "terms": [
+    "2*x",
+    "1/5",
+    "4*x",
+    "1/25",
+    "6*x",
+    "1/125"
+   ],
+   "total": "2305/4",
+   "x": 8
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "13*x",
+   "1/256",
+   "3*n*x + x",
+   "11",
+   "1/4",
+   "1/4194304",
+   "7",
+   "6",
+   "91*x",
+   "1365/4096",
+   "3/2"
+  ],
+  "card": {
+   "display_math": "4 x;\\ \\frac{1}{4};\\ 7 x;\\ \\frac{1}{16};\\ 10 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 4 x;\\ 7 x;\\ 10 x;\\ \\dots\\quad d = 3 x",
+      "T_7 = 13 x",
+      "\\text{numbers: } \\frac{1}{4};\\ \\frac{1}{16};\\ \\frac{1}{64};\\ \\dots\\quad r = \\frac{1}{4}",
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "4 x + (n - 1)(3 x)",
+      "= (3n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{22}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{22} \\text{ is term } 11 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{4}",
+      "\\frac{1}{4}\\left(\\frac{1}{4}\\right)^{10}",
+      "= \\left(\\frac{1}{4}\\right)^{11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 13 terms of the given sequence is $136{,}83$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "7 \\text{ terms in } x,\\quad 6 \\text{ numbers}",
+      "S_{7} = \\frac{7}{2}\\left[2(4 x) + 6(3 x)\\right] = 91 x",
+      "S_{6} = \\frac{\\frac{1}{4}\\left(1 - \\left(\\frac{1}{4}\\right)^{6}\\right)}{1 - \\frac{1}{4}} \\approx 0{,}3333",
+      "91 x + 0{,}3333 = 136{,}83",
+      "x = 1{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "4 x;\\ \\frac{1}{4};\\ 7 x;\\ \\frac{1}{16};\\ 10 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (3n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{22}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{4}\\right)^{11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 13 terms of the given sequence is $136{,}83$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 1{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 13,
+   "T_n": "3*n*x + x",
+   "a_num": "1/4",
+   "a_x": "4*x",
+   "c": 4,
+   "d": "3*x",
+   "e": 3,
+   "far": "1/4194304",
+   "in_x": [
+    "4*x",
+    "7*x",
+    "10*x"
+   ],
+   "j": 11,
+   "n_num": 6,
+   "n_x": 7,
+   "next_num": "1/256",
+   "next_x": "13*x",
+   "numbers": [
+    "1/4",
+    "1/16",
+    "1/64"
+   ],
+   "place": 22,
+   "q": 4,
+   "r": "1/4",
+   "second_num": "1/16",
+   "sum_num": "1365/4096",
+   "sum_x": "91*x",
+   "terms": [
+    "4*x",
+    "1/4",
+    "7*x",
+    "1/16",
+    "10*x",
+    "1/64"
+   ],
+   "total": "13683/100",
+   "x": "3/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "7*x",
+   "1/81",
+   "2*n*x - x",
+   "11",
+   "1/3",
+   "1/177147",
+   "8",
+   "7",
+   "64*x",
+   "1093/2187",
+   "15/2"
+  ],
+  "card": {
+   "display_math": "x;\\ \\frac{1}{3};\\ 3 x;\\ \\frac{1}{9};\\ 5 x;\\ \\frac{1}{27};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ x;\\ 3 x;\\ 5 x;\\ \\dots\\quad d = 2 x",
+      "T_7 = 7 x",
+      "\\text{numbers: } \\frac{1}{3};\\ \\frac{1}{9};\\ \\frac{1}{27};\\ \\dots\\quad r = \\frac{1}{3}",
+      "T_8 = \\frac{1}{81}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "x + (n - 1)(2 x)",
+      "= (2n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{22}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{22} \\text{ is term } 11 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{3}",
+      "\\frac{1}{3}\\left(\\frac{1}{3}\\right)^{10}",
+      "= \\left(\\frac{1}{3}\\right)^{11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $480{,}50$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "8 \\text{ terms in } x,\\quad 7 \\text{ numbers}",
+      "S_{8} = \\frac{8}{2}\\left[2(x) + 7(2 x)\\right] = 64 x",
+      "S_{7} = \\frac{\\frac{1}{3}\\left(1 - \\left(\\frac{1}{3}\\right)^{7}\\right)}{1 - \\frac{1}{3}} \\approx 0{,}4998",
+      "64 x + 0{,}4998 = 480{,}50",
+      "x = 7{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "x;\\ \\frac{1}{3};\\ 3 x;\\ \\frac{1}{9};\\ 5 x;\\ \\frac{1}{27};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{81}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (2n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{22}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{3}\\right)^{11}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $480{,}50$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 7{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 15,
+   "T_n": "2*n*x - x",
+   "a_num": "1/3",
+   "a_x": "x",
+   "c": 1,
+   "d": "2*x",
+   "e": 2,
+   "far": "1/177147",
+   "in_x": [
+    "x",
+    "3*x",
+    "5*x"
+   ],
+   "j": 11,
+   "n_num": 7,
+   "n_x": 8,
+   "next_num": "1/81",
+   "next_x": "7*x",
+   "numbers": [
+    "1/3",
+    "1/9",
+    "1/27"
+   ],
+   "place": 22,
+   "q": 3,
+   "r": "1/3",
+   "second_num": "1/9",
+   "sum_num": "1093/2187",
+   "sum_x": "64*x",
+   "terms": [
+    "x",
+    "1/3",
+    "3*x",
+    "1/9",
+    "5*x",
+    "1/27"
+   ],
+   "total": "961/2",
+   "x": "15/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "10*x",
+   "1/256",
+   "3*n*x - 2*x",
+   "9",
+   "1/4",
+   "1/262144",
+   "11",
+   "10",
+   "176*x",
+   "349525/1048576",
+   "13/2"
+  ],
+  "card": {
+   "display_math": "x;\\ \\frac{1}{4};\\ 4 x;\\ \\frac{1}{16};\\ 7 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ x;\\ 4 x;\\ 7 x;\\ \\dots\\quad d = 3 x",
+      "T_7 = 10 x",
+      "\\text{numbers: } \\frac{1}{4};\\ \\frac{1}{16};\\ \\frac{1}{64};\\ \\dots\\quad r = \\frac{1}{4}",
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "x + (n - 1)(3 x)",
+      "= (3n - 2)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{18}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{18} \\text{ is term } 9 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{4}",
+      "\\frac{1}{4}\\left(\\frac{1}{4}\\right)^{8}",
+      "= \\left(\\frac{1}{4}\\right)^{9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 21 terms of the given sequence is $1144{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "11 \\text{ terms in } x,\\quad 10 \\text{ numbers}",
+      "S_{11} = \\frac{11}{2}\\left[2(x) + 10(3 x)\\right] = 176 x",
+      "S_{10} = \\frac{\\frac{1}{4}\\left(1 - \\left(\\frac{1}{4}\\right)^{10}\\right)}{1 - \\frac{1}{4}} \\approx 0{,}3333",
+      "176 x + 0{,}3333 = 1144{,}33",
+      "x = 6{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "x;\\ \\frac{1}{4};\\ 4 x;\\ \\frac{1}{16};\\ 7 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (3n - 2)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{18}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{4}\\right)^{9}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 21 terms of the given sequence is $1144{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 6{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 21,
+   "T_n": "3*n*x - 2*x",
+   "a_num": "1/4",
+   "a_x": "x",
+   "c": 1,
+   "d": "3*x",
+   "e": 3,
+   "far": "1/262144",
+   "in_x": [
+    "x",
+    "4*x",
+    "7*x"
+   ],
+   "j": 9,
+   "n_num": 10,
+   "n_x": 11,
+   "next_num": "1/256",
+   "next_x": "10*x",
+   "numbers": [
+    "1/4",
+    "1/16",
+    "1/64"
+   ],
+   "place": 18,
+   "q": 4,
+   "r": "1/4",
+   "second_num": "1/16",
+   "sum_num": "349525/1048576",
+   "sum_x": "176*x",
+   "terms": [
+    "x",
+    "1/4",
+    "4*x",
+    "1/16",
+    "7*x",
+    "1/64"
+   ],
+   "total": "114433/100",
+   "x": "13/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "8*x",
+   "1/256",
+   "2*n*x",
+   "15",
+   "1/4",
+   "1/1073741824",
+   "7",
+   "6",
+   "56*x",
+   "1365/4096",
+   "10"
+  ],
+  "card": {
+   "display_math": "2 x;\\ \\frac{1}{4};\\ 4 x;\\ \\frac{1}{16};\\ 6 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 2 x;\\ 4 x;\\ 6 x;\\ \\dots\\quad d = 2 x",
+      "T_7 = 8 x",
+      "\\text{numbers: } \\frac{1}{4};\\ \\frac{1}{16};\\ \\frac{1}{64};\\ \\dots\\quad r = \\frac{1}{4}",
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "2 x + (n - 1)(2 x)",
+      "= 2nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{30}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{30} \\text{ is term } 15 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{4}",
+      "\\frac{1}{4}\\left(\\frac{1}{4}\\right)^{14}",
+      "= \\left(\\frac{1}{4}\\right)^{15}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 13 terms of the given sequence is $560{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "7 \\text{ terms in } x,\\quad 6 \\text{ numbers}",
+      "S_{7} = \\frac{7}{2}\\left[2(2 x) + 6(2 x)\\right] = 56 x",
+      "S_{6} = \\frac{\\frac{1}{4}\\left(1 - \\left(\\frac{1}{4}\\right)^{6}\\right)}{1 - \\frac{1}{4}} \\approx 0{,}3333",
+      "56 x + 0{,}3333 = 560{,}33",
+      "x = 10"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "2 x;\\ \\frac{1}{4};\\ 4 x;\\ \\frac{1}{16};\\ 6 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= 2nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{30}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{4}\\right)^{15}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 13 terms of the given sequence is $560{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 10"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 13,
+   "T_n": "2*n*x",
+   "a_num": "1/4",
+   "a_x": "2*x",
+   "c": 2,
+   "d": "2*x",
+   "e": 2,
+   "far": "1/1073741824",
+   "in_x": [
+    "2*x",
+    "4*x",
+    "6*x"
+   ],
+   "j": 15,
+   "n_num": 6,
+   "n_x": 7,
+   "next_num": "1/256",
+   "next_x": "8*x",
+   "numbers": [
+    "1/4",
+    "1/16",
+    "1/64"
+   ],
+   "place": 30,
+   "q": 4,
+   "r": "1/4",
+   "second_num": "1/16",
+   "sum_num": "1365/4096",
+   "sum_x": "56*x",
+   "terms": [
+    "2*x",
+    "1/4",
+    "4*x",
+    "1/16",
+    "6*x",
+    "1/64"
+   ],
+   "total": "56033/100",
+   "x": 10
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "11*x",
+   "1/16",
+   "3*n*x - x",
+   "14",
+   "1/2",
+   "1/16384",
+   "13",
+   "12",
+   "260*x",
+   "4095/4096",
+   "5/2"
+  ],
+  "card": {
+   "display_math": "2 x;\\ \\frac{1}{2};\\ 5 x;\\ \\frac{1}{4};\\ 8 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 2 x;\\ 5 x;\\ 8 x;\\ \\dots\\quad d = 3 x",
+      "T_7 = 11 x",
+      "\\text{numbers: } \\frac{1}{2};\\ \\frac{1}{4};\\ \\frac{1}{8};\\ \\dots\\quad r = \\frac{1}{2}",
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "2 x + (n - 1)(3 x)",
+      "= (3n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{28}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{28} \\text{ is term } 14 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{2}",
+      "\\frac{1}{2}\\left(\\frac{1}{2}\\right)^{13}",
+      "= \\left(\\frac{1}{2}\\right)^{14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 25 terms of the given sequence is $651{,}00$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "13 \\text{ terms in } x,\\quad 12 \\text{ numbers}",
+      "S_{13} = \\frac{13}{2}\\left[2(2 x) + 12(3 x)\\right] = 260 x",
+      "S_{12} = \\frac{\\frac{1}{2}\\left(1 - \\left(\\frac{1}{2}\\right)^{12}\\right)}{1 - \\frac{1}{2}} \\approx 0{,}9998",
+      "260 x + 0{,}9998 = 651{,}00",
+      "x = 2{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "2 x;\\ \\frac{1}{2};\\ 5 x;\\ \\frac{1}{4};\\ 8 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (3n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{28}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{2}\\right)^{14}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 25 terms of the given sequence is $651{,}00$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 2{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 25,
+   "T_n": "3*n*x - x",
+   "a_num": "1/2",
+   "a_x": "2*x",
+   "c": 2,
+   "d": "3*x",
+   "e": 3,
+   "far": "1/16384",
+   "in_x": [
+    "2*x",
+    "5*x",
+    "8*x"
+   ],
+   "j": 14,
+   "n_num": 12,
+   "n_x": 13,
+   "next_num": "1/16",
+   "next_x": "11*x",
+   "numbers": [
+    "1/2",
+    "1/4",
+    "1/8"
+   ],
+   "place": 28,
+   "q": 2,
+   "r": "1/2",
+   "second_num": "1/4",
+   "sum_num": "4095/4096",
+   "sum_x": "260*x",
+   "terms": [
+    "2*x",
+    "1/2",
+    "5*x",
+    "1/4",
+    "8*x",
+    "1/8"
+   ],
+   "total": "651",
+   "x": "5/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "12*x",
+   "1/16",
+   "3*n*x",
+   "15",
+   "1/2",
+   "1/32768",
+   "9",
+   "8",
+   "135*x",
+   "255/256",
+   "1"
+  ],
+  "card": {
+   "display_math": "3 x;\\ \\frac{1}{2};\\ 6 x;\\ \\frac{1}{4};\\ 9 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 3 x;\\ 6 x;\\ 9 x;\\ \\dots\\quad d = 3 x",
+      "T_7 = 12 x",
+      "\\text{numbers: } \\frac{1}{2};\\ \\frac{1}{4};\\ \\frac{1}{8};\\ \\dots\\quad r = \\frac{1}{2}",
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "3 x + (n - 1)(3 x)",
+      "= 3nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{30}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{30} \\text{ is term } 15 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{2}",
+      "\\frac{1}{2}\\left(\\frac{1}{2}\\right)^{14}",
+      "= \\left(\\frac{1}{2}\\right)^{15}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $136{,}00$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "9 \\text{ terms in } x,\\quad 8 \\text{ numbers}",
+      "S_{9} = \\frac{9}{2}\\left[2(3 x) + 8(3 x)\\right] = 135 x",
+      "S_{8} = \\frac{\\frac{1}{2}\\left(1 - \\left(\\frac{1}{2}\\right)^{8}\\right)}{1 - \\frac{1}{2}} \\approx 0{,}9961",
+      "135 x + 0{,}9961 = 136{,}00",
+      "x = 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "3 x;\\ \\frac{1}{2};\\ 6 x;\\ \\frac{1}{4};\\ 9 x;\\ \\frac{1}{8};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{16}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= 3nx"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{30}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{2}\\right)^{15}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $136{,}00$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 17,
+   "T_n": "3*n*x",
+   "a_num": "1/2",
+   "a_x": "3*x",
+   "c": 3,
+   "d": "3*x",
+   "e": 3,
+   "far": "1/32768",
+   "in_x": [
+    "3*x",
+    "6*x",
+    "9*x"
+   ],
+   "j": 15,
+   "n_num": 8,
+   "n_x": 9,
+   "next_num": "1/16",
+   "next_x": "12*x",
+   "numbers": [
+    "1/2",
+    "1/4",
+    "1/8"
+   ],
+   "place": 30,
+   "q": 2,
+   "r": "1/2",
+   "second_num": "1/4",
+   "sum_num": "255/256",
+   "sum_x": "135*x",
+   "terms": [
+    "3*x",
+    "1/2",
+    "6*x",
+    "1/4",
+    "9*x",
+    "1/8"
+   ],
+   "total": "136",
+   "x": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "13*x",
+   "1/256",
+   "4*n*x - 3*x",
+   "8",
+   "1/4",
+   "1/65536",
+   "6",
+   "5",
+   "66*x",
+   "341/1024",
+   "5/2"
+  ],
+  "card": {
+   "display_math": "x;\\ \\frac{1}{4};\\ 5 x;\\ \\frac{1}{16};\\ 9 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ x;\\ 5 x;\\ 9 x;\\ \\dots\\quad d = 4 x",
+      "T_7 = 13 x",
+      "\\text{numbers: } \\frac{1}{4};\\ \\frac{1}{16};\\ \\frac{1}{64};\\ \\dots\\quad r = \\frac{1}{4}",
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "x + (n - 1)(4 x)",
+      "= (4n - 3)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{16} \\text{ is term } 8 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{4}",
+      "\\frac{1}{4}\\left(\\frac{1}{4}\\right)^{7}",
+      "= \\left(\\frac{1}{4}\\right)^{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 11 terms of the given sequence is $165{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "6 \\text{ terms in } x,\\quad 5 \\text{ numbers}",
+      "S_{6} = \\frac{6}{2}\\left[2(x) + 5(4 x)\\right] = 66 x",
+      "S_{5} = \\frac{\\frac{1}{4}\\left(1 - \\left(\\frac{1}{4}\\right)^{5}\\right)}{1 - \\frac{1}{4}} \\approx 0{,}3330",
+      "66 x + 0{,}3330 = 165{,}33",
+      "x = 2{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "x;\\ \\frac{1}{4};\\ 5 x;\\ \\frac{1}{16};\\ 9 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (4n - 3)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{4}\\right)^{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 11 terms of the given sequence is $165{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 2{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 11,
+   "T_n": "4*n*x - 3*x",
+   "a_num": "1/4",
+   "a_x": "x",
+   "c": 1,
+   "d": "4*x",
+   "e": 4,
+   "far": "1/65536",
+   "in_x": [
+    "x",
+    "5*x",
+    "9*x"
+   ],
+   "j": 8,
+   "n_num": 5,
+   "n_x": 6,
+   "next_num": "1/256",
+   "next_x": "13*x",
+   "numbers": [
+    "1/4",
+    "1/16",
+    "1/64"
+   ],
+   "place": 16,
+   "q": 4,
+   "r": "1/4",
+   "second_num": "1/16",
+   "sum_num": "341/1024",
+   "sum_x": "66*x",
+   "terms": [
+    "x",
+    "1/4",
+    "5*x",
+    "1/16",
+    "9*x",
+    "1/64"
+   ],
+   "total": "16533/100",
+   "x": "5/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "9*x",
+   "1/625",
+   "2*n*x + x",
+   "8",
+   "1/5",
+   "1/390625",
+   "7",
+   "6",
+   "63*x",
+   "3906/15625",
+   "9"
+  ],
+  "card": {
+   "display_math": "3 x;\\ \\frac{1}{5};\\ 5 x;\\ \\frac{1}{25};\\ 7 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 3 x;\\ 5 x;\\ 7 x;\\ \\dots\\quad d = 2 x",
+      "T_7 = 9 x",
+      "\\text{numbers: } \\frac{1}{5};\\ \\frac{1}{25};\\ \\frac{1}{125};\\ \\dots\\quad r = \\frac{1}{5}",
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "3 x + (n - 1)(2 x)",
+      "= (2n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{16} \\text{ is term } 8 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{5}",
+      "\\frac{1}{5}\\left(\\frac{1}{5}\\right)^{7}",
+      "= \\left(\\frac{1}{5}\\right)^{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 13 terms of the given sequence is $567{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "7 \\text{ terms in } x,\\quad 6 \\text{ numbers}",
+      "S_{7} = \\frac{7}{2}\\left[2(3 x) + 6(2 x)\\right] = 63 x",
+      "S_{6} = \\frac{\\frac{1}{5}\\left(1 - \\left(\\frac{1}{5}\\right)^{6}\\right)}{1 - \\frac{1}{5}} \\approx 0{,}2500",
+      "63 x + 0{,}2500 = 567{,}25",
+      "x = 9"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "3 x;\\ \\frac{1}{5};\\ 5 x;\\ \\frac{1}{25};\\ 7 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (2n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{16}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{5}\\right)^{8}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 13 terms of the given sequence is $567{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 9"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 13,
+   "T_n": "2*n*x + x",
+   "a_num": "1/5",
+   "a_x": "3*x",
+   "c": 3,
+   "d": "2*x",
+   "e": 2,
+   "far": "1/390625",
+   "in_x": [
+    "3*x",
+    "5*x",
+    "7*x"
+   ],
+   "j": 8,
+   "n_num": 6,
+   "n_x": 7,
+   "next_num": "1/625",
+   "next_x": "9*x",
+   "numbers": [
+    "1/5",
+    "1/25",
+    "1/125"
+   ],
+   "place": 16,
+   "q": 5,
+   "r": "1/5",
+   "second_num": "1/25",
+   "sum_num": "3906/15625",
+   "sum_x": "63*x",
+   "terms": [
+    "3*x",
+    "1/5",
+    "5*x",
+    "1/25",
+    "7*x",
+    "1/125"
+   ],
+   "total": "2269/4",
+   "x": 9
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "11*x",
+   "1/625",
+   "3*n*x - x",
+   "10",
+   "1/5",
+   "1/9765625",
+   "9",
+   "8",
+   "126*x",
+   "97656/390625",
+   "1"
+  ],
+  "card": {
+   "display_math": "2 x;\\ \\frac{1}{5};\\ 5 x;\\ \\frac{1}{25};\\ 8 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 2 x;\\ 5 x;\\ 8 x;\\ \\dots\\quad d = 3 x",
+      "T_7 = 11 x",
+      "\\text{numbers: } \\frac{1}{5};\\ \\frac{1}{25};\\ \\frac{1}{125};\\ \\dots\\quad r = \\frac{1}{5}",
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "2 x + (n - 1)(3 x)",
+      "= (3n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{20}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{20} \\text{ is term } 10 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{5}",
+      "\\frac{1}{5}\\left(\\frac{1}{5}\\right)^{9}",
+      "= \\left(\\frac{1}{5}\\right)^{10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $126{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "9 \\text{ terms in } x,\\quad 8 \\text{ numbers}",
+      "S_{9} = \\frac{9}{2}\\left[2(2 x) + 8(3 x)\\right] = 126 x",
+      "S_{8} = \\frac{\\frac{1}{5}\\left(1 - \\left(\\frac{1}{5}\\right)^{8}\\right)}{1 - \\frac{1}{5}} \\approx 0{,}2500",
+      "126 x + 0{,}2500 = 126{,}25",
+      "x = 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "2 x;\\ \\frac{1}{5};\\ 5 x;\\ \\frac{1}{25};\\ 8 x;\\ \\frac{1}{125};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{625}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (3n - 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{20}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{5}\\right)^{10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 17 terms of the given sequence is $126{,}25$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 1"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 17,
+   "T_n": "3*n*x - x",
+   "a_num": "1/5",
+   "a_x": "2*x",
+   "c": 2,
+   "d": "3*x",
+   "e": 3,
+   "far": "1/9765625",
+   "in_x": [
+    "2*x",
+    "5*x",
+    "8*x"
+   ],
+   "j": 10,
+   "n_num": 8,
+   "n_x": 9,
+   "next_num": "1/625",
+   "next_x": "11*x",
+   "numbers": [
+    "1/5",
+    "1/25",
+    "1/125"
+   ],
+   "place": 20,
+   "q": 5,
+   "r": "1/5",
+   "second_num": "1/25",
+   "sum_num": "97656/390625",
+   "sum_x": "126*x",
+   "terms": [
+    "2*x",
+    "1/5",
+    "5*x",
+    "1/25",
+    "8*x",
+    "1/125"
+   ],
+   "total": "505/4",
+   "x": 1
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "13*x",
+   "1/256",
+   "3*n*x + x",
+   "10",
+   "1/4",
+   "1/1048576",
+   "8",
+   "7",
+   "116*x",
+   "5461/16384",
+   "1/2"
+  ],
+  "card": {
+   "display_math": "4 x;\\ \\frac{1}{4};\\ 7 x;\\ \\frac{1}{16};\\ 10 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{in } x:\\ 4 x;\\ 7 x;\\ 10 x;\\ \\dots\\quad d = 3 x",
+      "T_7 = 13 x",
+      "\\text{numbers: } \\frac{1}{4};\\ \\frac{1}{16};\\ \\frac{1}{64};\\ \\dots\\quad r = \\frac{1}{4}",
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "4 x + (n - 1)(3 x)",
+      "= (3n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{20}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "T_{20} \\text{ is term } 10 \\text{ of the geometric sequence}",
+      "r = \\frac{1}{4}",
+      "\\frac{1}{4}\\left(\\frac{1}{4}\\right)^{9}",
+      "= \\left(\\frac{1}{4}\\right)^{10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $58{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "8 \\text{ terms in } x,\\quad 7 \\text{ numbers}",
+      "S_{8} = \\frac{8}{2}\\left[2(4 x) + 7(3 x)\\right] = 116 x",
+      "S_{7} = \\frac{\\frac{1}{4}\\left(1 - \\left(\\frac{1}{4}\\right)^{7}\\right)}{1 - \\frac{1}{4}} \\approx 0{,}3333",
+      "116 x + 0{,}3333 = 58{,}33",
+      "x = 0{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "4 x;\\ \\frac{1}{4};\\ 7 x;\\ \\frac{1}{16};\\ 10 x;\\ \\frac{1}{64};\\ \\dots",
+   "graph_svg": null,
+   "instruction": "The sequence below is made of an arithmetic sequence and a geometric sequence, whose terms are taken in turn:",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the next TWO terms of the sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "T_8 = \\frac{1}{256}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Determine the general term, in terms of $n$ and $x$, of the arithmetic sequence.",
+     "marks": 2,
+     "memo_steps": [
+      "= (3n + 1)x"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Calculate $T_{20}$ of the given sequence. Leave your answer as a power.",
+     "marks": 3,
+     "memo_steps": [
+      "= \\left(\\frac{1}{4}\\right)^{10}"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 5,
+     "display_math": "",
+     "instruction": "The sum of the first 15 terms of the given sequence is $58{,}33$, correct to TWO decimal places. Calculate the value of $x$, correct to ONE decimal place.",
+     "marks": 6,
+     "memo_steps": [
+      "x = 0{,}5"
+     ],
+     "suffix": "4"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "N": 15,
+   "T_n": "3*n*x + x",
+   "a_num": "1/4",
+   "a_x": "4*x",
+   "c": 4,
+   "d": "3*x",
+   "e": 3,
+   "far": "1/1048576",
+   "in_x": [
+    "4*x",
+    "7*x",
+    "10*x"
+   ],
+   "j": 10,
+   "n_num": 7,
+   "n_x": 8,
+   "next_num": "1/256",
+   "next_x": "13*x",
+   "numbers": [
+    "1/4",
+    "1/16",
+    "1/64"
+   ],
+   "place": 20,
+   "q": 4,
+   "r": "1/4",
+   "second_num": "1/16",
+   "sum_num": "5461/16384",
+   "sum_x": "116*x",
+   "terms": [
+    "4*x",
+    "1/4",
+    "7*x",
+    "1/16",
+    "10*x",
+    "1/64"
+   ],
+   "total": "5833/100",
+   "x": "1/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "next_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 2,
+    "param_key": "T_n",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "j",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "r",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "far",
+    "rel_tol": 1e-09,
+    "require_exact_form": true
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "n_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_x",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "sum_num",
+    "rel_tol": 1e-09
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x",
+    "rel_tol": 1e-09
+   }
+  ]
+ }
+}

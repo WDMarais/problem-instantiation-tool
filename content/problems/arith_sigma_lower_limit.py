@@ -29,7 +29,11 @@ import random
 
 import sympy
 
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
+
+OPS = sequences.OPS
 
 K = sympy.Symbol("k")
 
@@ -61,12 +65,69 @@ def _gen(rng: random.Random) -> dict:
     }
 
 
-def _step(key: str, part: str, marks: int = 1) -> dict:
+def model(p: dict) -> ProblemModel:
+    """The Σ as printed, its lower limit the letter k: the gap between two terms, then
+    k from the sum."""
+    alpha, beta = p["alpha"], p["beta"]
+    line = {"alpha": "alpha", "beta": "beta"}
+    return ProblemModel(
+        problem_id="arith_sigma_lower_limit",
+        givens={
+            "alpha": alpha,
+            "beta": beta,
+            "lower": K,
+            **{name: p[name] for name in ("upper", "i", "j", "S")},
+        },
+        asks=(
+            Ask(
+                "diff",
+                (
+                    Move(
+                        "terms_apart",
+                        {"d": "alpha", "i": "i", "j": "j"},
+                        {"diff": p["diff"]},
+                    ),
+                ),
+                answers=("diff",),
+            ),
+            Ask(
+                "k",
+                (
+                    Move(
+                        "sigma_count",
+                        {"low": "lower", "high": "upper"},
+                        {"n_terms": p["n_terms"]},
+                    ),
+                    Move(
+                        "linear_at",
+                        {**line, "at": "lower"},
+                        {"first": alpha * K + beta},
+                    ),
+                    Move("linear_at", {**line, "at": "upper"}, {"last": p["last"]}),
+                    Move(
+                        "lower_limit",
+                        {
+                            "count": "n_terms",
+                            "first": "first",
+                            "last": "last",
+                            "total": "S",
+                        },
+                        {"k": p["k"], "other": p["other"]},
+                    ),
+                ),
+                answers=("n_terms", "last", "k"),
+            ),
+        ),
+    )
+
+
+def _step(key: str, part: str, marks: int = 1, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": marks,
         "param_key": key,
         "part": part,
+        **extra,
     }
 
 
@@ -77,10 +138,15 @@ arith_sigma_lower_limit = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("diff", "diff", marks=2),
-        _step("n_terms", "k"),
-        _step("last", "k"),
-        _step("k", "k"),
+        _step("diff", "diff", marks=2, pad="number"),
+        _step(
+            "n_terms",
+            "k",
+            pad="expression",
+            asks="the number of terms, in terms of $k$",
+        ),
+        _step("last", "k", pad="number", asks="the last term"),
+        _step("k", "k", pad="number", asks="$k$"),
     ],
     corpus_anchor=CorpusAnchor(paper="2025 November P1", question="2.2", marks=7),
 )

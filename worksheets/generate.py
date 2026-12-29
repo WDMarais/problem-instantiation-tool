@@ -66,6 +66,7 @@ TEMPLATES = {id: e.template for id, e in PROBLEMS.items()}
 # produces one mixed paper spanning several archetypes, in listed order.
 BUNDLES: dict[str, list[tuple[str, int]]] = {
     "sequences": [
+        ("arith_seq_next_terms", 1),
         ("arith_seq_nth_term_formula", 1),
         ("arith_seq_find_term", 1),
         ("arith_seq_find_n", 1),
@@ -89,7 +90,7 @@ BUNDLES: dict[str, list[tuple[str, int]]] = {
     ],
     # Full sequences & series revision across a few A4 pages: classification,
     # both sequence types (incl. the two-terms and mean/next-term skills), and
-    # the series family (sums, sigma, find-n). ~18 problems.
+    # the series family (sums, sigma, find-n), unknowns and proofs. ~32 problems.
     "sequences_full": [
         ("identify_sequence_type", 2),
         ("possible_sequence_types", 1),
@@ -114,6 +115,31 @@ BUNDLES: dict[str, list[tuple[str, int]]] = {
         ("arith_series_sigma", 1),
         ("geo_series_finite", 1),
         ("geo_series_infinite", 1),
+        ("geo_series_sigma", 1),
+        ("series_to_sigma", 1),
+        ("geo_convergence_in_x", 1),
+        ("arith_terms_in_x", 1),
+        ("geo_terms_in_x", 1),
+        ("arith_sum_proof", 1),
+        ("geo_sum_proof", 1),
+    ],
+    # An unknown in the terms: x from three terms, then the exam's mix of an
+    # arithmetic and a geometric sequence taken in turn.
+    "sequences_unknowns": [
+        ("arith_terms_in_x", 2),
+        ("geo_terms_in_x", 2),
+        ("geo_convergence_in_x", 1),
+        ("interleaved_sequences_in_x", 1),
+    ],
+    # Reading and writing sigma notation, when a series converges, and the two
+    # proofs the exam can ask for.
+    "sequences_sigma": [
+        ("arith_series_sigma", 1),
+        ("geo_series_sigma", 1),
+        ("series_to_sigma", 2),
+        ("geo_convergence_in_x", 2),
+        ("arith_sum_proof", 1),
+        ("geo_sum_proof", 1),
     ],
     # Quadratic sequences (Tₙ = an² + bn + c) in method order: extend the pattern
     # via the constant second difference, recover the general term, evaluate a far

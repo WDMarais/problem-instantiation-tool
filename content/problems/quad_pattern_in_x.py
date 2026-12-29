@@ -106,8 +106,14 @@ def _gen(rng: random.Random) -> dict:
     }
 
 
-def _step(kind: str, key: str, part: str, marks: int = 1) -> dict:
-    return {"kind": kind, "marks_possible": marks, "param_key": key, "part": part}
+def _step(kind: str, key: str, part: str, marks: int = 1, **extra) -> dict:
+    return {
+        "kind": kind,
+        "marks_possible": marks,
+        "param_key": key,
+        "part": part,
+        **extra,
+    }
 
 
 quad_pattern_in_x = Problem(
@@ -119,9 +125,11 @@ quad_pattern_in_x = Problem(
     # x and the last part's n are one answer each, the working the hand marks; the
     # general term grades 3, as the flat quad_seq_nth_term_formula card does.
     verifier_spec=[
-        _step("numeric_equality", "x", "x"),
-        _step("symbolic_equality", "general_term", "general", marks=3),
-        _step("numeric_equality", "n_answer", "n_sum"),
+        _step("numeric_equality", "x", "x", pad="number"),
+        _step(
+            "symbolic_equality", "general_term", "general", marks=3, pad="expression"
+        ),
+        _step("numeric_equality", "n_answer", "n_sum", pad="number"),
     ],
     corpus_anchor=CorpusAnchor(
         paper="2026 May/June P1",

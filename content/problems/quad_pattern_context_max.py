@@ -33,7 +33,11 @@ from __future__ import annotations
 
 import random
 
+from content.steps import sequences
+from problem_instantiation_tool.model import Ask, Move, ProblemModel
 from problem_instantiation_tool.schemas import CorpusAnchor, Problem
+
+OPS = sequences.OPS
 
 # Display only. Each: the stem, the table's headings, a step's phrase, how the
 # value, the maximum and the second time are asked.
@@ -93,12 +97,77 @@ def _gen(rng: random.Random) -> dict:
     }
 
 
-def _step(key: str, part: str) -> dict:
+def model(p: dict) -> ProblemModel:
+    """The table's three values. The general part is a show-that, so nothing in it is
+    graded; the maximum reads the a, b and Tₙ it shows."""
+    a, b, c, terms = p["a"], p["b"], p["c"], tuple(p["terms"])
+    f1 = terms[1] - terms[0]
+    return ProblemModel(
+        problem_id="quad_pattern_context_max",
+        givens={"terms": terms, "p": p["p"], "i": p["i"]},
+        asks=(
+            Ask(
+                "next",
+                (
+                    Move("first_term", {"terms": "terms"}, {"t1": terms[0]}),
+                    Move("first_difference", {"terms": "terms"}, {"f1": f1}),
+                    Move("second_difference", {"terms": "terms"}, {"s": 2 * a}),
+                    Move(
+                        "term_by_differences",
+                        {"t1": "t1", "f1": "f1", "s": "s", "k": "p"},
+                        {"next": p["next"]},
+                    ),
+                ),
+                answers=("next",),
+            ),
+            Ask(
+                "general",
+                (
+                    Move("quad_a", {"s": "s"}, {"a": a}),
+                    Move("quad_b", {"a": "a", "f1": "f1"}, {"b": b}),
+                    Move(
+                        "quad_c_from_first", {"a": "a", "b": "b", "t1": "t1"}, {"c": c}
+                    ),
+                    Move(
+                        "quad_general_term",
+                        {"a": "a", "b": "b", "c": "c"},
+                        {"T_n": sequences.quad_general_term(a, b, c)},
+                    ),
+                ),
+                answers=(),
+            ),
+            Ask(
+                "max",
+                (
+                    Move("turning_n", {"a": "a", "b": "b"}, {"n_max": p["n_max"]}),
+                    Move(
+                        "term_at",
+                        {"general_term": "T_n", "k": "n_max"},
+                        {"max": p["max"]},
+                    ),
+                ),
+                answers=("n_max", "max"),
+            ),
+            Ask(
+                "again",
+                (
+                    Move(
+                        "mirror_n", {"n_turn": "n_max", "i": "i"}, {"again": p["again"]}
+                    ),
+                ),
+                answers=("again",),
+            ),
+        ),
+    )
+
+
+def _step(key: str, part: str, **extra) -> dict:
     return {
         "kind": "symbolic_equality",
         "marks_possible": 1,
         "param_key": key,
         "part": part,
+        **extra,
     }
 
 
@@ -110,10 +179,10 @@ quad_pattern_context_max = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("next", "next"),
-        _step("n_max", "max"),
-        _step("max", "max"),
-        _step("again", "again"),
+        _step("next", "next", pad="number"),
+        _step("n_max", "max", pad="number", asks="$n$ at the maximum"),
+        _step("max", "max", pad="number", asks="the maximum"),
+        _step("again", "again", pad="number"),
     ],
     corpus_anchor=CorpusAnchor(paper="2025 November P1", question="3", marks=10),
 )

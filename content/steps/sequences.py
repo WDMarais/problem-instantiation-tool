@@ -342,6 +342,11 @@ def sigma_term(coefficient, base, p):
     return _exact(sympy.Rational(coefficient) * sympy.Rational(base) ** p)
 
 
+def sigma_count(low, high):
+    """How many terms a Σ from low to high adds: both ends count."""
+    return high - low + 1
+
+
 def geo_sum_power(a, r, total):
     """rᵏ from Sₖ = a(rᵏ − 1)/(r − 1) = total: rᵏ = total(r − 1)/a + 1."""
     r = sympy.Rational(r)
@@ -473,6 +478,181 @@ def reaches(limit, minutes) -> str:
     return "yes" if minutes < limit else "no"
 
 
+# ── unknowns in the terms ───────────────────────────────────────────────────────
+
+
+class NoConvergenceBoundsError(ValueError):
+    """``converges_for`` was given a ratio that is not linear in x."""
+
+
+def gaps_in_x(terms):
+    """T₂ − T₁ and T₃ − T₂, simplified, for three terms in x."""
+    t1, t2, t3 = terms
+    return sympy.expand(t2 - t1), sympy.expand(t3 - t2)
+
+
+def x_from_equal(left, right):
+    """x from two expressions set equal, linear in x."""
+    found = sympy.solve(sympy.Eq(left, right), pattern_x)
+    if len(found) != 1:
+        raise NoUniqueXError(f"{left} = {right} gives x in {found}")
+    return _whole(found[0])
+
+
+def _letter(*exprs) -> sympy.Symbol:
+    """The one letter in some expressions."""
+    letters = set().union(*(sympy.sympify(e).free_symbols for e in exprs))
+    if len(letters) != 1:
+        raise NoUniqueXError(f"{exprs}: letters {sorted(map(str, letters))}, not one")
+    return letters.pop()
+
+
+def equal_ratios(terms) -> sympy.Expr:
+    """T₂² − T₁T₃, expanded, with no common factor and a positive leading
+    coefficient: 0 when the three terms' two ratios are equal."""
+    t1, t2, t3 = terms
+    poly = sympy.Poly(sympy.expand(t2**2 - t1 * t3), _letter(*terms))
+    if poly.is_ground:
+        raise NoUniqueXError(f"{terms}: the ratios give no equation in x")
+    _, primitive = poly.primitive()
+    return (-primitive if primitive.LC() < 0 else primitive).as_expr()
+
+
+def roots_in_x(equation) -> frozenset:
+    """The real values of the letter that make an expression 0."""
+    found = sympy.solve(equation, _letter(equation))
+    return frozenset(_exact(v) for v in found if v.is_real)
+
+
+def keep_geometric(terms, roots) -> frozenset:
+    """The values of x that leave no term 0: a 0 term has no ratio."""
+    return frozenset(v for v in roots if 0 not in substitute_x(terms, v))
+
+
+def converges_for(r) -> sympy.Interval:
+    """The x with −1 < r < 1, for a ratio linear in x."""
+    r = sympy.expand(r)
+    if sympy.degree(r, pattern_x) != 1:
+        raise NoConvergenceBoundsError(f"r = {r} is not linear in x")
+    ends = [sympy.solve(sympy.Eq(r, v), pattern_x)[0] for v in (-1, 1)]
+    return sympy.Interval.open(min(ends), max(ends))
+
+
+# ── two sequences taken in turn ─────────────────────────────────────────────────
+
+
+def split_places(terms):
+    """The terms in odd places and those in even places, and what each sequence
+    starts from: the first odd term, and the first two even ones."""
+    odd, even = tuple(terms[::2]), tuple(terms[1::2])
+    return odd, even, odd[0], even[0], even[1]
+
+
+def place_among_even(place) -> int:
+    """Which of the even places a place is: place 2j is the j-th."""
+    if place % 2:
+        raise NotATermError(f"place {place} is odd")
+    return place // 2
+
+
+def count_places(places):
+    """How many of the first ``places`` places are odd, and how many even."""
+    return (places + 1) // 2, places // 2
+
+
+def x_from_total(in_x, number, total):
+    """x from a sum in x and a sum of numbers that add to a rounded total, to one
+    decimal place."""
+    found = sympy.solve(sympy.Eq(in_x + number, total), pattern_x)
+    if len(found) != 1:
+        raise NoUniqueXError(f"{in_x} + {number} = {total} gives x in {found}")
+    return _whole(sympy.floor(found[0] * 10 + sympy.Rational(1, 2)) / 10)
+
+
+# ── an unknown lower limit, a turning point, telling the type ─────────────────────
+
+
+def put_in(terms, values) -> tuple:
+    """The terms with their letter's one value put in."""
+    (value,) = values
+    return tuple(_exact(sympy.sympify(t).subs(_letter(t), value)) for t in terms)
+
+
+def linear_at(alpha, beta, at):
+    """A summand αp + β at one value of p, a letter or a number."""
+    return alpha * at + beta
+
+
+def lower_limit(count, first, last, total):
+    """The lower limit k from S = n/2 (first + last), n and the first term in k: the
+    positive whole root, and the root rejected."""
+    k = _letter(count)
+    roots = sympy.solve(sympy.Eq(count * (first + last), 2 * total), k)
+    kept = [v for v in roots if v.is_integer and v > 0]
+    if len(roots) != 2 or len(kept) != 1:
+        raise NotATermError(f"a sum of {total} gives a lower limit in {roots}")
+    (other,) = [v for v in roots if v != kept[0]]
+    return int(kept[0]), other
+
+
+def turning_n(a, b):
+    """n = −b/(2a), where a quadratic pattern turns."""
+    return _whole(sympy.Rational(-b, 2 * a))
+
+
+def ratios(terms) -> tuple:
+    """T₂/T₁, T₃/T₂, ...; none at all when a term is 0."""
+    if 0 in terms:
+        return ()
+    return tuple(_exact(sympy.Rational(b, a)) for a, b in zip(terms, terms[1:]))
+
+
+def _types(differences, quotients, second) -> list[str]:
+    fits = {
+        "arithmetic": len(set(differences)) == 1,
+        "geometric": len(set(quotients)) == 1,
+        "quadratic": len(set(second)) == 1 and second[0] != 0,
+    }
+    return [name for name, yes in fits.items() if yes]
+
+
+def sequence_type(differences, quotients, second) -> str:
+    """The first of arithmetic, geometric and quadratic whose test is constant, else
+    ``neither``."""
+    return next(iter(_types(differences, quotients, second)), "neither")
+
+
+def types_that_fit(differences, quotients, second) -> frozenset:
+    """Every type whose test is constant on the terms shown."""
+    return frozenset(_types(differences, quotients, second))
+
+
+def type_of(terms) -> str:
+    """``sequence_type`` straight from the terms."""
+    d = differences_of(terms)
+    return sequence_type(d, ratios(terms), differences_of(d))
+
+
+def differences_of(terms) -> tuple:
+    """T₂ − T₁, T₃ − T₂, ..."""
+    return tuple(b - a for a, b in zip(terms, terms[1:]))
+
+
+# ── the sum formulas' proofs ────────────────────────────────────────────────────
+
+
+def shifted_difference(a, beyond, form) -> sympy.Expr:
+    """What subtracting Sₙ and rSₙ leaves: arⁿ − a from rSₙ − Sₙ, or a − arⁿ from
+    Sₙ − rSₙ."""
+    return beyond - a if form == "r_minus_1" else a - beyond
+
+
+def divide_out(left, r, form) -> sympy.Expr:
+    """Sₙ: the bracket (r − 1), or (1 − r), taken out of the left side and divided
+    away."""
+    return sympy.factor(left) / (r - 1 if form == "r_minus_1" else 1 - r)
+
+
 OPS: dict[str, Op] = {
     "common_difference": lambda terms: (common_difference(terms),),
     "arith_term": lambda a, d, k: (arith_term(a, d, k),),
@@ -557,6 +737,8 @@ OPS: dict[str, Op] = {
     "first_from_geo_term": lambda k, t_k, r: (first_from_geo_term(k, t_k, r),),
     # put p = 1, 2, … into the summand to see the series it adds
     "sigma_term": lambda coefficient, base, p: (sigma_term(coefficient, base, p),),
+    # both limits are terms, so one more than their difference
+    "sigma_count": lambda low, high: (sigma_count(low, high),),
     # equate Sₖ to the total and make rᵏ the subject
     "geo_sum_power": lambda a, r, total: (geo_sum_power(a, r, total),),
     # read the exponent off as a power of r
@@ -566,4 +748,49 @@ OPS: dict[str, Op] = {
     "geo_inf_of_first": lambda r: (geo_inf_of_first(r),),
     # set one sum equal to the other plus the gap and solve for a
     "solve_first_term": lambda left, right, gap: (solve_first_term(left, right, gap),),
+    # T₂ − T₁ and T₃ − T₂, still in x
+    "gaps_in_x": lambda terms: gaps_in_x(terms),
+    "x_from_equal": lambda left, right: (x_from_equal(left, right),),
+    # T₂/T₁ = T₃/T₂, multiplied out and taken to one side
+    "equal_ratios": lambda terms: (equal_ratios(terms),),
+    "roots_in_x": lambda equation: (roots_in_x(equation),),
+    # put each root back: a term of 0 has no ratio
+    "keep_geometric": lambda terms, roots: (keep_geometric(terms, roots),),
+    "converges_for": lambda r: (converges_for(r),),
+    # the odd places and the even places, each a sequence of its own
+    "split_places": lambda terms: split_places(terms),
+    "place_among_even": lambda place: (place_among_even(place),),
+    "count_places": lambda places: count_places(places),
+    "x_from_total": lambda in_x, number, total: (x_from_total(in_x, number, total),),
+    # the first term and the last: every pair adds to the same
+    "pair_sum": lambda first, last: (first + last,),
+    # Sₙ written both ways round and added
+    "all_pairs": lambda pair, k: (k * pair,),
+    "half_of": lambda twice: (twice / 2,),
+    "shifted_difference": lambda a, beyond, form: (
+        shifted_difference(a, beyond, form),
+    ),
+    "divide_out": lambda left, r, form: (divide_out(left, r, form),),
+    "put_in": lambda terms, values: (put_in(terms, values),),
+    "first_two": lambda terms: (terms[0], terms[1]),
+    # the terms step by d wherever the series starts
+    "terms_apart": lambda d, i, j: ((j - i) * d,),
+    "linear_at": lambda alpha, beta, at: (linear_at(alpha, beta, at),),
+    # a quadratic in k: a lower limit is a positive whole number
+    "lower_limit": lambda count, first, last, total: lower_limit(
+        count, first, last, total
+    ),
+    "turning_n": lambda a, b: (turning_n(a, b),),
+    # equal values are equally far from the turning point
+    "mirror_n": lambda n_turn, i: (2 * n_turn - i,),
+    "differences_of": lambda terms: (differences_of(terms),),
+    "ratios": lambda terms: (ratios(terms),),
+    "sequence_type": lambda differences, quotients, second: (
+        sequence_type(differences, quotients, second),
+    ),
+    "types_that_fit": lambda differences, quotients, second: (
+        types_that_fit(differences, quotients, second),
+    ),
+    # the student's first decision where the question doesn't name the type
+    "type_of": lambda terms: (type_of(terms),),
 }
