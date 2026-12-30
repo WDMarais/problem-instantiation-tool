@@ -1167,17 +1167,36 @@ def home_question(
     pid: str,
     seed: Annotated[int, Query(ge=1, le=MAX_SEED)],
     q: str,
+    beside: Annotated[int | None, Query(ge=1, le=MAX_SEED)] = None,
 ) -> HTMLResponse:
-    """One question of one student's paper, with its memo, as a fragment for /home."""
+    """One question of one paper, with its memo, as a fragment for /home; with
+    *beside*, each part in a pair with the same part of that paper."""
     spec = _paper_spec(pid)
     if q not in _home_questions(pid):
         raise HTTPException(404, f"{pid}: no generated question {q!r}")
-    slots = [
-        rs
-        for rs in _build_paper(pid, spec, seed)
-        if question_of(rs.slot.number) == q and (rs.generated or rs.is_stem)
-    ]
-    return HTMLResponse(prerender_body("".join(_home_part(rs) for rs in slots)))
+
+    def parts(seed: int) -> list[str]:
+        return [
+            _home_part(rs)
+            for rs in _build_paper(pid, spec, seed)
+            if question_of(rs.slot.number) == q and (rs.generated or rs.is_stem)
+        ]
+
+    if beside is None:
+        return HTMLResponse(prerender_body("".join(parts(seed))))
+    # one row per part, so the two line up however long either one runs; which slots
+    # a paper has doesn't depend on the seed
+    pairs = zip(parts(seed), parts(beside), strict=True)
+    return HTMLResponse(
+        prerender_body(
+            "".join(
+                '<div class="pair">'
+                f'<div><span class="whose">Paper #{seed:04d}</span>{a}</div>'
+                f'<div><span class="whose">Paper #{beside:04d}</span>{b}</div></div>'
+                for a, b in pairs
+            )
+        )
+    )
 
 
 @app.get("/home")

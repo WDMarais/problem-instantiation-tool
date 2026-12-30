@@ -13,31 +13,38 @@
 
 <main>
   <section class="hero">
-    <h1>Maths exam papers where the numbers change and the method doesn't</h1>
-    <p class="lede">NSC Grade 12 maths papers from 2023 to 2026, rebuilt so every
-       question draws new numbers, with a memo that matches. For teachers setting
-       practice, and for students revising for the finals.</p>
+    <h1>Used up your past papers?</h1>
+    <p class="lead">Try the same exam with new numbers and a matching worked memo.</p>
+    <p class="lede">Grade 12 maths: ten NSC papers from 2023 to 2026, question for
+       question and mark for mark. The method stays the same and the numbers change,
+       so a second go tests the method, not your memory. For students revising, and
+       for tutors and teachers setting practice.</p>
     <p class="hero-go"><a class="primary" href="__TOOL__/">Open the papers</a>
        <span>The papers are free. No sign-up needed. Or try one below.</span></p>
   </section>
 
   <section class="card" aria-label="Try it">
-    <p class="try">Press <b>New numbers</b> and watch the question and the memo
-       change together.</p>
+    <p class="try">The same question from two versions of one paper, each with its
+       memo. <b>New numbers</b> changes the second one.</p>
     <div class="card-head">
     <div class="card-bar">
       <label class="paper-pick"><span>Paper</span>
         <select id="paper"><!--papers--></select></label>
-      <div class="student">
-        <span>Student <b id="seed-show">#0000</b></span>
-        <button id="next" type="button">New numbers</button>
-      </div>
+      <button id="next" type="button">New numbers</button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Question"></div>
+    <div class="versions">
+      <p><b>First go</b>
+         <a id="whole" href="__TOOL__/">Open paper <span id="first-show">#0000</span> →</a></p>
+      <p><b>Second go</b>
+         <a id="whole-second" href="__TOOL__/">Open paper <span id="second-show">#0000</span> →</a></p>
+    </div>
     </div>
     <div class="question" id="question" aria-live="polite"></div>
     <p class="card-foot">
-      <a id="whole" href="__TOOL__/">This student's whole paper →</a>
+      <span>Teaching? Print four versions:
+        <a id="print-papers" href="__TOOL__/" target="_blank" rel="noopener">papers</a> ·
+        <a id="print-memos" href="__TOOL__/" target="_blank" rel="noopener">memos</a></span>
       <a id="classset" href="__TOOL__/">Four students side by side →</a>
     </p>
   </section>
@@ -73,8 +80,7 @@
 
   <section class="cta">
     <a class="primary" href="__TOOL__/">Open the papers</a>
-    <p>The papers are free. No sign-up needed. Print a paper, or send each student a link to
-       their own. <a href="__TOOL__/help">How to use it →</a></p>
+    <p>No sign-up needed. Print a paper, or send each student a link to their own. <a href="__TOOL__/help">How to use it →</a></p>
   </section>
   <section class="news" aria-labelledby="news-h">
     <h2 id="news-h">What's new</h2>

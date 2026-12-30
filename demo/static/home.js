@@ -1,24 +1,26 @@
-// The front page's one live card: a paper, a question chip, a student number.
-// Each change fetches that student's question and memo, generated on request.
+// The front page's one live card: a question from two versions of a paper, side by
+// side, each with its memo. Each change fetches the pair, generated on request; New
+// numbers changes the second version and leaves the first to compare it with.
 const MAX_SEED = 9999;
 const paper = document.getElementById('paper');
 const chips = document.getElementById('chips');
 const box = document.getElementById('question');
-const seedShow = document.getElementById('seed-show');
-const whole = document.getElementById('whole');
+const shown = ['first-show', 'second-show'].map(i => document.getElementById(i));
+const wholes = ['whole', 'whole-second'].map(i => document.getElementById(i));
 const classset = document.getElementById('classset');
+const prints = ['papers', 'memos'].map(i => document.getElementById(`print-${i}`));
 // the tool's address: empty on its own host, absolute on the landing page's
 const tool = document.body.dataset.tool;
 
 let pid = paper.value;
 let q = '1';
-let seed = 0;
-seed = draw();
+const first = draw(0);
+let second = draw(first);
 let pending = null;
 
-function draw() {
+function draw(...not) {
   let s;
-  do { s = 1 + Math.floor(Math.random() * MAX_SEED); } while (s === seed);
+  do { s = 1 + Math.floor(Math.random() * MAX_SEED); } while (not.includes(s));
   return s;
 }
 
@@ -50,10 +52,16 @@ function retryAfter(r) {
 }
 
 async function load() {
-  seedShow.textContent = `#${pad(seed)}`;
-  whole.href = `${tool}/?doc=paper/${pid}&seed=${seed}`;
-  classset.href = `${tool}/teachers?doc=paper/${pid}&seed=${seed}&view=class`;
-  const ask = `/home/paper/${pid}?seed=${seed}&q=${encodeURIComponent(q)}`;
+  [first, second].forEach((seed, i) => {
+    shown[i].textContent = `#${pad(seed)}`;
+    wholes[i].href = `${tool}/?doc=paper/${pid}&seed=${seed}`;
+  });
+  classset.href = `${tool}/teachers?doc=paper/${pid}&seed=${second}&view=class`;
+  // from the first version, which stays put: papers and memos opened apart still match
+  prints.forEach((a, i) => {
+    a.href = `${tool}/print/paper/${pid}?seed=${first}&count=4&copy=${['paper', 'memo'][i]}`;
+  });
+  const ask = `/home/paper/${pid}?seed=${first}&q=${encodeURIComponent(q)}&beside=${second}`;
   pending = ask;
   box.classList.add('loading');
   let text;
@@ -86,7 +94,15 @@ async function load() {
 }
 
 paper.addEventListener('change', () => { pid = paper.value; renderChips(); load(); });
-document.getElementById('next').addEventListener('click', () => { seed = draw(); load(); });
+document.getElementById('next').addEventListener('click', () => {
+  second = draw(first, second);
+  load();
+});
+// the two workings of a part open and close together (toggle doesn't bubble)
+box.addEventListener('toggle', e => {
+  const pair = e.target.closest('.pair');
+  pair?.querySelectorAll('details').forEach(d => { d.open = e.target.open; });
+}, true);
 
 renderChips();
 load();
