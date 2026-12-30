@@ -1,16 +1,22 @@
 """
-The sequences check: seven short questions, about 20 minutes (a target, not measured),
+The sequences check: seven short questions, about 15 minutes (a target, not measured),
 and for each move of the sequences graph one of three answers: right, missed, or not
 sure yet. ``placement.sequences_page`` is its page.
 
 Unlike the algebra check (``placement.estimate``) it estimates no marks. It asks for the
 lines of the working, not only the answer, so one question tests several moves and a
-miss says where it was. Each line is marked on the student's own earlier lines
+miss says where it was.
+
+Most questions ask for the choice and not the arithmetic (``Question.set_up``): which
+formula of the exam's sheet fits, and what its letters are here. The sheet gives the
+formula and a calculator the sum, so working it out shows little, and people who could
+do it don't bother. Those lines don't build on each other, so each is marked alone. The
+one question worked to the end is marked on the student's own earlier lines
 (``model.check``), so one slip is one miss.
 
 "Not sure yet" (``UNSURE``) is what we say whenever a line doesn't settle the move:
 
-- it was left blank, or not asked;
+- it was left blank or skipped, or not asked;
 - it is wrong, but so was (or is blank) a line above it, and we can't work out what this
   line should have been from what was typed;
 - two questions asked the move and it went both ways.
@@ -25,10 +31,12 @@ Nothing here knows of a page or a student. Board: parallel-run-11.md, R.
 from __future__ import annotations
 
 import random
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, field
 from functools import cache
 from typing import Any
+
+import sympy
 
 from content.graph.sequences import SEQUENCES
 from content.model_catalogue import MODELS
@@ -55,30 +63,81 @@ class SequencesCheckError(ProblemEngineError):
 
 @dataclass(frozen=True)
 class Line:
-    """One line to type: the model's result ``name``, printed after ``label`` (TeX).
-    ``node`` is the graph's move it is. ``in_n``: an expression in n, not a number."""
+    """One line to answer: ``name`` (the model's result, where the model marks it),
+    printed after ``label`` (TeX). ``node`` is the graph's move it is. ``in_n``: an
+    expression in n, not a number. ``options``: picked from these (key to TeX), not
+    typed; from a ``menu`` if they are plain enough for one."""
 
     name: str
     label: str
     node: str
     in_n: bool = False
+    options: Mapping[str, str] = field(default_factory=dict, hash=False)
+    menu: bool = False
 
 
 @dataclass(frozen=True)
 class Question:
     """A kind of question: ``problem_id``'s last ask, and the lines asked of it.
-    ``unless_missed``: not asked once that move has been missed."""
+    ``set_up``: the right lines from the draw's parameters, for a question that asks
+    only how it is set up; without it the model marks. ``unless_missed``: not asked
+    once that move has been missed."""
 
     problem_id: str
     lines: tuple[Line, ...]
+    set_up: Callable[[Mapping[str, Any]], dict[str, Any]] | None = None
     unless_missed: str | None = None
 
 
+FORMULAS: dict[str, str] = {
+    "arith_term": "T_n = a + (n - 1)d",
+    "arith_sum": r"S_n = \frac{n}{2}[2a + (n - 1)d]",
+    "geo_term": "T_n = ar^{n-1}",
+    "geo_sum": r"S_n = \frac{a(r^n - 1)}{r - 1}",
+    "geo_infinity": r"S_\infty = \frac{a}{1 - r}",
+}
+"""The exam formula sheet's formulas for sequences, in its order."""
+
+IN_LETTERS: dict[str, str] = {
+    "a": "a",
+    "2a": "2a",
+    "b": "b",
+    "a+b": "a + b",
+    "3a+b": "3a + b",
+    "c": "c",
+    "a+b+c": "a + b + c",
+}
+"""What a term or a difference of an^2 + bn + c can be matched to."""
+
 _D = Line("d", "d", "series.arith.common_difference")
 _R = Line("r", "r", "series.geo.common_ratio")
-_COEFFICIENTS = "pattern.quad.coefficient_relations"
+_RELATIONS = "pattern.quad.coefficient_relations"
+
+
+def _set_up(node: str, step: Line, *rest: str) -> tuple[Line, ...]:
+    """Pick the formula, then say what its letters are: a, ``step`` (d or r) and
+    ``rest``. All of it but ``step`` is the move ``node``."""
+    labels = {"n": "n", "value": r"\text{value of } T_n \text{ or } S_n"}
+    return (
+        Line("formula", r"\text{formula}", node, options=FORMULAS),
+        Line("a", "a", node),
+        step,
+        *(Line(name, labels[name], node) for name in rest),
+    )
+
+
+def _in_letters(name: str, label: str) -> Line:
+    return Line(
+        name,
+        label + r"\text{ using } a, b, c",
+        _RELATIONS,
+        options=IN_LETTERS,
+        menu=True,
+    )
+
 
 QUESTIONS: dict[str, Question] = {
+    # worked to the end: short, and the one place we see an equation solved for n
     "arith_term": Question(
         "arith_seq_find_n",
         (
@@ -88,33 +147,57 @@ QUESTIONS: dict[str, Question] = {
         ),
     ),
     "arith_sum": Question(
-        "arith_series_sum", (_D, Line("S_k", r"\text{sum}", "series.arith.sum"))
+        "arith_series_sum",
+        _set_up("series.arith.sum", _D, "n"),
+        lambda p: {"formula": "arith_sum", "a": p["a"], "d": p["d"], "n": p["n"]},
     ),
     "arith_terms": Question(
         "arith_series_find_n",
-        (_D, Line("n_value", "n", "series.terms_for_sum")),
+        _set_up("series.terms_for_sum", _D, "value"),
+        lambda p: {"formula": "arith_sum", "a": p["a"], "d": p["d"], "value": p["sn"]},
         unless_missed="series.arith.sum",
     ),
     "geo_term": Question(
-        "geo_seq_find_n", (_R, Line("n_value", "n", "series.term_position"))
+        "geo_seq_find_n",
+        _set_up("series.geo.general_term", _R, "value"),
+        lambda p: {
+            "formula": "geo_term",
+            "a": p["a"],
+            "r": p["r"],
+            "value": p["target"],
+        },
     ),
     "geo_sum": Question(
-        "geo_series_finite", (_R, Line("S_k", r"\text{sum}", "series.geo.sum"))
+        "geo_series_finite",
+        _set_up("series.geo.sum", _R, "n"),
+        lambda p: {"formula": "geo_sum", "a": p["a"], "r": p["r"], "n": p["n"]},
     ),
     "geo_infinity": Question(
         "geo_series_infinite",
-        (_R, Line("S_inf", r"S_\infty", "series.geo.sum_to_infinity")),
+        _set_up("series.geo.sum_to_infinity", _R),
+        lambda p: {"formula": "geo_infinity", "a": p["a"], "r": p["r"]},
     ),
     "quadratic": Question(
         "quad_seq_nth_term_formula",
         (
             Line("s", r"\text{second difference}", "pattern.quad.second_difference"),
-            Line("a", "a", _COEFFICIENTS),
-            Line("b", "b", _COEFFICIENTS),
-            Line("c", "c", _COEFFICIENTS),
+            _in_letters("s_is", r"\text{second difference}"),
+            _in_letters("t1_is", "T_1"),
+            _in_letters("step_is", "T_2 - T_1"),
         ),
+        lambda p: {
+            "s": p["second_diff"],
+            "s_is": "2a",
+            "t1_is": "a+b+c",
+            "step_is": "3a+b",
+        },
     ),
 }
+
+SET_UP_ONLY: frozenset[str] = frozenset(
+    ln.node for q in QUESTIONS.values() for ln in q.lines if ln.options
+)
+"""The moves asked by a pick: we see them set up, never worked out."""
 
 _LINE_NODES = {ln.node for q in QUESTIONS.values() for ln in q.lines}
 ASKED: tuple[str, ...] = tuple(n for n in SEQUENCES.nodes if n in _LINE_NODES)
@@ -171,12 +254,34 @@ def item(key: str, seed: int) -> Item:
     raise SequencesCheckError(f"{pid}: no draw in scope in {_DRAWS} from seed {seed}")
 
 
+def _same(typed: Any, want: Any) -> bool:
+    """Whether a pick is the right one, or a number equal to it."""
+    if isinstance(typed, str):
+        return typed == want
+    return sympy.simplify(typed - sympy.sympify(want)) == 0
+
+
 def mark(it: Item, typed: Mapping[str, Any]) -> Outcome:
-    """The outcome of the typed values, by result name, already parsed. A line left
+    """The outcome of the typed values, by result name, already parsed (a pick is
+    its key). A line left
     out was left blank."""
     unknown = set(typed) - {ln.name for ln in it.lines}
     if unknown:
         raise SequencesCheckError(f"{it.key}: not asked: {sorted(unknown)}")
+    set_up = QUESTIONS[it.key].set_up
+    if set_up is not None:
+        want = set_up(variant(it.problem_id, it.seed).params)
+        return Outcome(
+            it.key,
+            tuple(
+                UNSURE
+                if ln.name not in typed
+                else RIGHT
+                if _same(typed[ln.name], want[ln.name])
+                else MISSED
+                for ln in it.lines
+            ),
+        )
     verdicts = {
         v.name: v for v in grade(it.whole, MODELS[it.problem_id].ops, dict(typed))
     }
@@ -197,10 +302,17 @@ def mark(it: Item, typed: Mapping[str, Any]) -> Outcome:
     return Outcome(it.key, tuple(said))
 
 
-def skipped(key: str) -> Outcome:
+def cannot(key: str) -> Outcome:
     """The outcome when the student says they can't do any of it: a miss on every line.
     Someone who can do a line types it, and leaves the others blank."""
     return Outcome(key, (MISSED,) * len(QUESTIONS[key].lines))
+
+
+def skipped(key: str) -> Outcome:
+    """The outcome when the student passes the question over, for any reason: nothing is
+    settled. It is never right, however sure they are, and as nothing is kept of it, it
+    can't clear an earlier miss."""
+    return Outcome(key, (UNSURE,) * len(QUESTIONS[key].lines))
 
 
 def next_question(done: Sequence[Outcome]) -> str | None:

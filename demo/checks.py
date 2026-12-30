@@ -35,7 +35,7 @@ CHECKS = (
     Entry(
         SEQUENCES_PATH,
         SEQUENCES_TITLE,
-        f"Up to {len(SEQUENCES_QUESTIONS)} short questions, about 20 minutes, "
+        f"Up to {len(SEQUENCES_QUESTIONS)} short questions, about 15 minutes, "
         "on paper.",
         listed=True,
     ),
