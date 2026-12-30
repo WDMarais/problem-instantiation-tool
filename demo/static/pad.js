@@ -127,6 +127,7 @@ const NEXT = ['next', '→', 'next box'];
 const FRACTION = ['fraction', '#/#', 'fraction'];
 const MIXED = ['mixed', '##/#', 'whole number and fraction'];
 const POWER = ['power', '#^#', 'power'];
+const LOG = ['log', 'log#( )', 'log to a base'];
 const WHOLE_KEYS = [D(7), D(8), D(9), DELETE, D(4), D(5), D(6), NEXT, D(1), D(2), D(3), D(0)];
 const NUMBER_KEYS = [
   D(7), D(8), D(9), DELETE,
@@ -163,6 +164,11 @@ const LAYOUTS = {
           : !chosen ? 'Choose ahead or behind.' : ''),
       text: chosen => `${h.text || 0} hours ${m.text || 0} minutes ${chosen}` };
   },
+  point: () => {
+    const [x, y] = [new NumberField('first coordinate'), new NumberField('second coordinate')];
+    return { fields: [x, y], keys: NUMBER_KEYS, draw: f => [say('('), f(x), say(';'), f(y), say(')')],
+      text: () => `(${x.text} ; ${y.text})` };
+  },
   named: letters => {
     const all = letters.map(l => [l, new NumberField(l)]);
     return { fields: all.map(([, n]) => n), keys: NUMBER_KEYS,
@@ -176,6 +182,7 @@ function drawn(face) {
   if (!face.includes('#')) return [face];
   const box = kind => el('span', { className: `face-box ${kind}` });
   if (face === POWER[1]) return [box(''), box('raised')];
+  if (face === LOG[1]) return ['log', box('lowered'), '( )'];
   const stack = el('span', { className: 'face-fraction' }, box('small'), box('small'));
   return face === MIXED[1] ? [box(''), stack] : [stack];
 }
@@ -309,7 +316,9 @@ function wordsPad(changed) {
   };
 }
 
-// ── the expression pad: an editable line of maths (MathLive) ──────────────────
+// ── the pads with an editable line of maths (MathLive) ────────────────────────
+// expression, and three that add to it: log (a log to any base), solutions (several
+// values with "or") and interval (the values of one letter)
 
 const plainTex = tex => tex.replace(/\\left|\\right|\s/g, '');
 const OPERATOR = String.raw`(?:[+-]|\\times)`;
@@ -320,7 +329,7 @@ const NOT_NEXT = [
   /[A-Za-z](?<!\\[a-z]*)\d/, // x2: a power or a product?
   /\d\\frac(?:\d|\{\d+\})(?:\d|\{\d+\})/, // 4 1/2 would be read as 4 times 1/2
 ];
-const texParts = /\\(?:frac|sqrt|times|placeholder)|[A-Za-z0-9.+\-^(){}]/g;
+const texParts = /\\(?:frac|sqrt|times|placeholder|log(?=_))|[A-Za-z0-9.+\-^(){}_]/g;
 
 export function canStand(tex, letters) {
   const plain = plainTex(tex);
@@ -336,12 +345,120 @@ export function unfinished(tex) {
     || plain.split('(').length !== plain.split(')').length;
 }
 
-// two letters side by side are a product, which the marking wants said: nx is n*x
-export function withTimes(text) {
-  return text.replace(/sqrt|[A-Za-z](?=\s*[A-Za-z(])/g, m => (m === 'sqrt' ? m : `${m}*`));
+// "or", between the pieces of a set of answers
+const OR = '\\operatorname{or}';
+const pieces = tex => tex.split(/\\operatorname\{(?:\\mathrm\{or\}|or)\}/); // as MathLive gives it back
+
+export function solutionsStand(tex, letters) {
+  const all = pieces(tex);
+  // an empty piece only at the end, where the next value goes
+  return all.every((p, i) => (p.trim() ? canStand(p, letters) : i === all.length - 1));
 }
 
-async function expressionPad(letters, changed) {
+// an interval's signs, one character each; the rest of a piece is a number or the letter
+const SIGNS = [[/\\leq?(?![a-z])/g, '≤'], [/\\geq?(?![a-z])/g, '≥'], [/\\lt(?![a-z])/g, '<'],
+  [/\\gt(?![a-z])/g, '>'], [/\\neq?(?![a-z])/g, '≠'], [/\\in\s*(?:\\R(?![a-z])|\\mathbb\{R\})/g, '∈'],
+  [/\\in(?![a-z])/g, '∋']]; // what is left when the R of "in R" is deleted
+const signed = tex => plainTex(SIGNS.reduce((t, [from, to]) => t.replace(from, to), tex));
+const SIGN = /[<>≤≥=≠∈∋]/;
+const BOUND = /^(?:\\(?:frac|sqrt|placeholder)|[\d.\-{}])*$/;
+
+function pieceStands(piece, letter, alone) {
+  const terms = piece.split(SIGN);
+  const signs = piece.match(new RegExp(SIGN, 'g')) || [];
+  const last = terms.length - 1;
+  if (!terms.every((t, i) => (t === letter || (BOUND.test(t) && !/[\d}]-|--|\.\d*\.|(?:^|\D)\./.test(t)))
+    && (t || i === last))) return false;
+  if (terms.filter(t => t === letter).length > 1) return false;
+  if (!signs.length) return true;
+  if (signs.some(s => '=≠∈∋'.includes(s))) { // x = 2; and x not 2, or any x, as the whole answer
+    return signs.length === 1 && terms[0] === letter && (signs[0] === '=' || alone)
+      && (!'∈∋'.includes(signs[0]) || !terms[1]);
+  }
+  if (signs.length > 2 || (signs.length === 2 && terms[1] !== letter)) return false;
+  // 3 < x > 1: both signs point one way
+  return new Set(signs.map(s => '<≤'.includes(s))).size === 1
+    && (signs.length === 2 || !terms[1] || terms.includes(letter));
+}
+export function intervalStands(tex, letters) {
+  const all = pieces(tex).map(signed);
+  return all.every((p, i) => (p ? pieceStands(p, letters[0], all.length === 1) : i === all.length - 1));
+}
+export function intervalUnfinished(tex, letters) {
+  return pieces(tex).map(signed).some(p => {
+    const terms = p.split(SIGN);
+    return !intervalStands(tex, letters) || terms.length < 2 || !terms.includes(letters[0])
+      || (!p.endsWith('∈') && terms.some(t => !t || t === '-' || unfinished(t)));
+  });
+}
+// what a line may hold after a delete, so a wrong first bound can be replaced: only
+// the pad's own parts, in any order
+const known = (tex, letters) => pieces(tex).map(signed).join('').replace(new RegExp(SIGN, 'g'), '')
+  .replace(texParts, p => (/^[A-Za-z]$/.test(p) && !letters.includes(p) ? '?' : '')) === '';
+
+// Deleting one bracket leaves MathLive's one-sided pair ("(x" with an invisible end),
+// which is no answer: the other goes too. The line without them, or null.
+export function withoutHalfPair(tex) {
+  const marks = [...tex.matchAll(/\\(left|right)([.()])/g)];
+  const half = marks.findIndex(m => m[2] === '.');
+  if (half < 0) return null;
+  const step = marks[half][1] === 'right' ? -1 : 1;
+  let depth = 0;
+  for (let i = half; marks[i]; i += step) {
+    depth += marks[i][1] === marks[half][1] ? 1 : -1;
+    if (!depth) {
+      const [a, b] = [marks[half], marks[i]].sort((m, n) => m.index - n.index);
+      return tex.slice(0, a.index) + tex.slice(a.index + a[0].length, b.index) + tex.slice(b.index + b[0].length);
+    }
+  }
+  return null;
+}
+
+// a log is of what is in its bracket: "log base 3 of 2" would read as base 32
+const LOG_BARE = /\\log_(?:[^{]|\{(?:[^{}]|\{[^{}]*\})*\})(?!\()/;
+export function logUnfinished(tex) {
+  return unfinished(tex) || LOG_BARE.test(plainTex(tex));
+}
+
+// two letters side by side are a product, which the marking wants said: nx is n*x
+export function withTimes(text) {
+  return text.replace(/sqrt|log|\bor\b|[A-Za-z](?=\s*(?!or\b)[A-Za-z(])/g,
+    m => (m.length > 1 ? m : `${m}*`));
+}
+
+// how long an answer is, as worksheets.pads.items_in counts it
+const ITEM = /sqrt|log|or|[<>]=|[^\s()*_]/g;
+export const itemsIn = text => (text.replaceAll('**', '^').match(ITEM) || []).length;
+
+const EXPRESSION_KEYS = [
+  D(7), D(8), D(9), ['+', '+', 'plus'], DELETE,
+  D(4), D(5), D(6), ['-', '−', 'minus'], FRACTION,
+  D(1), D(2), D(3), ['times', '×', 'times'], POWER,
+  D(0), ['.', '.', 'decimal point'], ['brackets', '( )', 'brackets'], ['root', '√', 'square root'],
+  ['right', '→', 'move right'],
+];
+const INTERVAL_KEYS = [
+  D(7), D(8), D(9), ['<', '<', 'less than'], DELETE,
+  D(4), D(5), D(6), ['>', '>', 'greater than'], FRACTION,
+  D(1), D(2), D(3), ['≤', '≤', 'less than or equal to'], ['root', '√', 'square root'],
+  D(0), ['.', '.', 'decimal point'], ['-', '−', 'minus'], ['≥', '≥', 'greater than or equal to'],
+  ['right', '→', 'move right'],
+];
+const OR_KEY = ['or', 'or', 'or'];
+// each line of maths: the keys beside its letters, its other keys, and what it takes
+const LINES = {
+  expression: { extra: [], keys: EXPRESSION_KEYS, stands: canStand, unfinished },
+  log: { extra: [LOG], keys: EXPRESSION_KEYS, loose: true, unfinished: logUnfinished,
+    stands: (tex, letters) => canStand(tex, letters) && !LOG_BARE.test(plainTex(tex)) },
+  solutions: { extra: [OR_KEY], keys: EXPRESSION_KEYS, stands: solutionsStand,
+    unfinished: tex => pieces(tex).some(p => !p.trim() || unfinished(p)), loose: true },
+  interval: { extra: [['=', '=', 'equals'], ['≠', '≠', 'not equal to'],
+    ['real', '∈ ℝ', 'is any real number'], OR_KEY], keys: INTERVAL_KEYS,
+    stands: intervalStands, unfinished: intervalUnfinished, loose: true },
+};
+
+async function mathsPad(kind, letters, most, changed) {
+  const pad = LINES[kind];
   const { MathfieldElement } = await import(mathlive);
   MathfieldElement.soundsDirectory = null;
   MathfieldElement.fontsDirectory = null; // the page has KaTeX's
@@ -349,22 +466,44 @@ async function expressionPad(letters, changed) {
   mf.className = 'pad-maths';
   mf.setAttribute('aria-label', 'Your answer');
   let last = { tex: '', position: 0 };
+  let deleting = false;
   const read = () => mf.getValue('latex');
+  // MathLive spells an operator's name out: "2o r 6"
+  const text = () => {
+    const typed = mf.getValue('ascii-math').replace(/o r/g, ' or ');
+    return kind === 'interval' ? typed : withTimes(typed);
+  };
   mf.addEventListener('input', () => {
-    const tex = read();
-    if (canStand(tex, letters)) last = { tex, position: mf.position };
+    let tex = read();
+    const whole = deleting && withoutHalfPair(tex);
+    if (whole !== null && whole !== false) {
+      const [at, after] = [mf.position, mf.lastOffset - mf.position];
+      const wasRight = tex.includes('\\right.');
+      mf.setValue(whole, { silenceNotifications: true });
+      mf.position = Math.max(0, wasRight ? mf.lastOffset - after + 1 : at - 1);
+      tex = read();
+    }
+    const fits = deleting || itemsIn(text()) <= most;
+    if ((fits && pad.stands(tex, letters)) || (deleting && pad.loose && known(tex, letters))) last = { tex, position: mf.position };
     else {
       mf.setValue(last.tex, { silenceNotifications: true });
       mf.position = last.position;
     }
     changed();
   });
-  const INSERT = { fraction: '\\frac{#@}{#?}', power: '#@^{#?}', root: '\\sqrt{#?}', brackets: '\\left(#?\\right)', times: '\\times' };
+  const INSERT = { fraction: '\\frac{#@}{#?}', power: '#@^{#?}', root: '\\sqrt{#?}', brackets: '\\left(#?\\right)', times: '\\times',
+    log: '\\log_{#?}\\left(#?\\right)', or: OR, real: '\\in\\R', '≤': '\\le', '≥': '\\ge', '≠': '\\ne' };
   const COMMAND = { delete: 'deleteBackward', left: 'moveToPreviousChar', right: 'moveToNextChar' };
   function press(key) {
-    if (COMMAND[key]) mf.executeCommand(COMMAND[key]);
+    deleting = key === 'delete';
+    // a log's base, then what it is of: on to the box still empty
+    if (key === 'right' && kind === 'log' && read().includes('\\placeholder')) mf.executeCommand('moveToNextPlaceholder');
+    else if (COMMAND[key]) mf.executeCommand(COMMAND[key]);
     else {
-      mf.insert(INSERT[key] || key, { focus: true, selectionMode: INSERT[key]?.includes('#?') ? 'placeholder' : 'after' });
+      // a fraction or a power takes the number before it, but never a sign or an "or"
+      const before = signed(pieces(mf.getValue(0, mf.position, 'latex')).at(-1));
+      const put = /[\w)}]$/.test(before) ? INSERT[key] : INSERT[key]?.replace('#@', '#?');
+      mf.insert(put || key, { focus: true, selectionMode: INSERT[key]?.includes('#?') ? 'placeholder' : 'after' });
     }
     mf.focus();
   }
@@ -372,22 +511,23 @@ async function expressionPad(letters, changed) {
   mf.addEventListener('keydown', e => {
     const stop = () => { e.preventDefault(); e.stopImmediatePropagation(); };
     const chord = e.ctrlKey || e.metaKey || e.altKey;
+    deleting = e.key === 'Backspace' || e.key === 'Delete';
     if (e.key === '*') { stop(); press('times'); }
+    else if (!chord && kind === 'interval' && '<>='.includes(e.key)) {
+      stop();
+      // typed "<=" is one sign
+      const before = e.key === '=' && read().slice(-1);
+      if (before === '<' || before === '>') { press('delete'); press(before === '<' ? '≤' : '≥'); }
+      else press(e.key);
+    } else if (!chord && e.key === 'o' && pad.extra.includes(OR_KEY) && !letters.includes('o')) { stop(); press('or'); }
     else if (e.key === 'Enter') { stop(); mf.closest('form').requestSubmit(); }
     else if (chord ? !['a', 'c', 'z', 'y'].includes(e.key.toLowerCase()) : e.key.length === 1
       && !/[0-9+\-.()/^]/.test(e.key) && !letters.includes(e.key)) stop();
   }, { capture: true });
   for (const kind of ['paste', 'drop']) mf.addEventListener(kind, e => { e.preventDefault(); e.stopImmediatePropagation(); }, { capture: true });
-  const keys = [
-    D(7), D(8), D(9), ['+', '+', 'plus'], DELETE,
-    D(4), D(5), D(6), ['-', '−', 'minus'], FRACTION,
-    D(1), D(2), D(3), ['times', '×', 'times'], POWER,
-    D(0), ['.', '.', 'decimal point'], ['brackets', '( )', 'brackets'], ['root', '√', 'square root'],
-    ['right', '→', 'move right'],
-  ];
-  const letterKeys = [...letters.map(l => [l, l, l]), ['left', '←', 'move left']];
+  const letterKeys = [...letters.map(l => [l, l, l]), ...pad.extra, ['left', '←', 'move left']];
   return {
-    nodes: [mf, keypad(letterKeys, press, 'letters'), keypad(keys, press, 'five')],
+    nodes: [mf, keypad(letterKeys, press, kind === 'interval' ? 'letters six' : 'letters'), keypad(pad.keys, press, 'five')],
     ready() {
       mf.mathVirtualKeyboardPolicy = 'manual';
       mf.menuItems = [];
@@ -395,8 +535,8 @@ async function expressionPad(letters, changed) {
       mf.smartMode = false;
     },
     blank: () => !read(),
-    problem: () => (unfinished(read()) ? FINISH : ''),
-    text: () => withTimes(mf.getValue('ascii-math')),
+    problem: () => (pad.unfinished(read(), letters) ? FINISH : ''),
+    text,
     focus: () => mf.focus(),
     typed: () => false, // the line reads its own keys
   };
@@ -409,12 +549,12 @@ const tally = form?.querySelector('.tally');
 const pads = [];
 
 async function mountPad(answer) {
-  const { pad: kind, letters: printed } = answer.dataset;
+  const { pad: kind, letters: printed, items } = answer.dataset;
   const letters = printed ? printed.split(' ') : [];
   const input = answer.querySelector('input');
   const result = answer.querySelector('.result');
   const changed = () => { result.textContent = ''; tally.textContent = ''; };
-  const pad = kind === 'expression' ? await expressionPad(letters, changed)
+  const pad = LINES[kind] ? await mathsPad(kind, letters, Number(items), changed)
     : kind === 'words' ? wordsPad(changed) : boxesPad(LAYOUTS[kind](letters), changed);
 
   const label = answer.querySelector('label');

@@ -75,8 +75,14 @@ def source_params() -> dict:
     return solve(3, 1, 5, 1)
 
 
-def _step(kind: str, key: str, part: str, marks: int = 1) -> dict:
-    return {"kind": kind, "marks_possible": marks, "param_key": key, "part": part}
+def _step(kind: str, key: str, part: str, marks: int = 1, **pad: str) -> dict:
+    return {
+        "kind": kind,
+        "marks_possible": marks,
+        "param_key": key,
+        "part": part,
+        **pad,
+    }
 
 
 log_inverse_shifted_range = Problem(
@@ -87,12 +93,26 @@ log_inverse_shifted_range = Problem(
     problem_spec=_gen,
     # six answer marks of the 10; the swap and the sketch by hand
     verifier_spec=[
-        _step("symbolic_equality", "t", "t"),
-        _step("symbolic_equality", "A", "intercept"),
-        _step("symbolic_equality", "inverse", "inverse"),
-        _step("symbolic_equality", "asymptote", "asymptote"),
+        _step("symbolic_equality", "t", "t", pad="number"),
+        _step("symbolic_equality", "A", "intercept", pad="point"),
+        _step(
+            "symbolic_equality",
+            "inverse",
+            "inverse",
+            pad="expression",
+            asks="$y$",
+            letters="x",
+        ),
+        _step("symbolic_equality", "asymptote", "asymptote", pad="number", asks="$y$"),
         # the memo's two ticks are both on the interval
-        _step("set_solution", "shifted_range", "shifted_range", marks=2),
+        _step(
+            "set_solution",
+            "shifted_range",
+            "shifted_range",
+            marks=2,
+            pad="interval",
+            letters="y",
+        ),
     ],
     corpus_anchor=CorpusAnchor(paper="2025 November P1", question="4", marks=10),
 )

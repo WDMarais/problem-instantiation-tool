@@ -12,7 +12,13 @@ Where one question takes several answers, a step's ``asks`` says which one goes 
 box ("the number of terms", "$d$"), in words that could be said of any draw.
 
 An expression pad's letters do come from the draw, but from its question: every letter
-the question prints, whether or not the answer has it.
+the question prints, whether or not the answer has it. Where that is a compound's whole
+stem (points A to D, f, g and h), a step names its own ``letters``: the type's, so the
+same on every draw. An interval pad always names its one letter.
+
+A line of maths takes so many items (``items_in``) and no more: ``MAX_ITEMS``, or the
+step's own ``items`` where the type's right answers run past half of that. It is the
+type's too, so it says nothing of the draw's answer.
 """
 
 from __future__ import annotations
@@ -29,7 +35,29 @@ CLOCK = "clock"  # hours and minutes of a 24-hour time
 DIFFERENCE = "difference"  # hours, minutes, ahead or behind
 NAMED = "named"  # a number for each of the question's letters
 WORDS = "words"  # number words
-PADS = frozenset({NUMBER, EXPRESSION, RATIO, CLOCK, DIFFERENCE, NAMED, WORDS})
+POINT = "point"  # a point's two coordinates
+INTERVAL = "interval"  # the values of one letter: x < 2 or x >= 5, x not 1, all real
+SOLUTIONS = "solutions"  # one value or several, with "or" between
+LOG = "log"  # an expression, with a log to any base
+PADS = frozenset(
+    {
+        NUMBER,
+        EXPRESSION,
+        RATIO,
+        CLOCK,
+        DIFFERENCE,
+        NAMED,
+        WORDS,
+        POINT,
+        INTERVAL,
+        SOLUTIONS,
+        LOG,
+    }
+)
+
+# the pads that are a free line of maths; the others are boxes of so many digits
+LINES = frozenset({EXPRESSION, INTERVAL, SOLUTIONS, LOG})
+MAX_ITEMS = 20  # twice what nearly every right answer takes
 
 _PAD_OF_KIND = {
     "one_of": NUMBER,
@@ -42,9 +70,18 @@ _PAD_OF_KIND = {
 }
 
 
+# the only kind a pad's text is read for; a pad not named here fits any kind that
+# doesn't decide its own
+_KIND_OF_PAD = {
+    INTERVAL: "set_solution",
+    SOLUTIONS: "set_equality",
+    POINT: "symbolic_equality",
+}
+
+
 class PadSpecError(ProblemEngineError):
-    """A step names a pad that doesn't exist, or one its kind already decides. An
-    authoring bug in the content."""
+    """A step names a pad that doesn't exist, one its kind already decides or can't
+    take, or letters or items that pad has no use for. A bug in the content."""
 
 
 def pad_of(step: dict) -> str | None:
@@ -57,6 +94,43 @@ def pad_of(step: dict) -> str | None:
         raise PadSpecError(f"no pad {given!r}; one of {sorted(PADS)}")
     if kind in _PAD_OF_KIND:
         raise PadSpecError(f"a {kind!r} step's pad is {_PAD_OF_KIND[kind]!r} already")
+    if _KIND_OF_PAD.get(given, kind) != kind:
+        raise PadSpecError(f"a {given!r} pad answers no {kind!r} step")
+    return given
+
+
+def letters_of(step: dict, card: ProblemCard) -> list[str]:
+    """The letters a step's pad offers: its own, or the question's for an
+    expression or a value per letter."""
+    pad, given = pad_of(step), step.get("letters")
+    if given is None:
+        if pad == INTERVAL:
+            raise PadSpecError("an interval pad names the letter its values are of")
+        return printed_letters(card) if pad in (EXPRESSION, LOG, NAMED) else []
+    if pad not in (EXPRESSION, LOG, INTERVAL, SOLUTIONS):
+        raise PadSpecError(f"a {pad!r} pad has no letters")
+    if not re.fullmatch("[A-Za-z]+", given) or (pad == INTERVAL and len(given) != 1):
+        raise PadSpecError(f"letters {given!r} for a {pad!r} pad")
+    return list(given)
+
+
+# "sqrt", "log", "or" and "<=" are one item each. Brackets, times signs and spaces are
+# none: the editor and the reader write them differently, and they make no answer long
+_ITEM = re.compile(r"sqrt|log|or|[<>]=|[^\s()*_]")  # and ITEM in demo/static/pad.js
+
+
+def items_in(text: str) -> int:
+    """How many items an answer has, near enough one per key: ``-3x^2 + 18`` is 8."""
+    return len(_ITEM.findall(text.replace("**", "^")))
+
+
+def max_items(step: dict) -> int | None:
+    """The most items a step's line of maths takes, or None for any other pad."""
+    line, given = pad_of(step) in LINES, step.get("items")
+    if given is None:
+        return MAX_ITEMS if line else None
+    if not line or given <= MAX_ITEMS:
+        raise PadSpecError(f"items {given!r}: for a line of maths, over {MAX_ITEMS}")
     return given
 
 

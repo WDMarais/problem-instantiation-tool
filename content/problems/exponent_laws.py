@@ -185,7 +185,7 @@ exponent_variable_simplify = Problem(
     name="Simplify an exponential expression with a variable exponent",
     artifact_type="practice",
     problem_spec=_gen_variable_simplify,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 1},
+    verifier_spec={"kind": "symbolic_equality", "marks_possible": 1, "pad": "number"},
 )
 
 
@@ -269,7 +269,11 @@ exponent_algebraic_simplify = Problem(
     name="Simplify an expression with a negative fractional exponent",
     artifact_type="practice",
     problem_spec=_gen_algebraic_simplify,
-    verifier_spec={"kind": "symbolic_equality", "marks_possible": 1},
+    verifier_spec={
+        "kind": "symbolic_equality",
+        "marks_possible": 1,
+        "pad": "expression",
+    },
 )
 
 

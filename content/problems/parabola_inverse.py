@@ -103,8 +103,14 @@ def source_params() -> dict:
     return solve({"a": -6, "branch": "le"})
 
 
-def _step(kind: str, key: str, part: str, marks: int = 1) -> dict:
-    return {"kind": kind, "marks_possible": marks, "param_key": key, "part": part}
+def _step(kind: str, key: str, part: str, marks: int = 1, **pad: str) -> dict:
+    return {
+        "kind": kind,
+        "marks_possible": marks,
+        "param_key": key,
+        "part": part,
+        **pad,
+    }
 
 
 parabola_inverse = Problem(
@@ -116,9 +122,32 @@ parabola_inverse = Problem(
     # six answer marks of the 9: the quotient (3) and f′ (2), and f⁻¹ (1); the
     # restriction, the swap and the ± root are hand-marked lines
     verifier_spec=[
-        _step("symbolic_equality", "quotient", "first_principles", 3),
-        _step("symbolic_equality", "derivative", "first_principles", 2),
-        _step("symbolic_equality", "inverse", "inverse"),
+        _step(
+            "symbolic_equality",
+            "quotient",
+            "first_principles",
+            3,
+            pad="expression",
+            asks="the difference quotient, simplified",
+            letters="xh",
+        ),
+        _step(
+            "symbolic_equality",
+            "derivative",
+            "first_principles",
+            2,
+            pad="expression",
+            asks="$f'(x)$",
+            letters="x",
+        ),
+        _step(
+            "symbolic_equality",
+            "inverse",
+            "inverse",
+            pad="expression",
+            asks="$y$",
+            letters="x",
+        ),
     ],
     corpus_anchor=CorpusAnchor(paper="2024 Nov P1", question="8.3", marks=9),
 )

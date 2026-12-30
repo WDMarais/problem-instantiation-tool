@@ -157,9 +157,27 @@ exponential_equation_lead = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        {"kind": "set_equality", "marks_possible": 2, "param_key": "candidate_u"},
-        {"kind": "set_equality", "marks_possible": 1, "param_key": "valid_u"},
-        {"kind": "set_equality", "marks_possible": 1, "param_key": "x_roots"},
+        {
+            "kind": "set_equality",
+            "marks_possible": 2,
+            "param_key": "candidate_u",
+            "pad": "solutions",
+            "asks": "the roots of the quadratic equation",
+        },
+        {
+            "kind": "set_equality",
+            "marks_possible": 1,
+            "param_key": "valid_u",
+            "pad": "solutions",
+            "asks": "the roots the power can equal",
+        },
+        {
+            "kind": "set_equality",
+            "marks_possible": 1,
+            "param_key": "x_roots",
+            "pad": "solutions",
+            "asks": "$x$",
+        },
     ],
     corpus_anchor=CorpusAnchor(
         paper="2025 November P1",

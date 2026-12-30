@@ -260,8 +260,14 @@ def model(params: dict) -> ProblemModel:
     )
 
 
-def _step(kind: str, key: str, part: str, marks: int = 1) -> dict:
-    return {"kind": kind, "marks_possible": marks, "param_key": key, "part": part}
+def _step(kind: str, key: str, part: str, marks: int = 1, **pad: str) -> dict:
+    return {
+        "kind": kind,
+        "marks_possible": marks,
+        "param_key": key,
+        "part": part,
+        **pad,
+    }
 
 
 parabola_and_exponential = Problem(
@@ -274,15 +280,34 @@ parabola_and_exponential = Problem(
     # into these and hand-marked lines. ``monotone_set`` is the increasing or
     # decreasing set, whichever the instance asks.
     verifier_spec=[
-        _step("symbolic_equality", "d_x", "turning_point"),
-        _step("symbolic_equality", "d_y", "turning_point"),
-        _step("set_solution", "monotone_set", "monotone"),
-        _step("set_equality", "x_roots", "roots"),
-        _step("set_solution", "k_set", "k_roots", marks=2),
-        _step("set_solution", "range_set", "range"),
-        _step("symbolic_equality", "base", "base_q"),
-        _step("symbolic_equality", "q", "base_q"),
-        _step("symbolic_equality", "h_inverse", "h_inverse"),
+        _step(
+            "symbolic_equality",
+            "d_x",
+            "turning_point",
+            pad="number",
+            asks="the $x$-coordinate of D",
+        ),
+        _step(
+            "symbolic_equality",
+            "d_y",
+            "turning_point",
+            pad="number",
+            asks="the $y$-coordinate of D",
+        ),
+        _step("set_solution", "monotone_set", "monotone", pad="interval", letters="x"),
+        _step("set_equality", "x_roots", "roots", pad="solutions"),
+        _step("set_solution", "k_set", "k_roots", marks=2, pad="interval", letters="k"),
+        _step("set_solution", "range_set", "range", pad="interval", letters="y"),
+        _step("symbolic_equality", "base", "base_q", pad="number", asks="$a$"),
+        _step("symbolic_equality", "q", "base_q", pad="number", asks="$q$"),
+        _step(
+            "symbolic_equality",
+            "h_inverse",
+            "h_inverse",
+            pad="log",
+            asks="$y$",
+            letters="x",
+        ),
     ],
     corpus_anchor=CorpusAnchor(
         paper="2026 May/June P1",

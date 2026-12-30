@@ -231,8 +231,8 @@ def model(params: dict) -> ProblemModel:
     )
 
 
-def _step(kind: str, key: str, part: str) -> dict:
-    return {"kind": kind, "marks_possible": 1, "param_key": key, "part": part}
+def _step(kind: str, key: str, part: str, **pad: str) -> dict:
+    return {"kind": kind, "marks_possible": 1, "param_key": key, "part": part, **pad}
 
 
 parabola_and_line = Problem(
@@ -244,18 +244,55 @@ parabola_and_line = Problem(
     # Twelve answer-value steps; the paper layer splits each part's headline marks
     # into these and hand-marked method lines.
     verifier_spec=[
-        _step("set_equality", "x_roots", "intercepts"),
-        _step("symbolic_equality", "d_x", "turning_point"),
-        _step("symbolic_equality", "d_y", "turning_point"),
-        _step("set_solution", "range_set", "range"),
-        _step("symbolic_equality", "g_slope", "g"),
-        _step("symbolic_equality", "g_expr", "g"),
-        _step("set_solution", "f_vs_g_set", "f_vs_g"),
-        _step("symbolic_equality", "max_distance", "max_distance"),
-        _step("symbolic_equality", "t_x", "tangent_point"),
-        _step("symbolic_equality", "t_y", "tangent_point"),
-        _step("symbolic_equality", "k_tangent", "k_tangent"),
-        _step("set_solution", "k_two_set", "k_two_meets"),
+        _step("set_equality", "x_roots", "intercepts", pad="solutions"),
+        _step(
+            "symbolic_equality",
+            "d_x",
+            "turning_point",
+            pad="number",
+            asks="the $x$-coordinate of D",
+        ),
+        _step(
+            "symbolic_equality",
+            "d_y",
+            "turning_point",
+            pad="number",
+            asks="the $y$-coordinate of D",
+        ),
+        _step("set_solution", "range_set", "range", pad="interval", letters="y"),
+        _step(
+            "symbolic_equality",
+            "g_slope",
+            "g",
+            pad="number",
+            asks="the gradient of $g$",
+        ),
+        _step(
+            "symbolic_equality",
+            "g_expr",
+            "g",
+            pad="expression",
+            asks="$g(x)$",
+            letters="x",
+        ),
+        _step("set_solution", "f_vs_g_set", "f_vs_g", pad="interval", letters="x"),
+        _step("symbolic_equality", "max_distance", "max_distance", pad="number"),
+        _step(
+            "symbolic_equality",
+            "t_x",
+            "tangent_point",
+            pad="number",
+            asks="the $x$-coordinate",
+        ),
+        _step(
+            "symbolic_equality",
+            "t_y",
+            "tangent_point",
+            pad="number",
+            asks="the $y$-coordinate",
+        ),
+        _step("symbolic_equality", "k_tangent", "k_tangent", pad="number"),
+        _step("set_solution", "k_two_set", "k_two_meets", pad="interval", letters="k"),
     ],
     corpus_anchor=CorpusAnchor(
         paper="2024 May/June P1",

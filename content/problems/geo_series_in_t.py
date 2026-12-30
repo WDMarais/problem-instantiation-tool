@@ -137,7 +137,7 @@ geo_series_in_t = Problem(
     verifier_spec=[
         _step("r", "term", pad="number", asks="$r$"),
         # up to 19 digits as a fraction: typed as a power
-        _step("term", "term", pad="expression", asks="the term"),
+        _step("term", "term", pad="expression", items=50, asks="the term"),
         _step("s_inf", "s_inf", pad="number"),
     ],
     corpus_anchor=CorpusAnchor(paper="2025 November P1", question="2.1", marks=8),

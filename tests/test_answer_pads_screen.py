@@ -48,6 +48,11 @@ FAMILIES = [
     "arith_terms_in_x",
     "geo_series_sigma",
     "interleaved_sequences_in_x",
+    # functions: intervals and unions, x not a value, several values, a point, a log
+    "exponential_equation_lead",
+    "hyperbola_and_line",
+    "log_inverse_shifted_range",
+    "exponential_and_line",
 ]
 SEEDS = (1, 2, 3)
 
@@ -148,6 +153,25 @@ def _sum_keys(expr) -> list[str]:
     return typed[1:] if typed[0] == "+" else typed
 
 
+def _bound_keys(value: str) -> list[str]:
+    """A number on a line of maths: a fraction's bottom is reached by an arrow."""
+    f = Fraction(value)
+    sign = ["-"] if f < 0 else []
+    if f.denominator == 1:
+        return [*sign, *str(abs(f.numerator))]
+    top, bottom = str(abs(f.numerator)), str(f.denominator)
+    return [*sign, "fraction", *top, "right", *bottom, "right"]
+
+
+def _log_keys(expr) -> list[str]:
+    """``-log(x)/log(3)`` as minus log to base 3 of x."""
+    x = sympy.Symbol("x")
+    size = 1 / abs(expr.coeff(sympy.log(x)))
+    base = sympy.nsimplify(sympy.exp(size))
+    minus = expr.coeff(sympy.log(x)) < 0
+    return [*(["-"] if minus else []), "log", *_bound_keys(str(base)), "right", "x"]
+
+
 def _give(answer, pad: str, expected: str, *, mixed: bool = False) -> None:
     """Tap *expected* (the reveal's wording) into *answer*'s pad."""
     _focus(answer)
@@ -173,6 +197,30 @@ def _give(answer, pad: str, expected: str, *, mixed: bool = False) -> None:
             field = answer.locator(".pad-named").nth(n)
             field.locator(".pad-cell").first.tap()
             _tap(answer, *_number_keys(value))
+    elif pad == "point":
+        for n, value in enumerate(re.findall(r"-?\d+(?:/\d+)?", first)):
+            if n:
+                answer.locator(".pad-cell").last.tap()
+            _tap(answer, *_number_keys(value))
+    elif pad == "solutions":
+        for n, value in enumerate(expected.split(" or ")):
+            _tap(answer, *(["or"] if n else []), *_bound_keys(value))
+    elif pad == "interval":
+        for part in re.findall(r"or|[a-z](?![a-z])|∈ ℝ|[<>≤≥=≠]|-?[\d/]+", expected):
+            if re.fullmatch(r"-?[\d/]+", part):
+                _tap(answer, *_bound_keys(part))
+            elif part == "x":  # the pad's own letter, whichever it is
+                answer.locator(".letters .pad-key").first.tap()
+            else:
+                _tap(answer, "real" if part == "∈ ℝ" else part)
+    elif pad == "log":
+        _tap(answer, *_log_keys(sympy.sympify(first)))
+    elif power := re.fullmatch(r"\(?(\d+)(?:/(\d+)\))?\*\*x", first):
+        if power[2]:
+            _tap(answer, "brackets", *_bound_keys(f"{power[1]}/{power[2]}"), "right")
+        else:
+            _tap(answer, *power[1])
+        _tap(answer, "power", "x")
     elif pad == "words":
         _tap(answer, *re.findall(r"[a-z]+", first))
     elif "(" in first:  # 5*(6*x - 5)
@@ -250,6 +298,12 @@ def test_an_expression_key_that_cant_come_next_does_nothing(phone):
         ("factorise_common_factor", ["3", "x", "+"], "Finish"),
         ("factorise_common_factor", ["3", "fraction"], "Finish"),
         ("factorise_common_factor", ["root"], "Finish"),
+        ("hyperbola_and_line", ["x"], "Finish"),
+        ("hyperbola_and_line", ["x", "<"], "Finish"),
+        ("hyperbola_and_line", ["3", "<", "x", "≤"], "Finish"),
+        ("hyperbola_and_line", ["x", "<", "3", "or"], "Finish"),
+        ("exponential_equation", ["3", "or"], "Finish"),
+        ("exponential_equation", ["3", "or", "-"], "Finish"),
         ("time_zone_difference", ["7", "next", "5"], "two digits"),
         ("time_zone_difference", ["2", "5", "1", "0"], "24-hour"),
     ],
@@ -343,3 +397,86 @@ def test_the_keys_are_the_same_on_every_draw(phone):
             for seed in SEEDS
         }
         assert len(seen) == 1
+
+
+def test_an_interval_key_that_cant_come_next_does_nothing(phone):
+    answer = _open(phone, "hyperbola_and_line", 1).nth(6)
+    _focus(answer)
+    _tap(answer, "<", "or", "3", "≤", "≠", "x", "x", "3", ">", "<", "-", "5", "≠", "<")
+    assert _tex(answer) == r"3\le x<-5"
+    _tap(answer, "or", "or", "x", "real", "≠")  # neither is a piece among others
+    assert _tex(answer).endswith("x")
+    _tap(answer, "delete", "delete")
+    assert _tex(answer) == r"3\le x<-5"
+
+
+def test_a_wrong_first_bound_can_be_replaced(phone):
+    answer = _open(phone, "hyperbola_and_line", 1).nth(6)
+    _focus(answer)
+    _tap(answer, "3", "<", "x", "left", "left", "delete", "4")
+    assert _tex(answer) == "4<x"
+
+
+def test_deleting_one_bracket_takes_both(phone):
+    (answer,) = _open(phone, "factorise_common_factor", 3).all()
+    _focus(answer)
+    _tap(answer, "5", "brackets", "6", "x", "right", "delete")
+    assert _tex(answer) == "56x"
+    _tap(answer, "delete", "delete", "brackets", "7", "x")
+    assert _tex(answer) == r"5\left(7x\right)"
+
+
+def test_a_log_is_always_of_a_bracket(phone):
+    answer = _open(phone, "exponential_and_line", 1).nth(7)
+    _focus(answer)
+    _tap(answer, "log", "3")
+    _check(phone)
+    assert "Finish" in answer.locator(".result").inner_text()
+    _tap(answer, "right", "x", "right", "delete")  # log base 3 of x, or base 3x?
+    _check(phone)
+    assert "Finish" in answer.locator(".result").inner_text()
+
+
+@pytest.mark.parametrize(
+    "problem_id, n, typed, tex",
+    [
+        (
+            "hyperbola_and_line",
+            6,
+            "3<x<=5ox>=7",
+            r"3<x\le5\operatorname{\mathrm{or}}x\ge7",
+        ),
+        ("exponential_equation", 0, "2o-6", r"2\operatorname{\mathrm{or}}-6"),
+    ],
+)
+def test_or_and_the_signs_can_be_typed(phone, problem_id, n, typed, tex):
+    answer = _open(phone, problem_id, 1).nth(n)
+    _focus(answer)
+    phone.wait_for_timeout(400)  # a person takes longer from a tap to a key
+    phone.keyboard.type(typed, delay=20)
+    assert _tex(answer) == tex
+
+
+def test_a_question_about_a_graph_shows_it(phone):
+    _open(phone, "hyperbola_and_line", 1)
+    assert phone.locator(".slot-graph svg").count() == 1
+
+
+def test_a_fraction_after_a_sign_starts_empty(phone):
+    answer = _open(phone, "hyperbola_and_line", 1).nth(6)
+    _focus(answer)
+    _tap(answer, "x", "≤", "fraction", "1", "right", "2", "right", "or")
+    _tap(answer, "x", ">", "3", "fraction", "2")  # 3 is taken as its top
+    assert _tex(answer) == r"x\le\frac12\operatorname{\mathrm{or}}x>\frac32"
+
+
+def test_a_full_line_takes_no_more_keys_but_can_be_changed(phone):
+    (answer,) = _open(phone, "factorise_common_factor", 1).all()
+    _focus(answer)
+    _tap(answer, "brackets", *"1234567890" * 2, "5", "x", "+")
+    full = _tex(answer)
+    assert full == r"\left(12345678901234567890\right)"
+    _tap(answer, "delete", "delete", "7", "x", "+")
+    assert _tex(answer) == r"\left(1234567890123456787x\right)"
+    _check(phone)  # and what fits the pad is marked, not refused
+    assert "Not right" in answer.locator(".result").inner_text()

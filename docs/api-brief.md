@@ -200,7 +200,7 @@ Values are typed as a student of the type's syllabus writes them, not in SymPy
 notation, and `notation` in the reply says which it read with. For an NSC type
 (`"nsc"`): `2,5` or `2.5`, `121°`, `x = …` (its right-hand side), `√60`; a point
 `(3 ; 4)`; solutions `x = 2 or x = 6`; an interval `x ∈ (−3 ; −1]`, `[2 ; ∞)`,
-`−3 < x < −1`, `x ≤ 180`, pieces joined by `or` or `∪`. For a Cambridge type, IGCSE
+`−3 < x < −1`, `x ≤ 180`, pieces joined by `or` or `∪`, or `x ≠ 1` or `x ∈ ℝ` alone. For a Cambridge type, IGCSE
 0580 or 0625 (`"cambridge"`), the decimal mark is a point, so the comma separates:
 `2.5`, a point `(3, 4)`, solutions `x = 2, x = 6`, an interval `[2, 5)`; `;` still
 reads there, and a comma inside a number (`2,5`) is `unreadable`. Both read `⩽`
@@ -331,7 +331,7 @@ nothing, not even the token.
 | `problem_id` | at most 100 characters, one of the library's ids (`404`) |
 | `seed` | a whole number, at least 1; a seed whose draw the type's own check refuses is a `422` |
 | `answers` | a list, one entry per graded step in `answer_format` order (at most 30; the largest type has 14) |
-| `answers[i].value` | a string or a number, read by a whitelist (numbers, one-letter names, `+ − × ÷`, powers, brackets, `sqrt`, e-notation such as `1e-5`), never evaluated; text outside it scores as unreadable (`value_read: false`). Inside it, at most 200 characters, 60 digits in one number, nesting 20 deep, powers with numerator and denominator at most 10 and no power of a power, and at most about 200 terms when expanded (`(a+b+c+d)**10` is 286). A step of kind `ratio` takes `3 : 4` instead: whole numbers with `:` between, matched by a pattern, under the same length and digits limits. One of kind `number_words` takes a whole number written in words (`twelve thousand and six`), compared letter by letter, at most 200 characters. One of kind `clock_time` takes a time of day (`21 45`, `21:45`, `2145` or `9:45 pm`), and one of kind `time_difference` a length of time with `ahead` or `behind` (`4 hours 30 minutes ahead`, `4.5 h ahead`, `270 min ahead`); the right length without the right word earns all but one of its marks. Any other word beside them leaves the answer unread. A step of kind `one_of` takes one number, any of several being right; `reveal` lists them all (`3051 or 3105 or 3150`). One of kind `common_factor` takes a number and a bracket (`3(3x + 4)`), and an equal expression not fully factorised earns nothing. One of kind `named_values` takes a value per letter in one answer (`x = 4, y = -2`): all right earns every mark; one right, or a pair that satisfies one of the equations, earns one |
+| `answers[i].value` | a string or a number, read by a whitelist (numbers, one-letter names, `+ − × ÷`, powers, brackets, `sqrt`, e-notation such as `1e-5`), never evaluated; text outside it scores as unreadable (`value_read: false`). Inside it, at most 200 characters, 60 digits in one number, nesting 20 deep, powers with numerator and denominator at most 12 and no power of a power, and at most about 200 terms when expanded (`(a+b+c+d)**10` is 286). A step of kind `ratio` takes `3 : 4` instead: whole numbers with `:` between, matched by a pattern, under the same length and digits limits. One of kind `number_words` takes a whole number written in words (`twelve thousand and six`), compared letter by letter, at most 200 characters. One of kind `clock_time` takes a time of day (`21 45`, `21:45`, `2145` or `9:45 pm`), and one of kind `time_difference` a length of time with `ahead` or `behind` (`4 hours 30 minutes ahead`, `4.5 h ahead`, `270 min ahead`); the right length without the right word earns all but one of its marks. Any other word beside them leaves the answer unread. A step of kind `one_of` takes one number, any of several being right; `reveal` lists them all (`3051 or 3105 or 3150`). One of kind `common_factor` takes a number and a bracket (`3(3x + 4)`), and an equal expression not fully factorised earns nothing. One of kind `named_values` takes a value per letter in one answer (`x = 4, y = -2`): all right earns every mark; one right, or a pair that satisfies one of the equations, earns one. One of kind `set_equality` takes its values (`x = 2 or x = 6`) or points (`(1 ; 2) or (3 ; 4)`), one of kind `set_solution` an interval, a union (`x < 2 or x ≥ 5`), `x ≠ 1`, `x ∈ ℝ` or single values, and one whose `pad` is `point` a point (`(3 ; 4)`). A value may hold logs (`log_2(x)`, `log 5` to base 10) and powers of a number with a letter in them (`2^(x - 1)`): at most 3 of the two together, none inside another, and at most about 40 terms with them. A step whose `answer_format` has a `max_items` takes an answer of at most that many: digits, letters, signs and points, with `sqrt`, a log and `or` one each, and brackets, times signs and spaces not counted. A longer one is a `422` |
 | `answers[i].reason` | free text, at most 300 characters, matched against the accepted wordings (substring matching, nothing run) |
 | `answers[i].reason_id` | a string; one off the menu is a wrong reason, not an error |
 | `reveal` | a boolean |
@@ -408,6 +408,26 @@ value in both, and the sub-part marks should add up to the headline.
 Newest first. The minor number moves when something is added or a request is newly
 refused; the major one would move if a request that worked were read differently,
 and none has been.
+
+### 2.4
+
+- `/grade` reads answers it could not before, in the notation `/check` takes. A step of
+  kind `set_equality` takes several values (`x = 2 or x = 6`) or points; one of kind
+  `set_solution` an interval or a union (`x < 2 or x ≥ 5`). Both had taken a single
+  value only.
+- `x ≠ 1`, `x ∈ ℝ` and `x ∈ ℝ ; x ≠ 1` are intervals, in `/check` too.
+- A value may have a letter in a power (`2^(x - 1)`) and logs (`log_2(x)`,
+  `log_(1/3)(x)`; `log 5` is to base 10).
+- A power may go up to 12, from 10: a right answer to one type is `2/x^12`.
+- `answer_format` has four new pads: `interval`, `solutions`, `point` (whose step takes
+  `(3 ; 4)`) and `log`.
+- `answer_format` has a `max_items` for each step answered on a line of maths (20, or
+  more where the type's answers are long), and `/grade` refuses a longer answer there.
+  It is `null` for every other step. This refuses text 2.3 took, all of it more than
+  twice as long as nearly any right answer.
+- `reveal` writes a set as it is typed: `2 or 6`, not `frozenset({2, 6})`.
+- A fix: a right answer in `x` to `exponent_algebraic_simplify`, which says `x > 0`,
+  was marked wrong.
 
 ### 2.3
 

@@ -107,10 +107,50 @@ def _sympy_equal(a: Any, b: Any) -> bool:
     if isinstance(pa, tuple) or isinstance(pb, tuple):
         return _coordinatewise(pa, pb, _sympy_equal)
     try:
-        diff = sympy.simplify(_to_sympy(a) - _to_sympy(b))
-        return diff == 0
+        sa, sb = _to_sympy(a), _to_sympy(b)
+        diff = sa - sb
+        if diff == 0:
+            return True
+        # the cheap answers first: simplify tries many rewritings, and on a long
+        # wrong answer costs a thousand times what two sample values do
+        if _differ_at_a_sample(sa, sb):
+            return False
+        return sympy.expand(diff) == 0 or sympy.simplify(diff) == 0
     except Exception:
         return a == b
+
+
+# Where two expressions are compared: a value per letter, in order. Not round numbers,
+# at which different expressions can agree (x^2 and 2x at 2).
+_SAMPLES = (sympy.Rational(37, 13), sympy.Rational(71, 29), sympy.Rational(53, 11))
+_SAMPLE_DIGITS = 30
+_SAMPLE_GAP = sympy.Float("1e-12")  # far past what is lost in 30 digits
+
+
+def _differ_at_a_sample(a: sympy.Basic, b: sympy.Basic) -> bool:
+    """Whether ``a`` and ``b`` have clearly different values at a sample point, so
+    can't be equal: 2x + 3 and 2x + 5 at x = 37/13 are 8.69 and 10.69.
+
+    Only ever a "no". Agreeing at the point, or having no value there, proves
+    nothing and is False, for the caller to settle exactly.
+    """
+    if not (isinstance(a, sympy.Expr) and isinstance(b, sympy.Expr)):
+        return False
+    letters = sorted(a.free_symbols | b.free_symbols, key=str)
+    at = {}
+    for i, letter in enumerate(letters):
+        value = _SAMPLES[i % len(_SAMPLES)] + i // len(_SAMPLES)
+        # a letter declared a whole number or negative is sampled as one
+        if letter.is_integer:
+            value = sympy.Integer(5 + 2 * i)
+        at[letter] = -value if letter.is_negative else value
+    # the exact fraction goes in, and rounding comes last: rounded first, 1/(x - 37/13)
+    # has a huge value where it has none
+    va, vb = (e.subs(at).evalf(_SAMPLE_DIGITS) for e in (a, b))
+    if not all(v.is_number and v.is_finite for v in (va, vb)):
+        return False
+    gap = abs(va - vb)
+    return bool(gap > _SAMPLE_GAP * max(1, abs(va), abs(vb)))
 
 
 # The shapes an answer can be *required* to have, each a test on the top node of its

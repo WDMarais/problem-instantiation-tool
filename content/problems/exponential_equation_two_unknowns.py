@@ -161,8 +161,20 @@ exponential_equation_two_unknowns = Problem(
     problem_spec=_gen,
     verifier_spec=[
         # m and n together are one mark, as in the memo
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "mn"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "answer"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "mn",
+            "pad": "point",
+            "asks": "$m$ and $n$, as $(m;\\ n)$",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "answer",
+            "pad": "number",
+            "asks": "$m + n$",
+        },
     ],
     corpus_anchor=CorpusAnchor(paper="2023 Nov P1", question="1.3", marks=4),
 )

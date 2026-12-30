@@ -254,8 +254,14 @@ def model(params: dict) -> ProblemModel:
     )
 
 
-def _step(kind: str, key: str, part: str, marks: int = 1) -> dict:
-    return {"kind": kind, "marks_possible": marks, "param_key": key, "part": part}
+def _step(kind: str, key: str, part: str, marks: int = 1, **pad: str) -> dict:
+    return {
+        "kind": kind,
+        "marks_possible": marks,
+        "param_key": key,
+        "part": part,
+        **pad,
+    }
 
 
 hyperbola_and_line = Problem(
@@ -267,14 +273,45 @@ hyperbola_and_line = Problem(
     # Nine answer-value marks; the paper layer splits each part's headline marks
     # into these and hand-marked method lines.
     verifier_spec=[
-        _step("set_solution", "domain_set", "domain"),
-        _step("symbolic_equality", "b_y", "B"),
-        _step("symbolic_equality", "a_x", "A"),
-        _step("symbolic_equality", "h_expr", "h"),
-        _step("symbolic_equality", "gh_x", "g_h"),
-        _step("symbolic_equality", "gh_y", "g_h"),
-        _step("set_solution", "f_plus_g_set", "f_plus_g", marks=2),
-        _step("set_equality", "k_set", "k_area"),
+        _step("set_solution", "domain_set", "domain", pad="interval", letters="x"),
+        _step(
+            "symbolic_equality",
+            "b_y",
+            "B",
+            pad="number",
+            asks="the $y$-coordinate of B",
+        ),
+        _step(
+            "symbolic_equality",
+            "a_x",
+            "A",
+            pad="number",
+            asks="the $x$-coordinate of A",
+        ),
+        _step(
+            "symbolic_equality",
+            "h_expr",
+            "h",
+            pad="expression",
+            asks="$h(x)$",
+            letters="x",
+        ),
+        _step(
+            "symbolic_equality", "gh_x", "g_h", pad="number", asks="the $x$-coordinate"
+        ),
+        _step(
+            "symbolic_equality", "gh_y", "g_h", pad="number", asks="the $y$-coordinate"
+        ),
+        _step(
+            "set_solution",
+            "f_plus_g_set",
+            "f_plus_g",
+            marks=2,
+            pad="interval",
+            letters="x",
+            items=40,
+        ),
+        _step("set_equality", "k_set", "k_area", pad="solutions"),
     ],
     corpus_anchor=CorpusAnchor(
         paper="2026 May/June P1",
