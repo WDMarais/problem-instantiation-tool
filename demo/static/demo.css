@@ -38,16 +38,23 @@ body {
     display: flex; flex-direction: column;
 }
 
-/* The masthead is one line: what the site is, folded. Opening it shows the pitch,
-   the how-to, what's new and where to write; closed, the page starts at the tools. */
+/* The masthead is one line: what the site is. Opening it drops the pitch, the how-to,
+   what's new and where to write over the page, so nothing below moves. */
 .masthead {
+    position: relative;
     padding: 6px 20px; background: var(--panel);
     border-bottom: 1px solid var(--rule);
 }
 .about > summary { cursor: pointer; line-height: 1.3; }
 .masthead h1 { display: inline; font-size: 16px; line-height: 1.25; }
 .about-hint { margin-left: 10px; font: 13px var(--ui); color: var(--accent); }
-.about[open] > summary { margin-bottom: 6px; }
+.about-panel {
+    position: absolute; z-index: 30; top: calc(100% + 1px); left: 14px;  /* over the toolbar */
+    width: min(720px, calc(100vw - 28px)); max-height: 75vh; overflow-y: auto;
+    overscroll-behavior: contain; padding: 10px 16px 14px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 0 0 6px 6px;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 16%);
+}
 .masthead p { color: var(--muted); font-size: 13.5px; max-width: 80ch; margin-top: 2px; }
 .masthead .pitch { color: var(--ink); }
 .guide { margin-top: 8px; font: 13.5px/1.5 var(--ui); max-width: 80ch; }
@@ -58,6 +65,8 @@ body {
 .news ul { margin: 6px 0 4px; padding: 0; list-style: none; }
 .news li + li { margin-top: 6px; }
 .news time { color: var(--muted, #666); margin-right: 0.5em; }
+.news li ul { margin: 2px 0 0 1.4em; list-style: disc; }
+.news li li + li { margin-top: 3px; }
 .masthead .contact { font: 13px var(--ui); }
 .masthead a { color: var(--accent); }
 
@@ -260,6 +269,7 @@ button.doc:focus-visible { outline: 2px solid var(--accent); outline-offset: -2p
     .masthead h1 { font-size: 15px; }
     .about-hint { display: block; margin: 2px 0 0 1.1em; }
     .masthead .pitch { font-size: 13px; }
+    .about-panel { left: 8px; width: calc(100vw - 16px); max-height: 65vh; }
     .toolbar {
         position: sticky; top: 0; z-index: 10;
         padding: 6px 8px; gap: 6px; font-size: 12.5px;

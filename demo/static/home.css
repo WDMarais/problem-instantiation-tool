@@ -143,6 +143,8 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 .news h2 { font-size: 20px; margin-bottom: 8px; }
 .news ul { list-style: none; }
 .news li { padding: 8px 0; border-top: 1px solid var(--rule); font-size: 15.5px; color: var(--text); }
+.news li ul { padding-left: 1.2em; list-style: disc; }
+.news li li { padding: 3px 0; border-top: 0; }
 .news time {
     display: block; font: 600 12px/1.6 var(--ui); letter-spacing: .04em; color: var(--faint);
 }

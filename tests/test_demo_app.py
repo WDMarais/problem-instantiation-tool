@@ -1131,7 +1131,9 @@ def test_whats_new_lists_every_entry_on_the_landing_page_and_the_newest_in_the_t
     everything = dates(client.get("/home").text)
     in_tool = dates(client.get("/").text)
     assert len(everything) > NEWS_IN_TOOL
-    assert everything == sorted(everything, reverse=True)  # newest first
+    assert everything == sorted(
+        set(everything), reverse=True
+    )  # newest first, a day once
     assert in_tool == everything[:NEWS_IN_TOOL]
     assert 'href="/home#news-h"' in client.get("/").text
 

@@ -16,6 +16,7 @@ const chosen = document.getElementById('chosen');
 const menu = document.getElementById('menu');
 const slimDoc = document.getElementById('slim-doc');
 const more = document.getElementById('more');
+const about = document.querySelector('.about');
 let doc = null;  // views is empty on the reader's page, which shows one student
 let seed = null;
 let view = 'one';
@@ -118,10 +119,16 @@ chooser.addEventListener('click', () => setMenu(menu.hidden));
 more.addEventListener('click', () => setSlim(!document.documentElement.classList.contains('slim')));
 document.addEventListener('click', e => {
   if (!menu.hidden && !menu.contains(e.target) && !chooser.contains(e.target)) setMenu(false);
+  if (!about.contains(e.target)) about.open = false;
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!menu.hidden) { setMenu(false); chooser.focus(); }
+  if (about.open) { about.open = false; about.querySelector('summary').focus(); }
+});
+// a click in the paper stays in its frame; what the page sees is the focus going there
+window.addEventListener('blur', () => {
+  if (document.activeElement === frame) about.open = false;
 });
 // a new document keeps the variant number: it's the student's, as in a class set
 docs.forEach(b => b.addEventListener('click', () => { setMenu(false); show(b.dataset.doc, seed); }));
