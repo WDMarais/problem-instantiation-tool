@@ -307,6 +307,7 @@ MEANINGS: dict[str, str] = {
         "the two sides of the turning point, on each of which f is one-to-one"
     ),
     "inverse.swap_xy": "x = f(y): the right-hand side once x and y are swapped",
+    "inverse.y_subject": "y made the subject of x = my + c",
     "inverse.y_squared": "y² made the subject of x = ay²",
     "inverse.both_roots": "y = ±√(y²)",
     "inverse.pick_branch": "the root with f⁻¹ ≤ 0 or f⁻¹ ≥ 0, as asked",
@@ -373,6 +374,7 @@ MEANINGS: dict[str, str] = {
     "lines.right_triangle_area": (
         "a right-angled triangle's area from its two legs: ½ × leg × leg"
     ),
+    "lines.triangle_area": "a triangle's area from a side and the height onto it",
     "lines.angle_at_centre": (
         "the angle at the centre: twice the angle at the circumference on the same arc"
     ),

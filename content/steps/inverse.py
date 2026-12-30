@@ -42,6 +42,15 @@ def swap_xy(f) -> sympy.Expr:
     return f.subs(X, Y)
 
 
+def y_subject(swapped) -> sympy.Expr:
+    """y made the subject of x = my + c."""
+    line = sympy.Poly(swapped, Y)
+    if line.degree() != 1:
+        raise ValueError(f"x = {swapped} is not x = my + c")
+    m, c = line.all_coeffs()
+    return sympy.expand((X - c) / m)
+
+
 def y_squared(swapped) -> sympy.Expr:
     """y² made the subject of x = a·y²."""
     a = swapped.coeff(Y, 2)
@@ -69,6 +78,7 @@ OPS: dict[str, Op] = {
     "limit_h0": lambda quotient: (limit_h0(quotient),),
     "halves": lambda f: (halves(f),),
     "swap_xy": lambda f: (swap_xy(f),),
+    "y_subject": lambda swapped: (y_subject(swapped),),
     "y_squared": lambda swapped: (y_squared(swapped),),
     "both_roots": lambda square: (both_roots(square),),
     "pick_branch": lambda roots, branch: (pick_branch(roots, branch),),

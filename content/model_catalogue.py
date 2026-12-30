@@ -73,6 +73,7 @@ from content.problems import (
     hyperbola_from_graph,
     hyperbola_properties,
     interleaved_sequences_in_x,
+    line_and_inverse,
     line_gap_arrangement,
     line_order_gap_arrangement,
     linear_equation,
@@ -485,6 +486,7 @@ MODELS: dict[str, Family] = {
         sine_compound_equation.SCENARIOS,
     ),
     "sinusoid_and_tan": Family(sinusoid_and_tan.model, sinusoid_and_tan.OPS),
+    "line_and_inverse": Family(line_and_inverse.model, line_and_inverse.OPS),
     "log_exp_convert": Family(
         log_exp_convert.model, log_exp_convert.OPS, log_exp_convert.SCENARIOS
     ),

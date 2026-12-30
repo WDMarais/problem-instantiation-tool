@@ -1,0 +1,6001 @@
+{
+ "0": {
+  "canonicals": [
+   "1",
+   "2*x - 2",
+   "2",
+   "2",
+   "sqrt(5)",
+   "3/2"
+  ],
+  "card": {
+   "display_math": "g(x) = \\frac{1}{2}x + 1",
+   "graph_svg": "541a96e93f19972b",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 1 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{1}{2}y + 1 \\quad \\text{(swap } x \\text{ and } y)",
+      "\\frac{1}{2}y = x - 1",
+      "y = 2x - 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\frac{1}{2}x + 1 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{1}{2}x = -1",
+      "x = 2",
+      "y = 2, \\quad A(2;\\ 2)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(2 - 0)^2 + (2 - 1)^2} = \\sqrt{5}",
+      "AB = \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(1;\\ 0), \\quad BC = \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (\\frac{1}{2};\\ \\frac{1}{2})",
+      "h = \\sqrt{AB^2 - \\left(\\frac{\\sqrt{2}}{2}\\right)^2} = \\sqrt{5 - \\frac{1}{2}} = \\frac{3 \\sqrt{2}}{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times \\sqrt{2} \\times \\frac{3 \\sqrt{2}}{2}",
+      "= \\frac{3}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = \\frac{1}{2}x + 1",
+   "graph_svg": "541a96e93f19972b",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 1 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = 2x - 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 2, \\quad A(2;\\ 2)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{3}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "2",
+    "2"
+   ],
+   "B": [
+    0,
+    "1"
+   ],
+   "C": [
+    "1",
+    0
+   ],
+   "a_x": "2",
+   "a_y": "2",
+   "ab": "sqrt(5)",
+   "area": "3/2",
+   "b_y": "1",
+   "bc": "sqrt(2)",
+   "c": "1",
+   "g_inv": "2*x - 2",
+   "height": "3*sqrt(2)/2",
+   "m": "1/2",
+   "mid": [
+    "1/2",
+    "1/2"
+   ],
+   "swapped": "y/2 + 1"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "-8",
+   "x/3 + 8/3",
+   "4",
+   "4",
+   "4*sqrt(10)",
+   "64"
+  ],
+  "card": {
+   "display_math": "g(x) = 3x - 8",
+   "graph_svg": "1cd9dd05d68e12d9",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -8 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = 3y - 8 \\quad \\text{(swap } x \\text{ and } y)",
+      "3y = x + 8",
+      "y = \\frac{1}{3}x + \\frac{8}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "3x - 8 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "2x = 8",
+      "x = 4",
+      "y = 4, \\quad A(4;\\ 4)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(4 - 0)^2 + (4 - \\left(-8\\right))^2} = \\sqrt{160}",
+      "AB = 4 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-8;\\ 0), \\quad BC = 8 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (-4;\\ -4)",
+      "h = \\sqrt{AB^2 - \\left(4 \\sqrt{2}\\right)^2} = \\sqrt{160 - 32} = 8 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 8 \\sqrt{2} \\times 8 \\sqrt{2}",
+      "= 64 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = 3x - 8",
+   "graph_svg": "1cd9dd05d68e12d9",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -8 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{1}{3}x + \\frac{8}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 4, \\quad A(4;\\ 4)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 4 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 64 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "4",
+    "4"
+   ],
+   "B": [
+    0,
+    "-8"
+   ],
+   "C": [
+    "-8",
+    0
+   ],
+   "a_x": "4",
+   "a_y": "4",
+   "ab": "4*sqrt(10)",
+   "area": "64",
+   "b_y": "-8",
+   "bc": "8*sqrt(2)",
+   "c": "-8",
+   "g_inv": "x/3 + 8/3",
+   "height": "8*sqrt(2)",
+   "m": "3",
+   "mid": [
+    "-4",
+    "-4"
+   ],
+   "swapped": "3*y - 8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-12",
+   "-3*x - 36",
+   "-9",
+   "-9",
+   "3*sqrt(10)",
+   "36"
+  ],
+  "card": {
+   "display_math": "g(x) = -\\frac{1}{3}x - 12",
+   "graph_svg": "06657c6233819c6d",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -12 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -\\frac{1}{3}y - 12 \\quad \\text{(swap } x \\text{ and } y)",
+      "-\\frac{1}{3}y = x + 12",
+      "y = -3x - 36"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-\\frac{1}{3}x - 12 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{4}{3}x = 12",
+      "x = -9",
+      "y = -9, \\quad A(-9;\\ -9)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-9 - 0)^2 + (-9 - \\left(-12\\right))^2} = \\sqrt{90}",
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-12;\\ 0), \\quad BC = 12 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (-6;\\ -6)",
+      "h = \\sqrt{AB^2 - \\left(6 \\sqrt{2}\\right)^2} = \\sqrt{90 - 72} = 3 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 12 \\sqrt{2} \\times 3 \\sqrt{2}",
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -\\frac{1}{3}x - 12",
+   "graph_svg": "06657c6233819c6d",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -12 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -3x - 36"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -9, \\quad A(-9;\\ -9)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-9",
+    "-9"
+   ],
+   "B": [
+    0,
+    "-12"
+   ],
+   "C": [
+    "-12",
+    0
+   ],
+   "a_x": "-9",
+   "a_y": "-9",
+   "ab": "3*sqrt(10)",
+   "area": "36",
+   "b_y": "-12",
+   "bc": "12*sqrt(2)",
+   "c": "-12",
+   "g_inv": "-3*x - 36",
+   "height": "3*sqrt(2)",
+   "m": "-1/3",
+   "mid": [
+    "-6",
+    "-6"
+   ],
+   "swapped": "-y/3 - 12"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "12",
+   "24 - 2*x",
+   "8",
+   "8",
+   "4*sqrt(5)",
+   "24"
+  ],
+  "card": {
+   "display_math": "g(x) = -\\frac{1}{2}x + 12",
+   "graph_svg": "623b08046eedb76b",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 12 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -\\frac{1}{2}y + 12 \\quad \\text{(swap } x \\text{ and } y)",
+      "-\\frac{1}{2}y = x - 12",
+      "y = -2x + 24"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-\\frac{1}{2}x + 12 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{3}{2}x = -12",
+      "x = 8",
+      "y = 8, \\quad A(8;\\ 8)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(8 - 0)^2 + (8 - 12)^2} = \\sqrt{80}",
+      "AB = 4 \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(12;\\ 0), \\quad BC = 12 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (6;\\ 6)",
+      "h = \\sqrt{AB^2 - \\left(6 \\sqrt{2}\\right)^2} = \\sqrt{80 - 72} = 2 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 12 \\sqrt{2} \\times 2 \\sqrt{2}",
+      "= 24 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -\\frac{1}{2}x + 12",
+   "graph_svg": "623b08046eedb76b",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 12 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -2x + 24"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 8, \\quad A(8;\\ 8)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 4 \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 24 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "8",
+    "8"
+   ],
+   "B": [
+    0,
+    "12"
+   ],
+   "C": [
+    "12",
+    0
+   ],
+   "a_x": "8",
+   "a_y": "8",
+   "ab": "4*sqrt(5)",
+   "area": "24",
+   "b_y": "12",
+   "bc": "12*sqrt(2)",
+   "c": "12",
+   "g_inv": "24 - 2*x",
+   "height": "2*sqrt(2)",
+   "m": "-1/2",
+   "mid": [
+    "6",
+    "6"
+   ],
+   "swapped": "12 - y/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "3",
+   "6 - 2*x",
+   "2",
+   "2",
+   "sqrt(5)",
+   "3/2"
+  ],
+  "card": {
+   "display_math": "g(x) = -\\frac{1}{2}x + 3",
+   "graph_svg": "623b08046eedb76b",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 3 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -\\frac{1}{2}y + 3 \\quad \\text{(swap } x \\text{ and } y)",
+      "-\\frac{1}{2}y = x - 3",
+      "y = -2x + 6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-\\frac{1}{2}x + 3 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{3}{2}x = -3",
+      "x = 2",
+      "y = 2, \\quad A(2;\\ 2)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(2 - 0)^2 + (2 - 3)^2} = \\sqrt{5}",
+      "AB = \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(3;\\ 0), \\quad BC = 3 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (\\frac{3}{2};\\ \\frac{3}{2})",
+      "h = \\sqrt{AB^2 - \\left(\\frac{3 \\sqrt{2}}{2}\\right)^2} = \\sqrt{5 - \\frac{9}{2}} = \\frac{\\sqrt{2}}{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 3 \\sqrt{2} \\times \\frac{\\sqrt{2}}{2}",
+      "= \\frac{3}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -\\frac{1}{2}x + 3",
+   "graph_svg": "623b08046eedb76b",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 3 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -2x + 6"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 2, \\quad A(2;\\ 2)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{3}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "2",
+    "2"
+   ],
+   "B": [
+    0,
+    "3"
+   ],
+   "C": [
+    "3",
+    0
+   ],
+   "a_x": "2",
+   "a_y": "2",
+   "ab": "sqrt(5)",
+   "area": "3/2",
+   "b_y": "3",
+   "bc": "3*sqrt(2)",
+   "c": "3",
+   "g_inv": "6 - 2*x",
+   "height": "sqrt(2)/2",
+   "m": "-1/2",
+   "mid": [
+    "3/2",
+    "3/2"
+   ],
+   "swapped": "3 - y/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "-3",
+   "x/4 + 3/4",
+   "1",
+   "1",
+   "sqrt(17)",
+   "15/2"
+  ],
+  "card": {
+   "display_math": "g(x) = 4x - 3",
+   "graph_svg": "1d665a9c134740b3",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -3 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = 4y - 3 \\quad \\text{(swap } x \\text{ and } y)",
+      "4y = x + 3",
+      "y = \\frac{1}{4}x + \\frac{3}{4}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "4x - 3 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "3x = 3",
+      "x = 1",
+      "y = 1, \\quad A(1;\\ 1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(1 - 0)^2 + (1 - \\left(-3\\right))^2} = \\sqrt{17}",
+      "AB = \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-3;\\ 0), \\quad BC = 3 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (- \\frac{3}{2};\\ - \\frac{3}{2})",
+      "h = \\sqrt{AB^2 - \\left(\\frac{3 \\sqrt{2}}{2}\\right)^2} = \\sqrt{17 - \\frac{9}{2}} = \\frac{5 \\sqrt{2}}{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 3 \\sqrt{2} \\times \\frac{5 \\sqrt{2}}{2}",
+      "= \\frac{15}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = 4x - 3",
+   "graph_svg": "1d665a9c134740b3",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -3 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{1}{4}x + \\frac{3}{4}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 1, \\quad A(1;\\ 1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{15}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "1",
+    "1"
+   ],
+   "B": [
+    0,
+    "-3"
+   ],
+   "C": [
+    "-3",
+    0
+   ],
+   "a_x": "1",
+   "a_y": "1",
+   "ab": "sqrt(17)",
+   "area": "15/2",
+   "b_y": "-3",
+   "bc": "3*sqrt(2)",
+   "c": "-3",
+   "g_inv": "x/4 + 3/4",
+   "height": "5*sqrt(2)/2",
+   "m": "4",
+   "mid": [
+    "-3/2",
+    "-3/2"
+   ],
+   "swapped": "4*y - 3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "-3",
+   "-x/2 - 3/2",
+   "-1",
+   "-1",
+   "sqrt(5)",
+   "3/2"
+  ],
+  "card": {
+   "display_math": "g(x) = -2x - 3",
+   "graph_svg": "2804b7ecf38a4fef",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -3 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -2y - 3 \\quad \\text{(swap } x \\text{ and } y)",
+      "-2y = x + 3",
+      "y = -\\frac{1}{2}x - \\frac{3}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-2x - 3 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-3x = 3",
+      "x = -1",
+      "y = -1, \\quad A(-1;\\ -1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-1 - 0)^2 + (-1 - \\left(-3\\right))^2} = \\sqrt{5}",
+      "AB = \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-3;\\ 0), \\quad BC = 3 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (- \\frac{3}{2};\\ - \\frac{3}{2})",
+      "h = \\sqrt{AB^2 - \\left(\\frac{3 \\sqrt{2}}{2}\\right)^2} = \\sqrt{5 - \\frac{9}{2}} = \\frac{\\sqrt{2}}{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 3 \\sqrt{2} \\times \\frac{\\sqrt{2}}{2}",
+      "= \\frac{3}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -2x - 3",
+   "graph_svg": "2804b7ecf38a4fef",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -3 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -\\frac{1}{2}x - \\frac{3}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -1, \\quad A(-1;\\ -1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{3}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-1",
+    "-1"
+   ],
+   "B": [
+    0,
+    "-3"
+   ],
+   "C": [
+    "-3",
+    0
+   ],
+   "a_x": "-1",
+   "a_y": "-1",
+   "ab": "sqrt(5)",
+   "area": "3/2",
+   "b_y": "-3",
+   "bc": "3*sqrt(2)",
+   "c": "-3",
+   "g_inv": "-x/2 - 3/2",
+   "height": "sqrt(2)/2",
+   "m": "-2",
+   "mid": [
+    "-3/2",
+    "-3/2"
+   ],
+   "swapped": "-2*y - 3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-12",
+   "-x/3 - 4",
+   "-3",
+   "-3",
+   "3*sqrt(10)",
+   "36"
+  ],
+  "card": {
+   "display_math": "g(x) = -3x - 12",
+   "graph_svg": "64e7042e29fc9de6",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -12 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -3y - 12 \\quad \\text{(swap } x \\text{ and } y)",
+      "-3y = x + 12",
+      "y = -\\frac{1}{3}x - 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-3x - 12 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-4x = 12",
+      "x = -3",
+      "y = -3, \\quad A(-3;\\ -3)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-3 - 0)^2 + (-3 - \\left(-12\\right))^2} = \\sqrt{90}",
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-12;\\ 0), \\quad BC = 12 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (-6;\\ -6)",
+      "h = \\sqrt{AB^2 - \\left(6 \\sqrt{2}\\right)^2} = \\sqrt{90 - 72} = 3 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 12 \\sqrt{2} \\times 3 \\sqrt{2}",
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -3x - 12",
+   "graph_svg": "64e7042e29fc9de6",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -12 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -\\frac{1}{3}x - 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -3, \\quad A(-3;\\ -3)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-3",
+    "-3"
+   ],
+   "B": [
+    0,
+    "-12"
+   ],
+   "C": [
+    "-12",
+    0
+   ],
+   "a_x": "-3",
+   "a_y": "-3",
+   "ab": "3*sqrt(10)",
+   "area": "36",
+   "b_y": "-12",
+   "bc": "12*sqrt(2)",
+   "c": "-12",
+   "g_inv": "-x/3 - 4",
+   "height": "3*sqrt(2)",
+   "m": "-3",
+   "mid": [
+    "-6",
+    "-6"
+   ],
+   "swapped": "-3*y - 12"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "10",
+   "5/2 - x/4",
+   "2",
+   "2",
+   "2*sqrt(17)",
+   "30"
+  ],
+  "card": {
+   "display_math": "g(x) = -4x + 10",
+   "graph_svg": "4376b8f885778207",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 10 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -4y + 10 \\quad \\text{(swap } x \\text{ and } y)",
+      "-4y = x - 10",
+      "y = -\\frac{1}{4}x + \\frac{5}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-4x + 10 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-5x = -10",
+      "x = 2",
+      "y = 2, \\quad A(2;\\ 2)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(2 - 0)^2 + (2 - 10)^2} = \\sqrt{68}",
+      "AB = 2 \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(10;\\ 0), \\quad BC = 10 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (5;\\ 5)",
+      "h = \\sqrt{AB^2 - \\left(5 \\sqrt{2}\\right)^2} = \\sqrt{68 - 50} = 3 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 10 \\sqrt{2} \\times 3 \\sqrt{2}",
+      "= 30 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -4x + 10",
+   "graph_svg": "4376b8f885778207",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 10 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -\\frac{1}{4}x + \\frac{5}{2}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 2, \\quad A(2;\\ 2)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 2 \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 30 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "2",
+    "2"
+   ],
+   "B": [
+    0,
+    "10"
+   ],
+   "C": [
+    "10",
+    0
+   ],
+   "a_x": "2",
+   "a_y": "2",
+   "ab": "2*sqrt(17)",
+   "area": "30",
+   "b_y": "10",
+   "bc": "10*sqrt(2)",
+   "c": "10",
+   "g_inv": "5/2 - x/4",
+   "height": "3*sqrt(2)",
+   "m": "-4",
+   "mid": [
+    "5",
+    "5"
+   ],
+   "swapped": "10 - 4*y"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "6",
+   "3*x - 18",
+   "9",
+   "9",
+   "3*sqrt(10)",
+   "36"
+  ],
+  "card": {
+   "display_math": "g(x) = \\frac{1}{3}x + 6",
+   "graph_svg": "7a59d07ca1b673f4",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{1}{3}y + 6 \\quad \\text{(swap } x \\text{ and } y)",
+      "\\frac{1}{3}y = x - 6",
+      "y = 3x - 18"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\frac{1}{3}x + 6 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{2}{3}x = -6",
+      "x = 9",
+      "y = 9, \\quad A(9;\\ 9)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(9 - 0)^2 + (9 - 6)^2} = \\sqrt{90}",
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(6;\\ 0), \\quad BC = 6 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (3;\\ 3)",
+      "h = \\sqrt{AB^2 - \\left(3 \\sqrt{2}\\right)^2} = \\sqrt{90 - 18} = 6 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 6 \\sqrt{2} \\times 6 \\sqrt{2}",
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = \\frac{1}{3}x + 6",
+   "graph_svg": "7a59d07ca1b673f4",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = 3x - 18"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 9, \\quad A(9;\\ 9)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "9",
+    "9"
+   ],
+   "B": [
+    0,
+    "6"
+   ],
+   "C": [
+    "6",
+    0
+   ],
+   "a_x": "9",
+   "a_y": "9",
+   "ab": "3*sqrt(10)",
+   "area": "36",
+   "b_y": "6",
+   "bc": "6*sqrt(2)",
+   "c": "6",
+   "g_inv": "3*x - 18",
+   "height": "6*sqrt(2)",
+   "m": "1/3",
+   "mid": [
+    "3",
+    "3"
+   ],
+   "swapped": "y/3 + 6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "10",
+   "x/3 - 10/3",
+   "-5",
+   "-5",
+   "5*sqrt(10)",
+   "100"
+  ],
+  "card": {
+   "display_math": "g(x) = 3x + 10",
+   "graph_svg": "06b9b30d4d47ebc7",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 10 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = 3y + 10 \\quad \\text{(swap } x \\text{ and } y)",
+      "3y = x - 10",
+      "y = \\frac{1}{3}x - \\frac{10}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "3x + 10 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "2x = -10",
+      "x = -5",
+      "y = -5, \\quad A(-5;\\ -5)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-5 - 0)^2 + (-5 - 10)^2} = \\sqrt{250}",
+      "AB = 5 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(10;\\ 0), \\quad BC = 10 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (5;\\ 5)",
+      "h = \\sqrt{AB^2 - \\left(5 \\sqrt{2}\\right)^2} = \\sqrt{250 - 50} = 10 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 10 \\sqrt{2} \\times 10 \\sqrt{2}",
+      "= 100 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = 3x + 10",
+   "graph_svg": "06b9b30d4d47ebc7",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 10 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{1}{3}x - \\frac{10}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -5, \\quad A(-5;\\ -5)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 5 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 100 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-5",
+    "-5"
+   ],
+   "B": [
+    0,
+    "10"
+   ],
+   "C": [
+    "10",
+    0
+   ],
+   "a_x": "-5",
+   "a_y": "-5",
+   "ab": "5*sqrt(10)",
+   "area": "100",
+   "b_y": "10",
+   "bc": "10*sqrt(2)",
+   "c": "10",
+   "g_inv": "x/3 - 10/3",
+   "height": "10*sqrt(2)",
+   "m": "3",
+   "mid": [
+    "5",
+    "5"
+   ],
+   "swapped": "3*y + 10"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "-9",
+   "4*x + 36",
+   "-12",
+   "-12",
+   "3*sqrt(17)",
+   "135/2"
+  ],
+  "card": {
+   "display_math": "g(x) = \\frac{1}{4}x - 9",
+   "graph_svg": "4d0cf574aa3d4f1a",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -9 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{1}{4}y - 9 \\quad \\text{(swap } x \\text{ and } y)",
+      "\\frac{1}{4}y = x + 9",
+      "y = 4x + 36"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\frac{1}{4}x - 9 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{3}{4}x = 9",
+      "x = -12",
+      "y = -12, \\quad A(-12;\\ -12)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-12 - 0)^2 + (-12 - \\left(-9\\right))^2} = \\sqrt{153}",
+      "AB = 3 \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-9;\\ 0), \\quad BC = 9 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (- \\frac{9}{2};\\ - \\frac{9}{2})",
+      "h = \\sqrt{AB^2 - \\left(\\frac{9 \\sqrt{2}}{2}\\right)^2} = \\sqrt{153 - \\frac{81}{2}} = \\frac{15 \\sqrt{2}}{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 9 \\sqrt{2} \\times \\frac{15 \\sqrt{2}}{2}",
+      "= \\frac{135}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = \\frac{1}{4}x - 9",
+   "graph_svg": "4d0cf574aa3d4f1a",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -9 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = 4x + 36"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -12, \\quad A(-12;\\ -12)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 3 \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{135}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-12",
+    "-12"
+   ],
+   "B": [
+    0,
+    "-9"
+   ],
+   "C": [
+    "-9",
+    0
+   ],
+   "a_x": "-12",
+   "a_y": "-12",
+   "ab": "3*sqrt(17)",
+   "area": "135/2",
+   "b_y": "-9",
+   "bc": "9*sqrt(2)",
+   "c": "-9",
+   "g_inv": "4*x + 36",
+   "height": "15*sqrt(2)/2",
+   "m": "1/4",
+   "mid": [
+    "-9/2",
+    "-9/2"
+   ],
+   "swapped": "y/4 - 9"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "10",
+   "x/2 - 5",
+   "-10",
+   "-10",
+   "10*sqrt(5)",
+   "150"
+  ],
+  "card": {
+   "display_math": "g(x) = 2x + 10",
+   "graph_svg": "bb7205e67feeff80",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 10 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = 2y + 10 \\quad \\text{(swap } x \\text{ and } y)",
+      "2y = x - 10",
+      "y = \\frac{1}{2}x - 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "2x + 10 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "x = -10",
+      "y = -10, \\quad A(-10;\\ -10)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-10 - 0)^2 + (-10 - 10)^2} = \\sqrt{500}",
+      "AB = 10 \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(10;\\ 0), \\quad BC = 10 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (5;\\ 5)",
+      "h = \\sqrt{AB^2 - \\left(5 \\sqrt{2}\\right)^2} = \\sqrt{500 - 50} = 15 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 10 \\sqrt{2} \\times 15 \\sqrt{2}",
+      "= 150 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = 2x + 10",
+   "graph_svg": "bb7205e67feeff80",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 10 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{1}{2}x - 5"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -10, \\quad A(-10;\\ -10)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 10 \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 150 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-10",
+    "-10"
+   ],
+   "B": [
+    0,
+    "10"
+   ],
+   "C": [
+    "10",
+    0
+   ],
+   "a_x": "-10",
+   "a_y": "-10",
+   "ab": "10*sqrt(5)",
+   "area": "150",
+   "b_y": "10",
+   "bc": "10*sqrt(2)",
+   "c": "10",
+   "g_inv": "x/2 - 5",
+   "height": "15*sqrt(2)",
+   "m": "2",
+   "mid": [
+    "5",
+    "5"
+   ],
+   "swapped": "2*y + 10"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-5",
+   "-4*x - 20",
+   "-4",
+   "-4",
+   "sqrt(17)",
+   "15/2"
+  ],
+  "card": {
+   "display_math": "g(x) = -\\frac{1}{4}x - 5",
+   "graph_svg": "87dd287bdc0f4e80",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -5 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -\\frac{1}{4}y - 5 \\quad \\text{(swap } x \\text{ and } y)",
+      "-\\frac{1}{4}y = x + 5",
+      "y = -4x - 20"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-\\frac{1}{4}x - 5 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{5}{4}x = 5",
+      "x = -4",
+      "y = -4, \\quad A(-4;\\ -4)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-4 - 0)^2 + (-4 - \\left(-5\\right))^2} = \\sqrt{17}",
+      "AB = \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-5;\\ 0), \\quad BC = 5 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (- \\frac{5}{2};\\ - \\frac{5}{2})",
+      "h = \\sqrt{AB^2 - \\left(\\frac{5 \\sqrt{2}}{2}\\right)^2} = \\sqrt{17 - \\frac{25}{2}} = \\frac{3 \\sqrt{2}}{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 5 \\sqrt{2} \\times \\frac{3 \\sqrt{2}}{2}",
+      "= \\frac{15}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -\\frac{1}{4}x - 5",
+   "graph_svg": "87dd287bdc0f4e80",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -5 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -4x - 20"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -4, \\quad A(-4;\\ -4)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{15}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-4",
+    "-4"
+   ],
+   "B": [
+    0,
+    "-5"
+   ],
+   "C": [
+    "-5",
+    0
+   ],
+   "a_x": "-4",
+   "a_y": "-4",
+   "ab": "sqrt(17)",
+   "area": "15/2",
+   "b_y": "-5",
+   "bc": "5*sqrt(2)",
+   "c": "-5",
+   "g_inv": "-4*x - 20",
+   "height": "3*sqrt(2)/2",
+   "m": "-1/4",
+   "mid": [
+    "-5/2",
+    "-5/2"
+   ],
+   "swapped": "-y/4 - 5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "-2",
+   "x/3 + 2/3",
+   "1",
+   "1",
+   "sqrt(10)",
+   "4"
+  ],
+  "card": {
+   "display_math": "g(x) = 3x - 2",
+   "graph_svg": "1cd9dd05d68e12d9",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -2 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = 3y - 2 \\quad \\text{(swap } x \\text{ and } y)",
+      "3y = x + 2",
+      "y = \\frac{1}{3}x + \\frac{2}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "3x - 2 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "2x = 2",
+      "x = 1",
+      "y = 1, \\quad A(1;\\ 1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(1 - 0)^2 + (1 - \\left(-2\\right))^2} = \\sqrt{10}",
+      "AB = \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-2;\\ 0), \\quad BC = 2 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (-1;\\ -1)",
+      "h = \\sqrt{AB^2 - \\left(\\sqrt{2}\\right)^2} = \\sqrt{10 - 2} = 2 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 2 \\sqrt{2} \\times 2 \\sqrt{2}",
+      "= 4 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = 3x - 2",
+   "graph_svg": "1cd9dd05d68e12d9",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -2 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{1}{3}x + \\frac{2}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 1, \\quad A(1;\\ 1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 4 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "1",
+    "1"
+   ],
+   "B": [
+    0,
+    "-2"
+   ],
+   "C": [
+    "-2",
+    0
+   ],
+   "a_x": "1",
+   "a_y": "1",
+   "ab": "sqrt(10)",
+   "area": "4",
+   "b_y": "-2",
+   "bc": "2*sqrt(2)",
+   "c": "-2",
+   "g_inv": "x/3 + 2/3",
+   "height": "2*sqrt(2)",
+   "m": "3",
+   "mid": [
+    "-1",
+    "-1"
+   ],
+   "swapped": "3*y - 2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "6",
+   "x/3 - 2",
+   "-3",
+   "-3",
+   "3*sqrt(10)",
+   "36"
+  ],
+  "card": {
+   "display_math": "g(x) = 3x + 6",
+   "graph_svg": "b9f16e96f751640f",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = 3y + 6 \\quad \\text{(swap } x \\text{ and } y)",
+      "3y = x - 6",
+      "y = \\frac{1}{3}x - 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "3x + 6 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "2x = -6",
+      "x = -3",
+      "y = -3, \\quad A(-3;\\ -3)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-3 - 0)^2 + (-3 - 6)^2} = \\sqrt{90}",
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(6;\\ 0), \\quad BC = 6 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (3;\\ 3)",
+      "h = \\sqrt{AB^2 - \\left(3 \\sqrt{2}\\right)^2} = \\sqrt{90 - 18} = 6 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 6 \\sqrt{2} \\times 6 \\sqrt{2}",
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = 3x + 6",
+   "graph_svg": "b9f16e96f751640f",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{1}{3}x - 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -3, \\quad A(-3;\\ -3)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-3",
+    "-3"
+   ],
+   "B": [
+    0,
+    "6"
+   ],
+   "C": [
+    "6",
+    0
+   ],
+   "a_x": "-3",
+   "a_y": "-3",
+   "ab": "3*sqrt(10)",
+   "area": "36",
+   "b_y": "6",
+   "bc": "6*sqrt(2)",
+   "c": "6",
+   "g_inv": "x/3 - 2",
+   "height": "6*sqrt(2)",
+   "m": "3",
+   "mid": [
+    "3",
+    "3"
+   ],
+   "swapped": "3*y + 6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "9",
+   "x/4 - 9/4",
+   "-3",
+   "-3",
+   "3*sqrt(17)",
+   "135/2"
+  ],
+  "card": {
+   "display_math": "g(x) = 4x + 9",
+   "graph_svg": "165f6f74b6f8d9e7",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 9 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = 4y + 9 \\quad \\text{(swap } x \\text{ and } y)",
+      "4y = x - 9",
+      "y = \\frac{1}{4}x - \\frac{9}{4}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "4x + 9 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "3x = -9",
+      "x = -3",
+      "y = -3, \\quad A(-3;\\ -3)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-3 - 0)^2 + (-3 - 9)^2} = \\sqrt{153}",
+      "AB = 3 \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(9;\\ 0), \\quad BC = 9 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (\\frac{9}{2};\\ \\frac{9}{2})",
+      "h = \\sqrt{AB^2 - \\left(\\frac{9 \\sqrt{2}}{2}\\right)^2} = \\sqrt{153 - \\frac{81}{2}} = \\frac{15 \\sqrt{2}}{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 9 \\sqrt{2} \\times \\frac{15 \\sqrt{2}}{2}",
+      "= \\frac{135}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = 4x + 9",
+   "graph_svg": "165f6f74b6f8d9e7",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 9 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{1}{4}x - \\frac{9}{4}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -3, \\quad A(-3;\\ -3)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 3 \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{135}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-3",
+    "-3"
+   ],
+   "B": [
+    0,
+    "9"
+   ],
+   "C": [
+    "9",
+    0
+   ],
+   "a_x": "-3",
+   "a_y": "-3",
+   "ab": "3*sqrt(17)",
+   "area": "135/2",
+   "b_y": "9",
+   "bc": "9*sqrt(2)",
+   "c": "9",
+   "g_inv": "x/4 - 9/4",
+   "height": "15*sqrt(2)/2",
+   "m": "4",
+   "mid": [
+    "9/2",
+    "9/2"
+   ],
+   "swapped": "4*y + 9"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "10",
+   "40 - 4*x",
+   "8",
+   "8",
+   "2*sqrt(17)",
+   "30"
+  ],
+  "card": {
+   "display_math": "g(x) = -\\frac{1}{4}x + 10",
+   "graph_svg": "3b689babb52c900d",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 10 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -\\frac{1}{4}y + 10 \\quad \\text{(swap } x \\text{ and } y)",
+      "-\\frac{1}{4}y = x - 10",
+      "y = -4x + 40"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-\\frac{1}{4}x + 10 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{5}{4}x = -10",
+      "x = 8",
+      "y = 8, \\quad A(8;\\ 8)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(8 - 0)^2 + (8 - 10)^2} = \\sqrt{68}",
+      "AB = 2 \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(10;\\ 0), \\quad BC = 10 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (5;\\ 5)",
+      "h = \\sqrt{AB^2 - \\left(5 \\sqrt{2}\\right)^2} = \\sqrt{68 - 50} = 3 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 10 \\sqrt{2} \\times 3 \\sqrt{2}",
+      "= 30 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -\\frac{1}{4}x + 10",
+   "graph_svg": "3b689babb52c900d",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 10 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -4x + 40"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 8, \\quad A(8;\\ 8)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 2 \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 30 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "8",
+    "8"
+   ],
+   "B": [
+    0,
+    "10"
+   ],
+   "C": [
+    "10",
+    0
+   ],
+   "a_x": "8",
+   "a_y": "8",
+   "ab": "2*sqrt(17)",
+   "area": "30",
+   "b_y": "10",
+   "bc": "10*sqrt(2)",
+   "c": "10",
+   "g_inv": "40 - 4*x",
+   "height": "3*sqrt(2)",
+   "m": "-1/4",
+   "mid": [
+    "5",
+    "5"
+   ],
+   "swapped": "10 - y/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "-6",
+   "2*x + 12",
+   "-12",
+   "-12",
+   "6*sqrt(5)",
+   "54"
+  ],
+  "card": {
+   "display_math": "g(x) = \\frac{1}{2}x - 6",
+   "graph_svg": "c0cc26bd3235d95b",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{1}{2}y - 6 \\quad \\text{(swap } x \\text{ and } y)",
+      "\\frac{1}{2}y = x + 6",
+      "y = 2x + 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\frac{1}{2}x - 6 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{1}{2}x = 6",
+      "x = -12",
+      "y = -12, \\quad A(-12;\\ -12)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-12 - 0)^2 + (-12 - \\left(-6\\right))^2} = \\sqrt{180}",
+      "AB = 6 \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-6;\\ 0), \\quad BC = 6 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (-3;\\ -3)",
+      "h = \\sqrt{AB^2 - \\left(3 \\sqrt{2}\\right)^2} = \\sqrt{180 - 18} = 9 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 6 \\sqrt{2} \\times 9 \\sqrt{2}",
+      "= 54 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = \\frac{1}{2}x - 6",
+   "graph_svg": "c0cc26bd3235d95b",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = 2x + 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -12, \\quad A(-12;\\ -12)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 6 \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 54 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-12",
+    "-12"
+   ],
+   "B": [
+    0,
+    "-6"
+   ],
+   "C": [
+    "-6",
+    0
+   ],
+   "a_x": "-12",
+   "a_y": "-12",
+   "ab": "6*sqrt(5)",
+   "area": "54",
+   "b_y": "-6",
+   "bc": "6*sqrt(2)",
+   "c": "-6",
+   "g_inv": "2*x + 12",
+   "height": "9*sqrt(2)",
+   "m": "1/2",
+   "mid": [
+    "-3",
+    "-3"
+   ],
+   "swapped": "y/2 - 6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "-5",
+   "-4*x - 20",
+   "-4",
+   "-4",
+   "sqrt(17)",
+   "15/2"
+  ],
+  "card": {
+   "display_math": "g(x) = -\\frac{1}{4}x - 5",
+   "graph_svg": "87dd287bdc0f4e80",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -5 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -\\frac{1}{4}y - 5 \\quad \\text{(swap } x \\text{ and } y)",
+      "-\\frac{1}{4}y = x + 5",
+      "y = -4x - 20"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-\\frac{1}{4}x - 5 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{5}{4}x = 5",
+      "x = -4",
+      "y = -4, \\quad A(-4;\\ -4)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-4 - 0)^2 + (-4 - \\left(-5\\right))^2} = \\sqrt{17}",
+      "AB = \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-5;\\ 0), \\quad BC = 5 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (- \\frac{5}{2};\\ - \\frac{5}{2})",
+      "h = \\sqrt{AB^2 - \\left(\\frac{5 \\sqrt{2}}{2}\\right)^2} = \\sqrt{17 - \\frac{25}{2}} = \\frac{3 \\sqrt{2}}{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 5 \\sqrt{2} \\times \\frac{3 \\sqrt{2}}{2}",
+      "= \\frac{15}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -\\frac{1}{4}x - 5",
+   "graph_svg": "87dd287bdc0f4e80",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -5 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -4x - 20"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -4, \\quad A(-4;\\ -4)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{15}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-4",
+    "-4"
+   ],
+   "B": [
+    0,
+    "-5"
+   ],
+   "C": [
+    "-5",
+    0
+   ],
+   "a_x": "-4",
+   "a_y": "-4",
+   "ab": "sqrt(17)",
+   "area": "15/2",
+   "b_y": "-5",
+   "bc": "5*sqrt(2)",
+   "c": "-5",
+   "g_inv": "-4*x - 20",
+   "height": "3*sqrt(2)/2",
+   "m": "-1/4",
+   "mid": [
+    "-5/2",
+    "-5/2"
+   ],
+   "swapped": "-y/4 - 5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "3",
+   "4*x - 12",
+   "4",
+   "4",
+   "sqrt(17)",
+   "15/2"
+  ],
+  "card": {
+   "display_math": "g(x) = \\frac{1}{4}x + 3",
+   "graph_svg": "c908e999607d0837",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 3 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{1}{4}y + 3 \\quad \\text{(swap } x \\text{ and } y)",
+      "\\frac{1}{4}y = x - 3",
+      "y = 4x - 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\frac{1}{4}x + 3 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{3}{4}x = -3",
+      "x = 4",
+      "y = 4, \\quad A(4;\\ 4)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(4 - 0)^2 + (4 - 3)^2} = \\sqrt{17}",
+      "AB = \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(3;\\ 0), \\quad BC = 3 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (\\frac{3}{2};\\ \\frac{3}{2})",
+      "h = \\sqrt{AB^2 - \\left(\\frac{3 \\sqrt{2}}{2}\\right)^2} = \\sqrt{17 - \\frac{9}{2}} = \\frac{5 \\sqrt{2}}{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 3 \\sqrt{2} \\times \\frac{5 \\sqrt{2}}{2}",
+      "= \\frac{15}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = \\frac{1}{4}x + 3",
+   "graph_svg": "c908e999607d0837",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 3 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = 4x - 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 4, \\quad A(4;\\ 4)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{15}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "4",
+    "4"
+   ],
+   "B": [
+    0,
+    "3"
+   ],
+   "C": [
+    "3",
+    0
+   ],
+   "a_x": "4",
+   "a_y": "4",
+   "ab": "sqrt(17)",
+   "area": "15/2",
+   "b_y": "3",
+   "bc": "3*sqrt(2)",
+   "c": "3",
+   "g_inv": "4*x - 12",
+   "height": "5*sqrt(2)/2",
+   "m": "1/4",
+   "mid": [
+    "3/2",
+    "3/2"
+   ],
+   "swapped": "y/4 + 3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-6",
+   "-x/2 - 3",
+   "-2",
+   "-2",
+   "2*sqrt(5)",
+   "6"
+  ],
+  "card": {
+   "display_math": "g(x) = -2x - 6",
+   "graph_svg": "2804b7ecf38a4fef",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -2y - 6 \\quad \\text{(swap } x \\text{ and } y)",
+      "-2y = x + 6",
+      "y = -\\frac{1}{2}x - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-2x - 6 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-3x = 6",
+      "x = -2",
+      "y = -2, \\quad A(-2;\\ -2)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-2 - 0)^2 + (-2 - \\left(-6\\right))^2} = \\sqrt{20}",
+      "AB = 2 \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-6;\\ 0), \\quad BC = 6 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (-3;\\ -3)",
+      "h = \\sqrt{AB^2 - \\left(3 \\sqrt{2}\\right)^2} = \\sqrt{20 - 18} = \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 6 \\sqrt{2} \\times \\sqrt{2}",
+      "= 6 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -2x - 6",
+   "graph_svg": "2804b7ecf38a4fef",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -\\frac{1}{2}x - 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -2, \\quad A(-2;\\ -2)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 2 \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 6 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-2",
+    "-2"
+   ],
+   "B": [
+    0,
+    "-6"
+   ],
+   "C": [
+    "-6",
+    0
+   ],
+   "a_x": "-2",
+   "a_y": "-2",
+   "ab": "2*sqrt(5)",
+   "area": "6",
+   "b_y": "-6",
+   "bc": "6*sqrt(2)",
+   "c": "-6",
+   "g_inv": "-x/2 - 3",
+   "height": "sqrt(2)",
+   "m": "-2",
+   "mid": [
+    "-3",
+    "-3"
+   ],
+   "swapped": "-2*y - 6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "-6",
+   "3*x + 18",
+   "-9",
+   "-9",
+   "3*sqrt(10)",
+   "36"
+  ],
+  "card": {
+   "display_math": "g(x) = \\frac{1}{3}x - 6",
+   "graph_svg": "c4940f1737477f88",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{1}{3}y - 6 \\quad \\text{(swap } x \\text{ and } y)",
+      "\\frac{1}{3}y = x + 6",
+      "y = 3x + 18"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "\\frac{1}{3}x - 6 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{2}{3}x = 6",
+      "x = -9",
+      "y = -9, \\quad A(-9;\\ -9)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-9 - 0)^2 + (-9 - \\left(-6\\right))^2} = \\sqrt{90}",
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-6;\\ 0), \\quad BC = 6 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (-3;\\ -3)",
+      "h = \\sqrt{AB^2 - \\left(3 \\sqrt{2}\\right)^2} = \\sqrt{90 - 18} = 6 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 6 \\sqrt{2} \\times 6 \\sqrt{2}",
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = \\frac{1}{3}x - 6",
+   "graph_svg": "c4940f1737477f88",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = 3x + 18"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -9, \\quad A(-9;\\ -9)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-9",
+    "-9"
+   ],
+   "B": [
+    0,
+    "-6"
+   ],
+   "C": [
+    "-6",
+    0
+   ],
+   "a_x": "-9",
+   "a_y": "-9",
+   "ab": "3*sqrt(10)",
+   "area": "36",
+   "b_y": "-6",
+   "bc": "6*sqrt(2)",
+   "c": "-6",
+   "g_inv": "3*x + 18",
+   "height": "6*sqrt(2)",
+   "m": "1/3",
+   "mid": [
+    "-3",
+    "-3"
+   ],
+   "swapped": "y/3 - 6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "8",
+   "8/3 - x/3",
+   "2",
+   "2",
+   "2*sqrt(10)",
+   "16"
+  ],
+  "card": {
+   "display_math": "g(x) = -3x + 8",
+   "graph_svg": "10622d47801805e1",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 8 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -3y + 8 \\quad \\text{(swap } x \\text{ and } y)",
+      "-3y = x - 8",
+      "y = -\\frac{1}{3}x + \\frac{8}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-3x + 8 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-4x = -8",
+      "x = 2",
+      "y = 2, \\quad A(2;\\ 2)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(2 - 0)^2 + (2 - 8)^2} = \\sqrt{40}",
+      "AB = 2 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(8;\\ 0), \\quad BC = 8 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (4;\\ 4)",
+      "h = \\sqrt{AB^2 - \\left(4 \\sqrt{2}\\right)^2} = \\sqrt{40 - 32} = 2 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 8 \\sqrt{2} \\times 2 \\sqrt{2}",
+      "= 16 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -3x + 8",
+   "graph_svg": "10622d47801805e1",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 8 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -\\frac{1}{3}x + \\frac{8}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 2, \\quad A(2;\\ 2)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 2 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 16 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "2",
+    "2"
+   ],
+   "B": [
+    0,
+    "8"
+   ],
+   "C": [
+    "8",
+    0
+   ],
+   "a_x": "2",
+   "a_y": "2",
+   "ab": "2*sqrt(10)",
+   "area": "16",
+   "b_y": "8",
+   "bc": "8*sqrt(2)",
+   "c": "8",
+   "g_inv": "8/3 - x/3",
+   "height": "2*sqrt(2)",
+   "m": "-3",
+   "mid": [
+    "4",
+    "4"
+   ],
+   "swapped": "8 - 3*y"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-4",
+   "-x/3 - 4/3",
+   "-1",
+   "-1",
+   "sqrt(10)",
+   "4"
+  ],
+  "card": {
+   "display_math": "g(x) = -3x - 4",
+   "graph_svg": "c62a61f993d7265c",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -4 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -3y - 4 \\quad \\text{(swap } x \\text{ and } y)",
+      "-3y = x + 4",
+      "y = -\\frac{1}{3}x - \\frac{4}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-3x - 4 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-4x = 4",
+      "x = -1",
+      "y = -1, \\quad A(-1;\\ -1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-1 - 0)^2 + (-1 - \\left(-4\\right))^2} = \\sqrt{10}",
+      "AB = \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-4;\\ 0), \\quad BC = 4 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (-2;\\ -2)",
+      "h = \\sqrt{AB^2 - \\left(2 \\sqrt{2}\\right)^2} = \\sqrt{10 - 8} = \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 4 \\sqrt{2} \\times \\sqrt{2}",
+      "= 4 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -3x - 4",
+   "graph_svg": "c62a61f993d7265c",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -4 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -\\frac{1}{3}x - \\frac{4}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -1, \\quad A(-1;\\ -1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 4 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-1",
+    "-1"
+   ],
+   "B": [
+    0,
+    "-4"
+   ],
+   "C": [
+    "-4",
+    0
+   ],
+   "a_x": "-1",
+   "a_y": "-1",
+   "ab": "sqrt(10)",
+   "area": "4",
+   "b_y": "-4",
+   "bc": "4*sqrt(2)",
+   "c": "-4",
+   "g_inv": "-x/3 - 4/3",
+   "height": "sqrt(2)",
+   "m": "-3",
+   "mid": [
+    "-2",
+    "-2"
+   ],
+   "swapped": "-3*y - 4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "-4",
+   "-3*x - 12",
+   "-3",
+   "-3",
+   "sqrt(10)",
+   "4"
+  ],
+  "card": {
+   "display_math": "g(x) = -\\frac{1}{3}x - 4",
+   "graph_svg": "351e459f6d9160b0",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -4 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -\\frac{1}{3}y - 4 \\quad \\text{(swap } x \\text{ and } y)",
+      "-\\frac{1}{3}y = x + 4",
+      "y = -3x - 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-\\frac{1}{3}x - 4 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{4}{3}x = 4",
+      "x = -3",
+      "y = -3, \\quad A(-3;\\ -3)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-3 - 0)^2 + (-3 - \\left(-4\\right))^2} = \\sqrt{10}",
+      "AB = \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-4;\\ 0), \\quad BC = 4 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (-2;\\ -2)",
+      "h = \\sqrt{AB^2 - \\left(2 \\sqrt{2}\\right)^2} = \\sqrt{10 - 8} = \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 4 \\sqrt{2} \\times \\sqrt{2}",
+      "= 4 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -\\frac{1}{3}x - 4",
+   "graph_svg": "351e459f6d9160b0",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -4 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -3x - 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -3, \\quad A(-3;\\ -3)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 4 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-3",
+    "-3"
+   ],
+   "B": [
+    0,
+    "-4"
+   ],
+   "C": [
+    "-4",
+    0
+   ],
+   "a_x": "-3",
+   "a_y": "-3",
+   "ab": "sqrt(10)",
+   "area": "4",
+   "b_y": "-4",
+   "bc": "4*sqrt(2)",
+   "c": "-4",
+   "g_inv": "-3*x - 12",
+   "height": "sqrt(2)",
+   "m": "-1/3",
+   "mid": [
+    "-2",
+    "-2"
+   ],
+   "swapped": "-y/3 - 4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "-12",
+   "-3*x - 36",
+   "-9",
+   "-9",
+   "3*sqrt(10)",
+   "36"
+  ],
+  "card": {
+   "display_math": "g(x) = -\\frac{1}{3}x - 12",
+   "graph_svg": "06657c6233819c6d",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -12 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -\\frac{1}{3}y - 12 \\quad \\text{(swap } x \\text{ and } y)",
+      "-\\frac{1}{3}y = x + 12",
+      "y = -3x - 36"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-\\frac{1}{3}x - 12 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{4}{3}x = 12",
+      "x = -9",
+      "y = -9, \\quad A(-9;\\ -9)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-9 - 0)^2 + (-9 - \\left(-12\\right))^2} = \\sqrt{90}",
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-12;\\ 0), \\quad BC = 12 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (-6;\\ -6)",
+      "h = \\sqrt{AB^2 - \\left(6 \\sqrt{2}\\right)^2} = \\sqrt{90 - 72} = 3 \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 12 \\sqrt{2} \\times 3 \\sqrt{2}",
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -\\frac{1}{3}x - 12",
+   "graph_svg": "06657c6233819c6d",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -12 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -3x - 36"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -9, \\quad A(-9;\\ -9)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 3 \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 36 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-9",
+    "-9"
+   ],
+   "B": [
+    0,
+    "-12"
+   ],
+   "C": [
+    "-12",
+    0
+   ],
+   "a_x": "-9",
+   "a_y": "-9",
+   "ab": "3*sqrt(10)",
+   "area": "36",
+   "b_y": "-12",
+   "bc": "12*sqrt(2)",
+   "c": "-12",
+   "g_inv": "-3*x - 36",
+   "height": "3*sqrt(2)",
+   "m": "-1/3",
+   "mid": [
+    "-6",
+    "-6"
+   ],
+   "swapped": "-y/3 - 12"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-5",
+   "-x/4 - 5/4",
+   "-1",
+   "-1",
+   "sqrt(17)",
+   "15/2"
+  ],
+  "card": {
+   "display_math": "g(x) = -4x - 5",
+   "graph_svg": "bac33270ae8a6f4e",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -5 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -4y - 5 \\quad \\text{(swap } x \\text{ and } y)",
+      "-4y = x + 5",
+      "y = -\\frac{1}{4}x - \\frac{5}{4}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-4x - 5 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-5x = 5",
+      "x = -1",
+      "y = -1, \\quad A(-1;\\ -1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-1 - 0)^2 + (-1 - \\left(-5\\right))^2} = \\sqrt{17}",
+      "AB = \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-5;\\ 0), \\quad BC = 5 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (- \\frac{5}{2};\\ - \\frac{5}{2})",
+      "h = \\sqrt{AB^2 - \\left(\\frac{5 \\sqrt{2}}{2}\\right)^2} = \\sqrt{17 - \\frac{25}{2}} = \\frac{3 \\sqrt{2}}{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 5 \\sqrt{2} \\times \\frac{3 \\sqrt{2}}{2}",
+      "= \\frac{15}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -4x - 5",
+   "graph_svg": "bac33270ae8a6f4e",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -5 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -\\frac{1}{4}x - \\frac{5}{4}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -1, \\quad A(-1;\\ -1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{17}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= \\frac{15}{2} \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-1",
+    "-1"
+   ],
+   "B": [
+    0,
+    "-5"
+   ],
+   "C": [
+    "-5",
+    0
+   ],
+   "a_x": "-1",
+   "a_y": "-1",
+   "ab": "sqrt(17)",
+   "area": "15/2",
+   "b_y": "-5",
+   "bc": "5*sqrt(2)",
+   "c": "-5",
+   "g_inv": "-x/4 - 5/4",
+   "height": "3*sqrt(2)/2",
+   "m": "-4",
+   "mid": [
+    "-5/2",
+    "-5/2"
+   ],
+   "swapped": "-4*y - 5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "-4",
+   "-x/3 - 4/3",
+   "-1",
+   "-1",
+   "sqrt(10)",
+   "4"
+  ],
+  "card": {
+   "display_math": "g(x) = -3x - 4",
+   "graph_svg": "c62a61f993d7265c",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -4 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -3y - 4 \\quad \\text{(swap } x \\text{ and } y)",
+      "-3y = x + 4",
+      "y = -\\frac{1}{3}x - \\frac{4}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-3x - 4 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-4x = 4",
+      "x = -1",
+      "y = -1, \\quad A(-1;\\ -1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(-1 - 0)^2 + (-1 - \\left(-4\\right))^2} = \\sqrt{10}",
+      "AB = \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(-4;\\ 0), \\quad BC = 4 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (-2;\\ -2)",
+      "h = \\sqrt{AB^2 - \\left(2 \\sqrt{2}\\right)^2} = \\sqrt{10 - 8} = \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 4 \\sqrt{2} \\times \\sqrt{2}",
+      "= 4 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -3x - 4",
+   "graph_svg": "c62a61f993d7265c",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = -4 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -\\frac{1}{3}x - \\frac{4}{3}"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = -1, \\quad A(-1;\\ -1)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{10}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 4 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "-1",
+    "-1"
+   ],
+   "B": [
+    0,
+    "-4"
+   ],
+   "C": [
+    "-4",
+    0
+   ],
+   "a_x": "-1",
+   "a_y": "-1",
+   "ab": "sqrt(10)",
+   "area": "4",
+   "b_y": "-4",
+   "bc": "4*sqrt(2)",
+   "c": "-4",
+   "g_inv": "-x/3 - 4/3",
+   "height": "sqrt(2)",
+   "m": "-3",
+   "mid": [
+    "-2",
+    "-2"
+   ],
+   "swapped": "-3*y - 4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "6",
+   "12 - 2*x",
+   "4",
+   "4",
+   "2*sqrt(5)",
+   "6"
+  ],
+  "card": {
+   "display_math": "g(x) = -\\frac{1}{2}x + 6",
+   "graph_svg": "623b08046eedb76b",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "x = -\\frac{1}{2}y + 6 \\quad \\text{(swap } x \\text{ and } y)",
+      "-\\frac{1}{2}y = x - 6",
+      "y = -2x + 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "-\\frac{1}{2}x + 6 = x \\quad \\text{(}g \\text{ and } g^{-1} \\text{ meet on } y = x)",
+      "-\\frac{3}{2}x = -6",
+      "x = 4",
+      "y = 4, \\quad A(4;\\ 4)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = \\sqrt{(4 - 0)^2 + (4 - 6)^2} = \\sqrt{20}",
+      "AB = 2 \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "C(6;\\ 0), \\quad BC = 6 \\sqrt{2}",
+      "AB = AC \\quad \\text{(}C \\text{ is the image of } B \\text{ in } y = x)",
+      "\\text{so the height from } A \\text{ meets } BC \\text{ at its midpoint } (3;\\ 3)",
+      "h = \\sqrt{AB^2 - \\left(3 \\sqrt{2}\\right)^2} = \\sqrt{20 - 18} = \\sqrt{2}",
+      "\\text{Area} = \\frac{1}{2} \\times BC \\times h = \\frac{1}{2} \\times 6 \\sqrt{2} \\times \\sqrt{2}",
+      "= 6 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "g(x) = -\\frac{1}{2}x + 6",
+   "graph_svg": "623b08046eedb76b",
+   "instruction": "The graphs of $g$ and its inverse $g^{-1}$ are drawn below, with the line $y = x$. $A$ is the point where $g$ and $g^{-1}$ meet, $B$ is the $y$-intercept of $g$ and $C$ is the $x$-intercept of $g^{-1}$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the $y$-coordinate of $B$.",
+     "marks": 1,
+     "memo_steps": [
+      "y = 6 \\quad \\text{(}x = 0\\text{)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $g^{-1}$ in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -2x + 12"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of $A$.",
+     "marks": 3,
+     "memo_steps": [
+      "y = 4, \\quad A(4;\\ 4)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the length of $AB$. Leave your answer in surd form.",
+     "marks": 2,
+     "memo_steps": [
+      "AB = 2 \\sqrt{5}"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the area of $\\triangle ABC$.",
+     "marks": 5,
+     "memo_steps": [
+      "= 6 \\text{ units}^2"
+     ],
+     "suffix": "5"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "A": [
+    "4",
+    "4"
+   ],
+   "B": [
+    0,
+    "6"
+   ],
+   "C": [
+    "6",
+    0
+   ],
+   "a_x": "4",
+   "a_y": "4",
+   "ab": "2*sqrt(5)",
+   "area": "6",
+   "b_y": "6",
+   "bc": "6*sqrt(2)",
+   "c": "6",
+   "g_inv": "12 - 2*x",
+   "height": "sqrt(2)",
+   "m": "-1/2",
+   "mid": [
+    "3",
+    "3"
+   ],
+   "swapped": "6 - y/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "b_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "g_inv"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_x"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a_y"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "ab"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "area"
+   }
+  ]
+ }
+}
