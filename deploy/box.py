@@ -39,6 +39,10 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 SERVICE = "pit-demo"
 PORT = 8000
+# A second copy of the app that serves while the first restarts, so a deploy shows no
+# "restarting" page: nginx's upstream (nginx.conf.template) falls back to it.
+STANDBY = "pit-demo-standby"
+STANDBY_PORT = 8001
 WEBROOT = Path("/var/www/certbot")  # certbot's ACME challenge directory
 STATE = Path("/var/lib") / SERVICE  # systemd's StateDirectory= for the service
 AUTO_REBOOT = Path("/etc/apt/apt.conf.d/52pit-auto-reboot")
@@ -488,9 +492,9 @@ def show_stats(env: dict[str, str], hours: float) -> None:
     print(summarise(read_access_log(since=since), since=since, site=site), flush=True)
 
 
-def wait_for_local_health(seconds: int = 60) -> None:
+def wait_for_local_health(seconds: int = 60, *, port: int = PORT) -> None:
     """Give the restarted service time to import sympy and bind its port."""
-    get = _fetch(f"http://127.0.0.1:{PORT}")
+    get = _fetch(f"http://127.0.0.1:{port}")
     deadline = time.monotonic() + seconds
     while time.monotonic() < deadline:
         try:
@@ -500,8 +504,8 @@ def wait_for_local_health(seconds: int = 60) -> None:
             pass
         time.sleep(1)
     raise CheckFailed(
-        f"{SERVICE} did not answer /healthz within {seconds}s — "
-        f"see: sudo journalctl -u {SERVICE} -n 50"
+        f"port {port} did not answer /healthz within {seconds}s — see: "
+        f"sudo journalctl -u {SERVICE if port == PORT else STANDBY} -n 50"
     )
 
 
@@ -565,14 +569,54 @@ def obtain_certificate(domain: str, email: str, also: tuple[str, ...] = ()) -> N
     )  # fmt: skip
 
 
+class UnitTemplateChanged(ValueError):
+    """The site's unit no longer has a line the standby's unit is made by changing."""
+
+
+# What makes the standby's unit out of the site's: its own port, one worker (it serves
+# for the half minute of a restart, on a 2 GiB box that also holds the site), a smaller
+# share of memory, and no [Install], so it never starts at boot.
+_STANDBY_CHANGES = (
+    ("Description=problem-instantiation-tool demo site (uvicorn)",
+     "Description=problem-instantiation-tool demo site, standby during a restart"),
+    (f"--port {PORT} --workers 2", f"--port {STANDBY_PORT} --workers 1"),
+    ("MemoryHigh=1200M", "MemoryHigh=500M"),
+    ("MemoryMax=1500M", "MemoryMax=700M"),
+    ("[Install]\nWantedBy=multi-user.target\n", ""),
+)  # fmt: skip
+
+
+def standby_unit(site_unit: str) -> str:
+    """The standby's unit file, made from the site's so the two never drift apart."""
+    for old, new in _STANDBY_CHANGES:
+        if site_unit.count(old) != 1:
+            raise UnitTemplateChanged(f"{SERVICE}.service: expected {old!r} once")
+        site_unit = site_unit.replace(old, new)
+    return site_unit
+
+
 def install_service() -> None:
-    write_root_file(
-        Path(f"/etc/systemd/system/{SERVICE}.service"),
-        (HERE / f"{SERVICE}.service").read_text(encoding="utf-8"),
-    )
+    """Install the units and restart the site with no gap: the standby comes up on the
+    new code first and takes the requests while the site restarts, then stops.
+
+    If the site doesn't come back, the standby is left serving and the error says so.
+    """
+    unit = (HERE / f"{SERVICE}.service").read_text(encoding="utf-8")
+    write_root_file(Path(f"/etc/systemd/system/{SERVICE}.service"), unit)
+    write_root_file(Path(f"/etc/systemd/system/{STANDBY}.service"), standby_unit(unit))
     run(["systemctl", "daemon-reload"], sudo=True)
     run(["systemctl", "enable", SERVICE], sudo=True)
+    run(["systemctl", "restart", STANDBY], sudo=True)
+    wait_for_local_health(port=STANDBY_PORT)
     run(["systemctl", "restart", SERVICE], sudo=True)
+    try:
+        wait_for_local_health()
+    except CheckFailed as e:
+        raise CheckFailed(
+            f"{e}\n   the standby ({STANDBY}, port {STANDBY_PORT}) is still serving the"
+            f" site; once {SERVICE} is back: sudo systemctl stop {STANDBY}"
+        ) from e
+    run(["systemctl", "stop", STANDBY], sudo=True)
 
 
 def install_auto_reboot() -> None:
@@ -665,9 +709,8 @@ def update(env: dict[str, str], *, pull: bool = True) -> None:
     install_vhost(CATCH_ALL, "nginx-catch-all.conf.template")
     run(["systemctl", "reload", "nginx"], sudo=True)
 
-    say("site service")
+    say("site service (a standby serves while it restarts)")
     install_service()
-    wait_for_local_health()
 
     check_all(env)
 
