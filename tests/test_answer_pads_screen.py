@@ -56,6 +56,7 @@ FAMILIES = [
     "log_exp_convert",
     "log_find_unknown",
     "line_and_inverse",
+    "log_graph_and_inverse",
 ]
 SEEDS = (1, 2, 3)
 
