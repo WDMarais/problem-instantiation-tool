@@ -914,6 +914,7 @@ def test_a_new_student_gets_new_numbers_on_the_front_page():
         ("/home/paper/no_such_paper", {"seed": 1, "q": "1"}, 404),
         ("/home/paper/2025_mj_p1", {"q": "1"}, 422),
         ("/home/paper/2025_mj_p1", {"seed": 10000, "q": "1"}, 422),
+        ("/home/paper/2025_mj_p1", {"seed": 1, "q": "1", "beside": 0}, 422),
     ],
 )
 def test_a_front_page_question_that_isnt_there_is_refused(path, params, status):
@@ -1131,7 +1132,9 @@ def test_whats_new_lists_every_entry_on_the_landing_page_and_the_newest_in_the_t
     everything = dates(client.get("/home").text)
     in_tool = dates(client.get("/").text)
     assert len(everything) > NEWS_IN_TOOL
-    assert everything == sorted(everything, reverse=True)  # newest first
+    assert everything == sorted(
+        set(everything), reverse=True
+    )  # newest first, a day once
     assert in_tool == everything[:NEWS_IN_TOOL]
     assert 'href="/home#news-h"' in client.get("/").text
 
