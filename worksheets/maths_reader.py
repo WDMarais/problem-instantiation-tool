@@ -12,7 +12,8 @@ The NSC forms (``NSC_NOTATION``), taken from the memos:
 - a set of points: ``(−3 ; 109) and (3 ; −107)``, also joined by ``or`` or a comma;
 - an interval or a union of them: ``x ∈ (−3 ; −1]``, ``[2 ; ∞)``, ``−3 < x < −1``,
   ``1 ≤ x < 3``, ``x ≤ 180``, ``x > 4``, joined by ``or`` or ``∪``; ``x = 2`` is a
-  single value among them.
+  single value among them;
+- every value but one, ``x ≠ 1`` or ``x ∈ ℝ ; x ≠ 1``, and all of them, ``x ∈ ℝ``.
 
 Cambridge (``CAMBRIDGE_NOTATION``, IGCSE 0580 and 0625) writes a decimal point, so
 the comma is free: a point is ``(3, 4)`` or ``(2.5, −1)``; solutions are also
@@ -98,6 +99,11 @@ _LESS = {"<": "<", "≤": "≤", "<=": "≤"}
 _MORE = {">": ">", "≥": "≥", ">=": "≥"}
 # "4 < x" read as "x > 4"
 _FLIP = {"<": ">", "≤": "≥", "<=": ">=", ">": "<", "≥": "≤", ">=": "<="}
+
+
+# "x ∈ ℝ", alone or before what it leaves out; NFKC makes ℝ a plain R
+_ALL_REAL = re.compile(r"^[A-Za-z]\s*(?:∈|ϵ|\bin\b)\s*RR?(?![A-Za-z])\s*(?:[;,]\s*)?")
+_ALL_BUT = re.compile(r"^[A-Za-z]\s*(?:≠|!=)(.+)$")
 
 
 def _plain(text: str) -> str:
@@ -197,4 +203,62 @@ def _interval(piece: str, notation: Notation) -> sympy.Set:
 
 def read_interval(text: str, notation: Notation = NSC_NOTATION) -> sympy.Set:
     """An interval, a union of them, or single values among them, as a SymPy set."""
+    s = _plain(text)
+    if real := _ALL_REAL.match(s):
+        s = s[real.end() :]
+        if not s:
+            return sympy.S.Reals
+        if not _ALL_BUT.match(s):
+            raise UnreadableValueError(f"{text!r} is not an interval")
+    if but := _ALL_BUT.match(s):
+        return sympy.S.Reals - sympy.FiniteSet(_number(but[1], notation))
     return sympy.Union(*(_interval(p, notation) for p in _pieces(_plain(text), _OR)))
+
+
+# ── writing one, as reveal shows it ───────────────────────────────────────────
+
+
+class UnwritableSetError(TypeError):
+    """A set of answers with no typed form here (an infinite family, say)."""
+
+
+def point_text(point: tuple) -> str:
+    """``(3 ; 4)``: a form every notation reads."""
+    return f"({' ; '.join(str(c) for c in point)})"
+
+
+def _piece_text(piece: sympy.Set) -> str:
+    lo, hi = piece.start, piece.end
+    left, right = "<" if piece.left_open else "≤", "<" if piece.right_open else "≤"
+    if lo == -sympy.oo:
+        return f"x {right} {hi}"
+    if hi == sympy.oo:
+        return f"x {left.replace('<', '>').replace('≤', '≥')} {lo}"
+    return f"{lo} {left} x {right} {hi}"
+
+
+def set_text(answers: frozenset | sympy.Set) -> str:
+    """A set of answers as a student types it: ``2 or 6``, ``(1 ; 2) or (3 ; 4)``,
+    ``x < 1 or 2 ≤ x < 5``, ``x ≠ 3``, ``x ∈ ℝ``. The letter of an interval is x
+    whatever the question's: the reader takes any."""
+    if not isinstance(answers, sympy.Set) or isinstance(answers, sympy.FiniteSet):
+        # default_sort_key: numbers in order, and expressions in the same one each time
+        ordered = sorted(map(sympy.sympify, answers), key=sympy.default_sort_key)
+        return " or ".join(
+            point_text(a) if isinstance(a, sympy.Tuple) else str(a) for a in ordered
+        )
+    if answers == sympy.S.Reals:
+        return "x ∈ ℝ"
+    pieces = answers.args if isinstance(answers, sympy.Union) else (answers,)
+    left_out = sympy.S.Reals - answers
+    if isinstance(left_out, sympy.FiniteSet) and len(left_out) == 1:
+        return f"x ≠ {left_out.args[0]}"
+    out = []
+    for piece in pieces:
+        if isinstance(piece, sympy.FiniteSet):
+            out += [f"x = {v}" for v in piece]
+        elif isinstance(piece, sympy.Interval):
+            out.append(_piece_text(piece))
+        else:
+            raise UnwritableSetError(f"{piece!r} has no typed form")
+    return " or ".join(out)

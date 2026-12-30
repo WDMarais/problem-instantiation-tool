@@ -234,6 +234,15 @@ def test_the_reason_problems_are_the_geometry_families():
         ("0.05", "1/20"),
         ("100", "100"),
         ("2,05", "41/20"),
+        ("2^x", "2**x"),
+        ("3 × 2^(x-1) - 4", "3*2**(x - 1) - 4"),
+        ("(1/2)^(-x)", "(1/2)**(-x)"),
+        ("log_2(x)", "log(x)/log(2)"),
+        ("log_2 8x", "(log(x) + 3*log(2))/log(2)"),
+        ("log_(1/3)(x-1)", "-log(x - 1)/log(3)"),
+        ("log _((1)/(3))(x-1)", "-log(x - 1)/log(3)"),  # as the maths editor writes
+        ("2log_0,5(x)", "-2*log(x)/log(2)"),
+        ("log 5", "log(5)/log(10)"),
     ],
 )
 def test_a_value_is_read_as_typed(typed, want):
@@ -297,7 +306,12 @@ def test_a_bare_e_is_still_the_letter(typed, want):
         "{1: 2}",
         "f'{1}'",
         "x if 1 else 2",
-        "2**x",
+        "x**x",  # a letter in a power needs a number under it
+        "2**(1/x)",
+        "log_1(x)",
+        "log_2(0)",
+        "log x^2",  # of x, or of x^2?
+        "log[2](8)",
         "",
     ],
 )
@@ -318,16 +332,21 @@ def test_text_outside_the_grammar_is_unreadable_and_never_run(typed):
         ("sqrt(" * 21 + "2" + ")" * 21, "depth"),
         ("2**3**4", "exponent"),
         ("(2**3)**4", "exponent"),
-        ("x**11", "exponent"),
-        ("x**(1/11)", "exponent"),
+        ("x**13", "exponent"),
+        ("x**(1/13)", "exponent"),
         ("2**200", "exponent"),  # 61 digits
         ("(1/3)**999999999999", "exponent"),
-        ("9**(1/11)", "exponent"),
-        ("sqrt(2)**11", "exponent"),
+        ("9**(1/13)", "exponent"),
+        ("sqrt(2)**13", "exponent"),
         ("(a+b+c+d+e+f+g+h+i+j)**10", "terms"),  # 25 characters, minutes of simplify
         ("(a+b+c+d)**10", "terms"),
         ("(a+b+c)**10*(d+e)**10", "terms"),
         ("1/(a+b+c+d+e+f+g)**10", "terms"),
+        ("2**(13x)", "exponent"),
+        ("2**(2**x)", "exponent"),
+        ("2^a+2^b+2^c+2^d", "functions"),
+        ("log(log(x))", "functions"),
+        ("2^x+(a+b+c)**10", "function_terms"),
     ],
 )
 def test_a_value_past_a_limit_is_refused_by_name_before_any_work(typed, limit):
@@ -342,7 +361,7 @@ def test_a_value_past_a_limit_is_refused_by_name_before_any_work(typed, limit):
         "9" * 60,
         "1e59",
         "-" * 19 + "1",
-        "x**10",
+        "x**12",
         "2**199",  # a number's power, by its size: 60 digits
         "81(1/3)**28",
         "(-1/5)**-27",

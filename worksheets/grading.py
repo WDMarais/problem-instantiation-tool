@@ -17,10 +17,11 @@ says what each step wants and which printed part it belongs to.
 **Typed text is read, never evaluated.** The verifier's own coercion goes through
 ``sympify``, which evaluates Python; that is fine for values a generator drew and
 not for text from outside. A value is read here by a whitelist walk over Python's
-``ast`` (numbers, one-letter names, + − × ÷, powers, brackets, ``sqrt``) and only
-the SymPy object that walk builds reaches the verifier. Text outside that grammar
-is an *unreadable* answer, which scores like a wrong one and says so
-(``value_read``), the way a script with an illegible answer earns nothing.
+``ast`` (numbers, one-letter names, + − × ÷, powers, brackets, ``sqrt``, ``log`` to
+a number's base) and only the SymPy object that walk builds reaches the verifier.
+Text outside that grammar is an *unreadable* answer, which scores like a wrong one
+and says so (``value_read``), the way a script with an illegible answer earns
+nothing.
 A value inside the grammar can still cost more than any answer would (a sum to
 the tenth power expands to thousands of terms), so ``LIMITS`` bounds its length,
 digits, nesting, powers and expanded size; one past a limit refuses the request
@@ -76,7 +77,7 @@ from problem_instantiation_tool.schemas import (
 from problem_instantiation_tool.verifier import accuracy_of, reasons_named, rounded_text
 from worksheets.conventions import CAMBRIDGE
 from worksheets.generate import PROBLEMS
-from worksheets.pads import pad_of
+from worksheets.pads import POINT, pad_of
 from worksheets.templates._format import _dec_exact
 from worksheets.variants import _draw, _engine, _entry
 
@@ -95,8 +96,12 @@ LIMITS = {
     "depth": 20,  # nesting of the expression
     # a power's numerator and denominator, and no power of a power; a whole power of a
     # number may go past it while the result stays inside "digits": (1/3)^13
-    "exponent": 10,
+    "exponent": 12,  # a right answer of 2/x^12 is the most asked for
     "terms": 200,  # what the value would expand to
+    # logs and powers with a letter in them, together, and none inside another: sixteen
+    # logs under one fraction line took the verifier past 40 s
+    "functions": 3,
+    "function_terms": 40,  # "terms", for a value with one of those in it
 }
 
 
@@ -155,6 +160,13 @@ _DECIMAL_COMMA = re.compile(r"(?<=\d),(?=\d)")
 _E_NOTATION = re.compile(r"(?<![\w.])(\d+(?:\.\d*)?|\.\d+)[eE]([+-]?\d+)(?![\w.])")
 # "099°": a bearing's three figures, whose leading zeros Python will not parse
 _LEADING_ZEROS = re.compile(r"(?<![\d.])0+(?=\d)")
+# "log_2 8", "log 5", "log_(1/3)(x)": a log's base, then what it is of. A bare
+# operand is a number, a letter or both (log_2 8x); anything after it that could
+# belong to the log (log x^2) leaves the text unreadable rather than guessed at.
+_LOG = re.compile(r"(?<![A-Za-z])log(?![A-Za-z])\s*(_)?\s*")
+_LOG_BASE = re.compile(r"\d+(?:\.\d+)?")
+_LOG_OF = re.compile(r"\s*(\d+(?:\.\d+)?[A-Za-z]?|[A-Za-z])(?!\s*[\w.(*])")
+_OPENS = {"(": ")", "{": "}"}
 # "2y" and "3(x + 1)": juxtaposition is multiplication, as on paper
 _IMPLICIT = re.compile(r"(?<=[\d)])\s*(?=[A-Za-z(])")
 
@@ -191,6 +203,57 @@ def _short_power(base: sympy.Expr, exponent: sympy.Rational) -> bool:
     )
 
 
+def _letter_power(base: sympy.Expr, exponent: sympy.Expr) -> sympy.Expr:
+    """A number to a power with letters in it, 2^(x - 1): the exponent is a sum of
+    letters and numbers, each number inside the ``exponent`` limit."""
+    if not (base.is_Rational and base.is_positive and base != 1):
+        raise UnreadableValueError("a letter in a power needs a number under it")
+    letters = sorted(exponent.free_symbols, key=str)
+    if not exponent.is_polynomial(*letters):
+        raise UnreadableValueError("a power is a sum of letters and numbers")
+    poly, top = sympy.Poly(exponent, *letters), LIMITS["exponent"]
+    if poly.total_degree() > 1 or not all(c.is_Rational for c in poly.coeffs()):
+        raise UnreadableValueError("a power is a sum of letters and numbers")
+    if any(abs(c.p) > top or c.q > top for c in poly.coeffs()):
+        raise ValueOverLimitError("exponent", f"a power of {exponent}")
+    if not _short_power(base, sympy.Integer(top)):
+        raise ValueOverLimitError("digits", f"{base} to a power with a letter in it")
+    return base**exponent
+
+
+def _log(of: sympy.Expr, base: sympy.Expr) -> sympy.Expr:
+    if not (base.is_Rational and base.is_positive and base != 1):
+        raise UnreadableValueError("a log's base is a positive number, not 1")
+    if of.is_number and not of.is_positive:
+        raise UnreadableValueError("a log is of a positive number")
+    # what a log is of is positive, so log(1/x) is -log(x); SymPy won't assume it
+    return sympy.expand_log(sympy.log(of), force=True) / sympy.log(base)
+
+
+def _check_functions(value: sympy.Expr) -> None:
+    """Holds ``value`` to the ``functions`` limit."""
+
+    def grows(n: sympy.Basic) -> bool:
+        return (
+            isinstance(n, sympy.log)
+            and bool(n.free_symbols)
+            or bool(n.is_Pow and n.exp.free_symbols)
+        )
+
+    found = [n for n in sympy.preorder_traversal(value) if grows(n)]
+    if len(found) > LIMITS["functions"]:
+        raise ValueOverLimitError("functions", f"{len(found)} logs or powers")
+    if found and (terms := _terms(value)) > LIMITS["function_terms"]:
+        raise ValueOverLimitError("function_terms", f"it expands to about {terms}")
+    if any(
+        grows(inner)
+        for n in found
+        for a in n.args
+        for inner in a.atoms(sympy.log, sympy.Pow)
+    ):
+        raise ValueOverLimitError("functions", "a log or a power inside another")
+
+
 def _walk(node: ast.AST) -> sympy.Expr:
     if isinstance(node, ast.Expression):
         return _walk(node.body)
@@ -214,9 +277,11 @@ def _walk(node: ast.AST) -> sympy.Expr:
         ):
             raise ValueOverLimitError("exponent", "a power inside a power")
         exponent = _walk(node.right)
+        base, top = _walk(node.left), LIMITS["exponent"]
+        if exponent.free_symbols:
+            return _letter_power(base, exponent)
         if not exponent.is_Rational:
             raise UnreadableValueError("a power is a whole number or a fraction")
-        base, top = _walk(node.left), LIMITS["exponent"]
         past = abs(exponent.p) > top or exponent.q > top
         if past and not _short_power(base, exponent):
             raise ValueOverLimitError("exponent", f"a power of {exponent}")
@@ -229,13 +294,61 @@ def _walk(node: ast.AST) -> sympy.Expr:
         and not node.keywords
     ):
         return sympy.sqrt(_walk(node.args[0]))
+    if (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Subscript)  # log[base](of), as _log_text writes
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "log"
+        and len(node.args) == 1
+        and not node.keywords
+    ):
+        return _log(_walk(node.args[0]), _walk(node.func.slice))
     raise UnreadableValueError(f"{type(node).__name__} is not part of a value")
+
+
+def _closing(s: str, start: int) -> int:
+    """Where the bracket opened at ``start`` closes."""
+    opened, closed, depth = s[start], _OPENS[s[start]], 0
+    for i in range(start, len(s)):
+        depth += (s[i] == opened) - (s[i] == closed)
+        if not depth:
+            return i
+    raise UnreadableValueError("a bracket is not closed")
+
+
+def _log_text(s: str) -> str:
+    """``s`` with every log written ``log[base](of)``, which parses with its base and
+    can't be mistaken for a product. No base is base 10, as in the NSC's papers."""
+    if "[" in s or "]" in s:
+        raise UnreadableValueError("square brackets are not part of a value")
+    out, at = [], 0
+    while m := _LOG.search(s, at):
+        out.append(s[at : m.start()])
+        base, at = "10", m.end()
+        if m[1]:
+            if s[at : at + 1] in _OPENS:
+                end = _closing(s, at)
+                base, at = s[at + 1 : end], end + 1
+            elif given := _LOG_BASE.match(s, at):
+                base, at = given[0], given.end()
+            else:
+                raise UnreadableValueError("a log's base is a number")
+        out.append(f"log[{base}]")
+        at += len(s[at:]) - len(s[at:].lstrip())
+        if s[at : at + 1] == "{":
+            raise UnreadableValueError("a log is of a bracket, number or letter")
+        if s[at : at + 1] != "(":
+            if not (of := _LOG_OF.match(s, at)):
+                raise UnreadableValueError("a log is of a bracket, number or letter")
+            out.append(f"({of[1]})")
+            at = of.end()
+    return "".join([*out, s[at:]])
 
 
 def read_value(text: str | int | float, *, decimal_comma: bool = True) -> sympy.Expr:
     """A typed value as SymPy, built by walking its syntax tree and never by
     evaluating it: ``121``, ``121°``, ``2,5``, ``9/7``, ``90 - 2y``, ``√60``,
-    ``x = 121°`` (the right-hand side).
+    ``x = 121°`` (the right-hand side), ``2^(x - 1)``, ``log_2(x)``.
 
     ``decimal_comma`` is the NSC's ``2,5``. Without it (Cambridge, which writes
     ``2.5``) a comma between digits is unreadable rather than guessed at: there it
@@ -262,7 +375,7 @@ def read_value(text: str | int | float, *, decimal_comma: bool = True) -> sympy.
         )
     s = _E_NOTATION.sub(_exact_number, s)
     s = _LEADING_ZEROS.sub("", s)
-    s = _IMPLICIT.sub("*", s.strip())
+    s = _IMPLICIT.sub("*", _log_text(s.strip()))
     if not s:
         raise UnreadableValueError("nothing typed")
     if longest := max(
@@ -280,6 +393,7 @@ def read_value(text: str | int | float, *, decimal_comma: bool = True) -> sympy.
     value = _walk(tree)
     if (terms := _terms(value)) > LIMITS["terms"]:
         raise ValueOverLimitError("terms", f"it expands to about {terms} terms")
+    _check_functions(value)
     return value
 
 
@@ -399,6 +513,8 @@ def _terms(value: sympy.Basic) -> int:
         return sum(_terms(a) for a in value.args)
     if value.is_Mul:
         return math.prod(_terms(a) for a in value.args)
+    if isinstance(value, sympy.log):
+        return _terms(value.args[0])
     if value.is_Pow:
         inside = _terms(value.base)
         if value.exp.is_Integer and inside > 1:
@@ -478,8 +594,34 @@ def _terminates(value: Any) -> bool:
     return den == 1
 
 
-def _read(kind: str, raw: str | int | float, decimal_comma: bool) -> Any:
-    """A typed answer read as its step's kind of value."""
+def _read_set(kind: str, raw: str | int | float, notation: Any) -> Any:
+    """A typed set of answers. ``set_equality`` takes its values (``x = 2 or x = 6``)
+    or points; ``set_solution`` an interval, a union, or single values."""
+    from worksheets import maths_reader as reader
+
+    text = repr(raw) if isinstance(raw, int | float) else raw
+    if kind == "set_solution":
+        try:
+            return reader.read_interval(text, notation)
+        except UnreadableValueError:
+            return sympy.FiniteSet(*reader.read_solutions(text, notation))
+    try:
+        return reader.read_solutions(text, notation)
+    except UnreadableValueError:
+        points = reader.read_points(text, 2, notation)
+        return frozenset(tuple(p) for p in points)
+
+
+def _read(slot: dict, raw: str | int | float, notation: Any) -> Any:
+    """A typed answer read as its step's kind of value, and as a point where the
+    step's pad is one."""
+    kind, decimal_comma = slot["kind"], notation.decimal_comma
+    if kind in ("set_equality", "set_solution"):
+        return _read_set(kind, raw, notation)
+    if slot["pad"] == POINT:
+        from worksheets.maths_reader import read_point
+
+        return read_point(str(raw), 2, notation)
     if kind == "ratio":
         return read_ratio_value(raw)
     if kind == "number_words":
@@ -493,9 +635,9 @@ def _read(kind: str, raw: str | int | float, decimal_comma: bool) -> Any:
     return read_value(raw, decimal_comma=decimal_comma)
 
 
-def _submitted(slot: dict, answer: Any, decimal_comma: bool) -> tuple[Any, bool]:
+def _submitted(slot: dict, answer: Any, notation: Any) -> tuple[Any, bool]:
     """One answer entry as the value the verifier grades, and whether the typed
-    value could be read at all (``decimal_comma`` as ``read_value`` takes it)."""
+    value could be read at all, in the type's ``maths_reader.Notation``."""
     where = f"answer {slot['index']}"
     if not isinstance(answer, dict) or "value" not in answer:
         raise GradeRequestError(f"{where}: want an object with a 'value'")
@@ -506,7 +648,7 @@ def _submitted(slot: dict, answer: Any, decimal_comma: bool) -> tuple[Any, bool]
     if not isinstance(raw, str | int | float) or isinstance(raw, bool):
         raise GradeRequestError(f"{where}: 'value' is a string or a number")
     try:
-        value, read = _read(slot["kind"], raw, decimal_comma), True
+        value, read = _read(slot, raw, notation), True
     except UnreadableValueError:
         value, read = _NEVER_EQUAL, False
     except ValueOverLimitError as e:
@@ -530,6 +672,14 @@ def _submitted(slot: dict, answer: Any, decimal_comma: bool) -> tuple[Any, bool]
         # an id off the menu is a wrong pick, not a malformed request
         reason = menu.get(reason, "")
     return {"value": value, "reason": reason}, read
+
+
+def _in_its_letters(value: Any, expected: Any) -> Any:
+    """``value`` in the letters of the expected answer. One drawn with an assumption
+    (x > 0) is not the same symbol to SymPy as a typed x, and 2/x**4 would be wrong."""
+    if not (isinstance(value, sympy.Expr) and isinstance(expected, sympy.Expr)):
+        return value
+    return value.subs({sympy.Symbol(s.name): s for s in expected.free_symbols})
 
 
 def _facets(slot: dict, mistake: MistakeType, marks: int) -> dict:
@@ -596,6 +746,14 @@ def expected_text(slot: dict, spec: dict, expected: Any) -> str:
         return factored_text(expected)
     if slot["kind"] == "named_values":
         return expected.text
+    if slot["kind"] in ("set_equality", "set_solution"):
+        from worksheets.maths_reader import set_text
+
+        return set_text(expected)
+    if slot["pad"] == POINT:
+        from worksheets.maths_reader import point_text
+
+        return point_text(expected)
     if slot["kind"] == "one_of":
         return " or ".join(str(v) for v in expected)
     if slot["kind"] == "numeric_equality" and _terminates(expected):
@@ -639,11 +797,16 @@ def grade(problem_id: str, seed: int, answers: list, *, reveal: bool = False) ->
     from worksheets.syllabus import syllabus_of
 
     notation = notation_for(syllabus_of(problem_id))
-    submitted = [
-        _submitted(slot, a, notation.decimal_comma) for slot, a in zip(slots, answers)
-    ]
+    submitted = [_submitted(slot, a, notation) for slot, a in zip(slots, answers)]
     rating = instance.verifier.rate(
-        SolutionAttempt(steps=[SubmittedStep(value) for value, _ in submitted])
+        SolutionAttempt(
+            steps=[
+                SubmittedStep(_in_its_letters(value, expected))
+                for (value, _), expected in zip(
+                    submitted, instance.verifier.canonicals, strict=True
+                )
+            ]
+        )
     )
     specs = _steps(problem_id)
     steps = []

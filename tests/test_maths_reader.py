@@ -23,6 +23,7 @@ from worksheets.maths_reader import (
     read_point,
     read_points,
     read_solutions,
+    set_text,
 )
 from worksheets.variants import variant
 
@@ -272,3 +273,46 @@ def test_every_interval_a_model_holds_reads_back_from_its_memo_form():
     assert len(written) >= 20 and len(written) >= 0.8 * len(sets)
     for pid, seed, value, text in written:
         assert read_interval(text) == value, (pid, seed, text)
+
+
+# ── every value but one, every value, and the text reveal shows ──────────────
+
+
+@pytest.mark.parametrize(
+    "text, want",
+    [
+        ("x ≠ 1", sympy.S.Reals - FiniteSet(1)),
+        ("x ∈ ℝ ; x ≠ 1", sympy.S.Reals - FiniteSet(1)),
+        ("y ∈ R, y != -1/2", sympy.S.Reals - FiniteSet(Rational(-1, 2))),
+        ("x ∈ ℝ", sympy.S.Reals),
+        ("y in RR", sympy.S.Reals),
+    ],
+)
+def test_all_values_or_all_but_one(text, want):
+    assert read_interval(text) == want
+
+
+@pytest.mark.parametrize(
+    "text", ["x ≠", "x ≠ a", "x ≠ 1 or x ≠ 2", "x ∈ ℝ or x ≠ 2", "x ∈ ℝ ; x > 1", "≠ 1"]
+)
+def test_not_all_but_one(text):
+    with pytest.raises(UnreadableValueError):
+        read_interval(text)
+
+
+@pytest.mark.parametrize(
+    "answers, text",
+    [
+        (frozenset({6, 2}), "2 or 6"),
+        (frozenset({(3, 4), (1, Rational(1, 2))}), "(1 ; 1/2) or (3 ; 4)"),
+        (Interval.open(-oo, 5), "x < 5"),
+        (Interval(5, oo), "x ≥ 5"),
+        (Interval.Lopen(-3, 1), "-3 < x ≤ 1"),
+        (Union(Interval.open(-oo, 1), Interval.Ropen(2, 5)), "x < 1 or 2 ≤ x < 5"),
+        (Union(Interval(-oo, 0), FiniteSet(3)), "x ≤ 0 or x = 3"),
+        (sympy.S.Reals - FiniteSet(3), "x ≠ 3"),
+        (sympy.S.Reals, "x ∈ ℝ"),
+    ],
+)
+def test_a_set_is_written_as_it_is_typed(answers, text):
+    assert set_text(answers) == text
