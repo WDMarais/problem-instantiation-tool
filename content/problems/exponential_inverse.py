@@ -138,6 +138,7 @@ exponential_inverse = Problem(
             "pad": "expression",
             "asks": "$y$",
             "letters": "x",
+            "items": 40,
             "part": "g",
         },
         {

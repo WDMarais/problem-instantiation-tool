@@ -309,6 +309,7 @@ hyperbola_and_line = Problem(
             marks=2,
             pad="interval",
             letters="x",
+            items=40,
         ),
         _step("set_equality", "k_set", "k_area", pad="solutions"),
     ],

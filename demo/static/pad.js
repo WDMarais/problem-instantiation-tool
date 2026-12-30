@@ -426,6 +426,10 @@ export function withTimes(text) {
     m => (m.length > 1 ? m : `${m}*`));
 }
 
+// how long an answer is, as worksheets.pads.items_in counts it
+const ITEM = /sqrt|log|or|[<>]=|[^\s()*_]/g;
+export const itemsIn = text => (text.replaceAll('**', '^').match(ITEM) || []).length;
+
 const EXPRESSION_KEYS = [
   D(7), D(8), D(9), ['+', '+', 'plus'], DELETE,
   D(4), D(5), D(6), ['-', '−', 'minus'], FRACTION,
@@ -453,7 +457,7 @@ const LINES = {
     stands: intervalStands, unfinished: intervalUnfinished, loose: true },
 };
 
-async function mathsPad(kind, letters, changed) {
+async function mathsPad(kind, letters, most, changed) {
   const pad = LINES[kind];
   const { MathfieldElement } = await import(mathlive);
   MathfieldElement.soundsDirectory = null;
@@ -464,6 +468,11 @@ async function mathsPad(kind, letters, changed) {
   let last = { tex: '', position: 0 };
   let deleting = false;
   const read = () => mf.getValue('latex');
+  // MathLive spells an operator's name out: "2o r 6"
+  const text = () => {
+    const typed = mf.getValue('ascii-math').replace(/o r/g, ' or ');
+    return kind === 'interval' ? typed : withTimes(typed);
+  };
   mf.addEventListener('input', () => {
     let tex = read();
     const whole = deleting && withoutHalfPair(tex);
@@ -474,7 +483,8 @@ async function mathsPad(kind, letters, changed) {
       mf.position = Math.max(0, wasRight ? mf.lastOffset - after + 1 : at - 1);
       tex = read();
     }
-    if (pad.stands(tex, letters) || (deleting && pad.loose && known(tex, letters))) last = { tex, position: mf.position };
+    const fits = deleting || itemsIn(text()) <= most;
+    if ((fits && pad.stands(tex, letters)) || (deleting && pad.loose && known(tex, letters))) last = { tex, position: mf.position };
     else {
       mf.setValue(last.tex, { silenceNotifications: true });
       mf.position = last.position;
@@ -526,11 +536,7 @@ async function mathsPad(kind, letters, changed) {
     },
     blank: () => !read(),
     problem: () => (pad.unfinished(read(), letters) ? FINISH : ''),
-    // MathLive spells an operator's name out: "2o r 6"
-    text: () => {
-      const text = mf.getValue('ascii-math').replace(/o r/g, ' or ');
-      return kind === 'interval' ? text : withTimes(text);
-    },
+    text,
     focus: () => mf.focus(),
     typed: () => false, // the line reads its own keys
   };
@@ -543,12 +549,12 @@ const tally = form?.querySelector('.tally');
 const pads = [];
 
 async function mountPad(answer) {
-  const { pad: kind, letters: printed } = answer.dataset;
+  const { pad: kind, letters: printed, items } = answer.dataset;
   const letters = printed ? printed.split(' ') : [];
   const input = answer.querySelector('input');
   const result = answer.querySelector('.result');
   const changed = () => { result.textContent = ''; tally.textContent = ''; };
-  const pad = LINES[kind] ? await mathsPad(kind, letters, changed)
+  const pad = LINES[kind] ? await mathsPad(kind, letters, Number(items), changed)
     : kind === 'words' ? wordsPad(changed) : boxesPad(LAYOUTS[kind](letters), changed);
 
   const label = answer.querySelector('label');

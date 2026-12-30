@@ -155,7 +155,7 @@ quad_pattern_from_differences = Problem(
         _step("T_prev", "previous", pad="number", asks="the term"),
         _step("a", "general_term", pad="number", asks="$a$"),
         _step("b", "general_term", pad="number", asks="$b$"),
-        _step("general_term", "general_term", pad="expression", asks="$T_n$"),
+        _step("general_term", "general_term", pad="expression", items=40, asks="$T_n$"),
     ],
     corpus_anchor=CorpusAnchor(paper="2024 November P1", question="2.2", marks=8),
 )

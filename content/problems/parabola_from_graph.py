@@ -107,6 +107,7 @@ parabola_from_graph = Problem(
         "pad": "expression",
         "asks": "$f(x)$",
         "letters": "x",
+        "items": 40,
     },
     corpus_anchor=CorpusAnchor(
         paper="2025 May/June P1",

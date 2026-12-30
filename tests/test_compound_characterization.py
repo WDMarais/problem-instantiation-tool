@@ -43,7 +43,7 @@ SNAPSHOTS = Path(__file__).parent / "snapshots" / "compound"
 PAPER_SNAPSHOTS = SNAPSHOTS / "papers"
 
 SEEDS = range(30)
-UNGRADED_KEYS = ("part", "pad", "asks", "letters")
+UNGRADED_KEYS = ("part", "pad", "asks", "letters", "items")
 PAPERS = {"2025_mj_p1": _MJ2025_P1, "2025_mj_p2": _MJ2025_P2}
 PAPER_SEEDS = range(3)
 

@@ -127,7 +127,12 @@ quad_pattern_in_x = Problem(
     verifier_spec=[
         _step("numeric_equality", "x", "x", pad="number"),
         _step(
-            "symbolic_equality", "general_term", "general", marks=3, pad="expression"
+            "symbolic_equality",
+            "general_term",
+            "general",
+            marks=3,
+            pad="expression",
+            items=40,
         ),
         _step("numeric_equality", "n_answer", "n_sum", pad="number"),
     ],

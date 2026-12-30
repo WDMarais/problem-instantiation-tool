@@ -51,6 +51,7 @@ class Slot:
     marks: int
     optional: bool  # working that a right final answer makes up for
     asks: str = ""  # which answer goes here, where the question takes several
+    max_items: int | None = None  # the longest line of maths its pad takes
 
 
 @dataclass(frozen=True)
@@ -92,6 +93,7 @@ def slots(problem_id: str) -> list[Slot]:
             s["marks"],
             _made_up_for(specs, i),
             specs[i].get("asks", ""),
+            s["max_items"],
         )
         for i, s in enumerate(steps)
     ]
@@ -206,6 +208,7 @@ def _answer_html(
     value = html.escape(text, quote=True).replace("$", "&#36;")
     return (
         f'<div class="answer" data-pad="{slot.pad}" data-letters="{" ".join(letters)}"'
+        f"{f' data-items={slot.max_items}' if slot.max_items else ''}"
         f"{' data-optional' if slot.optional else ''}>"
         f'<label for="{name}">{label} <span class="worth">({_marks(slot.marks)})'
         "</span></label>"

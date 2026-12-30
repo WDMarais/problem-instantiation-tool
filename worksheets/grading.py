@@ -77,7 +77,7 @@ from problem_instantiation_tool.schemas import (
 from problem_instantiation_tool.verifier import accuracy_of, reasons_named, rounded_text
 from worksheets.conventions import CAMBRIDGE
 from worksheets.generate import PROBLEMS
-from worksheets.pads import POINT, pad_of
+from worksheets.pads import POINT, items_in, max_items, pad_of
 from worksheets.templates._format import _dec_exact
 from worksheets.variants import _draw, _engine, _entry
 
@@ -538,7 +538,8 @@ def answer_format(problem_id: str) -> list[dict]:
     A property of the problem type, not the seed: the part a step belongs to, its
     marks and, for a ``value_and_reason`` step, its split and its reason menu
     (``id`` and a wording for each). ``pad`` names the answer pad the step takes
-    (``worksheets.pads``), None where it has none yet. ``suffix`` is the printed part
+    (``worksheets.pads``), None where it has none yet, and ``max_items`` the longest
+    answer it takes, None where it sets no such limit. ``suffix`` is the printed part
     number ("2" for 9.2) where the type is a compound, else None. Raises
     ``ProblemNotFoundError`` for a type we do not have.
     """
@@ -554,6 +555,7 @@ def answer_format(problem_id: str) -> list[dict]:
             "kind": kind,
             "marks": step.get("marks_possible", 1),
             "pad": pad_of(step),
+            "max_items": max_items(step),
         }
         if kind == "value_and_reason":
             value_marks = step.get("value_marks", 1)
@@ -653,6 +655,9 @@ def _submitted(slot: dict, answer: Any, notation: Any) -> tuple[Any, bool]:
         value, read = _NEVER_EQUAL, False
     except ValueOverLimitError as e:
         raise GradeRequestError(f"{where}: {e}") from e
+    most = slot["max_items"]
+    if read and most is not None and (n := items_in(str(raw))) > most:
+        raise GradeRequestError(f"{where}: {n} items; this step takes at most {most}")
 
     if slot["kind"] != "value_and_reason":
         if "reason" in answer or "reason_id" in answer:

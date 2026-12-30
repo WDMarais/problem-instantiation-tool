@@ -136,7 +136,12 @@ parabola_hyperbola = Problem(
         _step("symbolic_equality", "d", "d_value", pad="number"),
         _step("set_solution", "g_range", "g_range", pad="interval", letters="y"),
         _step(
-            "set_solution", "product_set", "product_sign", pad="interval", letters="x"
+            "set_solution",
+            "product_set",
+            "product_sign",
+            pad="interval",
+            letters="x",
+            items=40,
         ),
         _step("set_solution", "k_set", "k_no_meet", pad="interval", letters="k"),
         _step("symbolic_equality", "t", "shift_to_tangent", pad="number"),

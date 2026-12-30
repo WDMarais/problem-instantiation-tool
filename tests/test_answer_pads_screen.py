@@ -468,3 +468,15 @@ def test_a_fraction_after_a_sign_starts_empty(phone):
     _tap(answer, "x", "≤", "fraction", "1", "right", "2", "right", "or")
     _tap(answer, "x", ">", "3", "fraction", "2")  # 3 is taken as its top
     assert _tex(answer) == r"x\le\frac12\operatorname{\mathrm{or}}x>\frac32"
+
+
+def test_a_full_line_takes_no_more_keys_but_can_be_changed(phone):
+    (answer,) = _open(phone, "factorise_common_factor", 1).all()
+    _focus(answer)
+    _tap(answer, "brackets", *"1234567890" * 2, "5", "x", "+")
+    full = _tex(answer)
+    assert full == r"\left(12345678901234567890\right)"
+    _tap(answer, "delete", "delete", "7", "x", "+")
+    assert _tex(answer) == r"\left(1234567890123456787x\right)"
+    _check(phone)  # and what fits the pad is marked, not refused
+    assert "Not right" in answer.locator(".result").inner_text()
