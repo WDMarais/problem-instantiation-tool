@@ -75,7 +75,7 @@ CHECKS = (
 # sends every other path to the tool, so a tool page asked for on the landing host has
 # to come back from the tool: urllib follows the redirect.
 SITE_CHECKS = (
-    ("/", 200, "the method doesn't"),  # the landing page's h1, not the tool's
+    ("/", 200, "Used up your past papers?"),  # the landing page's h1, not the tool's
     ("/robots.txt", 200, "Allow: /"),
     ("/paper/2025_mj_p1?seed=7", 200, "katex"),
 )
