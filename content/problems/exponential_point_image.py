@@ -184,8 +184,8 @@ SCENARIOS = {
 }
 
 
-def _step(kind: str, key: str, part: str) -> dict:
-    return {"kind": kind, "marks_possible": 1, "param_key": key, "part": part}
+def _step(kind: str, key: str, part: str, **pad: str) -> dict:
+    return {"kind": kind, "marks_possible": 1, "param_key": key, "part": part, **pad}
 
 
 exponential_point_image = Problem(
@@ -196,10 +196,16 @@ exponential_point_image = Problem(
     problem_spec=_gen,
     # four answer marks of the 9; the substitutions and the sketch by hand
     verifier_spec=[
-        _step("symbolic_equality", "a", "base"),
-        _step("set_solution", "range", "range"),
-        _step("symbolic_equality", "x_c", "image"),
-        _step("symbolic_equality", "image", "image"),
+        _step("symbolic_equality", "a", "base", pad="number"),
+        _step("set_solution", "range", "range", pad="interval", letters="y"),
+        _step(
+            "symbolic_equality",
+            "x_c",
+            "image",
+            pad="number",
+            asks="the $x$-coordinate of $C$",
+        ),
+        _step("symbolic_equality", "image", "image", pad="point", asks="$C'$"),
     ],
     corpus_anchor=CorpusAnchor(paper="2024 Nov P1", question="4", marks=9),
 )

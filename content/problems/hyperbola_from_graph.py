@@ -106,6 +106,9 @@ hyperbola_from_graph = Problem(
         "kind": "symbolic_equality",
         "marks_possible": 3,  # read asymptotes + solve for a + state equation
         "param_key": "answer",
+        "pad": "expression",
+        "asks": "$y$",
+        "letters": "x",
     },
     corpus_anchor=CorpusAnchor(
         paper="2025 May/June P1",

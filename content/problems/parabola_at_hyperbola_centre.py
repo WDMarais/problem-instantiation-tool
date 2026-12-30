@@ -116,8 +116,14 @@ def source_params() -> dict:
     return solve(3, 8, -4, 2)
 
 
-def _step(kind: str, key: str, part: str, marks: int = 1) -> dict:
-    return {"kind": kind, "marks_possible": marks, "param_key": key, "part": part}
+def _step(kind: str, key: str, part: str, marks: int = 1, **pad: str) -> dict:
+    return {
+        "kind": kind,
+        "marks_possible": marks,
+        "param_key": key,
+        "part": part,
+        **pad,
+    }
 
 
 parabola_at_hyperbola_centre = Problem(
@@ -128,16 +134,43 @@ parabola_at_hyperbola_centre = Problem(
     problem_spec=_gen,
     # ten answer marks of the 18; the show-that and the working by hand
     verifier_spec=[
-        _step("set_solution", "domain_set", "domain"),
-        _step("set_solution", "range_set", "range"),
+        _step("set_solution", "domain_set", "domain", pad="interval", letters="x"),
+        _step("set_solution", "range_set", "range", pad="interval", letters="y"),
         # the memo's two ticks are both on the interval
-        _step("set_solution", "g_below_set", "g_below", marks=2),
+        _step(
+            "set_solution",
+            "g_below_set",
+            "g_below",
+            marks=2,
+            pad="interval",
+            letters="x",
+        ),
         # one tick for each ray
-        _step("set_solution", "below_d_set", "below_d", marks=2),
-        _step("symbolic_equality", "m_point", "mt"),
-        _step("symbolic_equality", "t_x", "mt"),
-        _step("symbolic_equality", "mt", "mt"),
-        _step("symbolic_equality", "tangent_rhs", "tangent"),
+        _step(
+            "set_solution",
+            "below_d_set",
+            "below_d",
+            marks=2,
+            pad="interval",
+            letters="x",
+        ),
+        _step("symbolic_equality", "m_point", "mt", pad="point", asks="$M$"),
+        _step(
+            "symbolic_equality",
+            "t_x",
+            "mt",
+            pad="number",
+            asks="the $x$-coordinate of $T$",
+        ),
+        _step("symbolic_equality", "mt", "mt", pad="number", asks="the length of $MT$"),
+        _step(
+            "symbolic_equality",
+            "tangent_rhs",
+            "tangent",
+            pad="expression",
+            asks="$y$",
+            letters="x",
+        ),
     ],
     corpus_anchor=CorpusAnchor(paper="2025 November P1", question="5", marks=18),
 )

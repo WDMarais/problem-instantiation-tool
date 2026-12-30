@@ -120,8 +120,20 @@ exponential_common_base = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "power"},
-        {"kind": "symbolic_equality", "marks_possible": 1, "param_key": "x_answer"},
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "power",
+            "pad": "number",
+            "asks": "the value of the power of the base",
+        },
+        {
+            "kind": "symbolic_equality",
+            "marks_possible": 1,
+            "param_key": "x_answer",
+            "pad": "number",
+            "asks": "$x$",
+        },
     ],
     corpus_anchor=CorpusAnchor(
         paper="2025 May/June P1",

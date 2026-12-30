@@ -62,6 +62,9 @@ exponential_from_graph = Problem(
         "kind": "symbolic_equality",
         "marks_possible": 3,  # read asymptote (q) + y-intercept (a) + neighbour (b)
         "param_key": "answer",
+        "pad": "expression",
+        "asks": "$y$",
+        "letters": "x",
     },
     corpus_anchor=CorpusAnchor(
         paper="2025 May/June P1",

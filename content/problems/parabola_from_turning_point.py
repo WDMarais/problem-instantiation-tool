@@ -101,6 +101,9 @@ parabola_from_turning_point = Problem(
         "kind": "symbolic_equality",
         "marks_possible": 3,  # vertex form + solve for a + expand
         "param_key": "answer",
+        "pad": "expression",
+        "asks": "$f(x)$",
+        "letters": "x",
     },
     corpus_anchor=CorpusAnchor(
         paper="2025 May/June P1",

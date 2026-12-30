@@ -97,8 +97,8 @@ def _gen(rng: random.Random) -> dict:
         return params | _results(params)
 
 
-def _step(kind: str, key: str, part: str) -> dict:
-    return {"kind": kind, "marks_possible": 1, "param_key": key, "part": part}
+def _step(kind: str, key: str, part: str, **pad: str) -> dict:
+    return {"kind": kind, "marks_possible": 1, "param_key": key, "part": part, **pad}
 
 
 exponential_and_line = Problem(
@@ -109,14 +109,49 @@ exponential_and_line = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("symbolic_equality", "q", "asymptote"),
-        _step("symbolic_equality", "x_b", "x_intercept"),
-        _step("symbolic_equality", "m", "line_equation"),
-        _step("symbolic_equality", "h_expr", "line_equation"),
-        _step("symbolic_equality", "distance", "vertical_distance"),
-        _step("symbolic_equality", "g_expr", "shifted"),
-        _step("set_solution", "inv_domain", "inverse_domain"),
-        _step("symbolic_equality", "g_inv", "inverse_equation"),
+        _step("symbolic_equality", "q", "asymptote", pad="number", asks="$y$"),
+        _step(
+            "symbolic_equality",
+            "x_b",
+            "x_intercept",
+            pad="number",
+            asks="the $x$-coordinate of B",
+        ),
+        _step(
+            "symbolic_equality",
+            "m",
+            "line_equation",
+            pad="number",
+            asks="the gradient of $h$",
+        ),
+        _step(
+            "symbolic_equality",
+            "h_expr",
+            "line_equation",
+            pad="expression",
+            asks="$h(x)$",
+            letters="x",
+        ),
+        _step("symbolic_equality", "distance", "vertical_distance", pad="number"),
+        _step(
+            "symbolic_equality",
+            "g_expr",
+            "shifted",
+            pad="expression",
+            asks="$g(x)$",
+            letters="x",
+        ),
+        _step(
+            "set_solution", "inv_domain", "inverse_domain", pad="interval", letters="x"
+        ),
+        _step(
+            "symbolic_equality",
+            "g_inv",
+            "inverse_equation",
+            pad="log",
+            asks="$y$",
+            letters="x",
+        ),
     ],
     corpus_anchor=CorpusAnchor(paper="2023 Nov P1", question="4", marks=14),
 )

@@ -12,9 +12,9 @@ canonicals; per paper × seed, every rendered slot. One file per record:
 ``tests/snapshots/compound/<id>.json`` and ``compound/papers/<paper>.json``, so a
 test reads only its own and a change re-pins only its own.
 
-A verifier step's ``part``, ``pad`` and ``asks`` keys are stripped before recording:
-which sub-part a step belongs to, the keys its answer is typed with and the label on its
-box are not a change in what is graded.
+A verifier step's ``part``, ``pad``, ``asks`` and ``letters`` keys are stripped before
+recording: which sub-part a step belongs to, the keys its answer is typed with and the
+label on its box are not a change in what is graded.
 
 Regenerate (only when a change is *meant* to alter output, and say so):
 
@@ -43,7 +43,7 @@ SNAPSHOTS = Path(__file__).parent / "snapshots" / "compound"
 PAPER_SNAPSHOTS = SNAPSHOTS / "papers"
 
 SEEDS = range(30)
-UNGRADED_KEYS = ("part", "pad", "asks")
+UNGRADED_KEYS = ("part", "pad", "asks", "letters")
 PAPERS = {"2025_mj_p1": _MJ2025_P1, "2025_mj_p2": _MJ2025_P2}
 PAPER_SEEDS = range(3)
 

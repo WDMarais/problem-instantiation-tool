@@ -101,8 +101,8 @@ def _gen(rng: random.Random) -> dict:
         return params | _results(params)
 
 
-def _step(kind: str, key: str, part: str) -> dict:
-    return {"kind": kind, "marks_possible": 1, "param_key": key, "part": part}
+def _step(kind: str, key: str, part: str, **pad: str) -> dict:
+    return {"kind": kind, "marks_possible": 1, "param_key": key, "part": part, **pad}
 
 
 parabola_hyperbola = Problem(
@@ -112,14 +112,34 @@ parabola_hyperbola = Problem(
     artifact_type="practice",
     problem_spec=_gen,
     verifier_spec=[
-        _step("symbolic_equality", "tp_x", "turning_point"),
-        _step("symbolic_equality", "tp_y", "turning_point"),
-        _step("symbolic_equality", "c_y", "c_point"),
-        _step("symbolic_equality", "d", "d_value"),
-        _step("set_solution", "g_range", "g_range"),
-        _step("set_solution", "product_set", "product_sign"),
-        _step("set_solution", "k_set", "k_no_meet"),
-        _step("symbolic_equality", "t", "shift_to_tangent"),
+        _step(
+            "symbolic_equality",
+            "tp_x",
+            "turning_point",
+            pad="number",
+            asks="the $x$-coordinate of B",
+        ),
+        _step(
+            "symbolic_equality",
+            "tp_y",
+            "turning_point",
+            pad="number",
+            asks="the $y$-coordinate of B",
+        ),
+        _step(
+            "symbolic_equality",
+            "c_y",
+            "c_point",
+            pad="number",
+            asks="the $y$-coordinate of C",
+        ),
+        _step("symbolic_equality", "d", "d_value", pad="number"),
+        _step("set_solution", "g_range", "g_range", pad="interval", letters="y"),
+        _step(
+            "set_solution", "product_set", "product_sign", pad="interval", letters="x"
+        ),
+        _step("set_solution", "k_set", "k_no_meet", pad="interval", letters="k"),
+        _step("symbolic_equality", "t", "shift_to_tangent", pad="number"),
     ],
     corpus_anchor=CorpusAnchor(paper="2023 Nov P1", question="5", marks=18),
 )
