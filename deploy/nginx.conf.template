@@ -82,6 +82,18 @@ limit_conn_zone $server_name zone=pit_sweep:1m;
 # up to ~3 s for day 28 (dev machine, 2026-12-27), so it gets a small share too.
 limit_conn_zone $server_name zone=pit_srs:1m;
 
+# The app on 8000, and the standby that `box.py update` runs on 8001 only while it
+# restarts the app: a request the app refuses because it is restarting goes to the
+# standby rather than to the "restarting" page. A refused connection sent nothing, so
+# a POST is passed on too. max_fails=0 keeps nginx trying the app first every time,
+# rather than skipping it for 10 s after a refusal. Outside a deploy nothing listens
+# on 8001, and a crashed app (back in 5 s) still gets the "restarting" page. The
+# landing page's vhost, installed after this one, proxies here as well.
+upstream pit_app {
+    server 127.0.0.1:8000 max_fails=0;
+    server 127.0.0.1:8001 max_fails=0 backup;
+}
+
 server {
     listen 80;
     server_name ${PIT_DOMAIN};
@@ -126,47 +138,47 @@ server {
     location / {
         limit_req zone=pit_generate burst=40 delay=12;
         limit_conn pit_inflight 24;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
 
     # exact matches win over the prefix above, so these leave pit_generate's count
     location = / {
         limit_req zone=pit_page burst=100 nodelay;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
     location = /home {
         limit_req zone=pit_page burst=100 nodelay;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
     location = /help {
         limit_req zone=pit_page burst=100 nodelay;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
     location = /teachers {
         limit_req zone=pit_page burst=100 nodelay;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
     location = /me {
         limit_req zone=pit_page burst=100 nodelay;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
     location = /settings {
         limit_req zone=pit_page burst=100 nodelay;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
     location = /favicon.ico {
         limit_req zone=pit_page burst=100 nodelay;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
     location = /robots.txt {
         limit_req zone=pit_page burst=100 nodelay;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
 
     location ~ ^/me/(login|save|adult|confirm|tutor|tutor/invite|profile/[^/]+/student)$ {
         limit_req zone=pit_mail burst=60 nodelay;
         client_max_body_size 16k;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
 
     # The other account pages: no page is generated, and the app has its own limits on what
@@ -174,13 +186,13 @@ server {
     location /me/ {
         limit_req zone=pit_page burst=100 nodelay;
         client_max_body_size 256k;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
 
     location = /report {
         limit_req zone=pit_report burst=10 nodelay;
         client_max_body_size 4k;  # the form caps the text at 500 characters
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
 
     location /print/ {
@@ -188,14 +200,14 @@ server {
         limit_conn pit_inflight 24;
         limit_conn pit_print 2;
         proxy_read_timeout 120s;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
 
     location /srs/ {
         limit_req zone=pit_generate burst=10 nodelay;
         limit_conn pit_inflight 24;
         limit_conn pit_srs 2;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
 
     location /api/ {
@@ -205,7 +217,7 @@ server {
         client_max_body_size 32k;  # demo/api.py MAX_BODY_BYTES; the largest /grade is ~16k
         # a sweep of 200 diagram-carrying variants is a large reply, built slowly
         proxy_read_timeout 120s;
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
 
     # The busy (503), too-fast (429) and restarting (502, 504) pages, shared with the
@@ -214,9 +226,9 @@ server {
 
     # Cheap: files, and a health check that generates nothing.
     location /static/ {
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
     location = /healthz {
-        proxy_pass http://127.0.0.1:8000;
+        proxy_pass http://pit_app;
     }
 }
