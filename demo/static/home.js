@@ -8,6 +8,7 @@ const box = document.getElementById('question');
 const shown = ['first-show', 'second-show'].map(i => document.getElementById(i));
 const wholes = ['whole', 'whole-second'].map(i => document.getElementById(i));
 const classset = document.getElementById('classset');
+const prints = ['papers', 'memos'].map(i => document.getElementById(`print-${i}`));
 // the tool's address: empty on its own host, absolute on the landing page's
 const tool = document.body.dataset.tool;
 
@@ -56,6 +57,10 @@ async function load() {
     wholes[i].href = `${tool}/?doc=paper/${pid}&seed=${seed}`;
   });
   classset.href = `${tool}/teachers?doc=paper/${pid}&seed=${second}&view=class`;
+  // from the first version, which stays put: papers and memos opened apart still match
+  prints.forEach((a, i) => {
+    a.href = `${tool}/print/paper/${pid}?seed=${first}&count=4&copy=${['paper', 'memo'][i]}`;
+  });
   const ask = `/home/paper/${pid}?seed=${first}&q=${encodeURIComponent(q)}&beside=${second}`;
   pending = ask;
   box.classList.add('loading');

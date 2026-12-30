@@ -140,6 +140,27 @@ def test_a_parts_two_workings_open_together(home):
     home.wait_for_function("() => !document.querySelector('.pair details[open]')")
 
 
+def test_the_print_links_open_four_papers_and_their_memos(home):
+    def links():
+        return [
+            home.locator(f"#print-{what}").get_attribute("href")
+            for what in ("papers", "memos")
+        ]
+
+    first = int(home.locator("#first-show").inner_text().lstrip("#"))
+    pid = home.locator("#paper").input_value()
+    want = [
+        f"/print/paper/{pid}?seed={first}&count=4&copy={copy}"
+        for copy in ("paper", "memo")
+    ]
+    assert [href.removeprefix(ORIGIN) for href in links()] == want
+    home.click("#next")  # the second version changes; a memo still matches its paper
+    assert [href.removeprefix(ORIGIN) for href in links()] == want
+    for href, what in zip(want, ("papers", "memos"), strict=True):
+        got = client.get(href)
+        assert got.status_code == 200 and f"<b>4 {what}</b>" in got.text
+
+
 def test_the_srs_preview_follows_the_free_card_and_says_it_is_planned_as_paid(home):
     # the SRS is planned as paid: kept apart from "The papers are free" in the hero
     link = home.locator("#srs-preview")
