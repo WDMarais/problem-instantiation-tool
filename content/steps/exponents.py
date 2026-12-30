@@ -31,6 +31,10 @@ class LetterLeftError(ValueError):
     """The letter does not cancel between two exponents, so no number is left."""
 
 
+class NoCommonBaseError(ValueError):
+    """The two numbers are not powers of one number."""
+
+
 class UnlikeTermsError(ValueError):
     """Two terms with different powers of x were to be collected into one."""
 
@@ -128,7 +132,61 @@ def less_a_power(coef, index, less_index) -> sympy.Expr:
     return (exact(coef) - 1) * X ** exact(index)
 
 
+def as_power(value) -> tuple[int, int]:
+    """r^m = value for the smallest whole r: 8 = 2^3, 1/9 = 3^(-2), 6 = 6^1."""
+    v = exact(value)
+    if not v.is_Rational or v <= 0 or v == 1 or 1 not in (v.p, v.q):
+        raise prime_powers.NotAPowerError(f"{v} is not a power of a whole number")
+    size, sign = (v.p, 1) if v > 1 else (v.q, -1)
+    r, m = sympy.perfect_power(int(size)) or (size, 1)
+    return int(r), sign * int(m)
+
+
+def common_base(base, value) -> tuple[sympy.Rational, int, int]:
+    """base = r^m and value = r^n, as (r, m, n): the base itself where that does it
+    (81 = 9^2), then the base turned over (8 = 2^3 for 1/2), then the smallest r."""
+    b, v = exact(base), exact(value)
+    root, inner = as_power(b)
+    n = 0
+    if v != 1:
+        other, n = as_power(v)
+        if other != root:
+            raise NoCommonBaseError(f"{b} and {v}")
+    whole = sympy.Rational(n, inner)
+    if whole.q == 1 and (whole >= 0 or b > 1):
+        return b, 1, int(whole)
+    if whole.q == 1:
+        return 1 / b, -1, -int(whole)
+    return exact(root), inner, n
+
+
+def equate(coefficient, power) -> sympy.Rational:
+    """r^(m x) = r^n: the exponents are equal, m x = n, so x = n/m."""
+    return sympy.Rational(int(power), int(coefficient))
+
+
+def power(base, exponent) -> sympy.Expr:
+    """b^c, worked out."""
+    return exact(base) ** exact(exponent)
+
+
+def power_of_power(base, inner, outer) -> sympy.Expr:
+    """(r^m)^c = r^(m c), worked out."""
+    return exact(base) ** (exact(inner) * exact(outer))
+
+
+def undo(exponent) -> sympy.Rational:
+    """The power that undoes ^c: x^c = k, so x = k^(1/c)."""
+    return 1 / exact(exponent)
+
+
 OPS: dict[str, Op] = {
+    "as_power": as_power,
+    "common_base": common_base,
+    "equate": lambda coefficient, power: (equate(coefficient, power),),
+    "power": lambda base, exponent: (power(base, exponent),),
+    "power_of_power": lambda base, inner, outer: (power_of_power(base, inner, outer),),
+    "undo": lambda exponent: (undo(exponent),),
     "power_alone": lambda total, coefficient: (power_alone(total, coefficient),),
     "split": lambda base, offset, sign: (split(base, offset, sign),),
     "in_u": lambda a, b, c: (in_u(a, b, c),),

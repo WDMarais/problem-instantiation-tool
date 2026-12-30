@@ -9,8 +9,7 @@ from __future__ import annotations
 import sympy
 
 from content.problems.log_exp_convert import log_exp_convert
-from content.problems.log_find_unknown import log_find_unknown
-from content.steps import logs
+from content.problems.log_find_unknown import log_find_unknown, model
 from worksheets.cards import MemoLine, ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
@@ -32,6 +31,22 @@ def _power(base, exponent) -> str:
     if not isinstance(base, str) and sympy.sympify(base).q != 1:
         b = rf"\left({b}\right)"
     return f"{b}^{{{exponent}}}"
+
+
+def _equal_powers(r, m: int, n: int) -> list[str]:
+    """r^(mx) = r^n, and the exponents equal. With m = 1 that is x = n, the answer's
+    own line."""
+    mx = {1: "x", -1: "-x"}.get(m, f"{m}x")
+    both = rf"{_power(r, mx)} = {_power(r, n)}"
+    if m == 1:
+        return [both]
+    return [rf"{both} \quad \text{{(both as powers of }} {_tex(r)})", f"{mx} = {n}"]
+
+
+def _power_of_power(r, m: int, c) -> str:
+    """x = (r^m)^c = r^(mc)."""
+    inner = rf"\left({_power(r, m)}\right)^{{{_tex(c)}}}"
+    return rf"x = {inner} = {_power(r, _tex(m * sympy.sympify(c)))}"
 
 
 _BASE_TEN = r"\text{no base written means base 10}"
@@ -73,31 +88,28 @@ def template_log_find_unknown(
     base = "x" if unknown == "base" else p["base"]
     of = "x" if unknown == "argument" else p["of"]
     value = "x" if unknown == "value" else p["value"]
+    (ask,) = model(p).asks
+    r = {name: v for move in ask.moves for name, v in move.results.items()}
     steps = [_BASE_TEN] if base == 10 else []
-    if unknown == "value" and sympy.sympify(x).q != 1:
-        r, m, n = logs.common_base(base, of)
-        steps += [
-            MemoLine(rf"{_power(base, 'x')} = {_tex(of)}", hand=1),
-            rf"{r}^{{{m}x}} = {_power(r, n)} \quad \text{{(both as powers of }} {r})",
-            rf"{m}x = {n}",
-        ]
-    elif unknown == "value":
-        steps += [
-            MemoLine(rf"{_power(base, 'x')} = {_tex(of)}", hand=1),
-            *([rf"{_power(base, 'x')} = {_power(base, x)}"] if x != 1 else []),
-        ]
+    if unknown == "value":
+        steps.append(MemoLine(rf"{_power(base, 'x')} = {_tex(of)}", hand=1))
+        steps += _equal_powers(r["r"], r["m"], r["n"])
     elif unknown == "argument":
         steps.append(MemoLine(rf"x = {_power(base, _tex(value))}", hand=1))
-        if sympy.sympify(value).q == 2:  # c = 1/2 or -1/2
-            root = rf"\sqrt{{{_tex(base)}}}"
-            over = rf"\frac{{1}}{{{root}}}"
-            steps.append(f"x = {root if value > 0 else over}")
+        if "r" in r:
+            steps.append(_power_of_power(r["r"], r["m"], value))
     else:
-        steps += [
-            MemoLine(rf"{_power('x', value)} = {_tex(of)}", hand=1),
-            *([rf"{_power('x', value)} = {_power(x, value)}"] if value != 1 else []),
-        ]
-        if value % 2 == 0:
+        steps.append(MemoLine(rf"{_power('x', _tex(value))} = {_tex(of)}", hand=1))
+        even = sympy.sympify(value).p % 2 == 0
+        if "r" in r:
+            flip = r["flipped"]
+            why = r" \quad \text{(no } \pm \text{: a base is positive)}" if even else ""
+            steps.append(rf"x = {_power(of, _tex(flip))}{why}")
+            if r["m"] != 1:
+                steps.append(_power_of_power(r["r"], r["m"], flip))
+        elif value != 1:
+            steps.append(rf"{_power('x', value)} = {_power(x, value)}")
+        if even and "r" not in r:
             steps.append(rf"x = \pm {_tex(x)}, \text{{ but a base is positive}}")
     steps.append(MemoLine(rf"x = {_tex(x)}", engine=1))
     return ProblemCard(

@@ -13,11 +13,14 @@ from problem_instantiation_tool.schemas import ProblemInstance
 _LARGEST = 1000  # top or bottom, of a power known by heart or found by dividing
 
 
+def _has_root(v: sympy.Rational, n: int) -> bool:
+    return all(sympy.integer_nthroot(int(part), int(n))[1] for part in (v.p, v.q))
+
+
 @in_scope_of(log_find_unknown)
 def log_find_unknown_in_scope(instance: ProblemInstance) -> list[str]:
     """Presented: log_b k = c with two of the three given. In scope when the definition
-    alone, or with one step on powers of the same base or a square root, gives exactly
-    one x, a whole number or a fraction."""
+    and the laws of exponents give exactly one x, a whole number or a fraction."""
     p = instance.params
     missing = {"value": "value", "argument": "of", "base": "base"}[p["unknown"]]
     given = {k: sympy.Rational(p[k]) for k in ("base", "of", "value") if k != missing}
@@ -27,17 +30,11 @@ def log_find_unknown_in_scope(instance: ProblemInstance) -> list[str]:
         return [f"no log to the base {b}"]
     if k is not None and k <= 0:
         return [f"no log of {k}"]
-    if c is not None and c.q != 1:
-        if missing != "of" or abs(c) != sympy.Rational(1, 2):
-            return [f"more than a square root: c = {c}"]
-        if not all(sympy.integer_nthroot(int(v), 2)[1] for v in (b.p, b.q)):
-            return [f"{b} has no exact square root"]
     if missing == "base":
         if c == 0:
             return ["any base will do" if k == 1 else f"no base has b^0 = {k}"]
-        # x^c = k: k's top and bottom are both perfect powers of the size of c
-        roots = [sympy.integer_nthroot(int(v), abs(int(c))) for v in (k.p, k.q)]
-        if not all(exact for _, exact in roots):
+        # x^(p/q) = k, so x = k^(q/p): k's top and bottom are both perfect pth powers
+        if not _has_root(k, abs(c.p)):
             reasons.append(f"x^{c} = {k} has no exact root")
         if k == 1:
             reasons.append("the base would be 1")
@@ -46,6 +43,8 @@ def log_find_unknown_in_scope(instance: ProblemInstance) -> list[str]:
         if not any(b**p == k**q for q in range(1, 7) for p in range(-20, 21)):
             reasons.append(f"{k} and {b} are not powers of one number")
     else:
+        if not _has_root(b, c.q):
+            return [f"{b}^{c} has no exact root"]
         k = b**c
     if max(k.p, k.q) > _LARGEST:
         reasons.append(f"{k} is past {_LARGEST}")

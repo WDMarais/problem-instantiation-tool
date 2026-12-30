@@ -20,7 +20,7 @@ from content.model_catalogue import MODELS
 from content.problems import log_find_unknown
 from content.scope.log_exp_convert import log_exp_convert_in_scope
 from content.scope.log_find_unknown import log_find_unknown_in_scope
-from content.steps import logs
+from content.steps import exponents, logs, prime_powers
 from problem_instantiation_tool.model import replay, same
 from worksheets.generate import PROBLEMS
 from worksheets.grading import grade
@@ -63,24 +63,71 @@ def test_the_answer_makes_the_printed_log_true():
         assert base**value.numerator == of**value.denominator, seed
 
 
-def test_a_fifth_of_the_logs_are_fractions_and_a_few_arguments_are_roots():
+def test_a_third_have_a_fraction_for_the_log_whichever_is_unknown():
     rng = random.Random(1)
     ps = [log_find_unknown._gen(rng) for _ in range(6000)]
-    logs_ = [R(p["x"]).q > 1 for p in ps if p["unknown"] == "value"]
-    roots = [R(p["value"]).q > 1 for p in ps if p["unknown"] == "argument"]
-    assert 0.17 < sum(logs_) / len(logs_) < 0.23
-    assert 0.07 < sum(roots) / len(roots) < 0.13
-    fractions = {R(p["x"]) for p in ps if p["unknown"] == "value"}
-    assert {R(1, 2), R(-1, 2), R(2, 3), R(3, 2)} < fractions
+    for unknown in ("value", "argument", "base"):
+        name = "x" if unknown == "value" else "value"
+        cs = [R(p[name]) for p in ps if p["unknown"] == unknown]
+        assert 0.30 < sum(c.q > 1 for c in cs) / len(cs) < 0.37, unknown
+        assert {R(1, 2), R(-1, 2), R(2, 3), R(3, 2)} < set(cs), unknown
 
 
-def test_the_memo_for_a_fraction_writes_both_sides_as_powers_of_one_base():
+@pytest.mark.parametrize(
+    "unknown, base, c, shown, memo",
+    [
+        # the same method, with less to do each time
+        ("value", R(1, 9), R(-3, 2), r"\log_{\frac{1}{9}} 27 = x",
+         ["3^{-2x} = 3^{3}", "-2x = 3"]),
+        ("value", R(1, 2), -3, r"\log_{\frac{1}{2}} 8 = x",
+         ["2^{-x} = 2^{3}", "-x = 3"]),
+        ("value", 9, 2, r"\log_{9} 81 = x", ["9^{x} = 9^{2}"]),
+        ("argument", 9, R(1, 2), r"\log_{9} x = \frac{1}{2}",
+         [r"x = \left(3^{2}\right)^{\frac{1}{2}} = 3^{1}"]),
+        ("argument", 2, 5, r"\log_{2} x = 5", []),
+        ("base", 4, R(3, 2), r"\log_{x} 8 = \frac{3}{2}",
+         [r"x = 8^{\frac{2}{3}}",
+          r"x = \left(2^{3}\right)^{\frac{2}{3}} = 2^{2}"]),
+        ("base", 9, R(1, 2), r"\log_{x} 3 = \frac{1}{2}", [r"x = 3^{2}"]),
+        ("base", 5, 2, r"\log_{x} 25 = 2",
+         ["x^{2} = 5^{2}", r"x = \pm 5, \text{ but a base is positive}"]),
+    ],
+)  # fmt: skip
+def test_the_memo_between_the_exponential_form_and_x(unknown, base, c, shown, memo):
     card = PROBLEMS["log_find_unknown"].template(
-        log_find_unknown.drawn("value", R(1, 9), R(-3, 2))
+        log_find_unknown.drawn(unknown, base, c)
     )
-    assert card.display_math == r"\log_{\frac{1}{9}} 27 = x"
-    memo = [str(s) for s in card.worked_steps]
-    assert memo[1].startswith("3^{-2x} = 3^{3}") and memo[2] == "-2x = 3"
+    assert card.display_math == shown
+    lines = [str(s).split(r" \quad")[0] for s in card.worked_steps]
+    assert lines[1:-1] == memo
+
+
+def test_every_line_of_the_memo_is_true_of_the_answer():
+    side = re.compile(r"\\left\((.*?)\\right\)")
+
+    def number(tex, x):
+        tex = side.sub(r"(\1)", tex)
+        tex = re.sub(r"(- )?\\frac\{(\d+)\}\{(\d+)\}", r"(\1R(\2,\3))", tex)
+        tex = tex.replace("^{", "**(").replace("}", ")")
+        tex = re.sub(r"(\d)x", r"\1*x", tex)
+        return eval(re.sub(r"(?<![\w,])(\d+)\*\*", r"R(\1)**", tex), {"R": R, "x": x})
+
+    for seed, inst, card in _draws("log_find_unknown"):
+        x = R(inst.params["x"])
+        for line in map(str, card.worked_steps):
+            if line.startswith(r"\text") or r"x = \pm" in line:
+                continue
+            sides = [number(s, x) for s in line.split(r" \quad")[0].split(" = ")]
+            assert len(set(sides)) == 1, (seed, line, sides)
+
+
+def test_what_is_left_after_the_log_is_named_as_exponent_moves():
+    fam = MODELS["log_find_unknown"]
+    for name, p in log_find_unknown.SCENARIOS.items():
+        ops = [m.op for m in fam.model(p).asks[0].moves]
+        assert ops[0] == "exponential_form", name
+        rest = set(ops[1:])
+        assert rest == {"base_of"} or rest < set(exponents.OPS), name
 
 
 def test_the_rewritten_equation_says_the_same_as_the_printed_one():
@@ -172,7 +219,7 @@ def test_the_memo_shows_the_exponential_form_and_drops_a_negative_base():
         assert sum(getattr(s, "hand", 0) for s in card.worked_steps) == 1, seed
         assert sum(getattr(s, "engine", 0) for s in card.worked_steps) == 1, seed
         assert memo[-1] == f"x = {sympy.latex(p['x'])}", seed
-        even = p["unknown"] == "base" and p["value"] % 2 == 0
+        even = p["unknown"] == "base" and R(p["value"]).p % 2 == 0
         assert any(r"\pm" in line for line in memo) == even, seed
         assert any("base 10" in line for line in memo) == (p.get("base") == 10), seed
 
@@ -183,12 +230,11 @@ def test_the_memo_shows_the_exponential_form_and_drops_a_negative_base():
 @pytest.mark.parametrize(
     "call, error",
     [
-        (lambda: logs.value(1, 1), logs.NotABaseError),
-        (lambda: logs.value(-2, 4), logs.NotABaseError),
-        (lambda: logs.value(9, 3), logs.NoWholeLogError),
-        (lambda: logs.value_by_base(9, 6), logs.NoWholeLogError),
-        (lambda: logs.value_by_base(R(2, 3), 2), logs.NoWholeLogError),
-        (lambda: logs.argument(0, 2), logs.NotABaseError),
+        (lambda: logs.exponential_form(1, 2, 1), logs.NotABaseError),
+        (lambda: logs.exponential_form(-2, 2, 4), logs.NotABaseError),
+        (lambda: exponents.common_base(9, 6), exponents.NoCommonBaseError),
+        (lambda: exponents.common_base(R(2, 3), 2), prime_powers.NotAPowerError),
+        (lambda: exponents.as_power(1), prime_powers.NotAPowerError),
         (lambda: logs.base_of(1, 0), logs.NoOneBaseError),
         (lambda: logs.base_of(1, 3), logs.NoOneBaseError),
         (lambda: logs.base_of(-8, 3), logs.NoOneBaseError),
@@ -235,9 +281,9 @@ def test_the_convert_predicate_rejects(changes, reason):
         ({"unknown": "value", "base": 1, "of": 1}, "no log to the base"),
         ({"unknown": "value", "base": 3, "of": -9}, "no log of"),
         ({"unknown": "value", "base": 9, "of": 6}, "not powers of one number"),
-        ({"unknown": "argument", "base": 5, "value": R(1, 2)}, "no exact square"),
-        ({"unknown": "argument", "base": 8, "value": R(1, 3)}, "more than a square"),
-        ({"unknown": "base", "of": 3, "value": R(1, 2)}, "more than a square"),
+        ({"unknown": "argument", "base": 5, "value": R(1, 2)}, "no exact root"),
+        ({"unknown": "argument", "base": 9, "value": R(1, 3)}, "no exact root"),
+        ({"unknown": "base", "of": 4, "value": R(3, 2)}, "no exact root"),
         ({"unknown": "argument", "base": 9, "value": 4}, "is past"),
         ({"unknown": "base", "of": 1, "value": 0}, "any base will do"),
         ({"unknown": "base", "of": 5, "value": 0}, "no base has"),
