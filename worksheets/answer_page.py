@@ -195,7 +195,7 @@ def _answer_html(
     name = f"a{slot.index}"
     lead = (
         pads.asked_letter(card.instruction)
-        if slot.pad in (pads.NUMBER, pads.EXPRESSION) and not slot.asks
+        if slot.pad in (pads.NUMBER, pads.EXPRESSION, pads.LOG) and not slot.asks
         else None
     )
     if slot.optional:

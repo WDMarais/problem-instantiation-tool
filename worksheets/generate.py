@@ -141,6 +141,11 @@ BUNDLES: dict[str, list[tuple[str, int]]] = {
         ("arith_sum_proof", 1),
         ("geo_sum_proof", 1),
     ],
+    # What a logarithm is: change form both ways, then find each of the three numbers.
+    "logarithms": [
+        ("log_exp_convert", 4),
+        ("log_find_unknown", 6),
+    ],
     # Quadratic sequences (Tₙ = an² + bn + c) in method order: extend the pattern
     # via the constant second difference, recover the general term, evaluate a far
     # term, then solve "which term = V" (a quadratic in n).

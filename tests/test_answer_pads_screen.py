@@ -53,6 +53,8 @@ FAMILIES = [
     "hyperbola_and_line",
     "log_inverse_shifted_range",
     "exponential_and_line",
+    "log_exp_convert",
+    "log_find_unknown",
 ]
 SEEDS = (1, 2, 3)
 
@@ -165,11 +167,11 @@ def _bound_keys(value: str) -> list[str]:
 
 def _log_keys(expr) -> list[str]:
     """``-log(x)/log(3)`` as minus log to base 3 of x."""
-    x = sympy.Symbol("x")
-    size = 1 / abs(expr.coeff(sympy.log(x)))
-    base = sympy.nsimplify(sympy.exp(size))
-    minus = expr.coeff(sympy.log(x)) < 0
-    return [*(["-"] if minus else []), "log", *_bound_keys(str(base)), "right", "x"]
+    (letter,) = expr.free_symbols
+    times = expr.coeff(sympy.log(letter))
+    base = sympy.nsimplify(sympy.exp(1 / abs(times)))
+    minus = ["-"] if times < 0 else []
+    return [*minus, "log", *_bound_keys(str(base)), "right", str(letter)]
 
 
 def _give(answer, pad: str, expected: str, *, mixed: bool = False) -> None:
@@ -213,14 +215,14 @@ def _give(answer, pad: str, expected: str, *, mixed: bool = False) -> None:
                 answer.locator(".letters .pad-key").first.tap()
             else:
                 _tap(answer, "real" if part == "∈ ℝ" else part)
-    elif pad == "log":
+    elif pad == "log" and "log" in first:
         _tap(answer, *_log_keys(sympy.sympify(first)))
-    elif power := re.fullmatch(r"\(?(\d+)(?:/(\d+)\))?\*\*x", first):
+    elif power := re.fullmatch(r"\(?(\d+)(?:/(\d+)\))?\*\*([a-z])", first):
         if power[2]:
             _tap(answer, "brackets", *_bound_keys(f"{power[1]}/{power[2]}"), "right")
         else:
             _tap(answer, *power[1])
-        _tap(answer, "power", "x")
+        _tap(answer, "power", power[3])
     elif pad == "words":
         _tap(answer, *re.findall(r"[a-z]+", first))
     elif "(" in first:  # 5*(6*x - 5)

@@ -199,6 +199,12 @@ MEANINGS: dict[str, str] = {
     "exponents.monomial_power": "the number and index of (c·xⁱ)ᵖ",
     "exponents.monomial_product": "the number and index of c·xⁱ · d·xʲ",
     "exponents.less_a_power": "c·xⁱ − xⁱ as one term",
+    # ── logs ──────────────────────────────────────────────────────────────────
+    "logs.value": "the whole c with bᶜ = k, which is log to the base b of k",
+    "logs.argument": "x from log to the base b of x = c: x = bᶜ",
+    "logs.base_of": "the base x from xᶜ = k: its one positive root",
+    "logs.to_log": "y = bˣ written with x the subject, as a log to the base b",
+    "logs.to_power": "y = log to the base b of x written with x the subject: x = bʸ",
     # ── exponential ───────────────────────────────────────────────────────────
     "exponential.exp_range": "the range of ±bˣ + q: above or below its asymptote",
     "exponential.asymptote_through": (

@@ -156,6 +156,8 @@ def printed_letters(card: ProblemCard) -> list[str]:
 
 def asked_letter(instruction: str) -> str | None:
     """The one letter an instruction asks for ("Solve for $x$", "Make $r$ the
-    subject"), which the answer line starts with; None where it names no one letter."""
-    named = {m for m in _INLINE.findall(instruction) if re.fullmatch("[A-Za-z]", m)}
+    subject", "as $x = \\ldots$"), which the answer line starts with; None where it
+    names no one letter."""
+    asked = re.compile(r"([A-Za-z])(?: = \\ldots)?")
+    named = {m[1] for t in _INLINE.findall(instruction) if (m := asked.fullmatch(t))}
     return named.pop() if len(named) == 1 else None

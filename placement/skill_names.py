@@ -36,6 +36,7 @@ TOPICS: dict[str, str] = {
     "number": "Number",
     "sequences": "Sequences and series",
     "sequences_practice": "Sequences and series",
+    "logs_practice": "Functions and graphs",
     "functions": "Functions and graphs",
     "finance": "Finance",
     "calculus": "Calculus",
