@@ -150,7 +150,7 @@ is the brief for auditing the library at scale with it.
 | `srs/` | Spaced-repetition prototype: skills are qualified operations, scheduled with FSRS from the evidence ledger and served as (problem, ask) items at fresh seeds. See `docs/ops-srs/design.md`. |
 | `corpus/` | Reports over the tagged past papers in `docs/corpus-tags/`: `funnel` (operations, recurrence), `coverage` (what the library can set), `boundary` (against CAPS and the Examination Guidelines). Numbers and tags only, never the exam's words. |
 | `demo/` | The site: a FastAPI app (`app.py`) that builds sheets, papers and class sets live, one variant per seed, plus the JSON API (`api.py`). |
-| `accounts/` | Saved profiles behind an emailed login and a parent's yes; its pages are `demo/me.py`. Off unless `PIT_ACCOUNTS=local` is set, which is for a developer's machine only (mail goes to `var/accounts/mail/`). See `docs/accounts-threat-model.md`. |
+| `accounts/` | Saved profiles behind an emailed login and a parent's yes; its pages are `demo/me.py`. Off unless `PIT_ACCOUNTS=local` is set, which is for a developer's machine only (mail goes to `var/accounts/mail/`). `accounts/backup.py` makes and restores encrypted backups; it needs the `age` program. See `docs/accounts-threat-model.md`. |
 | `deploy/` | The production box. See `deploy/README.md`. |
 | `tools/dev/` | Development tools (below). |
 | `tests/` | The test suite (about 6,000 tests), skeletons of the real papers, and pins. |

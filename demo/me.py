@@ -40,13 +40,15 @@ from accounts.errors import (
     LinkSpentError,
     NoTermsError,
     NotYoursError,
+    SameAddressError,
     TooManyMailsError,
     TooManyRecordsError,
+    WrongCodeError,
 )
 from accounts.limits import client_of
 from accounts.records import Record, key, record
 from accounts.setup import Accounts, accounts
-from accounts.store import SESSION_MAX, Link, Profile, Session
+from accounts.store import CODE_TRIES, SESSION_MAX, Link, Profile, Session
 from accounts.wording import (
     ADULT_CONSENT,
     ADULT_CONSENT_NOW,
@@ -128,7 +130,7 @@ def _refusal(e: AccountsError) -> HTMLResponse:
             403,
             '<p><a href="/me/tutor">To the terms</a></p>',
         )
-    if isinstance(e, BadAddressError | BadLabelError):
+    if isinstance(e, BadAddressError | BadLabelError | SameAddressError):
         return _notice("Something to fix", f"{e} Go back and try again.", 422)
     raise e
 
@@ -274,13 +276,17 @@ def _hidden(csrf: str, **fields: str) -> str:
 
 
 def _form_page(
-    visitor: Visitor, title: str, body: Callable[[str], str], script: str = ""
+    visitor: Visitor,
+    title: str,
+    body: Callable[[str], str],
+    script: str = "",
+    status: int = 200,
 ) -> Response:
     """A page whose forms carry this browser's token; *body* is given it."""
     fresh_cookie = visitor.csrf is None
     if fresh_cookie:
         visitor.form_secret = secrets.token_urlsafe(32)
-    page = _page(title, body(visitor.csrf), script=script)
+    page = _page(title, body(visitor.csrf), status, script)
     if fresh_cookie:
         _cookie(page, FORM_COOKIE, visitor.form_secret, None)
     return page
@@ -350,15 +356,33 @@ def _client(request: Request) -> str:
 
 def _send(on: Accounts, later: BackgroundTasks, letter: mail.Mail) -> None:
     """Send after the reply has gone, so its timing doesn't tell whether we did."""
+    later.add_task(_deliver, on, letter.subject, lambda: letter)
 
-    def send() -> None:
-        try:
-            on.mailer.send(letter)
-        except Exception:
-            # no address in the log
-            log.exception("accounts: a mail was not sent (%s)", letter.subject)
 
-    later.add_task(send)
+def _deliver(on: Accounts, name: str, letter: Callable[[], mail.Mail]) -> None:
+    try:
+        on.mailer.send(letter())
+    except Exception:
+        # no address in the log
+        log.exception("accounts: a mail was not sent (%s)", name)
+
+
+def _send_login(
+    request: Request,
+    on: Accounts,
+    later: BackgroundTasks,
+    visitor: Visitor,
+    email: str,
+    token: str,
+) -> None:
+    """Mail a login link, and a code for the browser that asked. The code is made after
+    the reply too: an address with no account has none, and that must not show."""
+    url, browser = mail.link(_base(request, on), token), visitor.csrf
+
+    def letter() -> mail.Mail:
+        return mail.login(email, url, on.store.add_code(token, browser))
+
+    later.add_task(_deliver, on, "login", letter)
 
 
 def _base(request: Request, on: Accounts) -> str:
@@ -406,19 +430,57 @@ def login_page(visitor: AnyVisitor, again: str = "") -> Response:
 
 
 _SENT = (
-    "Check your email",
-    "If that address has an account, a login link is on its way. It works once, for "
-    "15 minutes. Look in the spam folder too.",
+    "If that address has an account, a login mail is on its way. Look in the spam "
+    "folder too."
 )
 
 
+def _code_page(visitor: Visitor, text: str, status: int = 200) -> Response:
+    return _form_page(
+        visitor,
+        "Check your email",
+        lambda csrf: (
+            f"<p>{_esc(text)}</p>"
+            "<p>Open the link in the mail to log in on the device you read it on. To "
+            "log in here instead, type the code from the newest mail.</p>"
+            f'<form method="post" action="/me/code">{_hidden(csrf)}'
+            '<label>Code<input name="code" autocomplete="one-time-code" '
+            'autocapitalize="characters" spellcheck="false" maxlength="12" required>'
+            "</label><button>Log in here</button></form>"
+            "<p>The link or the code works once, for 15 minutes. On a computer that "
+            "others use, log out when you are done.</p>"
+            '<p><a href="/me/login">Ask for a new mail</a></p>'
+        ),
+        status=status,
+    )
+
+
+@router.post("/code")
+def enter_code(on: On, visitor: AnyVisitor, form: Form) -> Response:
+    try:
+        session, purpose = on.store.log_in_by_code(
+            visitor.csrf, form.get("code", ""), visitor.token
+        )
+    except WrongCodeError:
+        # the same for every reason, so it doesn't say whether a mail was sent
+        return _code_page(
+            visitor,
+            "That code didn't work. Check it, or ask for a new mail: a code stops "
+            f"working after {CODE_TRIES} wrong tries.",
+            422,
+        )
+    return _entered(session, purpose)
+
+
 @router.post("/login")
-def ask_login(request: Request, on: On, form: Form, later: BackgroundTasks) -> Response:
+def ask_login(
+    request: Request, on: On, visitor: AnyVisitor, form: Form, later: BackgroundTasks
+) -> Response:
     email = mail.address(form.get("email", ""))
     token = on.store.ask_login(email, _client(request))
     if token is not None:
-        _send(on, later, mail.login(email, mail.link(_base(request, on), token)))
-    return _notice(*_SENT)
+        _send_login(request, on, later, visitor, email, token)
+    return _code_page(visitor, _SENT)
 
 
 @router.get("/link")
@@ -477,7 +539,10 @@ def open_link(on: On, visitor: AnyVisitor, form: Form) -> Response:
 def enter(on: On, visitor: AnyVisitor, form: Form) -> Response:
     token = _token(form)
     purpose = on.store.look_at_link(token).purpose
-    session = on.store.log_in(token, visitor.token)
+    return _entered(on.store.log_in(token, visitor.token), purpose)
+
+
+def _entered(session: str, purpose: str) -> Response:
     return _with_session(
         _to("/me/tutor" if purpose == "tutor" else "/me/account"), session
     )
@@ -507,12 +572,15 @@ def save_page(visitor: AnyVisitor) -> Response:
         "Save your practice",
         lambda csrf: (
             "<p>Your results stay on this device until a parent or guardian says we "
-            "may keep them. Type their email address, and we'll ask them. We don't ask "
-            "for anything about you here, and we forget the address after 7 days if "
-            "they don't answer.</p>"
+            "may keep them. We email them once to ask. When they say yes, we email you "
+            "a link to log in. If they say no, or don't answer in 7 days, we forget "
+            "both addresses.</p>"
             f'<form method="post" action="/me/save">{_hidden(csrf)}'
             f"{_email_box('Your parent or guardian’s email address', auto='off')}"
-            "<button>Ask them</button></form>"
+            "<label>Your own email address, so you can log in yourself. No address of "
+            "your own? Leave it empty, and log in with your parent's."
+            '<input type="email" name="student" maxlength="254" autocomplete="email">'
+            "</label><button>Ask them</button></form>"
             "<h2>If you are 18 or older</h2><p>You can agree for yourself. We email "
             "you a link, and keep nothing until you have read what we would keep and "
             "said yes.</p>"
@@ -575,15 +643,21 @@ def allow_tutor(on: On, visitor: AnyVisitor, form: Form) -> Response:
     return _with_session(_to("/me/account"), session)
 
 
+def _address_or_none(typed: str) -> str | None:
+    return mail.address(typed) if typed.strip() else None
+
+
 def _ask_parent(
     request: Request,
     on: Accounts,
     later: BackgroundTasks,
     typed: str,
-    tutor: int | None,
+    *,
+    tutor: int | None = None,
+    student: str | None = None,
 ) -> Response:
     email = mail.address(typed)
-    token = on.store.ask_parent(email, _client(request), tutor)
+    token = on.store.ask_parent(email, _client(request), tutor, student)
     if token is not None:
         _send(on, later, mail.confirm(email, mail.link(_base(request, on), token)))
     return _notice(
@@ -597,7 +671,13 @@ def _ask_parent(
 def ask_parent(
     request: Request, on: On, form: Form, later: BackgroundTasks
 ) -> Response:
-    return _ask_parent(request, on, later, form.get("email", ""), None)
+    return _ask_parent(
+        request,
+        on,
+        later,
+        form.get("email", ""),
+        student=_address_or_none(form.get("student", "")),
+    )
 
 
 def _consent_form(csrf: str, token: str, link: Link) -> str:
@@ -621,6 +701,9 @@ def _consent_form(csrf: str, token: str, link: Link) -> str:
             + '<label class="tick"><input type="radio" name="profile" value="new" '
             "required> Another student (fill in the boxes below)</label>"
         )
+    given = (
+        "" if link.student is None else "They gave this one: check that it is theirs. "
+    )
     needed = "" if link.profiles else " required"
     own = ""
     if link.own is not None:
@@ -634,14 +717,15 @@ def _consent_form(csrf: str, token: str, link: Link) -> str:
             "<h2>For a child of yours</h2>"
         )
     return own + (
-        "<p>A student wants to save their maths practice here. We keep nothing about "
-        "them unless you agree. Please read this first.</p>"
+        "<p>A student wants to save their maths practice here. We save nothing "
+        "unless you agree. Please read this first.</p>"
         f'<form method="post" action="/me/confirm">'
         f"{_hidden(csrf, token=token, wording=CONSENT_NOW)}<ul>{points}</ul>{choice}"
         "<label>A nickname for the student (not their full name)"
         f'<input name="nickname" maxlength="30" autocomplete="off"{needed}></label>'
-        "<label>The student's email address, so they can log in themselves. Leave it "
-        'empty to log in for them with yours.<input type="email" name="student" '
+        f"<label>The student's email address, so they can log in themselves. {given}"
+        "Leave it empty to log in for them with yours."
+        f'<input type="email" name="student" value="{_esc(link.student or "")}" '
         f'maxlength="254" autocomplete="off"></label>{tutor}'
         '<label class="tick"><input type="checkbox" name="agree" value="yes" required> '
         "I have read the points above and I agree</label>"
@@ -659,9 +743,8 @@ def confirm(
     request: Request, on: On, visitor: AnyVisitor, form: Form, later: BackgroundTasks
 ) -> Response:
     _agreed(form)
-    student = form.get("student", "").strip()
     chosen = form.get("profile", "new")
-    email = mail.address(student) if student else None
+    email = _address_or_none(form.get("student", ""))
     session, welcome = on.store.confirm(
         _token(form),
         wording=form.get("wording", ""),
@@ -730,12 +813,14 @@ def tutor_page(on: On, visitor: AnyVisitor) -> Response:
 
 
 @router.post("/tutor")
-def ask_tutor(request: Request, on: On, form: Form, later: BackgroundTasks) -> Response:
+def ask_tutor(
+    request: Request, on: On, visitor: AnyVisitor, form: Form, later: BackgroundTasks
+) -> Response:
     email = mail.address(form.get("email", ""))
     token = on.store.ask_tutor(email, _client(request))
-    _send(on, later, mail.login(email, mail.link(_base(request, on), token)))
-    return _notice(
-        "Check your email", "A login link is on its way. It works once, for 15 minutes."
+    _send_login(request, on, later, visitor, email, token)
+    return _code_page(
+        visitor, "A login mail is on its way. Look in the spam folder too."
     )
 
 
@@ -751,7 +836,7 @@ def invite(
     request: Request, on: On, visitor: LoggedIn, form: Form, later: BackgroundTasks
 ) -> Response:
     tutor = visitor.session.account_id
-    return _ask_parent(request, on, later, form.get("email", ""), tutor)
+    return _ask_parent(request, on, later, form.get("email", ""), tutor=tutor)
 
 
 # ── the account and its profiles ──────────────────────────────────────────────

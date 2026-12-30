@@ -20,6 +20,7 @@ from accounts.errors import BadAddressError, MailNotSentError
 # where links in a mail that really goes out must lead, whatever Host a request claims
 SITE = "https://beta.chunkingtools.com"
 SENDER = "Chunking Tools <hello@chunkingtools.com>"
+REGION = "af-south-1"
 
 # deliberately narrower than the RFC: plain ASCII, one @, a dot in the domain, and
 # nothing a mail header could read as more than one address
@@ -77,9 +78,23 @@ class FolderMailer:
             file.write(message(mail).as_bytes())
 
 
+def ses_client() -> Any:
+    """SES in Cape Town, with whatever AWS login the machine has (on the box, its role).
+    Nothing calls this yet (``accounts.setup``)."""
+    # here, not at the top: it is slow to load, and accounts are off
+    import boto3
+    from botocore.config import Config
+
+    # a mail goes out from one of the site's threads: don't let AWS hold it for minutes
+    config = Config(
+        connect_timeout=5, read_timeout=10, retries={"total_max_attempts": 2}
+    )
+    return boto3.client("sesv2", region_name=REGION, config=config)
+
+
 class SesMailer:
-    """Sends through Amazon SES. *client* is boto3's ``client("sesv2")``, handed in so
-    that this file needs no AWS library and the tests no AWS.
+    """Sends through Amazon SES. *client* is ``ses_client()``, handed in so that the
+    tests need no AWS.
 
     The API and not SMTP: SES has no SMTP endpoint in Cape Town, and SMTP needs a
     long-lived key, where the API takes the box's own role. No configuration set is
@@ -120,13 +135,16 @@ def link(base: str, token: str) -> str:
 _FOOT = f"\n\nChunking Tools\n{SITE}/help\n"
 
 
-def login(to: str, url: str) -> Mail:
+def login(to: str, url: str, code: str) -> Mail:
     return Mail(
         to,
         "Your login link",
         f"Open this link to log in to Chunking Tools:\n\n{url}\n\n"
-        "It works once, for 15 minutes. If you didn't ask for it, ignore this mail: "
-        "nobody can log in without it, so don't pass it on." + _FOOT,
+        "Logging in on another device? Type this code there, on the page where you "
+        f"asked for this mail:\n\n{code}\n\n"
+        "One of the two works once, for 15 minutes. If you didn't ask for this mail, "
+        "ignore it: nobody can log in without it. Don't pass on the link or the code. "
+        "We will never ask you for them." + _FOOT,
     )
 
 
@@ -137,9 +155,10 @@ def confirm(to: str, url: str) -> Mail:
         "Someone typed in your address as the parent or guardian of a student who "
         "wants to save their maths practice on Chunking Tools.\n\n"
         f"To read what would be kept, and say yes or no, open:\n\n{url}\n\n"
-        "The link works for 7 days. We keep nothing about the student unless you say "
-        "yes. If this isn't for you, ignore this mail, or open the link to tell us not "
-        "to write again." + _FOOT,
+        "The link works for 7 days. Unless you say yes, we save no practice, and we "
+        "forget the request when you say no or the 7 days are over. If this isn't for "
+        "you, ignore this mail, or open the link to tell us not to write again."
+        + _FOOT,
     )
 
 

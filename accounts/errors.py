@@ -16,6 +16,10 @@ class BadAddressError(AccountsError):
     """What was typed isn't an email address we can send to."""
 
 
+class SameAddressError(AccountsError):
+    """A student gave one address as both their own and their parent's."""
+
+
 class BadLabelError(AccountsError):
     """A profile's nickname is empty, too long, or holds something unprintable."""
 
@@ -27,6 +31,11 @@ class MailNotSentError(AccountsError):
 
 class LinkSpentError(AccountsError):
     """A link's token is unknown, used, or out of date. Which one isn't said."""
+
+
+class WrongCodeError(AccountsError):
+    """A typed login code is wrong, used, out of date, tried too often, or was asked for
+    in another browser. Which one isn't said."""
 
 
 class TooManyMailsError(AccountsError):

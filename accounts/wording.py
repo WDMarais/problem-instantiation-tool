@@ -11,9 +11,9 @@ CONSENT: dict[str, tuple[str, ...]] = {
     "consent-draft-1": (
         "I am this student's parent or legal guardian, and I am 18 or older.",
         "I agree that Chunking Tools ([SELLER NAME, STREET ADDRESS]) may keep this "
-        "student's profile: a nickname, the student's email address if I give one, and "
-        "a record of which maths questions they got right or wrong, with the dates and "
-        "where each came from.",
+        "student's profile: a nickname, the student's email address if one is given, "
+        "and a record of which maths questions they got right or wrong, with the dates "
+        "and where each came from.",
         "It is used to show the student what to practise next, and to show the results "
         "to me and to any tutor I allow. It is not sold or used for advertising. It "
         "is kept in South Africa.",

@@ -9,6 +9,7 @@ import traceback
 from datetime import date
 
 import pytest
+from botocore.stub import Stubber
 
 from accounts import limits, mail
 from accounts.errors import (
@@ -20,12 +21,15 @@ from accounts.errors import (
     MailNotSentError,
     NoTermsError,
     NotYoursError,
+    SameAddressError,
     TooManyMailsError,
     TooManyRecordsError,
+    WrongCodeError,
 )
 from accounts.records import MAX_PER_PROFILE, key, record
 from accounts.setup import Accounts, accounts
 from accounts.store import (
+    CODE_TRIES,
     CONFIRM_LINK,
     DAY,
     HOUR,
@@ -139,6 +143,75 @@ def test_a_no_forgets_the_request_and_can_stop_later_mail(store):
     assert b"parent@x.org" not in store.path.read_bytes()
 
 
+def _asked(store, student="student@x.org", client="c"):
+    """A student of under 18 asks, giving their own address too."""
+    return store.ask_parent("parent@x.org", client, student=student)
+
+
+def _yes(store, token, student="student@x.org"):
+    return store.confirm(
+        token,
+        wording=CONSENT_NOW,
+        nickname="Sam",
+        student_email=student,
+        allow_tutor=False,
+    )
+
+
+def test_a_students_own_address_waits_for_the_answer_and_no_longer(store, clock):
+    token = _asked(store)
+    assert store.look_at_link(token).student == "student@x.org"
+    assert store.ask_login("student@x.org", "c") is None  # no account before a yes
+    clock.at += CONFIRM_LINK
+    store.purge()
+    assert b"student@x.org" not in store.path.read_bytes()
+
+
+@pytest.mark.parametrize("never", [False, True])
+def test_a_no_forgets_the_students_address_however_often_they_asked(store, never):
+    first, _ = _asked(store), _asked(store)
+    store.decline(first, never_again=never)
+    assert _rows(store, "requests") == _rows(store, "links") == []
+    assert b"student@x.org" not in store.path.read_bytes()
+
+
+def test_a_no_about_one_student_leaves_the_question_about_another(store):
+    first, other = _asked(store), _asked(store, "sister@x.org")
+    store.decline(first, never_again=False)
+    assert store.look_at_link(other).student == "sister@x.org"
+
+
+def test_a_yes_lets_the_student_in_and_drops_the_question(store):
+    first, second = _asked(store), _asked(store)
+    _, welcome = _yes(store, first)
+    assert _rows(store, "requests") == []
+    with pytest.raises(LinkSpentError):
+        store.look_at_link(second)
+    [profile] = store.profiles(_who(store, store.log_in(welcome)))
+    assert profile.role == "student"
+
+
+def test_the_address_the_parent_leaves_in_the_box_is_the_one_used(store):
+    _, welcome = _yes(store, _asked(store, "wrong@x.org"), "right@x.org")
+    assert store.look_at_link(welcome).email == "right@x.org"
+    assert b"wrong@x.org" not in store.path.read_bytes()
+    _, welcome = _yes(store, _asked(store, client="d"), None)
+    assert welcome is None
+
+
+def test_a_student_cannot_give_one_address_for_both(store):
+    with pytest.raises(SameAddressError):
+        _asked(store, "parent@x.org")
+    assert _rows(store, "requests") == _rows(store, "sends") == []
+
+
+def test_deleting_an_account_drops_a_request_that_names_it(store):
+    _family(store)
+    store.ask_parent("other@x.org", "c", student="student@x.org")
+    store.delete_account(_student(store))
+    assert _rows(store, "requests") == []
+
+
 def test_a_blocked_address_gets_no_more_requests(store, clock):
     store.decline(store.ask_parent("parent@x.org", "c"), never_again=True)
     assert store.ask_parent("parent@x.org", "c") is None
@@ -159,6 +232,80 @@ def test_a_login_link_works_once_and_not_after_its_time(store, clock):
     clock.at += LOGIN_LINK
     with pytest.raises(LinkSpentError):
         store.log_in(late)
+
+
+def _code(store, browser="b", email="parent@x.org"):
+    token = store.ask_login(email, "c")
+    return token, store.add_code(token, browser)
+
+
+def _wrong(code):
+    return ("C" if code[0] == "B" else "B") + code[1:]
+
+
+def _fails(store, browser, code):
+    with pytest.raises(WrongCodeError):
+        store.log_in_by_code(browser, code)
+    return True
+
+
+def test_a_code_logs_in_the_browser_that_asked_and_no_other(store):
+    account, _, _ = _family(store)
+    token, code = _code(store)
+    assert _fails(store, "another", code)
+    session, purpose = store.log_in_by_code("b", f" {code[:3].lower()} {code[3:]}")
+    assert (_who(store, session), purpose) == (account, "login")
+    assert _fails(store, "b", code)  # once
+    with pytest.raises(LinkSpentError):  # and the link went with it
+        store.log_in(token)
+
+
+def test_using_the_link_uses_up_the_code(store):
+    _family(store)
+    token, code = _code(store)
+    store.log_in(token)
+    assert _fails(store, "b", code)
+
+
+def test_a_code_ends_with_its_time(store, clock):
+    _family(store)
+    _, code = _code(store)
+    clock.at += LOGIN_LINK
+    assert _fails(store, "b", code)
+
+
+def test_a_code_stops_after_so_many_wrong_tries_and_its_link_does_not(store):
+    _family(store)
+    token, code = _code(store)
+    for _ in range(CODE_TRIES - 1):
+        assert _fails(store, "b", _wrong(code))
+    assert store.log_in_by_code("b", code)
+    token, code = _code(store)
+    for _ in range(CODE_TRIES):
+        assert _fails(store, "b", _wrong(code))
+    assert _fails(store, "b", code)
+    store.log_in(token)
+
+
+def test_only_a_browsers_newest_code_works(store):
+    _family(store)
+    _, old = _code(store)
+    _, new = _code(store)
+    assert _fails(store, "b", old)
+    assert store.log_in_by_code("b", new)
+
+
+def test_a_code_and_its_browser_are_not_in_the_file(store):
+    _family(store)
+    _, code = _code(store, "browser-secret")
+    held = store.path.read_bytes()
+    assert code.encode() not in held and b"browser-secret" not in held
+
+
+def test_only_a_login_link_gets_a_code(store):
+    for token in (store.ask_parent("p@x.org", "c"), store.ask_adult("a@x.org", "c")):
+        with pytest.raises(LinkSpentError):
+            store.add_code(token, "b")
 
 
 def test_two_people_with_one_link_get_one_session(store):
@@ -760,7 +907,7 @@ class FakeSes:
 
 def test_ses_is_asked_to_send_one_plain_mail_to_one_address():
     ses = FakeSes()
-    mail.SesMailer(ses).send(mail.login("a@x.org", "https://x.org/me/link#t"))
+    mail.SesMailer(ses).send(mail.login("a@x.org", "https://x.org/me/link#t", "BCD234"))
     [sent] = ses.sent
     assert sent["FromEmailAddress"] == mail.SENDER
     assert sent["Destination"] == {"ToAddresses": ["a@x.org"]}
@@ -768,6 +915,22 @@ def test_ses_is_asked_to_send_one_plain_mail_to_one_address():
     assert simple["Subject"]["Data"] == "Your login link"
     assert list(simple["Body"]) == ["Text"]
     assert "https://x.org/me/link#t" in simple["Body"]["Text"]["Data"]
+
+
+def test_amazons_own_library_takes_the_request_and_its_refusal(monkeypatch):
+    """botocore checks the request against its description of SES; nothing is sent."""
+    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "none")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "none")
+    client = mail.ses_client()
+    assert client.meta.region_name == "af-south-1"
+    letter = mail.unused("a@x.org")
+    with Stubber(client) as ses:
+        ses.add_response("send_email", {"MessageId": "1"})
+        mail.SesMailer(client).send(letter)
+        ses.add_client_error("send_email", "MessageRejected", "a@x.org")
+        with pytest.raises(MailNotSentError, match="^MessageRejected$"):
+            mail.SesMailer(client).send(letter)
+        ses.assert_no_pending_responses()
 
 
 def test_a_refusal_by_ses_names_its_code_and_not_the_address():
