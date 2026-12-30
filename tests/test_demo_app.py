@@ -84,8 +84,12 @@ def test_index_offers_every_sheet_and_paper():
 @needs_deno
 def test_index_says_how_to_use_it_and_where_to_write():
     page = client.get("/").text
-    # the how-to is there but folded, so the first screen is the pitch and the page
-    assert '<details class="guide">' in page
+    # the title, pitch, how-to and what's new are one dropdown, closed, so the first
+    # screen is the tools
+    masthead = page.partition('<header class="masthead">')[2].partition("</header>")[0]
+    assert masthead.lstrip().startswith('<details class="about">')
+    assert masthead.rstrip().endswith("</details>")
+    assert "How to use this" in masthead and "What's new" in masthead
     assert 'href="mailto:hello@chunkingtools.com"' in page
     # the menu is a dropdown: closed until the chooser opens it
     assert 'aria-controls="menu"' in page

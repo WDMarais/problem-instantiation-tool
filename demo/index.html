@@ -27,16 +27,18 @@ addEventListener('storage', e => { if (e.key === 'pit-theme' || e.key === null) 
 <body>
 <!--nav-->
 <header class="masthead">
-<!--students-->  <h1>Maths exam papers and sheets with new numbers every time</h1>
-  <p class="pitch">The same questions and the same method, with fresh numbers and a
+<details class="about">
+  <summary><!--students--><h1>Maths exam papers and sheets with new numbers every time</h1>
+<!--/students--><!--teachers--><h1>Teachers and tutors: a paper for every student</h1>
+<!--/teachers--><span class="about-hint">About, how to use it, what's new</span></summary>
+<!--students-->  <p class="pitch">The same questions and the same method, with fresh numbers and a
      memo to match. Working a paper again means doing the method again, not
-     remembering the answers. No sign-up.</p>
-<!--/students--><!--teachers-->  <h1>Teachers and tutors: a paper for every student</h1>
-  <p class="pitch">Every student gets the same questions with their own numbers, and a
+     remembering the answers. No sign-up needed.</p>
+<!--/students--><!--teachers-->  <p class="pitch">Every student gets the same questions with their own numbers, and a
      memo to match. Choose a paper, then <b>Hand out a class</b> for a link each, or a
      few versions to print.</p>
-<!--/teachers-->  <details class="guide">
-    <summary>How to use this</summary>
+<!--/teachers-->  <section class="guide">
+    <h2>How to use this</h2>
     <ol>
       <li><b>Choose</b> a sheet or an exam paper from the menu.</li>
       <li><b>New variant</b> draws new numbers for the same questions. The variant
@@ -71,16 +73,17 @@ addEventListener('storage', e => { if (e.key === 'pit-theme' || e.key === null) 
     </ol>
     <p>This is a beta: some things are rough and some may break.
        <a href="/help" target="_blank" rel="noopener">The full guide →</a></p>
-  </details>
-  <details class="guide news">
-    <summary>What's new</summary>
+  </section>
+  <section class="guide news">
+    <h2>What's new</h2>
     <ul>
 <!--news-->
     </ul>
     <p><a href="/home#news-h" target="_blank" rel="noopener">All updates →</a></p>
-  </details>
+  </section>
   <p class="contact">Ideas or requests? Write to
      <a href="mailto:hello@chunkingtools.com">hello@chunkingtools.com</a></p>
+</details>
 </header>
 <main class="demo">
   <div class="toolbar" id="toolbar">
