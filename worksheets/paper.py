@@ -1322,6 +1322,33 @@ def _paper_id(seed: int) -> str:
     return f"Paper #{seed:04d}"
 
 
+# Named in the footer of every printed page, so a copy handed on says where it came
+# from and which version it is.
+SITE_NAME = "chunkingtools.com"
+_FOOTER_FONT = "font: 8pt Georgia, 'Times New Roman', serif; color: #666;"
+
+
+def _footer_text(title: str, seed: int, copy: str = "paper") -> str:
+    """What the foot of a printed page says: which paper, which version of it, and
+    the site."""
+    whose = _paper_id(seed) if copy == "paper" else f"Memo for paper #{seed:04d}"
+    return f"{title} · {whose} · {SITE_NAME}"
+
+
+def _footer_css(title: str, seed: int, copy: str = "paper", *, page: str = "") -> str:
+    """A print rule putting :func:`_footer_text` at the foot of every page; with
+    *page*, only on the pages of that named page (one per copy in a class print).
+
+    The footer sits in the page's bottom margin, so it moves nothing on the page and
+    the counts in ``PRINTED_PAGES`` hold."""
+    text = _footer_text(title, seed, copy).replace("\\", "\\\\").replace('"', '\\"')
+    name = f" {page}" if page else ""
+    return (
+        f"\n@media print {{ @page{name} {{ @bottom-center {{ "
+        f'content: "{text}"; {_FOOTER_FONT} }} }} }}\n'
+    )
+
+
 class UnknownPart(LookupError):
     """A part number asked for that is not a markable part of the paper."""
 
@@ -1501,7 +1528,8 @@ def render_paper_html(
         f"{''.join(html for _, html in sections)}"
         f"{memo_html}</main>"
     )
-    return _html_document(spec.title, nav + doc, script=_TABS_JS)
+    footer = _footer_css(spec.title, seed) if seed is not None else ""
+    return _html_document(spec.title, nav + doc, script=_TABS_JS, extra_css=footer)
 
 
 # ── class set (print) ─────────────────────────────────────────────────────────
@@ -1589,10 +1617,20 @@ def render_class_print_html(
             f"{pid}: no printed page count for its {copy} copy in PRINTED_PAGES"
         )
     pad = '<div class="sheet-pad"></div>' * (pages % 2)
-    body = "".join(make(spec, rendered, seed=seed) + pad for seed, rendered in built)
+    # each copy is a named page of its own, so its footer names its own version
+    body = "".join(
+        make(spec, rendered, seed=seed).replace(
+            '<div class="doc">', f'<div class="doc" style="page: s{seed:04d}">', 1
+        )
+        + pad
+        for seed, rendered in built
+    )
+    footers = "".join(
+        _footer_css(spec.title, s, copy, page=f"s{s:04d}") for s, _ in built
+    )
     first, last = built[0][0], built[-1][0]
     title = f"{spec.title} · {copy}s, {_paper_id(first)} to {_paper_id(last)}"
-    return _html_document(title, body, extra_css=_CLASS_PRINT_CSS)
+    return _html_document(title, body, extra_css=_CLASS_PRINT_CSS + footers)
 
 
 def _pdf_pages(pdf: Path) -> int:
@@ -1656,7 +1694,8 @@ def export_class_set(
         tmp_dir = Path(tmp)
 
         def print_copy(kind: str, seed: int, rendered: list[RenderedSlot]) -> Path:
-            css = ""
+            # the compact copy has a footer of its own, with page numbers
+            css = _footer_css(spec.title, seed, kind)
             if kind == "paper":
                 body = _paper_body(spec, rendered, seed=seed)
                 if compact:
