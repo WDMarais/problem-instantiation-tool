@@ -1,7 +1,7 @@
 """
-The sequences check: seven short questions, about 15 minutes (a target, not measured),
-and for each move of the sequences graph one of three answers: right, missed, or not
-sure yet. ``placement.sequences_page`` is its page.
+The sequences check: up to nine short questions, about 15 minutes (a target, not
+measured), and for each move of the sequences graph one of three answers:
+right, missed, or not sure yet. ``placement.sequences_page`` is its page.
 
 Unlike the algebra check (``placement.estimate``) it estimates no marks. It asks for the
 lines of the working, not only the answer, so one question tests several moves and a
@@ -64,16 +64,18 @@ class SequencesCheckError(ProblemEngineError):
 @dataclass(frozen=True)
 class Line:
     """One line to answer: ``name`` (the model's result, where the model marks it),
-    printed after ``label`` (TeX). ``node`` is the graph's move it is. ``in_n``: an
-    expression in n, not a number. ``options``: picked from these (key to TeX), not
-    typed; from a ``menu`` if they are plain enough for one."""
+    printed after ``label`` (TeX). ``node`` is the graph's move it is. ``letter``: an
+    expression in that letter, not a number. ``options``: picked from these (key
+    to TeX), not typed; from a ``menu`` if they are plain enough for one. ``sign``
+    goes between the label and the box."""
 
     name: str
     label: str
     node: str
-    in_n: bool = False
+    letter: str = ""
     options: Mapping[str, str] = field(default_factory=dict, hash=False)
     menu: bool = False
+    sign: str = "="
 
 
 @dataclass(frozen=True)
@@ -81,12 +83,13 @@ class Question:
     """A kind of question: ``problem_id``'s last ask, and the lines asked of it.
     ``set_up``: the right lines from the draw's parameters, for a question that asks
     only how it is set up; without it the model marks. ``unless_missed``: not asked
-    once that move has been missed."""
+    once that move has been missed. ``wants``: only draws whose parameters pass it."""
 
     problem_id: str
     lines: tuple[Line, ...]
     set_up: Callable[[Mapping[str, Any]], dict[str, Any]] | None = None
     unless_missed: str | None = None
+    wants: Callable[[Mapping[str, Any]], bool] | None = None
 
 
 FORMULAS: dict[str, str] = {
@@ -108,6 +111,15 @@ IN_LETTERS: dict[str, str] = {
     "a+b+c": "a + b + c",
 }
 """What a term or a difference of an^2 + bn + c can be matched to."""
+
+CONVERGES: dict[str, str] = {
+    "below": "r < 1",
+    "positive": "r > 0",
+    "fraction": "0 < r < 1",
+    "between": "-1 < r < 1",
+    "ends": "-1 \u2264 r \u2264 1",
+}
+"""When a geometric series might be said to converge."""
 
 _D = Line("d", "d", "series.arith.common_difference")
 _R = Line("r", "r", "series.geo.common_ratio")
@@ -142,7 +154,7 @@ QUESTIONS: dict[str, Question] = {
         "arith_seq_find_n",
         (
             _D,
-            Line("general_term", "T_n", "series.arith.general_term", in_n=True),
+            Line("general_term", "T_n", "series.arith.general_term", letter="n"),
             Line("n_value", "n", "series.term_position"),
         ),
     ),
@@ -172,10 +184,40 @@ QUESTIONS: dict[str, Question] = {
         _set_up("series.geo.sum", _R, "n"),
         lambda p: {"formula": "geo_sum", "a": p["a"], "r": p["r"], "n": p["n"]},
     ),
+    "sigma": Question(
+        "geo_series_sigma",
+        (
+            Line("first", r"\text{first term}", "series.expand_sigma"),
+            Line("second", r"\text{second term}", "series.expand_sigma"),
+            Line("count", r"\text{number of terms}", "series.count_terms"),
+        ),
+        lambda p: {
+            "first": p["first"],
+            "second": p["first"] * p["base"],
+            "count": p["n_terms"],
+        },
+        # from 1, the number of terms is only the number on top
+        wants=lambda p: p["low"] != 1,
+    ),
     "geo_infinity": Question(
         "geo_series_infinite",
         _set_up("series.geo.sum_to_infinity", _R),
         lambda p: {"formula": "geo_infinity", "a": p["a"], "r": p["r"]},
+    ),
+    "convergence": Question(
+        "geo_convergence_in_x",
+        (
+            Line("r", "r", "series.geo.common_ratio", letter="x"),
+            Line(
+                "condition",
+                r"\text{it converges when}",
+                "series.geo.convergence_test",
+                options=CONVERGES,
+                menu=True,
+                sign="",
+            ),
+        ),
+        lambda p: {"r": p["r"], "condition": "between"},
     ),
     "quadratic": Question(
         "quad_seq_nth_term_formula",
@@ -242,11 +284,11 @@ def item(key: str, seed: int) -> Item:
     """The question ``key`` of the check with this ``seed``."""
     if key not in QUESTIONS:
         raise SequencesCheckError(f"no question {key!r} (there are {list(QUESTIONS)})")
-    pid = QUESTIONS[key].problem_id
+    pid, wants = QUESTIONS[key].problem_id, QUESTIONS[key].wants
     rng = random.Random(f"{seed}|{key}")
     for _ in range(_DRAWS):
         at = rng.randint(1, _LAST_SEED)
-        if in_scope(pid, at):
+        if in_scope(pid, at) and (wants is None or wants(variant(pid, at).params)):
             model = MODELS[pid].model(variant(pid, at).params)
             ask = model.asks[-1]
             whole = next_lines(model, ask.key, 0, len(ask.moves) - 1)
