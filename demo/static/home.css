@@ -40,6 +40,7 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 
 .hero { padding: 36px 0 20px; }
 .hero h1 { font-size: clamp(24px, 4.2vw, 34px); line-height: 1.2; max-width: 30ch; }
+.lead { margin-top: 8px; font-size: clamp(19px, 2.8vw, 23px); line-height: 1.35; max-width: 44ch; }
 .lede { margin-top: 12px; font-size: 17px; color: var(--text); max-width: 60ch; }
 .hero-go {
     display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 18px;
