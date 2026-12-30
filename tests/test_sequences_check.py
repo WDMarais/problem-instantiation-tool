@@ -14,6 +14,12 @@ import re
 import pytest
 import sympy
 from fastapi.testclient import TestClient
+from sympy.parsing.sympy_parser import (
+    convert_xor,
+    implicit_multiplication,
+    parse_expr,
+    standard_transformations,
+)
 
 import demo.app as app_module
 from content.graph.sequences import SEQUENCES
@@ -57,9 +63,50 @@ def _printed(it):
     return terms, asked
 
 
+def _maths(tex: str):
+    """The value of a printed expression."""
+    tex = re.sub(r"\\(left|right)", "", tex).replace(r"\cdot", "*")
+    tex = re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"((\1)/(\2))", tex)
+    tex = re.sub(r"\^\{([^{}]*)\}", r"^(\1)", tex)
+    assert "\\" not in tex and "{" not in tex, tex
+    return parse_expr(
+        tex,
+        transformations=(
+            *standard_transformations,
+            implicit_multiplication,
+            convert_xor,
+        ),
+    )
+
+
+def _sigma_by_hand(tex: str) -> dict:
+    low, high, inside = re.fullmatch(r"\\sum_\{k=(\d+)\}\^\{(\d+)\}(.*)", tex).groups()
+    terms = [_maths(inside).subs("k", k) for k in range(int(low), int(high) + 1)]
+    assert int(low) != 1, "the count is only the number on top"
+    return {"first": terms[0], "second": terms[1], "count": len(terms)}
+
+
+def _convergence_by_hand(tex: str) -> dict:
+    """r from the first two printed terms, and the third checked against it."""
+    depth, parts = 0, [""]
+    for i, c in enumerate(tex):
+        depth += (c in "({") - (c in ")}")
+        if depth == 0 and c in "+-" and i:
+            parts.append("")
+        parts[-1] += c
+    one, two, three = (_maths(t) for t in parts[:3])
+    assert sympy.simplify(three * one - two**2) == 0
+    return {"r": sympy.simplify(two / one), "condition": "between"}
+
+
 def _by_hand(it) -> dict:
     """Each line's answer from the printed question alone, by adding terms up one at a
     time where the memo has a formula."""
+    display = variant(it.problem_id, it.seed).display_math
+    if it.key == "sigma":
+        return _sigma_by_hand(display)
+    if it.key == "convergence":
+        return _convergence_by_hand(display)
     terms, asked = _printed(it)
     t1, t2 = terms[:2]
     d, r = t2 - t1, t2 / t1 if t1 else None
@@ -142,7 +189,9 @@ def test_every_other_choice_of_formula_or_letters_is_a_miss(key):
     it = item(key, 7)
     right = _by_hand(it)
     picks = [ln for ln in it.lines if ln.options]
-    assert picks
+    if not picks:
+        assert key == "sigma"
+        return
     for ln in picks:
         for other in set(ln.options) - {right[ln.name]}:
             said = mark(it, right | {ln.name: other})
@@ -152,6 +201,21 @@ def test_every_other_choice_of_formula_or_letters_is_a_miss(key):
     ln = picks[0]
     blank = {k: v for k, v in right.items() if k != ln.name}
     assert mark(it, blank).nodes()[ln.node] == UNSURE
+
+
+def test_a_count_one_short_is_the_counts_miss_alone():
+    it = item("sigma", 7)
+    typed = _by_hand(it)
+    typed["count"] -= 1
+    said = mark(it, typed).nodes()
+    assert said == {"series.expand_sigma": RIGHT, "series.count_terms": MISSED}
+
+
+def test_a_ratio_with_another_letter_in_it_asks_again():
+    so_far = encode(_done()[: list(QUESTIONS).index("convergence")])
+    got = _post(do="answer", so_far=so_far, r="(n - 5)/3", condition="between")
+    assert "as a formula in x" in got.text
+    assert 'value="between" selected' in got.text
 
 
 def test_the_sum_itself_is_never_asked_for():
@@ -191,8 +255,8 @@ def test_all_right_is_every_move_right_and_nothing_else_claimed():
     # the first differences were never a line of their own
     assert got["pattern.first_differences"].credited
     assert not got["series.arith.sum"].credited
-    # sigma, for one, was neither asked nor needed
-    assert "series.expand_sigma" not in got
+    # adding only some of the terms, for one, was neither asked nor needed
+    assert "series.sum_between" not in got
 
 
 def test_a_missed_sum_leaves_out_the_question_that_runs_it_backwards():
@@ -316,13 +380,13 @@ def test_an_unreadable_line_asks_again_and_keeps_what_was_typed(typed):
     got = _post(do="answer", d=typed, n_value="4")
     assert got.status_code == 200
     assert "couldn&#x27;t read" in got.text and 'id="check-results"' not in got.text
-    assert "Question 1, of up to 7" in got.text
+    assert "Question 1, of up to 9" in got.text
     assert 'name="n_value" value="4"' in got.text
 
 
 def test_a_pick_is_kept_when_another_line_cannot_be_read():
     got = _post(do="answer", so_far="uuu", formula="geo_sum", d="2 3")
-    assert "Question 2, of up to 7" in got.text
+    assert "Question 2, of up to 9" in got.text
     assert re.findall(r'value="(\w*)" checked', got.text) == ["geo_sum"]
     # "Not sure" is a blank, not a choice
     assert "Fill in the lines" in _post(do="answer", so_far="uuu", formula="").text

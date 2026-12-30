@@ -54,7 +54,7 @@ PATH = "/check/sequences"
 TITLE = "Sequences and series: what do you know?"
 REPORT = "/me/report"
 
-_N = sympy.Symbol("n")
+_LIKE = {"n": "3n - 5", "x": "(x - 5)/3"}  # an example of a formula in the letter
 
 
 # ── reading the lines ────────────────────────────────────────────────────────────
@@ -65,11 +65,12 @@ def _read(line: Line, text: str) -> sympy.Expr:
         value = read_value(text)
     except (UnreadableValueError, ValueOverLimitError):
         value = None
-    if line.in_n:
-        if value is not None and value.free_symbols <= {_N}:
+    if line.letter:
+        if value is not None and value.free_symbols <= {sympy.Symbol(line.letter)}:
             return value
         raise AnswerUnreadError(
-            f'We couldn\'t read "{text}" as a formula in n. Type it like 3n - 5.'
+            f'We couldn\'t read "{text}" as a formula in {line.letter}. '
+            f"Type it like {_LIKE[line.letter]}."
         )
     if value is None or not value.is_number or not value.is_finite:
         raise AnswerUnreadError(
@@ -156,11 +157,12 @@ def _formulas(line: Line, typed: Mapping[str, str]) -> str:
 def _menu(line: Line, typed: Mapping[str, str], label: str) -> str:
     picked = typed.get(line.name, "")
     options = "".join(
-        f'<option value="{k}"{" selected" if k == picked else ""}>{shown}</option>'
+        f'<option value="{k}"{" selected" if k == picked else ""}>'
+        f"{html.escape(shown)}</option>"
         for k, shown in {"": "Not sure", **line.options}.items()
     )
     return (
-        f'<span>${line.label} =$</span><span><select name="{line.name}" '
+        f'<span>${line.label} {line.sign}$</span><span><select name="{line.name}" '
         f'aria-label="{label}">{options}</select></span>'
     )
 
@@ -175,9 +177,9 @@ def _box(line: Line, typed: Mapping[str, str]) -> str:
     )
     if line.menu:
         return _menu(line, typed, label)
-    size = "long" if line.in_n else "short"
+    size = "long" if line.letter else "short"
     return (
-        f'<span>${line.label} =$</span><span><input class="{size}" '
+        f'<span>${line.label} {line.sign}$</span><span><input class="{size}" '
         f'name="{line.name}" value="{value}" aria-label="{label}" maxlength="40" '
         'autocomplete="off" autocapitalize="off" spellcheck="false"></span>'
     )
@@ -189,8 +191,10 @@ _ANSWER_NOTE = {
     "arith_terms": "Don't work out $n$.",
     "geo_term": "Don't work out $n$. Leave a fraction as a fraction: 1/3, not 0,33.",
     "geo_sum": "Don't work out the sum.",
+    "sigma": "Don't work out the sum. Leave a fraction as a fraction: 1/3, not 0,33.",
     "geo_infinity": "Don't work out the sum. Leave a fraction as a fraction: 1/3, not "
     "0,33.",
+    "convergence": "$r$ has $x$ in it: type it like (x - 5)/3. Don't work out $x$.",
     "quadratic": "Take $T_n = an^2 + bn + c$, and pick what each one is for every such "
     "pattern. Don't work out a, b and c.",
 }
@@ -367,7 +371,8 @@ def _result_page(seed: int, done: Sequence[Outcome], script: str) -> str:
         + f'<h2>The questions</h2><ul class="moves">{workings}</ul>'
         + '<p class="small">This was one short check, so one slip can look like a gap. '
         "It says nothing about a whole exam paper, or about the parts of sequences it "
-        "didn't ask, such as sigma notation.</p>",
+        "didn't ask, such as the proofs of "
+        "the sum formulas.</p>",
         script,
     )
 
