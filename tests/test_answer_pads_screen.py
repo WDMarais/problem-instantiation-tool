@@ -55,6 +55,7 @@ FAMILIES = [
     "exponential_and_line",
     "log_exp_convert",
     "log_find_unknown",
+    "line_and_inverse",
 ]
 SEEDS = (1, 2, 3)
 
@@ -225,6 +226,12 @@ def _give(answer, pad: str, expected: str, *, mixed: bool = False) -> None:
         _tap(answer, "power", power[3])
     elif pad == "words":
         _tap(answer, *re.findall(r"[a-z]+", first))
+    elif root := re.fullmatch(r"(?:(\d+)\*)?sqrt\((\d+)\)(?:/(\d+))?", first):
+        # 3*sqrt(5)/2
+        size = [*(root[1] or ""), "root", *root[2]]
+        if root[3]:
+            size = ["fraction", *size, "right", "right", *root[3]]
+        _tap(answer, *size)
     elif "(" in first:  # 5*(6*x - 5)
         factor, bracket = re.fullmatch(r"(\d+)\*\((.+)\)", first).groups()
         _tap(answer, *factor, "brackets", *_sum_keys(sympy.sympify(bracket)))

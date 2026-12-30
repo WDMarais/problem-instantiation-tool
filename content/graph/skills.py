@@ -230,6 +230,10 @@ NODES_OF: dict[str, dict[str, str]] = {
         "algebra.collect_like_terms": "c·x^i − x^i = (c − 1)x^i",
     },
     # ── end of stream E ──
+    # line_and_inverse: x = my + c
+    "inverse.y_subject": {
+        "rearrange.make_subject": "y = (x − c)/m from x = my + c",
+    },
     # log_find_unknown, once the log is written as a power
     "exponents.as_power": {
         "exponent.prime_base": "8 = 2^3 and 1/9 = 3^(−2): a number as a power",

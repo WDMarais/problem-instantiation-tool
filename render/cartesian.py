@@ -192,6 +192,9 @@ def _text(
     here — the same convention the geometry renderer already uses (render/geometry.py),
     so a plot and a Euclidean figure read as one product."""
     style = ' font-style="italic"' if italic else ""
+    # fonts draw the small ⁻¹ badly or not at all: a raised, upright −1 instead
+    raised = f'<tspan dy="{-0.4 * size:.1f}" font-size="{0.7 * size:.1f}"'
+    s = s.replace("⁻¹", f'{raised} font-style="normal">−1</tspan>')
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}"'
         f' text-anchor="{anchor}" fill="{fill}"{style} font-family="{family}"'

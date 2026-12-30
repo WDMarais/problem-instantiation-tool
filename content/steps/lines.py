@@ -140,6 +140,8 @@ OPS: dict[str, Op] = {
     "midpoint_coords": lambda p, q: midpoint(p, q),
     # a right-angled triangle's area from its two legs: ½ × leg × leg
     "right_triangle_area": lambda leg1, leg2: (leg1 * leg2 / 2,),
+    # any triangle's area from a side and the height onto it: ½ × base × height
+    "triangle_area": lambda base, height: (sympy.expand(base * height / 2),),
     # the angle at the centre, twice the angle at the circumference on the same
     # arc, from that angle as printed (2 dp)
     "angle_at_centre": lambda inscribed: (round(2 * inscribed, 2),),
