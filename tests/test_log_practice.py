@@ -8,6 +8,7 @@ Numbers only.
 """
 
 import functools
+import random
 import re
 import types
 from fractions import Fraction
@@ -16,6 +17,7 @@ import pytest
 import sympy
 
 from content.model_catalogue import MODELS
+from content.problems import log_find_unknown
 from content.scope.log_exp_convert import log_exp_convert_in_scope
 from content.scope.log_find_unknown import log_find_unknown_in_scope
 from content.steps import logs
@@ -36,7 +38,7 @@ def _draws(pid):
     return [(s, inst, PROBLEMS[pid].template(inst.params)) for s, inst in insts]
 
 
-_N = r"(?:-?\d+|-?\\frac\{\d+\}\{\d+\}|[a-z])"
+_N = r"(?:-?\d+|(?:- )?\\frac\{\d+\}\{\d+\}|[a-z])"
 _LOG = re.compile(rf"\\log(?:_\{{({_N})\}})? ({_N}) = ({_N})")
 _POWER = re.compile(rf"([a-z]) = (?:\\left\()?({_N})(?:\\right\))?\^\{{([a-z])\}}")
 
@@ -45,7 +47,7 @@ def _read(tex):
     """A printed number as a fraction, or a letter as itself."""
     if tex is None:
         return Fraction(10)  # "log" alone
-    if m := re.fullmatch(r"(-?)\\frac\{(\d+)\}\{(\d+)\}", tex):
+    if m := re.fullmatch(r"(-?) ?\\frac\{(\d+)\}\{(\d+)\}", tex):
         return Fraction(int(m[1] + m[2]), int(m[3]))
     return tex if tex.isalpha() else Fraction(int(tex))
 
@@ -57,7 +59,28 @@ def test_the_answer_makes_the_printed_log_true():
         assert [base, of, value].count("x") == 1, seed
         base, of, value = (x if v == "x" else v for v in (base, of, value))
         assert base > 0 and base != 1 and of > 0, seed
-        assert value.denominator == 1 and base ** int(value) == of, seed
+        # base^(p/q) = of, as base^p = of^q
+        assert base**value.numerator == of**value.denominator, seed
+
+
+def test_a_fifth_of_the_logs_are_fractions_and_a_few_arguments_are_roots():
+    rng = random.Random(1)
+    ps = [log_find_unknown._gen(rng) for _ in range(6000)]
+    logs_ = [R(p["x"]).q > 1 for p in ps if p["unknown"] == "value"]
+    roots = [R(p["value"]).q > 1 for p in ps if p["unknown"] == "argument"]
+    assert 0.17 < sum(logs_) / len(logs_) < 0.23
+    assert 0.07 < sum(roots) / len(roots) < 0.13
+    fractions = {R(p["x"]) for p in ps if p["unknown"] == "value"}
+    assert {R(1, 2), R(-1, 2), R(2, 3), R(3, 2)} < fractions
+
+
+def test_the_memo_for_a_fraction_writes_both_sides_as_powers_of_one_base():
+    card = PROBLEMS["log_find_unknown"].template(
+        log_find_unknown.drawn("value", R(1, 9), R(-3, 2))
+    )
+    assert card.display_math == r"\log_{\frac{1}{9}} 27 = x"
+    memo = [str(s) for s in card.worked_steps]
+    assert memo[1].startswith("3^{-2x} = 3^{3}") and memo[2] == "-2x = 3"
 
 
 def test_the_rewritten_equation_says_the_same_as_the_printed_one():
@@ -85,6 +108,7 @@ def test_draws_exercise_variety():
     assert all(kinds.count(k) > 60 for k in ("value", "argument", "base"))
     answers = [p["x"] for p in ps if p["unknown"] == "value"]
     assert {0, 1} < set(answers) and min(answers) < 0
+    assert any(R(x).q > 1 for x in answers)
     assert any(R(p["x"]).q > 1 for p in ps if p["unknown"] == "base")
     qs = [inst.params for _, inst, _ in _draws("log_exp_convert")]
     assert 100 < [q["shown"] for q in qs].count("log") < 200
@@ -162,6 +186,8 @@ def test_the_memo_shows_the_exponential_form_and_drops_a_negative_base():
         (lambda: logs.value(1, 1), logs.NotABaseError),
         (lambda: logs.value(-2, 4), logs.NotABaseError),
         (lambda: logs.value(9, 3), logs.NoWholeLogError),
+        (lambda: logs.value_by_base(9, 6), logs.NoWholeLogError),
+        (lambda: logs.value_by_base(R(2, 3), 2), logs.NoWholeLogError),
         (lambda: logs.argument(0, 2), logs.NotABaseError),
         (lambda: logs.base_of(1, 0), logs.NoOneBaseError),
         (lambda: logs.base_of(1, 3), logs.NoOneBaseError),
@@ -208,8 +234,10 @@ def test_the_convert_predicate_rejects(changes, reason):
     [
         ({"unknown": "value", "base": 1, "of": 1}, "no log to the base"),
         ({"unknown": "value", "base": 3, "of": -9}, "no log of"),
-        ({"unknown": "value", "base": 9, "of": 3}, "not a whole power"),
-        ({"unknown": "argument", "base": 4, "value": R(1, 2)}, "a root"),
+        ({"unknown": "value", "base": 9, "of": 6}, "not powers of one number"),
+        ({"unknown": "argument", "base": 5, "value": R(1, 2)}, "no exact square"),
+        ({"unknown": "argument", "base": 8, "value": R(1, 3)}, "more than a square"),
+        ({"unknown": "base", "of": 3, "value": R(1, 2)}, "more than a square"),
         ({"unknown": "argument", "base": 9, "value": 4}, "is past"),
         ({"unknown": "base", "of": 1, "value": 0}, "any base will do"),
         ({"unknown": "base", "of": 5, "value": 0}, "no base has"),

@@ -201,6 +201,7 @@ MEANINGS: dict[str, str] = {
     "exponents.less_a_power": "c·xⁱ − xⁱ as one term",
     # ── logs ──────────────────────────────────────────────────────────────────
     "logs.value": "the whole c with bᶜ = k, which is log to the base b of k",
+    "logs.value_by_base": "log to the base b of k with both as powers of one base",
     "logs.argument": "x from log to the base b of x = c: x = bᶜ",
     "logs.base_of": "the base x from xᶜ = k: its one positive root",
     "logs.to_log": "y = bˣ written with x the subject, as a log to the base b",

@@ -50,6 +50,32 @@ def value(base, of) -> int:
     raise NoWholeLogError(f"{k} is not a whole power of {b}")
 
 
+def has_whole_log(base, of) -> bool:
+    """Whether log_b k is a whole number."""
+    try:
+        value(base, of)
+    except NoWholeLogError:
+        return False
+    return True
+
+
+def common_base(base, of) -> tuple[int, int, int]:
+    """The smallest whole r that both are powers of, with its powers: base = r^m and
+    of = r^n, as (r, m, n). For log_9 3 that is (3, 2, 1)."""
+    b = _base(base)
+    size, sign = (b, 1) if b > 1 else (1 / b, -1)
+    if size.q != 1:
+        raise NoWholeLogError(f"{b} is not a power of a whole number")
+    r, m = sympy.perfect_power(int(size)) or (int(size), 1)
+    return int(r), sign * int(m), value(r, of)
+
+
+def value_by_base(base, of) -> sympy.Rational:
+    """log_b k with both as powers of one base: r^(m x) = r^n, so x = n/m."""
+    _, m, n = common_base(base, of)
+    return sympy.Rational(n, m)
+
+
 def argument(base, value) -> sympy.Expr:
     """log_b x = c, so x = b^c."""
     return _base(base) ** exact(value)
@@ -78,6 +104,7 @@ def to_power(base, letter: str) -> sympy.Expr:
 
 OPS: dict[str, Op] = {
     "value": lambda base, of: (value(base, of),),
+    "value_by_base": lambda base, of: (value_by_base(base, of),),
     "argument": lambda base, value: (argument(base, value),),
     "base_of": lambda of, value: (base_of(of, value),),
     "to_log": lambda base, letter: (to_log(base, letter),),

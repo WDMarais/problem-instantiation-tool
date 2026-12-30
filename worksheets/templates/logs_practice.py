@@ -10,6 +10,7 @@ import sympy
 
 from content.problems.log_exp_convert import log_exp_convert
 from content.problems.log_find_unknown import log_find_unknown
+from content.steps import logs
 from worksheets.cards import MemoLine, ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.registration import registers
@@ -73,13 +74,24 @@ def template_log_find_unknown(
     of = "x" if unknown == "argument" else p["of"]
     value = "x" if unknown == "value" else p["value"]
     steps = [_BASE_TEN] if base == 10 else []
-    if unknown == "value":
+    if unknown == "value" and sympy.sympify(x).q != 1:
+        r, m, n = logs.common_base(base, of)
+        steps += [
+            MemoLine(rf"{_power(base, 'x')} = {_tex(of)}", hand=1),
+            rf"{r}^{{{m}x}} = {_power(r, n)} \quad \text{{(both as powers of }} {r})",
+            rf"{m}x = {n}",
+        ]
+    elif unknown == "value":
         steps += [
             MemoLine(rf"{_power(base, 'x')} = {_tex(of)}", hand=1),
             *([rf"{_power(base, 'x')} = {_power(base, x)}"] if x != 1 else []),
         ]
     elif unknown == "argument":
-        steps.append(MemoLine(rf"x = {_power(base, value)}", hand=1))
+        steps.append(MemoLine(rf"x = {_power(base, _tex(value))}", hand=1))
+        if sympy.sympify(value).q == 2:  # c = 1/2 or -1/2
+            root = rf"\sqrt{{{_tex(base)}}}"
+            over = rf"\frac{{1}}{{{root}}}"
+            steps.append(f"x = {root if value > 0 else over}")
     else:
         steps += [
             MemoLine(rf"{_power('x', value)} = {_tex(of)}", hand=1),
@@ -90,6 +102,6 @@ def template_log_find_unknown(
     steps.append(MemoLine(rf"x = {_tex(x)}", engine=1))
     return ProblemCard(
         instruction="Solve for $x$:",
-        display_math=rf"{_log(base, of)} = {value}",
+        display_math=rf"{_log(base, of)} = {_tex(value)}",
         worked_steps=steps if detail == "full" else steps[-1:],
     )
