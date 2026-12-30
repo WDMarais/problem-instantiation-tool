@@ -1186,7 +1186,7 @@ def home() -> HTMLResponse:
     return _landing_page(tool="", url=f"{PUBLIC_URL}/home")
 
 
-NEWS_IN_TOOL = 3  # the tool's header shows the newest few; /home#news-h has them all
+NEWS_IN_TOOL = 3  # days: the tool's header shows the newest; /home#news-h has all
 
 
 class NewsFileError(ValueError):
@@ -1194,11 +1194,12 @@ class NewsFileError(ValueError):
 
 
 def _news_items() -> list[str]:
-    """The What's new entries in demo/news.html, newest first, each one <li>
-    with its indentation as written."""
+    """The days in demo/news.html, newest first, each one <li> with its
+    indentation as written; a day with several entries has a <ul> in it."""
     text = (_HERE / "news.html").read_text(encoding="utf-8")
     body = text[text.index("-->") + 4 :] if text.startswith("<!--") else text
-    items = ["      <li>" + i for i in body.split("      <li>")[1:]]
+    day = "      <li><time"
+    items = [day + i for i in body.split(day)[1:]]
     if not items or not all(i.rstrip().endswith("</li>") for i in items):
         raise NewsFileError(f"{_HERE / 'news.html'}: no <li> entries, or one unclosed")
     return items
