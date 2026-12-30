@@ -135,12 +135,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -285,12 +289,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -435,12 +443,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -585,12 +597,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -735,12 +751,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -885,12 +905,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -1035,12 +1059,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -1185,12 +1213,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -1335,12 +1367,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -1485,12 +1521,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -1635,12 +1675,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -1785,12 +1829,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -1935,12 +1983,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -2085,12 +2137,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -2235,12 +2291,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -2385,12 +2445,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -2535,12 +2599,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -2685,12 +2753,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -2835,12 +2907,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -2985,12 +3061,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -3135,12 +3215,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -3285,12 +3369,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -3435,12 +3523,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -3585,12 +3677,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -3735,12 +3831,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -3885,12 +3985,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -4035,12 +4139,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -4185,12 +4293,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -4335,12 +4447,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
@@ -4485,12 +4601,16 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "r_target"
+    "param_key": "r_target",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "power"
+    "param_key": "power",
+    "rel_tol": 0.005,
+    "tolerance": 1e-06
    },
    {
     "kind": "symbolic_equality",
