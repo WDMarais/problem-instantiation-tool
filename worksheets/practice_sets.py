@@ -8,7 +8,8 @@ a seed that brings the same questions back. It is not a sitting, so it is not in
 
 A draft: served with ``PIT_DRAFTS=1`` only. A worksheet that goes live makes its seeds
 links people hold, so it first needs a seed sweep and pins
-(``worksheets/pin_outputs.py``).
+(``worksheets.sweep_seeds worksheet --pins``, then ``worksheets.pin_outputs accept``)
+and its kind in ``pin_outputs.SERVED``.
 """
 
 from __future__ import annotations

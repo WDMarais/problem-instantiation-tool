@@ -97,6 +97,23 @@ def test_a_swept_paper_pins_the_same_as_the_pin_check():
     assert r.pins == po.paper_hashes("2025_mj_p1", 5)
 
 
+def test_a_swept_worksheet_pins_the_same_as_the_pin_check(monkeypatch):
+    """Without the drafts too, as the sweep runs before the site serves them."""
+    import demo.app as app_module
+    from worksheets import pin_outputs as po
+
+    monkeypatch.setattr(app_module, "DRAFTS", False)
+    r = probe(Page("worksheet", "sequences_sigma", 5))
+    assert r.err == ""
+    assert r.pins == po.worksheet_hashes("sequences_sigma", 5)
+
+
+def test_every_kind_can_be_listed_probed_and_timed_out():
+    for kind in sweep_seeds.KINDS:
+        assert sweep_seeds.names(kind) is not None
+        assert kind in sweep_seeds.PROBES and kind in sweep_seeds.TIMEOUT_S
+
+
 def test_the_sweep_checks_pins_and_its_check_can_be_accepted(tmp_path, monkeypatch):
     from worksheets import pin_outputs as po
 
@@ -134,11 +151,11 @@ def _gate(monkeypatch, everything: bool, papers: set[str]):
 
 def test_changed_since_sweeps_the_gates_papers_and_every_sheet(monkeypatch):
     _gate(monkeypatch, False, {"2025_nov_p1"})
-    todo = pages(["paper", "sheet"], 1, 1)
+    todo = pages(["paper", "sheet", "worksheet"], 1, 1)
     kept = sweep_seeds.changed_only(todo, "HEAD")
     assert {p.name for p in kept if p.kind == "paper"} == {"2025_nov_p1"}
-    assert [p for p in kept if p.kind == "sheet"] == [
-        p for p in todo if p.kind == "sheet"
+    assert [p for p in kept if p.kind != "paper"] == [
+        p for p in todo if p.kind != "paper"
     ]
 
 

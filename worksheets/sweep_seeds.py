@@ -8,7 +8,7 @@ of by whoever opens the link. The first full run (2026-10-10) found P2 seed 1414
 looping forever in ``regression_line``; on the live site that URL would have held one
 of the two workers until a restart, and nothing at runtime stops a SymPy loop.
 
-Three kinds of page, each probed the cheapest way that still means something:
+Four kinds of page, each probed the cheapest way that still means something:
 
 - **paper** — every paper the site serves (``PAPERS``), through the
   ``/paper/<id>?seed=N`` route's own function with its KaTeX pre-render (the HTTP
@@ -18,6 +18,9 @@ Three kinds of page, each probed the cheapest way that still means something:
 - **sheet** — every acquisition sheet (``SHEETS``), generation only. The sheet's
   HTML is the a4 renderer over that data, which the paper sweep already exercises;
   what varies by seed is the draw. About 10 s for all of them.
+- **worksheet** — every practice worksheet (``worksheets.practice_sets.TITLES``),
+  probed as a paper is, through the ``/worksheet/<name>`` page's own function. They
+  are drafts until the site serves them, so ask for them by name.
 - **draft** — asked for by name, the papers still being filled in (``DRAFT_PAPERS``),
   generation only, since the site doesn't serve them yet. Run it before promoting one.
 
@@ -29,13 +32,14 @@ box has 7.8 GB and each worker holds a whole app.
     uv run python -m worksheets.sweep_seeds paper sheet [--first 1 --last 9999]
     uv run python -m worksheets.sweep_seeds sheet --only linear_collect --last 200
     uv run python -m worksheets.sweep_seeds draft --only 2024_nov_p1
+    uv run python -m worksheets.sweep_seeds worksheet --pins
     uv run python -m worksheets.sweep_seeds paper sheet --pins   # + the pin check
     uv run python -m worksheets.sweep_seeds paper sheet --pins --changed-since BASE
 
 ``--changed-since BASE`` sweeps only the papers a change since commit ``BASE`` can
 reach (``worksheets.change_gate``: the import graph, down to the template
 functions each paper's problems use); anything it can't place counts as every
-paper. Sheets and drafts are swept whole either way.
+paper. Sheets, worksheets and drafts are swept whole either way.
 
 With ``--pins`` the same pass is also ``pin_outputs check``: each served page is
 built once, rendered and hashed, and what it found is saved for ``pin_outputs
@@ -58,8 +62,9 @@ from pathlib import Path
 
 from worksheets.progress import Progress
 
-KINDS = ("paper", "sheet", "draft")
-TIMEOUT_S = {"paper": 30, "sheet": 10, "draft": 30}  # the slowest seen: 1.4 s, 6 ms
+KINDS = ("paper", "sheet", "worksheet", "draft")
+# the slowest seen: 1.4 s a paper, 6 ms a sheet
+TIMEOUT_S = {"paper": 30, "sheet": 10, "worksheet": 30, "draft": 30}
 
 
 class Hang(Exception):
@@ -68,7 +73,7 @@ class Hang(Exception):
 
 @dataclass(frozen=True)
 class Page:
-    kind: str  # paper | sheet | draft
+    kind: str  # paper | sheet | worksheet | draft
     name: str
     seed: int
 
@@ -89,12 +94,24 @@ def _get_paper(name: str, seed: int) -> tuple[str, dict[str, str]]:
     # which runs the route on a thread of its own: the alarm then interrupts only
     # the wait, the stuck page spins on, and the process can't exit past it. The
     # paper is built once, for the page and for its pins (pin_outputs).
-    from demo.app import _build_paper, _paper_spec, paper_page
+    from demo.app import _paper_spec
+
+    return _get_page("paper", name, _paper_spec(name), seed)
+
+
+def _get_worksheet(name: str, seed: int) -> tuple[str, dict[str, str]]:
+    # the spec from its module, not the route: the route has none without the drafts
+    from worksheets.practice_sets import worksheet
+
+    return _get_page("worksheet", name, worksheet(name), seed)
+
+
+def _get_page(kind: str, name: str, spec, seed: int) -> tuple[str, dict[str, str]]:
+    from demo.app import _build_paper, paper_page
     from worksheets.pin_outputs import hash_paper
 
-    spec = _paper_spec(name)
     rendered = _build_paper(name, spec, seed)
-    r = paper_page(name, spec, seed, rendered)
+    r = paper_page(name, spec, seed, rendered, kind=kind)
     if r.status_code != 200:
         return f"HTTP {r.status_code}", {}
     if b"katex" not in r.body:
@@ -119,6 +136,7 @@ def _build_draft(name: str, seed: int) -> tuple[str, dict[str, str]]:
 PROBES: dict[str, Callable[[str, int], tuple[str, dict[str, str]]]] = {
     "paper": _get_paper,
     "sheet": _build_sheet,
+    "worksheet": _get_worksheet,
     "draft": _build_draft,
 }
 
@@ -179,6 +197,10 @@ def names(kind: str) -> tuple[str, ...]:
         from content.generators import SHEETS
 
         return SHEETS
+    if kind == "worksheet":
+        from worksheets.practice_sets import TITLES
+
+        return tuple(TITLES)
     if kind == "draft":
         from worksheets.paper import DRAFT_PAPERS
 
@@ -236,7 +258,7 @@ def summary(tallies: dict[tuple[str, str], Tally], secs: float) -> str:
         n_bad = len(t.failed)
         slow = t.slowest
         lines.append(
-            f"  {kind:<5} {name:<24} {t.pages:>6} pages  {n_bad:>4} failed"
+            f"  {kind:<9} {name:<24} {t.pages:>6} pages  {n_bad:>4} failed"
             f"  slowest {slow.secs:.3f}s (seed {slow.page.seed})"
         )
     for (kind, name), t in sorted(tallies.items()):
@@ -279,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
         "--changed-since",
         metavar="BASE",
         help="only the papers a change since commit BASE can reach "
-        "(worksheets.change_gate); sheets and drafts are swept whole",
+        "(worksheets.change_gate); every other kind is swept whole",
     )
     # 8: the fastest on this 12-core machine (4: 53 s, 8: 41 s, 12: 50 s for 600
     # paper pages, 2026-12-16)
