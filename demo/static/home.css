@@ -78,8 +78,6 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 .chips button, #next {
     font: 500 14px var(--ui); border-radius: 6px; cursor: pointer;
 }
-.student { display: flex; gap: 10px; align-items: center; font: 14px var(--ui); color: var(--muted); }
-.student b { color: var(--ink); font-variant-numeric: tabular-nums; }
 #next {
     padding: 7px 14px; border: 0; color: var(--on-accent); background: var(--accent);
 }
@@ -96,9 +94,21 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 
 .question { padding: 8px 18px 14px; min-height: 260px; transition: opacity .15s; }
 .question.loading { opacity: .45; }
-.question.fresh { animation: fresh 1.1s ease-out; }
+.question.fresh:not(:has(.pair)), .question.fresh .pair > :last-child { animation: fresh 1.1s ease-out; }
 @keyframes fresh { from { background: var(--fresh); } to { background: transparent; } }
 .question .error, .question .busy { padding: 20px 0; color: var(--muted); font-family: var(--ui); }
+
+/* the two versions: a column each, a row per part */
+.versions, .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+.versions { padding: 8px 18px; border-bottom: 1px solid var(--rule); font: 14px var(--ui); color: var(--muted); }
+.versions p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.versions b { color: var(--ink); }
+.versions a { font-variant-numeric: tabular-nums; gap: .3em; }  /* gap: a flex link, by touch, drops its spaces */
+.pair { border-top: 1px solid var(--rule-soft); }
+.pair:first-child { border-top: 0; }
+.pair > * { min-width: 0; }
+.pair .part { border-top: 0; }
+.whose { display: none; }
 
 .stem { padding: 10px 0 6px; }
 .part {
@@ -126,6 +136,9 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
     display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 10px 14px;
     border-top: 1px solid var(--rule); font: 14px var(--ui);
 }
+
+/* two columns of maths want more than the text's width, where the screen has it */
+@media (min-width: 1160px) { .card { margin: 0 -116px; } }
 
 .why {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 36px 0 12px;
@@ -189,14 +202,21 @@ footer {
     .why { grid-template-columns: 1fr; gap: 14px; padding-top: 28px; }
     .question { padding: 6px 12px 12px; }
     .part { grid-template-columns: 2.8em 1fr auto; }
-    .student { width: 100%; justify-content: space-between; }
+    /* one column: a part from the first paper, then the same part from the second */
+    .pair { grid-template-columns: 1fr; }
+    /* in the sticky bar, so one short row: the parts below say which paper they're from */
+    .versions { padding: 0 14px; column-gap: 12px; }
+    .versions b { display: none; }
+    .whose { display: inline-block; margin-top: 10px; font: 600 13px var(--ui); color: var(--muted); }
+    .pair > :last-child { margin-left: -12px; padding-left: 9px; border-left: 3px solid var(--accent); }
+    #next { width: 100%; }
     .paper-pick { width: 100%; }
     .paper-pick select { flex: 1; }
 }
 
 /* a finger, not a pointer: every control at least 44px, small print a size up */
 @media (max-width: 680px), (pointer: coarse) {
-    .card-foot a, .help .toc a, .help .go a, footer a, #srs-preview {
+    .card-foot a, .versions a, .help .toc a, .help .go a, footer a, #srs-preview {
         display: inline-flex; align-items: center; justify-content: center;
         min-width: 44px; min-height: 44px;
     }

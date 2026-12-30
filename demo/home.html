@@ -24,22 +24,24 @@
   </section>
 
   <section class="card" aria-label="Try it">
-    <p class="try">Press <b>New numbers</b> and watch the question and the memo
-       change together.</p>
+    <p class="try">The same question from two versions of one paper, each with its
+       memo. <b>New numbers</b> changes the second one.</p>
     <div class="card-head">
     <div class="card-bar">
       <label class="paper-pick"><span>Paper</span>
         <select id="paper"><!--papers--></select></label>
-      <div class="student">
-        <span>Student <b id="seed-show">#0000</b></span>
-        <button id="next" type="button">New numbers</button>
-      </div>
+      <button id="next" type="button">New numbers</button>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Question"></div>
+    <div class="versions">
+      <p><b>First go</b>
+         <a id="whole" href="__TOOL__/">Open paper <span id="first-show">#0000</span> →</a></p>
+      <p><b>Second go</b>
+         <a id="whole-second" href="__TOOL__/">Open paper <span id="second-show">#0000</span> →</a></p>
+    </div>
     </div>
     <div class="question" id="question" aria-live="polite"></div>
     <p class="card-foot">
-      <a id="whole" href="__TOOL__/">This student's whole paper →</a>
       <a id="classset" href="__TOOL__/">Four students side by side →</a>
     </p>
   </section>

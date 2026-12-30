@@ -914,6 +914,7 @@ def test_a_new_student_gets_new_numbers_on_the_front_page():
         ("/home/paper/no_such_paper", {"seed": 1, "q": "1"}, 404),
         ("/home/paper/2025_mj_p1", {"q": "1"}, 422),
         ("/home/paper/2025_mj_p1", {"seed": 10000, "q": "1"}, 422),
+        ("/home/paper/2025_mj_p1", {"seed": 1, "q": "1", "beside": 0}, 422),
     ],
 )
 def test_a_front_page_question_that_isnt_there_is_refused(path, params, status):

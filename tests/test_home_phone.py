@@ -111,6 +111,35 @@ def test_picking_a_paper_shows_its_questions_and_links_its_whole_paper(home):
     assert chips == [f"Q{n}" for n in want.split(",")]
 
 
+def test_new_numbers_changes_the_second_paper_and_keeps_the_first(home):
+    def papers():
+        return home.locator(".versions a span").all_inner_texts()
+
+    first, second = papers()
+    assert first != second
+    # every part is there twice, once from each paper
+    for pair in home.locator("#question .pair").all():
+        assert pair.locator(".whose").all_inner_texts() == [
+            f"Paper {first}",
+            f"Paper {second}",
+        ]
+    home.click("#next")
+    home.wait_for_function(
+        "was => !document.querySelector('.pair').textContent.includes(was)", arg=second
+    )
+    assert papers()[0] == first and papers()[1] != second
+
+
+def test_a_parts_two_workings_open_together(home):
+    pair = home.locator("#question .pair:has(details)").first
+    pair.locator("summary").first.click()
+    home.wait_for_function(
+        "() => document.querySelectorAll('.pair details[open]').length === 2"
+    )
+    pair.locator("summary").last.click()
+    home.wait_for_function("() => !document.querySelector('.pair details[open]')")
+
+
 def test_the_srs_preview_follows_the_free_card_and_says_it_is_planned_as_paid(home):
     # the SRS is planned as paid: kept apart from "The papers are free" in the hero
     link = home.locator("#srs-preview")
@@ -176,7 +205,7 @@ def test_a_busy_sample_question_waits_its_retry_after_and_tries_once_more(
         browser, status, {"Retry-After": "1"}
     )
     page.wait_for_selector("#question .busy")  # says it's waiting, not "didn't load"
-    page.wait_for_selector("#question .part", timeout=5000)
+    page.wait_for_selector("#question .part")
     context.close()
     assert len(asked) == 2 and asked[0] == asked[1]
 
