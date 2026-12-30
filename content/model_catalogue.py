@@ -78,6 +78,8 @@ from content.problems import (
     linear_equation,
     linear_equations,
     linked_series_first_term,
+    log_exp_convert,
+    log_find_unknown,
     mast_area_angle,
     mean_stddev,
     monic_factorise,
@@ -483,6 +485,12 @@ MODELS: dict[str, Family] = {
         sine_compound_equation.SCENARIOS,
     ),
     "sinusoid_and_tan": Family(sinusoid_and_tan.model, sinusoid_and_tan.OPS),
+    "log_exp_convert": Family(
+        log_exp_convert.model, log_exp_convert.OPS, log_exp_convert.SCENARIOS
+    ),
+    "log_find_unknown": Family(
+        log_find_unknown.model, log_find_unknown.OPS, log_find_unknown.SCENARIOS
+    ),
     "series_to_sigma": Family(
         series_to_sigma.model, series_to_sigma.OPS, series_to_sigma.SCENARIOS
     ),

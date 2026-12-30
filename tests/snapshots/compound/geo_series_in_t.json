@@ -118,7 +118,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -246,7 +247,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -374,7 +376,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -502,7 +505,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -630,7 +634,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -758,7 +763,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -886,7 +892,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -1014,7 +1021,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -1142,7 +1150,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -1270,7 +1279,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -1398,7 +1408,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -1526,7 +1537,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -1654,7 +1666,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -1782,7 +1795,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -1910,7 +1924,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -2038,7 +2053,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -2166,7 +2182,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -2294,7 +2311,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -2422,7 +2440,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -2550,7 +2569,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -2678,7 +2698,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -2806,7 +2827,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -2934,7 +2956,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -3062,7 +3085,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -3190,7 +3214,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -3318,7 +3343,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -3446,7 +3472,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -3574,7 +3601,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -3702,7 +3730,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",
@@ -3830,7 +3859,8 @@
    {
     "kind": "symbolic_equality",
     "marks_possible": 1,
-    "param_key": "term"
+    "param_key": "term",
+    "require_exact_form": true
    },
    {
     "kind": "symbolic_equality",

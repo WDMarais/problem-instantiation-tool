@@ -34,6 +34,11 @@ from worksheets.variants import variant
         ("(3 ; 4)", 2, (3, 4)),
         ("(3;4)", 2, (3, 4)),
         ("(2,5 ; −1)", 2, (Rational(5, 2), -1)),
+        # a comma between the coordinates, where only one split is possible
+        ("(3, -4)", 2, (3, -4)),
+        ("(3,-4)", 2, (3, -4)),
+        ("(2,5, −1)", 2, (Rational(5, 2), -1)),
+        ("(3, −1,5)", 2, (3, Rational(-3, 2))),
         ("( -√2 ; 1/2 )", 2, (-sqrt(2), Rational(1, 2))),
         ("(1 ; 2 ; 3)", 3, (1, 2, 3)),
     ],
@@ -45,7 +50,7 @@ def test_a_point(text, size, want):
 @pytest.mark.parametrize(
     "text, size",
     [
-        ("(3 , 4)", 2),  # the comma is the decimal comma: a point takes ;
+        ("(3 , 4 , 5)", 2),  # the comma is the decimal comma: a point takes ;
         ("3 ; 4", 2),
         ("(1 ; 2 ; 3)", 2),
         ("(1 ; x)", 2),
@@ -162,9 +167,10 @@ def test_not_a_cambridge_point(text):
         read_point(text, 2, CAM)
 
 
-def test_an_nsc_point_still_wants_the_semicolon():
+@pytest.mark.parametrize("text", ["(2,5,1)", "(2, 5, 1)", "(2,5,1,5)", "(3 4)"])
+def test_an_nsc_point_whose_commas_split_two_ways_is_not_guessed(text):
     with pytest.raises(UnreadableValueError):
-        read_point("(3, 4)", 2, NSC_NOTATION)  # 3,4 is one number there
+        read_point(text, 2, NSC_NOTATION)
 
 
 @pytest.mark.parametrize(

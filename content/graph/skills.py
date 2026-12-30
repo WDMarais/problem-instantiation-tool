@@ -230,6 +230,19 @@ NODES_OF: dict[str, dict[str, str]] = {
         "algebra.collect_like_terms": "c·x^i − x^i = (c − 1)x^i",
     },
     # ── end of stream E ──
+    # log_find_unknown, once the log is written as a power
+    "exponents.as_power": {
+        "exponent.prime_base": "8 = 2^3 and 1/9 = 3^(−2): a number as a power",
+    },
+    "exponents.common_base": {
+        "exponent.prime_base": "9 and 27 both written as powers of 3",
+    },
+    "exponents.equate": {
+        "exponent.equate": "r^(mx) = r^n, so mx = n",
+    },
+    "exponents.power_of_power": {
+        "exponent.product_law": "(r^m)^c = r^(mc), the power law",
+    },
 }
 
 UNPLACED: dict[str, str] = {
@@ -279,4 +292,10 @@ UNPLACED: dict[str, str] = {
     "exponents.cancelled": "a common factor cancelled in a fraction: no node yet",
     "exponents.times": "two numbers multiplied: arithmetic, below this graph",
     # ── end of stream E ──
+    "exponents.power": "a whole power worked out: arithmetic, below this graph",
+    "exponents.undo": "both sides to the power 1/c: the graph has no node yet",
+    "logs.exponential_form": "the definition of a log: the graph has no node yet",
+    "logs.to_log": "the definition of a log: the graph has no node yet",
+    "logs.to_power": "the definition of a log: the graph has no node yet",
+    "logs.base_of": "x^c = k for whole c, x > 0: the graph has no node yet",
 }

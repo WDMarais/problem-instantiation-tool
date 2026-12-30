@@ -149,7 +149,7 @@ arithmetic_series = Problem(
     problem_spec=_gen,
     verifier_spec=[
         _step("d", "term", pad="number", asks="$d$"),
-        _step("T_k", "term", pad="number", asks="the term"),
+        _step("T_k", "term", pad="number", asks="$T_?$"),
         _step("S_k", "sum", pad="number"),
         _step("general_term", "which_term", pad="expression", asks="$T_n$"),
         _step("n_value", "which_term", pad="number", asks="$n$"),

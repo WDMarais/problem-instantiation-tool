@@ -181,6 +181,12 @@ MEANINGS: dict[str, str] = {
     "cubic.shift_right": "f(x − h): f moved h to the right",
     "cubic.product": "f·g, expanded",
     # ── exponents ─────────────────────────────────────────────────────────────
+    "exponents.as_power": "a number as a power of the smallest whole number: 8 = 2³",
+    "exponents.common_base": "two numbers written as powers of one base",
+    "exponents.equate": "x from rᵐˣ = rⁿ: equal bases, so mx = n",
+    "exponents.power": "bᶜ worked out",
+    "exponents.power_of_power": "(rᵐ)ᶜ = rᵐᶜ worked out",
+    "exponents.undo": "the power that undoes xᶜ, which is 1/c",
     "exponents.power_alone": "bˣ from c·bˣ = N: both sides divided by c",
     "exponents.split": "the number in front of bˣ when ±bˣ⁺ᵏ is split as ±bᵏ·bˣ",
     "exponents.in_u": "the quadratic in u that u = kˣ makes of a·k²ˣ + b·kˣ + c",
@@ -199,6 +205,11 @@ MEANINGS: dict[str, str] = {
     "exponents.monomial_power": "the number and index of (c·xⁱ)ᵖ",
     "exponents.monomial_product": "the number and index of c·xⁱ · d·xʲ",
     "exponents.less_a_power": "c·xⁱ − xⁱ as one term",
+    # ── logs ──────────────────────────────────────────────────────────────────
+    "logs.exponential_form": "log to the base b of k = c read as bᶜ = k",
+    "logs.base_of": "the base x from xᶜ = k: its one positive root",
+    "logs.to_log": "y = bˣ written with x the subject, as a log to the base b",
+    "logs.to_power": "y = log to the base b of x written with x the subject: x = bʸ",
     # ── exponential ───────────────────────────────────────────────────────────
     "exponential.exp_range": "the range of ±bˣ + q: above or below its asymptote",
     "exponential.asymptote_through": (

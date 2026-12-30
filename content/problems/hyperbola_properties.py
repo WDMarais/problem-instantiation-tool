@@ -251,7 +251,7 @@ hyperbola_properties = Problem(
             "marks_possible": 1,
             "param_key": "m_x",
             "pad": "number",
-            "asks": "the $x$-coordinate of M",
+            "asks": "the $x$-coordinate of $M$",
             "part": "M",
         },
         {
@@ -259,7 +259,7 @@ hyperbola_properties = Problem(
             "marks_possible": 1,
             "param_key": "m_y",
             "pad": "number",
-            "asks": "the $y$-coordinate of M",
+            "asks": "the $y$-coordinate of $M$",
             "part": "M",
         },
         {
@@ -267,7 +267,7 @@ hyperbola_properties = Problem(
             "marks_possible": 1,
             "param_key": "d_y",
             "pad": "number",
-            "asks": "the $y$-coordinate of D",
+            "asks": "the $y$-coordinate of $D$",
             "part": "D",
         },
         {
@@ -290,7 +290,7 @@ hyperbola_properties = Problem(
             "marks_possible": 1,
             "param_key": "a_x",
             "pad": "number",
-            "asks": "the $x$-coordinate of A",
+            "asks": "the $x$-coordinate of $A$",
             "part": "A",
         },
         {
@@ -298,7 +298,7 @@ hyperbola_properties = Problem(
             "marks_possible": 1,
             "param_key": "a_y",
             "pad": "number",
-            "asks": "the $y$-coordinate of A",
+            "asks": "the $y$-coordinate of $A$",
             "part": "A",
         },
         {

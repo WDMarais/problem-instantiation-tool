@@ -19,6 +19,7 @@ from worksheets.pads import (
     PADS,
     PadSpecError,
     asked_letter,
+    asks_text,
     letters_of,
     pad_of,
     printed_letters,
@@ -43,6 +44,41 @@ def _have_deno() -> bool:
     except RuntimeError:
         return False
     return True
+
+
+def test_a_label_names_the_numbered_term_the_question_asks_for():
+    said = "Given that $T_{117} = 25998$, calculate $T_{116}$."
+    assert asks_text("$T_?$", said) == "$T_{116}$"
+    assert asks_text("$d$", said) == "$d$"
+    for none_or_two in ("Calculate $S_{18}$.", "Find $T_{3}$ and $T_{4}$."):
+        with pytest.raises(PadSpecError):
+            asks_text("$T_?$", none_or_two)
+
+
+@pytest.mark.parametrize(
+    "pid",
+    [
+        "arithmetic_series",
+        "geo_series_in_t",
+        "interleaved_sequences_in_x",
+        "quad_pattern_from_differences",
+    ],
+)
+def test_every_draw_of_a_numbered_term_has_its_label(pid):
+    (asks, part) = next((s.asks, s.part) for s in slots(pid) if "T_?" in s.asks)
+    for seed in range(1, 40):
+        card = PROBLEMS[pid].template(variant(pid, seed).params)
+        said = next(sp.instruction for sp in card.subparts if sp.part == part)
+        assert re.fullmatch(r"\$T_\{\d+\}\$", asks_text(asks, said)), (seed, said)
+
+
+def test_a_letter_naming_a_point_is_in_maths_type_in_every_label():
+    for pid, entry in PROBLEMS.items():
+        spec = entry.problem.verifier_spec or []
+        for step in spec if isinstance(spec, list) else [spec]:
+            asks = step.get("asks", "")
+            assert not re.search(r"\b[A-Z]\b", re.sub(r"\$[^$]*\$", "", asks)), pid
+            assert asks != "the term", pid
 
 
 needs_deno = pytest.mark.skipif(not _have_deno(), reason="needs Deno (KaTeX)")

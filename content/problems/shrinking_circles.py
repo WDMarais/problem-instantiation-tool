@@ -137,6 +137,10 @@ def _step(key: str, part: str, marks: int = 1) -> dict:
     }
 
 
+# These answers are often smaller than the 0,005 a decimal is allowed, so half or
+# double would pass: three significant figures instead
+_SMALL = {"tolerance": 1e-6, "rel_tol": 5e-3}
+
 shrinking_circles = Problem(
     id=_ID,
     type_id=_ID,
@@ -148,8 +152,8 @@ shrinking_circles = Problem(
         _step("area_1", "area_sum"),
         _step("area_ratio", "area_sum"),
         _step("S_N", "area_sum"),
-        _step("r_target", "which_circle"),
-        _step("power", "which_circle"),
+        _step("r_target", "which_circle") | _SMALL,
+        _step("power", "which_circle") | _SMALL,
         _step("circle_n", "which_circle"),
     ],
     corpus_anchor=CorpusAnchor(paper="2024 November P1", question="3", marks=10),

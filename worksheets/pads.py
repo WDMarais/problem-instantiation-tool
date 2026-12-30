@@ -154,8 +154,24 @@ def printed_letters(card: ProblemCard) -> list[str]:
     return list(dict.fromkeys([*in_equation, *found]))
 
 
+_TERM = re.compile(r"\$(T_\{\d+\})\$")
+
+
+def asks_text(asks: str, instruction: str) -> str:
+    """A step's ``asks`` as printed: ``$T_?$`` is the numbered term its question asks
+    for (``$T_{18}$`` in "Calculate $T_{18}$"), which changes with the draw."""
+    if "T_?" not in asks:
+        return asks
+    terms = set(_TERM.findall(instruction))
+    if len(terms) != 1:
+        raise PadSpecError(f"{instruction!r} asks for {len(terms)} numbered terms")
+    return asks.replace("T_?", terms.pop())
+
+
 def asked_letter(instruction: str) -> str | None:
     """The one letter an instruction asks for ("Solve for $x$", "Make $r$ the
-    subject"), which the answer line starts with; None where it names no one letter."""
-    named = {m for m in _INLINE.findall(instruction) if re.fullmatch("[A-Za-z]", m)}
+    subject", "as $x = \\ldots$"), which the answer line starts with; None where it
+    names no one letter."""
+    asked = re.compile(r"([A-Za-z])(?: = \\ldots)?")
+    named = {m[1] for t in _INLINE.findall(instruction) if (m := asked.fullmatch(t))}
     return named.pop() if len(named) == 1 else None
