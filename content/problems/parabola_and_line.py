@@ -250,14 +250,14 @@ parabola_and_line = Problem(
             "d_x",
             "turning_point",
             pad="number",
-            asks="the $x$-coordinate of D",
+            asks="the $x$-coordinate of $D$",
         ),
         _step(
             "symbolic_equality",
             "d_y",
             "turning_point",
             pad="number",
-            asks="the $y$-coordinate of D",
+            asks="the $y$-coordinate of $D$",
         ),
         _step("set_solution", "range_set", "range", pad="interval", letters="y"),
         _step(

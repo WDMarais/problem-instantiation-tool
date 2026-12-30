@@ -115,7 +115,7 @@ exponential_and_line = Problem(
             "x_b",
             "x_intercept",
             pad="number",
-            asks="the $x$-coordinate of B",
+            asks="the $x$-coordinate of $B$",
         ),
         _step(
             "symbolic_equality",

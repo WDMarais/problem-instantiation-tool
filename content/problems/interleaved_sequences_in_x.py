@@ -166,7 +166,7 @@ interleaved_sequences_in_x = Problem(
         _step("j", "far_term", pad="number", asks="its place among the numbers"),
         _step("r", "far_term", pad="number", asks="$r$"),
         # (1/q)^j is smaller than the 0,005 a decimal is allowed
-        _step("far", "far_term", pad="expression", items=40, asks="the term")
+        _step("far", "far_term", pad="expression", items=40, asks="$T_?$")
         | {"require_exact_form": True},
         _step("n_x", "x", pad="number", asks="how many terms have $x$"),
         _step("n_num", "x", pad="number", asks="how many are numbers"),

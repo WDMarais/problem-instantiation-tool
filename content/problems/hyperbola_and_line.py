@@ -279,14 +279,14 @@ hyperbola_and_line = Problem(
             "b_y",
             "B",
             pad="number",
-            asks="the $y$-coordinate of B",
+            asks="the $y$-coordinate of $B$",
         ),
         _step(
             "symbolic_equality",
             "a_x",
             "A",
             pad="number",
-            asks="the $x$-coordinate of A",
+            asks="the $x$-coordinate of $A$",
         ),
         _step(
             "symbolic_equality",

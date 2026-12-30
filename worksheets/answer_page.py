@@ -21,7 +21,7 @@ from __future__ import annotations
 import html
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from problem_instantiation_tool.exceptions import ProblemEngineError
 from problem_instantiation_tool.number_words import NumberWordsReadError, number_said
@@ -133,7 +133,7 @@ _HINT = {
     pads.NAMED: "Like x = 4, y = -2.",
     pads.WORDS: "The number in words.",
     pads.POINT: "Like (3 ; -4).",
-    pads.INTERVAL: "Like x < 2 or x >= 5.",
+    pads.INTERVAL: "Like x < 2 or x ≥ 5.",
     pads.SOLUTIONS: "Like 2 or -6.",
     pads.LOG: "Like log_2(x) + 1.",
 }
@@ -267,7 +267,7 @@ def render_answer_html(
     def answers(part: str | None) -> str:
         return "".join(
             _answer_html(
-                s,
+                replace(s, asks=pads.asks_text(s.asks, asks[s.part])),
                 card,
                 pads.letters_of(specs[s.index], card),
                 (typed or {}).get(f"a{s.index}", ""),

@@ -7,7 +7,8 @@ here evaluates text either.
 The NSC forms (``NSC_NOTATION``), taken from the memos:
 
 - a point: ``(3 ; 4)``, ``(2,5 ; −1)``: a semicolon between the coordinates, as the
-  decimal comma leaves the comma to the numbers;
+  decimal comma leaves the comma to the numbers. A comma there is read too where only
+  one split is possible: ``(3, −4)``, ``(3,−4)``, and ``(2,5, −1)`` by its space;
 - solutions: ``x = 2 or x = 6``, ``2 or 6``, ``2 ; 6``;
 - a set of points: ``(−3 ; 109) and (3 ; −107)``, also joined by ``or`` or a comma;
 - an interval or a union of them: ``x ∈ (−3 ; −1]``, ``[2 ; ∞)``, ``−3 < x < −1``,
@@ -93,6 +94,7 @@ def notation_for(syllabus: str) -> Notation:
 
 _OR = re.compile(r"\s+or\s+|\s*∪\s*", re.IGNORECASE)
 _POINTS = re.compile(r"\s+or\s+|\s+and\s+|(?<=\))\s*,\s*(?=\()", re.IGNORECASE)
+_SPACED_COMMA, _ANY_COMMA = re.compile(r",\s+"), re.compile(",")
 _INFINITY = re.compile(r"^\s*([+-]?)\s*(?:∞|inf(?:inity)?)\s*$", re.IGNORECASE)
 _RELATION = re.compile(r"\s*(<=|>=|≤|≥|<|>|=)\s*")
 _LESS = {"<": "<", "≤": "≤", "<=": "≤"}
@@ -135,13 +137,23 @@ def _number(text: str, notation: Notation) -> sympy.Expr:
     return value
 
 
+def _coordinates(inside: str, size: int, notation: Notation) -> list[str]:
+    """The text of each coordinate. With a decimal comma and no semicolon, the commas
+    with a space after them separate, or every comma if that gives ``size``."""
+    if notation.decimal_comma and ";" not in inside:
+        for comma in (_SPACED_COMMA, _ANY_COMMA):
+            if len(comma.findall(inside)) == size - 1:
+                return _pieces(inside, comma)
+    return _pieces(inside, notation._split)
+
+
 def read_point(text: str, size: int, notation: Notation = NSC_NOTATION) -> tuple:
     """``(3 ; 4)`` (NSC) or ``(3, 4)`` (Cambridge) as a tuple of ``size`` numbers."""
     s = _plain(text)
     if not (s.startswith("(") and s.endswith(")")):
         example = "(x ; y)" if notation.decimal_comma else "(x, y)"
         raise UnreadableValueError(f"{text!r}: a point is written {example}")
-    parts = _pieces(s[1:-1], notation._split)
+    parts = _coordinates(s[1:-1], size, notation)
     if len(parts) != size:
         raise UnreadableValueError(f"{text!r} has {len(parts)} coordinates, not {size}")
     return tuple(_number(p, notation) for p in parts)

@@ -152,7 +152,7 @@ quad_pattern_from_differences = Problem(
             pad="number",
             asks="the difference between the two terms",
         ),
-        _step("T_prev", "previous", pad="number", asks="the term"),
+        _step("T_prev", "previous", pad="number", asks="$T_?$"),
         _step("a", "general_term", pad="number", asks="$a$"),
         _step("b", "general_term", pad="number", asks="$b$"),
         _step("general_term", "general_term", pad="expression", items=40, asks="$T_n$"),
