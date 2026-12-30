@@ -15,7 +15,14 @@ from content.renderers.katex_static import _deno_bin
 from worksheets.answer_page import NoAnswerPadError, _words_say, mark, slots
 from worksheets.generate import PROBLEMS
 from worksheets.grading import answer_format, grade
-from worksheets.pads import PADS, PadSpecError, asked_letter, pad_of, printed_letters
+from worksheets.pads import (
+    PADS,
+    PadSpecError,
+    asked_letter,
+    letters_of,
+    pad_of,
+    printed_letters,
+)
 from worksheets.variants import variant
 
 PADS_BY_FAMILY = {
@@ -196,3 +203,11 @@ def test_only_wrong_words_are_read_back(client):
 def test_the_number_is_named_only_where_the_question_prints_it():
     assert _words_say("six", "Write 119\xa0326 in words.", 19326) == "Your words say 6."
     assert _words_say("six", "Write the total in words.", 19326) == "Your words say 6."
+
+
+def test_a_value_per_letter_keeps_the_letters_of_its_question():
+    problem_id = "simultaneous_one_multiplier"
+    (step,) = [PROBLEMS[problem_id].problem.verifier_spec]
+    step = step[0] if isinstance(step, list) else step
+    card = PROBLEMS[problem_id].template(variant(problem_id, 3).params)
+    assert letters_of(step, card) == printed_letters(card) != []

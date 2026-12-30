@@ -130,6 +130,10 @@ _HINT = {
     pads.DIFFERENCE: "Like 3 hours 30 minutes ahead.",
     pads.NAMED: "Like x = 4, y = -2.",
     pads.WORDS: "The number in words.",
+    pads.POINT: "Like (3 ; -4).",
+    pads.INTERVAL: "Like x < 2 or x >= 5.",
+    pads.SOLUTIONS: "Like 2 or -6.",
+    pads.LOG: "Like log_2(x) + 1.",
 }
 
 _VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -179,7 +183,12 @@ def _said(o: Outcome, note: str = "") -> str:
 
 
 def _answer_html(
-    slot: Slot, card: ProblemCard, text: str, outcome: Outcome | None, note: str
+    slot: Slot,
+    card: ProblemCard,
+    letters: list[str],
+    text: str,
+    outcome: Outcome | None,
+    note: str,
 ) -> str:
     name = f"a{slot.index}"
     lead = (
@@ -195,9 +204,8 @@ def _answer_html(
         label = "Your answer"
     # "$" would be read as maths by the KaTeX pass, attributes included
     value = html.escape(text, quote=True).replace("$", "&#36;")
-    letters = " ".join(pads.printed_letters(card))
     return (
-        f'<div class="answer" data-pad="{slot.pad}" data-letters="{letters}"'
+        f'<div class="answer" data-pad="{slot.pad}" data-letters="{" ".join(letters)}"'
         f"{' data-optional' if slot.optional else ''}>"
         f'<label for="{name}">{label} <span class="worth">({_marks(slot.marks)})'
         "</span></label>"
@@ -258,6 +266,7 @@ def render_answer_html(
             _answer_html(
                 s,
                 card,
+                pads.letters_of(specs[s.index], card),
                 (typed or {}).get(f"a{s.index}", ""),
                 (marked or {}).get(s.index),
                 note(s),
@@ -268,6 +277,8 @@ def render_answer_html(
 
     body = [f'<p class="stem">{card.instruction}</p>']
     body.append(_shown(card.display_math))
+    if card.graph_svg:
+        body.append(f'<div class="slot-graph">{card.graph_svg}</div>')
     parts = {sp.part: sp for sp in card.subparts or []}
     if stray := {s.part for s in asked} - parts.keys() - {None}:
         raise NoAnswerPadError(f"{problem_id}: steps for parts not on the card {stray}")
