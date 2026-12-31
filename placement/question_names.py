@@ -159,7 +159,7 @@ QUESTION_NAMES: dict[str, str] = {
     "hyperbola_sketch": "Sketch a hyperbola from its equation",
     "line_and_inverse": "Find a line's inverse and where the two meet",
     "parabola_and_inverse": "Find the inverse of half a parabola and draw it",
-    "log_graph_and_inverse": "Work with a log graph and its inverse",
+    "log_graph_and_inverse": "Find a log graph's inverse and the triangle between them",
     "parabola_inverse": (
         "Differentiate a parabola from first principles, find its inverse"
     ),
