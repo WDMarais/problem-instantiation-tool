@@ -106,12 +106,13 @@ Check a feature against these before building it.
   what to edit and let the user do it.
 - Deploys, and anything outward-facing (pushes, posts, fetches that publish), wait
   for the user's go-ahead. Before deploying a change to a served generator, run
-  `uv run python -m worksheets.sweep_seeds paper sheet --pins --changed-since BASE`
+  `uv run python -m worksheets.sweep_seeds paper sheet worksheet --pins --changed-since BASE`
   on its own, BASE being the last deployed commit: the seed sweep and the pin check
   in one pass, over only the papers the change can reach (`worksheets.change_gate`;
-  anything it can't place sweeps every paper). Drop `--changed-since` (every paper,
-  about 1½ hours, projected 2026-12-16) when the gate says everything, when unsure
-  of BASE, and at least weekly.
+  anything it can't place sweeps every paper; sheets and worksheets are swept
+  whole). Drop `--changed-since` (every paper, about 1½ hours, projected
+  2026-12-16) when the gate says everything, when unsure of BASE, and at least
+  weekly.
 - Draft papers (`DRAFT_PAPERS`) are not served, so they can change freely; a served
   paper's seeds are links people hold, so changing what a seed draws is a decision.
   `tests/pins/` holds a hash of every served link (document, seed, question;

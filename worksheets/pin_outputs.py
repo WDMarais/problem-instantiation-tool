@@ -15,10 +15,8 @@ the whole sheet's data (a sheet). A CSS or page-template change moves no pin; a
 reworded or re-laid-out question does. Generation is deterministic across processes
 and hash seeds (checked 2026-10-28), so an unchanged generator always pins the same.
 
-A practice worksheet is hashed as a paper is, but only when asked for (``--kind
-worksheet``) while it is a draft: a draft's seeds can change freely. Serving the
-worksheets means pinning them and adding their kind to ``SERVED``, which the plain
-check and the suite cover.
+A practice worksheet is hashed as a paper is. Only the served ones
+(``practice_sets.LIVE``) are pinned: a draft's seeds can change freely.
 
     uv run python -m worksheets.pin_outputs check
     uv run python -m worksheets.pin_outputs check --only 2025_mj_p2 --last 200
@@ -63,7 +61,7 @@ PIN_DIR = ROOT / "tests" / "pins"
 FOUND_DIR = ROOT / "var" / "pins-found"  # what the last check found (accept)
 CACHE_DIR = ROOT / "var" / "pins-full"  # full tables, used while they agree
 KINDS = ("paper", "sheet", "worksheet")
-SERVED = ("paper", "sheet")  # checked unless --kind says; worksheets are drafts
+SERVED = ("paper", "sheet", "worksheet")  # checked unless --kind says
 WIDTH = 7  # hex digits per hash: a changed item slips through 1 time in 268 million
 
 
@@ -335,6 +333,7 @@ def save_check(
     """Keep what a check found, and *tree*, the code it ran on (``tree_state``
     taken before generating), for ``accept``."""
     folder = folder or FOUND_DIR
+    folder.mkdir(parents=True, exist_ok=True)  # a check of drafts alone finds nothing
     record = folder / "check.json"
     record.unlink(missing_ok=True)  # never a record over half-written pins
     for doc, pins in found.items():
@@ -538,12 +537,12 @@ def accepted(doc: Doc, now: Pins) -> tuple[Compact, Pins | None]:
 def docs(kinds: Iterable[str], only: Iterable[str] = ()) -> list[Doc]:
     from content.generators import SHEETS
     from worksheets.paper import PAPERS
-    from worksheets.practice_sets import TITLES
+    from worksheets.practice_sets import LIVE
 
     known = {
         "paper": tuple(PAPERS),
         "sheet": tuple(SHEETS),
-        "worksheet": tuple(TITLES),
+        "worksheet": LIVE,
     }
     only = set(only)
     if unknown := only - {n for k in kinds for n in known[k]}:

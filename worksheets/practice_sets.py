@@ -6,10 +6,10 @@ worksheet has what a paper has: marks, a memo with ticks, a phone page, self-mar
 a seed that brings the same questions back. It is not a sitting, so it is not in
 ``PAPERS``: it has its own address, ``/worksheet/<name>``.
 
-A draft: served with ``PIT_DRAFTS=1`` only. A worksheet that goes live makes its seeds
-links people hold, so it first needs a seed sweep and pins
-(``worksheets.sweep_seeds worksheet --pins``, then ``worksheets.pin_outputs accept``)
-and its kind in ``pin_outputs.SERVED``.
+Those in ``LIVE`` are served; the rest are drafts, served with ``PIT_DRAFTS=1`` only.
+A worksheet that goes live makes its seeds links people hold, so it first needs a seed
+sweep and pins (``worksheets.sweep_seeds worksheet --pins``, then
+``worksheets.pin_outputs accept``), which cover ``LIVE``.
 """
 
 from __future__ import annotations
@@ -40,6 +40,10 @@ TITLES: dict[str, str] = {
     "inverses": "Functions and their inverses",
     "hyperbolas": "Hyperbolas and their graphs",
 }
+
+
+# served to everyone, in TITLES' order; their seeds are pinned (tests/pins/)
+LIVE: tuple[str, ...] = ("logarithms", "function_kinds", "inverses", "hyperbolas")
 
 
 class UnknownWorksheetError(ProblemEngineError):

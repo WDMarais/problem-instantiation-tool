@@ -1,7 +1,8 @@
 """
 The practice worksheets (``worksheets/practice_sets.py``) and their draft page,
 ``/worksheet/<name>``: every question printed and marked, a memo that adds up, the same
-questions for the same seed, and nothing served without the drafts. Numbers only.
+questions for the same seed, and only the live ones served without the drafts.
+Numbers only.
 """
 
 import re
@@ -15,7 +16,7 @@ from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from worksheets.generate import BUNDLES, PROBLEMS, REGISTRY
 from worksheets.paper import PAPERS, build_paper
-from worksheets.practice_sets import TITLES, UnknownWorksheetError, worksheet
+from worksheets.practice_sets import LIVE, TITLES, UnknownWorksheetError, worksheet
 from worksheets.ticks import check_slot, is_ticked
 
 
@@ -116,9 +117,36 @@ def test_the_page_has_the_questions_the_memo_and_a_report_form(client):
     assert client.get("/worksheet/2025_nov_p1?seed=1").status_code == 404
 
 
-def test_without_the_drafts_no_worksheet_is_served_or_reported(monkeypatch):
+def test_without_the_drafts_only_the_live_worksheets_are_served(monkeypatch):
     monkeypatch.setattr(app_module, "DRAFTS", False)
     client = TestClient(app_module.app)
     assert client.get("/worksheet/sequences?seed=1").status_code == 404
+    assert client.get("/classset/worksheet/sequences?seed=1").status_code == 404
     with pytest.raises(app_module.HTTPException):
         app_module._check_doc("worksheet/sequences")
+    for name in LIVE:
+        app_module._check_doc(f"worksheet/{name}")  # can be reported against
+        sent = client.get(f"/classset/worksheet/{name}", follow_redirects=False)
+        assert sent.status_code == 307
+
+
+def test_the_menu_lists_the_live_worksheets_and_no_drafts(monkeypatch):
+    monkeypatch.setattr(app_module, "DRAFTS", False)
+    app_module._menu_html.cache_clear()
+    try:
+        menu = app_module._menu_html()
+    finally:
+        app_module._menu_html.cache_clear()
+    listed = re.findall(r'data-doc="worksheet/(\w+)"', menu)
+    assert listed == list(LIVE)
+    assert "Practice worksheets" in menu
+
+
+@needs_deno
+def test_a_live_worksheet_and_its_class_set_are_served(monkeypatch):
+    monkeypatch.setattr(app_module, "DRAFTS", False)
+    client = TestClient(app_module.app)
+    page = client.get("/worksheet/logarithms?seed=7")
+    assert page.status_code == 200 and TITLES["logarithms"] in page.text
+    four = client.get("/classset/worksheet/logarithms?seed=7")
+    assert four.status_code == 200 and TITLES["logarithms"] in four.text

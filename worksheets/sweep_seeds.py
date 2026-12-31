@@ -328,10 +328,13 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("--changed-since picks the papers itself: drop --only")
         todo = changed_only(todo, args.changed_since)
 
+    served: set = set()
     if args.pins:
         from worksheets import pin_outputs
 
         tree = pin_outputs.tree_state()  # before: a file edited mid-run isn't trusted
+        # only served documents are pinned: a draft worksheet is swept, not pinned
+        served = set(pin_outputs.docs(pin_outputs.KINDS))
     found: dict = {}  # {pin_outputs.Doc: {seed: {question: hash}}}
     out = args.out.open("w") if args.out else None
     tallies: dict[tuple[str, str], Tally] = {}
@@ -340,8 +343,8 @@ def main(argv: list[str] | None = None) -> int:
     for i, r in enumerate(sweep(todo, args.workers), 1):
         progress.done(r.page.kind)
         tallies.setdefault((r.page.kind, r.page.name), Tally()).add(r)
-        if args.pins and r.pins is not None and r.page.kind in pin_outputs.KINDS:
-            doc = pin_outputs.Doc(r.page.kind, r.page.name)
+        doc = pin_outputs.Doc(r.page.kind, r.page.name) if args.pins else None
+        if doc in served and r.pins is not None:
             found.setdefault(doc, {})[r.page.seed] = r.pins
         if out:
             out.write(json.dumps({**asdict(r.page), "s": r.secs, "err": r.err}) + "\n")

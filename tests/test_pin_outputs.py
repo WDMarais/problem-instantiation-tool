@@ -142,11 +142,12 @@ def test_served_links_match_their_pins(doc):
     )
 
 
-def test_a_draft_worksheet_is_checked_only_when_asked_for():
-    from worksheets.practice_sets import TITLES
+def test_the_live_worksheets_are_pinned_and_the_drafts_not():
+    from worksheets.practice_sets import LIVE, TITLES
 
-    assert {d.name for d in po.docs(["worksheet"])} == set(TITLES)
-    assert set(po.HASHERS) == set(po.KINDS) and "worksheet" not in po.SERVED
+    assert [d.name for d in po.docs(["worksheet"])] == list(LIVE)
+    assert set(LIVE) < set(TITLES) and list(LIVE) == [n for n in TITLES if n in LIVE]
+    assert set(po.HASHERS) == set(po.KINDS) and "worksheet" in po.SERVED
 
 
 # ── compact pins ──────────────────────────────────────────────────────────────
