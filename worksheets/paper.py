@@ -5173,9 +5173,9 @@ _C0580_P4 = PaperSpec(
 # leaves a line for the word (the taps are the paper-wide way of asking recall, so
 # a slot is not a STAND-IN for that alone); and explain items, which print the
 # memo's points in our words for the student to tick. Units are printed, not
-# checked, except in 4(b)(iii), which asks for the unit and marks it. The three
-# drawings (6(b) a ray diagram, 8(a)(ii) field lines, 9(a)(ii) a decay curve; 8
-# marks) are placeholders, keeping their numbers and marks with nothing to answer
+# checked, except in 4(b)(iii) and 7(a)(ii), which ask for the unit and mark it. The
+# three drawings (6(b) a ray diagram, 8(a)(ii) field lines, 9(a)(ii) a decay curve;
+# 8 marks) are placeholders, keeping their numbers and marks with nothing to answer
 # yet (the user's call, 2026-12-24; board: drawn-items.md).
 
 _C0625_DISCLAIMER = (
@@ -5304,7 +5304,7 @@ _C0625_P42 = PaperSpec(
         PaperSlot(
             "7(a)(ii)",
             2,
-            "wavelength from frequency and wave speed",
+            "wavelength and its unit, from frequency and wave speed",
             problem_id="wave_wavelength",
         ),
         PaperSlot(

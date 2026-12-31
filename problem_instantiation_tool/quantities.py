@@ -24,6 +24,12 @@ UNITS: dict[str, sympy.Expr] = {
     "N/cm²": si.newton / si.centimeter**2,
     "N": si.newton,
     "N/cm": si.newton / si.centimeter,
+    "m": si.meter,
+    "cm": si.centimeter,
+    "mm": si.millimeter,
+    "m/s": si.meter / si.second,
+    "Hz": 1 / si.second,
+    "s": si.second,
 }
 _BASE = (si.kilogram, si.meter, si.second)
 

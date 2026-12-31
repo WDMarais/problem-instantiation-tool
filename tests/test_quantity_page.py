@@ -18,7 +18,7 @@ from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 from problem_instantiation_tool.verifier import build_verifier_chain
-from worksheets.generate import _chrome_slot
+from worksheets.generate import PROBLEMS, _chrome_slot
 from worksheets.items import Quantity, QuantityLayoutError
 from worksheets.paper import PaperSlot, PaperSpec, build_paper
 
@@ -181,16 +181,17 @@ def test_a_typed_number_is_read_however_it_is_written(page):
     assert dict(zip(want, _in_page(page, body, list(want)))) == want
 
 
-def test_the_page_marks_as_the_engine_does(page):
+@pytest.mark.parametrize("pid", ["pressure_area_cm2", "wave_wavelength"])
+def test_the_page_marks_as_the_engine_does(page, pid):
     """Random answers near the limits, for many variants, by both rules."""
     _open(page, 1)
     rng = random.Random(7)
-    problem = _problem()
+    problem = PROBLEMS[pid].problem
     engine = Engine(registry=InMemoryRegistry({problem.id: problem}))
     cases, want = [], []
     for seed in range(40):
         params = engine.instantiate(problem.id, seed=seed).params
-        item = Quantity.of(params, problem.verifier_spec, "pressure")
+        item = Quantity.of(params, problem.verifier_spec, "answer")
         chain = build_verifier_chain(problem.verifier_spec, params)
         rule = {
             "ranges": dict(item.ranges),
@@ -210,12 +211,6 @@ def test_the_page_marks_as_the_engine_does(page):
     got = _in_page(page, body, json.loads(json.dumps(cases)))
     assert got == want
     assert set(want) == {0, 1, 2}
-
-
-def _problem():
-    from content.problems.pressure_area_cm2 import pressure_area_cm2
-
-    return pressure_area_cm2
 
 
 def test_on_paper_it_leaves_room_to_work_and_a_blank_for_each(page):
