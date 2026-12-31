@@ -77,6 +77,12 @@ def test_the_memo_puts_the_image_where_the_printed_rays_cross(seed):
     assert down >= 3
 
 
+def test_the_memo_says_a_wrong_extra_ray_costs_a_mark_and_earns_none_itself():
+    *_, note = _card(_eng().instantiate(P.id, seed=1).params).worked_steps
+    assert "extra ray" in str(note) and "take off one" in str(note)
+    assert note.engine == 0 and "ex-pt" not in str(note)
+
+
 @pytest.mark.parametrize("ticks", itertools.product([0, 1], repeat=4))
 def test_two_rays_count_and_the_image_is_its_own_mark(ticks):
     inst = _eng().instantiate(P.id, seed=1)

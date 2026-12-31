@@ -88,8 +88,8 @@ def template_ray_diagram_draw(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Draw two rays through a converging lens to find an image (0625 2026
-    May/June P42 6(b)). The memo gives the three rays, of which two count, and the
-    image, beside the model drawing."""
+    May/June P42 6(b)). The memo gives the three rays, of which two count, the
+    image, and what a wrong extra ray costs, beside the model drawing."""
     drawn = Drawn.of(
         params, ray_diagram_draw.verifier_spec, setup=_ray_setup, model=_ray_model
     )
@@ -100,7 +100,14 @@ def template_ray_diagram_draw(
             "then draw the image and label it I."
         ),
         display_math="",
-        worked_steps=drawn.memo_lines(),
+        worked_steps=[
+            *drawn.memo_lines(),
+            MemoLine(
+                "<i>If you drew an extra ray and it is wrong, take off one of the ray "
+                "marks.</i>",
+                prose=True,
+            ),
+        ],
         graph_svg=drawn.setup_svg,
         memo_svg=drawn.model_svg,
         response=drawn,
