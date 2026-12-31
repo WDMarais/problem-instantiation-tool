@@ -492,9 +492,10 @@ def test_paper_class_set_shows_each_students_own_questions():
 def test_every_menu_section_shows_its_tier():
     menu = _menu_html()
     headings = re.findall(r"<h2>(.*?)</h2>", menu)
-    # the papers, a section per board's group, then the sheets
+    # the papers, a section per board's group, the sheets, then the worksheets
     groups = {app_module._paper_name(s.source).group for s in PAPERS.values()}
-    assert len(headings) == len(_SHEET_SECTIONS) + len(groups)
+    worksheets = bool(app_module.LIVE_WORKSHEETS or app_module.DRAFTS)
+    assert len(headings) == len(_SHEET_SECTIONS) + len(groups) + worksheets
     for heading in headings:
         assert re.search(r'<span class="tier tier-[a-z]+">', heading), heading
 
