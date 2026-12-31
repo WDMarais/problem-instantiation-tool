@@ -131,6 +131,18 @@
 
 .pt-alert[hidden] { display: none; }
 
+/* the end of a sitting: the same bar, calm rather than alarmed */
+.pt-alert.pt-good {
+  background: var(--good-bg, #f0fdf4);
+  border-bottom-color: var(--good-line, #86efac);
+  color: var(--good-ink, #166534);
+}
+
+.pt-act { display: inline-flex; gap: 6px; }
+.pt-act:empty { display: none; }
+a.pt-btn { text-decoration: none; }
+.pt-finished .pt-face { color: var(--good-ink, #166534); }
+
 /* the short count wherever the long one would push the bar onto a second row (with
    self-marking's total beside it, that's below a wide laptop window) */
 @media screen and (max-width: 1180px) {
@@ -149,4 +161,15 @@
 
 @media print {
   .pt-clock, .pt-alert, .pt-tick, .pt-hint, .pt-times { display: none; }
+}
+
+/* the calm bar's dark colours: here rather than in the paper's own theme, which is
+   part of what the pins hash */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --good-bg: #12301c; --good-line: #166534; --good-ink: #86efac;
+  }
+}
+@media screen {
+  :root[data-theme="dark"] { --good-bg: #12301c; --good-line: #166534; --good-ink: #86efac; }
 }
