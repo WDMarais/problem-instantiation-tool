@@ -8,7 +8,14 @@ and smoke-rendering the template. find_n additionally asserts the load-bearing
 scope property (unique positive-integer term index) that its F1 predicate enforces.
 """
 
+import re
+
 import sympy
+from sympy.parsing.sympy_parser import (
+    implicit_multiplication,
+    parse_expr,
+    standard_transformations,
+)
 
 from content.problems.quadratic_sequence import (
     consecutive_diff,
@@ -262,6 +269,29 @@ def test_find_n_template_shows_the_rejected_root():
     inst = _eng().instantiate(find_n.id, seed=5)
     card = template_quad_find_n(inst.params, detail="full")
     assert any("reject" in s for s in card.worked_steps)
+
+
+def test_find_n_memo_works_out_the_general_term_and_factorises():
+    n = _n
+    for seed in range(1, 41):
+        inst = _eng().instantiate(find_n.id, seed=seed)
+        card = template_quad_find_n(inst.params, detail="full")
+        t1, t2, t3 = map(int, re.findall(r"-?\d+", card.display_math)[:3])
+        target = int(re.search(r"\$(-?\d+)\$", card.instruction).group(1))
+        a, b, c = _abc_from_terms(t1, t2, t3)
+        lines = [str(s) for s in card.worked_steps]
+        assert rf"\Delta^2 = {2 * a} " in lines[0] and lines[0].endswith(f"a = {a}")
+        assert lines[1].endswith(rf"b = {b},\ c = {c}")
+        # the last equation is a product equal to the whole quadratic
+        product = lines[5].removesuffix(" = 0").replace(r"\left", "")
+        product = product.replace(r"\right", "").replace("^{2}", "**2")
+        value = parse_expr(
+            product, {"n": n}, (*standard_transformations, implicit_multiplication)
+        )
+        assert sympy.expand(value - (a * n**2 + b * n + c - target)) == 0, seed
+        assert value.is_Mul, seed
+        root = next(v for v in range(1, 100) if a * v * v + b * v + c == target)
+        assert lines[-1] == f"n = {root}"
 
 
 def test_types_registered_and_in_bundles():

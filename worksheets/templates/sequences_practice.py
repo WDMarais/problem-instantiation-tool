@@ -145,6 +145,11 @@ def _in_x(expr) -> str:
     return _linear(int(p), int(sympy.expand(expr - p * x)))
 
 
+def _taken_away(term: str) -> str:
+    """A printed term after a minus sign: bracketed unless it is one positive term."""
+    return f"({term})" if " " in term or term.startswith("-") else term
+
+
 @registers(arith_terms_in_x)
 def template_arith_terms_in_x(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
@@ -157,8 +162,8 @@ def template_arith_terms_in_x(
     value = params["x"]
     at_x = r";\ ".join(str(t.subs("x", value)) for t in params["terms"])
     steps = [
-        MemoLine(rf"T_2 - T_1 = {t2} - ({t1}) = {g1}", engine=1),
-        MemoLine(rf"T_3 - T_2 = {t3} - ({t2}) = {g2}", engine=1),
+        MemoLine(rf"T_2 - T_1 = {t2} - {_taken_away(t1)} = {g1}", engine=1),
+        MemoLine(rf"T_3 - T_2 = {t3} - {_taken_away(t2)} = {g2}", engine=1),
         rf"{g1} = {g2}",
         rf"{_linear(coefficient, 0)} = {constant}",
         MemoLine(rf"x = {value}", engine=1),
@@ -248,7 +253,8 @@ def template_geo_convergence_in_x(
     steps = [
         MemoLine(rf"r = \frac{{T_2}}{{T_1}} = {ratio}", engine=1),
         rf"\text{{converges when }} -1 < r < 1:\quad -1 < {ratio} < 1",
-        *([rf"-{s} < {inside} < {s}"] if (s, sign) != (1, 1) else []),
+        # a bare x is already the answer line
+        *([rf"-{s} < {inside} < {s}"] if (s, sign) != (1, 1) and inside != "x" else []),
         *([rf"{-s - q} < {_linear(p, 0)} < {s - q}"] if p != 1 and q else []),
         MemoLine(rf"{lo} < x < {hi}", engine=2),
     ]

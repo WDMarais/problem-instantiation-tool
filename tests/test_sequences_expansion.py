@@ -8,6 +8,7 @@ template is smoke-rendered.
 """
 
 import re
+from fractions import Fraction
 
 import pytest
 
@@ -169,6 +170,24 @@ def test_templates_render_full_and_short():
             assert card.instruction
             assert card.display_math
             assert card.worked_steps
+
+
+def test_the_sum_to_n_memo_solves_the_quadratic():
+    """Both roots it names satisfy S_n = the printed sum; only one is positive."""
+    for seed in range(1, 41):
+        params = _eng().instantiate(find_n_from_sum.id, seed=seed).params
+        card = template_arith_series_find_n(params, detail="full")
+        t1, t2 = map(int, re.findall(r"\d+", card.display_math)[:2])
+        total = int(re.search(r"\$(\d+)\$", card.instruction).group(1))
+        lines = [str(s) for s in card.worked_steps]
+        roots = lines[-2].replace(r"\frac{", "").replace("}{", "/")
+        roots = roots.replace("- ", "-")
+        found = [Fraction(v) for v in re.findall(r"n = (-?\d+(?:/\d+)?)", roots)]
+        assert len(found) == 2 and found[1] < 0 < found[0], (seed, lines)
+        for v in found:
+            assert v / 2 * (2 * t1 + (v - 1) * (t2 - t1)) == total, seed
+        assert lines[-3].endswith(" = 0") and "(" in lines[-3]
+        assert lines[-1] == f"n = {found[0]}"
 
 
 def test_all_new_types_registered_and_in_full_bundle():
