@@ -5149,9 +5149,10 @@ _C0580_P4 = PaperSpec(
 # leaves a line for the word (the taps are the paper-wide way of asking recall, so
 # a slot is not a STAND-IN for that alone); and explain items, which print the
 # memo's points in our words for the student to tick. Units are printed, not
-# checked. The three drawings (6(b) a ray diagram, 8(a)(ii) field lines, 9(a)(ii) a
-# decay curve; 8 marks) are placeholders, keeping their numbers and marks with
-# nothing to answer yet (the user's call, 2026-12-24; board: drawn-items.md).
+# checked. A drawing (9(a)(ii), a decay curve) is a drawn item, self-marked like an
+# explain. Two more (6(b) a ray diagram, 8(a)(ii) field lines; 5 marks) are
+# placeholders, keeping their numbers and marks with nothing to answer yet (the
+# user's call, 2026-12-24; board: drawn-items.md).
 
 _C0625_DISCLAIMER = (
     "Practice paper, not an official Cambridge paper. Question numbers and mark "
@@ -5326,15 +5327,16 @@ _C0625_P42 = PaperSpec(
             "charge from current and time",
             problem_id="charge_current_time",
         ),
-        # 9 — isotopes and background radiation; 9(a)(ii), a decay curve, is a
-        # placeholder.
+        # 9 — isotopes, a decay curve to draw, and background radiation.
         PaperSlot(
             "9(a)(i)",
             1,
             "what isotopes of an element share",
             problem_id="isotope_nuclei_tap",
         ),
-        PaperSlot("9(a)(ii)", 3, "a decay curve to sketch", static=Placeholder()),
+        PaperSlot(
+            "9(a)(ii)", 3, "a decay curve to sketch", problem_id="decay_curve_draw"
+        ),
         PaperSlot(
             "9(b)",
             1,
