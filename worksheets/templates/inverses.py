@@ -13,6 +13,7 @@ import sympy
 
 from content.problems.line_and_inverse import line_and_inverse
 from content.problems.log_graph_and_inverse import log_graph_and_inverse
+from content.problems.parabola_and_inverse import parabola_and_inverse
 from render.cartesian import (
     CartesianScene,
     Label,
@@ -402,4 +403,198 @@ LOG_GRAPH_PARTS = (
     PartSpec("inverse", _log_graph_inverse, default_marks=2),
     PartSpec("inequality", _log_graph_inequality, default_marks=2),
     PartSpec("area", _log_graph_area, default_marks=4),
+)
+
+
+# ── half a parabola and its inverse (compound) ──────────────────────────────
+
+
+def _half_parabola_svg(p: dict, with_inverse: bool) -> str:
+    """f and P on axes of one scale; the memo's figure adds y = x, f⁻¹ and P′."""
+    a, (x_p, y_p) = float(p["a"]), map(float, p["P"])
+    far = max(abs(x_p), abs(y_p))
+    # f and f⁻¹ each stay on one side of both axes, so the window leans that way
+    lo = -1.2 * far if min(x_p, y_p) < 0 else -0.3 * far
+    hi = 1.2 * far if max(x_p, y_p) > 0 else 0.3 * far
+    y_end = hi if a > 0 else lo
+    x_end = math.copysign(min(math.sqrt(y_end / a), 1.2 * far), x_p)
+    f = tuple((k / 80 * x_end, a * (k / 80 * x_end) ** 2) for k in range(81))
+    f_inv = tuple((y, x) for x, y in f)
+    axes = ((lo, 0.0), (hi, 0.0)), ((0.0, lo), (0.0, hi))
+    mirror = (lo, lo), (hi, hi)
+    itself = x_p == y_p
+    dots = [(x_p, y_p)] + ([(y_p, x_p)] if with_inverse and not itself else [])
+    others = [*axes, *([f_inv, mirror] if with_inverse else [])]
+    fx, fy = _clear_spot(f, others, dots, lo, hi, 0.055)
+    items = [
+        Polyline(points=f, color=_G),
+        Label(fx, fy, "f", color=_G, italic=True),
+        Point(x_p, y_p, label="P", color=_G),
+    ]
+    if with_inverse:
+        gx, gy = _clear_spot(f_inv, [f, mirror, *axes], dots, lo, hi, 0.065)
+        mx, my = _clear_spot(_along(mirror), [f, f_inv, *axes], dots, lo, hi, 0.085)
+        items = [
+            Polyline(points=mirror, color=_MIRROR, width=1.2, dashed=True),
+            Polyline(points=f_inv, color=_INVERSE),
+            Label(mx, my, "y = x", color=_MIRROR),
+            Label(gx, gy, "f⁻¹", color=_INVERSE, italic=True),
+            *([] if itself else [Point(y_p, x_p, label="P′", color=_INVERSE)]),
+            *items,
+        ]
+    scene = CartesianScene(
+        x_min=lo, x_max=hi, y_min=lo, y_max=hi, items=tuple(items), equal_aspect=True
+    )
+    return render_scene(scene, width=320, height=310)
+
+
+def _side(s: sympy.Interval, letter: str) -> str:
+    """y \\geq 0 for the half from 0 up, y \\leq 0 for the half below it."""
+    sign = r"\geq" if s.inf == 0 else r"\leq"
+    return rf"{letter} {sign} 0"
+
+
+@registers(parabola_and_inverse)
+def template_parabola_and_inverse(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Compound (shared-stem) card for half of y = ax² and its inverse."""
+    p = params
+    x, y = p["P"]
+    half = _side(p["domain"], "x")
+    return ProblemCard(
+        instruction=(
+            rf"The graph of $f(x) = ax^2$ for ${half}$ is drawn below. It goes "
+            rf"through $P({x};\ {y})$."
+        ),
+        display_math=rf"f(x) = ax^2, \quad {half}",
+        worked_steps=[],
+        graph_svg=_half_parabola_svg(p, with_inverse=False),
+        subparts=compose_parts(HALF_PARABOLA_PARTS, parabola_and_inverse, p, detail),
+    )
+
+
+def _half_parabola_a(p: dict) -> PartText:
+    x, y = p["P"]
+    square = f"({x})^2" if x < 0 else f"{x}^2"
+    return PartText(
+        "Calculate the value of $a$.",
+        [
+            MemoLine(rf"{y} = a \times {square}", hand=1),
+            MemoLine(rf"a = {_tex(p['a'])}", engine=1),
+        ],
+    )
+
+
+def _half_parabola_range(p: dict) -> PartText:
+    way = "lowest" if p["a"] > 0 else "highest"
+    return PartText(
+        "Write down the range of $f$.",
+        [
+            MemoLine(
+                rf"{_side(p['range'], 'y')} \quad "
+                rf"\text{{(the {way} point is }} (0;\ 0))",
+                engine=1,
+            )
+        ],
+    )
+
+
+def _over(a, letter: str = "x") -> str:
+    """letter ÷ a as printed: \\frac{x}{3}, 2x, -x."""
+    if (1 / a).is_Integer:
+        return _line(1 / a, 0, letter)
+    return rf"{'-' if a < 0 else ''}\frac{{{letter}}}{{{abs(a)}}}"
+
+
+def _half_parabola_inverse(p: dict) -> PartText:
+    a, up = p["a"], p["P"][0] > 0
+    root = rf"\sqrt{{{_over(a)}}}"
+    return PartText(
+        r"Determine the equation of $f^{-1}$ in the form $y = \ldots$",
+        [
+            MemoLine(
+                rf"x = {_line(a, 0, 'y^2')} \quad \text{{(swap }} x \text{{ and }} y)",
+                hand=1,
+            ),
+            rf"y^2 = {_over(a)}",
+            MemoLine(rf"y = \pm{root}", hand=1),
+            MemoLine(
+                rf"y = {'' if up else '-'}{root} \quad \text{{(}}"
+                rf"{_side(p['domain'], 'x')} \text{{ on }} f \text{{, so }} "
+                rf"{_side(p['domain'], 'y')} \text{{ on }} f^{{-1}})",
+                engine=1,
+            ),
+        ],
+    )
+
+
+def _half_parabola_inv_domain(p: dict) -> PartText:
+    return PartText(
+        "Write down the domain of $f^{-1}$.",
+        [
+            MemoLine(
+                rf"{_side(p['inv_domain'], 'x')} \quad \text{{(the range of }} f)",
+                engine=1,
+            )
+        ],
+    )
+
+
+def _half_parabola_inv_range(p: dict) -> PartText:
+    return PartText(
+        "Write down the range of $f^{-1}$.",
+        [
+            MemoLine(
+                rf"{_side(p['inv_range'], 'y')} \quad \text{{(the domain of }} f)",
+                engine=1,
+            )
+        ],
+    )
+
+
+def _half_parabola_sketch(p: dict) -> PartText:
+    (x, y), (u, v) = p["P"], p["image"]
+    where = (
+        rf"P({x};\ {y}) \text{{ is on }} y = x \text{{, so it is on }} f^{{-1}} "
+        r"\text{ too}"
+        if x == y
+        else rf"P({x};\ {y}) \text{{ goes to }} P'({u};\ {v})"
+    )
+    return PartText(
+        "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one "
+        "other point on it.",
+        [
+            MemoLine(r"\text{shape: } f \text{ reflected in the line } y = x", hand=1),
+            MemoLine(r"\text{it starts at } (0;\ 0)", hand=1),
+            MemoLine(where, hand=1),
+        ],
+        memo_svg=_half_parabola_svg(p, with_inverse=True),
+    )
+
+
+def _half_parabola_whole(p: dict) -> PartText:
+    root = rf"\sqrt{{{_over(p['a'])}}}"
+    return PartText(
+        "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ "
+        "then a function? Give a reason.",
+        [
+            MemoLine(r"\text{No}", hand=1),
+            MemoLine(
+                rf"y = \pm{root} \text{{: one }} x \text{{ gives two values of }} y "
+                r"\quad \text{(or: } f \text{ is many-to-one)}",
+                hand=1,
+            ),
+        ],
+    )
+
+
+HALF_PARABOLA_PARTS = (
+    PartSpec("a", _half_parabola_a, default_marks=2),
+    PartSpec("range", _half_parabola_range, default_marks=1),
+    PartSpec("inverse", _half_parabola_inverse, default_marks=3),
+    PartSpec("inv_domain", _half_parabola_inv_domain, default_marks=1),
+    PartSpec("inv_range", _half_parabola_inv_range, default_marks=1),
+    PartSpec("sketch", _half_parabola_sketch, default_marks=3),
+    PartSpec("whole", _half_parabola_whole, default_marks=2),
 )

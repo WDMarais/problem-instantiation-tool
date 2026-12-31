@@ -58,6 +58,7 @@ FAMILIES = [
     "line_and_inverse",
     "log_graph_and_inverse",
     "hyperbola_sketch",
+    "parabola_and_inverse",
 ]
 SEEDS = (1, 2, 3)
 

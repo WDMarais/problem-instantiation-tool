@@ -149,6 +149,7 @@ BUNDLES: dict[str, list[tuple[str, int]]] = {
     # A function and its inverse on one set of axes, as mirror images in y = x.
     "inverses": [
         ("line_and_inverse", 2),
+        ("parabola_and_inverse", 2),
         ("log_graph_and_inverse", 2),
     ],
     # A hyperbola both ways: its equation off a graph, then its graph from an equation.

@@ -92,6 +92,7 @@ from content.problems import (
     nonlinear_simultaneous_words,
     ogive_reading,
     parabola_and_exponential,
+    parabola_and_inverse,
     parabola_and_line,
     parabola_from_graph,
     parabola_from_turning_point,
@@ -490,6 +491,9 @@ MODELS: dict[str, Family] = {
     ),
     "sinusoid_and_tan": Family(sinusoid_and_tan.model, sinusoid_and_tan.OPS),
     "line_and_inverse": Family(line_and_inverse.model, line_and_inverse.OPS),
+    "parabola_and_inverse": Family(
+        parabola_and_inverse.model, parabola_and_inverse.OPS
+    ),
     "log_exp_convert": Family(
         log_exp_convert.model, log_exp_convert.OPS, log_exp_convert.SCENARIOS
     ),
