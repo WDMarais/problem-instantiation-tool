@@ -80,7 +80,7 @@ from worksheets.entry import _SET_JS as ENTRY_SCRIPT
 from worksheets.entry import FORMS as ENTRY_FORMS
 from worksheets.entry import EntryActionError, render_entry_html
 from worksheets.grading import GradeRequestError, SeedOutOfScopeError
-from worksheets.items import Explain, Taps
+from worksheets.items import Explain, Quantity, Taps
 from worksheets.paper import (
     _TABS_JS,
     DRAFT_PAPERS,
@@ -502,6 +502,7 @@ def paper_page(
         page = _with_self_marking(page, doc, seed, skills)
     page = _with_taps(page, doc, seed)
     page = _with_explain(page, doc, seed)
+    page = _with_quantity(page, doc, seed)
     page = _with_theme_switch(page, doc)
     page = _with_phone_viewport(page, doc)
     page = with_nav(page, PAPERS_AREA)
@@ -790,6 +791,21 @@ def _with_taps(page: str, doc: str, seed: int) -> str:
         f'<script type="module" src="{_static("taps.js")}"></script>'
     )
     return page.replace("</body>", f"{taps}</body>", 1)
+
+
+def _with_quantity(page: str, doc: str, seed: int) -> str:
+    """Make a paper's quantity items answerable (worksheets.items.Quantity): the
+    number and the unit picked stay in the reader's browser. Only on a page that
+    has one; after self-marking, which takes the line's mark from the answer."""
+    if 'class="quantity"' not in page:
+        return page
+    if "</body>" not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
+    quantity = (
+        f'<div class="pit-quantity" data-doc="{doc}" data-seed="{seed}" hidden></div>'
+        f'<script type="module" src="{_static("quantity.js")}"></script>'
+    )
+    return page.replace("</body>", f"{quantity}</body>", 1)
 
 
 def _with_explain(page: str, doc: str, seed: int) -> str:
@@ -1176,11 +1192,11 @@ def _home_part(rs: RenderedSlot) -> str:
     graph = f'<div class="graph">{rs.graph_svg}</div>' if rs.graph_svg else ""
     if rs.is_stem:
         return f'<div class="stem"><div>{rs.instruction}</div>{eq}{graph}</div>'
-    # the options of a tap part, with nothing to press: the memo is
+    # the options of a tap or quantity part, with nothing to press: the memo is
     # beside it
     options = (
         rs.response.question_html(rs.slot.number, buttons=False)
-        if isinstance(rs.response, Taps)
+        if isinstance(rs.response, Taps | Quantity)
         else ""
     )
     memo = ""

@@ -1,20 +1,19 @@
 """
 ``pressure_area_cm2`` (Cambridge 0625 2026 May/June P42 4(b)(iii), 2 marks): a
 student of weight W N stands with an area of A cm² in contact with the ground;
-asked, the pressure on the ground, in pascals.
+asked, the pressure on the ground and its unit.
 
-The method: the area in square metres, A × 10⁻⁴ m², then p = F / A.
+The method: p = F / A, in N/cm² as the givens come; or the area in square metres
+first, A × 10⁻⁴ m², for pascals.
 
-**Accuracy.** The pressure is ``rounded_equality`` to 2 sf, as the mark scheme
-answers.
+**The answer** is a number with a unit picked from a list (the verifier's
+``quantity``), right in any unit of pressure offered: the source's mark scheme takes
+1.4 N/cm² and 1.4 × 10⁴ Pa or N/m². The number is to 2 sf, judged in the unit picked.
 
-**The source's unit.** The source asks for the pressure and its unit, and its
-mark scheme takes 1.4 N/cm² as well as 1.4 × 10⁴ Pa. Units are printed, not
-checked, so the number alone could not say which unit was meant: the card asks
-for pascals (the cm² to m² conversion), and the paper's slot is a stand-in.
-
-**Marks**, engine-graded as one step: the formula or substitution (C1) and the
-answer (A2); a correct answer earns both.
+**Marks**, engine-graded as one step: both for a right number with its unit (A2);
+one for the right figures with the wrong unit, no unit or the wrong power of ten,
+which only the right formula gives (C1; the scheme takes an area out by a power of
+ten there).
 
 **The draw.** The source's setting only (``SHOES``): A is 150 to 600 cm² and W
 300 to 900 N, in whole numbers (the source: 380 cm² and 530 N), the soles of a
@@ -41,6 +40,10 @@ SHOES = Setting(
     {"area": Grid(150, 600), "weight": Grid(300, 900)},
     {"area": "cm²", "weight": "N"},
 )
+
+
+# the units offered: pressures, and the near misses of a force and a force per length
+UNITS = ("Pa", "kPa", "N/m²", "N/cm²", "N", "N/cm")
 
 
 def gen_in(settings: Sequence[Setting]) -> Callable[[random.Random], dict]:
@@ -70,10 +73,13 @@ pressure_area_cm2 = Problem(
     problem_spec=gen_in([SHOES]),
     verifier_spec=[
         {
-            "kind": "rounded_equality",
+            "kind": "quantity",
             "accept": "rounds_to",
             "marks_possible": 2,
+            "figures_marks": 1,
             "param_key": "pressure",
+            "unit": "Pa",
+            "units": UNITS,
             "sf": 2,
         },
     ],

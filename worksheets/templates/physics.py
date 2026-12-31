@@ -55,6 +55,7 @@ from render.cartesian import CartesianScene, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
 from worksheets.cards import MemoLine, ProblemCard
 from worksheets.conventions import NSC, Conventions
+from worksheets.items import Quantity
 from worksheets.registration import registers
 from worksheets.templates._compound import PartSpec, PartText, bind_conv, compose_parts
 from worksheets.templates._format import NonTerminatingDecimalError, _dec_exact
@@ -772,9 +773,31 @@ _TO_M2_POWER = {"cm²": -4, "mm²": -6}
 def template_pressure_area_cm2(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
-    """The card for Cambridge 0625 2026 May/June P42 4(b)(iii), in pascals: the
-    area in m², then p = F / A (``content/problems/pressure_area_cm2.py``)."""
-    return _pressure_card(params, detail, conv)
+    """The card for Cambridge 0625 2026 May/June P42 4(b)(iii), the pressure and its
+    unit: p = F / A in N/cm², with the same in pascals
+    (``content/problems/pressure_area_cm2.py``)."""
+    area, weight = _given_tex(params["area"], conv), _given_tex(params["weight"], conv)
+    per_cm2 = _phys_answer(params["pressure"] / 10**4, 2, conv)
+    pascals = _sci_tex(params["pressure"], 2, conv)
+    full = [
+        MemoLine(rf"p = \frac{{F}}{{A}} = \frac{{{weight}}}{{{area}}}", engine=1),
+        MemoLine(
+            rf"= {per_cm2}\ \text{{N/cm}}^2\ \text{{ or }}\ {pascals}\ \text{{Pa}}"
+            r"\quad (1\ \text{N/cm}^2 = 10^4\ \text{Pa})",
+            engine=1,
+        ),
+    ]
+    return ProblemCard(
+        instruction=(
+            f"A student of weight {_given_text(params['weight'], conv)} N stands on "
+            "the ground. The area of the student's shoes in contact with the ground "
+            f"is {_given_text(params['area'], conv)} cm². Calculate the pressure on "
+            "the ground. State the unit of your answer."
+        ),
+        display_math="",
+        worked_steps=full if detail == "full" else full[-1:],
+        response=Quantity.of(params, pressure_area_cm2.verifier_spec, "pressure"),
+    )
 
 
 @registers(pressure_on_area)

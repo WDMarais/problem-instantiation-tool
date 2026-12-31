@@ -48,17 +48,28 @@ def _solve(weight, area):
     return weight / area * 100 * 100
 
 
+def _answers(card):
+    """The memo's answer in N/cm² and in pascals, off its last line."""
+    per_cm2, pascals = card.worked_steps[-1].split(r"\text{ or }")
+    assert r"\text{N/cm}^2" in per_cm2
+    pascals, unit = pascals.split(r"\ \text{", 1)
+    assert unit.startswith("Pa}")
+    return last_number(per_cm2.split(r"\text{N/cm}")[0]), last_number(pascals)
+
+
 def test_every_answer_matches_an_independent_solve():
     for seed in _SEEDS:
         inst, card = _card(seed)
         assert inst.params["pressure"] == _solve(*_printed(card)), seed
 
 
-def test_the_memo_ends_with_the_rounded_answer():
+def test_the_memo_gives_the_rounded_answer_in_both_units():
     for seed in _SEEDS:
         _, card = _card(seed)
-        want = sf(_solve(*_printed(card)), 2)
-        assert last_number(card.worked_steps[-1]) == want, seed
+        weight, area = _printed(card)
+        want = sf(weight / area, 2), sf(_solve(weight, area), 2)
+        assert _answers(card) == want, seed
+        assert "State the unit" in card.instruction and "pascal" not in card.instruction
 
 
 def test_the_source_numbers_reproduce_its_answers():
@@ -67,10 +78,18 @@ def test_the_source_numbers_reproduce_its_answers():
 
 
 @pytest.mark.parametrize(
-    ("typed", "marks"),
-    [("14000", 2), ("13947", 2), ("1.4e4", 2), ("13500", 2), ("1.4", 0), ("13000", 0)],
+    ("typed", "unit", "marks"),
+    [
+        ("1.4", "N/cm²", 2),
+        ("14000", "Pa", 2),
+        ("1.4e4", "N/m²", 2),
+        ("14", "kPa", 2),
+        ("1.4", "Pa", 1),
+        ("1.4", None, 1),
+        ("1.3", "N/cm²", 0),
+    ],
 )
-def test_marks_round_trip_through_the_verifier(typed, marks):
+def test_marks_round_trip_through_the_verifier(typed, unit, marks):
     inst = _eng().instantiate(
         _ID,
         params={
@@ -81,7 +100,8 @@ def test_marks_round_trip_through_the_verifier(typed, marks):
             "pressure": Fraction(530 * 10_000, 380),
         },
     )
-    rating = inst.verifier.rate(SolutionAttempt(steps=[SubmittedStep(typed)]))
+    step = SubmittedStep({"number": typed, "unit": unit})
+    rating = inst.verifier.rate(SolutionAttempt(steps=[step]))
     assert rating.marks_awarded == marks
 
 

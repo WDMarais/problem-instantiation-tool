@@ -40,6 +40,8 @@ from .exceptions import (
 from .number_words import NumberWordsReadError, number_in_words, spoken
 from .points import PointsAttemptError, check_marks, groups_of
 from .points import marks_for as points_marks_for
+from .quantities import QuantitySpecError
+from .quantities import ratio as unit_ratio
 from .ratios import RatioReadError, lowest_ratio, read_ratio, same_ratio
 from .schemas import (
     MistakeType,
@@ -323,19 +325,23 @@ def _true_decimal(canonical: Any) -> Decimal:
     return Decimal(str(v))
 
 
+# the step kinds whose number is asked for to an accuracy
+_ROUNDED_KINDS = ("rounded_equality", "quantity")
+
+
 def accuracy_of(spec_dict: dict) -> tuple[str, int] | None:
     """The step's accuracy, ``("sf", n)`` or ``("dp", n)``; None for a step that
-    names none, which only a step kind other than ``rounded_equality`` may do."""
+    names none, which only a step kind outside ``_ROUNDED_KINDS`` may do."""
     given = [k for k in ("sf", "dp") if k in spec_dict]
     kind = spec_dict.get("kind", "symbolic_equality")
-    if kind != "rounded_equality":
+    if kind not in _ROUNDED_KINDS:
         if given:
             raise RoundingRuleError(
                 given, f"only a rounded_equality step takes sf or dp, not {kind}"
             )
         return None
     if len(given) != 1:
-        raise RoundingRuleError(given, "a rounded_equality step names one of sf, dp")
+        raise RoundingRuleError(given, f"a {kind} step names one of sf, dp")
     key = given[0]
     n = spec_dict[key]
     least = 1 if key == "sf" else 0
@@ -346,12 +352,12 @@ def accuracy_of(spec_dict: dict) -> tuple[str, int] | None:
 
 def accept_of(spec_dict: dict) -> str:
     """The step's acceptance rule: ``"range"`` (0580's, the default) or
-    ``"rounds_to"`` (0625's); only a ``rounded_equality`` step names one."""
+    ``"rounds_to"`` (0625's); only a rounded kind of step names one."""
     kind = spec_dict.get("kind", "symbolic_equality")
     if "accept" not in spec_dict:
         return "range"
     rule = spec_dict["accept"]
-    if kind != "rounded_equality":
+    if kind not in _ROUNDED_KINDS:
         raise RoundingRuleError(
             rule, f"only a rounded_equality step takes accept, not {kind}"
         )
@@ -441,6 +447,81 @@ def _rate_rounded_to(
     if gap.is_number and gap < sympy.Float(10) ** (-_ROUNDING_DIGITS // 2):
         return MistakeType.correct
     return MistakeType.computation_error
+
+
+def accepted_range(
+    value: Any, accuracy: tuple[str, int]
+) -> tuple[Decimal, Decimal, bool]:
+    """The numbers the ``"rounds_to"`` rule takes for a positive ``value``, as
+    ``(from, to, whether "to" itself counts)``: all that round half up to its
+    rounded value, and the range one figure further (``_rate_rounded_to``)."""
+    v = _true_decimal(value)
+    if v <= 0:
+        raise QuantitySpecError(f"a quantity's number is positive, got {value}")
+    place = _place(v, accuracy)
+    rounded = _quantize(v, place, ROUND_HALF_UP)
+    half = Decimal(5).scaleb(place - 1)
+    lo = min(rounded - half, _quantize(v, place - 1, ROUND_FLOOR))
+    hi = _quantize(v, place - 1, ROUND_CEILING)
+    return lo, max(rounded + half, hi), hi >= rounded + half
+
+
+def quantity_ranges(
+    spec_dict: dict, value: Any
+) -> dict[str, tuple[Decimal, Decimal, bool]]:
+    """The numbers a ``quantity`` step takes in each unit it offers that measures
+    the same thing as its answer (``value``, in the step's ``unit``). The rounding is
+    judged in the unit picked."""
+    own, offered = spec_dict["unit"], spec_dict["units"]
+    if own not in offered:
+        raise QuantitySpecError(f"the answer's unit {own!r} is not offered: {offered}")
+    if accept_of(spec_dict) != "rounds_to":
+        raise QuantitySpecError('a quantity step accepts by "rounds_to"')
+    accuracy = accuracy_of(spec_dict)
+    ranges = {}
+    for unit in offered:
+        times = unit_ratio(own, unit)
+        if times is not None:
+            ranges[unit] = accepted_range(sympy.sympify(value) * times, accuracy)
+    return ranges
+
+
+def _within(x: Fraction, taken: tuple[Decimal, Decimal, bool]) -> bool:
+    lo, hi, closed = taken
+    return Fraction(lo) <= x < Fraction(hi) or (closed and x == Fraction(hi))
+
+
+FIGURES_SHIFT = 12  # the powers of ten, either way, that right figures may be out by
+
+
+def _rate_quantity(
+    student: Any, spec: "_StepSpec", step_index: int
+) -> tuple[MistakeType, int]:
+    """A number and a unit, ``{"number": ..., "unit": ...}`` (either None when not
+    given). All the marks for a number right in the unit picked, whichever that is
+    ("1.4 N/cm²" or "14 000 Pa"); ``figures_marks`` for the right figures with the
+    wrong unit, none, or the wrong power of ten (Cambridge's C1: the method was
+    right); nothing for a unit alone."""
+    if not isinstance(student, dict) or set(student) != {"number", "unit"}:
+        raise AttemptValidationError(
+            step_index, f"quantity expects a number and a unit, got {student!r}"
+        )
+    unit = student["unit"]
+    if unit is not None and unit not in spec.units:
+        raise AttemptValidationError(
+            step_index, f"{unit!r} is not one of the units offered: {spec.units}"
+        )
+    s = None if student["number"] is None else _exact_number(student["number"])
+    if s is None or not s.is_Rational:
+        return MistakeType.computation_error, 0
+    x = Fraction(int(s.p), int(s.q))
+    if unit in spec.ranges and _within(x, spec.ranges[unit]):
+        return MistakeType.correct, spec.marks_possible
+    own = next(iter(spec.ranges.values()))
+    shifts = range(-FIGURES_SHIFT, FIGURES_SHIFT + 1)
+    if any(_within(x * Fraction(10) ** k, own) for k in shifts):
+        return MistakeType.semantic_error, spec.figures_marks
+    return MistakeType.computation_error, 0
 
 
 def _rate_rounded_carried(
@@ -892,6 +973,18 @@ class _StepSpec:
             self.canonical = clock_times(canonical)
         if self.kind == "time_difference":
             self.canonical = signed_difference(canonical)
+        # quantity: a number with a unit picked from ``units``
+        # (problem_instantiation_tool.quantities), taken in any that fits
+        if self.kind == "quantity":
+            if "depends_on" in spec_dict:
+                raise QuantitySpecError("a quantity step carries nothing forward yet")
+            self.units: tuple[str, ...] = tuple(spec_dict["units"])
+            self.ranges = quantity_ranges(spec_dict, canonical)
+            self.figures_marks: int = spec_dict.get("figures_marks", 0)
+            if not 0 <= self.figures_marks < self.marks_possible:
+                raise QuantitySpecError(
+                    f"figures_marks {self.figures_marks} of {self.marks_possible}"
+                )
         # one_of: several whole numbers, any one of which is a full answer
         if self.kind == "one_of":
             self.canonical = _any_of(canonical)
@@ -1221,6 +1314,9 @@ def _rate_submitted_step(
         if value_ok:
             return MistakeType.semantic_error, 0
         return MistakeType.computation_error, 0
+
+    if kind == "quantity":
+        return _rate_quantity(student_value, spec, step_index)
 
     if kind == "rounded_equality":
         mistake = _rate_rounded(student_value, spec)

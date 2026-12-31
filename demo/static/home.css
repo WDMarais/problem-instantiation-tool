@@ -129,6 +129,9 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 .tap-words { margin-bottom: 4px; }
 .tap-gap { display: inline-block; min-width: 5em; border-bottom: 1px solid var(--ink); }
 .tap-line { display: none; }
+.quantity { margin: 6px 0; }
+.qty-line { margin-bottom: 4px; }
+.qty-gap { display: inline-block; min-width: 5em; border-bottom: 1px solid var(--ink); }
 .tap-opts { display: flex; flex-wrap: wrap; gap: 4px 6px; }
 .tap-opt {
     padding: 0 9px; font-size: 14.5px; color: var(--text);
