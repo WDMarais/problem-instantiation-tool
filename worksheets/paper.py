@@ -5347,14 +5347,11 @@ _C0625_P42 = PaperSpec(
         PaperSlot(
             "10(a)(i)", 3, "fission in a power station", problem_id="fission_explain"
         ),
-        # STAND-IN: the source's first mark is for water and steam together; ours
-        # prints the water and asks for the steam, the marks unchanged.
         PaperSlot(
             "10(a)(ii)",
             2,
             "from heat to electricity in a power station",
             problem_id="power_station_tap",
-            stand_in="given",
         ),
         PaperSlot(
             "10(a)(iii)",

@@ -14,7 +14,7 @@ from fastapi.testclient import TestClient
 
 import demo.app as app_module
 from content.renderers.katex_static import _deno_bin
-from problem_instantiation_tool.choices import count_right, marks_for
+from problem_instantiation_tool.choices import count_right, groups_right, marks_for
 from worksheets.generate import _chrome_slot
 from worksheets.paper import PaperSlot, PaperSpec, build_paper
 
@@ -39,6 +39,7 @@ SPEC = PaperSpec(
     slots=(
         PaperSlot("1(b)(ii)", 2, "vectors", problem_id="vector_quantity_pick"),
         PaperSlot("11(a)", 2, "timescales", problem_id="space_timescale_match"),
+        PaperSlot("12", 2, "power station", problem_id="power_station_tap"),
     ),
     curriculum="cambridge",
 )
@@ -163,7 +164,7 @@ def test_the_page_marks_as_the_engine_does(page, seed):
     rendered = {rs.slot.number: rs for rs in build_paper(SPEC, seed=seed)}
     rng = random.Random(seed)
     _open(page, seed)
-    for num, q in (("1(b)(ii)", "q1"), ("11(a)", "q11")):
+    for num, q in (("1(b)(ii)", "q1"), ("11(a)", "q11"), ("12", "q12")):
         page.select_option(".qnav select", q)
         taps = rendered[num].response
         picks = []
@@ -179,6 +180,31 @@ def test_the_page_marks_as_the_engine_does(page, seed):
         page.locator(f"#{q} .q-memo-toggle").click()
         if not any(picks):
             continue
-        want = marks_for(count_right(taps.blanks, picks), taps.marks, taps.thresholds)
+        if taps.groups is not None:
+            want = groups_right(taps.blanks, picks, taps.groups)
+        else:
+            count = count_right(taps.blanks, picks)
+            want = marks_for(count, taps.marks, taps.thresholds)
         _assert_mark(page, num, want)
         page.locator(f"#{q} .q-memo-toggle").click()
+
+
+def test_gaps_that_share_a_mark_earn_it_together(page):
+    """12's first two gaps are one mark: one right is nothing, both right is it."""
+    taps = next(r for r in build_paper(SPEC, seed=3) if r.slot.number == "12").response
+    _open(page, 3)
+    page.select_option(".qnav select", "q12")
+
+    def pick(i, right):
+        b = taps.blanks[i]
+        j = next(k for k, o in enumerate(b.options) if (o in b.accepted) == right)
+        page.locator("#q12 .tap-row").nth(i).locator(".tap-opt").nth(j).click()
+
+    pick(0, True)
+    pick(1, False)
+    page.locator("#q12 .q-memo-toggle").click()
+    _assert_mark(page, "12", 0)
+    pick(1, True)
+    _assert_mark(page, "12", 1)
+    pick(2, True)
+    _assert_mark(page, "12", 2)

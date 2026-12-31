@@ -3,10 +3,10 @@
 power station makes electricity.
 
 The generator's answers are never trusted: each printed gap is answered from
-the station's chain, written out here (boiling water gives steam; steam at high
-pressure spins the turbine that turns the generator). Every pick is marked by
-the engine, a mark a gap. The F1 predicate is exercised both ways. Numbers only:
-the words are ours.
+the station's chain, written out here (the heat turns water into steam; steam at
+high pressure spins the turbine that turns the generator). Every pick is marked by
+the engine: one mark for water and steam together, one for the turbine.
+The F1 predicate is exercised both ways. Numbers only: the words are ours.
 """
 
 import itertools
@@ -22,7 +22,11 @@ from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
 
 _SEEDS = range(60)
 P = power_station_tap
-_CLUES = {"boils water": "steam", "drives the generator": "turbine"}
+_CLUES = {
+    "heats up": "water",
+    "which becomes": "steam",
+    "drives the generator": "turbine",
+}
 
 
 def _eng():
@@ -52,11 +56,12 @@ def _marks(inst, picks):
 
 
 @pytest.mark.parametrize("seed", _SEEDS)
-def test_a_mark_for_each_gap_matching_an_independent_solve(seed):
+def test_water_with_steam_and_the_turbine_earn_a_mark_each(seed):
     inst = _eng().instantiate(P.id, seed=seed)
     options, want = _solve(_card(inst.params))
     for picks in itertools.product(*options):
-        right = sum(p == w for p, w in zip(picks, want))
+        ok = [p == w for p, w in zip(picks, want)]
+        right = (ok[0] and ok[1]) + ok[2]
         assert _marks(inst, list(picks)) == right, (seed, picks)
 
 
@@ -82,9 +87,11 @@ def _broken(change):
     [
         lambda p, b: p.update(station="solar"),
         lambda p, b: p.update(blanks=list(reversed(b))),
-        lambda p, b: b[0].update(accepted=["smoke"]),
+        lambda p, b: b[0].update(accepted=["oil"]),
         lambda p, b: b[1].update(options=[*b[1]["options"], "generator"]),
-        lambda p, b: b[1].update(multi=True),
+        lambda p, b: b[2].update(
+            options=b[2]["options"][:3], accepted=b[2]["options"][:1]
+        ),
     ],
 )
 def test_ill_posed_draws_are_out_of_scope(change):
