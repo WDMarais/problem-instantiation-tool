@@ -13,9 +13,9 @@ v = fλ, so λ = v / f.
 
 **Accuracy and marks**: ``rounded_equality`` to 2 sf by 0625's rule, one step of 2
 marks (C1 and A2), the number alone. The source asks for the unit as well, which
-``wave_wavelength`` marks; here units are printed and not checked, so the other
-settings ask for metres, and a right answer in centimetres or millimetres is not
-marked wrong.
+``wave_wavelength`` marks; here units are printed and not checked, so every setting
+asks for metres, and a right answer in centimetres or millimetres is not marked
+wrong.
 
 **The draw.** A setting, uniformly (the user, 2026-12-21), then each given from
 its grid. The ranges are the situation's real ones, checked against school lab

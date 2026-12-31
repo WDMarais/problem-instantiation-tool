@@ -81,6 +81,15 @@ def test_every_answer_matches_an_independent_solve():
         assert inst.params["wavelength"] == _solve(*_printed(card)), seed
 
 
+def test_every_setting_asks_for_metres():
+    # only the number is checked, so the card names the unit
+    for seed in _SEEDS:
+        _, card = _card(seed)
+        assert card.instruction.endswith(", in metres."), seed
+        assert "State the unit" not in card.instruction, seed
+        assert card.response is None, seed
+
+
 def test_the_memo_ends_with_the_rounded_answer():
     for seed in _SEEDS:
         _, card = _card(seed)

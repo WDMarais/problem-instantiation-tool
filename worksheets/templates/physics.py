@@ -848,8 +848,7 @@ def _pressure_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
 _WAVE_WORDS = {
     "sound in air": (
         "A loudspeaker produces a sound of frequency {f} Hz. The speed of sound "
-        "in air is {v} m/s. Calculate the wavelength of the sound. State the "
-        "unit of your answer."
+        "in air is {v} m/s. Calculate the wavelength of the sound, in metres."
     ),
     "ripple tank": (
         "A vibrating bar makes ripples of frequency {f} Hz on the water in a "
@@ -873,6 +872,13 @@ _WAVE_WORDS = {
     ),
 }
 
+# the paper's card asks for the unit too, and marks it
+_WAVE_WITH_UNIT_WORDS = (
+    "A loudspeaker produces a sound of frequency {f} Hz. The speed of sound in air "
+    "is {v} m/s. Calculate the wavelength of the sound. State the unit of your "
+    "answer."
+)
+
 _WAVE_BY_NAME = {s.name: s for s in _WAVE_SETTINGS}
 
 # the power of ten that takes a frequency to Hz, or a speed to m/s
@@ -887,7 +893,7 @@ def template_wave_wavelength(
     """The card for Cambridge 0625 2026 May/June P42 7(a)(ii), the wavelength and
     its unit: λ = v / f."""
     return replace(
-        _wave_card(params, detail, conv),
+        _wave_card(params, detail, conv, _WAVE_WITH_UNIT_WORDS),
         response=Quantity.of(params, wave_wavelength.verifier_spec, "wavelength"),
     )
 
@@ -899,10 +905,10 @@ def template_wavelength_from_wave_speed(
     """The same card over every setting of
     ``content/problems/wavelength_from_wave_speed.py``: the frequency in Hz or
     the speed in m/s where the setting gives another unit, then λ = v / f."""
-    return _wave_card(params, detail, conv)
+    return _wave_card(params, detail, conv, _WAVE_WORDS[params["setting"]])
 
 
-def _wave_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
+def _wave_card(params: dict, detail: str, conv: Conventions, words: str) -> ProblemCard:
     setting = params["setting"]
     on = _WAVE_BY_NAME[setting]
     units, f_dp, v_dp = on.units, _places(on, "f"), _places(on, "v")
@@ -924,7 +930,7 @@ def _wave_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
         MemoLine("= " + _phys_answer(params["wavelength"], 2, conv, "m"), engine=1),
     ]
     return ProblemCard(
-        instruction=_WAVE_WORDS[setting].format(f=_given_text(f, conv, f_dp), v=v_text),
+        instruction=words.format(f=_given_text(f, conv, f_dp), v=v_text),
         display_math="",
         worked_steps=full if detail == "full" else full[-1:],
     )
