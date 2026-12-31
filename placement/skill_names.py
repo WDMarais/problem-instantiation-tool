@@ -38,6 +38,8 @@ TOPICS: dict[str, str] = {
     "sequences_practice": "Sequences and series",
     "logs_practice": "Functions and graphs",
     "inverses": "Functions and graphs",
+    "hyperbolas": "Functions and graphs",
+    "function_kinds": "Functions and graphs",
     "functions": "Functions and graphs",
     "finance": "Finance",
     "calculus": "Calculus",

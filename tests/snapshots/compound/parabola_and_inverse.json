@@ -1,0 +1,6692 @@
+{
+ "0": {
+  "canonicals": [
+   "4",
+   "Interval(0, oo)",
+   "-sqrt(x)/2",
+   "Interval(0, oo)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "8e8af524f53fe828",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-1;\\ 4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "4 = a \\times (-1)^2",
+      "a = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = 4y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = \\frac{x}{4}",
+      "y = \\pm\\sqrt{\\frac{x}{4}}",
+      "y = -\\sqrt{\\frac{x}{4}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-1;\\ 4) \\text{ goes to } P'(4;\\ -1)"
+     ],
+     "memo_svg": "a06d8fb53fdff5c5",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{\\frac{x}{4}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "8e8af524f53fe828",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-1;\\ 4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{\\frac{x}{4}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-1;\\ 4) \\text{ goes to } P'(4;\\ -1)"
+     ],
+     "memo_svg": "a06d8fb53fdff5c5",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{\\frac{x}{4}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -1,
+    4
+   ],
+   "a": "4",
+   "domain": "Interval(-oo, 0)",
+   "f": "4*x**2",
+   "f_inv": "-sqrt(x)/2",
+   "image": [
+    4,
+    -1
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(x)/2, sqrt(x)/2})",
+   "square": "x/4",
+   "swapped": "4*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "1/3",
+   "Interval(0, oo)",
+   "sqrt(3)*sqrt(x)",
+   "Interval(0, oo)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "d9cd36abb1250f42",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(3;\\ 3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "3 = a \\times 3^2",
+      "a = \\frac{1}{3}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = \\frac{1}{3}y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = 3x",
+      "y = \\pm\\sqrt{3x}",
+      "y = \\sqrt{3x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(3;\\ 3) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "bad659d968775208",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{3x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "d9cd36abb1250f42",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(3;\\ 3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = \\frac{1}{3}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{3x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(3;\\ 3) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "bad659d968775208",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{3x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    3,
+    3
+   ],
+   "a": "1/3",
+   "domain": "Interval(0, oo)",
+   "f": "x**2/3",
+   "f_inv": "sqrt(3)*sqrt(x)",
+   "image": [
+    3,
+    3
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(3)*sqrt(x), sqrt(3)*sqrt(x)})",
+   "square": "3*x",
+   "swapped": "y**2/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "2",
+   "Interval(0, oo)",
+   "sqrt(2)*sqrt(x)/2",
+   "Interval(0, oo)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "a842030071c8fedb",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(1;\\ 2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "2 = a \\times 1^2",
+      "a = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = 2y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = \\frac{x}{2}",
+      "y = \\pm\\sqrt{\\frac{x}{2}}",
+      "y = \\sqrt{\\frac{x}{2}} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(1;\\ 2) \\text{ goes to } P'(2;\\ 1)"
+     ],
+     "memo_svg": "ff6f830c938aac74",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{\\frac{x}{2}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "a842030071c8fedb",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(1;\\ 2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{\\frac{x}{2}} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(1;\\ 2) \\text{ goes to } P'(2;\\ 1)"
+     ],
+     "memo_svg": "ff6f830c938aac74",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{\\frac{x}{2}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    1,
+    2
+   ],
+   "a": "2",
+   "domain": "Interval(0, oo)",
+   "f": "2*x**2",
+   "f_inv": "sqrt(2)*sqrt(x)/2",
+   "image": [
+    2,
+    1
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(2)*sqrt(x)/2, sqrt(2)*sqrt(x)/2})",
+   "square": "x/2",
+   "swapped": "2*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "1",
+   "Interval(0, oo)",
+   "sqrt(x)",
+   "Interval(0, oo)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "e967b18d28bc92ef",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(3;\\ 9)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "9 = a \\times 3^2",
+      "a = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = x",
+      "y = \\pm\\sqrt{x}",
+      "y = \\sqrt{x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(3;\\ 9) \\text{ goes to } P'(9;\\ 3)"
+     ],
+     "memo_svg": "373c2f5a10759bb6",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "e967b18d28bc92ef",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(3;\\ 9)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(3;\\ 9) \\text{ goes to } P'(9;\\ 3)"
+     ],
+     "memo_svg": "373c2f5a10759bb6",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    3,
+    9
+   ],
+   "a": "1",
+   "domain": "Interval(0, oo)",
+   "f": "x**2",
+   "f_inv": "sqrt(x)",
+   "image": [
+    9,
+    3
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(x), sqrt(x)})",
+   "square": "x",
+   "swapped": "y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "1",
+   "Interval(0, oo)",
+   "-sqrt(x)",
+   "Interval(0, oo)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "4c0ea280f7b6532f",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-3;\\ 9)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "9 = a \\times (-3)^2",
+      "a = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = x",
+      "y = \\pm\\sqrt{x}",
+      "y = -\\sqrt{x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-3;\\ 9) \\text{ goes to } P'(9;\\ -3)"
+     ],
+     "memo_svg": "972736ba90650478",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "4c0ea280f7b6532f",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-3;\\ 9)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-3;\\ 9) \\text{ goes to } P'(9;\\ -3)"
+     ],
+     "memo_svg": "972736ba90650478",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -3,
+    9
+   ],
+   "a": "1",
+   "domain": "Interval(-oo, 0)",
+   "f": "x**2",
+   "f_inv": "-sqrt(x)",
+   "image": [
+    9,
+    -3
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(x), sqrt(x)})",
+   "square": "x",
+   "swapped": "y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "1/2",
+   "Interval(0, oo)",
+   "sqrt(2)*sqrt(x)",
+   "Interval(0, oo)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "a842030071c8fedb",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(4;\\ 8)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "8 = a \\times 4^2",
+      "a = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = \\frac{1}{2}y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = 2x",
+      "y = \\pm\\sqrt{2x}",
+      "y = \\sqrt{2x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(4;\\ 8) \\text{ goes to } P'(8;\\ 4)"
+     ],
+     "memo_svg": "ff6f830c938aac74",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{2x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "a842030071c8fedb",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(4;\\ 8)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{2x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(4;\\ 8) \\text{ goes to } P'(8;\\ 4)"
+     ],
+     "memo_svg": "ff6f830c938aac74",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{2x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    4,
+    8
+   ],
+   "a": "1/2",
+   "domain": "Interval(0, oo)",
+   "f": "x**2/2",
+   "f_inv": "sqrt(2)*sqrt(x)",
+   "image": [
+    8,
+    4
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(2)*sqrt(x), sqrt(2)*sqrt(x)})",
+   "square": "2*x",
+   "swapped": "y**2/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "1/4",
+   "Interval(0, oo)",
+   "-2*sqrt(x)",
+   "Interval(0, oo)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "944511dd165ab109",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-4;\\ 4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "4 = a \\times (-4)^2",
+      "a = \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = \\frac{1}{4}y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = 4x",
+      "y = \\pm\\sqrt{4x}",
+      "y = -\\sqrt{4x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-4;\\ 4) \\text{ goes to } P'(4;\\ -4)"
+     ],
+     "memo_svg": "2b308614b16b11e7",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{4x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "944511dd165ab109",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-4;\\ 4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{4x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-4;\\ 4) \\text{ goes to } P'(4;\\ -4)"
+     ],
+     "memo_svg": "2b308614b16b11e7",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{4x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -4,
+    4
+   ],
+   "a": "1/4",
+   "domain": "Interval(-oo, 0)",
+   "f": "x**2/4",
+   "f_inv": "-2*sqrt(x)",
+   "image": [
+    4,
+    -4
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-2*sqrt(x), 2*sqrt(x)})",
+   "square": "4*x",
+   "swapped": "y**2/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "-1/2",
+   "Interval(-oo, 0)",
+   "sqrt(2)*sqrt(-x)",
+   "Interval(-oo, 0)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "b34a0eacb0df3d9b",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(2;\\ -2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-2 = a \\times 2^2",
+      "a = - \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -\\frac{1}{2}y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -2x",
+      "y = \\pm\\sqrt{-2x}",
+      "y = \\sqrt{-2x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(2;\\ -2) \\text{ goes to } P'(-2;\\ 2)"
+     ],
+     "memo_svg": "ca8cf8caa8864278",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-2x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "b34a0eacb0df3d9b",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(2;\\ -2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = - \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{-2x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(2;\\ -2) \\text{ goes to } P'(-2;\\ 2)"
+     ],
+     "memo_svg": "ca8cf8caa8864278",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-2x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    2,
+    -2
+   ],
+   "a": "-1/2",
+   "domain": "Interval(0, oo)",
+   "f": "-x**2/2",
+   "f_inv": "sqrt(2)*sqrt(-x)",
+   "image": [
+    -2,
+    2
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(2)*sqrt(-x), sqrt(2)*sqrt(-x)})",
+   "square": "-2*x",
+   "swapped": "-y**2/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "-1",
+   "Interval(-oo, 0)",
+   "-sqrt(-x)",
+   "Interval(-oo, 0)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9abdc549a62eb48",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-1;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-1 = a \\times (-1)^2",
+      "a = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -x",
+      "y = \\pm\\sqrt{-x}",
+      "y = -\\sqrt{-x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-1;\\ -1) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "94a7bf011a53ba06",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9abdc549a62eb48",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-1;\\ -1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{-x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-1;\\ -1) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "94a7bf011a53ba06",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -1,
+    -1
+   ],
+   "a": "-1",
+   "domain": "Interval(-oo, 0)",
+   "f": "-x**2",
+   "f_inv": "-sqrt(-x)",
+   "image": [
+    -1,
+    -1
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(-x), sqrt(-x)})",
+   "square": "-x",
+   "swapped": "-y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "-1",
+   "Interval(-oo, 0)",
+   "sqrt(-x)",
+   "Interval(-oo, 0)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "91a353bcdf2e6c08",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(4;\\ -16)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-16 = a \\times 4^2",
+      "a = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -x",
+      "y = \\pm\\sqrt{-x}",
+      "y = \\sqrt{-x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(4;\\ -16) \\text{ goes to } P'(-16;\\ 4)"
+     ],
+     "memo_svg": "e9dce42604960e2b",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "91a353bcdf2e6c08",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(4;\\ -16)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{-x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(4;\\ -16) \\text{ goes to } P'(-16;\\ 4)"
+     ],
+     "memo_svg": "e9dce42604960e2b",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    4,
+    -16
+   ],
+   "a": "-1",
+   "domain": "Interval(0, oo)",
+   "f": "-x**2",
+   "f_inv": "sqrt(-x)",
+   "image": [
+    -16,
+    4
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(-x), sqrt(-x)})",
+   "square": "-x",
+   "swapped": "-y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-1/3",
+   "Interval(-oo, 0)",
+   "-sqrt(3)*sqrt(-x)",
+   "Interval(-oo, 0)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9abdc549a62eb48",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-3;\\ -3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-3 = a \\times (-3)^2",
+      "a = - \\frac{1}{3}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -\\frac{1}{3}y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -3x",
+      "y = \\pm\\sqrt{-3x}",
+      "y = -\\sqrt{-3x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-3;\\ -3) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "94a7bf011a53ba06",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-3x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9abdc549a62eb48",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-3;\\ -3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = - \\frac{1}{3}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{-3x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-3;\\ -3) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "94a7bf011a53ba06",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-3x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -3,
+    -3
+   ],
+   "a": "-1/3",
+   "domain": "Interval(-oo, 0)",
+   "f": "-x**2/3",
+   "f_inv": "-sqrt(3)*sqrt(-x)",
+   "image": [
+    -3,
+    -3
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(3)*sqrt(-x), sqrt(3)*sqrt(-x)})",
+   "square": "-3*x",
+   "swapped": "-y**2/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "-2",
+   "Interval(-oo, 0)",
+   "-sqrt(2)*sqrt(-x)/2",
+   "Interval(-oo, 0)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "aa69fbeb64d84f6a",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ -8)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-8 = a \\times (-2)^2",
+      "a = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -2y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -\\frac{x}{2}",
+      "y = \\pm\\sqrt{-\\frac{x}{2}}",
+      "y = -\\sqrt{-\\frac{x}{2}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-2;\\ -8) \\text{ goes to } P'(-8;\\ -2)"
+     ],
+     "memo_svg": "6ed9aa3604841890",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-\\frac{x}{2}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "aa69fbeb64d84f6a",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ -8)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{-\\frac{x}{2}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-2;\\ -8) \\text{ goes to } P'(-8;\\ -2)"
+     ],
+     "memo_svg": "6ed9aa3604841890",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-\\frac{x}{2}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -2,
+    -8
+   ],
+   "a": "-2",
+   "domain": "Interval(-oo, 0)",
+   "f": "-2*x**2",
+   "f_inv": "-sqrt(2)*sqrt(-x)/2",
+   "image": [
+    -8,
+    -2
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(2)*sqrt(-x)/2, sqrt(2)*sqrt(-x)/2})",
+   "square": "-x/2",
+   "swapped": "-2*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-4",
+   "Interval(-oo, 0)",
+   "-sqrt(-x)/2",
+   "Interval(-oo, 0)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "aa69fbeb64d84f6a",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-1;\\ -4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-4 = a \\times (-1)^2",
+      "a = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -4y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -\\frac{x}{4}",
+      "y = \\pm\\sqrt{-\\frac{x}{4}}",
+      "y = -\\sqrt{-\\frac{x}{4}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-1;\\ -4) \\text{ goes to } P'(-4;\\ -1)"
+     ],
+     "memo_svg": "6ed9aa3604841890",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-\\frac{x}{4}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "aa69fbeb64d84f6a",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-1;\\ -4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{-\\frac{x}{4}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-1;\\ -4) \\text{ goes to } P'(-4;\\ -1)"
+     ],
+     "memo_svg": "6ed9aa3604841890",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-\\frac{x}{4}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -1,
+    -4
+   ],
+   "a": "-4",
+   "domain": "Interval(-oo, 0)",
+   "f": "-4*x**2",
+   "f_inv": "-sqrt(-x)/2",
+   "image": [
+    -4,
+    -1
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(-x)/2, sqrt(-x)/2})",
+   "square": "-x/4",
+   "swapped": "-4*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-4",
+   "Interval(-oo, 0)",
+   "sqrt(-x)/2",
+   "Interval(-oo, 0)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "69e6f3004387cfee",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(2;\\ -16)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-16 = a \\times 2^2",
+      "a = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -4y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -\\frac{x}{4}",
+      "y = \\pm\\sqrt{-\\frac{x}{4}}",
+      "y = \\sqrt{-\\frac{x}{4}} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(2;\\ -16) \\text{ goes to } P'(-16;\\ 2)"
+     ],
+     "memo_svg": "39a23477305d0e37",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-\\frac{x}{4}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "69e6f3004387cfee",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(2;\\ -16)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{-\\frac{x}{4}} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(2;\\ -16) \\text{ goes to } P'(-16;\\ 2)"
+     ],
+     "memo_svg": "39a23477305d0e37",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-\\frac{x}{4}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    2,
+    -16
+   ],
+   "a": "-4",
+   "domain": "Interval(0, oo)",
+   "f": "-4*x**2",
+   "f_inv": "sqrt(-x)/2",
+   "image": [
+    -16,
+    2
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(-x)/2, sqrt(-x)/2})",
+   "square": "-x/4",
+   "swapped": "-4*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "1/3",
+   "Interval(0, oo)",
+   "-sqrt(3)*sqrt(x)",
+   "Interval(0, oo)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "944511dd165ab109",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-3;\\ 3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "3 = a \\times (-3)^2",
+      "a = \\frac{1}{3}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = \\frac{1}{3}y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = 3x",
+      "y = \\pm\\sqrt{3x}",
+      "y = -\\sqrt{3x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-3;\\ 3) \\text{ goes to } P'(3;\\ -3)"
+     ],
+     "memo_svg": "1182474eecbcef21",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{3x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "944511dd165ab109",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-3;\\ 3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = \\frac{1}{3}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{3x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-3;\\ 3) \\text{ goes to } P'(3;\\ -3)"
+     ],
+     "memo_svg": "1182474eecbcef21",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{3x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -3,
+    3
+   ],
+   "a": "1/3",
+   "domain": "Interval(-oo, 0)",
+   "f": "x**2/3",
+   "f_inv": "-sqrt(3)*sqrt(x)",
+   "image": [
+    3,
+    -3
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(3)*sqrt(x), sqrt(3)*sqrt(x)})",
+   "square": "3*x",
+   "swapped": "y**2/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "4",
+   "Interval(0, oo)",
+   "-sqrt(x)/2",
+   "Interval(0, oo)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "3e92cc7a92e5da6c",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ 16)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "16 = a \\times (-2)^2",
+      "a = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = 4y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = \\frac{x}{4}",
+      "y = \\pm\\sqrt{\\frac{x}{4}}",
+      "y = -\\sqrt{\\frac{x}{4}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-2;\\ 16) \\text{ goes to } P'(16;\\ -2)"
+     ],
+     "memo_svg": "fa107da22303e94a",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{\\frac{x}{4}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "3e92cc7a92e5da6c",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ 16)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{\\frac{x}{4}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-2;\\ 16) \\text{ goes to } P'(16;\\ -2)"
+     ],
+     "memo_svg": "fa107da22303e94a",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{\\frac{x}{4}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -2,
+    16
+   ],
+   "a": "4",
+   "domain": "Interval(-oo, 0)",
+   "f": "4*x**2",
+   "f_inv": "-sqrt(x)/2",
+   "image": [
+    16,
+    -2
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(x)/2, sqrt(x)/2})",
+   "square": "x/4",
+   "swapped": "4*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "-4",
+   "Interval(-oo, 0)",
+   "-sqrt(-x)/2",
+   "Interval(-oo, 0)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "9e05af7bdad4fa2d",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ -16)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-16 = a \\times (-2)^2",
+      "a = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -4y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -\\frac{x}{4}",
+      "y = \\pm\\sqrt{-\\frac{x}{4}}",
+      "y = -\\sqrt{-\\frac{x}{4}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-2;\\ -16) \\text{ goes to } P'(-16;\\ -2)"
+     ],
+     "memo_svg": "2150e2343423e126",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-\\frac{x}{4}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "9e05af7bdad4fa2d",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ -16)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -4"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{-\\frac{x}{4}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-2;\\ -16) \\text{ goes to } P'(-16;\\ -2)"
+     ],
+     "memo_svg": "2150e2343423e126",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-\\frac{x}{4}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -2,
+    -16
+   ],
+   "a": "-4",
+   "domain": "Interval(-oo, 0)",
+   "f": "-4*x**2",
+   "f_inv": "-sqrt(-x)/2",
+   "image": [
+    -16,
+    -2
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(-x)/2, sqrt(-x)/2})",
+   "square": "-x/4",
+   "swapped": "-4*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "-3",
+   "Interval(-oo, 0)",
+   "sqrt(3)*sqrt(-x)/3",
+   "Interval(-oo, 0)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "c2642ba8407901b4",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(1;\\ -3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-3 = a \\times 1^2",
+      "a = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -3y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -\\frac{x}{3}",
+      "y = \\pm\\sqrt{-\\frac{x}{3}}",
+      "y = \\sqrt{-\\frac{x}{3}} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(1;\\ -3) \\text{ goes to } P'(-3;\\ 1)"
+     ],
+     "memo_svg": "a7ad64d8e4a04674",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-\\frac{x}{3}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "c2642ba8407901b4",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(1;\\ -3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{-\\frac{x}{3}} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(1;\\ -3) \\text{ goes to } P'(-3;\\ 1)"
+     ],
+     "memo_svg": "a7ad64d8e4a04674",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-\\frac{x}{3}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    1,
+    -3
+   ],
+   "a": "-3",
+   "domain": "Interval(0, oo)",
+   "f": "-3*x**2",
+   "f_inv": "sqrt(3)*sqrt(-x)/3",
+   "image": [
+    -3,
+    1
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(3)*sqrt(-x)/3, sqrt(3)*sqrt(-x)/3})",
+   "square": "-x/3",
+   "swapped": "-3*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "1",
+   "Interval(0, oo)",
+   "sqrt(x)",
+   "Interval(0, oo)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "a842030071c8fedb",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(2;\\ 4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "4 = a \\times 2^2",
+      "a = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = x",
+      "y = \\pm\\sqrt{x}",
+      "y = \\sqrt{x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(2;\\ 4) \\text{ goes to } P'(4;\\ 2)"
+     ],
+     "memo_svg": "ff6f830c938aac74",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "a842030071c8fedb",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(2;\\ 4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(2;\\ 4) \\text{ goes to } P'(4;\\ 2)"
+     ],
+     "memo_svg": "ff6f830c938aac74",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    2,
+    4
+   ],
+   "a": "1",
+   "domain": "Interval(0, oo)",
+   "f": "x**2",
+   "f_inv": "sqrt(x)",
+   "image": [
+    4,
+    2
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(x), sqrt(x)})",
+   "square": "x",
+   "swapped": "y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "-3",
+   "Interval(-oo, 0)",
+   "-sqrt(3)*sqrt(-x)/3",
+   "Interval(-oo, 0)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9b655a6e6a10616",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-1;\\ -3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-3 = a \\times (-1)^2",
+      "a = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -3y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -\\frac{x}{3}",
+      "y = \\pm\\sqrt{-\\frac{x}{3}}",
+      "y = -\\sqrt{-\\frac{x}{3}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-1;\\ -3) \\text{ goes to } P'(-3;\\ -1)"
+     ],
+     "memo_svg": "29062cdefa6c3686",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-\\frac{x}{3}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9b655a6e6a10616",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-1;\\ -3)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{-\\frac{x}{3}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-1;\\ -3) \\text{ goes to } P'(-3;\\ -1)"
+     ],
+     "memo_svg": "29062cdefa6c3686",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-\\frac{x}{3}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -1,
+    -3
+   ],
+   "a": "-3",
+   "domain": "Interval(-oo, 0)",
+   "f": "-3*x**2",
+   "f_inv": "-sqrt(3)*sqrt(-x)/3",
+   "image": [
+    -3,
+    -1
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(3)*sqrt(-x)/3, sqrt(3)*sqrt(-x)/3})",
+   "square": "-x/3",
+   "swapped": "-3*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "-2",
+   "Interval(-oo, 0)",
+   "sqrt(2)*sqrt(-x)/2",
+   "Interval(-oo, 0)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "91a353bcdf2e6c08",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(2;\\ -8)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-8 = a \\times 2^2",
+      "a = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -2y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -\\frac{x}{2}",
+      "y = \\pm\\sqrt{-\\frac{x}{2}}",
+      "y = \\sqrt{-\\frac{x}{2}} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(2;\\ -8) \\text{ goes to } P'(-8;\\ 2)"
+     ],
+     "memo_svg": "e9dce42604960e2b",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-\\frac{x}{2}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "91a353bcdf2e6c08",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(2;\\ -8)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{-\\frac{x}{2}} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(2;\\ -8) \\text{ goes to } P'(-8;\\ 2)"
+     ],
+     "memo_svg": "e9dce42604960e2b",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-\\frac{x}{2}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    2,
+    -8
+   ],
+   "a": "-2",
+   "domain": "Interval(0, oo)",
+   "f": "-2*x**2",
+   "f_inv": "sqrt(2)*sqrt(-x)/2",
+   "image": [
+    -8,
+    2
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(2)*sqrt(-x)/2, sqrt(2)*sqrt(-x)/2})",
+   "square": "-x/2",
+   "swapped": "-2*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "-1/4",
+   "Interval(-oo, 0)",
+   "-2*sqrt(-x)",
+   "Interval(-oo, 0)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9abdc549a62eb48",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-4;\\ -4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-4 = a \\times (-4)^2",
+      "a = - \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -\\frac{1}{4}y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -4x",
+      "y = \\pm\\sqrt{-4x}",
+      "y = -\\sqrt{-4x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-4;\\ -4) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "94a7bf011a53ba06",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-4x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9abdc549a62eb48",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-4;\\ -4)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = - \\frac{1}{4}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{-4x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-4;\\ -4) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "94a7bf011a53ba06",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-4x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -4,
+    -4
+   ],
+   "a": "-1/4",
+   "domain": "Interval(-oo, 0)",
+   "f": "-x**2/4",
+   "f_inv": "-2*sqrt(-x)",
+   "image": [
+    -4,
+    -4
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-2*sqrt(-x), 2*sqrt(-x)})",
+   "square": "-4*x",
+   "swapped": "-y**2/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "-1",
+   "Interval(-oo, 0)",
+   "-sqrt(-x)",
+   "Interval(-oo, 0)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "aa69fbeb64d84f6a",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-4;\\ -16)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-16 = a \\times (-4)^2",
+      "a = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -x",
+      "y = \\pm\\sqrt{-x}",
+      "y = -\\sqrt{-x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-4;\\ -16) \\text{ goes to } P'(-16;\\ -4)"
+     ],
+     "memo_svg": "6ed9aa3604841890",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "aa69fbeb64d84f6a",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-4;\\ -16)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{-x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-4;\\ -16) \\text{ goes to } P'(-16;\\ -4)"
+     ],
+     "memo_svg": "6ed9aa3604841890",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -4,
+    -16
+   ],
+   "a": "-1",
+   "domain": "Interval(-oo, 0)",
+   "f": "-x**2",
+   "f_inv": "-sqrt(-x)",
+   "image": [
+    -16,
+    -4
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(-x), sqrt(-x)})",
+   "square": "-x",
+   "swapped": "-y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "-1/2",
+   "Interval(-oo, 0)",
+   "-sqrt(2)*sqrt(-x)",
+   "Interval(-oo, 0)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9abdc549a62eb48",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ -2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-2 = a \\times (-2)^2",
+      "a = - \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -\\frac{1}{2}y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -2x",
+      "y = \\pm\\sqrt{-2x}",
+      "y = -\\sqrt{-2x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-2;\\ -2) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "94a7bf011a53ba06",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-2x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9abdc549a62eb48",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ -2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = - \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{-2x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-2;\\ -2) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "94a7bf011a53ba06",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-2x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -2,
+    -2
+   ],
+   "a": "-1/2",
+   "domain": "Interval(-oo, 0)",
+   "f": "-x**2/2",
+   "f_inv": "-sqrt(2)*sqrt(-x)",
+   "image": [
+    -2,
+    -2
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(2)*sqrt(-x), sqrt(2)*sqrt(-x)})",
+   "square": "-2*x",
+   "swapped": "-y**2/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "-1/2",
+   "Interval(-oo, 0)",
+   "-sqrt(2)*sqrt(-x)",
+   "Interval(-oo, 0)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9abdc549a62eb48",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ -2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-2 = a \\times (-2)^2",
+      "a = - \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -\\frac{1}{2}y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -2x",
+      "y = \\pm\\sqrt{-2x}",
+      "y = -\\sqrt{-2x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-2;\\ -2) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "94a7bf011a53ba06",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-2x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "f9abdc549a62eb48",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ -2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = - \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{-2x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-2;\\ -2) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "94a7bf011a53ba06",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-2x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -2,
+    -2
+   ],
+   "a": "-1/2",
+   "domain": "Interval(-oo, 0)",
+   "f": "-x**2/2",
+   "f_inv": "-sqrt(2)*sqrt(-x)",
+   "image": [
+    -2,
+    -2
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(2)*sqrt(-x), sqrt(2)*sqrt(-x)})",
+   "square": "-2*x",
+   "swapped": "-y**2/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "-2",
+   "Interval(-oo, 0)",
+   "-sqrt(2)*sqrt(-x)/2",
+   "Interval(-oo, 0)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "401f267ff201b7ab",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-1;\\ -2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-2 = a \\times (-1)^2",
+      "a = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -2y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -\\frac{x}{2}",
+      "y = \\pm\\sqrt{-\\frac{x}{2}}",
+      "y = -\\sqrt{-\\frac{x}{2}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-1;\\ -2) \\text{ goes to } P'(-2;\\ -1)"
+     ],
+     "memo_svg": "c9f246810297d30f",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-\\frac{x}{2}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "401f267ff201b7ab",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-1;\\ -2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -2"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{-\\frac{x}{2}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-1;\\ -2) \\text{ goes to } P'(-2;\\ -1)"
+     ],
+     "memo_svg": "c9f246810297d30f",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-\\frac{x}{2}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -1,
+    -2
+   ],
+   "a": "-2",
+   "domain": "Interval(-oo, 0)",
+   "f": "-2*x**2",
+   "f_inv": "-sqrt(2)*sqrt(-x)/2",
+   "image": [
+    -2,
+    -1
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(2)*sqrt(-x)/2, sqrt(2)*sqrt(-x)/2})",
+   "square": "-x/2",
+   "swapped": "-2*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "3",
+   "Interval(0, oo)",
+   "-sqrt(3)*sqrt(x)/3",
+   "Interval(0, oo)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "ae4c53f7b988dd42",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ 12)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "12 = a \\times (-2)^2",
+      "a = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = 3y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = \\frac{x}{3}",
+      "y = \\pm\\sqrt{\\frac{x}{3}}",
+      "y = -\\sqrt{\\frac{x}{3}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-2;\\ 12) \\text{ goes to } P'(12;\\ -2)"
+     ],
+     "memo_svg": "bb576f53dc4ab243",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{\\frac{x}{3}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "ae4c53f7b988dd42",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ 12)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 3"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{\\frac{x}{3}} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-2;\\ 12) \\text{ goes to } P'(12;\\ -2)"
+     ],
+     "memo_svg": "bb576f53dc4ab243",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{\\frac{x}{3}} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -2,
+    12
+   ],
+   "a": "3",
+   "domain": "Interval(-oo, 0)",
+   "f": "3*x**2",
+   "f_inv": "-sqrt(3)*sqrt(x)/3",
+   "image": [
+    12,
+    -2
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(3)*sqrt(x)/3, sqrt(3)*sqrt(x)/3})",
+   "square": "x/3",
+   "swapped": "3*y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "1",
+   "Interval(0, oo)",
+   "sqrt(x)",
+   "Interval(0, oo)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "d9cd36abb1250f42",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(1;\\ 1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "1 = a \\times 1^2",
+      "a = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = x",
+      "y = \\pm\\sqrt{x}",
+      "y = \\sqrt{x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(1;\\ 1) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "bad659d968775208",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "d9cd36abb1250f42",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(1;\\ 1)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = 1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(1;\\ 1) \\text{ is on } y = x \\text{, so it is on } f^{-1} \\text{ too}"
+     ],
+     "memo_svg": "bad659d968775208",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    1,
+    1
+   ],
+   "a": "1",
+   "domain": "Interval(0, oo)",
+   "f": "x**2",
+   "f_inv": "sqrt(x)",
+   "image": [
+    1,
+    1
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(x), sqrt(x)})",
+   "square": "x",
+   "swapped": "y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "1/2",
+   "Interval(0, oo)",
+   "-sqrt(2)*sqrt(x)",
+   "Interval(0, oo)",
+   "Interval(-oo, 0)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "944511dd165ab109",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ 2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "2 = a \\times (-2)^2",
+      "a = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = \\frac{1}{2}y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = 2x",
+      "y = \\pm\\sqrt{2x}",
+      "y = -\\sqrt{2x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(-2;\\ 2) \\text{ goes to } P'(2;\\ -2)"
+     ],
+     "memo_svg": "2b308614b16b11e7",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{2x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\leq 0",
+   "graph_svg": "944511dd165ab109",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\leq 0$ is drawn below. It goes through $P(-2;\\ 2)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = \\frac{1}{2}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the lowest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = -\\sqrt{2x} \\quad \\text{(}x \\leq 0 \\text{ on } f \\text{, so } y \\leq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\geq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(-2;\\ 2) \\text{ goes to } P'(2;\\ -2)"
+     ],
+     "memo_svg": "2b308614b16b11e7",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{2x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    -2,
+    2
+   ],
+   "a": "1/2",
+   "domain": "Interval(-oo, 0)",
+   "f": "x**2/2",
+   "f_inv": "-sqrt(2)*sqrt(x)",
+   "image": [
+    2,
+    -2
+   ],
+   "inv_domain": "Interval(0, oo)",
+   "inv_range": "Interval(-oo, 0)",
+   "range": "Interval(0, oo)",
+   "roots": "frozenset({-sqrt(2)*sqrt(x), sqrt(2)*sqrt(x)})",
+   "square": "2*x",
+   "swapped": "y**2/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "-1",
+   "Interval(-oo, 0)",
+   "sqrt(-x)",
+   "Interval(-oo, 0)",
+   "Interval(0, oo)"
+  ],
+  "card": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "c2642ba8407901b4",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(3;\\ -9)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "-9 = a \\times 3^2",
+      "a = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "x = -y^2 \\quad \\text{(swap } x \\text{ and } y)",
+      "y^2 = -x",
+      "y = \\pm\\sqrt{-x}",
+      "y = \\sqrt{-x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: } f \\text{ reflected in the line } y = x",
+      "\\text{it starts at } (0;\\ 0)",
+      "P(3;\\ -9) \\text{ goes to } P'(-9;\\ 3)"
+     ],
+     "memo_svg": "a7ad64d8e4a04674",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{No}",
+      "y = \\pm\\sqrt{-x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = ax^2, \\quad x \\geq 0",
+   "graph_svg": "c2642ba8407901b4",
+   "instruction": "The graph of $f(x) = ax^2$ for $x \\geq 0$ is drawn below. It goes through $P(3;\\ -9)$.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the value of $a$.",
+     "marks": 2,
+     "memo_steps": [
+      "a = -1"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\leq 0 \\quad \\text{(the highest point is } (0;\\ 0))"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of $f^{-1}$ in the form $y = \\ldots$",
+     "marks": 3,
+     "memo_steps": [
+      "y = \\sqrt{-x} \\quad \\text{(}x \\geq 0 \\text{ on } f \\text{, so } y \\geq 0 \\text{ on } f^{-1})"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\leq 0 \\quad \\text{(the range of } f)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the range of $f^{-1}$.",
+     "marks": 1,
+     "memo_steps": [
+      "y \\geq 0 \\quad \\text{(the domain of } f)"
+     ],
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f^{-1}$. Show where it starts and the coordinates of one other point on it.",
+     "marks": 3,
+     "memo_steps": [
+      "P(3;\\ -9) \\text{ goes to } P'(-9;\\ 3)"
+     ],
+     "memo_svg": "a7ad64d8e4a04674",
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Suppose the domain of $f$ is all the real numbers. Is the inverse of $f$ then a function? Give a reason.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\pm\\sqrt{-x} \\text{: one } x \\text{ gives two values of } y \\quad \\text{(or: } f \\text{ is many-to-one)}"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "P": [
+    3,
+    -9
+   ],
+   "a": "-1",
+   "domain": "Interval(0, oo)",
+   "f": "-x**2",
+   "f_inv": "sqrt(-x)",
+   "image": [
+    -9,
+    3
+   ],
+   "inv_domain": "Interval(-oo, 0)",
+   "inv_range": "Interval(0, oo)",
+   "range": "Interval(-oo, 0)",
+   "roots": "frozenset({-sqrt(-x), sqrt(-x)})",
+   "square": "-x",
+   "swapped": "-y**2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "a"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "range"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "f_inv"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_domain"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "inv_range"
+   }
+  ]
+ }
+}

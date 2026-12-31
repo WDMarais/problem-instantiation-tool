@@ -59,6 +59,7 @@ from content.problems import (
     factorise_skills,
     factorised_roots,
     fraction_tree_complete,
+    function_kind,
     geo_convergence_in_x,
     geo_series_in_t,
     geo_series_sigma,
@@ -72,6 +73,7 @@ from content.problems import (
     hyperbola_from_features,
     hyperbola_from_graph,
     hyperbola_properties,
+    hyperbola_sketch,
     interleaved_sequences_in_x,
     line_and_inverse,
     line_gap_arrangement,
@@ -91,6 +93,7 @@ from content.problems import (
     nonlinear_simultaneous_words,
     ogive_reading,
     parabola_and_exponential,
+    parabola_and_inverse,
     parabola_and_line,
     parabola_from_graph,
     parabola_from_turning_point,
@@ -357,6 +360,7 @@ MODELS: dict[str, Family] = {
     "hyperbola_from_features": Family(hyperbola_from_features.model, hyperbola.OPS),
     "hyperbola_from_graph": Family(hyperbola_from_graph.model, hyperbola.OPS),
     "hyperbola_properties": Family(hyperbola_properties.model, hyperbola.OPS),
+    "hyperbola_sketch": Family(hyperbola_sketch.model, hyperbola_sketch.OPS),
     "line_gap_arrangement": Family(
         line_gap_arrangement.model, line_gap_arrangement.OPS
     ),
@@ -488,6 +492,10 @@ MODELS: dict[str, Family] = {
     ),
     "sinusoid_and_tan": Family(sinusoid_and_tan.model, sinusoid_and_tan.OPS),
     "line_and_inverse": Family(line_and_inverse.model, line_and_inverse.OPS),
+    "parabola_and_inverse": Family(
+        parabola_and_inverse.model, parabola_and_inverse.OPS
+    ),
+    "function_kind": Family(function_kind.model, function_kind.OPS),
     "log_exp_convert": Family(
         log_exp_convert.model, log_exp_convert.OPS, log_exp_convert.SCENARIOS
     ),

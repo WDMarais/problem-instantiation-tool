@@ -57,6 +57,8 @@ FAMILIES = [
     "log_find_unknown",
     "line_and_inverse",
     "log_graph_and_inverse",
+    "hyperbola_sketch",
+    "parabola_and_inverse",
 ]
 SEEDS = (1, 2, 3)
 
@@ -176,6 +178,15 @@ def _log_keys(expr) -> list[str]:
     return [*minus, "log", *_bound_keys(str(base)), "right", str(letter)]
 
 
+def _root_keys(first: str) -> list[str]:
+    """``-sqrt(-x)/2`` as one root, the way it is written by hand: ``-sqrt(-x/4)``."""
+    minus = ["-"] if first.startswith("-") else []
+    top, bottom = sympy.fraction(sympy.expand(sympy.sympify(first) ** 2))
+    if bottom == 1:
+        return [*minus, "root", *_sum_keys(top)]
+    return [*minus, "root", "fraction", *_sum_keys(top), "right", *str(bottom)]
+
+
 def _give(answer, pad: str, expected: str, *, mixed: bool = False) -> None:
     """Tap *expected* (the reveal's wording) into *answer*'s pad."""
     _focus(answer)
@@ -233,6 +244,8 @@ def _give(answer, pad: str, expected: str, *, mixed: bool = False) -> None:
         if root[3]:
             size = ["fraction", *size, "right", "right", *root[3]]
         _tap(answer, *size)
+    elif re.search(r"sqrt\(-?[a-z]\)", first):
+        _tap(answer, *_root_keys(first))
     elif "(" in first:  # 5*(6*x - 5)
         factor, bracket = re.fullmatch(r"(\d+)\*\((.+)\)", first).groups()
         _tap(answer, *factor, "brackets", *_sum_keys(sympy.sympify(bracket)))

@@ -36,7 +36,9 @@ TITLES: dict[str, str] = {
     "sequences_sigma": "Sigma notation, convergence and proofs",
     "sequences_full": "Sequences and series: full revision",
     "logarithms": "Logarithms: the definition",
+    "function_kinds": "What kind of function is it?",
     "inverses": "Functions and their inverses",
+    "hyperbolas": "Hyperbolas and their graphs",
 }
 
 

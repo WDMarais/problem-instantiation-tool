@@ -155,7 +155,10 @@ QUESTION_NAMES: dict[str, str] = {
     "power_rule_unknowns": "Find unknowns by comparing a function with its derivative",
     "tangent_line": "Find the tangent to a cubic at a point",
     "common_tangent_parabolas": "Find one tangent that two parabolas share",
+    "function_kind": "Tell what kind of function a graph shows",
+    "hyperbola_sketch": "Sketch a hyperbola from its equation",
     "line_and_inverse": "Find a line's inverse and where the two meet",
+    "parabola_and_inverse": "Find the inverse of half a parabola and draw it",
     "log_graph_and_inverse": "Work with a log graph and its inverse",
     "parabola_inverse": (
         "Differentiate a parabola from first principles, find its inverse"

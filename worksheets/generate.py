@@ -146,10 +146,20 @@ BUNDLES: dict[str, list[tuple[str, int]]] = {
         ("log_exp_convert", 4),
         ("log_find_unknown", 6),
     ],
+    # A quick sort: the two line tests, then increasing or decreasing. All taps.
+    "function_kinds": [
+        ("function_kind", 8),
+    ],
     # A function and its inverse on one set of axes, as mirror images in y = x.
     "inverses": [
         ("line_and_inverse", 2),
+        ("parabola_and_inverse", 2),
         ("log_graph_and_inverse", 2),
+    ],
+    # A hyperbola both ways: its graph from an equation, then its equation from facts.
+    "hyperbolas": [
+        ("hyperbola_sketch", 2),
+        ("hyperbola_from_features", 2),
     ],
     # Quadratic sequences (Tₙ = an² + bn + c) in method order: extend the pattern
     # via the constant second difference, recover the general term, evaluate a far
