@@ -10,6 +10,7 @@ mark scheme's value earns the mark.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 
 import sympy
@@ -883,8 +884,12 @@ _TO_M_PER_S_POWER = {"cm/s": -2}
 def template_wave_wavelength(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
-    """The card for Cambridge 0625 2026 May/June P42 7(a)(ii): λ = v / f."""
-    return _wave_card(params, detail, conv)
+    """The card for Cambridge 0625 2026 May/June P42 7(a)(ii), the wavelength and
+    its unit: λ = v / f."""
+    return replace(
+        _wave_card(params, detail, conv),
+        response=Quantity.of(params, wave_wavelength.verifier_spec, "wavelength"),
+    )
 
 
 @registers(wavelength_from_wave_speed)

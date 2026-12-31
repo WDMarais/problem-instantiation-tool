@@ -48,7 +48,10 @@ def _rate(number, unit, p=_P, **spec):
 
 def test_a_unit_is_worth_its_factor_in_pascals():
     want = {"Pa": 1, "kPa": 1000, "N/m²": 1, "N/cm²": 10_000, "N": None, "N/cm": None}
-    assert {u: ratio(u, "Pa") for u in UNITS} == want
+    assert {u: ratio(u, "Pa") for u in want} == want
+    want = {"m": 1, "cm": Fraction(1, 100), "mm": Fraction(1, 1000)}
+    assert {u: ratio(u, "m") for u in UNITS if ratio(u, "m") is not None} == want
+    assert ratio("Hz", "s") is None and ratio("m/s", "m") is None
     assert ratio("Pa", "N/cm²") == Fraction(1, 10_000)
     with pytest.raises(UnknownUnitError):
         ratio("psi", "Pa")

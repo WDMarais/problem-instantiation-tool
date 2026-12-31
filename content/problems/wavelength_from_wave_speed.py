@@ -3,18 +3,19 @@
 7(a)(ii), 2 marks): a wave of frequency f travels at v, each in the setting's own
 unit; asked, the wavelength, in metres.
 
-``wave_wavelength`` over more settings than the source's: the same generator,
-template and marks, the givens' magnitudes and units going with the setting. The
+``wave_wavelength`` over more settings than the source's: the same generator and
+method, the givens' magnitudes and units going with the setting. The
 paper slot keeps ``wave_wavelength`` (the source's setting only).
 
 The method: the frequency in Hz where it is given in kHz or MHz, or the speed in
 m/s where it is given in cm/s (at most one of the two in any setting), then
 v = fλ, so λ = v / f.
 
-**Accuracy and marks** as ``wave_wavelength``: ``rounded_equality`` to 2 sf by
-0625's rule, one step of 2 marks (C1 and A2). The source asks for the unit as
-well; with units printed and not checked, the other settings ask for metres, so
-that a right answer in centimetres or millimetres is not marked wrong.
+**Accuracy and marks**: ``rounded_equality`` to 2 sf by 0625's rule, one step of 2
+marks (C1 and A2), the number alone. The source asks for the unit as well, which
+``wave_wavelength`` marks; here units are printed and not checked, so the other
+settings ask for metres, and a right answer in centimetres or millimetres is not
+marked wrong.
 
 **The draw.** A setting, uniformly (the user, 2026-12-21), then each given from
 its grid. The ranges are the situation's real ones, checked against school lab
@@ -68,6 +69,14 @@ wavelength_from_wave_speed = Problem(
     name="Wavelength from the wave speed and frequency, in several settings",
     artifact_type="practice",
     problem_spec=gen_in(SETTINGS),
-    verifier_spec=wave_wavelength.verifier_spec,
+    verifier_spec=[  # in metres, so the number alone
+        {
+            "kind": "rounded_equality",
+            "accept": "rounds_to",
+            "marks_possible": 2,
+            "param_key": "wavelength",
+            "sf": 2,
+        },
+    ],
     corpus_anchor=wave_wavelength.corpus_anchor,
 )

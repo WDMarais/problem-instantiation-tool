@@ -9,7 +9,7 @@ from worksheets.generate import PROBLEMS
 from worksheets.grading import UNTYPED_KINDS, UntypedAnswerError, answer_format, grade
 from worksheets.syllabus import syllabus_of
 
-CAMBRIDGE_PID = "wave_wavelength"  # 0625, one rounded step
+CAMBRIDGE_PID = "wavelength_from_wave_speed"  # 0625, one rounded step
 
 
 def _shown(problem_id: str, seed: int) -> list[str]:

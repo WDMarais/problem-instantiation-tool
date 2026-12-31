@@ -68,10 +68,20 @@ def test_the_source_numbers_reproduce_its_answers():
 
 
 @pytest.mark.parametrize(
-    ("typed", "marks"),
-    [("0.77", 2), ("0.773", 2), ("0.7727", 2), ("0.8", 0), ("1.3", 0)],
+    ("typed", "unit", "marks"),
+    [
+        ("0.77", "m", 2),
+        ("0.7727", "m", 2),
+        ("77", "cm", 2),
+        ("773", "mm", 2),
+        ("0.77", "cm", 1),
+        ("0.77", "Hz", 1),
+        ("0.77", None, 1),
+        ("0.8", "m", 0),
+        ("1.3", "m", 0),  # f / v
+    ],
 )
-def test_marks_round_trip_through_the_verifier(typed, marks):
+def test_marks_round_trip_through_the_verifier(typed, unit, marks):
     inst = _eng().instantiate(
         _ID,
         params={
@@ -81,8 +91,20 @@ def test_marks_round_trip_through_the_verifier(typed, marks):
             "wavelength": Fraction(340, 440),
         },
     )
-    rating = inst.verifier.rate(SolutionAttempt(steps=[SubmittedStep(typed)]))
+    step = SubmittedStep({"number": typed, "unit": unit})
+    rating = inst.verifier.rate(SolutionAttempt(steps=[step]))
     assert rating.marks_awarded == marks
+
+
+def test_the_card_asks_for_the_unit_and_offers_the_right_one():
+    for seed in _SEEDS:
+        _, card = _card(seed)
+        assert (
+            "State the unit" in card.instruction and "metres," not in card.instruction
+        )
+        assert card.response.name == "wavelength"
+        assert [u for u, _ in card.response.ranges] == ["m", "cm", "mm"]
+        assert {"m/s", "Hz", "s"} < set(card.response.units)
 
 
 def test_the_memo_ticks_add_up_to_the_marks():
