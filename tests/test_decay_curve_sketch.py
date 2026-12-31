@@ -23,9 +23,13 @@ from content.scope.decay_curve_sketch import decay_curve_sketch_in_scope
 from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.registry import InMemoryRegistry
 from tests.physics_card import numbers
-from worksheets.templates.physics_draw import template_decay_curve_sketch
+from worksheets.templates.physics_draw import (
+    template_decay_curve_draw,
+    template_decay_curve_sketch,
+)
 
 _SEEDS = range(300)
+_TAG = re.compile(r"<[^>]+>")
 P = decay_curve_sketch
 _ENGINE = Engine(
     registry=InMemoryRegistry({P.id: P, decay_curve_draw.id: decay_curve_draw})
@@ -78,15 +82,30 @@ def test_every_setting_is_drawn_about_equally():
 def test_each_isotope_has_its_accepted_half_life(cards):
     seen = set()
     for card in cards:
+        text = _TAG.sub("", card.instruction)
         isotope, life, unit = re.search(
-            r"half-life of (\S+) is \$([^$]+)\$ ([a-z ]+)\.", card.instruction
+            r"half-life of (\S+) is \$([^$]+)\$ ([a-z ]+)\.", text
         ).groups()
         assert float(numbers(life)[0]) * _YEARS[unit] == pytest.approx(
             _ACCEPTED[isotope], rel=0.01
         )
-        assert isotope in card.instruction.split(" The half-life")[0]
+        assert isotope in text.split(" The half-life")[0]
         seen.add(isotope)
     assert seen == set(_ACCEPTED)
+
+
+def test_an_isotope_s_name_stays_on_one_line(cards):
+    """A line may break at a hyphen: "potassium-" was left alone on a phone."""
+    paper = Engine(registry=InMemoryRegistry({decay_curve_draw.id: decay_curve_draw}))
+    tree = template_decay_curve_draw(
+        paper.instantiate(decay_curve_draw.id, seed=1).params
+    )
+    for card in [*cards, tree]:
+        kept = re.findall(
+            r'<span style="white-space:nowrap">([a-z]+-\d+)</span>', card.instruction
+        )
+        named = re.findall(r"[a-z]+-\d+", card.instruction)
+        assert kept == named and len(kept) == 3, card.instruction
 
 
 def test_the_memo_halves_the_printed_amount_every_printed_half_life(cards):
