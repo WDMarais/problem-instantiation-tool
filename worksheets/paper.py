@@ -5162,20 +5162,12 @@ _C0625_P42 = PaperSpec(
     curriculum="cambridge",
     slots=(
         # 1 — motion and vectors.
-        # STAND-IN: the source asks (a)(i) and (a)(ii) about one graph; ours draws
-        # one for each, (a)(i)'s a four-section journey with curved sections.
         PaperSlot(
-            "1(a)(i)",
-            3,
-            "describe motion from a speed-time graph",
-            problem_id="speed_time_motion_tap",
-            stand_in="figure",
-        ),
-        PaperSlot(
-            "1(a)(ii)",
-            2,
-            "distance from the area under a speed-time graph",
-            problem_id="vt_graph_distance",
+            "1(a)",
+            5,
+            "a speed-time graph: describe the motion, then a distance",
+            problem_id="speed_time_journey",
+            parts=(PartPick("motion", 3, "(i)"), PartPick("distance", 2, "(ii)")),
         ),
         PaperSlot(
             "1(b)(i)",

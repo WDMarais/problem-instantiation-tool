@@ -1,0 +1,4592 @@
+{
+ "0": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('constant acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'constant deceleration'}), multi=False))",
+   "493/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "5efbe801f1842135",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 17 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 17 \\times 29",
+      "= 246{,}5 = 250\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "5efbe801f1842135",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 17 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 246{,}5 = 250\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant deceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "493/2",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 17,
+     "v0": 0,
+     "v1": 29
+    },
+    {
+     "shape": "flattening",
+     "t0": 17,
+     "t1": "221/10",
+     "v0": 29,
+     "v1": "667/20"
+    },
+    {
+     "shape": "straight",
+     "t0": "221/10",
+     "t1": "204/5",
+     "v0": "667/20",
+     "v1": "667/20"
+    },
+    {
+     "shape": "straight",
+     "t0": "204/5",
+     "t1": "527/10",
+     "v0": "667/20",
+     "v1": 0
+    }
+   ],
+   "t": 17,
+   "v": 29,
+   "vehicle": "bus"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('constant acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'constant deceleration'}), multi=False))",
+   "207/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "f937df250215e7ad",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 9 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 9 \\times 23",
+      "= 103{,}5 = 100\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "f937df250215e7ad",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 9 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 103{,}5 = 100\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant deceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "207/2",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 9,
+     "v0": 0,
+     "v1": 23
+    },
+    {
+     "shape": "flattening",
+     "t0": 9,
+     "t1": "27/2",
+     "v0": 23,
+     "v1": "253/10"
+    },
+    {
+     "shape": "straight",
+     "t0": "27/2",
+     "t1": "45/2",
+     "v0": "253/10",
+     "v1": "253/10"
+    },
+    {
+     "shape": "straight",
+     "t0": "45/2",
+     "t1": "63/2",
+     "v0": "253/10",
+     "v1": 0
+    }
+   ],
+   "t": 9,
+   "v": 23,
+   "vehicle": "car"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('constant acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'constant deceleration'}), multi=False))",
+   "69"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "99ba674f8e636e4d",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 23 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 23 \\times 6",
+      "= 69\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "99ba674f8e636e4d",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 23 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 69\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant deceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "69",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 23,
+     "v0": 0,
+     "v1": 6
+    },
+    {
+     "shape": "flattening",
+     "t0": 23,
+     "t1": "184/5",
+     "v0": 6,
+     "v1": "39/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "184/5",
+     "t1": "437/10",
+     "v0": "39/5",
+     "v1": "39/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "437/10",
+     "t1": "276/5",
+     "v0": "39/5",
+     "v1": 0
+    }
+   ],
+   "t": 23,
+   "v": 6,
+   "vehicle": "bus"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "209"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "7ad44446bd14fd7a",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 19 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 19 \\times 22",
+      "= 209 = 210\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "7ad44446bd14fd7a",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 19 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 209 = 210\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "209",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 19,
+     "v0": 0,
+     "v1": 22
+    },
+    {
+     "shape": "flattening",
+     "t0": 19,
+     "t1": "152/5",
+     "v0": 22,
+     "v1": "143/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "152/5",
+     "t1": "266/5",
+     "v0": "143/5",
+     "v1": "143/5"
+    },
+    {
+     "shape": "steepening",
+     "t0": "266/5",
+     "t1": "627/10",
+     "v0": "143/5",
+     "v1": 0
+    }
+   ],
+   "t": 19,
+   "v": 22,
+   "vehicle": "bus"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('constant acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'constant deceleration'}), multi=False))",
+   "130"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "35fb09821ab63080",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 20 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 20 \\times 13",
+      "= 130\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "35fb09821ab63080",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 20 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 130\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant deceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "130",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 20,
+     "v0": 0,
+     "v1": 13
+    },
+    {
+     "shape": "flattening",
+     "t0": 20,
+     "t1": "34",
+     "v0": 13,
+     "v1": "351/20"
+    },
+    {
+     "shape": "straight",
+     "t0": "34",
+     "t1": "50",
+     "v0": "351/20",
+     "v1": "351/20"
+    },
+    {
+     "shape": "straight",
+     "t0": "50",
+     "t1": "60",
+     "v0": "351/20",
+     "v1": 0
+    }
+   ],
+   "t": 20,
+   "v": 13,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "91"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1bcdfdf5bdf79d1f",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 13 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 13 \\times 14",
+      "= 91\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1bcdfdf5bdf79d1f",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 13 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 91\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "91",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 13,
+     "v0": 0,
+     "v1": 14
+    },
+    {
+     "shape": "flattening",
+     "t0": 13,
+     "t1": "117/5",
+     "v0": 14,
+     "v1": "98/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "117/5",
+     "t1": "299/10",
+     "v0": "98/5",
+     "v1": "98/5"
+    },
+    {
+     "shape": "steepening",
+     "t0": "299/10",
+     "t1": "208/5",
+     "v0": "98/5",
+     "v1": 0
+    }
+   ],
+   "t": 13,
+   "v": 14,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('constant acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'constant deceleration'}), multi=False))",
+   "96"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6cf6b869cb1ab211",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 8 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 8 \\times 24",
+      "= 96\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6cf6b869cb1ab211",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 8 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 96\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant deceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "96",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 8,
+     "v0": 0,
+     "v1": 24
+    },
+    {
+     "shape": "flattening",
+     "t0": 8,
+     "t1": "76/5",
+     "v0": 24,
+     "v1": "162/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "76/5",
+     "t1": "24",
+     "v0": "162/5",
+     "v1": "162/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "24",
+     "t1": "28",
+     "v0": "162/5",
+     "v1": 0
+    }
+   ],
+   "t": 8,
+   "v": 24,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "55/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "24d1f5da40680f47",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 11 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 11 \\times 5",
+      "= 27{,}5 = 28\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "24d1f5da40680f47",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 11 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 27{,}5 = 28\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "55/2",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 11,
+     "v0": 0,
+     "v1": 5
+    },
+    {
+     "shape": "flattening",
+     "t0": 11,
+     "t1": "99/5",
+     "v0": 5,
+     "v1": "11/2"
+    },
+    {
+     "shape": "straight",
+     "t0": "99/5",
+     "t1": "253/10",
+     "v0": "11/2",
+     "v1": "11/2"
+    },
+    {
+     "shape": "steepening",
+     "t0": "253/10",
+     "t1": "154/5",
+     "v0": "11/2",
+     "v1": 0
+    }
+   ],
+   "t": 11,
+   "v": 5,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "160"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "ca4f244bb631c2a3",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 16 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 16 \\times 20",
+      "= 160\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "ca4f244bb631c2a3",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 16 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 160\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "160",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 16,
+     "v0": 0,
+     "v1": 20
+    },
+    {
+     "shape": "flattening",
+     "t0": 16,
+     "t1": "24",
+     "v0": 20,
+     "v1": "25"
+    },
+    {
+     "shape": "straight",
+     "t0": "24",
+     "t1": "168/5",
+     "v0": "25",
+     "v1": "25"
+    },
+    {
+     "shape": "steepening",
+     "t0": "168/5",
+     "t1": "224/5",
+     "v0": "25",
+     "v1": 0
+    }
+   ],
+   "t": 16,
+   "v": 20,
+   "vehicle": "bus"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('decreasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'decreasing deceleration'}), multi=False))",
+   "189"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "24761a63e2fec9f3",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 21 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 21 \\times 18",
+      "= 189 = 190\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "24761a63e2fec9f3",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 21 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 189 = 190\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "decreasing deceleration"
+     ],
+     "options": [
+      "decreasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "189",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 21,
+     "v0": 0,
+     "v1": 18
+    },
+    {
+     "shape": "flattening",
+     "t0": 21,
+     "t1": "63/2",
+     "v0": 18,
+     "v1": "108/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "63/2",
+     "t1": "42",
+     "v0": "108/5",
+     "v1": "108/5"
+    },
+    {
+     "shape": "flattening",
+     "t0": "42",
+     "t1": "63",
+     "v0": "108/5",
+     "v1": 0
+    }
+   ],
+   "t": 21,
+   "v": 18,
+   "vehicle": "bus"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('constant acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'constant deceleration'}), multi=False))",
+   "40"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "c9dcdeb292490c57",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 10 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 10 \\times 8",
+      "= 40\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "c9dcdeb292490c57",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 10 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 40\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant deceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "40",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 10,
+     "v0": 0,
+     "v1": 8
+    },
+    {
+     "shape": "flattening",
+     "t0": 10,
+     "t1": "16",
+     "v0": 8,
+     "v1": "48/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "16",
+     "t1": "22",
+     "v0": "48/5",
+     "v1": "48/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "22",
+     "t1": "27",
+     "v0": "48/5",
+     "v1": 0
+    }
+   ],
+   "t": 10,
+   "v": 8,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('decreasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'decreasing deceleration'}), multi=False))",
+   "78"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "8a7b36ae3bd787b8",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 26 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 26 \\times 6",
+      "= 78\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "8a7b36ae3bd787b8",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 26 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 78\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "decreasing deceleration"
+     ],
+     "options": [
+      "decreasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "78",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 26,
+     "v0": 0,
+     "v1": 6
+    },
+    {
+     "shape": "flattening",
+     "t0": 26,
+     "t1": "169/5",
+     "v0": 6,
+     "v1": "33/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "169/5",
+     "t1": "286/5",
+     "v0": "33/5",
+     "v1": "33/5"
+    },
+    {
+     "shape": "flattening",
+     "t0": "286/5",
+     "t1": "364/5",
+     "v0": "33/5",
+     "v1": 0
+    }
+   ],
+   "t": 26,
+   "v": 6,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('decreasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'decreasing deceleration'}), multi=False))",
+   "21"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "14b53649b97fd8dd",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 6 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 6 \\times 7",
+      "= 21\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "14b53649b97fd8dd",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 6 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 21\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "decreasing deceleration"
+     ],
+     "options": [
+      "decreasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "21",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 6,
+     "v0": 0,
+     "v1": 7
+    },
+    {
+     "shape": "flattening",
+     "t0": 6,
+     "t1": "9",
+     "v0": 7,
+     "v1": "161/20"
+    },
+    {
+     "shape": "straight",
+     "t0": "9",
+     "t1": "66/5",
+     "v0": "161/20",
+     "v1": "161/20"
+    },
+    {
+     "shape": "flattening",
+     "t0": "66/5",
+     "t1": "84/5",
+     "v0": "161/20",
+     "v1": 0
+    }
+   ],
+   "t": 6,
+   "v": 7,
+   "vehicle": "car"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "364"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "51fc55cc1c87704d",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 28 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 28 \\times 26",
+      "= 364 = 360\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "51fc55cc1c87704d",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 28 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 364 = 360\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "364",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 28,
+     "v0": 0,
+     "v1": 26
+    },
+    {
+     "shape": "flattening",
+     "t0": 28,
+     "t1": "42",
+     "v0": 26,
+     "v1": "143/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "42",
+     "t1": "322/5",
+     "v0": "143/5",
+     "v1": "143/5"
+    },
+    {
+     "shape": "steepening",
+     "t0": "322/5",
+     "t1": "434/5",
+     "v0": "143/5",
+     "v1": 0
+    }
+   ],
+   "t": 28,
+   "v": 26,
+   "vehicle": "car"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "90"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1d32bd73269d6353",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 10 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 10 \\times 18",
+      "= 90\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1d32bd73269d6353",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 10 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 90\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "90",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 10,
+     "v0": 0,
+     "v1": 18
+    },
+    {
+     "shape": "flattening",
+     "t0": 10,
+     "t1": "16",
+     "v0": 18,
+     "v1": "108/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "16",
+     "t1": "26",
+     "v0": "108/5",
+     "v1": "108/5"
+    },
+    {
+     "shape": "steepening",
+     "t0": "26",
+     "t1": "36",
+     "v0": "108/5",
+     "v1": 0
+    }
+   ],
+   "t": 10,
+   "v": 18,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "54"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "6355df8ff3fb412d",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 9 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 9 \\times 12",
+      "= 54\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "6355df8ff3fb412d",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 9 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 54\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "54",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 9,
+     "v0": 0,
+     "v1": 12
+    },
+    {
+     "shape": "flattening",
+     "t0": 9,
+     "t1": "153/10",
+     "v0": 12,
+     "v1": "15"
+    },
+    {
+     "shape": "straight",
+     "t0": "153/10",
+     "t1": "99/5",
+     "v0": "15",
+     "v1": "15"
+    },
+    {
+     "shape": "steepening",
+     "t0": "99/5",
+     "t1": "279/10",
+     "v0": "15",
+     "v1": 0
+    }
+   ],
+   "t": 9,
+   "v": 12,
+   "vehicle": "car"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('decreasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'decreasing deceleration'}), multi=False))",
+   "203"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "426fe6b2631cfad9",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 29 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 29 \\times 14",
+      "= 203 = 200\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "426fe6b2631cfad9",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 29 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 203 = 200\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "decreasing deceleration"
+     ],
+     "options": [
+      "decreasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "203",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 29,
+     "v0": 0,
+     "v1": 14
+    },
+    {
+     "shape": "flattening",
+     "t0": 29,
+     "t1": "377/10",
+     "v0": 14,
+     "v1": "161/10"
+    },
+    {
+     "shape": "straight",
+     "t0": "377/10",
+     "t1": "319/5",
+     "v0": "161/10",
+     "v1": "161/10"
+    },
+    {
+     "shape": "flattening",
+     "t0": "319/5",
+     "t1": "841/10",
+     "v0": "161/10",
+     "v1": 0
+    }
+   ],
+   "t": 29,
+   "v": 14,
+   "vehicle": "car"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "459/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "591d48392aef439b",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 27 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 27 \\times 17",
+      "= 229{,}5 = 230\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "591d48392aef439b",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 27 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 229{,}5 = 230\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "459/2",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 27,
+     "v0": 0,
+     "v1": 17
+    },
+    {
+     "shape": "flattening",
+     "t0": 27,
+     "t1": "189/5",
+     "v0": 17,
+     "v1": "187/10"
+    },
+    {
+     "shape": "straight",
+     "t0": "189/5",
+     "t1": "513/10",
+     "v0": "187/10",
+     "v1": "187/10"
+    },
+    {
+     "shape": "steepening",
+     "t0": "513/10",
+     "t1": "324/5",
+     "v0": "187/10",
+     "v1": 0
+    }
+   ],
+   "t": 27,
+   "v": 17,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('constant acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'constant deceleration'}), multi=False))",
+   "493/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "768b0458e8dd311a",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 17 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 17 \\times 29",
+      "= 246{,}5 = 250\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "768b0458e8dd311a",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>constant deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 17 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 246{,}5 = 250\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant deceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "493/2",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 17,
+     "v0": 0,
+     "v1": 29
+    },
+    {
+     "shape": "flattening",
+     "t0": 17,
+     "t1": "119/5",
+     "v0": 29,
+     "v1": "667/20"
+    },
+    {
+     "shape": "straight",
+     "t0": "119/5",
+     "t1": "204/5",
+     "v0": "667/20",
+     "v1": "667/20"
+    },
+    {
+     "shape": "straight",
+     "t0": "204/5",
+     "t1": "238/5",
+     "v0": "667/20",
+     "v1": 0
+    }
+   ],
+   "t": 17,
+   "v": 29,
+   "vehicle": "car"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "154"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b1e1dee370cf0008",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 28 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 28 \\times 11",
+      "= 154 = 150\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b1e1dee370cf0008",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 28 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 154 = 150\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "154",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 28,
+     "v0": 0,
+     "v1": 11
+    },
+    {
+     "shape": "flattening",
+     "t0": 28,
+     "t1": "196/5",
+     "v0": 11,
+     "v1": "253/20"
+    },
+    {
+     "shape": "straight",
+     "t0": "196/5",
+     "t1": "364/5",
+     "v0": "253/20",
+     "v1": "253/20"
+    },
+    {
+     "shape": "steepening",
+     "t0": "364/5",
+     "t1": "476/5",
+     "v0": "253/20",
+     "v1": 0
+    }
+   ],
+   "t": 28,
+   "v": 11,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "250"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "3ed3d8648a259dd2",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 25 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 25 \\times 20",
+      "= 250\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "3ed3d8648a259dd2",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 25 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 250\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "250",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 25,
+     "v0": 0,
+     "v1": 20
+    },
+    {
+     "shape": "flattening",
+     "t0": 25,
+     "t1": "75/2",
+     "v0": 20,
+     "v1": "24"
+    },
+    {
+     "shape": "straight",
+     "t0": "75/2",
+     "t1": "105/2",
+     "v0": "24",
+     "v1": "24"
+    },
+    {
+     "shape": "steepening",
+     "t0": "105/2",
+     "t1": "125/2",
+     "v0": "24",
+     "v1": 0
+    }
+   ],
+   "t": 25,
+   "v": 20,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "112"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "abab21e23960ec11",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 8 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 8 \\times 28",
+      "= 112 = 110\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "abab21e23960ec11",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 8 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 112 = 110\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "112",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 8,
+     "v0": 0,
+     "v1": 28
+    },
+    {
+     "shape": "flattening",
+     "t0": 8,
+     "t1": "68/5",
+     "v0": 28,
+     "v1": "182/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "68/5",
+     "t1": "88/5",
+     "v0": "182/5",
+     "v1": "182/5"
+    },
+    {
+     "shape": "steepening",
+     "t0": "88/5",
+     "t1": "108/5",
+     "v0": "182/5",
+     "v1": 0
+    }
+   ],
+   "t": 8,
+   "v": 28,
+   "vehicle": "car"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('decreasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'decreasing deceleration'}), multi=False))",
+   "77"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d9797bb0e9928c35",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 22 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 22 \\times 7",
+      "= 77\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d9797bb0e9928c35",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 22 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 77\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "decreasing deceleration"
+     ],
+     "options": [
+      "decreasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "77",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 22,
+     "v0": 0,
+     "v1": 7
+    },
+    {
+     "shape": "flattening",
+     "t0": 22,
+     "t1": "187/5",
+     "v0": 7,
+     "v1": "91/10"
+    },
+    {
+     "shape": "straight",
+     "t0": "187/5",
+     "t1": "264/5",
+     "v0": "91/10",
+     "v1": "91/10"
+    },
+    {
+     "shape": "flattening",
+     "t0": "264/5",
+     "t1": "308/5",
+     "v0": "91/10",
+     "v1": 0
+    }
+   ],
+   "t": 22,
+   "v": 7,
+   "vehicle": "bus"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('decreasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'decreasing deceleration'}), multi=False))",
+   "138"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "33b11a2a6afc8402",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 12 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 12 \\times 23",
+      "= 138 = 140\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "33b11a2a6afc8402",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 12 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 138 = 140\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "decreasing deceleration"
+     ],
+     "options": [
+      "decreasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "138",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 12,
+     "v0": 0,
+     "v1": 23
+    },
+    {
+     "shape": "flattening",
+     "t0": 12,
+     "t1": "84/5",
+     "v0": 23,
+     "v1": "529/20"
+    },
+    {
+     "shape": "straight",
+     "t0": "84/5",
+     "t1": "156/5",
+     "v0": "529/20",
+     "v1": "529/20"
+    },
+    {
+     "shape": "flattening",
+     "t0": "156/5",
+     "t1": "198/5",
+     "v0": "529/20",
+     "v1": 0
+    }
+   ],
+   "t": 12,
+   "v": 23,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "84"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "b753b5083b1cc823",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 12 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 12 \\times 14",
+      "= 84\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "b753b5083b1cc823",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 12 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 84\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "84",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 12,
+     "v0": 0,
+     "v1": 14
+    },
+    {
+     "shape": "flattening",
+     "t0": 12,
+     "t1": "108/5",
+     "v0": 14,
+     "v1": "35/2"
+    },
+    {
+     "shape": "straight",
+     "t0": "108/5",
+     "t1": "168/5",
+     "v0": "35/2",
+     "v1": "35/2"
+    },
+    {
+     "shape": "steepening",
+     "t0": "168/5",
+     "t1": "198/5",
+     "v0": "35/2",
+     "v1": 0
+    }
+   ],
+   "t": 12,
+   "v": 14,
+   "vehicle": "car"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "156"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1a6fa581b377b330",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 24 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 24 \\times 13",
+      "= 156 = 160\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1a6fa581b377b330",
+   "instruction": "The graph shows how the speed of a train changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the train between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 24 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 156 = 160\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "156",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 24,
+     "v0": 0,
+     "v1": 13
+    },
+    {
+     "shape": "flattening",
+     "t0": 24,
+     "t1": "36",
+     "v0": 13,
+     "v1": "143/10"
+    },
+    {
+     "shape": "straight",
+     "t0": "36",
+     "t1": "60",
+     "v0": "143/10",
+     "v1": "143/10"
+    },
+    {
+     "shape": "steepening",
+     "t0": "60",
+     "t1": "84",
+     "v0": "143/10",
+     "v1": 0
+    }
+   ],
+   "t": 24,
+   "v": 13,
+   "vehicle": "train"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "345"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "34085204cf00519c",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 30 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 30 \\times 23",
+      "= 345 = 350\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "34085204cf00519c",
+   "instruction": "The graph shows how the speed of a car changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the car between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 30 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 345 = 350\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "345",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 30,
+     "v0": 0,
+     "v1": 23
+    },
+    {
+     "shape": "flattening",
+     "t0": 30,
+     "t1": "48",
+     "v0": 23,
+     "v1": "138/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "48",
+     "t1": "57",
+     "v0": "138/5",
+     "v1": "138/5"
+    },
+    {
+     "shape": "steepening",
+     "t0": "57",
+     "t1": "69",
+     "v0": "138/5",
+     "v1": 0
+    }
+   ],
+   "t": 30,
+   "v": 23,
+   "vehicle": "car"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('decreasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'decreasing deceleration'}), multi=False))",
+   "135/2"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "cac7a9f0eb157d33",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 15 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 15 \\times 9",
+      "= 67{,}5 = 68\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "cac7a9f0eb157d33",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 15 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 67{,}5 = 68\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "decreasing deceleration"
+     ],
+     "options": [
+      "decreasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "135/2",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 15,
+     "v0": 0,
+     "v1": 9
+    },
+    {
+     "shape": "flattening",
+     "t0": 15,
+     "t1": "27",
+     "v0": 9,
+     "v1": "99/10"
+    },
+    {
+     "shape": "straight",
+     "t0": "27",
+     "t1": "33",
+     "v0": "99/10",
+     "v1": "99/10"
+    },
+    {
+     "shape": "flattening",
+     "t0": "33",
+     "t1": "48",
+     "v0": "99/10",
+     "v1": 0
+    }
+   ],
+   "t": 15,
+   "v": 9,
+   "vehicle": "bus"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('increasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'increasing deceleration'}), multi=False))",
+   "96"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "76ba66323f8cfdd8",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 12 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 12 \\times 16",
+      "= 96\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "76ba66323f8cfdd8",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>increasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 12 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 96\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "increasing deceleration"
+     ],
+     "options": [
+      "increasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "96",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 12,
+     "v0": 0,
+     "v1": 16
+    },
+    {
+     "shape": "flattening",
+     "t0": 12,
+     "t1": "84/5",
+     "v0": 16,
+     "v1": "88/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "84/5",
+     "t1": "102/5",
+     "v0": "88/5",
+     "v1": "88/5"
+    },
+    {
+     "shape": "steepening",
+     "t0": "102/5",
+     "t1": "126/5",
+     "v0": "88/5",
+     "v1": 0
+    }
+   ],
+   "t": 12,
+   "v": 16,
+   "vehicle": "bus"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "(Blank(options=('constant acceleration', 'increasing acceleration', 'decreasing acceleration', 'constant deceleration'), accepted=frozenset({'constant acceleration'}), multi=False), Blank(options=('at rest', 'constant speed', 'constant acceleration', 'constant deceleration'), accepted=frozenset({'constant speed'}), multi=False), Blank(options=('decreasing acceleration', 'constant deceleration', 'increasing deceleration', 'decreasing deceleration'), accepted=frozenset({'decreasing deceleration'}), multi=False))",
+   "228"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "91df9dfebee7b7bc",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "A to B: <b>constant acceleration</b>",
+      "C to D: <b>constant speed</b>",
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 19 s.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{distance} = \\text{area under the graph}",
+      "= \\tfrac{1}{2} \\times 19 \\times 24",
+      "= 228 = 230\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "91df9dfebee7b7bc",
+   "instruction": "The graph shows how the speed of a bus changes during a journey.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "Describe the motion of the bus between each pair of points.",
+     "marks": 3,
+     "memo_steps": [
+      "D to E: <b>decreasing deceleration</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Calculate the distance travelled between time = 0 and time = 19 s.",
+     "marks": 2,
+     "memo_steps": [
+      "= 228 = 230\\ \\text{m}"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "blanks": [
+    {
+     "accepted": [
+      "constant acceleration"
+     ],
+     "options": [
+      "constant acceleration",
+      "increasing acceleration",
+      "decreasing acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "constant speed"
+     ],
+     "options": [
+      "at rest",
+      "constant speed",
+      "constant acceleration",
+      "constant deceleration"
+     ]
+    },
+    {
+     "accepted": [
+      "decreasing deceleration"
+     ],
+     "options": [
+      "decreasing acceleration",
+      "constant deceleration",
+      "increasing deceleration",
+      "decreasing deceleration"
+     ]
+    }
+   ],
+   "distance": "228",
+   "segments": [
+    {
+     "shape": "straight",
+     "t0": 0,
+     "t1": 19,
+     "v0": 0,
+     "v1": 24
+    },
+    {
+     "shape": "flattening",
+     "t0": 19,
+     "t1": "57/2",
+     "v0": 24,
+     "v1": "138/5"
+    },
+    {
+     "shape": "straight",
+     "t0": "57/2",
+     "t1": "38",
+     "v0": "138/5",
+     "v1": "138/5"
+    },
+    {
+     "shape": "flattening",
+     "t0": "38",
+     "t1": "57",
+     "v0": "138/5",
+     "v1": 0
+    }
+   ],
+   "t": 19,
+   "v": 24,
+   "vehicle": "bus"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "blanks"
+   },
+   {
+    "accept": "rounds_to",
+    "kind": "rounded_equality",
+    "marks_possible": 2,
+    "param_key": "distance",
+    "sf": 2
+   }
+  ]
+ }
+}
