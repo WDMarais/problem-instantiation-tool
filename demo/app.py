@@ -95,6 +95,8 @@ from worksheets.paper import (
     render_paper_html,
     select_parts,
 )
+from worksheets.practice_sets import LIVE as LIVE_WORKSHEETS
+from worksheets.practice_sets import TITLES as WORKSHEET_TITLES
 from worksheets.practice_sets import UnknownWorksheetError, worksheet
 
 MAX_SEED = 9999  # a paper prints its seed as a four-digit ID
@@ -350,6 +352,14 @@ _SHEET_SECTIONS = (
     ("Functions", "func_", "free"),
 )
 _PAPER_TIER = "free"
+_WORKSHEET_TIER = "free"
+# what a worksheet's menu button shows beside its title, as a sheet's does
+_WORKSHEET_FORMS = {
+    "logarithms": r"\log_b x",
+    "function_kinds": r"f(x)",
+    "inverses": r"f^{-1}(x)",
+    "hyperbolas": r"y = \tfrac{a}{x}",
+}
 
 
 def _check_sheet(name: str) -> None:
@@ -375,7 +385,7 @@ def _paper_spec(pid: str) -> PaperSpec:
 
 
 def _worksheet_spec(name: str) -> PaperSpec:
-    if not DRAFTS:
+    if not DRAFTS and name not in LIVE_WORKSHEETS:
         raise HTTPException(404, f"no worksheet {name!r}")
     try:
         return worksheet(name)
@@ -500,7 +510,8 @@ def paper_page(
 def practice_worksheet(
     name: str, seed: Seed = None, memo: MemoSetting = "1", parts: Parts = None
 ) -> Response:
-    """A practice worksheet on one topic (a draft: worksheets/practice_sets.py)."""
+    """A practice worksheet on one topic (worksheets/practice_sets.py; a draft unless
+    it is in LIVE)."""
     spec = _worksheet_spec(name)
     if seed is None:
         if parts:
@@ -983,6 +994,19 @@ def paper_class_set(pid: str, seed: Seed = None) -> Response:
     spec = _paper_spec(pid)
     if seed is None:
         return _pin(f"/classset/paper/{pid}")
+    return _class_set_of(f"paper/{pid}", pid, spec, seed)
+
+
+@app.get("/classset/worksheet/{name}")
+def worksheet_class_set(name: str, seed: Seed = None) -> Response:
+    spec = _worksheet_spec(name)
+    if seed is None:
+        return _pin(f"/classset/worksheet/{name}")
+    return _class_set_of(f"worksheet/{name}", name, spec, seed)
+
+
+def _class_set_of(doc: str, pid: str, spec: PaperSpec, seed: int) -> Response:
+    """Four students' copies of a paper or worksheet, question by question."""
     seeds = _class_seeds(seed)
     # generated questions only: a static one is the same text for everyone
     papers = [
@@ -1002,7 +1026,7 @@ def paper_class_set(pid: str, seed: Seed = None) -> Response:
         rows.append((label, [_question_cell(rs, ask=not shared) for rs in slots]))
     return HTMLResponse(
         _class_set_page(
-            f"paper/{pid}",
+            doc,
             spec.title,
             "Every generated question and its memo answer",
             seeds,
@@ -1507,6 +1531,14 @@ def _menu_html() -> str:
             data = _make_sheet(name)(seed=1)  # only its labels are used
             buttons.append(_button(f"sheet/{name}", f"${data.form}$", data.title))
         sheets.append(_section(heading, tier, buttons))
+    worksheets = [n for n in WORKSHEET_TITLES if DRAFTS or n in LIVE_WORKSHEETS]
+    if worksheets:
+        buttons = [
+            _button(f"worksheet/{n}", f"${_WORKSHEET_FORMS.get(n, '')}$", title)
+            for n in worksheets
+            if (title := WORKSHEET_TITLES[n])
+        ]
+        sheets.append(_section("Practice worksheets", _WORKSHEET_TIER, buttons))
     return prerender_body(
         '<div class="menu-col">'
         + papers

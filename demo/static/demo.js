@@ -38,7 +38,7 @@ function show(nextDoc, nextSeed, nextView = view) {
   seed = nextSeed;
   view = nextView;
   const cls = view === 'class';
-  const memoArg = memo !== '1' && doc.startsWith('paper/') ? `&memo=${memo}` : '';
+  const memoArg = memo !== '1' && /^(paper|worksheet)\//.test(doc) ? `&memo=${memo}` : '';
   const src = cls ? `/classset/${doc}?seed=${seed}` : `/${doc}?seed=${seed}${memoArg}`;
   docs.forEach(b => b.setAttribute('aria-current', String(b.dataset.doc === doc)));
   // the chooser names what's shown, in the menu's own (already typeset) words
