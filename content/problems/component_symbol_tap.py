@@ -3,12 +3,13 @@
 circuit symbol stands for, from four names.
 
 The method is one recall: the symbol's shape names it (the 0625 syllabus
-(2026-2028), its list of electrical symbols). The source asks for one component
-in a circuit, in words; here the symbol is drawn alone and four names are
-offered, the others mostly symbols that look like it (boxes on a wire, circles on
-a wire, diodes, cells), which is the confusion the item is for. The source's
-component, the fuse, is one of the draws. The draw is the symbol, the three
-other names and their order. Every draw is well posed. One mark.
+(2026-2028), its list of electrical symbols). The source asks for one component in a
+circuit, and its paper slot is ``sensor_relay_tap``'s; here, for practice over every
+symbol, the symbol is drawn alone and four names are offered, the others mostly
+symbols that look like it (boxes on a wire, circles on a wire, diodes, cells), which
+is the confusion the item is for. The source's component, the fuse, is one of the
+draws. The draw is the symbol, the three other names and their order. Every draw is
+well posed. One mark.
 """
 
 from __future__ import annotations

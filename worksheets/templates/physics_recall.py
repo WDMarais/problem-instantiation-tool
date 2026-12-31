@@ -31,11 +31,13 @@ from content.problems.vector_definition_tap import vector_definition_tap
 from content.problems.vector_quantity_pick import vector_quantity_pick
 from render.cartesian import CartesianScene, Polyline, render_scene
 from render.cartesian import Point as ScenePoint
+from render.circuit import sensor_relay_svg
 from render.circuit_symbols import symbol_svg
 from worksheets.cards import ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.items import Taps
 from worksheets.registration import registers
+from worksheets.templates._compound import PartSpec, PartText, compose_parts
 
 
 @registers(vector_quantity_pick)
@@ -267,25 +269,57 @@ def template_power_station_tap(
     )
 
 
+def _relay_component(p: dict) -> PartText:
+    taps = Taps.of(p, sensor_relay_tap.verifier_spec, leads=[""], part="component")
+    return PartText("Name component X.", taps.memo_lines(), response=taps)
+
+
+def _relay_why(p: dict) -> PartText:
+    short, _, change, _ = SENSORS[p["sensor"]]
+    taps = Taps.of(
+        p,
+        sensor_relay_tap.verifier_spec,
+        leads=[
+            f"When {change}, the",
+            f"of the {short}",
+            "This makes the p.d. across the",
+            "The magnetic field of the coil",
+            "The coil attracts the",
+        ],
+        tails=["", ".", "increase.", ".", ", and this turns the lamp on."],
+        part="why",
+    )
+    return PartText(
+        f"The lamp comes on when {change}. Complete the sentences to explain why, "
+        "using resistance and potential difference (p.d.).",
+        taps.memo_lines(),
+        response=taps,
+    )
+
+
+SENSOR_RELAY_PARTS = (
+    PartSpec("component", _relay_component, 1),
+    PartSpec("why", _relay_why, 3),
+)
+
+
 @registers(sensor_relay_tap)
 def template_sensor_relay_tap(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
-    """Complete why a sensor and a relay switch a lamp on (0625 2026 May/June
-    P42 8(b)(ii)). The memo gives the three words, a mark each."""
-    short, first, change = SENSORS[params["sensor"]]
-    return _gaps(
-        sensor_relay_tap,
-        params,
-        f"{first} and the coil of a relay are connected in series with a battery. "
-        "The relay's switch is in a separate circuit with a lamp. When "
-        f"{change}, the lamp comes on. Complete the sentences to explain why.",
-        [
-            f"The resistance of the {short}",
-            "The current in the relay coil increases, so its magnetic field gets",
-            "The coil attracts the",
-        ],
-        [".", ".", ", which closes and lights the lamp."],
+    """Compound card on one drawn circuit (0625 2026 May/June P42 8(b)(i) and
+    (ii)): name a component from its symbol, then complete why a sensor and a relay
+    switch a lamp on. The memo gives the name, then a line for each mark."""
+    _, first, _, symbol = SENSORS[params["sensor"]]
+    return ProblemCard(
+        instruction=(
+            f"The circuit has {first}, a component X and a relay. The relay's coil "
+            "is in one circuit and its switch is in another, with a lamp."
+        ),
+        display_math="",
+        worked_steps=[],
+        graph_svg=sensor_relay_svg(symbol, params["x"]),
+        subparts=compose_parts(SENSOR_RELAY_PARTS, sensor_relay_tap, params, detail),
     )
 
 
@@ -365,8 +399,8 @@ def template_speed_time_motion_tap(
 def template_component_symbol_tap(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
-    """Name the component a circuit symbol stands for, from four (0625 2026
-    May/June P42 8(b)(i)). The memo names the component."""
+    """Name the component a circuit symbol stands for, from four: 0625
+    2026 May/June P42 8(b)(i)'s recall over every symbol. The memo names it."""
     taps = Taps.of(params, component_symbol_tap.verifier_spec, leads=[""])
     return ProblemCard(
         instruction="Which component does this circuit symbol stand for?",

@@ -5298,23 +5298,13 @@ _C0625_P42 = PaperSpec(
         # 8 — fields and a sensor circuit; 8(a)(ii), field lines, is a placeholder.
         PaperSlot("8(a)(i)", 2, "define a field", problem_id="field_definition_tap"),
         PaperSlot("8(a)(ii)", 2, "field lines to draw", static=Placeholder()),
-        # STAND-IN: the source names a component in its circuit; ours draws the
-        # symbol alone and offers four names.
+        # (b)(i) and (ii) share one drawn circuit, as the source's do.
         PaperSlot(
-            "8(b)(i)",
-            1,
-            "name a component from its symbol",
-            problem_id="component_symbol_tap",
-            stand_in="figure",
-        ),
-        # STAND-IN: the source's circuit is drawn; ours is described in words, and
-        # the sensor may be an LDR as well as the source's thermistor.
-        PaperSlot(
-            "8(b)(ii)",
-            3,
-            "how a sensor switches a relay",
+            "8(b)",
+            4,
+            "a sensor circuit: name a component, how it switches a relay",
             problem_id="sensor_relay_tap",
-            stand_in="given",
+            parts=(PartPick("component", 1, "(i)"), PartPick("why", 3, "(ii)")),
         ),
         PaperSlot(
             "8(b)(iii)",
