@@ -14,9 +14,11 @@ from .choices import (
     ChoiceAttemptError,
     ChoiceSpecError,
     blanks_of,
+    check_groups,
     check_thresholds,
     count_right,
     full_count,
+    groups_right,
     marks_for,
 )
 from .clock import (
@@ -852,13 +854,20 @@ class _StepSpec:
             "reason_marks", self.marks_possible - self.value_marks
         )
         # choices: the blanks (problem_instantiation_tool.choices), and the counts
-        # each mark needs where it isn't one mark per right pick
+        # each mark needs where it isn't one mark per right pick, or the groups of
+        # blanks that share a mark
         self.thresholds: tuple[int, ...] | None = None
+        self.groups: tuple[tuple[int, ...], ...] | None = None
         if self.kind == "choices":
             self.canonical = blanks_of(canonical)
             raw = spec_dict.get("thresholds")
             self.thresholds = None if raw is None else tuple(raw)
             check_thresholds(self.thresholds, self.marks_possible)
+            split = spec_dict.get("groups")
+            self.groups = None if split is None else tuple(tuple(g) for g in split)
+            check_groups(self.groups, self.canonical, self.marks_possible)
+            if self.groups is not None and self.thresholds is not None:
+                raise ChoiceSpecError("a choices step has groups or thresholds")
             needs = self.thresholds[-1] if self.thresholds else self.marks_possible
             if needs > full_count(self.canonical):
                 raise ChoiceSpecError(
@@ -1060,9 +1069,12 @@ def _rate_submitted_step(
             )
         try:
             count = count_right(spec.canonical, student_value)
+            if spec.groups is None:
+                marks = marks_for(count, spec.marks_possible, spec.thresholds)
+            else:
+                marks = groups_right(spec.canonical, student_value, spec.groups)
         except ChoiceAttemptError as exc:
             raise AttemptValidationError(step_index, exc.reason) from exc
-        marks = marks_for(count, spec.marks_possible, spec.thresholds)
         if count == full_count(spec.canonical) and marks == spec.marks_possible:
             return MistakeType.correct, marks
         return MistakeType.computation_error, marks

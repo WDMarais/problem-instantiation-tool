@@ -1,0 +1,4862 @@
+{
+ "0": {
+  "canonicals": [
+   "(Blank(options=('fixed resistor', 'light-dependent resistor', 'variable resistor', 'fuse'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('e.m.f.', 'resistance', 'charge'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'decreases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'relay coil', 'thermistor'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('stays the same', 'gets weaker', 'gets stronger'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('supply', 'switch', 'thermistor', 'lamp'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1f74c8ab20713f18",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1f74c8ab20713f18",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "fixed resistor",
+      "light-dependent resistor",
+      "variable resistor",
+      "fuse"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "e.m.f.",
+      "resistance",
+      "charge"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "relay coil",
+      "thermistor"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "stays the same",
+      "gets weaker",
+      "gets stronger"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "supply",
+      "switch",
+      "thermistor",
+      "lamp"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "(Blank(options=('variable resistor', 'thermistor', 'fixed resistor', 'heater'), accepted=frozenset({'variable resistor'}), multi=False),)",
+   "(Blank(options=('resistance', 'charge', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'stays the same', 'decreases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'relay coil', 'LDR'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'stays the same', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('LDR', 'lamp', 'supply', 'switch'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "variable resistor"
+     ],
+     "options": [
+      "variable resistor",
+      "thermistor",
+      "fixed resistor",
+      "heater"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "resistance",
+      "charge",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "stays the same",
+      "decreases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "relay coil",
+      "LDR"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "stays the same",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "LDR",
+      "lamp",
+      "supply",
+      "switch"
+     ]
+    }
+   ],
+   "x": "variable resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "(Blank(options=('fixed resistor', 'fuse', 'variable resistor', 'heater'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('e.m.f.', 'resistance', 'charge'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('stays the same', 'increases', 'decreases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'relay coil', 'LDR'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('stays the same', 'gets weaker', 'gets stronger'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('supply', 'LDR', 'lamp', 'switch'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "fixed resistor",
+      "fuse",
+      "variable resistor",
+      "heater"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "e.m.f.",
+      "resistance",
+      "charge"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "stays the same",
+      "increases",
+      "decreases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "relay coil",
+      "LDR"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "stays the same",
+      "gets weaker",
+      "gets stronger"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "supply",
+      "LDR",
+      "lamp",
+      "switch"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "(Blank(options=('variable resistor', 'fixed resistor', 'light-dependent resistor', 'heater'), accepted=frozenset({'variable resistor'}), multi=False),)",
+   "(Blank(options=('charge', 'resistance', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('stays the same', 'increases', 'decreases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'relay coil', 'thermistor'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets weaker', 'stays the same', 'gets stronger'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('supply', 'switch', 'lamp', 'thermistor'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "fc63ffd23768ef84",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "fc63ffd23768ef84",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "variable resistor"
+     ],
+     "options": [
+      "variable resistor",
+      "fixed resistor",
+      "light-dependent resistor",
+      "heater"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "resistance",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "stays the same",
+      "increases",
+      "decreases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "relay coil",
+      "thermistor"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets weaker",
+      "stays the same",
+      "gets stronger"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "supply",
+      "switch",
+      "lamp",
+      "thermistor"
+     ]
+    }
+   ],
+   "x": "variable resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "(Blank(options=('light-dependent resistor', 'variable resistor', 'fuse', 'fixed resistor'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('resistance', 'e.m.f.', 'charge'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'decreases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('thermistor', 'relay coil', 'supply'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets weaker', 'gets stronger', 'stays the same'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('supply', 'switch', 'lamp', 'thermistor'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1f74c8ab20713f18",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1f74c8ab20713f18",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "light-dependent resistor",
+      "variable resistor",
+      "fuse",
+      "fixed resistor"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "resistance",
+      "e.m.f.",
+      "charge"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "thermistor",
+      "relay coil",
+      "supply"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets weaker",
+      "gets stronger",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "supply",
+      "switch",
+      "lamp",
+      "thermistor"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "(Blank(options=('variable resistor', 'fuse', 'fixed resistor', 'light-dependent resistor'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('charge', 'e.m.f.', 'resistance'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'decreases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('relay coil', 'thermistor', 'supply'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('stays the same', 'gets weaker', 'gets stronger'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('thermistor', 'switch', 'supply', 'lamp'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1f74c8ab20713f18",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1f74c8ab20713f18",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "variable resistor",
+      "fuse",
+      "fixed resistor",
+      "light-dependent resistor"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "e.m.f.",
+      "resistance"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "relay coil",
+      "thermistor",
+      "supply"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "stays the same",
+      "gets weaker",
+      "gets stronger"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "thermistor",
+      "switch",
+      "supply",
+      "lamp"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "(Blank(options=('thermistor', 'variable resistor', 'fuse', 'heater'), accepted=frozenset({'variable resistor'}), multi=False),)",
+   "(Blank(options=('resistance', 'charge', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('decreases', 'stays the same', 'increases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('relay coil', 'LDR', 'supply'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('stays the same', 'gets stronger', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('LDR', 'lamp', 'switch', 'supply'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "variable resistor"
+     ],
+     "options": [
+      "thermistor",
+      "variable resistor",
+      "fuse",
+      "heater"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "resistance",
+      "charge",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "decreases",
+      "stays the same",
+      "increases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "relay coil",
+      "LDR",
+      "supply"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "stays the same",
+      "gets stronger",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "LDR",
+      "lamp",
+      "switch",
+      "supply"
+     ]
+    }
+   ],
+   "x": "variable resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "(Blank(options=('fixed resistor', 'heater', 'thermistor', 'fuse'), accepted=frozenset({'fuse'}), multi=False),)",
+   "(Blank(options=('resistance', 'charge', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'stays the same', 'decreases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('relay coil', 'supply', 'LDR'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'gets weaker', 'stays the same'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('switch', 'LDR', 'lamp', 'supply'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e2c32b3aec25590b",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e2c32b3aec25590b",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fuse"
+     ],
+     "options": [
+      "fixed resistor",
+      "heater",
+      "thermistor",
+      "fuse"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "resistance",
+      "charge",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "stays the same",
+      "decreases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "relay coil",
+      "supply",
+      "LDR"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "gets weaker",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "switch",
+      "LDR",
+      "lamp",
+      "supply"
+     ]
+    }
+   ],
+   "x": "fuse"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "(Blank(options=('light-dependent resistor', 'fixed resistor', 'fuse', 'heater'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('resistance', 'e.m.f.', 'charge'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'stays the same', 'decreases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'thermistor', 'relay coil'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'stays the same', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('switch', 'thermistor', 'supply', 'lamp'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1f74c8ab20713f18",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1f74c8ab20713f18",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "light-dependent resistor",
+      "fixed resistor",
+      "fuse",
+      "heater"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "resistance",
+      "e.m.f.",
+      "charge"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "stays the same",
+      "decreases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "thermistor",
+      "relay coil"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "stays the same",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "switch",
+      "thermistor",
+      "supply",
+      "lamp"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "(Blank(options=('fuse', 'variable resistor', 'fixed resistor', 'light-dependent resistor'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('e.m.f.', 'charge', 'resistance'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('decreases', 'increases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('relay coil', 'supply', 'thermistor'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'gets weaker', 'stays the same'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('thermistor', 'switch', 'supply', 'lamp'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "1f74c8ab20713f18",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "1f74c8ab20713f18",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "fuse",
+      "variable resistor",
+      "fixed resistor",
+      "light-dependent resistor"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "e.m.f.",
+      "charge",
+      "resistance"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "decreases",
+      "increases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "relay coil",
+      "supply",
+      "thermistor"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "gets weaker",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "thermistor",
+      "switch",
+      "supply",
+      "lamp"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "(Blank(options=('fuse', 'variable resistor', 'fixed resistor', 'heater'), accepted=frozenset({'fuse'}), multi=False),)",
+   "(Blank(options=('e.m.f.', 'charge', 'resistance'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('decreases', 'stays the same', 'increases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'relay coil', 'LDR'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('stays the same', 'gets stronger', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'switch', 'LDR', 'supply'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e2c32b3aec25590b",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e2c32b3aec25590b",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fuse"
+     ],
+     "options": [
+      "fuse",
+      "variable resistor",
+      "fixed resistor",
+      "heater"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "e.m.f.",
+      "charge",
+      "resistance"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "decreases",
+      "stays the same",
+      "increases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "relay coil",
+      "LDR"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "stays the same",
+      "gets stronger",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "switch",
+      "LDR",
+      "supply"
+     ]
+    }
+   ],
+   "x": "fuse"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "(Blank(options=('variable resistor', 'fuse', 'fixed resistor', 'heater'), accepted=frozenset({'variable resistor'}), multi=False),)",
+   "(Blank(options=('charge', 'resistance', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('decreases', 'increases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'LDR', 'relay coil'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'stays the same', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('LDR', 'lamp', 'switch', 'supply'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "variable resistor"
+     ],
+     "options": [
+      "variable resistor",
+      "fuse",
+      "fixed resistor",
+      "heater"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "resistance",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "decreases",
+      "increases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "LDR",
+      "relay coil"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "stays the same",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "LDR",
+      "lamp",
+      "switch",
+      "supply"
+     ]
+    }
+   ],
+   "x": "variable resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "(Blank(options=('heater', 'fuse', 'fixed resistor', 'variable resistor'), accepted=frozenset({'fuse'}), multi=False),)",
+   "(Blank(options=('charge', 'resistance', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'decreases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('relay coil', 'supply', 'LDR'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'gets weaker', 'stays the same'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('switch', 'lamp', 'supply', 'LDR'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e2c32b3aec25590b",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e2c32b3aec25590b",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fuse"
+     ],
+     "options": [
+      "heater",
+      "fuse",
+      "fixed resistor",
+      "variable resistor"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "resistance",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "relay coil",
+      "supply",
+      "LDR"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "gets weaker",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "switch",
+      "lamp",
+      "supply",
+      "LDR"
+     ]
+    }
+   ],
+   "x": "fuse"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "(Blank(options=('heater', 'thermistor', 'variable resistor', 'fixed resistor'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('charge', 'e.m.f.', 'resistance'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('stays the same', 'increases', 'decreases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('relay coil', 'supply', 'LDR'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('stays the same', 'gets stronger', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('switch', 'supply', 'LDR', 'lamp'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "heater",
+      "thermistor",
+      "variable resistor",
+      "fixed resistor"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "e.m.f.",
+      "resistance"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "stays the same",
+      "increases",
+      "decreases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "relay coil",
+      "supply",
+      "LDR"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "stays the same",
+      "gets stronger",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "switch",
+      "supply",
+      "LDR",
+      "lamp"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "(Blank(options=('fuse', 'heater', 'fixed resistor', 'thermistor'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('charge', 'resistance', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'decreases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('LDR', 'supply', 'relay coil'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'stays the same', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'supply', 'LDR', 'switch'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "fuse",
+      "heater",
+      "fixed resistor",
+      "thermistor"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "resistance",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "LDR",
+      "supply",
+      "relay coil"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "stays the same",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "supply",
+      "LDR",
+      "switch"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "(Blank(options=('variable resistor', 'fuse', 'thermistor', 'fixed resistor'), accepted=frozenset({'fuse'}), multi=False),)",
+   "(Blank(options=('resistance', 'charge', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'stays the same', 'decreases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'relay coil', 'LDR'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('stays the same', 'gets stronger', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'switch', 'supply', 'LDR'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e2c32b3aec25590b",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e2c32b3aec25590b",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fuse"
+     ],
+     "options": [
+      "variable resistor",
+      "fuse",
+      "thermistor",
+      "fixed resistor"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "resistance",
+      "charge",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "stays the same",
+      "decreases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "relay coil",
+      "LDR"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "stays the same",
+      "gets stronger",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "switch",
+      "supply",
+      "LDR"
+     ]
+    }
+   ],
+   "x": "fuse"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "(Blank(options=('fuse', 'light-dependent resistor', 'fixed resistor', 'variable resistor'), accepted=frozenset({'fuse'}), multi=False),)",
+   "(Blank(options=('charge', 'e.m.f.', 'resistance'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('decreases', 'stays the same', 'increases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('thermistor', 'supply', 'relay coil'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'gets weaker', 'stays the same'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'supply', 'thermistor', 'switch'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "27172d0f01cc9943",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "27172d0f01cc9943",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fuse"
+     ],
+     "options": [
+      "fuse",
+      "light-dependent resistor",
+      "fixed resistor",
+      "variable resistor"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "e.m.f.",
+      "resistance"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "decreases",
+      "stays the same",
+      "increases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "thermistor",
+      "supply",
+      "relay coil"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "gets weaker",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "supply",
+      "thermistor",
+      "switch"
+     ]
+    }
+   ],
+   "x": "fuse"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "(Blank(options=('fuse', 'fixed resistor', 'variable resistor', 'light-dependent resistor'), accepted=frozenset({'variable resistor'}), multi=False),)",
+   "(Blank(options=('charge', 'resistance', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('decreases', 'increases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('thermistor', 'relay coil', 'supply'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'stays the same', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'supply', 'thermistor', 'switch'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "fc63ffd23768ef84",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "fc63ffd23768ef84",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "variable resistor"
+     ],
+     "options": [
+      "fuse",
+      "fixed resistor",
+      "variable resistor",
+      "light-dependent resistor"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "resistance",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "decreases",
+      "increases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "thermistor",
+      "relay coil",
+      "supply"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "stays the same",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "supply",
+      "thermistor",
+      "switch"
+     ]
+    }
+   ],
+   "x": "variable resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "(Blank(options=('heater', 'light-dependent resistor', 'variable resistor', 'fuse'), accepted=frozenset({'fuse'}), multi=False),)",
+   "(Blank(options=('resistance', 'e.m.f.', 'charge'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'stays the same', 'decreases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('thermistor', 'relay coil', 'supply'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'gets weaker', 'stays the same'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('switch', 'thermistor', 'supply', 'lamp'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "27172d0f01cc9943",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "27172d0f01cc9943",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fuse"
+     ],
+     "options": [
+      "heater",
+      "light-dependent resistor",
+      "variable resistor",
+      "fuse"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "resistance",
+      "e.m.f.",
+      "charge"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "stays the same",
+      "decreases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "thermistor",
+      "relay coil",
+      "supply"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "gets weaker",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "switch",
+      "thermistor",
+      "supply",
+      "lamp"
+     ]
+    }
+   ],
+   "x": "fuse"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "(Blank(options=('heater', 'variable resistor', 'fixed resistor', 'thermistor'), accepted=frozenset({'variable resistor'}), multi=False),)",
+   "(Blank(options=('charge', 'resistance', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('decreases', 'increases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'LDR', 'relay coil'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets weaker', 'gets stronger', 'stays the same'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'LDR', 'supply', 'switch'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "variable resistor"
+     ],
+     "options": [
+      "heater",
+      "variable resistor",
+      "fixed resistor",
+      "thermistor"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "resistance",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "decreases",
+      "increases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "LDR",
+      "relay coil"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets weaker",
+      "gets stronger",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "LDR",
+      "supply",
+      "switch"
+     ]
+    }
+   ],
+   "x": "variable resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "(Blank(options=('light-dependent resistor', 'fuse', 'fixed resistor', 'variable resistor'), accepted=frozenset({'variable resistor'}), multi=False),)",
+   "(Blank(options=('resistance', 'charge', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('decreases', 'stays the same', 'increases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'relay coil', 'thermistor'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets weaker', 'stays the same', 'gets stronger'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'supply', 'switch', 'thermistor'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "fc63ffd23768ef84",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "fc63ffd23768ef84",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "variable resistor"
+     ],
+     "options": [
+      "light-dependent resistor",
+      "fuse",
+      "fixed resistor",
+      "variable resistor"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "resistance",
+      "charge",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "decreases",
+      "stays the same",
+      "increases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "relay coil",
+      "thermistor"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets weaker",
+      "stays the same",
+      "gets stronger"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "supply",
+      "switch",
+      "thermistor"
+     ]
+    }
+   ],
+   "x": "variable resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "(Blank(options=('fuse', 'fixed resistor', 'variable resistor', 'thermistor'), accepted=frozenset({'variable resistor'}), multi=False),)",
+   "(Blank(options=('e.m.f.', 'resistance', 'charge'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'stays the same', 'decreases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'relay coil', 'LDR'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets weaker', 'stays the same', 'gets stronger'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('supply', 'LDR', 'switch', 'lamp'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "variable resistor"
+     ],
+     "options": [
+      "fuse",
+      "fixed resistor",
+      "variable resistor",
+      "thermistor"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "e.m.f.",
+      "resistance",
+      "charge"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "stays the same",
+      "decreases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "relay coil",
+      "LDR"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets weaker",
+      "stays the same",
+      "gets stronger"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "supply",
+      "LDR",
+      "switch",
+      "lamp"
+     ]
+    }
+   ],
+   "x": "variable resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "(Blank(options=('variable resistor', 'fixed resistor', 'fuse', 'thermistor'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('charge', 'e.m.f.', 'resistance'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('stays the same', 'decreases', 'increases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'relay coil', 'LDR'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'stays the same', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'switch', 'supply', 'LDR'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "variable resistor",
+      "fixed resistor",
+      "fuse",
+      "thermistor"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "e.m.f.",
+      "resistance"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "stays the same",
+      "decreases",
+      "increases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "relay coil",
+      "LDR"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "stays the same",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "switch",
+      "supply",
+      "LDR"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "(Blank(options=('thermistor', 'fuse', 'heater', 'variable resistor'), accepted=frozenset({'variable resistor'}), multi=False),)",
+   "(Blank(options=('resistance', 'e.m.f.', 'charge'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'decreases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'LDR', 'relay coil'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'gets weaker', 'stays the same'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'switch', 'supply', 'LDR'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "d21b34f5535a39d6",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "variable resistor"
+     ],
+     "options": [
+      "thermistor",
+      "fuse",
+      "heater",
+      "variable resistor"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "resistance",
+      "e.m.f.",
+      "charge"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "LDR",
+      "relay coil"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "gets weaker",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "switch",
+      "supply",
+      "LDR"
+     ]
+    }
+   ],
+   "x": "variable resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "(Blank(options=('variable resistor', 'fuse', 'fixed resistor', 'thermistor'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('charge', 'e.m.f.', 'resistance'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('decreases', 'stays the same', 'increases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('LDR', 'supply', 'relay coil'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'gets weaker', 'stays the same'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'LDR', 'switch', 'supply'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "variable resistor",
+      "fuse",
+      "fixed resistor",
+      "thermistor"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "e.m.f.",
+      "resistance"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "decreases",
+      "stays the same",
+      "increases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "LDR",
+      "supply",
+      "relay coil"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "gets weaker",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "LDR",
+      "switch",
+      "supply"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "(Blank(options=('fuse', 'heater', 'variable resistor', 'fixed resistor'), accepted=frozenset({'variable resistor'}), multi=False),)",
+   "(Blank(options=('charge', 'e.m.f.', 'resistance'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('decreases', 'stays the same', 'increases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'thermistor', 'relay coil'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets weaker', 'gets stronger', 'stays the same'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('thermistor', 'supply', 'switch', 'lamp'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "fc63ffd23768ef84",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "fc63ffd23768ef84",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "variable resistor"
+     ],
+     "options": [
+      "fuse",
+      "heater",
+      "variable resistor",
+      "fixed resistor"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "e.m.f.",
+      "resistance"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "decreases",
+      "stays the same",
+      "increases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "thermistor",
+      "relay coil"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets weaker",
+      "gets stronger",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "thermistor",
+      "supply",
+      "switch",
+      "lamp"
+     ]
+    }
+   ],
+   "x": "variable resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "(Blank(options=('fixed resistor', 'heater', 'variable resistor', 'fuse'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('resistance', 'charge', 'e.m.f.'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('stays the same', 'decreases', 'increases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('relay coil', 'supply', 'LDR'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('stays the same', 'gets weaker', 'gets stronger'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('supply', 'lamp', 'LDR', 'switch'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "fixed resistor",
+      "heater",
+      "variable resistor",
+      "fuse"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "resistance",
+      "charge",
+      "e.m.f."
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "stays the same",
+      "decreases",
+      "increases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "relay coil",
+      "supply",
+      "LDR"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "stays the same",
+      "gets weaker",
+      "gets stronger"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "supply",
+      "lamp",
+      "LDR",
+      "switch"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "(Blank(options=('heater', 'fixed resistor', 'light-dependent resistor', 'fuse'), accepted=frozenset({'fuse'}), multi=False),)",
+   "(Blank(options=('e.m.f.', 'resistance', 'charge'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'decreases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('thermistor', 'supply', 'relay coil'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'stays the same', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'supply', 'thermistor', 'switch'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "27172d0f01cc9943",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "27172d0f01cc9943",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fuse</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fuse"
+     ],
+     "options": [
+      "heater",
+      "fixed resistor",
+      "light-dependent resistor",
+      "fuse"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "e.m.f.",
+      "resistance",
+      "charge"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "thermistor",
+      "supply",
+      "relay coil"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "stays the same",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "supply",
+      "thermistor",
+      "switch"
+     ]
+    }
+   ],
+   "x": "fuse"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "(Blank(options=('heater', 'variable resistor', 'fuse', 'fixed resistor'), accepted=frozenset({'fixed resistor'}), multi=False),)",
+   "(Blank(options=('charge', 'e.m.f.', 'resistance'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('stays the same', 'decreases', 'increases'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('relay coil', 'supply', 'LDR'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'stays the same', 'gets weaker'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('lamp', 'switch', 'supply', 'LDR'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the light gets brighter, the <b>resistance</b> of the LDR <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "e20b731d7517bc83",
+   "instruction": "The circuit has an LDR (light-dependent resistor), a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>fixed resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the light gets brighter. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "fixed resistor"
+     ],
+     "options": [
+      "heater",
+      "variable resistor",
+      "fuse",
+      "fixed resistor"
+     ]
+    }
+   ],
+   "sensor": "ldr",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "charge",
+      "e.m.f.",
+      "resistance"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "stays the same",
+      "decreases",
+      "increases"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "relay coil",
+      "supply",
+      "LDR"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "stays the same",
+      "gets weaker"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "lamp",
+      "switch",
+      "supply",
+      "LDR"
+     ]
+    }
+   ],
+   "x": "fixed resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "(Blank(options=('fixed resistor', 'variable resistor', 'light-dependent resistor', 'fuse'), accepted=frozenset({'variable resistor'}), multi=False),)",
+   "(Blank(options=('resistance', 'e.m.f.', 'charge'), accepted=frozenset({'resistance'}), multi=False), Blank(options=('increases', 'decreases', 'stays the same'), accepted=frozenset({'decreases'}), multi=False), Blank(options=('supply', 'relay coil', 'thermistor'), accepted=frozenset({'relay coil'}), multi=False), Blank(options=('gets stronger', 'gets weaker', 'stays the same'), accepted=frozenset({'gets stronger'}), multi=False), Blank(options=('switch', 'thermistor', 'supply', 'lamp'), accepted=frozenset({'switch'}), multi=False))"
+  ],
+  "card": {
+   "display_math": "",
+   "graph_svg": "fc63ffd23768ef84",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "When the temperature rises, the <b>resistance</b> of the thermistor <b>decreases</b>.",
+      "This makes the p.d. across the <b>relay coil</b> increase. The magnetic field of the coil <b>gets stronger</b>.",
+      "The coil attracts the <b>switch</b>, and this turns the lamp on.",
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "",
+   "graph_svg": "fc63ffd23768ef84",
+   "instruction": "The circuit has a thermistor, a component X and a relay. The relay's coil is in one circuit and its switch is in another, with a lamp.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Name component X.",
+     "marks": 1,
+     "memo_steps": [
+      "<b>variable resistor</b>"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 3,
+     "display_math": "",
+     "instruction": "The lamp comes on when the temperature rises. Complete the sentences to explain why, using resistance and potential difference (p.d.).",
+     "marks": 3,
+     "memo_steps": [
+      "<i>One mark for each line, with every word in it right</i>"
+     ],
+     "suffix": "2"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "component": [
+    {
+     "accepted": [
+      "variable resistor"
+     ],
+     "options": [
+      "fixed resistor",
+      "variable resistor",
+      "light-dependent resistor",
+      "fuse"
+     ]
+    }
+   ],
+   "sensor": "thermistor",
+   "why": [
+    {
+     "accepted": [
+      "resistance"
+     ],
+     "options": [
+      "resistance",
+      "e.m.f.",
+      "charge"
+     ]
+    },
+    {
+     "accepted": [
+      "decreases"
+     ],
+     "options": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "relay coil"
+     ],
+     "options": [
+      "supply",
+      "relay coil",
+      "thermistor"
+     ]
+    },
+    {
+     "accepted": [
+      "gets stronger"
+     ],
+     "options": [
+      "gets stronger",
+      "gets weaker",
+      "stays the same"
+     ]
+    },
+    {
+     "accepted": [
+      "switch"
+     ],
+     "options": [
+      "switch",
+      "thermistor",
+      "supply",
+      "lamp"
+     ]
+    }
+   ],
+   "x": "variable resistor"
+  },
+  "verifier_steps": [
+   {
+    "kind": "choices",
+    "marks_possible": 1,
+    "param_key": "component"
+   },
+   {
+    "groups": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      4
+     ]
+    ],
+    "kind": "choices",
+    "marks_possible": 3,
+    "param_key": "why"
+   }
+  ]
+ }
+}
