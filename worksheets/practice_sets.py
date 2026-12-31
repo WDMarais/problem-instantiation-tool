@@ -43,7 +43,18 @@ TITLES: dict[str, str] = {
 
 
 # served to everyone, in TITLES' order; their seeds are pinned (tests/pins/)
-LIVE: tuple[str, ...] = ("logarithms", "function_kinds", "inverses", "hyperbolas")
+LIVE: tuple[str, ...] = (
+    "sequences",
+    "sequences_mixed",
+    "quadratic_sequences",
+    "sequences_unknowns",
+    "sequences_sigma",
+    "sequences_full",
+    "logarithms",
+    "function_kinds",
+    "inverses",
+    "hyperbolas",
+)
 
 
 class UnknownWorksheetError(ProblemEngineError):

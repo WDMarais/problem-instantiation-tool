@@ -228,11 +228,11 @@ def template_arith_find_missing(
     if detail == "full":
         steps = [
             r"x = \frac{T_{k-1} + T_{k+1}}{2} \quad (\text{arithmetic mean})",
-            rf"x = \frac{{{tb} + ({ta})}}{{2}}",
+            rf"x = \frac{{{tb} + {_paren(ta)}}}{{2}}",
             MemoLine(rf"x = {ans}", engine=2),
         ]
     else:
-        steps = [MemoLine(rf"x = \frac{{{tb} + ({ta})}}{{2}} = {ans}", engine=2)]
+        steps = [MemoLine(rf"x = \frac{{{tb} + {_paren(ta)}}}{{2}} = {ans}", engine=2)]
     return ProblemCard(
         instruction="Determine the missing term $x$ in the arithmetic sequence:",
         display_math=rf"{tb};\ x;\ {ta}",
@@ -249,9 +249,9 @@ def template_arith_next_terms(
     d, n1, n2 = ask.result("d"), ask.result("next_1"), ask.result("next_2")
     if detail == "full":
         steps = [
-            rf"d = {shown[1]} - ({shown[0]}) = {d}",
-            MemoLine(rf"T_{{next}} = {last} + ({d}) = {n1}", engine=1),
-            MemoLine(rf"{n1} + ({d}) = {n2}", engine=1),
+            rf"d = {shown[1]} - {_paren(shown[0])} = {d}",
+            MemoLine(rf"T_{{next}} = {last} + {_paren(d)} = {n1}", engine=1),
+            MemoLine(rf"{n1} + {_paren(d)} = {n2}", engine=1),
         ]
     else:
         steps = [
@@ -339,6 +339,13 @@ def _quad_formula_latex(a: int, b: int, c: int) -> str:
     return sympy.latex(
         sympy.Integer(a) * n**2 + sympy.Integer(b) * n + sympy.Integer(c)
     )
+
+
+def _quadratic_in_n(a: int, b: int, c: int) -> list[str]:
+    """The lines an² + bn + c = 0 and its factors, for a quadratic that factorises."""
+    n = sympy.Symbol("n")
+    factored = sympy.latex(sympy.factor(a * n**2 + b * n + c))
+    return [rf"{_quad_formula_latex(a, b, c)} = 0", rf"{factored} = 0"]
 
 
 @registers(quad_nth_term_formula)
@@ -514,11 +521,14 @@ def template_quad_find_n(
     target, ans = m.givens["value"], ask.result("n_value")
     or_l = sympy.latex(ask.result("other_root"))
     f_l = _quad_formula_latex(a, b, c)
-    quad_l = _quad_formula_latex(a, b, c - target)
     if detail == "full":
+        d1, d2 = t2 - t1, t3 - t2
         steps = [
+            rf"\Delta:\ {d1},\ {d2}\qquad \Delta^2 = {d2 - d1} \;\Rightarrow\; a = {a}",
+            rf"3a + b = {d1},\ \ a + b + c = {t1} \;\Rightarrow\; b = {b},\ c = {c}",
             rf"T_n = {f_l}",
-            rf"{f_l} = {target} \;\Rightarrow\; {quad_l} = 0",
+            rf"{f_l} = {target}",
+            *_quadratic_in_n(a, b, c - target),
             rf"n = {ans} \quad\text{{or}}\quad n = {or_l}\ (\text{{reject}},\ n>0)",
             MemoLine(rf"n = {ans}", engine=4),
         ]
@@ -562,8 +572,8 @@ def _classify_reason(terms: list[int], answer: str) -> list[str]:
         # a constant, non-zero second difference is the quadratic signature.
         d2 = [d[1] - d[0], d[2] - d[1]]
         second_line = (
-            rf"\Delta^2: {d[1]} - ({d[0]}) = {d2[0]},\quad "
-            rf"{d[2]} - ({d[1]}) = {d2[1]}"
+            rf"\Delta^2: {d[1]} - {_paren(d[0])} = {d2[0]},\quad "
+            rf"{d[2]} - {_paren(d[1])} = {d2[1]}"
         )
         return [
             diff_line,
@@ -785,13 +795,15 @@ def template_arith_from_two_terms(
     p, q, tp, tq = (m.givens[k] for k in ("p", "q", "t_p", "t_q"))
     d, a = m.ask("a_and_d").result("d"), m.ask("a_and_d").result("a")
     if detail == "full":
+        back = _paren(d) if p == 2 else f"{_coef(p - 1)}({d})"
         steps = [
             rf"T_{{{p}}} = a + {_coef(p - 1)}d = {tp}",
             rf"T_{{{q}}} = a + {_coef(q - 1)}d = {tq}",
             MemoLine(
-                rf"({q} - {p})d = {tq} - ({tp}) \;\Rightarrow\; d = {d}", engine=2
+                rf"({q} - {p})d = {tq} - {_paren(tp)} \;\Rightarrow\; d = {d}",
+                engine=2,
             ),
-            MemoLine(rf"a = {tp} - {_coef(p - 1)}({d}) = {a}", engine=2),
+            MemoLine(rf"a = {tp} - {back} = {a}", engine=2),
         ]
     else:
         steps = [
@@ -953,11 +965,18 @@ def template_arith_series_find_n(
     a, sn = m.givens["a"], m.givens["total"]
     d, ans = m.ask("terms").result("d"), m.ask("terms").result("n_value")
     if detail == "full":
+        n = sympy.Symbol("n")
+        doubled = sympy.latex(n * (d * n + 2 * a - d))
+        # the roots of dn² + (2a − d)n − 2Sₙ add up to −(2a − d)/d
+        other = sympy.latex(sympy.Rational(d - 2 * a, d) - ans)
         steps = [
             rf"a = {a}, \quad d = {d}",
             r"S_n = \frac{n}{2}\left[\,2a + (n-1)d\,\right]",
             rf"{sn} = \frac{{n}}{{2}}\left[\,2({a}) + (n-1)({d})\,\right]",
-            MemoLine(rf"n = {ans} \quad (n > 0)", engine=4),
+            rf"{2 * sn} = {doubled}",
+            *_quadratic_in_n(d, 2 * a - d, -2 * sn),
+            rf"n = {ans} \quad\text{{or}}\quad n = {other}\ (\text{{reject}},\ n>0)",
+            MemoLine(rf"n = {ans}", engine=4),
         ]
     else:
         steps = [

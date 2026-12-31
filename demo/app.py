@@ -354,8 +354,15 @@ _SHEET_SECTIONS = (
 )
 _PAPER_TIER = "free"
 _WORKSHEET_TIER = "free"
-# what a worksheet's menu button shows beside its title, as a sheet's does
+# what a worksheet's menu button shows beside its title, as a sheet's does. Every one
+# needs an entry: an empty $$ opens display maths, which swallows the next button.
 _WORKSHEET_FORMS = {
+    "sequences": r"a + (n-1)d",
+    "sequences_mixed": r"T_1;\ T_2;\ T_3",
+    "quadratic_sequences": r"an^2 + bn + c",
+    "sequences_unknowns": r"x;\ 2x + 1",
+    "sequences_sigma": r"\sum",
+    "sequences_full": r"S_n",
     "logarithms": r"\log_b x",
     "function_kinds": r"f(x)",
     "inverses": r"f^{-1}(x)",
@@ -1597,7 +1604,7 @@ def _menu_html() -> str:
     worksheets = [n for n in WORKSHEET_TITLES if DRAFTS or n in LIVE_WORKSHEETS]
     if worksheets:
         buttons = [
-            _button(f"worksheet/{n}", f"${_WORKSHEET_FORMS.get(n, '')}$", title)
+            _button(f"worksheet/{n}", f"${_WORKSHEET_FORMS[n]}$", title)
             for n in worksheets
             if (title := WORKSHEET_TITLES[n])
         ]

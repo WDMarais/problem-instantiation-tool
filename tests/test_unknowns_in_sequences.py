@@ -126,6 +126,8 @@ def test_the_printed_series_has_a_ratio_under_one_only_inside_the_interval():
         for v in (lo - step, hi + step):
             assert abs(ratio(v)) > 1, seed
         assert card.worked_steps[-1] == f"{lo} < x < {hi}"
+        lines = [str(s) for s in card.worked_steps]
+        assert len(set(lines)) == len(lines), seed  # no line twice
 
 
 def test_the_ratio_is_drawn_with_each_sign_and_coefficient():
