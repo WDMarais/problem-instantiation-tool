@@ -41,7 +41,9 @@ def image_of(u: int, f: int, height: int) -> tuple[Fraction, Fraction]:
     return Fraction(u * f, u - f), Fraction(height * f, u - f)
 
 
-def _checked_image(u: int, f: int, height: int) -> tuple[Fraction, Fraction]:
+def checked_image(u: int, f: int, height: int) -> tuple[Fraction, Fraction]:
+    """``image_of``, for a diagram that fits: the object, the image and every ray
+    stay on the grid and meet the lens."""
     v, drop = image_of(u, f, height)
     if u >= HALF_WIDTH or v + _PAST > HALF_WIDTH:
         raise RayDiagramError(f"off the grid: object at {u}, image at {float(v):.1f}")
@@ -138,7 +140,7 @@ def _svg(label: str, body: list[str]) -> str:
 
 def ray_diagram_setup_svg(u: int, f: int, height: int) -> str:
     """The figure to draw on: grid, lens, axis, both focal points, the object."""
-    _checked_image(u, f, height)
+    checked_image(u, f, height)
     return _svg("A converging lens and an object on a grid", _setup(u, f, height))
 
 
@@ -146,7 +148,7 @@ def ray_diagram_answer_svg(u: int, f: int, height: int) -> str:
     """The model drawing: the setup with all three standard rays from the object's
     top and the image where they cross. Two rays are enough, so the third (through
     the near F) is dashed."""
-    v, drop = _checked_image(u, f, height)
+    v, drop = checked_image(u, f, height)
     top, end = (-u, height), v + _PAST
     parallel = height - Fraction(height, f) * end
     centre = -Fraction(height, u) * end
