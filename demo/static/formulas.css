@@ -1,0 +1,7 @@
+/* The formulas page: one topic a section, its formulas a line each, wrapping. */
+.formulas .official { margin-top: 10px; color: var(--muted, #475569); max-width: 60ch; }
+.formulas section:not(.hero) p { margin: 8px 0; line-height: 2.4; font-size: 17px; }
+.formulas .katex { white-space: nowrap; }
+@media print {
+  .formulas .hero .lede, .formulas .official { display: none; }
+}

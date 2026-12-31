@@ -245,6 +245,30 @@ def test_a_paper_to_be_worked_carries_an_exam_pace_clock(params, seconds):
         assert client.get(f"/static/{asset}").status_code == 200
 
 
+def _formulas_attr(path: str) -> str:
+    page = client.get(path, params={"seed": 7}).text
+    mount = re.search(r'<div class="pit-timer"([^>]*)>', page).group(1)
+    return re.search(r'data-formulas="([^"]*)"', mount).group(1)
+
+
+@needs_deno
+def test_an_nsc_paper_s_bar_links_the_formulas_and_a_cambridge_one_not():
+    """The formulas page is the NSC's set; a Cambridge paper has its own."""
+    assert _formulas_attr("/paper/2025_mj_p1") == "/formulas"
+    assert _formulas_attr("/paper/0580_2025_specimen_p4") == ""
+
+
+@needs_deno
+def test_the_formulas_page_is_typeset_and_links_the_official_sheet():
+    got = client.get("/formulas")
+    assert got.status_code == 200
+    body = got.text.split("<body>", 1)[1]
+    # every formula typeset on the server: no raw TeX left for the reader
+    assert "$" not in body and body.count('class="katex"') >= 30
+    assert 'href="https://www.education.gov.za/' in body
+    assert client.get("/static/formulas.css").status_code == 200
+
+
 @needs_deno
 def test_a_memo_sent_on_its_own_has_no_clock():
     page = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": "only"}).text
