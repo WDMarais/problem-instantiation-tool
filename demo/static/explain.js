@@ -1,5 +1,6 @@
-// Explain items (worksheets.items.Explain): the student writes their answer in the
-// box under the question, then opens the memo and ticks the points they made. The
+// Explain and drawn items (worksheets.items): the student writes their answer in the
+// box under the question (or draws it on paper, where there is no box), then opens
+// the memo and ticks the points they made. The
 // ticks give the line's mark by the engine's rule (problem_instantiation_tool.
 // points, copied below and tested against it), handed to self-marking, which the
 // student can still change.
@@ -8,6 +9,7 @@
 // like the marks; nothing is sent anywhere.
 const mount = document.querySelector('.pit-selfmark, .pit-explain');
 const items = [...document.querySelectorAll('.explain')];
+const rows = [...document.querySelectorAll('.memo-row[data-explain]')];
 const KEY = mount && `explain:${mount.dataset.doc}:${mount.dataset.seed}`;
 
 function load() {
@@ -36,7 +38,7 @@ export function marksFor(rule, ticks) {
   return Math.min(total, rule.marks);
 }
 
-if (mount && items.length) {
+if (mount && rows.length) {
   const state = load();
 
   for (const item of items) {
@@ -50,7 +52,7 @@ if (mount && items.length) {
     });
   }
 
-  for (const row of document.querySelectorAll('.memo-row[data-explain]')) {
+  for (const row of rows) {
     const num = row.querySelector('.memo-num').textContent.trim();
     const rule = JSON.parse(row.dataset.explain);
     state.ticks[num] ||= [];

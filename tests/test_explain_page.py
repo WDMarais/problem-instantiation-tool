@@ -42,6 +42,14 @@ SPEC = PaperSpec(
     curriculum="cambridge",
 )
 PID = "explain_test"
+# a page whose only item to tick is a drawing, so it has no box to write in
+DRAWN_SPEC = PaperSpec(
+    title="Physics drawing (test)",
+    source="Cambridge 0625 drawing (test)",
+    slots=(PaperSlot(NUM, 3, "a decay curve", problem_id="decay_curve_draw"),),
+    curriculum="cambridge",
+)
+DRAWN_PID = "drawn_test"
 client = TestClient(app_module.app)
 
 
@@ -57,9 +65,9 @@ def _serve(route):
 
 @pytest.fixture(scope="module", autouse=True)
 def served():
-    app_module.SITE_PAPERS[PID] = SPEC
+    app_module.SITE_PAPERS |= {PID: SPEC, DRAWN_PID: DRAWN_SPEC}
     yield
-    del app_module.SITE_PAPERS[PID]
+    del app_module.SITE_PAPERS[PID], app_module.SITE_PAPERS[DRAWN_PID]
 
 
 @pytest.fixture(scope="module")
@@ -82,8 +90,8 @@ def page(browser):
     assert not errors
 
 
-def _open(page, seed):
-    page.goto(f"{ORIGIN}/paper/{PID}?seed={seed}")
+def _open(page, seed, pid=PID):
+    page.goto(f"{ORIGIN}/paper/{pid}?seed={seed}")
     page.wait_for_selector(".sm-tally", state="attached")
 
 
@@ -151,6 +159,25 @@ def test_start_over_clears_the_writing_and_the_ticks(page):
     page.reload()
     page.wait_for_selector(".sm-tally", state="attached")
     expect(page.locator("#q5 .explain-text")).to_have_value("")
+
+
+def test_a_drawing_s_points_are_ticked_beside_its_model(page):
+    _open(page, 3, DRAWN_PID)
+    assert page.locator("#q5 .slot-graph svg").is_visible()
+    assert page.locator("#q5 .drawn-how").is_visible()
+    expect(page.locator("#q5 textarea")).to_have_count(0)
+    page.locator("#q5 .q-memo-toggle").click()
+    expect(_row(page).locator(".memo-figure svg")).to_be_visible()
+    ticks = _row(page).locator(".ex-pt input")
+    expect(ticks).to_have_count(3)
+    ticks.nth(0).check()
+    ticks.nth(1).check()
+    _assert_mark(page, 2)
+    page.reload()
+    page.wait_for_selector(".sm-tally", state="attached")
+    expect(_row(page).locator(".ex-pt input:checked")).to_have_count(2)
+    page.evaluate("document.dispatchEvent(new CustomEvent('pit:start-over'))")
+    expect(_row(page).locator(".ex-pt input:checked")).to_have_count(0)
 
 
 def _random_rule(rng):

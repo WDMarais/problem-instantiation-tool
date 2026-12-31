@@ -11,7 +11,10 @@ import pytest
 from problem_instantiation_tool.choices import Blank
 from problem_instantiation_tool.points import PointsSpecError, groups_of
 from worksheets.items import (
+    DRAWN_HOW,
     PLACEHOLDER_LINE,
+    Drawn,
+    DrawnLayoutError,
     Explain,
     ExplainLayoutError,
     Placeholder,
@@ -174,6 +177,52 @@ def test_an_explain_item_is_one_points_step_with_lines():
         Explain.of(params, spec, lines=0)
     with pytest.raises(PointsSpecError):
         Explain.of(params, {**spec, "marks_possible": 2}, lines=2)
+
+
+_POINTS = {"points": [{"points": ["a"], "cap": 1}, {"points": ["b"], "cap": 1}]}
+_TWO = {"kind": "points", "marks_possible": 2}
+
+
+def _drawn(spec=_TWO, **kw):
+    kw = {
+        "setup": lambda p: "<svg>setup</svg>",
+        "model": lambda p: f"<svg>{len(p['points'])} strokes</svg>",
+    } | kw
+    return Drawn.of(_POINTS, spec, **kw)
+
+
+def test_a_drawn_item_draws_both_figures_from_its_params_and_ticks_its_points():
+    drawn = _drawn()
+    assert drawn.setup_svg == "<svg>setup</svg>"
+    assert drawn.model_svg == "<svg>2 strokes</svg>"
+    lines = drawn.memo_lines()
+    assert [line.engine for line in lines] == [1, 1]
+    assert all('class="ex-pt"' in line for line in lines)
+    assert drawn.memo_attr().startswith(' data-explain="')
+
+
+def test_a_drawn_item_says_how_to_answer_and_leaves_room_only_for_working():
+    html = _drawn().question_html("6(b)")
+    assert DRAWN_HOW in html and 'data-num="6(b)"' in html
+    assert "work-space" not in html and "<textarea" not in html
+    assert 'style="height:16mm"' in _drawn(working_mm=16).question_html("9")
+    # the line is for the screen: a printed page is drawn on
+    assert ".drawn-how { display: none; }" in _PAPER_CSS
+
+
+def test_a_drawn_item_is_one_points_step_with_two_different_figures():
+    with pytest.raises(DrawnLayoutError):
+        _drawn([_TWO, _TWO])
+    with pytest.raises(DrawnLayoutError):
+        _drawn({"kind": "choices"})
+    with pytest.raises(DrawnLayoutError):
+        _drawn(model=lambda p: "<svg>setup</svg>")
+    with pytest.raises(DrawnLayoutError):
+        _drawn(setup=lambda p: "")
+    with pytest.raises(DrawnLayoutError):
+        _drawn(working_mm=-1)
+    with pytest.raises(PointsSpecError):
+        _drawn({**_TWO, "marks_possible": 3})
 
 
 HELD = PaperSpec(
