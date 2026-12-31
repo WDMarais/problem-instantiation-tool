@@ -69,9 +69,12 @@ def _board(page) -> str:
 
 
 def _shown(page) -> list[str]:
-    return page.eval_on_selector_all(
+    """The boards whose paper sections show, each once: Cambridge has a section per
+    subject (0580, 0625)."""
+    boards = page.eval_on_selector_all(
         "section.papers", "ss => ss.filter(s => !s.hidden).map(s => s.dataset.board)"
     )
+    return list(dict.fromkeys(boards))
 
 
 def test_the_open_paper_s_board_shows_and_only_its_papers(context):
