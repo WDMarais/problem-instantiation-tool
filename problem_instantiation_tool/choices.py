@@ -10,7 +10,8 @@ The count is the right picks less the wrong ones on a ``multi`` blank (an extra
 wrong pick cancels a right one, the list rule of the Cambridge mark schemes). A
 step's marks follow from the count: one mark per right pick by default, or by
 ``thresholds``, the counts that earn each mark in turn ("B2, or B1 for 2 correct":
-``(2, 3)`` on a list of three).
+``(2, 3)`` on a list of three), or by ``groups``, the blanks each mark needs all
+right together (one mark for both a quantity and how it changes: ``((0, 1), (2,))``).
 
 Pure data: nothing here renders a blank or parses a tap. The paper page and the
 API mark with the same rule (the page's copy of it is tested against this one).
@@ -96,6 +97,26 @@ def check_thresholds(thresholds: Sequence[int] | None, marks: int) -> None:
         )
 
 
+def check_groups(
+    groups: Sequence[Sequence[int]] | None, blanks: Sequence[Blank], marks: int
+) -> None:
+    """Groups split the blanks (by position), one group per mark, each blank in one
+    group and none of them ``multi``."""
+    if groups is None:
+        return
+    placed = sorted(i for g in groups for i in g)
+    if (
+        len(groups) != marks
+        or placed != list(range(len(blanks)))
+        or not all(groups)
+        or any(b.multi for b in blanks)
+    ):
+        raise ChoiceSpecError(
+            f"groups {[list(g) for g in groups]} must be {marks}, one per mark, and "
+            f"place each of the {len(blanks)} single-pick blanks once"
+        )
+
+
 def _picks(blank: Blank, pick: object) -> frozenset[str]:
     """One blank's picks as a set: none, one, or (on a multi blank) several."""
     if pick is None:
@@ -130,6 +151,17 @@ def count_right(blanks: Sequence[Blank], picks: Sequence[object]) -> int:
         else:
             count += right
     return max(0, count)
+
+
+def groups_right(
+    blanks: Sequence[Blank], picks: Sequence[object], groups: Sequence[Sequence[int]]
+) -> int:
+    """How many groups have every blank right: the marks a grouped step earns."""
+    count_right(blanks, picks)  # refuses picks that don't fit the blanks
+    return sum(
+        count_right([blanks[i] for i in g], [picks[i] for i in g]) == len(g)
+        for g in groups
+    )
 
 
 def marks_for(count: int, marks: int, thresholds: Sequence[int] | None) -> int:

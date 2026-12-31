@@ -33,6 +33,7 @@ from dataclasses import dataclass
 from problem_instantiation_tool.choices import (
     Blank,
     blanks_of,
+    check_groups,
     check_thresholds,
     full_count,
 )
@@ -64,16 +65,31 @@ class TapRow:
 @dataclass(frozen=True)
 class Taps:
     """An item answered by picking: its rows, its marks and the counts each mark
-    needs (None: one mark per right pick)."""
+    needs (None: one mark per right pick), or the groups of rows that share a
+    mark, each earned with every pick in it right."""
 
     rows: tuple[TapRow, ...]
     marks: int
     thresholds: tuple[int, ...] | None = None
+    groups: tuple[tuple[int, ...], ...] | None = None
 
     def __post_init__(self) -> None:
         if not self.rows:
             raise TapLayoutError("a tap item has no blanks")
         check_thresholds(self.thresholds, self.marks)
+        check_groups(self.groups, self.blanks, self.marks)
+        if self.groups is not None and self.thresholds is not None:
+            raise TapLayoutError("a tap item has groups or thresholds, not both")
+
+    def __repr__(self) -> str:
+        """The dataclass's own, naming ``groups`` only where there are some: the
+        pins hash it (``worksheets.pin_outputs``), so an ungrouped item's hash
+        stays as it was served."""
+        said = f"rows={self.rows!r}, marks={self.marks!r}"
+        said += f", thresholds={self.thresholds!r}"
+        if self.groups is not None:
+            said += f", groups={self.groups!r}"
+        return f"Taps({said})"
 
     @classmethod
     def of(
@@ -82,11 +98,14 @@ class Taps:
         verifier_spec: dict | list,
         leads: list[str] | tuple[str, ...],
         tails: list[str] | tuple[str, ...] = (),
+        part: str | None = None,
     ) -> Taps:
         """The tap item the engine marks: ``params["blanks"]`` and the one
         ``choices`` step of ``verifier_spec``, with a lead (and optionally a
-        tail) per blank."""
+        tail) per blank. ``part`` keeps only that part's steps of a compound."""
         specs = verifier_spec if isinstance(verifier_spec, list) else [verifier_spec]
+        if part is not None:
+            specs = [s for s in specs if s.get("part") == part]
         steps = [s for s in specs if s.get("kind") == "choices"]
         if len(steps) != 1 or len(specs) != 1:
             raise TapLayoutError(
@@ -100,12 +119,14 @@ class Taps:
                 f"{len(blanks)} blanks, but {len(leads)} leads and {len(tails)} tails"
             )
         raw = step.get("thresholds")
+        split = step.get("groups")
         return cls(
             rows=tuple(
                 TapRow(lead, b, tail) for lead, b, tail in zip(leads, blanks, tails)
             ),
             marks=int(step.get("marks_possible", 1)),
             thresholds=None if raw is None else tuple(raw),
+            groups=None if split is None else tuple(tuple(g) for g in split),
         )
 
     @property
@@ -116,7 +137,20 @@ class Taps:
         """The memo: each blank's answer in its words, then how the marks go.
         One mark per right pick puts each blank's ticks on its own line. Under
         thresholds a lone answer carries them all, with the rule as a note under
-        it; several answers leave them to the rule's line."""
+        it; several answers leave them to the rule's line. Under groups each group
+        is one line with its tick, then the rule."""
+        if self.groups is not None:
+            return [
+                *(
+                    MemoLine(
+                        " ".join(_answer_line(self.rows[i]) for i in g),
+                        engine=1,
+                        prose=True,
+                    )
+                    for g in self.groups
+                ),
+                MemoLine(self.rule_text(), prose=True),
+            ]
         per_pick = self.thresholds is None and self.marks == full_count(self.blanks)
         lone = len(self.rows) == 1
         lines = [
@@ -136,6 +170,8 @@ class Taps:
 
     def rule_text(self) -> str:
         """How the marks go, in words, where they are not one per right pick."""
+        if self.groups is not None:
+            return "<i>One mark for each line, with every word in it right</i>"
         if self.thresholds is None:
             parts = [f"one mark per right pick, up to {self.marks}"]
         else:
@@ -164,6 +200,8 @@ class Taps:
             "marks": self.marks,
             "thresholds": list(self.thresholds) if self.thresholds else None,
         }
+        if self.groups is not None:
+            data["groups"] = [list(g) for g in self.groups]
         return _attr(json.dumps(data, separators=(",", ":")))
 
     def memo_attr(self) -> str:

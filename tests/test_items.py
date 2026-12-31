@@ -69,6 +69,36 @@ def test_one_mark_per_pick_ticks_each_answer_line():
     assert lines[0] == "gap 0 <b>a</b>."
 
 
+def test_a_group_of_gaps_is_one_memo_line_with_one_tick():
+    gap = Blank(("a", "b"), frozenset({"a"}))
+    rows = (TapRow("the", gap), TapRow("of it", gap, "."), TapRow("then", gap, "."))
+    item = Taps(rows, marks=2, groups=((0, 1), (2,)))
+    lines = item.memo_lines()
+    assert [line.engine for line in lines] == [1, 1, 0]
+    assert lines[:2] == ["the <b>a</b> of it <b>a</b>.", "then <b>a</b>."]
+    assert "every word" in lines[2]
+    assert "groups" in item.marking_data()
+    # without groups the page's data is as it was, so served links don't move
+    # (the pins hash the repr)
+    assert "groups" not in Taps(rows, marks=3).marking_data()
+    assert "groups" not in repr(Taps(rows, marks=3))
+    assert "groups=((0, 1), (2,))" in repr(item)
+
+
+def test_a_tap_item_of_a_compound_reads_its_own_part_s_step():
+    params = {
+        "one": [{"options": ["a", "b"], "accepted": ["a"]}],
+        "two": [{"options": ["c", "d"], "accepted": ["d"]}],
+    }
+    spec = [
+        {"kind": "choices", "param_key": k, "part": k, "marks_possible": 1}
+        for k in params
+    ]
+    assert Taps.of(params, spec, leads=[""], part="two").blanks[0].options == ("c", "d")
+    with pytest.raises(TapLayoutError):
+        Taps.of(params, spec, leads=[""], part="three")
+
+
 def test_marking_data_hides_its_dollars_from_the_maths_pass():
     blank = Blank(("$x$", "$y$"), frozenset({"$x$"}))
     data = Taps((TapRow("", blank),), marks=1).marking_data()

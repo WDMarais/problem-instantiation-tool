@@ -106,6 +106,37 @@ def test_a_match_earns_b1_for_one_or_two_and_b2_for_all():
     assert _rate(inst, [times[1], times[2], times[0]])[0] == 0
 
 
+def test_a_group_of_gaps_shares_one_mark():
+    """Three marks over five gaps: a pair earns its mark only with both right, as
+    0625/42 8(b)(ii) is marked."""
+    gaps = [{"options": ["a", "b"], "accepted": ["a"]} for _ in range(5)]
+    inst = _instance(gaps, 3, groups=[[0, 1], [2, 3], [4]])
+    assert _rate(inst, ["a"] * 5) == (3, MistakeType.correct)
+    assert _rate(inst, ["a", "b", "a", "a", "a"]) == (2, MistakeType.computation_error)
+    assert _rate(inst, ["a", "b", "b", "a", "a"])[0] == 1  # two halves earn nothing
+    assert _rate(inst, ["a", None, None, "a", None])[0] == 0
+    with pytest.raises(AttemptValidationError):
+        _rate(inst, ["a"] * 4)
+
+
+_TWO_GAPS = [{"options": ["a", "b"], "accepted": ["a"]}] * 2
+
+
+@pytest.mark.parametrize(
+    "marks, spec",
+    [
+        (1, {"groups": [[0]]}),  # a gap in no group
+        (2, {"groups": [[0, 1], [1]]}),  # a gap in two
+        (2, {"groups": [[0, 1]]}),  # one group, two marks
+        (2, {"groups": [[0, 1], []]}),  # an empty group earns for nothing
+        (1, {"groups": [[0, 1]], "thresholds": [2]}),  # two rules
+    ],
+)
+def test_malformed_groups_are_refused_when_built(marks, spec):
+    with pytest.raises(ChoiceSpecError):
+        _instance(_TWO_GAPS, marks, **spec)
+
+
 def test_picks_that_do_not_fit_the_blanks_are_refused():
     inst = _underline()
     with pytest.raises(AttemptValidationError):
