@@ -21,6 +21,7 @@ from typing import Any, Callable
 from problem_instantiation_tool.schemas import Problem
 from worksheets.cards import SubPart
 from worksheets.conventions import Conventions
+from worksheets.items import Explain, Taps
 
 
 class PartTagError(ValueError):
@@ -38,6 +39,8 @@ class PartText:
     memo_steps: list[str]  # LaTeX bodies (no $ delimiters)
     display_math: str = ""  # optional per-part givens (LaTeX body)
     memo_svg: str | None = None  # a figure under the memo lines (e.g. a filled Venn)
+    # the kind of answer it takes (worksheets.items); None → working space
+    response: Taps | Explain | None = None
 
 
 @dataclass(frozen=True)
@@ -110,6 +113,7 @@ def compose_parts(
                 part=spec.key,
                 memo_svg=text.memo_svg,
                 paper_only=spec.paper_only,
+                response=text.response,
             )
         )
     return subparts

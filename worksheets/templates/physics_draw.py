@@ -13,7 +13,11 @@ from content.problems.decay_curve_draw import (
     number_tex,
 )
 from content.problems.decay_curve_sketch import DECAYS, decay_curve_sketch
+from content.problems.field_lines_draw import LINES, field_lines_draw
+from content.problems.ray_diagram_draw import ray_diagram_draw
 from render.decay_curve import decay_axes_svg, decay_curve_svg
+from render.field_lines import charged_plates_answer_svg, charged_plates_setup_svg
+from render.ray_diagram import ray_diagram_answer_svg, ray_diagram_setup_svg
 from worksheets.cards import MemoLine, ProblemCard
 from worksheets.conventions import NSC, Conventions
 from worksheets.items import Drawn
@@ -149,3 +153,69 @@ def template_decay_curve_sketch(
     """The same card over every setting of
     ``content/problems/decay_curve_sketch.py``."""
     return _decay_card(decay_curve_sketch, params)
+
+
+def _ray_setup(params: dict) -> str:
+    return ray_diagram_setup_svg(params["u"], params["f"], params["height"])
+
+
+def _ray_model(params: dict) -> str:
+    return ray_diagram_answer_svg(params["u"], params["f"], params["height"])
+
+
+@registers(ray_diagram_draw)
+def template_ray_diagram_draw(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Draw two rays through a converging lens to find an image (0625 2026
+    May/June P42 6(b)). The memo gives the three rays, of which two count, and the
+    image, beside the model drawing."""
+    drawn = Drawn.of(
+        params, ray_diagram_draw.verifier_spec, setup=_ray_setup, model=_ray_model
+    )
+    return ProblemCard(
+        instruction=(
+            "An object O stands in front of a converging lens, with a focal point F "
+            "marked on each side. Use two rays from the top of O to find its image, "
+            "then draw the image and label it I."
+        ),
+        display_math="",
+        worked_steps=drawn.memo_lines(),
+        graph_svg=drawn.setup_svg,
+        memo_svg=drawn.model_svg,
+        response=drawn,
+    )
+
+
+def _plates_setup(params: dict) -> str:
+    return charged_plates_setup_svg(params["positive"])
+
+
+def _plates_model(params: dict) -> str:
+    return charged_plates_answer_svg(params["positive"], LINES)
+
+
+@registers(field_lines_draw)
+def template_field_lines_draw(
+    params: dict, detail: str = "full", *, conv: Conventions = NSC
+) -> ProblemCard:
+    """Draw the electric field between two charged plates (0625 2026 May/June P42
+    8(a)(ii)). The memo gives the pattern and the direction, a mark each, beside
+    the model drawing."""
+    drawn = Drawn.of(
+        params,
+        field_lines_draw.verifier_spec,
+        setup=_plates_setup,
+        model=_plates_model,
+    )
+    return ProblemCard(
+        instruction=(
+            "Two parallel metal plates carry opposite charges. Draw four lines in the "
+            "gap to represent the electric field there, and mark which way it points."
+        ),
+        display_math="",
+        worked_steps=drawn.memo_lines(),
+        graph_svg=drawn.setup_svg,
+        memo_svg=drawn.model_svg,
+        response=drawn,
+    )

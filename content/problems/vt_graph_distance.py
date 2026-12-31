@@ -16,7 +16,8 @@ answer (A2); a correct answer earns both.
 5 to 30 s and 5 to 30 m/s (the source: 18 s and 14 m/s), the speeds a road
 vehicle reaches; the vehicle is one of three. Nothing is rejected: every
 triangle has an area. The same family over other settings is
-``speed_time_distance``; this one is the paper slot's.
+``speed_time_distance``; ``speed_time_journey``, the paper slot's, asks it with the
+source's other part on the same graph.
 """
 
 from __future__ import annotations

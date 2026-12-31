@@ -122,6 +122,7 @@ UNTYPED_KINDS = {
     "choices": "a tap per blank",
     "points": "ticks against the memo's points",
     "self_graded": "the student's own mark",
+    "quantity": "a number and a unit picked from a list",
 }
 
 

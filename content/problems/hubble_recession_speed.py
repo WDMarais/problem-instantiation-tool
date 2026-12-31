@@ -6,8 +6,8 @@ H₀ = 2.2 × 10⁻¹⁸ per second; asked, the galaxy's speed away from the Ear
 The method: the distance in metres, d × 9.5 × 10¹⁵ m, then v = H₀d.
 
 **The light-year.** The source expects 1 light-year = 9.5 × 10¹⁵ m from memory
-(the mark scheme's substitution uses it). The card prints it, so every student
-works from the same number and the answer has one value: a harmless extra.
+(the mark scheme's substitution uses it), so the card doesn't print it; the memo
+does. The practice family, ``hubble_law_speed``, prints it.
 
 **Accuracy.** The speed is ``rounded_equality`` to 2 sf, as the mark scheme
 answers.

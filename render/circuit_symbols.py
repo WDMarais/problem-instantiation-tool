@@ -4,7 +4,8 @@ them in its list of electrical symbols: the component on a horizontal wire, with
 lead in from the left and out to the right.
 
 Only symbols whose drawing alone names them are here; ones that only read inside a
-circuit (an earth, a junction, a potential divider) wait for a circuit renderer.
+circuit (an earth, a junction, a potential divider) are not; ``render.circuit`` draws
+a whole circuit from these.
 Every drawing is a ``WIDTH`` x ``HEIGHT`` viewBox, the wire along ``_Y``.
 """
 

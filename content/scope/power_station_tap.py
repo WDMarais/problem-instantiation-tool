@@ -8,15 +8,15 @@ from content.problems.power_station_tap import STATIONS, power_station_tap
 from content.scope import in_scope_of
 from problem_instantiation_tool.schemas import ProblemInstance
 
-# the chain, written again here: boiled water is steam, and steam at high
+# the chain, written again here: water boils to steam, and steam at high
 # pressure turns a turbine, which turns the generator
-_CHAIN = ("steam", "turbine")
+_CHAIN = ("water", "steam", "turbine")
 
 
 @in_scope_of(power_station_tap)
 def power_station_tap_in_scope(instance: ProblemInstance) -> list[str]:
-    """Presented: how a thermal power station works, with a gap for the steam
-    and one for the turbine. In scope when the station is a known one and each
+    """Presented: how a thermal power station works, with gaps for the water,
+    the steam and the turbine. In scope when the station is a known one and each
     gap offers four distinct words, its link among them, and accepts only that
     link."""
     if instance.params.get("station") not in STATIONS:

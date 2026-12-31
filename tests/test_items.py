@@ -6,10 +6,15 @@ maths pass's reach. Numbers only."""
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
+from content.problems.loudspeaker_tap import loudspeaker_tap
 from problem_instantiation_tool.choices import Blank
+from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.points import PointsSpecError, groups_of
+from problem_instantiation_tool.registry import InMemoryRegistry
 from worksheets.items import (
     DRAWN_HOW,
     PLACEHOLDER_LINE,
@@ -23,6 +28,7 @@ from worksheets.items import (
     Taps,
 )
 from worksheets.paper import _PAPER_CSS, PaperSlot, PaperSpec, _slot_html, build_paper
+from worksheets.templates.physics_recall import template_loudspeaker_tap
 from worksheets.ticks import check_slot
 
 SPEC = PaperSpec(
@@ -63,6 +69,20 @@ def test_a_one_answer_blank_prints_a_line_to_write_on_and_no_options():
     assert '.tap-row[data-multi="0"] .tap-opts { display: none; }' in printed
 
 
+def test_a_preview_has_the_same_words_and_options_with_nothing_to_press():
+    engine = Engine(registry=InMemoryRegistry({loudspeaker_tap.id: loudspeaker_tap}))
+    params = engine.instantiate(loudspeaker_tap.id, seed=1).params
+    taps = template_loudspeaker_tap(params).response
+    live, preview = (taps.question_html("7", buttons=b) for b in (True, False))
+    for tag in ("button", "aria-pressed", 'role="group"', "Circle"):
+        assert tag in live and tag not in preview, tag
+    words = re.compile(r'class="tap-words">(.*?)</div>')
+    options = re.compile(r'class="tap-opt"[^>]*>([^<]*)<')
+    assert words.findall(preview) == words.findall(live) != []
+    assert options.findall(preview) == options.findall(live)
+    assert len(options.findall(preview)) == sum(len(b.options) for b in taps.blanks)
+
+
 def test_one_mark_per_pick_ticks_each_answer_line():
     gaps = tuple(
         TapRow(f"gap {i}", Blank(("a", "b"), frozenset({"a"})), ".") for i in range(3)
@@ -70,6 +90,36 @@ def test_one_mark_per_pick_ticks_each_answer_line():
     lines = Taps(gaps, marks=3).memo_lines()
     assert [line.engine for line in lines] == [1, 1, 1]
     assert lines[0] == "gap 0 <b>a</b>."
+
+
+def test_a_group_of_gaps_is_one_memo_line_with_one_tick():
+    gap = Blank(("a", "b"), frozenset({"a"}))
+    rows = (TapRow("the", gap), TapRow("of it", gap, "."), TapRow("then", gap, "."))
+    item = Taps(rows, marks=2, groups=((0, 1), (2,)))
+    lines = item.memo_lines()
+    assert [line.engine for line in lines] == [1, 1, 0]
+    assert lines[:2] == ["the <b>a</b> of it <b>a</b>.", "then <b>a</b>."]
+    assert "every word" in lines[2]
+    assert "groups" in item.marking_data()
+    # without groups the page's data is as it was, so served links don't move
+    # (the pins hash the repr)
+    assert "groups" not in Taps(rows, marks=3).marking_data()
+    assert "groups" not in repr(Taps(rows, marks=3))
+    assert "groups=((0, 1), (2,))" in repr(item)
+
+
+def test_a_tap_item_of_a_compound_reads_its_own_part_s_step():
+    params = {
+        "one": [{"options": ["a", "b"], "accepted": ["a"]}],
+        "two": [{"options": ["c", "d"], "accepted": ["d"]}],
+    }
+    spec = [
+        {"kind": "choices", "param_key": k, "part": k, "marks_possible": 1}
+        for k in params
+    ]
+    assert Taps.of(params, spec, leads=[""], part="two").blanks[0].options == ("c", "d")
+    with pytest.raises(TapLayoutError):
+        Taps.of(params, spec, leads=[""], part="three")
 
 
 def test_marking_data_hides_its_dollars_from_the_maths_pass():

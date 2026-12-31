@@ -94,6 +94,7 @@ _SMALL_DRAW_SPACES = {
     "nuclear_compare_explain": 2,  # one per rival resource
     "sound_frequency_tap": 3,  # three sentences, the options in a fixed order
     "principal_focus_explain": 1,  # a definition: one item
+    "field_lines_draw": 4,  # one per positive plate
 }
 
 

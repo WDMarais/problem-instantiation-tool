@@ -35,6 +35,12 @@ export function marksFor(count, marks, thresholds) {
   return thresholds.filter(t => count >= t).length;
 }
 
+// or, where blanks share marks, one for each group with every pick right
+export function groupsRight(blanks, picks, groups) {
+  return groups.filter(g =>
+    countRight(g.map(i => blanks[i]), g.map(i => picks[i])) === g.length).length;
+}
+
 if (mount && items.length) {
   const picks = load();
   const memoRows = [...document.querySelectorAll('.memo-row[data-taps]')];
@@ -106,7 +112,9 @@ if (mount && items.length) {
     if (!shown) return;
     const answered = picks[num].some(p => p && p.length);
     if (!answered) return;
-    const mark = marksFor(countRight(rule.blanks, picks[num]), rule.marks, rule.thresholds);
+    const mark = rule.groups
+      ? groupsRight(rule.blanks, picks[num], rule.groups)
+      : marksFor(countRight(rule.blanks, picks[num]), rule.marks, rule.thresholds);
     document.dispatchEvent(new CustomEvent('pit:automark', {
       detail: { num, mark, replace: changed },
     }));
