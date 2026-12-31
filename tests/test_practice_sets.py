@@ -130,6 +130,12 @@ def test_without_the_drafts_only_the_live_worksheets_are_served(monkeypatch):
         assert sent.status_code == 307
 
 
+def test_every_worksheet_has_a_formula_for_its_menu_button():
+    """Drafts too: without one the button's empty ``$$`` swallows the next title."""
+    forms = app_module._WORKSHEET_FORMS
+    assert set(forms) == set(TITLES) and all(f.strip() for f in forms.values())
+
+
 def test_the_menu_lists_the_live_worksheets_and_no_drafts(monkeypatch):
     monkeypatch.setattr(app_module, "DRAFTS", False)
     app_module._menu_html.cache_clear()
