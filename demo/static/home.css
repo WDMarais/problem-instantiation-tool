@@ -122,6 +122,18 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
 .eq { margin: 6px 0; overflow-x: auto; overflow-y: hidden; }
 .graph { margin: 8px 0; }
 .graph svg { max-width: 100%; height: auto; display: block; }
+/* a tap part, as a preview (worksheets.items, no buttons): its words, then the
+   options as a plain list; dashed, so they don't read as something to press */
+.taps { margin: 6px 0; }
+.tap-row + .tap-row { margin-top: 8px; }
+.tap-words { margin-bottom: 4px; }
+.tap-gap { display: inline-block; min-width: 5em; border-bottom: 1px solid var(--ink); }
+.tap-line { display: none; }
+.tap-opts { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.tap-opt {
+    padding: 0 9px; font-size: 14.5px; color: var(--text);
+    border: 1px dashed var(--faint); border-radius: 999px;
+}
 .memo { margin-top: 6px; color: var(--accent); overflow-x: auto; overflow-y: hidden; }
 .memo-tag {
     display: inline-block; margin-right: 8px; padding: 0 6px; vertical-align: 2px;

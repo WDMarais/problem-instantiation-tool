@@ -925,6 +925,21 @@ def test_a_front_page_question_shows_its_diagram_once_above_the_parts():
 
 
 @needs_deno
+def test_a_front_page_tap_part_shows_its_sentence_options_and_whole_memo(monkeypatch):
+    # 0625 P42's 7(a)(i): three gaps, four options each
+    monkeypatch.setattr(app_module, "SITE_PAPERS", app_module._site_papers("1"))
+    r = client.get("/home/paper/0625_2026_mj_p42", params={"seed": 3, "q": "7"})
+    assert r.status_code == 200
+    part = r.text[r.text.index(">7(a)(i)<") : r.text.index(">7(a)(ii)<")]
+    question, memo = part.split('class="memo"')
+    options = re.findall(r'class="tap-opt">([^<]*)<', question)
+    answers = re.findall(r"<b>([^<]*)</b>", memo)
+    assert question.count('class="tap-words"') == question.count("tap-gap") == 3
+    assert len(answers) == 3 and set(answers) <= set(options)
+    assert "<button" not in part and "<details" not in part
+
+
+@needs_deno
 def test_a_new_student_gets_new_numbers_on_the_front_page():
     ask = {"q": "1"}
     first = client.get("/home/paper/2025_mj_p1", params={**ask, "seed": 1}).text

@@ -208,12 +208,16 @@ class Taps:
         """The memo row's attribute the page marks taps from."""
         return f' data-taps="{self.marking_data()}"'
 
-    def question_html(self, number: str) -> str:
+    def question_html(self, number: str, *, buttons: bool = True) -> str:
         """The student copy: each blank's words and its options, which become
         buttons on screen (the page's script). On paper a one-answer blank prints
         as a line to write the word on, as the source asks it, and its options are
         left off: writing the word is recall, circling it only recognition. A
-        pick-every blank keeps its options on paper too, a list to circle from."""
+        pick-every blank keeps its options on paper too, a list to circle from.
+
+        Without ``buttons`` it is a preview, with nothing to press (the front page,
+        which shows the memo beside it): the same words and options, the options as
+        plain text, with no word on circling."""
         rows = []
         for i, row in enumerate(self.rows):
             gap = (
@@ -223,11 +227,19 @@ class Taps:
             )
             tail = _tail(row.tail)
             how = "Circle every one that applies" if row.blank.multi else "Circle one"
-            opts = "".join(
-                f'<button type="button" class="tap-opt" data-opt="{j}" '
-                f'aria-pressed="false">{_text(o)}</button>'
-                for j, o in enumerate(row.blank.options)
-            )
+            if buttons:
+                opts = f'<span class="tap-how">{how}:</span>' + "".join(
+                    f'<button type="button" class="tap-opt" data-opt="{j}" '
+                    f'aria-pressed="false">{_text(o)}</button>'
+                    for j, o in enumerate(row.blank.options)
+                )
+                group = f' role="group" aria-label="{_attr(how)}"'
+            else:
+                opts = " ".join(
+                    f'<span class="tap-opt">{_text(o)}</span>'
+                    for o in row.blank.options
+                )
+                group = ""
             words = (
                 f'<div class="tap-words">{row.lead}{gap}{tail}</div>'
                 if row.lead or tail
@@ -238,8 +250,7 @@ class Taps:
             rows.append(
                 f'<div class="tap-row" data-blank="{i}"'
                 f' data-multi="{int(row.blank.multi)}">{words}'
-                f'<div class="tap-opts" role="group" aria-label="{_attr(how)}">'
-                f'<span class="tap-how">{how}:</span>{opts}</div></div>'
+                f'<div class="tap-opts"{group}>{opts}</div></div>'
             )
         return f'<div class="taps" data-num="{_attr(number)}">{"".join(rows)}</div>'
 

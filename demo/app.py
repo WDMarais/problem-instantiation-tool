@@ -80,6 +80,7 @@ from worksheets.entry import _SET_JS as ENTRY_SCRIPT
 from worksheets.entry import FORMS as ENTRY_FORMS
 from worksheets.entry import EntryActionError, render_entry_html
 from worksheets.grading import GradeRequestError, SeedOutOfScopeError
+from worksheets.items import Explain, Taps
 from worksheets.paper import (
     _TABS_JS,
     DRAFT_PAPERS,
@@ -1175,8 +1176,21 @@ def _home_part(rs: RenderedSlot) -> str:
     graph = f'<div class="graph">{rs.graph_svg}</div>' if rs.graph_svg else ""
     if rs.is_stem:
         return f'<div class="stem"><div>{rs.instruction}</div>{eq}{graph}</div>'
+    # the options of a tap part, with nothing to press: the memo is
+    # beside it
+    options = (
+        rs.response.question_html(rs.slot.number, buttons=False)
+        if isinstance(rs.response, Taps)
+        else ""
+    )
     memo = ""
-    if rs.memo_steps:
+    if rs.memo_steps and isinstance(rs.response, Taps | Explain):
+        # a memo that is a list (a line per gap or point), not a working that ends
+        # in its answer: all of it shows
+        first, *rest = map(_memo_step_html, rs.memo_steps)
+        lines = first + "".join(f"<div>{line}</div>" for line in rest)
+        memo = f'<div class="memo"><span class="memo-tag">Memo</span>{lines}</div>'
+    elif rs.memo_steps:
         answer = _memo_step_html(rs.memo_steps[-1])
         working = "".join(f"<div>{_memo_step_html(s)}</div>" for s in rs.memo_steps)
         figure = f'<div class="graph">{rs.memo_svg}</div>' if rs.memo_svg else ""
@@ -1191,7 +1205,7 @@ def _home_part(rs: RenderedSlot) -> str:
         )
     return (
         f'<div class="part"><span class="num">{rs.slot.number}</span>'
-        f'<div class="body"><div>{rs.instruction}</div>{eq}{graph}{memo}</div>'
+        f'<div class="body"><div>{rs.instruction}</div>{eq}{graph}{options}{memo}</div>'
         f'<span class="marks">({rs.slot.marks})</span></div>'
     )
 
