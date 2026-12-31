@@ -311,6 +311,16 @@ MEANINGS: dict[str, str] = {
     "inverse.y_squared": "y² made the subject of x = ay²",
     "inverse.both_roots": "y = ±√(y²)",
     "inverse.pick_branch": "the root with f⁻¹ ≤ 0 or f⁻¹ ≥ 0, as asked",
+    # ── relation (a graph as the arcs it splits into) ──────────────────────────
+    "relation.vertical_line_test": "the most often a vertical line meets a graph",
+    "relation.horizontal_line_test": ("the most often a horizontal line meets a graph"),
+    "relation.kind_of": (
+        "one-to-one, many-to-one or not a function, from the two line tests"
+    ),
+    "relation.inverse_kind": (
+        "whether the inverse is a function, from the horizontal line test"
+    ),
+    "relation.direction": "increasing, decreasing or neither, from left to right",
     # ── linear ────────────────────────────────────────────────────────────────
     "linear.solve": "the x that makes the two sides of a linear equation equal",
     "linear.expand": (

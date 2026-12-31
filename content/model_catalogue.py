@@ -59,6 +59,7 @@ from content.problems import (
     factorise_skills,
     factorised_roots,
     fraction_tree_complete,
+    function_kind,
     geo_convergence_in_x,
     geo_series_in_t,
     geo_series_sigma,
@@ -494,6 +495,7 @@ MODELS: dict[str, Family] = {
     "parabola_and_inverse": Family(
         parabola_and_inverse.model, parabola_and_inverse.OPS
     ),
+    "function_kind": Family(function_kind.model, function_kind.OPS),
     "log_exp_convert": Family(
         log_exp_convert.model, log_exp_convert.OPS, log_exp_convert.SCENARIOS
     ),

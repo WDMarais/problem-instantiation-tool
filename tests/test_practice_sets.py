@@ -70,7 +70,7 @@ def test_a_memo_writes_no_idle_ones_or_double_signs(pid):
 def test_a_seed_brings_the_same_questions_back_and_another_new_ones(name):
     def shown(seed):
         return [
-            (rs.instruction, rs.display_math)
+            (rs.instruction, rs.display_math, rs.graph_svg)
             for rs in build_paper(worksheet(name), seed=seed)
         ]
 

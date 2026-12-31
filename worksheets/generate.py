@@ -146,6 +146,10 @@ BUNDLES: dict[str, list[tuple[str, int]]] = {
         ("log_exp_convert", 4),
         ("log_find_unknown", 6),
     ],
+    # A quick sort: the two line tests, then increasing or decreasing. All taps.
+    "function_kinds": [
+        ("function_kind", 8),
+    ],
     # A function and its inverse on one set of axes, as mirror images in y = x.
     "inverses": [
         ("line_and_inverse", 2),
