@@ -118,20 +118,20 @@ def test_the_page_has_the_questions_the_memo_and_a_report_form(client):
 
 
 def test_without_the_drafts_only_the_live_worksheets_are_served(monkeypatch):
+    draft, *live = LIVE  # one taken back to a draft
     monkeypatch.setattr(app_module, "DRAFTS", False)
+    monkeypatch.setattr(app_module, "LIVE_WORKSHEETS", tuple(live))
     client = TestClient(app_module.app)
-    assert client.get("/worksheet/sequences?seed=1").status_code == 404
-    assert client.get("/classset/worksheet/sequences?seed=1").status_code == 404
+    assert client.get(f"/worksheet/{draft}?seed=1").status_code == 404
+    assert client.get(f"/classset/worksheet/{draft}?seed=1").status_code == 404
     with pytest.raises(app_module.HTTPException):
-        app_module._check_doc("worksheet/sequences")
-    for name in LIVE:
+        app_module._check_doc(f"worksheet/{draft}")
+    for name in live:
         app_module._check_doc(f"worksheet/{name}")  # can be reported against
         sent = client.get(f"/classset/worksheet/{name}", follow_redirects=False)
         assert sent.status_code == 307
 
 
-def test_every_worksheet_has_a_formula_for_its_menu_button():
-    """Drafts too: without one the button's empty ``$$`` swallows the next title."""
 def test_the_full_revision_takes_the_types_in_turn():
     """No question comes after one of its own type, bar the two proofs at the end."""
     ids = [s.problem_id for s in worksheet("sequences_full").slots]
@@ -140,19 +140,23 @@ def test_the_full_revision_takes_the_types_in_turn():
     assert all(a != b for a, b in zip(types, types[1:]))
 
 
+def test_every_worksheet_has_a_formula_for_its_menu_button():
+    """Drafts too: without one the button's empty ``$$`` swallows the next title."""
     forms = app_module._WORKSHEET_FORMS
     assert set(forms) == set(TITLES) and all(f.strip() for f in forms.values())
 
 
 def test_the_menu_lists_the_live_worksheets_and_no_drafts(monkeypatch):
+    draft, *live = LIVE  # one taken back to a draft
     monkeypatch.setattr(app_module, "DRAFTS", False)
+    monkeypatch.setattr(app_module, "LIVE_WORKSHEETS", tuple(live))
     app_module._menu_html.cache_clear()
     try:
         menu = app_module._menu_html()
     finally:
         app_module._menu_html.cache_clear()
     listed = re.findall(r'data-doc="worksheet/(\w+)"', menu)
-    assert listed == list(LIVE)
+    assert listed == live and TITLES[draft] not in menu
     assert "Practice worksheets" in menu
 
 
