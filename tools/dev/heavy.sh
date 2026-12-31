@@ -5,7 +5,7 @@
 # running alongside (7.8 GB of RAM).
 #
 #   tools/dev/heavy.sh uv run pytest -q
-#   tools/dev/heavy.sh uv run python -m worksheets.sweep_seeds paper sheet
+#   tools/dev/heavy.sh uv run python -m worksheets.sweep_seeds paper sheet worksheet
 #
 # Every run's output (stdout and stderr) also goes to var/heavy/<time>.log (the
 # newest 20 are kept), with
