@@ -81,6 +81,7 @@ from content.problems import (
     linked_series_first_term,
     log_exp_convert,
     log_find_unknown,
+    log_graph_and_inverse,
     mast_area_angle,
     mean_stddev,
     monic_factorise,
@@ -489,6 +490,9 @@ MODELS: dict[str, Family] = {
     "line_and_inverse": Family(line_and_inverse.model, line_and_inverse.OPS),
     "log_exp_convert": Family(
         log_exp_convert.model, log_exp_convert.OPS, log_exp_convert.SCENARIOS
+    ),
+    "log_graph_and_inverse": Family(
+        log_graph_and_inverse.model, log_graph_and_inverse.OPS
     ),
     "log_find_unknown": Family(
         log_find_unknown.model, log_find_unknown.OPS, log_find_unknown.SCENARIOS

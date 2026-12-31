@@ -156,6 +156,7 @@ QUESTION_NAMES: dict[str, str] = {
     "tangent_line": "Find the tangent to a cubic at a point",
     "common_tangent_parabolas": "Find one tangent that two parabolas share",
     "line_and_inverse": "Find a line's inverse and where the two meet",
+    "log_graph_and_inverse": "Work with a log graph and its inverse",
     "parabola_inverse": (
         "Differentiate a parabola from first principles, find its inverse"
     ),

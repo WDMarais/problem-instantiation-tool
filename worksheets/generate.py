@@ -149,6 +149,7 @@ BUNDLES: dict[str, list[tuple[str, int]]] = {
     # A function and its inverse on one set of axes, as mirror images in y = x.
     "inverses": [
         ("line_and_inverse", 2),
+        ("log_graph_and_inverse", 2),
     ],
     # Quadratic sequences (Tₙ = an² + bn + c) in method order: extend the pattern
     # via the constant second difference, recover the general term, evaluate a far
