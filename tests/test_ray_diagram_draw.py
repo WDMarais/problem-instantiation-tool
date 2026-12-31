@@ -2,11 +2,15 @@
 ``ray_diagram_draw`` (0625 2026 May/June P42 6(b)): find an image with two rays
 through a converging lens.
 
-Every tick pattern is marked by the
+The generator's image is never trusted: the object, the lens and both focal points
+are read off the printed grid, two rays are followed as straight lines, and where
+they cross is compared with the memo's words. Every tick pattern is marked by the
 engine. The F1 predicate is exercised both ways. Numbers only: the words are ours.
 """
 
 import itertools
+import re
+from fractions import Fraction
 
 import pytest
 
@@ -16,12 +20,61 @@ from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.points import PointsSpecError
 from problem_instantiation_tool.registry import InMemoryRegistry
 from problem_instantiation_tool.schemas import SolutionAttempt, SubmittedStep
+from worksheets.items import Drawn
 
+_SEEDS = range(60)
 P = ray_diagram_draw
 
 
 def _eng():
     return Engine(registry=InMemoryRegistry({P.id: P}))
+
+
+def _card(params):
+    from worksheets.generate import PROBLEMS
+
+    return PROBLEMS[P.id].template(params)
+
+
+def _lines(svg, part):
+    tags = re.findall(rf'<line data-part="{part}"[^>]*>', svg)
+    return [
+        [float(re.search(rf' {k}="([^"]*)"', t)[1]) for k in ("x1", "y1", "x2", "y2")]
+        for t in tags
+    ]
+
+
+def _image_off_the_card(svg):
+    """Where the rays cross, in squares from the lens and below the axis, from the
+    printed figure alone."""
+    grid = re.search(r'data-part="grid" d="([^"]*)"', svg)[1]
+    xs = [float(x) for x in re.findall(r"M([\d.]+) 0V", grid)]
+    square = xs[1] - xs[0]
+    ((lens, *_),) = _lines(svg, "lens-centre")
+    ((x, axis, _, top),) = _lines(svg, "object")
+    left, right = sorted(ln[0] for ln in _lines(svg, "focus"))
+    u, height = round((lens - x) / square), round((axis - top) / square)
+    f = round((right - lens) / square)
+    assert f == round((lens - left) / square) and u > f
+    # after the lens: through (0, height) and (f, 0); and through the centre
+    slope_parallel, slope_centre = Fraction(-height, f), Fraction(-height, u)
+    across = height / (slope_centre - slope_parallel)
+    return across, -slope_centre * across
+
+
+@pytest.mark.parametrize("seed", _SEEDS)
+def test_the_memo_puts_the_image_where_the_printed_rays_cross(seed):
+    card = _card(_eng().instantiate(P.id, seed=seed).params)
+    assert isinstance(card.response, Drawn)
+    assert "ray-" not in card.graph_svg and "ray-" in card.memo_svg
+    across, down = _image_off_the_card(card.graph_svg)
+    memo = " ".join(str(line) for line in card.worked_steps)
+    said = re.findall(r"(about )?(\d+) squares", memo)
+    assert len(said) == 2
+    for (about, n), want in zip(said, (across, down)):
+        assert abs(int(n) - want) <= Fraction(1, 2)
+        assert bool(about) == (want.denominator != 1)
+    assert down >= 3
 
 
 @pytest.mark.parametrize("ticks", itertools.product([0, 1], repeat=4))
