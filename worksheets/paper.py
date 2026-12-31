@@ -56,7 +56,7 @@ from worksheets.generate import (
     inline_style,
     prerender_body,
 )
-from worksheets.items import Explain, Placeholder, Taps
+from worksheets.items import Drawn, Explain, Placeholder, Taps
 from worksheets.slot_number import SlotNumber
 from worksheets.ticks import is_ticked, retick
 
@@ -341,7 +341,7 @@ class RenderedSlot:
     is_stem: bool = False  # compound shared stem: instruction + diagram, no marks/memo
     memo_svg: str | None = None  # a figure under the memo lines
     # the kind of answer it takes (worksheets.items); None → working space
-    response: Taps | Explain | Placeholder | None = None
+    response: Taps | Explain | Drawn | Placeholder | None = None
     part: str | None = None  # a compound sub-part's key (SubPart.part)
 
     @property
@@ -732,6 +732,8 @@ body.tabbed .qsection.active { display: block; }
                  background: repeating-linear-gradient(to bottom,
                      transparent 0 calc(8mm - 1px), var(--rule) calc(8mm - 1px) 8mm); }
 .explain-text { display: none; }
+/* a drawn item (worksheets.items): how to answer it, said on screen only */
+.drawn-how { display: none; }
 .ex-pt::before { content: "\25A1"; margin-right: 0.4em; }
 .ex-pt.ex-live::before { content: none; }
 .ex-pt input { margin: 0 0.5em 0 0; vertical-align: -2px; }
@@ -848,6 +850,8 @@ body.tabbed .qsection.active { display: block; }
     .ex-pt input { width: 18px; height: 18px; vertical-align: -3px;
                    cursor: pointer; }
     .ml:has(.ex-live) { cursor: pointer; }
+    .drawn-how { display: block; margin: 2mm 0 1mm; font-size: 10pt;
+                 color: var(--muted); }
 }
 @media screen and (pointer: coarse) {
     .explain-text { font-size: 16px; }
