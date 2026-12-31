@@ -162,7 +162,7 @@ def test_the_print_links_open_four_papers_and_their_memos(home):
 
 
 def test_the_srs_preview_follows_the_free_card_and_says_it_is_planned_as_paid(home):
-    # the SRS is planned as paid: kept apart from "The papers are free" in the hero
+    # the SRS is planned as paid: kept apart from the hero
     link = home.locator("#srs-preview")
     box = link.bounding_box()
     assert link.is_visible() and box["height"] >= 44
