@@ -100,7 +100,7 @@ def test_the_card_asks_for_the_unit_and_offers_the_right_one():
     for seed in _SEEDS:
         _, card = _card(seed)
         assert (
-            "State the unit" in card.instruction and "metres," not in card.instruction
+            "State the unit" in card.instruction and "in metres" not in card.instruction
         )
         assert card.response.name == "wavelength"
         assert [u for u, _ in card.response.ranges] == ["m", "cm", "mm"]
