@@ -1326,7 +1326,7 @@ def _landing_page(*, tool: str, url: str) -> HTMLResponse:
         .replace(
             "<!--preview-->",
             _preview_tags(
-                "Maths papers with new numbers + memo every time", "", base=url
+                "Exam papers with new numbers + memo every time", "", base=url
             ),
         )
     )

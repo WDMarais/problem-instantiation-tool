@@ -302,7 +302,9 @@ def test_the_memo_carries_what_self_marking_reads(pid):
     # past a row's worth of questions the tabs give way to "qnav long"
     assert '<div class="memo"><h2>' in memo and '<nav class="qnav' in page
     rows = re.findall(
-        rf'<div class="memo-row(?: memo-break)?" id="m{NUM}" data-q="\d+">'
+        # a tapped, quantity or self-marked part carries what its marking reads
+        rf'<div class="memo-row(?: memo-break)?" id="m{NUM}" data-q="\d+"'
+        r'(?: data-(?:taps|quantity|explain)="[^"]*")?>'
         rf'<span class="memo-num">({NUM})</span>'
         r'.*?<span class="memo-marks">\[(\d+)\]</span>',
         memo,
@@ -535,13 +537,16 @@ def test_a_section_with_an_unknown_tier_raises():
 
 
 def _paper_sections(menu: str) -> dict[str, str]:
-    return dict(
-        re.findall(
-            r'<section class="menu-section papers" data-board="([a-z]+)">'
-            r"(.*?)</section>",
-            menu,
-        )
-    )
+    """Each board's paper sections, joined: a board with two subjects (Cambridge's
+    0580 and 0625) has a section for each."""
+    sections: dict[str, str] = {}
+    for board, body in re.findall(
+        r'<section class="menu-section papers" data-board="([a-z]+)">'
+        r"(.*?)</section>",
+        menu,
+    ):
+        sections[board] = sections.get(board, "") + body
+    return sections
 
 
 @needs_deno
@@ -600,9 +605,12 @@ def test_the_front_page_lists_its_papers_by_board():
     assert [label for label, _ in groups] == [
         "NSC Grade 12 Maths",
         "Cambridge IGCSE Maths 0580",
+        "Cambridge IGCSE Physics 0625",
     ]
     assert '<option value="0580_2025_specimen_p4"' in groups[1][1]
     assert ">Specimen 2025 · Paper 4</option>" in groups[1][1]
+    assert '<option value="0625_2026_mj_p42"' in groups[2][1]
+    assert ">May/June 2026 · Paper 42</option>" in groups[2][1]
 
 
 @pytest.mark.parametrize(
