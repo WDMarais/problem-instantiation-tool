@@ -139,9 +139,10 @@ def test_every_draw_is_in_scope(seed):
 @pytest.mark.parametrize(
     "change",
     [
-        lambda p: p.update(mass=0),
-        lambda p: p.update(mass=p["mass"] + 2),  # not the points' mass
+        lambda p: p.update(amount=0),
+        lambda p: p.update(amount=p["amount"] + 2),  # not the points' mass
         lambda p: p.update(half_life=5000),  # nor their half-life
+        lambda p: p.update(setting="meteorite"),
         lambda p: p.update(span=11400),  # the second half-life at the axis's end
         lambda p: p.update(points=[p["points"][1], p["points"][0], p["points"][2]]),
         lambda p: p.update(points=p["points"] + [p["points"][0]]),
