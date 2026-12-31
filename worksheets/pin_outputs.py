@@ -333,6 +333,7 @@ def save_check(
     """Keep what a check found, and *tree*, the code it ran on (``tree_state``
     taken before generating), for ``accept``."""
     folder = folder or FOUND_DIR
+    folder.mkdir(parents=True, exist_ok=True)  # a check of drafts alone finds nothing
     record = folder / "check.json"
     record.unlink(missing_ok=True)  # never a record over half-written pins
     for doc, pins in found.items():

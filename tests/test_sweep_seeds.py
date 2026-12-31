@@ -130,6 +130,20 @@ def test_the_sweep_checks_pins_and_its_check_can_be_accepted(tmp_path, monkeypat
     assert sweep_seeds.main(run) == 0  # nothing moved now
 
 
+def test_a_draft_worksheet_is_swept_but_not_pinned(tmp_path, monkeypatch, capsys):
+    """A draft's seeds can change freely, so the sweep checks it builds and no more."""
+    from worksheets import pin_outputs as po
+    from worksheets.practice_sets import LIVE, TITLES
+
+    monkeypatch.setattr(po, "PIN_DIR", tmp_path / "pins")
+    monkeypatch.setattr(po, "FOUND_DIR", tmp_path / "found")
+    monkeypatch.setattr(po, "CACHE_DIR", tmp_path / "full")
+    draft = next(n for n in TITLES if n not in LIVE)
+    run = ["worksheet", "--only", draft, "--last", "1", "--workers", "1", "--pins"]
+    assert sweep_seeds.main(run) == 0
+    assert "pins: 0 documents" in capsys.readouterr().out
+
+
 def test_failed_pages_leave_the_pins_unchecked(tmp_path, monkeypatch, capsys):
     from worksheets import pin_outputs as po
 
