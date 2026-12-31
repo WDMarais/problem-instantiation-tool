@@ -494,7 +494,8 @@ def paper_page(
     page = _linked_fonts(page)
     if memo != "only":
         marks = sum(rs.slot.marks for rs in rendered)
-        page = _with_timer(page, doc, seed, marks, parts)
+        formulas = spec.curriculum == "nsc"
+        page = _with_timer(page, doc, seed, marks, parts, formulas=formulas)
     if memo != "0":
         skills = paper_skills(rendered)
         page = _with_self_marking(page, doc, seed, skills)
@@ -698,7 +699,15 @@ async def sequences_step(request: Request) -> Response:
 SECONDS_PER_MARK = 72
 
 
-def _with_timer(page: str, doc: str, seed: int, marks: int, parts: str | None) -> str:
+def _with_timer(
+    page: str,
+    doc: str,
+    seed: int,
+    marks: int,
+    parts: str | None,
+    *,
+    formulas: bool = False,
+) -> str:
     """An exam-pace clock for working the paper on screen: *marks* at
     SECONDS_PER_MARK each, so a redo set gets the time its parts are worth.
 
@@ -713,6 +722,7 @@ def _with_timer(page: str, doc: str, seed: int, marks: int, parts: str | None) -
         f'<link rel="stylesheet" href="{_static("timer.css")}">'
         f'<div class="pit-timer" data-doc="{doc}" data-seed="{seed}" '
         f'data-parts="{parts or ""}" data-seconds="{marks * SECONDS_PER_MARK}" '
+        f'data-formulas="{"/formulas" if formulas else ""}" '
         "hidden></div>"
         f'<script src="{_static("timer.js")}" defer></script>'
     )
@@ -1292,6 +1302,28 @@ def help_page() -> HTMLResponse:
     return HTMLResponse(
         page.replace("<!--nav-->", nav(HELP)).replace(
             "<!--preview-->", _preview_tags("How to use the exam papers", "/help")
+        )
+    )
+
+
+@app.get("/formulas")
+def formulas_page() -> HTMLResponse:
+    """The maths papers' formulas, ours: the exam's own sheet is linked from it."""
+    return HTMLResponse(_formulas_html())
+
+
+@lru_cache(maxsize=1)
+def _formulas_html() -> str:
+    # the formulas only change with the file, so they're rendered once a process
+    page = (_HERE / "formulas.html").read_text(encoding="utf-8")
+    head, body = page.split("<body>", 1)
+    page = with_theme(_with_asset_versions(f"{head}<body>{prerender_body(body)}"))
+    return (
+        page.replace("<!--katex-style-->", KATEX_LINK)
+        .replace("<!--nav-->", nav(HELP))
+        .replace(
+            "<!--preview-->",
+            _preview_tags("Formulas for the maths papers", "/formulas"),
         )
     )
 

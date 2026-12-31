@@ -9,6 +9,10 @@
 // A table under the bar gives the time each question's tab was open beside the
 // exam's time for it, with the total, and the marks self-marking gave it.
 //
+// Finish ends the sitting: the clock stops for good, and the bar gives the time it
+// took against the exam's, with the times table and the report a tap away. Ticking
+// the last part offers it; Start over is the way back.
+//
 // The time is wall-clock (a background tab's timers are slowed, the clock is not)
 // and kept per tab, paper, variant and redo set: a reload doesn't lose it, and a
 // new tab is a new sitting. Nothing is sent.
@@ -52,8 +56,8 @@
     } catch { /* not kept */ }
   }
 
-  // { start, paused (ms or null), warned, ended, spent: { q4: ms, ... } }: null
-  // until started
+  // { start, paused (ms or null), warned, ended, finished, spent: { q4: ms, ... } }:
+  // null until started. A finished sitting is paused for good.
   let state = load();
   // { "4.3": true, ... }: the parts ticked done
   let done = (() => {
@@ -87,6 +91,10 @@
   });
   const face = el('span', { className: 'pt-face', role: 'timer' });
   const pause = el('button', { type: 'button', className: 'pt-btn' });
+  const finish = el('button', {
+    type: 'button', className: 'pt-btn', textContent: 'Finish',
+    title: 'Stop the clock: this sitting is done',
+  });
   // always there, so a paper come back to can be worked fresh
   const over = el('button', {
     type: 'button', className: 'pt-btn', textContent: 'Start over',
@@ -94,7 +102,14 @@
   });
   // "38 of 150 marks done · exam pace 45"; a phone gets "38/150 · pace 45"
   const tally = el('span', { className: 'pt-tally' });
-  box.append(start, face, pause, over, tally);
+  box.append(start, face, pause, finish, over, tally);
+  // an NSC paper's formulas, in a tab of their own so the clock's tab stays put
+  if (mount.dataset.formulas) {
+    over.before(el('a', {
+      className: 'pt-btn', href: mount.dataset.formulas, target: '_blank',
+      textContent: 'Formulas', title: 'The formulas the exam gives you, in a new tab',
+    }));
+  }
   nav.append(box);
 
   for (const p of parts) {
@@ -105,6 +120,7 @@
       if (done[p.num]) delete done[p.num]; else done[p.num] = true;
       saveDone();
       draw();
+      if (done[p.num] && allDone()) offerFinish();
     });
     p.slot.append(p.tick);
   }
@@ -124,9 +140,11 @@
   // the alert: a bar under the tabs, and a short beep
   const bar = el('div', { className: 'pt-alert', role: 'alert', hidden: true });
   const barText = el('span');
+  // the bar's own action, where it has one (Finish, the report): hidden otherwise
+  const barAct = el('span', { className: 'pt-act' });
   const barOk = el('button', { type: 'button', className: 'pt-btn', textContent: 'OK' });
   barOk.addEventListener('click', () => { bar.hidden = true; });
-  bar.append(barText, barOk);
+  bar.append(barText, barAct, barOk);
   nav.after(bar);
 
   let audio = null;
@@ -144,8 +162,10 @@
       tone.stop(t + 0.25);
     }
   }
-  function notify(text, times) {
+  function notify(text, times, ...actions) {
     barText.textContent = text;
+    barAct.replaceChildren(...actions);
+    bar.classList.toggle('pt-good', times === 0);
     bar.style.top = `${nav.offsetHeight}px`;
     bar.hidden = false;
     beep(times);
@@ -154,13 +174,17 @@
   function draw() {
     const running = !!state;
     start.hidden = running;
-    face.hidden = pause.hidden = !running;
-    box.classList.toggle('pt-paused', running && state.paused != null);
+    face.hidden = pause.hidden = finish.hidden = !running;
+    const finished = running && !!state.finished;
+    if (finished) pause.hidden = finish.hidden = true;
+    box.classList.toggle('pt-paused', running && state.paused != null && !finished);
+    box.classList.toggle('pt-finished', finished);
     drawDone();
     if (!running) return;
     const left = BUDGET - elapsed();
     box.classList.toggle('pt-over', left < 0);
-    face.textContent = left >= 0 ? `${hms(left)} left` : `${hms(left)} over`;
+    face.textContent = finished ? `Done in ${hms(elapsed())}`
+      : left >= 0 ? `${hms(left)} left` : `${hms(left)} over`;
     pause.textContent = state.paused != null ? 'Resume' : 'Pause';
   }
 
@@ -320,6 +344,41 @@
     return `${s.got}/${s.out}` + (left ? `, ${left} line${left === 1 ? '' : 's'} to mark` : '');
   }
   document.addEventListener('pit:scores', drawTimes);
+
+  const allDone = () => parts.length > 0 && parts.every(p => done[p.num]);
+  const report = () => el('a', { className: 'pt-btn', href: '/me/report', textContent: 'Your report' });
+
+  // the last tick offers Finish; on an untimed paper there's nothing to stop, so
+  // it just says so
+  function offerFinish() {
+    if (state?.finished) return;
+    if (!state) {
+      notify(`All ${totalMarks} marks ticked done.`, 0, report());
+      return;
+    }
+    const now = el('button', { type: 'button', className: 'pt-btn', textContent: 'Finish now' });
+    now.addEventListener('click', endSitting);
+    notify('Every part is ticked done. Finish the paper and stop the clock?', 0, now);
+  }
+
+  function endSitting() {
+    if (!state || state.finished) return;
+    account();
+    state.paused ??= Date.now();
+    state.finished = true;
+    save();
+    tick();
+    const took = elapsed();
+    const diff = Math.round(took - BUDGET);
+    const against = diff === 0 ? 'right on the exam\'s time'
+      : `${hms(diff)} ${diff > 0 ? 'over' : 'under'} the exam's ${budgetWords(BUDGET)}`;
+    const timesNow = el('button', { type: 'button', className: 'pt-btn', textContent: 'Times' });
+    timesNow.addEventListener('click', () => showTimes(true));
+    notify(`Paper done in ${hms(took)}: ${against}. ` +
+      `${doneMarks()} of ${totalMarks} marks ticked done.`, 0, timesNow, report());
+  }
+  finish.addEventListener('click', endSitting);
+  const doneMarks = () => parts.reduce((s, p) => s + (done[p.num] ? p.marks : 0), 0);
 
   function tick() { account(); check(); draw(); drawTimes(); }
 

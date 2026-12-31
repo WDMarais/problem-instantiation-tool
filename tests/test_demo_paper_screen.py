@@ -1,12 +1,12 @@
 """A paper worked on screen, in a browser. The exam-pace clock, under a fake clock: it
 counts down from the marks' worth of time, counts the marks of the parts ticked done
 beside the exam's pace, times each question's tab (a table under the bar, with the
-total), warns at 10 minutes left and at time up, runs on into overtime, pauses, and
-survives a reload; Start over clears it, and another tab has its own. And light or
-dark: it follows the system or the reader's pick, figures keep their printed colours,
-and print stays light. Every state passes axe-core's accessibility rules, light and
-dark, on a laptop and a phone. Numbers only: the page is a generated paper. Requests
-go to the app in-process.
+total), warns at 10 minutes left and at time up, runs on into overtime, pauses,
+finishes (offered at the last tick) and survives a reload; Start over clears it, and
+another tab has its own. And light or dark: it follows the system or the reader's
+pick, figures keep their printed colours, and print stays light. Every state passes
+axe-core's accessibility rules, light and dark, on a laptop and a phone. Numbers only:
+the page is a generated paper. Requests go to the app in-process.
 """
 
 from __future__ import annotations
@@ -374,6 +374,58 @@ def test_a_paused_clock_stands_still_and_a_reload_keeps_it(page):
     page.reload()
     page.clock.run_for(1000)
     assert page.locator(".pt-alert").is_hidden()
+
+
+def _tick_all(page) -> None:
+    # every part, on whichever tab it sits: a hidden tab's ticks can't be clicked
+    page.evaluate("document.querySelectorAll('.pt-tick').forEach(t => t.click())")
+
+
+def test_the_last_tick_offers_finish_and_finish_stops_the_clock(page):
+    page.click(".pt-start")
+    _go(page, "01:30:00")
+    # Finish is there all along, for a sitting stopped short
+    assert page.locator(".pt-btn:text-is('Finish')").is_visible()
+    _tick_all(page)
+    offer = page.locator(".pt-alert").inner_text()
+    assert offer.startswith("Every part is ticked done."), offer
+    page.click(".pt-alert .pt-btn:text('Finish now')")
+    done_in = _face(page)
+    assert re.fullmatch(r"Done in 1:30:0\d", done_in), done_in
+    bar = page.locator(".pt-alert").inner_text()
+    assert bar.startswith(f"Paper done in {done_in[8:]}: "), bar
+    assert re.search(r": 1:(29:5\d|30:00) under the exam's 3 h\.", bar), bar
+    assert "150 of 150 marks ticked done." in bar
+    assert page.locator(".pt-alert a").get_attribute("href") == "/me/report"
+    # (axe waits on timers, so before the fake clock is held still below)
+    assert _violations(page) == []
+    # nothing left to pause or finish, and the clock stands still, over a reload too
+    assert page.locator(".pt-btn:text('Pause')").is_hidden()
+    assert page.locator(".pt-btn:text-is('Finish')").is_hidden()
+    page.clock.pause_at((page.evaluate("Date.now()") + 3_600_000) / 1000)
+    page.reload()
+    page.clock.run_for(1000)
+    assert _face(page) == done_in
+
+
+def test_a_sitting_finished_short_counts_what_was_ticked(page):
+    page.click(".pt-start")
+    got = _ticked(page, 1)
+    _go(page, "03:10:00")
+    page.click(".pt-alert button")
+    page.click(".pt-btn:text-is('Finish')")
+    bar = page.locator(".pt-alert").inner_text()
+    assert bar.startswith("Paper done in 3:10:0")
+    assert "over the exam's 3 h." in bar
+    assert f"{got} of 150 marks ticked done." in bar
+
+
+def test_ticking_every_part_without_the_clock_just_says_so(page):
+    _tick_all(page)
+    assert (
+        page.locator(".pt-alert").inner_text().startswith("All 150 marks ticked done.")
+    )
+    assert page.locator(".pt-start").is_visible()
 
 
 def test_another_tab_on_the_same_paper_has_its_own_clock(page):

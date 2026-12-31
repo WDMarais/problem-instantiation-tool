@@ -152,6 +152,7 @@ hyperbola_sketch = Problem(
             kind="set_solution",
             marks_possible=2,
             letters="x",
+            items=40,
         ),
         _step("axis", "axis", "expression", asks="$y$", letters="x"),
     ],
