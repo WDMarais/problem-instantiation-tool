@@ -52,6 +52,16 @@ class Blank:
     accepted: frozenset[str]
     multi: bool = False
 
+    def __repr__(self) -> str:
+        """The dataclass's own, with ``accepted`` in the order of ``options``: a
+        frozenset's own order changes with the process's hash seed, and the pins
+        hash this (``worksheets.pin_outputs``). One accepted option reads as before."""
+        accepted = ", ".join(repr(o) for o in self.options if o in self.accepted)
+        return (
+            f"Blank(options={self.options!r}, accepted=frozenset({{{accepted}}}), "
+            f"multi={self.multi!r})"
+        )
+
     def __post_init__(self) -> None:
         if not self.options:
             raise ChoiceSpecError("a blank offers no options")
