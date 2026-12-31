@@ -132,6 +132,14 @@ def test_without_the_drafts_only_the_live_worksheets_are_served(monkeypatch):
 
 def test_every_worksheet_has_a_formula_for_its_menu_button():
     """Drafts too: without one the button's empty ``$$`` swallows the next title."""
+def test_the_full_revision_takes_the_types_in_turn():
+    """No question comes after one of its own type, bar the two proofs at the end."""
+    ids = [s.problem_id for s in worksheet("sequences_full").slots]
+    assert ids[-2:] == ["arith_sum_proof", "geo_sum_proof"]
+    types = [pid.split("_")[0] for pid in ids]  # arith, geo, quad or the sorting ones
+    assert all(a != b for a, b in zip(types, types[1:]))
+
+
     forms = app_module._WORKSHEET_FORMS
     assert set(forms) == set(TITLES) and all(f.strip() for f in forms.values())
 

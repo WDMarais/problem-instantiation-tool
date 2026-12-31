@@ -307,7 +307,9 @@ def test_types_registered_and_in_bundles():
     assert "quad_seq_nth_term_unlabeled" in PROBLEMS
     dedicated = {pid for pid, _ in BUNDLES["quadratic_sequences"]}
     assert ids <= dedicated
+    # the full revision asks the general term without naming the type
     full = {pid for pid, _ in BUNDLES["sequences_full"]}
-    assert ids <= full
+    assert ids - {"quad_seq_nth_term_formula"} <= full
+    assert "quad_seq_nth_term_unlabeled" in full
     mixed = {pid for pid, _ in BUNDLES["sequences_mixed"]}
     assert "quad_seq_nth_term_unlabeled" in mixed
