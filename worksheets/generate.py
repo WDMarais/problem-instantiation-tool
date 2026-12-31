@@ -151,6 +151,11 @@ BUNDLES: dict[str, list[tuple[str, int]]] = {
         ("line_and_inverse", 2),
         ("log_graph_and_inverse", 2),
     ],
+    # A hyperbola both ways: its equation off a graph, then its graph from an equation.
+    "hyperbolas": [
+        ("hyperbola_from_graph", 2),
+        ("hyperbola_sketch", 2),
+    ],
     # Quadratic sequences (Tₙ = an² + bn + c) in method order: extend the pattern
     # via the constant second difference, recover the general term, evaluate a far
     # term, then solve "which term = V" (a quadratic in n).

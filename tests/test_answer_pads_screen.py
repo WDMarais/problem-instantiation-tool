@@ -57,6 +57,7 @@ FAMILIES = [
     "log_find_unknown",
     "line_and_inverse",
     "log_graph_and_inverse",
+    "hyperbola_sketch",
 ]
 SEEDS = (1, 2, 3)
 

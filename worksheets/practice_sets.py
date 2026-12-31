@@ -37,6 +37,7 @@ TITLES: dict[str, str] = {
     "sequences_full": "Sequences and series: full revision",
     "logarithms": "Logarithms: the definition",
     "inverses": "Functions and their inverses",
+    "hyperbolas": "Hyperbolas and their graphs",
 }
 
 

@@ -1,0 +1,7023 @@
+{
+ "0": {
+  "canonicals": [
+   "1",
+   "-4",
+   "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "7/4",
+   "-7",
+   "Union(Interval.open(-oo, 1), Interval(7/4, oo))",
+   "-x - 3"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{3}{x - 1} - 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 1 \\quad \\text{(}x - 1 = 0\\text{)}",
+      "y = -4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{3}{x - 1} - 4 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{3}{x - 1} = 4",
+      "x - 1 = \\frac{3}{4}",
+      "x = \\frac{7}{4}, \\quad \\left(\\frac{7}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{3}{0 - 1} - 4",
+      "y = -7, \\quad \\left(0;\\ -7\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 1 \\text{ and } y = -4",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "e5c14263b72836df",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "x < 1 \\text{ or } x \\ge \\frac{7}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (1;\\ -4)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -4 = -1 + c \\;\\Rightarrow\\; c = -3",
+      "y = -x - 3"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{3}{x - 1} - 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{7}{4}, \\quad \\left(\\frac{7}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -7, \\quad \\left(0;\\ -7\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "e5c14263b72836df",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < 1 \\text{ or } x \\ge \\frac{7}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x - 3"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "axis": "-x - 3",
+   "c": -3,
+   "domain": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "m": 1,
+   "m_x": 1,
+   "m_y": -4,
+   "q": -4,
+   "relation": "le",
+   "x_asymptote": 1,
+   "x_int": "7/4",
+   "xs": "Union(Interval.open(-oo, 1), Interval(7/4, oo))",
+   "y_asymptote": -4,
+   "y_int": "-7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "1": {
+  "canonicals": [
+   "1",
+   "4",
+   "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "11/4",
+   "11",
+   "Union(Interval.open(-oo, 1), Interval(11/4, oo))",
+   "5 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-7}{x - 1} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 1 \\quad \\text{(}x - 1 = 0\\text{)}",
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-7}{x - 1} + 4 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-7}{x - 1} = -4",
+      "x - 1 = \\frac{7}{4}",
+      "x = \\frac{11}{4}, \\quad \\left(\\frac{11}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-7}{0 - 1} + 4",
+      "y = 11, \\quad \\left(0;\\ 11\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 1 \\text{ and } y = 4",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "65c7ef8dac856c62",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "x < 1 \\text{ or } x \\ge \\frac{11}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (1;\\ 4)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 4 = -1 + c \\;\\Rightarrow\\; c = 5",
+      "y = -x + 5"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-7}{x - 1} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{11}{4}, \\quad \\left(\\frac{11}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 11, \\quad \\left(0;\\ 11\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "65c7ef8dac856c62",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < 1 \\text{ or } x \\ge \\frac{11}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 5"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -7,
+   "axis": "5 - x",
+   "c": 5,
+   "domain": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "m": 1,
+   "m_x": 1,
+   "m_y": 4,
+   "q": 4,
+   "relation": "ge",
+   "x_asymptote": 1,
+   "x_int": "11/4",
+   "xs": "Union(Interval.open(-oo, 1), Interval(11/4, oo))",
+   "y_asymptote": 4,
+   "y_int": "11"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "10": {
+  "canonicals": [
+   "-1",
+   "3",
+   "Union(Interval.open(-oo, -1), Interval.open(-1, oo))",
+   "-4",
+   "12",
+   "Union(Interval(-oo, -4), Interval.open(-1, oo))",
+   "2 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{9}{x + 1} + 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -1 \\quad \\text{(}x + 1 = 0\\text{)}",
+      "y = 3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{9}{x + 1} + 3 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{9}{x + 1} = -3",
+      "x + 1 = -3",
+      "x = -4, \\quad \\left(-4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{9}{0 + 1} + 3",
+      "y = 12, \\quad \\left(0;\\ 12\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = -1 \\text{ and } y = 3",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "8ec80e10537f023d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "x \\le -4 \\text{ or } x > -1"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (-1;\\ 3)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 3 = -(-1) + c \\;\\Rightarrow\\; c = 2",
+      "y = -x + 2"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{9}{x + 1} + 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -4, \\quad \\left(-4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 12, \\quad \\left(0;\\ 12\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "8ec80e10537f023d",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\le -4 \\text{ or } x > -1"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 2"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 9,
+   "axis": "2 - x",
+   "c": 2,
+   "domain": "Union(Interval.open(-oo, -1), Interval.open(-1, oo))",
+   "m": -1,
+   "m_x": -1,
+   "m_y": 3,
+   "q": 3,
+   "relation": "ge",
+   "x_asymptote": -1,
+   "x_int": "-4",
+   "xs": "Union(Interval(-oo, -4), Interval.open(-1, oo))",
+   "y_asymptote": 3,
+   "y_int": "12"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "11": {
+  "canonicals": [
+   "2",
+   "-2",
+   "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+   "9/2",
+   "-9/2",
+   "Union(Interval.open(-oo, 2), Interval(9/2, oo))",
+   "-x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{5}{x - 2} - 2",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 2 \\quad \\text{(}x - 2 = 0\\text{)}",
+      "y = -2 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{5}{x - 2} - 2 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{5}{x - 2} = 2",
+      "x - 2 = \\frac{5}{2}",
+      "x = \\frac{9}{2}, \\quad \\left(\\frac{9}{2};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{5}{0 - 2} - 2",
+      "y = - \\frac{9}{2}, \\quad \\left(0;\\ - \\frac{9}{2}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 2 \\text{ and } y = -2",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "29d7005c30518cda",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "x < 2 \\text{ or } x \\ge \\frac{9}{2}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (2;\\ -2)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -2 = -2 + c \\;\\Rightarrow\\; c = 0",
+      "y = -x"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{5}{x - 2} - 2",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -2 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{9}{2}, \\quad \\left(\\frac{9}{2};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = - \\frac{9}{2}, \\quad \\left(0;\\ - \\frac{9}{2}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "29d7005c30518cda",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < 2 \\text{ or } x \\ge \\frac{9}{2}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 5,
+   "axis": "-x",
+   "c": 0,
+   "domain": "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+   "m": 2,
+   "m_x": 2,
+   "m_y": -2,
+   "q": -2,
+   "relation": "le",
+   "x_asymptote": 2,
+   "x_int": "9/2",
+   "xs": "Union(Interval.open(-oo, 2), Interval(9/2, oo))",
+   "y_asymptote": -2,
+   "y_int": "-9/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "12": {
+  "canonicals": [
+   "-2",
+   "4",
+   "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+   "-7/2",
+   "7",
+   "Interval.Ropen(-7/2, -2)",
+   "2 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{6}{x + 2} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -2 \\quad \\text{(}x + 2 = 0\\text{)}",
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{6}{x + 2} + 4 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{6}{x + 2} = -4",
+      "x + 2 = - \\frac{3}{2}",
+      "x = - \\frac{7}{2}, \\quad \\left(- \\frac{7}{2};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{6}{0 + 2} + 4",
+      "y = 7, \\quad \\left(0;\\ 7\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = -2 \\text{ and } y = 4",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "38c9d30386e37b4a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "- \\frac{7}{2} \\le x < -2"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (-2;\\ 4)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 4 = -(-2) + c \\;\\Rightarrow\\; c = 2",
+      "y = -x + 2"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{6}{x + 2} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = - \\frac{7}{2}, \\quad \\left(- \\frac{7}{2};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 7, \\quad \\left(0;\\ 7\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "38c9d30386e37b4a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "- \\frac{7}{2} \\le x < -2"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 2"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "axis": "2 - x",
+   "c": 2,
+   "domain": "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+   "m": -2,
+   "m_x": -2,
+   "m_y": 4,
+   "q": 4,
+   "relation": "le",
+   "x_asymptote": -2,
+   "x_int": "-7/2",
+   "xs": "Interval.Ropen(-7/2, -2)",
+   "y_asymptote": 4,
+   "y_int": "7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "13": {
+  "canonicals": [
+   "1",
+   "3",
+   "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "2",
+   "6",
+   "Interval.Lopen(1, 2)",
+   "4 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-3}{x - 1} + 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 1 \\quad \\text{(}x - 1 = 0\\text{)}",
+      "y = 3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-3}{x - 1} + 3 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-3}{x - 1} = -3",
+      "x - 1 = 1",
+      "x = 2, \\quad \\left(2;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-3}{0 - 1} + 3",
+      "y = 6, \\quad \\left(0;\\ 6\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 1 \\text{ and } y = 3",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "1936b6f6d51daab4",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "1 < x \\le 2"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (1;\\ 3)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 3 = -1 + c \\;\\Rightarrow\\; c = 4",
+      "y = -x + 4"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-3}{x - 1} + 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 2, \\quad \\left(2;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 6, \\quad \\left(0;\\ 6\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "1936b6f6d51daab4",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "1 < x \\le 2"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 4"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -3,
+   "axis": "4 - x",
+   "c": 4,
+   "domain": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "m": 1,
+   "m_x": 1,
+   "m_y": 3,
+   "q": 3,
+   "relation": "le",
+   "x_asymptote": 1,
+   "x_int": "2",
+   "xs": "Interval.Lopen(1, 2)",
+   "y_asymptote": 3,
+   "y_int": "6"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "14": {
+  "canonicals": [
+   "2",
+   "3",
+   "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+   "14/3",
+   "7",
+   "Union(Interval.open(-oo, 2), Interval(14/3, oo))",
+   "5 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-8}{x - 2} + 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 2 \\quad \\text{(}x - 2 = 0\\text{)}",
+      "y = 3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-8}{x - 2} + 3 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-8}{x - 2} = -3",
+      "x - 2 = \\frac{8}{3}",
+      "x = \\frac{14}{3}, \\quad \\left(\\frac{14}{3};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-8}{0 - 2} + 3",
+      "y = 7, \\quad \\left(0;\\ 7\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 2 \\text{ and } y = 3",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "089979ff481c1f3c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "x < 2 \\text{ or } x \\ge \\frac{14}{3}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (2;\\ 3)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 3 = -2 + c \\;\\Rightarrow\\; c = 5",
+      "y = -x + 5"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-8}{x - 2} + 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{14}{3}, \\quad \\left(\\frac{14}{3};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 7, \\quad \\left(0;\\ 7\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "089979ff481c1f3c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < 2 \\text{ or } x \\ge \\frac{14}{3}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 5"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -8,
+   "axis": "5 - x",
+   "c": 5,
+   "domain": "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+   "m": 2,
+   "m_x": 2,
+   "m_y": 3,
+   "q": 3,
+   "relation": "ge",
+   "x_asymptote": 2,
+   "x_int": "14/3",
+   "xs": "Union(Interval.open(-oo, 2), Interval(14/3, oo))",
+   "y_asymptote": 3,
+   "y_int": "7"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "15": {
+  "canonicals": [
+   "4",
+   "4",
+   "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+   "21/4",
+   "21/4",
+   "Union(Interval.open(-oo, 4), Interval(21/4, oo))",
+   "8 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-5}{x - 4} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 4 \\quad \\text{(}x - 4 = 0\\text{)}",
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-5}{x - 4} + 4 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-5}{x - 4} = -4",
+      "x - 4 = \\frac{5}{4}",
+      "x = \\frac{21}{4}, \\quad \\left(\\frac{21}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-5}{0 - 4} + 4",
+      "y = \\frac{21}{4}, \\quad \\left(0;\\ \\frac{21}{4}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 4 \\text{ and } y = 4",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "68f465442cdaf89a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "x < 4 \\text{ or } x \\ge \\frac{21}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (4;\\ 4)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 4 = -4 + c \\;\\Rightarrow\\; c = 8",
+      "y = -x + 8"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-5}{x - 4} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{21}{4}, \\quad \\left(\\frac{21}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{21}{4}, \\quad \\left(0;\\ \\frac{21}{4}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "68f465442cdaf89a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < 4 \\text{ or } x \\ge \\frac{21}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 8"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -5,
+   "axis": "8 - x",
+   "c": 8,
+   "domain": "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+   "m": 4,
+   "m_x": 4,
+   "m_y": 4,
+   "q": 4,
+   "relation": "ge",
+   "x_asymptote": 4,
+   "x_int": "21/4",
+   "xs": "Union(Interval.open(-oo, 4), Interval(21/4, oo))",
+   "y_asymptote": 4,
+   "y_int": "21/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "16": {
+  "canonicals": [
+   "3",
+   "-4",
+   "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+   "7/2",
+   "-14/3",
+   "Union(Interval.open(-oo, 3), Interval(7/2, oo))",
+   "-x - 1"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{2}{x - 3} - 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 3 \\quad \\text{(}x - 3 = 0\\text{)}",
+      "y = -4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{2}{x - 3} - 4 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{2}{x - 3} = 4",
+      "x - 3 = \\frac{1}{2}",
+      "x = \\frac{7}{2}, \\quad \\left(\\frac{7}{2};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{2}{0 - 3} - 4",
+      "y = - \\frac{14}{3}, \\quad \\left(0;\\ - \\frac{14}{3}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 3 \\text{ and } y = -4",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "38803b2ebbabb3d7",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "x < 3 \\text{ or } x \\ge \\frac{7}{2}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (3;\\ -4)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -4 = -3 + c \\;\\Rightarrow\\; c = -1",
+      "y = -x - 1"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{2}{x - 3} - 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{7}{2}, \\quad \\left(\\frac{7}{2};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = - \\frac{14}{3}, \\quad \\left(0;\\ - \\frac{14}{3}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "38803b2ebbabb3d7",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < 3 \\text{ or } x \\ge \\frac{7}{2}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x - 1"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 2,
+   "axis": "-x - 1",
+   "c": -1,
+   "domain": "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+   "m": 3,
+   "m_x": 3,
+   "m_y": -4,
+   "q": -4,
+   "relation": "le",
+   "x_asymptote": 3,
+   "x_int": "7/2",
+   "xs": "Union(Interval.open(-oo, 3), Interval(7/2, oo))",
+   "y_asymptote": -4,
+   "y_int": "-14/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "17": {
+  "canonicals": [
+   "4",
+   "-3",
+   "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+   "19/3",
+   "-19/4",
+   "Union(Interval.open(-oo, 4), Interval(19/3, oo))",
+   "1 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{7}{x - 4} - 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 4 \\quad \\text{(}x - 4 = 0\\text{)}",
+      "y = -3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{7}{x - 4} - 3 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{7}{x - 4} = 3",
+      "x - 4 = \\frac{7}{3}",
+      "x = \\frac{19}{3}, \\quad \\left(\\frac{19}{3};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{7}{0 - 4} - 3",
+      "y = - \\frac{19}{4}, \\quad \\left(0;\\ - \\frac{19}{4}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 4 \\text{ and } y = -3",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "04629a359999153b",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "x < 4 \\text{ or } x \\ge \\frac{19}{3}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (4;\\ -3)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -3 = -4 + c \\;\\Rightarrow\\; c = 1",
+      "y = -x + 1"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{7}{x - 4} - 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{19}{3}, \\quad \\left(\\frac{19}{3};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = - \\frac{19}{4}, \\quad \\left(0;\\ - \\frac{19}{4}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "04629a359999153b",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < 4 \\text{ or } x \\ge \\frac{19}{3}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 1"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 7,
+   "axis": "1 - x",
+   "c": 1,
+   "domain": "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+   "m": 4,
+   "m_x": 4,
+   "m_y": -3,
+   "q": -3,
+   "relation": "le",
+   "x_asymptote": 4,
+   "x_int": "19/3",
+   "xs": "Union(Interval.open(-oo, 4), Interval(19/3, oo))",
+   "y_asymptote": -3,
+   "y_int": "-19/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "18": {
+  "canonicals": [
+   "-4",
+   "4",
+   "Union(Interval.open(-oo, -4), Interval.open(-4, oo))",
+   "-11/4",
+   "11/4",
+   "Union(Interval.open(-oo, -4), Interval(-11/4, oo))",
+   "-x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-5}{x + 4} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -4 \\quad \\text{(}x + 4 = 0\\text{)}",
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-5}{x + 4} + 4 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-5}{x + 4} = -4",
+      "x + 4 = \\frac{5}{4}",
+      "x = - \\frac{11}{4}, \\quad \\left(- \\frac{11}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-5}{0 + 4} + 4",
+      "y = \\frac{11}{4}, \\quad \\left(0;\\ \\frac{11}{4}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = -4 \\text{ and } y = 4",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "0d5c064b01885af8",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "x < -4 \\text{ or } x \\ge - \\frac{11}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (-4;\\ 4)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 4 = -(-4) + c \\;\\Rightarrow\\; c = 0",
+      "y = -x"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-5}{x + 4} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = - \\frac{11}{4}, \\quad \\left(- \\frac{11}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{11}{4}, \\quad \\left(0;\\ \\frac{11}{4}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "0d5c064b01885af8",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < -4 \\text{ or } x \\ge - \\frac{11}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -5,
+   "axis": "-x",
+   "c": 0,
+   "domain": "Union(Interval.open(-oo, -4), Interval.open(-4, oo))",
+   "m": -4,
+   "m_x": -4,
+   "m_y": 4,
+   "q": 4,
+   "relation": "ge",
+   "x_asymptote": -4,
+   "x_int": "-11/4",
+   "xs": "Union(Interval.open(-oo, -4), Interval(-11/4, oo))",
+   "y_asymptote": 4,
+   "y_int": "11/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "19": {
+  "canonicals": [
+   "-2",
+   "3",
+   "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+   "4/3",
+   "-2",
+   "Union(Interval.open(-oo, -2), Interval(4/3, oo))",
+   "1 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-10}{x + 2} + 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -2 \\quad \\text{(}x + 2 = 0\\text{)}",
+      "y = 3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-10}{x + 2} + 3 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-10}{x + 2} = -3",
+      "x + 2 = \\frac{10}{3}",
+      "x = \\frac{4}{3}, \\quad \\left(\\frac{4}{3};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-10}{0 + 2} + 3",
+      "y = -2, \\quad \\left(0;\\ -2\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = -2 \\text{ and } y = 3",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "d3058b73fdfd2d2c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "x < -2 \\text{ or } x \\ge \\frac{4}{3}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (-2;\\ 3)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 3 = -(-2) + c \\;\\Rightarrow\\; c = 1",
+      "y = -x + 1"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-10}{x + 2} + 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{4}{3}, \\quad \\left(\\frac{4}{3};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -2, \\quad \\left(0;\\ -2\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "d3058b73fdfd2d2c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < -2 \\text{ or } x \\ge \\frac{4}{3}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 1"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -10,
+   "axis": "1 - x",
+   "c": 1,
+   "domain": "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+   "m": -2,
+   "m_x": -2,
+   "m_y": 3,
+   "q": 3,
+   "relation": "ge",
+   "x_asymptote": -2,
+   "x_int": "4/3",
+   "xs": "Union(Interval.open(-oo, -2), Interval(4/3, oo))",
+   "y_asymptote": 3,
+   "y_int": "-2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "2": {
+  "canonicals": [
+   "-4",
+   "4",
+   "Union(Interval.open(-oo, -4), Interval.open(-4, oo))",
+   "-7/4",
+   "7/4",
+   "Union(Interval.open(-oo, -4), Interval(-7/4, oo))",
+   "-x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-9}{x + 4} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -4 \\quad \\text{(}x + 4 = 0\\text{)}",
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-9}{x + 4} + 4 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-9}{x + 4} = -4",
+      "x + 4 = \\frac{9}{4}",
+      "x = - \\frac{7}{4}, \\quad \\left(- \\frac{7}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-9}{0 + 4} + 4",
+      "y = \\frac{7}{4}, \\quad \\left(0;\\ \\frac{7}{4}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = -4 \\text{ and } y = 4",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "9acdcb9e1c036b4b",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "x < -4 \\text{ or } x \\ge - \\frac{7}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (-4;\\ 4)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 4 = -(-4) + c \\;\\Rightarrow\\; c = 0",
+      "y = -x"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-9}{x + 4} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = - \\frac{7}{4}, \\quad \\left(- \\frac{7}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{7}{4}, \\quad \\left(0;\\ \\frac{7}{4}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "9acdcb9e1c036b4b",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < -4 \\text{ or } x \\ge - \\frac{7}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -9,
+   "axis": "-x",
+   "c": 0,
+   "domain": "Union(Interval.open(-oo, -4), Interval.open(-4, oo))",
+   "m": -4,
+   "m_x": -4,
+   "m_y": 4,
+   "q": 4,
+   "relation": "ge",
+   "x_asymptote": -4,
+   "x_int": "-7/4",
+   "xs": "Union(Interval.open(-oo, -4), Interval(-7/4, oo))",
+   "y_asymptote": 4,
+   "y_int": "7/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "20": {
+  "canonicals": [
+   "-3",
+   "-3",
+   "Union(Interval.open(-oo, -3), Interval.open(-3, oo))",
+   "-5",
+   "-5",
+   "Union(Interval(-oo, -5), Interval.open(-3, oo))",
+   "-x - 6"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-6}{x + 3} - 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -3 \\quad \\text{(}x + 3 = 0\\text{)}",
+      "y = -3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-6}{x + 3} - 3 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-6}{x + 3} = 3",
+      "x + 3 = -2",
+      "x = -5, \\quad \\left(-5;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-6}{0 + 3} - 3",
+      "y = -5, \\quad \\left(0;\\ -5\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = -3 \\text{ and } y = -3",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "76fb6a08d7fe976a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "x \\le -5 \\text{ or } x > -3"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (-3;\\ -3)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -3 = -(-3) + c \\;\\Rightarrow\\; c = -6",
+      "y = -x - 6"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-6}{x + 3} - 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -5, \\quad \\left(-5;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -5, \\quad \\left(0;\\ -5\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "76fb6a08d7fe976a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\le -5 \\text{ or } x > -3"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x - 6"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -6,
+   "axis": "-x - 6",
+   "c": -6,
+   "domain": "Union(Interval.open(-oo, -3), Interval.open(-3, oo))",
+   "m": -3,
+   "m_x": -3,
+   "m_y": -3,
+   "q": -3,
+   "relation": "le",
+   "x_asymptote": -3,
+   "x_int": "-5",
+   "xs": "Union(Interval(-oo, -5), Interval.open(-3, oo))",
+   "y_asymptote": -3,
+   "y_int": "-5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "21": {
+  "canonicals": [
+   "1",
+   "2",
+   "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "4",
+   "8",
+   "Interval.Lopen(1, 4)",
+   "3 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-6}{x - 1} + 2",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 1 \\quad \\text{(}x - 1 = 0\\text{)}",
+      "y = 2 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-6}{x - 1} + 2 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-6}{x - 1} = -2",
+      "x - 1 = 3",
+      "x = 4, \\quad \\left(4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-6}{0 - 1} + 2",
+      "y = 8, \\quad \\left(0;\\ 8\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 1 \\text{ and } y = 2",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "7a58511173a88467",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "1 < x \\le 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (1;\\ 2)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 2 = -1 + c \\;\\Rightarrow\\; c = 3",
+      "y = -x + 3"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-6}{x - 1} + 2",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 2 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 4, \\quad \\left(4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 8, \\quad \\left(0;\\ 8\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "7a58511173a88467",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "1 < x \\le 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 3"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -6,
+   "axis": "3 - x",
+   "c": 3,
+   "domain": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "m": 1,
+   "m_x": 1,
+   "m_y": 2,
+   "q": 2,
+   "relation": "le",
+   "x_asymptote": 1,
+   "x_int": "4",
+   "xs": "Interval.Lopen(1, 4)",
+   "y_asymptote": 2,
+   "y_int": "8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "22": {
+  "canonicals": [
+   "3",
+   "-1",
+   "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+   "-4",
+   "4/3",
+   "Interval.Ropen(-4, 3)",
+   "2 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-7}{x - 3} - 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 3 \\quad \\text{(}x - 3 = 0\\text{)}",
+      "y = -1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-7}{x - 3} - 1 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-7}{x - 3} = 1",
+      "x - 3 = -7",
+      "x = -4, \\quad \\left(-4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-7}{0 - 3} - 1",
+      "y = \\frac{4}{3}, \\quad \\left(0;\\ \\frac{4}{3}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 3 \\text{ and } y = -1",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "bb732b990ec8554c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "-4 \\le x < 3"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (3;\\ -1)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -1 = -3 + c \\;\\Rightarrow\\; c = 2",
+      "y = -x + 2"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-7}{x - 3} - 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -4, \\quad \\left(-4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{4}{3}, \\quad \\left(0;\\ \\frac{4}{3}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "bb732b990ec8554c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "-4 \\le x < 3"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 2"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -7,
+   "axis": "2 - x",
+   "c": 2,
+   "domain": "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+   "m": 3,
+   "m_x": 3,
+   "m_y": -1,
+   "q": -1,
+   "relation": "ge",
+   "x_asymptote": 3,
+   "x_int": "-4",
+   "xs": "Interval.Ropen(-4, 3)",
+   "y_asymptote": -1,
+   "y_int": "4/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "23": {
+  "canonicals": [
+   "1",
+   "2",
+   "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "2",
+   "4",
+   "Union(Interval.open(-oo, 1), Interval(2, oo))",
+   "3 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-2}{x - 1} + 2",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 1 \\quad \\text{(}x - 1 = 0\\text{)}",
+      "y = 2 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-2}{x - 1} + 2 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-2}{x - 1} = -2",
+      "x - 1 = 1",
+      "x = 2, \\quad \\left(2;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-2}{0 - 1} + 2",
+      "y = 4, \\quad \\left(0;\\ 4\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 1 \\text{ and } y = 2",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "bba4f7d854a29e81",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "x < 1 \\text{ or } x \\ge 2"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (1;\\ 2)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 2 = -1 + c \\;\\Rightarrow\\; c = 3",
+      "y = -x + 3"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-2}{x - 1} + 2",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 2 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 2, \\quad \\left(2;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 4, \\quad \\left(0;\\ 4\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "bba4f7d854a29e81",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < 1 \\text{ or } x \\ge 2"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 3"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -2,
+   "axis": "3 - x",
+   "c": 3,
+   "domain": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "m": 1,
+   "m_x": 1,
+   "m_y": 2,
+   "q": 2,
+   "relation": "ge",
+   "x_asymptote": 1,
+   "x_int": "2",
+   "xs": "Union(Interval.open(-oo, 1), Interval(2, oo))",
+   "y_asymptote": 2,
+   "y_int": "4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "24": {
+  "canonicals": [
+   "-1",
+   "1",
+   "Union(Interval.open(-oo, -1), Interval.open(-1, oo))",
+   "-4",
+   "4",
+   "Union(Interval(-oo, -4), Interval.open(-1, oo))",
+   "-x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{3}{x + 1} + 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -1 \\quad \\text{(}x + 1 = 0\\text{)}",
+      "y = 1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{3}{x + 1} + 1 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{3}{x + 1} = -1",
+      "x + 1 = -3",
+      "x = -4, \\quad \\left(-4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{3}{0 + 1} + 1",
+      "y = 4, \\quad \\left(0;\\ 4\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = -1 \\text{ and } y = 1",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "ed9e0196b7388849",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "x \\le -4 \\text{ or } x > -1"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (-1;\\ 1)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 1 = -(-1) + c \\;\\Rightarrow\\; c = 0",
+      "y = -x"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{3}{x + 1} + 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -4, \\quad \\left(-4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 4, \\quad \\left(0;\\ 4\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "ed9e0196b7388849",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\le -4 \\text{ or } x > -1"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "axis": "-x",
+   "c": 0,
+   "domain": "Union(Interval.open(-oo, -1), Interval.open(-1, oo))",
+   "m": -1,
+   "m_x": -1,
+   "m_y": 1,
+   "q": 1,
+   "relation": "ge",
+   "x_asymptote": -1,
+   "x_int": "-4",
+   "xs": "Union(Interval(-oo, -4), Interval.open(-1, oo))",
+   "y_asymptote": 1,
+   "y_int": "4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "25": {
+  "canonicals": [
+   "-2",
+   "-4",
+   "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+   "-5/4",
+   "-5/2",
+   "Interval.Lopen(-2, -5/4)",
+   "-x - 6"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{3}{x + 2} - 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -2 \\quad \\text{(}x + 2 = 0\\text{)}",
+      "y = -4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{3}{x + 2} - 4 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{3}{x + 2} = 4",
+      "x + 2 = \\frac{3}{4}",
+      "x = - \\frac{5}{4}, \\quad \\left(- \\frac{5}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{3}{0 + 2} - 4",
+      "y = - \\frac{5}{2}, \\quad \\left(0;\\ - \\frac{5}{2}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = -2 \\text{ and } y = -4",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "69e73bef55805659",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "-2 < x \\le - \\frac{5}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (-2;\\ -4)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -4 = -(-2) + c \\;\\Rightarrow\\; c = -6",
+      "y = -x - 6"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{3}{x + 2} - 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = - \\frac{5}{4}, \\quad \\left(- \\frac{5}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = - \\frac{5}{2}, \\quad \\left(0;\\ - \\frac{5}{2}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "69e73bef55805659",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "-2 < x \\le - \\frac{5}{4}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x - 6"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 3,
+   "axis": "-x - 6",
+   "c": -6,
+   "domain": "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+   "m": -2,
+   "m_x": -2,
+   "m_y": -4,
+   "q": -4,
+   "relation": "ge",
+   "x_asymptote": -2,
+   "x_int": "-5/4",
+   "xs": "Interval.Lopen(-2, -5/4)",
+   "y_asymptote": -4,
+   "y_int": "-5/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "26": {
+  "canonicals": [
+   "3",
+   "-1",
+   "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+   "-2",
+   "2/3",
+   "Interval.Ropen(-2, 3)",
+   "2 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-5}{x - 3} - 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 3 \\quad \\text{(}x - 3 = 0\\text{)}",
+      "y = -1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-5}{x - 3} - 1 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-5}{x - 3} = 1",
+      "x - 3 = -5",
+      "x = -2, \\quad \\left(-2;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-5}{0 - 3} - 1",
+      "y = \\frac{2}{3}, \\quad \\left(0;\\ \\frac{2}{3}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 3 \\text{ and } y = -1",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "847a7adb984c5925",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "-2 \\le x < 3"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (3;\\ -1)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -1 = -3 + c \\;\\Rightarrow\\; c = 2",
+      "y = -x + 2"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-5}{x - 3} - 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -2, \\quad \\left(-2;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{2}{3}, \\quad \\left(0;\\ \\frac{2}{3}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "847a7adb984c5925",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "-2 \\le x < 3"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 2"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -5,
+   "axis": "2 - x",
+   "c": 2,
+   "domain": "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+   "m": 3,
+   "m_x": 3,
+   "m_y": -1,
+   "q": -1,
+   "relation": "ge",
+   "x_asymptote": 3,
+   "x_int": "-2",
+   "xs": "Interval.Ropen(-2, 3)",
+   "y_asymptote": -1,
+   "y_int": "2/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "27": {
+  "canonicals": [
+   "1",
+   "-2",
+   "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "4",
+   "-8",
+   "Union(Interval.open(-oo, 1), Interval(4, oo))",
+   "-x - 1"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{6}{x - 1} - 2",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 1 \\quad \\text{(}x - 1 = 0\\text{)}",
+      "y = -2 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{6}{x - 1} - 2 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{6}{x - 1} = 2",
+      "x - 1 = 3",
+      "x = 4, \\quad \\left(4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{6}{0 - 1} - 2",
+      "y = -8, \\quad \\left(0;\\ -8\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 1 \\text{ and } y = -2",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "78e65237218e423a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "x < 1 \\text{ or } x \\ge 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (1;\\ -2)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -2 = -1 + c \\;\\Rightarrow\\; c = -1",
+      "y = -x - 1"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{6}{x - 1} - 2",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -2 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 4, \\quad \\left(4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -8, \\quad \\left(0;\\ -8\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "78e65237218e423a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < 1 \\text{ or } x \\ge 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x - 1"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "axis": "-x - 1",
+   "c": -1,
+   "domain": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "m": 1,
+   "m_x": 1,
+   "m_y": -2,
+   "q": -2,
+   "relation": "le",
+   "x_asymptote": 1,
+   "x_int": "4",
+   "xs": "Union(Interval.open(-oo, 1), Interval(4, oo))",
+   "y_asymptote": -2,
+   "y_int": "-8"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "28": {
+  "canonicals": [
+   "4",
+   "-1",
+   "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+   "-4",
+   "1",
+   "Interval.Ropen(-4, 4)",
+   "3 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-8}{x - 4} - 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 4 \\quad \\text{(}x - 4 = 0\\text{)}",
+      "y = -1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-8}{x - 4} - 1 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-8}{x - 4} = 1",
+      "x - 4 = -8",
+      "x = -4, \\quad \\left(-4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-8}{0 - 4} - 1",
+      "y = 1, \\quad \\left(0;\\ 1\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 4 \\text{ and } y = -1",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "c9b8a37af8262c40",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "-4 \\le x < 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (4;\\ -1)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -1 = -4 + c \\;\\Rightarrow\\; c = 3",
+      "y = -x + 3"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-8}{x - 4} - 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -4, \\quad \\left(-4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 1, \\quad \\left(0;\\ 1\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "c9b8a37af8262c40",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "-4 \\le x < 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 3"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -8,
+   "axis": "3 - x",
+   "c": 3,
+   "domain": "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+   "m": 4,
+   "m_x": 4,
+   "m_y": -1,
+   "q": -1,
+   "relation": "ge",
+   "x_asymptote": 4,
+   "x_int": "-4",
+   "xs": "Interval.Ropen(-4, 4)",
+   "y_asymptote": -1,
+   "y_int": "1"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "29": {
+  "canonicals": [
+   "2",
+   "3",
+   "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+   "-2/3",
+   "-1",
+   "Union(Interval(-oo, -2/3), Interval.open(2, oo))",
+   "5 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{8}{x - 2} + 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 2 \\quad \\text{(}x - 2 = 0\\text{)}",
+      "y = 3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{8}{x - 2} + 3 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{8}{x - 2} = -3",
+      "x - 2 = - \\frac{8}{3}",
+      "x = - \\frac{2}{3}, \\quad \\left(- \\frac{2}{3};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{8}{0 - 2} + 3",
+      "y = -1, \\quad \\left(0;\\ -1\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 2 \\text{ and } y = 3",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "b5ba97cdbcd5770a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "x \\le - \\frac{2}{3} \\text{ or } x > 2"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (2;\\ 3)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 3 = -2 + c \\;\\Rightarrow\\; c = 5",
+      "y = -x + 5"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{8}{x - 2} + 3",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 3 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = - \\frac{2}{3}, \\quad \\left(- \\frac{2}{3};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -1, \\quad \\left(0;\\ -1\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "b5ba97cdbcd5770a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x \\le - \\frac{2}{3} \\text{ or } x > 2"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 5"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 8,
+   "axis": "5 - x",
+   "c": 5,
+   "domain": "Union(Interval.open(-oo, 2), Interval.open(2, oo))",
+   "m": 2,
+   "m_x": 2,
+   "m_y": 3,
+   "q": 3,
+   "relation": "ge",
+   "x_asymptote": 2,
+   "x_int": "-2/3",
+   "xs": "Union(Interval(-oo, -2/3), Interval.open(2, oo))",
+   "y_asymptote": 3,
+   "y_int": "-1"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "3": {
+  "canonicals": [
+   "4",
+   "-1",
+   "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+   "0",
+   "0",
+   "Interval.Ropen(0, 4)",
+   "3 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-4}{x - 4} - 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 4 \\quad \\text{(}x - 4 = 0\\text{)}",
+      "y = -1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-4}{x - 4} - 1 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-4}{x - 4} = 1",
+      "x - 4 = -4",
+      "x = 0, \\quad \\left(0;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-4}{0 - 4} - 1",
+      "y = 0, \\quad \\left(0;\\ 0\\right)",
+      "\\text{Both intercepts are the origin: } f \\text{ goes through } (0;\\ 0)."
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 4 \\text{ and } y = -1",
+      "\\text{the graph goes through the origin}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "f534c39bb4bc2bdb",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "0 \\le x < 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (4;\\ -1)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -1 = -4 + c \\;\\Rightarrow\\; c = 3",
+      "y = -x + 3"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-4}{x - 4} - 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 0, \\quad \\left(0;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{Both intercepts are the origin: } f \\text{ goes through } (0;\\ 0)."
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "f534c39bb4bc2bdb",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 \\le x < 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 3"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -4,
+   "axis": "3 - x",
+   "c": 3,
+   "domain": "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+   "m": 4,
+   "m_x": 4,
+   "m_y": -1,
+   "q": -1,
+   "relation": "ge",
+   "x_asymptote": 4,
+   "x_int": "0",
+   "xs": "Interval.Ropen(0, 4)",
+   "y_asymptote": -1,
+   "y_int": "0"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "4": {
+  "canonicals": [
+   "3",
+   "4",
+   "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+   "4",
+   "16/3",
+   "Interval.Lopen(3, 4)",
+   "7 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-4}{x - 3} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 3 \\quad \\text{(}x - 3 = 0\\text{)}",
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-4}{x - 3} + 4 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-4}{x - 3} = -4",
+      "x - 3 = 1",
+      "x = 4, \\quad \\left(4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-4}{0 - 3} + 4",
+      "y = \\frac{16}{3}, \\quad \\left(0;\\ \\frac{16}{3}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 3 \\text{ and } y = 4",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "cd63a9784659271f",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "3 < x \\le 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (3;\\ 4)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 4 = -3 + c \\;\\Rightarrow\\; c = 7",
+      "y = -x + 7"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-4}{x - 3} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 3"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 4, \\quad \\left(4;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{16}{3}, \\quad \\left(0;\\ \\frac{16}{3}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "cd63a9784659271f",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "3 < x \\le 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 7"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -4,
+   "axis": "7 - x",
+   "c": 7,
+   "domain": "Union(Interval.open(-oo, 3), Interval.open(3, oo))",
+   "m": 3,
+   "m_x": 3,
+   "m_y": 4,
+   "q": 4,
+   "relation": "le",
+   "x_asymptote": 3,
+   "x_int": "4",
+   "xs": "Interval.Lopen(3, 4)",
+   "y_asymptote": 4,
+   "y_int": "16/3"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "5": {
+  "canonicals": [
+   "4",
+   "4",
+   "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+   "5/4",
+   "5/4",
+   "Interval.Ropen(5/4, 4)",
+   "8 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{11}{x - 4} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 4 \\quad \\text{(}x - 4 = 0\\text{)}",
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{11}{x - 4} + 4 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{11}{x - 4} = -4",
+      "x - 4 = - \\frac{11}{4}",
+      "x = \\frac{5}{4}, \\quad \\left(\\frac{5}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{11}{0 - 4} + 4",
+      "y = \\frac{5}{4}, \\quad \\left(0;\\ \\frac{5}{4}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 4 \\text{ and } y = 4",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "ebb14ce98d460c4e",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "\\frac{5}{4} \\le x < 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (4;\\ 4)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 4 = -4 + c \\;\\Rightarrow\\; c = 8",
+      "y = -x + 8"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{11}{x - 4} + 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = \\frac{5}{4}, \\quad \\left(\\frac{5}{4};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = \\frac{5}{4}, \\quad \\left(0;\\ \\frac{5}{4}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "ebb14ce98d460c4e",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\frac{5}{4} \\le x < 4"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 8"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 11,
+   "axis": "8 - x",
+   "c": 8,
+   "domain": "Union(Interval.open(-oo, 4), Interval.open(4, oo))",
+   "m": 4,
+   "m_x": 4,
+   "m_y": 4,
+   "q": 4,
+   "relation": "le",
+   "x_asymptote": 4,
+   "x_int": "5/4",
+   "xs": "Interval.Ropen(5/4, 4)",
+   "y_asymptote": 4,
+   "y_int": "5/4"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "6": {
+  "canonicals": [
+   "1",
+   "-1",
+   "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "10",
+   "-10",
+   "Interval.Lopen(1, 10)",
+   "-x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{9}{x - 1} - 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 1 \\quad \\text{(}x - 1 = 0\\text{)}",
+      "y = -1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{9}{x - 1} - 1 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{9}{x - 1} = 1",
+      "x - 1 = 9",
+      "x = 10, \\quad \\left(10;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{9}{0 - 1} - 1",
+      "y = -10, \\quad \\left(0;\\ -10\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 1 \\text{ and } y = -1",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "1986c46d34392b3a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "1 < x \\le 10"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (1;\\ -1)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -1 = -1 + c \\;\\Rightarrow\\; c = 0",
+      "y = -x"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{9}{x - 1} - 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 10, \\quad \\left(10;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -10, \\quad \\left(0;\\ -10\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "1986c46d34392b3a",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "1 < x \\le 10"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 9,
+   "axis": "-x",
+   "c": 0,
+   "domain": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "m": 1,
+   "m_x": 1,
+   "m_y": -1,
+   "q": -1,
+   "relation": "ge",
+   "x_asymptote": 1,
+   "x_int": "10",
+   "xs": "Interval.Lopen(1, 10)",
+   "y_asymptote": -1,
+   "y_int": "-10"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "7": {
+  "canonicals": [
+   "-2",
+   "-2",
+   "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+   "-3/2",
+   "-3/2",
+   "Interval.Lopen(-2, -3/2)",
+   "-x - 4"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{1}{x + 2} - 2",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -2 \\quad \\text{(}x + 2 = 0\\text{)}",
+      "y = -2 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{1}{x + 2} - 2 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{1}{x + 2} = 2",
+      "x + 2 = \\frac{1}{2}",
+      "x = - \\frac{3}{2}, \\quad \\left(- \\frac{3}{2};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{1}{0 + 2} - 2",
+      "y = - \\frac{3}{2}, \\quad \\left(0;\\ - \\frac{3}{2}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = -2 \\text{ and } y = -2",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "42f684bb434cf35c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or above the } x\\text{-axis:}",
+      "-2 < x \\le - \\frac{3}{2}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (-2;\\ -2)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -2 = -(-2) + c \\;\\Rightarrow\\; c = -4",
+      "y = -x - 4"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{1}{x + 2} - 2",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -2 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -2"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = - \\frac{3}{2}, \\quad \\left(- \\frac{3}{2};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = - \\frac{3}{2}, \\quad \\left(0;\\ - \\frac{3}{2}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "42f684bb434cf35c",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\ge 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "-2 < x \\le - \\frac{3}{2}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x - 4"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 1,
+   "axis": "-x - 4",
+   "c": -4,
+   "domain": "Union(Interval.open(-oo, -2), Interval.open(-2, oo))",
+   "m": -2,
+   "m_x": -2,
+   "m_y": -2,
+   "q": -2,
+   "relation": "ge",
+   "x_asymptote": -2,
+   "x_int": "-3/2",
+   "xs": "Interval.Lopen(-2, -3/2)",
+   "y_asymptote": -2,
+   "y_int": "-3/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "8": {
+  "canonicals": [
+   "1",
+   "1",
+   "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "5",
+   "5",
+   "Interval.Lopen(1, 5)",
+   "2 - x"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{-4}{x - 1} + 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 1 \\quad \\text{(}x - 1 = 0\\text{)}",
+      "y = 1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{-4}{x - 1} + 1 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{-4}{x - 1} = -1",
+      "x - 1 = 4",
+      "x = 5, \\quad \\left(5;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{-4}{0 - 1} + 1",
+      "y = 5, \\quad \\left(0;\\ 5\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = 1 \\text{ and } y = 1",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "9a8cf6a586491224",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "1 < x \\le 5"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (1;\\ 1)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad 1 = -1 + c \\;\\Rightarrow\\; c = 2",
+      "y = -x + 2"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{-4}{x - 1} + 1",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 1 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne 1"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = 5, \\quad \\left(5;\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = 5, \\quad \\left(0;\\ 5\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top left and one at the bottom right} \\quad (a < 0)"
+     ],
+     "memo_svg": "9a8cf6a586491224",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "1 < x \\le 5"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x + 2"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": -4,
+   "axis": "2 - x",
+   "c": 2,
+   "domain": "Union(Interval.open(-oo, 1), Interval.open(1, oo))",
+   "m": 1,
+   "m_x": 1,
+   "m_y": 1,
+   "q": 1,
+   "relation": "le",
+   "x_asymptote": 1,
+   "x_int": "5",
+   "xs": "Interval.Lopen(1, 5)",
+   "y_asymptote": 1,
+   "y_int": "5"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ },
+ "9": {
+  "canonicals": [
+   "-4",
+   "-4",
+   "Union(Interval.open(-oo, -4), Interval.open(-4, oo))",
+   "-5/2",
+   "-5/2",
+   "Union(Interval.open(-oo, -4), Interval(-5/2, oo))",
+   "-x - 8"
+  ],
+  "card": {
+   "display_math": "f(x) = \\dfrac{6}{x + 4} - 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = -4 \\quad \\text{(}x + 4 = 0\\text{)}",
+      "y = -4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "0 = \\dfrac{6}{x + 4} - 4 \\quad \\text{(}y = 0\\text{)}",
+      "\\dfrac{6}{x + 4} = 4",
+      "x + 4 = \\frac{3}{2}",
+      "x = - \\frac{5}{2}, \\quad \\left(- \\frac{5}{2};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "f(0) = \\dfrac{6}{0 + 4} - 4",
+      "y = - \\frac{5}{2}, \\quad \\left(0;\\ - \\frac{5}{2}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{both asymptotes: } x = -4 \\text{ and } y = -4",
+      "\\text{both intercepts}",
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "ba776ea519cf710f",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{where } f \\text{ is on or below the } x\\text{-axis:}",
+      "x < -4 \\text{ or } x \\ge - \\frac{5}{2}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "\\text{the axis goes through } (-4;\\ -4)\\text{, where the asymptotes cross, with gradient } -1",
+      "y = -x + c: \\quad -4 = -(-4) + c \\;\\Rightarrow\\; c = -8",
+      "y = -x - 8"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "card_short": {
+   "display_math": "f(x) = \\dfrac{6}{x + 4} - 4",
+   "graph_svg": null,
+   "instruction": "The equation of a hyperbola $f$ is given below.",
+   "marks": null,
+   "subparts": [
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Write down the equations of the asymptotes of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = -4 \\quad \\text{(the fraction is never 0)}"
+     ],
+     "suffix": "1"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Write down the domain of $f$.",
+     "marks": 1,
+     "memo_steps": [
+      "x \\in \\mathbb{R},\\ x \\ne -4"
+     ],
+     "suffix": "2"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $x$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "x = - \\frac{5}{2}, \\quad \\left(- \\frac{5}{2};\\ 0\\right)"
+     ],
+     "suffix": "3"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Calculate the coordinates of the $y$-intercept of $f$.",
+     "marks": 2,
+     "memo_steps": [
+      "y = - \\frac{5}{2}, \\quad \\left(0;\\ - \\frac{5}{2}\\right)"
+     ],
+     "suffix": "4"
+    },
+    {
+     "auto_marks": 0,
+     "display_math": "",
+     "instruction": "Draw a sketch of $f$, showing its asymptotes and where it cuts the axes.",
+     "marks": 3,
+     "memo_steps": [
+      "\\text{shape: a branch at the top right and one at the bottom left} \\quad (a > 0)"
+     ],
+     "memo_svg": "ba776ea519cf710f",
+     "suffix": "5"
+    },
+    {
+     "auto_marks": 2,
+     "display_math": "",
+     "instruction": "Use your sketch to determine the values of $x$ for which $f(x) \\le 0$.",
+     "marks": 2,
+     "memo_steps": [
+      "x < -4 \\text{ or } x \\ge - \\frac{5}{2}"
+     ],
+     "suffix": "6"
+    },
+    {
+     "auto_marks": 1,
+     "display_math": "",
+     "instruction": "Determine the equation of the axis of symmetry of $f$ that has a negative gradient, in the form $y = \\ldots$",
+     "marks": 2,
+     "memo_steps": [
+      "y = -x - 8"
+     ],
+     "suffix": "7"
+    }
+   ],
+   "worked_steps": []
+  },
+  "params": {
+   "a": 6,
+   "axis": "-x - 8",
+   "c": -8,
+   "domain": "Union(Interval.open(-oo, -4), Interval.open(-4, oo))",
+   "m": -4,
+   "m_x": -4,
+   "m_y": -4,
+   "q": -4,
+   "relation": "le",
+   "x_asymptote": -4,
+   "x_int": "-5/2",
+   "xs": "Union(Interval.open(-oo, -4), Interval(-5/2, oo))",
+   "y_asymptote": -4,
+   "y_int": "-5/2"
+  },
+  "verifier_steps": [
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_asymptote"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_asymptote"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 1,
+    "param_key": "domain"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "x_int"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "y_int"
+   },
+   {
+    "kind": "set_solution",
+    "marks_possible": 2,
+    "param_key": "xs"
+   },
+   {
+    "kind": "symbolic_equality",
+    "marks_possible": 1,
+    "param_key": "axis"
+   }
+  ]
+ }
+}
