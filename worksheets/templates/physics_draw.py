@@ -82,6 +82,9 @@ _AMOUNT_AXIS = {
 }
 
 
+_UNBROKEN = '<span style="white-space:nowrap">{}</span>'
+
+
 def _decay_axes(params: dict) -> tuple:
     """What both of a decay curve's figures are drawn from: the start, the
     half-life, the end of the time axis, and the axes' names."""
@@ -115,13 +118,15 @@ def _decay_card(problem, params: dict) -> ProblemCard:
         f", then {amount(left)} after {after(t)}" for t, left in halvings(start, life)
     )
     noun = "number of atoms" if decay.axis == "atoms" else decay.axis
+    question = (
+        f"{opening.format(amount=amount(start))} The half-life of {isotope} is "
+        f"{after(life)}. On the axes, sketch the graph of {graphed} over the next "
+        f"{after(params['span'])}. Show your working, and for one point on your "
+        "graph write its values on both axes."
+    )
     return ProblemCard(
-        instruction=(
-            f"{opening.format(amount=amount(start))} The half-life of {isotope} is "
-            f"{after(life)}. On the axes, sketch the graph of {graphed} over the next "
-            f"{after(params['span'])}. Show your working, and for one point on your "
-            "graph write its values on both axes."
-        ),
+        # a browser may break a line at the hyphen, leaving "potassium-" alone
+        instruction=question.replace(isotope, _UNBROKEN.format(isotope)),
         display_math="",
         worked_steps=[
             MemoLine(
