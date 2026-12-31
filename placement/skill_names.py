@@ -51,6 +51,8 @@ TOPICS: dict[str, str] = {
     "physics": "Physics",
     "physics_explain": "Physics",
     "physics_recall": "Physics",
+    "physics_motion": "Physics",
+    "physics_draw": "Physics",
 }
 """Each template module's topic, in the order the report lists them."""
 

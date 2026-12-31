@@ -308,4 +308,56 @@ QUESTION_NAMES: dict[str, str] = {
         "Use proportion and similar triangles on a parallelogram"
     ),
     "triangle_construct_sss": "Construct a triangle from its three sides",
+    # physics (Cambridge 0625)
+    "speed_time_journey": (
+        "Read a speed-time graph: describe the motion and find the distance"
+    ),
+    "vector_definition_tap": "Say what makes a quantity a vector",
+    "vector_quantity_pick": "Pick the vectors from a list of quantities",
+    "orbit_force_tap": "Give the direction of the force on a body in a circular orbit",
+    "rocket_resultant_acceleration": (
+        "Find a rocket's acceleration from its thrust and weight"
+    ),
+    "gas_pressure_explain": "Explain gas pressure in terms of particles",
+    "kelvin_to_celsius": "Change a temperature from kelvin to degrees Celsius",
+    "shower_heating": "Find the mass, energy and power for heating water",
+    "water_heater_explain": "Suggest why a heater at fixed power gives hotter water",
+    "impulse_define_explain": "Define impulse",
+    "impulse_resultant_force": (
+        "Find the force that stops a moving body, from its momentum"
+    ),
+    "impact_time_explain": "Explain how a longer stopping time lowers the force",
+    "pressure_area_cm2": (
+        "Find a pressure from a force and an area in cm², with its unit"
+    ),
+    "evaporation_cooling_explain": (
+        "Explain in terms of particles why evaporation cools"
+    ),
+    "evaporation_rate_explain": "Give two ways to make evaporation faster",
+    "principal_focus_explain": "Define the principal focus of a converging lens",
+    "ray_diagram_draw": "Draw a ray diagram to find the image in a converging lens",
+    "em_spectrum_end_tap": (
+        "Pick a region of the electromagnetic spectrum by its wavelength"
+    ),
+    "loudspeaker_tap": "Explain how a loudspeaker makes a sound",
+    "wave_wavelength": "Find a wavelength from the speed and frequency, with its unit",
+    "sound_frequency_tap": "Complete a fact about sound and its frequency",
+    "field_definition_tap": "Complete the definition of an electric field",
+    "field_lines_draw": "Draw the electric field lines between two charged plates",
+    "sensor_relay_tap": "Name a sensor and explain how its circuit switches a lamp",
+    "charge_current_time": "Find the charge that flows from a current and a time",
+    "isotope_nuclei_tap": "Complete sentences about the nuclei of isotopes",
+    "decay_curve_draw": "Sketch a decay curve from a half-life",
+    "background_radiation_tap": "Complete a sentence about background radiation",
+    "background_source_tap": "Pick a main source of background radiation",
+    "fission_explain": "Describe nuclear fission",
+    "power_station_tap": "Complete the energy steps of a power station",
+    "nuclear_compare_explain": (
+        "Compare nuclear power with solar cells: one plus, one minus"
+    ),
+    "sun_source_tap": "Pick the energy resource that comes from the Sun",
+    "space_timescale_match": "Match events in space to the time they take",
+    "orbital_period_show": "Show an orbital period from the orbit's radius and speed",
+    "light_year_define_explain": "Define a light-year",
+    "hubble_recession_speed": "Find a galaxy's speed away from us with Hubble's law",
 }
