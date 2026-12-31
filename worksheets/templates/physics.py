@@ -1116,8 +1116,10 @@ def template_hubble_recession_speed(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """The card for Cambridge 0625 2026 May/June P42 11(c)(ii): the distance in
-    metres, then v = H₀d (``content/problems/hubble_recession_speed.py``)."""
-    return _hubble_card(params, detail, conv)
+    metres, then v = H₀d (``content/problems/hubble_recession_speed.py``). The
+    light-year in metres is the student's to know, as in the source; the memo
+    gives it."""
+    return _hubble_card(params, detail, conv, light_year_given=False)
 
 
 @registers(hubble_law_speed)
@@ -1129,7 +1131,11 @@ def template_hubble_law_speed(
     return _hubble_card(params, detail, conv)
 
 
-def _hubble_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
+def _hubble_card(
+    params: dict, detail: str, conv: Conventions, *, light_year_given: bool = True
+) -> ProblemCard:
+    """The card for v = H₀d in the setting's unit. A distance in light-years
+    prints the light-year in metres when ``light_year_given``."""
     setting = params["setting"]
     d_value = params["mantissa"] * 10 ** params["exponent"]
     h0 = rf"{conv.num_tex('2.2')} \times 10^{{-18}}"
@@ -1166,10 +1172,11 @@ def _hubble_card(params: dict, detail: str, conv: Conventions) -> ProblemCard:
             MemoLine(rf"v = H_0 d = {h0} \times {d} \times {ly}", engine=1),
             MemoLine("= " + _phys_answer(params["speed"], 2, conv, "m/s"), engine=1),
         ]
+        given = f", and 1 light-year is ${ly}$ m" if light_year_given else ""
         instruction = (
             f"A galaxy is ${d}$ light-years from the Earth. The Hubble constant "
-            f"$H_0$ is ${h0}$ per second, and 1 light-year is ${ly}$ m. Calculate "
-            f"the speed at which the galaxy is moving away from the Earth, in m/s."
+            f"$H_0$ is ${h0}$ per second{given}. Calculate the speed at which the "
+            f"galaxy is moving away from the Earth, in m/s."
         )
     return ProblemCard(
         instruction=instruction,

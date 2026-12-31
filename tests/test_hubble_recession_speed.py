@@ -2,8 +2,9 @@
 ``hubble_recession_speed`` (Cambridge 0625 2026 May/June P42 11(c)(ii)). Numbers
 only.
 
-The generator's answer is never trusted: the distance, H₀ and the light-year are
-read off the card, and the speed found as the distance the galaxy's separation
+The generator's answer is never trusted: the distance and H₀ are read off the
+card, the light-year is the syllabus's value, written here as the student must
+know it, and the speed found as the distance the galaxy's separation
 grows in a second, by the expansion rate, compounded over many small steps and
 taken to its first-order limit. The memo's rounded answer is checked, every mark
 round-tripped through the verifier, and the F1 predicate exercised both ways.
@@ -29,6 +30,7 @@ from worksheets.templates.physics import template_hubble_recession_speed
 
 _SEEDS = range(300)
 _ID = hubble_recession_speed.id
+_LIGHT_YEAR = Fraction(95 * 10**14)  # m, from memory: the card doesn't print it
 
 
 def _eng():
@@ -41,8 +43,8 @@ def _card(seed):
 
 
 def _printed(card):
-    d, h0, _one, ly = numbers(card.instruction)
-    return d, h0, ly
+    d, h0 = numbers(card.instruction)
+    return d, h0, _LIGHT_YEAR
 
 
 def _solve(d, h0, ly):
@@ -58,7 +60,7 @@ def test_every_answer_matches_an_independent_solve():
     for seed in _SEEDS:
         inst, card = _card(seed)
         d, h0, ly = _printed(card)
-        assert h0 == Fraction(22, 10**19) and ly == Fraction(95 * 10**14)
+        assert h0 == Fraction(22, 10**19)
         assert inst.params["speed"] == _solve(d, h0, ly), seed
 
 
@@ -66,6 +68,14 @@ def test_the_memo_ends_with_the_rounded_answer():
     for seed in _SEEDS:
         _, card = _card(seed)
         assert last_number(card.worked_steps[-1]) == sf(_solve(*_printed(card)), 2)
+
+
+def test_only_the_memo_gives_the_light_year():
+    for seed in _SEEDS:
+        _, card = _card(seed)
+        assert "1 light-year is" not in card.instruction, seed
+        assert _LIGHT_YEAR in numbers(card.worked_steps[0]), seed
+        assert "from memory" in card.worked_steps[0], seed
 
 
 def test_the_source_numbers_reproduce_its_answers():

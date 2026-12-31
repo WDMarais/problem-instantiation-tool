@@ -5386,14 +5386,11 @@ _C0625_P42 = PaperSpec(
         PaperSlot(
             "11(c)(i)", 1, "define a light-year", problem_id="light_year_define_explain"
         ),
-        # STAND-IN: the source expects the light-year in metres from memory; ours
-        # prints it.
         PaperSlot(
             "11(c)(ii)",
             2,
             "a galaxy's speed from Hubble's law",
             problem_id="hubble_recession_speed",
-            stand_in="given",
         ),
     ),
 )
