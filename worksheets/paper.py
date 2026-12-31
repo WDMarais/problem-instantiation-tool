@@ -56,7 +56,7 @@ from worksheets.generate import (
     inline_style,
     prerender_body,
 )
-from worksheets.items import Drawn, Explain, Placeholder, Taps
+from worksheets.items import Drawn, Explain, Placeholder, Quantity, Taps
 from worksheets.slot_number import SlotNumber
 from worksheets.ticks import is_ticked, retick
 
@@ -341,7 +341,7 @@ class RenderedSlot:
     is_stem: bool = False  # compound shared stem: instruction + diagram, no marks/memo
     memo_svg: str | None = None  # a figure under the memo lines
     # the kind of answer it takes (worksheets.items); None → working space
-    response: Taps | Explain | Drawn | Placeholder | None = None
+    response: Taps | Explain | Drawn | Quantity | Placeholder | None = None
     part: str | None = None  # a compound sub-part's key (SubPart.part)
 
     @property
@@ -756,6 +756,15 @@ body.tabbed .qsection.active { display: block; }
            background: var(--sheet); border: 1px solid var(--rule-strong);
            border-radius: 999px; padding: 3px 11px; }
 
+/* a quantity item (worksheets.items): the number, in a box on screen (the site's
+   quantity.js) and on a blank on paper, and its unit, tapped or written */
+.quantity { margin: 2mm 0 1mm; font-size: 10.5pt; }
+.qty-line { margin-bottom: 1.5mm; }
+.qty-gap { display: inline-block; min-width: 40mm; height: 1.2em; margin-right: 4mm;
+           border-bottom: 1px solid var(--ink); vertical-align: baseline; }
+.qty-print .qty-gap { min-width: 20mm; }
+.qty-note { font-size: 9.5pt; color: var(--muted); margin-top: 1.5mm; }
+
 .memo h2 { font-size: 13pt; border-bottom: 2px solid var(--ink); padding-bottom: 3px;
            margin-bottom: 4mm; }
 .memo-row { position: relative; padding: 1.5mm 34mm 1.5mm 17mm;
@@ -858,6 +867,23 @@ body.tabbed .qsection.active { display: block; }
     .ml:has(.ex-live) { min-height: 44px; align-items: center; }
 }
 
+/* a quantity, on screen: the number typed, right or wrong once the memo is open */
+@media screen {
+    .qty-line > .qty-gap, .qty-print { display: none; }
+    .qty-number { font: 10.5pt Georgia, 'Times New Roman', serif; width: 11em;
+                  min-height: 34px; color: var(--ink); background: var(--sheet);
+                  border: 1px solid var(--rule-strong); border-radius: 4px;
+                  padding: 3px 8px; }
+    .qty-number.qty-right { box-shadow: 0 0 0 2px var(--tick); }
+    .qty-number.qty-wrong { box-shadow: 0 0 0 2px var(--alert-line, #b91c1c); }
+    .qty-line label:has(.qty-right)::after { content: " \\2713"; color: var(--tick); }
+    .qty-line label:has(.qty-wrong)::after { content: " \\2717";
+                                             color: var(--alert-line, #b91c1c); }
+}
+@media screen and (pointer: coarse) {
+    .qty-number { min-height: 44px; font-size: 16px; }
+}
+
 /* the taps, on screen: a button each, pressed when picked; once the memo is open
    each pick says whether it was right (a mark, not only a colour) */
 @media screen {
@@ -897,6 +923,7 @@ body.tabbed .qsection.active { display: block; }
     .q-memo-toggle, .q-memo { display: none; }
     .memo-row.memo-break, .slot.page-break { break-before: page; }
     .tap-row[data-multi="0"] .tap-opts { display: none; }
+    .quantity .tap-opts, .qty-number, .qty-note { display: none; }
     .tap-line { display: block; width: 70mm; height: 8mm;
                 border-bottom: 1px solid var(--ink); }
     @page { size: A4; margin: 18mm 16mm; }
@@ -1203,11 +1230,12 @@ def _slot_html(rs: RenderedSlot, *, page_break: bool = False) -> str:
             f"{eq}{graph}"
             f"</div></div>"
         )
-    if rs.response is not None:  # an item kind lays out its own answer
-        answer = rs.response.question_html(rs.slot.number)
-    else:
+    answer = ""
+    if rs.response is None or isinstance(rs.response, Quantity):  # worked out
         h = _working_height_mm(rs.slot.marks)
         answer = f'<div class="work-space" style="height:{h}mm"></div>'
+    if rs.response is not None:  # an item kind lays out its own answer
+        answer += rs.response.question_html(rs.slot.number)
     return (
         f'<div class="slot depth-{depth}{" page-break" if page_break else ""}">'
         f'<span class="slot-num">{rs.slot.number}</span>'
@@ -5149,8 +5177,9 @@ _C0580_P4 = PaperSpec(
 # leaves a line for the word (the taps are the paper-wide way of asking recall, so
 # a slot is not a STAND-IN for that alone); and explain items, which print the
 # memo's points in our words for the student to tick. Units are printed, not
-# checked. The drawings (6(b) a ray diagram, 8(a)(ii) field lines, 9(a)(ii) a decay
-# curve) are drawn items, self-marked like an explain (board: drawn-items.md).
+# checked, except in 4(b)(iii), which asks for the unit and marks it. The drawings
+# (6(b) a ray diagram, 8(a)(ii) field lines, 9(a)(ii) a decay curve) are drawn
+# items, self-marked like an explain (board: drawn-items.md).
 
 _C0625_DISCLAIMER = (
     "Practice paper, not an official Cambridge paper. Question numbers and mark "
@@ -5165,20 +5194,12 @@ _C0625_P42 = PaperSpec(
     curriculum="cambridge",
     slots=(
         # 1 — motion and vectors.
-        # STAND-IN: the source asks (a)(i) and (a)(ii) about one graph; ours draws
-        # one for each, (a)(i)'s a four-section journey with curved sections.
         PaperSlot(
-            "1(a)(i)",
-            3,
-            "describe motion from a speed-time graph",
-            problem_id="speed_time_motion_tap",
-            stand_in="figure",
-        ),
-        PaperSlot(
-            "1(a)(ii)",
-            2,
-            "distance from the area under a speed-time graph",
-            problem_id="vt_graph_distance",
+            "1(a)",
+            5,
+            "a speed-time graph: describe the motion, then a distance",
+            problem_id="speed_time_journey",
+            parts=(PartPick("motion", 3, "(i)"), PartPick("distance", 2, "(ii)")),
         ),
         PaperSlot(
             "1(b)(i)",
@@ -5246,14 +5267,11 @@ _C0625_P42 = PaperSpec(
             "why a longer impact time means a smaller force",
             problem_id="impact_time_explain",
         ),
-        # STAND-IN: the source asks for the pressure and its unit, and takes N/cm²;
-        # ours asks for pascals, since units are printed, not checked.
         PaperSlot(
             "4(b)(iii)",
             2,
-            "pressure from a force and an area in cm²",
+            "pressure and its unit, from a force and an area in cm²",
             problem_id="pressure_area_cm2",
-            stand_in="given",
         ),
         # 5 — evaporation.
         PaperSlot(
@@ -5351,14 +5369,11 @@ _C0625_P42 = PaperSpec(
         PaperSlot(
             "10(a)(i)", 3, "fission in a power station", problem_id="fission_explain"
         ),
-        # STAND-IN: the source's first mark is for water and steam together; ours
-        # prints the water and asks for the steam, the marks unchanged.
         PaperSlot(
             "10(a)(ii)",
             2,
             "from heat to electricity in a power station",
             problem_id="power_station_tap",
-            stand_in="given",
         ),
         PaperSlot(
             "10(a)(iii)",
@@ -5390,14 +5405,11 @@ _C0625_P42 = PaperSpec(
         PaperSlot(
             "11(c)(i)", 1, "define a light-year", problem_id="light_year_define_explain"
         ),
-        # STAND-IN: the source expects the light-year in metres from memory; ours
-        # prints it.
         PaperSlot(
             "11(c)(ii)",
             2,
             "a galaxy's speed from Hubble's law",
             problem_id="hubble_recession_speed",
-            stand_in="given",
         ),
     ),
 )

@@ -70,6 +70,14 @@ pressure_on_area = Problem(
     name="Pressure from a force on an area, in several settings",
     artifact_type="practice",
     problem_spec=gen_in(SETTINGS),
-    verifier_spec=pressure_area_cm2.verifier_spec,
+    verifier_spec=[  # in pascals, so the number alone
+        {
+            "kind": "rounded_equality",
+            "accept": "rounds_to",
+            "marks_possible": 2,
+            "param_key": "pressure",
+            "sf": 2,
+        },
+    ],
     corpus_anchor=pressure_area_cm2.corpus_anchor,
 )

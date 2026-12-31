@@ -17,6 +17,9 @@ prints, and how the page helps mark it.
 - ``Drawn``: a drawing, marked against the memo's points as an explanation is. The
   card shows a setup figure to draw on (on paper: the site takes no drawing); the
   memo shows a model drawing and the points to tick.
+- ``Quantity``: a calculation whose answer is a number with its unit, both asked
+  for. The usual working space, then a line for the two (on screen a box for the
+  number and the units to tap); the engine's ``quantity`` kind marks them.
 - ``Placeholder``: an item the site can't ask yet. A paper keeps
   its number and marks; the question and the memo print one line, and there is
   nothing to answer or mark.
@@ -42,6 +45,7 @@ from problem_instantiation_tool.choices import (
     full_count,
 )
 from problem_instantiation_tool.points import PointGroup, check_marks, groups_of
+from problem_instantiation_tool.verifier import FIGURES_SHIFT, quantity_ranges
 from worksheets.cards import MemoLine
 
 
@@ -217,12 +221,16 @@ class Taps:
         """The memo row's attribute the page marks taps from."""
         return f' data-taps="{self.marking_data()}"'
 
-    def question_html(self, number: str) -> str:
+    def question_html(self, number: str, *, buttons: bool = True) -> str:
         """The student copy: each blank's words and its options, which become
         buttons on screen (the page's script). On paper a one-answer blank prints
         as a line to write the word on, as the source asks it, and its options are
         left off: writing the word is recall, circling it only recognition. A
-        pick-every blank keeps its options on paper too, a list to circle from."""
+        pick-every blank keeps its options on paper too, a list to circle from.
+
+        Without ``buttons`` it is a preview, with nothing to press (the front page,
+        which shows the memo beside it): the same words and options, the options as
+        plain text, with no word on circling."""
         rows = []
         for i, row in enumerate(self.rows):
             gap = (
@@ -232,11 +240,19 @@ class Taps:
             )
             tail = _tail(row.tail)
             how = "Circle every one that applies" if row.blank.multi else "Circle one"
-            opts = "".join(
-                f'<button type="button" class="tap-opt" data-opt="{j}" '
-                f'aria-pressed="false">{_text(o)}</button>'
-                for j, o in enumerate(row.blank.options)
-            )
+            if buttons:
+                opts = f'<span class="tap-how">{how}:</span>' + "".join(
+                    f'<button type="button" class="tap-opt" data-opt="{j}" '
+                    f'aria-pressed="false">{_text(o)}</button>'
+                    for j, o in enumerate(row.blank.options)
+                )
+                group = f' role="group" aria-label="{_attr(how)}"'
+            else:
+                opts = " ".join(
+                    f'<span class="tap-opt">{_text(o)}</span>'
+                    for o in row.blank.options
+                )
+                group = ""
             words = (
                 f'<div class="tap-words">{row.lead}{gap}{tail}</div>'
                 if row.lead or tail
@@ -247,8 +263,7 @@ class Taps:
             rows.append(
                 f'<div class="tap-row" data-blank="{i}"'
                 f' data-multi="{int(row.blank.multi)}">{words}'
-                f'<div class="tap-opts" role="group" aria-label="{_attr(how)}">'
-                f'<span class="tap-how">{how}:</span>{opts}</div></div>'
+                f'<div class="tap-opts"{group}>{opts}</div></div>'
             )
         return f'<div class="taps" data-num="{_attr(number)}">{"".join(rows)}</div>'
 
@@ -439,6 +454,93 @@ class Drawn(_Pointed):
         return (
             f'<div class="drawn" data-num="{_attr(number)}">'
             f'<p class="drawn-how">{_text(DRAWN_HOW)}</p>{space}</div>'
+        )
+
+
+class QuantityLayoutError(ValueError):
+    """A quantity item's verifier spec is not one quantity step."""
+
+
+@dataclass(frozen=True)
+class Quantity:
+    """An item answered by a number and its unit: what is asked for (``name``, as
+    the answer line says it), the units offered, the numbers taken in each unit
+    that fits (``quantity_ranges``) and the marks, all and for the right figures
+    alone."""
+
+    name: str
+    units: tuple[str, ...]
+    ranges: tuple[tuple[str, tuple[str, str, bool]], ...]
+    marks: int
+    figures_marks: int
+
+    @classmethod
+    def of(cls, params: dict, verifier_spec: dict | list, name: str) -> Quantity:
+        """The quantity item the engine marks: the one ``quantity`` step of
+        ``verifier_spec`` and its answer in ``params``."""
+        specs = verifier_spec if isinstance(verifier_spec, list) else [verifier_spec]
+        if len(specs) != 1 or specs[0].get("kind") != "quantity":
+            raise QuantityLayoutError(
+                f"a quantity item is one quantity step, got "
+                f"{[s.get('kind') for s in specs]}"
+            )
+        step = specs[0]
+        taken = quantity_ranges(step, params[step["param_key"]])
+        return cls(
+            name=name,
+            units=tuple(step["units"]),
+            ranges=tuple(
+                (unit, (f"{lo:f}", f"{hi:f}", closed))
+                for unit, (lo, hi, closed) in taken.items()
+            ),
+            marks=int(step["marks_possible"]),
+            figures_marks=int(step.get("figures_marks", 0)),
+        )
+
+    def marking_data(self) -> str:
+        """What the page marks the answer with, for the memo row's
+        ``data-quantity``: the numbers taken per unit, and the marks."""
+        data = {
+            "ranges": dict(self.ranges),
+            "marks": self.marks,
+            "figures": self.figures_marks,
+            "shift": FIGURES_SHIFT,
+        }
+        return _attr(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
+
+    def memo_attr(self) -> str:
+        """The memo row's attribute the page marks the answer from."""
+        return f' data-quantity="{self.marking_data()}"'
+
+    def question_html(self, number: str, *, buttons: bool = True) -> str:
+        """The answer line under the working space. On paper, a blank for the
+        number and one for the unit, the units left off (naming one is part of the
+        question); on screen a box and the units to tap. Without ``buttons``, a
+        preview: the blanks and the units as text (``Taps.question_html``)."""
+        gap = '<span class="qty-gap" aria-hidden="true"></span>'
+        name = _text(self.name)
+        if not buttons:
+            units = " ".join(
+                f'<span class="tap-opt">{_text(u)}</span>' for u in self.units
+            )
+            return (
+                f'<div class="quantity"><div class="qty-line">{name} = {gap} '
+                f'unit {gap}</div><div class="tap-opts">{units}</div></div>'
+            )
+        units = "".join(
+            f'<button type="button" class="tap-opt" aria-pressed="false">'
+            f"{_text(u)}</button>"
+            for u in self.units
+        )
+        return (
+            f'<div class="quantity" data-num="{_attr(number)}">'
+            f'<div class="qty-line"><label>{name} = <input class="qty-number"'
+            f' type="text" autocomplete="off" spellcheck="false"></label>'
+            f'{gap}<span class="qty-print">unit {gap}</span></div>'
+            f'<div class="tap-opts" role="group" aria-label="Unit">'
+            f'<span class="tap-how">Tap the unit:</span>{units}</div>'
+            f'<p class="qty-note" role="status" hidden>That isn\'t a number we can '
+            f"read. Try 270, 0.045 or 2.7 x 10^2.</p></div>"
         )
 
 

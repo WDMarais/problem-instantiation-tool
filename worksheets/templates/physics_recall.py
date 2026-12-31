@@ -255,17 +255,19 @@ def template_power_station_tap(
     params: dict, detail: str = "full", *, conv: Conventions = NSC
 ) -> ProblemCard:
     """Complete how a thermal power station makes electricity (0625 2026
-    May/June P42 10(a)(ii)). The memo gives the two words, a mark each."""
+    May/June P42 10(a)(ii)). The memo gives the three words; water and
+    steam share a mark."""
     source = STATIONS[params["station"]]
     return _gaps(
         power_station_tap,
         params,
         "Complete the sentences about a power station.",
         [
-            f"The thermal energy from {source} boils water, which becomes",
+            f"The thermal energy from {source} heats up",
+            "which becomes",
             "This turns a",
         ],
-        ["at high pressure.", ", which drives the generator."],
+        [",", "at high pressure.", ", which drives the generator."],
     )
 
 

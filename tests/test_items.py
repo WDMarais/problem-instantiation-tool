@@ -6,10 +6,15 @@ maths pass's reach. Numbers only."""
 
 from __future__ import annotations
 
+import re
+
 import pytest
 
+from content.problems.loudspeaker_tap import loudspeaker_tap
 from problem_instantiation_tool.choices import Blank
+from problem_instantiation_tool.engine import Engine
 from problem_instantiation_tool.points import PointsSpecError, groups_of
+from problem_instantiation_tool.registry import InMemoryRegistry
 from worksheets.items import (
     DRAWN_HOW,
     PLACEHOLDER_LINE,
@@ -23,6 +28,7 @@ from worksheets.items import (
     Taps,
 )
 from worksheets.paper import _PAPER_CSS, PaperSlot, PaperSpec, _slot_html, build_paper
+from worksheets.templates.physics_recall import template_loudspeaker_tap
 from worksheets.ticks import check_slot
 
 SPEC = PaperSpec(
@@ -61,6 +67,20 @@ def test_a_one_answer_blank_prints_a_line_to_write_on_and_no_options():
     assert "tap-line" not in listed
     printed = _PAPER_CSS[_PAPER_CSS.index("@media print {") :]
     assert '.tap-row[data-multi="0"] .tap-opts { display: none; }' in printed
+
+
+def test_a_preview_has_the_same_words_and_options_with_nothing_to_press():
+    engine = Engine(registry=InMemoryRegistry({loudspeaker_tap.id: loudspeaker_tap}))
+    params = engine.instantiate(loudspeaker_tap.id, seed=1).params
+    taps = template_loudspeaker_tap(params).response
+    live, preview = (taps.question_html("7", buttons=b) for b in (True, False))
+    for tag in ("button", "aria-pressed", 'role="group"', "Circle"):
+        assert tag in live and tag not in preview, tag
+    words = re.compile(r'class="tap-words">(.*?)</div>')
+    options = re.compile(r'class="tap-opt"[^>]*>([^<]*)<')
+    assert words.findall(preview) == words.findall(live) != []
+    assert options.findall(preview) == options.findall(live)
+    assert len(options.findall(preview)) == sum(len(b.options) for b in taps.blanks)
 
 
 def test_one_mark_per_pick_ticks_each_answer_line():
