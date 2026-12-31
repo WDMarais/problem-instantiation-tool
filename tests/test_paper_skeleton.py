@@ -212,7 +212,7 @@ C0580_P4 = Pin(name="0580_2025_specimen_p4", spec=_C0580_P4)
 
 
 # Our first physics paper, a draft: 80 marks, built item for item from the paper
-# ids. The three drawings are placeholders, holding their numbers and marks.
+# ids. Two of its drawings are placeholders, holding their numbers and marks.
 C0625_P42 = Pin(name="0625_2026_mayjune_p42", spec=_C0625_P42)
 
 

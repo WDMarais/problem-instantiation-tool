@@ -14,20 +14,24 @@ prints, and how the page helps mark it.
   student copy gives ruled lines (a text box on screen); the memo lists the points
   in groups ("any two of"), and on screen the student ticks the points they made,
   which the engine's ``points`` kind turns into marks.
-- ``Placeholder``: an item the site can't ask yet (a drawing, say). A paper keeps
+- ``Drawn``: a drawing, marked against the memo's points as an explanation is. The
+  card shows a setup figure to draw on (on paper: the site takes no drawing); the
+  memo shows a model drawing and the points to tick.
+- ``Placeholder``: an item the site can't ask yet. A paper keeps
   its number and marks; the question and the memo print one line, and there is
   nothing to answer or mark.
 
 The marking rules are the engine's (``problem_instantiation_tool.choices`` and
 ``.points``); this module only lays an item out. Each kind is built from the same
-params and verifier spec the engine marks with (``Taps.of``, ``Explain.of``), so
-the two can't drift.
+params and verifier spec the engine marks with (``Taps.of``, ``Explain.of``,
+``Drawn.of``), so the two can't drift.
 """
 
 from __future__ import annotations
 
 import html
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from problem_instantiation_tool.choices import (
@@ -43,6 +47,11 @@ from worksheets.cards import MemoLine
 class ExplainLayoutError(ValueError):
     """An explain item can't be laid out: a verifier spec that is not one points
     step, or no lines to write on."""
+
+
+class DrawnLayoutError(ValueError):
+    """A drawn item can't be laid out: a verifier spec that is not one points step,
+    a figure that is not an SVG, or a model drawing the same as the setup."""
 
 
 class TapLayoutError(ValueError):
@@ -206,36 +215,34 @@ class Taps:
         return f'<div class="taps" data-num="{_attr(number)}">{"".join(rows)}</div>'
 
 
+def _points_of(
+    kind: str, params: dict, verifier_spec: dict | list, error: type[ValueError]
+) -> tuple[tuple[PointGroup, ...], int]:
+    """The point groups and marks of an item the engine marks by points:
+    ``params["points"]`` and the one ``points`` step of ``verifier_spec``. Raises
+    *error*, naming the item *kind*, for a spec that is anything else."""
+    specs = verifier_spec if isinstance(verifier_spec, list) else [verifier_spec]
+    if len(specs) != 1 or specs[0].get("kind") != "points":
+        raise error(
+            f"{kind} item is one points step, got {[s.get('kind') for s in specs]}"
+        )
+    step = specs[0]
+    return (
+        groups_of(params[step.get("param_key", "points")]),
+        int(step.get("marks_possible", 1)),
+    )
+
+
 @dataclass(frozen=True)
-class Explain:
-    """An item answered in words and marked against the memo's points: its point
-    groups (the engine's), its marks, and how many lines the student copy gives."""
+class _Pointed:
+    """What the items marked against the memo's points share: the point groups
+    (the engine's), the marks, the memo's lines and what the page marks with."""
 
     groups: tuple[PointGroup, ...]
     marks: int
-    lines: int
 
     def __post_init__(self) -> None:
-        if self.lines < 1:
-            raise ExplainLayoutError(f"an explain item needs lines, got {self.lines}")
         check_marks(self.groups, self.marks)
-
-    @classmethod
-    def of(cls, params: dict, verifier_spec: dict | list, lines: int) -> Explain:
-        """The explain item the engine marks: ``params["points"]`` and the one
-        ``points`` step of ``verifier_spec``."""
-        specs = verifier_spec if isinstance(verifier_spec, list) else [verifier_spec]
-        if len(specs) != 1 or specs[0].get("kind") != "points":
-            raise ExplainLayoutError(
-                f"an explain item is one points step, got "
-                f"{[s.get('kind') for s in specs]}"
-            )
-        step = specs[0]
-        return cls(
-            groups=groups_of(params[step.get("param_key", "points")]),
-            marks=int(step.get("marks_possible", 1)),
-            lines=lines,
-        )
 
     @property
     def caps_are_marks(self) -> bool:
@@ -297,6 +304,28 @@ class Explain:
         """The memo row's attribute the page marks ticks from."""
         return f' data-explain="{self.marking_data()}"'
 
+
+@dataclass(frozen=True)
+class Explain(_Pointed):
+    """An item answered in words and marked against the memo's points: its point
+    groups (the engine's), its marks, and how many lines the student copy gives."""
+
+    lines: int
+
+    def __post_init__(self) -> None:
+        if self.lines < 1:
+            raise ExplainLayoutError(f"an explain item needs lines, got {self.lines}")
+        super().__post_init__()
+
+    @classmethod
+    def of(cls, params: dict, verifier_spec: dict | list, lines: int) -> Explain:
+        """The explain item the engine marks: ``params["points"]`` and the one
+        ``points`` step of ``verifier_spec``."""
+        groups, marks = _points_of(
+            "an explain", params, verifier_spec, ExplainLayoutError
+        )
+        return cls(groups=groups, marks=marks, lines=lines)
+
     def question_html(self, number: str) -> str:
         """The student copy: ruled lines to write on (a text box on screen, which
         the page keeps in the browser only)."""
@@ -309,6 +338,72 @@ class Explain:
         )
 
 
+DRAWN_HOW = (
+    "Draw it on paper, or print this page and draw on the figure. Then open the "
+    "memo and tick the points your drawing makes."
+)
+
+
+@dataclass(frozen=True)
+class Drawn(_Pointed):
+    """An item answered by drawing, and marked by the student against the memo's
+    points: the setup figure the card prints, with the room to draw in it, and
+    the model drawing the memo shows. ``working_mm`` is the space the student copy
+    leaves under the figure for working (0: none).
+
+    The template prints the setup as the card's ``graph_svg`` and the model as its
+    ``memo_svg``, where every page already looks for a figure."""
+
+    setup_svg: str
+    model_svg: str
+    working_mm: int = 0
+
+    def __post_init__(self) -> None:
+        for name, svg in (("setup", self.setup_svg), ("model", self.model_svg)):
+            if not svg.lstrip().startswith("<svg"):
+                raise DrawnLayoutError(f"the {name} figure is not an SVG: {svg[:40]!r}")
+        if self.setup_svg == self.model_svg:
+            raise DrawnLayoutError("the model drawing adds nothing to the setup")
+        if self.working_mm < 0:
+            raise DrawnLayoutError(f"working space of {self.working_mm} mm")
+        super().__post_init__()
+
+    @classmethod
+    def of(
+        cls,
+        params: dict,
+        verifier_spec: dict | list,
+        *,
+        setup: Callable[[dict], str],
+        model: Callable[[dict], str],
+        working_mm: int = 0,
+    ) -> Drawn:
+        """The drawn item the engine marks: ``params["points"]`` and the one
+        ``points`` step of ``verifier_spec``, with its two figures drawn from the
+        same params, so the setup, the model and the points agree."""
+        groups, marks = _points_of("a drawn", params, verifier_spec, DrawnLayoutError)
+        return cls(
+            groups=groups,
+            marks=marks,
+            setup_svg=setup(params),
+            model_svg=model(params),
+            working_mm=working_mm,
+        )
+
+    def question_html(self, number: str) -> str:
+        """Under the setup figure: on screen, how to answer; on paper, the working
+        space if there is any."""
+        space = (
+            f'<div class="work-space" style="height:{self.working_mm}mm"></div>'
+            if self.working_mm
+            else ""
+        )
+        return (
+            f'<div class="drawn" data-num="{_attr(number)}">'
+            f'<p class="drawn-how">{_text(DRAWN_HOW)}</p>{space}</div>'
+        )
+
+
 _COUNT_WORDS = ("one", "two", "three", "four", "five", "six")
 
 
@@ -316,7 +411,7 @@ def _count_word(n: int) -> str:
     return _COUNT_WORDS[n - 1] if 1 <= n <= len(_COUNT_WORDS) else str(n)
 
 
-def _needs_words(item: Explain, i: int, needs: int) -> str:
+def _needs_words(item: _Pointed, i: int, needs: int) -> str:
     """Says which point a point counts only with: the one above, or by its
     words."""
     if needs == i - 1:

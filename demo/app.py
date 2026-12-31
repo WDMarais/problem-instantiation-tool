@@ -792,11 +792,12 @@ def _with_taps(page: str, doc: str, seed: int) -> str:
 
 
 def _with_explain(page: str, doc: str, seed: int) -> str:
-    """Make a paper's explain items markable by ticking (worksheets.items.Explain):
-    a text box to write in, and a box per memo point. The writing and the ticks
+    """Make a paper's explain and drawn items markable by ticking
+    (worksheets.items): a text box to write an explanation in, and a box per memo
+    point. The writing and the ticks
     stay in the reader's browser. Only on a page that has one; after
     self-marking, which takes the line's mark from the ticks."""
-    if 'class="explain"' not in page:
+    if ' data-explain="' not in page:
         return page
     if "</body>" not in page:
         raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
