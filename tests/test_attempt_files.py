@@ -98,17 +98,56 @@ def test_a_tutor_s_marking_is_added_beside_the_student_s_own(page):  # noqa: F81
         {**_row(*surd, 3, 4, seed="26:2"), "date": "2026-12-31"},
     ]
     said = page.locator("#my-report").inner_text()
-    assert "1 marked by the student against the memo, 1 marked by a tutor." in said
+    assert "1 self-marked against the memo, 1 tutor-marked." in said
+    assert "Auto-marked:" not in said, "nothing here was"
     assert "question 1.1.5, paper #0026, attempt 2" in said
     page.click("text=Copy as text")
     text = page.locator("textarea").input_value()
-    assert "3/4 (marked by a tutor; 2024 November P1, question 1.1.5" in text
+    assert "3/4 (tutor-marked; 2024 November P1, question 1.1.5" in text
     # a mark the student then changes makes it their own marking
     page.goto(ORIGIN + PAPER)
     page.evaluate("sessionStorage.clear()")
     page.reload()
     _mark(page, "2.1.1", 2)
     assert _stored(page, "localStorage")[_key(2)]["marked_by"] == "self"
+
+
+@pytest.mark.parametrize(
+    "marker, kept, label",
+    [
+        ("ai", "ai", "AI-marked"),
+        ("ai_checked", "ai_checked", "AI-marked, checked by a person"),
+        ("hub", "ai", "AI-marked"),  # what the first files said
+    ],
+)
+def test_an_ai_s_marking_says_so_and_whether_a_person_checked_it(
+    page,  # noqa: F811
+    marker,
+    kept,
+    label,
+):
+    page.goto(REPORT)
+    _add(page, json.dumps(_attempt(marked_by=marker, lines={"1.1.5": 3})))
+    assert _stored(page, "localStorage")[_key(1)]["marked_by"] == kept
+    told = "Auto-marked: checked by fixed rules, with no AI. AI-marked: an AI read "
+    said = page.locator("#my-report").inner_text()
+    assert f": 1 {label}." in said and told in said
+    page.click("text=Copy as text")
+    text = page.locator("textarea").input_value()
+    assert f"3/4 ({label}; 2024" in text and f"- {told}" in text
+
+
+def test_a_kept_attempt_that_says_hub_still_reads(page):  # noqa: F811
+    page.goto(REPORT)
+    _add(page, json.dumps(_attempt(marked_by="ai", lines={"1.1.5": 3})))
+    page.evaluate(
+        "k => localStorage.setItem(k, localStorage.getItem(k)"
+        """.replace('"marked_by":"ai"', '"marked_by":"hub"'))""",
+        _key(1),
+    )
+    assert _stored(page, "localStorage")[_key(1)]["marked_by"] == "hub"
+    page.reload()
+    assert ": 1 AI-marked." in page.locator("#my-report").inner_text()
 
 
 @pytest.mark.parametrize(
@@ -124,7 +163,7 @@ def test_a_tutor_s_marking_is_added_beside_the_student_s_own(page):  # noqa: F81
         ({"v": 2}, "its version is 2, not 1"),
         ({"seed": 0}, "seed is not 1 to 9999"),
         ({"lines": {"1.1.5": -1}}, "the mark for 1.1.5 is not one"),
-        ({"marked_by": "me"}, "marked_by is not self, tutor, hub"),
+        ({"marked_by": "me"}, "marked_by is not self, tutor, ai, ai_checked"),
         ({"name": "someone"}, "it has fields an attempt doesn't: name"),
         ({"finished": TIMED["finished"]}, "it is finished but never started"),
         ({"started": "2099-01-01T00:00:00.000Z"}, "started is in the future"),

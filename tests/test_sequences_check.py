@@ -444,6 +444,6 @@ def test_the_browser_keeps_what_was_marked_and_the_report_shows_it():
         assert len(kept) == 5 and {r["result"] for r in kept} == {"passed"}
         page.goto("http://pit.test/me/report")
         said = page.locator("#my-report").inner_text()
-        assert "5 steps checked" in said and "5 marked by the site" in said
+        assert "5 steps checked" in said and "5 auto-marked" in said
         assert f"Sequences check #{seed:04}" in said
         browser.close()

@@ -152,9 +152,7 @@ def test_the_topic_table_counts_and_says_what_is_missing(open_report):
     assert ["Sequences and series", "1", "0", "0", "28 Dec 2026"] in rows
     said = page.locator("#my-report").inner_text()
     assert "Nothing marked yet in: Functions and graphs, " in said
-    assert (
-        "7 questions marked, 1 Dec 2026 to 28 Dec 2026: 6 marked by the student" in said
-    )
+    assert "7 questions marked, 1 Dec 2026 to 28 Dec 2026: 6 self-marked" in said
 
 
 def test_with_nothing_missed_there_is_still_something_to_do(open_report):
@@ -185,12 +183,9 @@ def test_the_text_has_every_result_and_how_to_read_it(open_report):
     page = open_report(RECORDS)
     page.click("text=Copy as text")
     text = page.locator("textarea").input_value()
-    assert (
-        "2026-12-01 1/4 (marked by the student; 2024 November P1, question 1.1.3"
-        in (text)
-    )
-    assert "2026-12-04 passed (marked by the site" in text
-    assert len(re.findall(r"\(marked by the (?:student|site)", text)) == len(RECORDS)
+    assert "2026-12-01 1/4 (self-marked; 2024 November P1, question 1.1.3" in (text)
+    assert "2026-12-04 passed (auto-marked" in text
+    assert len(re.findall(r"\((?:self|auto)-marked", text)) == len(RECORDS)
     assert "## Missed (1)" in text and "## Right (2)" in text
     with page.expect_download() as got:
         page.click("text=Download as text")

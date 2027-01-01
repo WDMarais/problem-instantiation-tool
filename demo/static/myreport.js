@@ -69,10 +69,11 @@
 
   const STATE = { passed: 'Right', unsure: 'Not sure yet', missed: 'Missed' };
   const HOW = {
-    self: 'marked by the student',
-    tutor: 'marked by a tutor',
-    hub: 'marked by ChunkingTools',
-    checked: 'marked by the site',
+    self: 'self-marked',
+    tutor: 'tutor-marked',
+    ai: 'AI-marked',
+    ai_checked: 'AI-marked, checked by a person',
+    checked: 'auto-marked',
   };
   // a mark against a memo is its attempt's marker's; a check is the site's
   const markedBy = r => (r.how === 'checked' ? 'checked' : window.pitAttempts.markerOf(r.from));
@@ -82,6 +83,13 @@
   const LIMITS =
     'This is what was tried and how it went. It doesn\'t predict an exam mark. What the ' +
     'student marked against the memo is weaker evidence than what the site marked.';
+
+  // the two labels easily read as one; not said where the report has neither
+  const WHO_MARKED =
+    'Auto-marked: checked by fixed rules, with no AI. AI-marked: an AI read the written ' +
+    'answers and marked them against the memo.';
+  const whoMarked = ({ all }) =>
+    (all.some(r => ['checked', 'ai', 'ai_checked'].includes(markedBy(r))) ? [WHO_MARKED] : []);
 
   // a paper's line is a question; a check marks the steps of one
   const howMany = ({ all }) => {
@@ -200,6 +208,7 @@
     body.replaceChildren(
       el('p', { className: 'mr-lead', textContent:
         `${howMany(s)}, ${span(s)}: ${counts(s)}.` }),
+      ...whoMarked(s).map(t => el('p', { className: 'mr-note', textContent: t })),
       ...next(s),
       el('h2', { textContent: 'By topic' }),
       table(s),
@@ -261,6 +270,7 @@
       '',
       '## How to read this',
       `- ${HOW_TO_READ}`,
+      ...whoMarked(s).map(t => `- ${t}`),
       `- ${LIMITS}`,
       '- A date is the day it was marked. A pair such as 3/4 is marks earned out of marks available.',
       '- A question got right says nothing certain about each step of its method.',

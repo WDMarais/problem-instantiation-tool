@@ -9,7 +9,8 @@
 //   attempt     1, 2, ...: counted per paper and seed, in the order they were begun
 //   started, finished   times of day (ISO, UTC), null where the clock wasn't used
 //   took        ms on the clock, its pauses left out, or null
-//   marked_by   "self", "tutor" or "hub"
+//   marked_by   "self", "tutor", "ai" (an AI marked the written answers) or "ai_checked"
+//               (and a person then checked them). The first files said "hub" for "ai".
 //   lines       {"1.1.1": 2, ...}: the mark each memo line got; unmarked lines absent
 //   spent       {"q1": ms, ...}: the time each question was on screen
 //   confidence  {}: for later, and empty until then
@@ -29,7 +30,7 @@ window.pitAttempts = (() => {
   const PARTS = /^[0-9a-z.(),]{0,2000}$/;
   const LINE = /^\d[0-9a-z.()]{0,20}$/;
   const QUESTION = /^q\d{1,3}$/;
-  const MARKERS = ['self', 'tutor', 'hub'];
+  const MARKERS = ['self', 'tutor', 'ai', 'ai_checked'];
   const FIELDS = ['v', 'doc', 'seed', 'parts', 'attempt', 'started', 'finished', 'took',
     'marked_by', 'lines', 'spent', 'confidence'];
 
@@ -89,7 +90,8 @@ window.pitAttempts = (() => {
     if (a.finished && !a.started) no('it is finished but never started');
     if (a.finished && a.finished < a.started) no('it is finished before it started');
     if (a.took !== null && !whole(a.took, 0)) no('took is not a time in ms');
-    if (!MARKERS.includes(a.marked_by)) no(`marked_by is not ${MARKERS.join(', ')}`);
+    const marked_by = a.marked_by === 'hub' ? 'ai' : a.marked_by;
+    if (!MARKERS.includes(marked_by)) no(`marked_by is not ${MARKERS.join(', ')}`);
     if (!['lines', 'spent', 'confidence'].every(k => isMap(a[k]))) {
       no('lines, spent and confidence are objects');
     }
@@ -100,7 +102,7 @@ window.pitAttempts = (() => {
       if (!QUESTION.test(q) || !whole(ms, 0)) no(`the time for ${q} is not one`);
     }
     if (Object.keys(a.confidence).length) no('confidence is not used yet');
-    return Object.fromEntries(FIELDS.map(k => [k, a[k]]));
+    return Object.fromEntries(FIELDS.map(k => [k, k === 'marked_by' ? marked_by : a[k]]));
   }
 
   // ── storage ─────────────────────────────────────────────────────────────────
