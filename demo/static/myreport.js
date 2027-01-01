@@ -192,7 +192,8 @@
         el('p', {}, 'Nothing to report yet. Work a paper, then mark it against its memo: ',
           'each line you mark is added here.'),
         el('p', {}, 'Marked one already? Results stay in the browser they were marked in, ' +
-          'so open this page on that phone or computer.'),
+          'so open this page on that phone or computer. To see them here, open the paper ' +
+          'there, tap “Download this attempt” on its memo, and add the file below.'),
         el('p', {}, el('a', { href: '/', textContent: 'Choose a paper' })));
       return;
     }
