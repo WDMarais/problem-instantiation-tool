@@ -67,6 +67,17 @@ def test_the_srs_line_asks_readers_to_email_to_hear_when_it_is_ready():
         assert link and "to hear when it" in (link[1] + link[2]).replace("’", "'")
 
 
+@pytest.mark.parametrize("path", ["/home", "/me"])
+def test_the_review_list_is_an_email_with_a_subject_and_promises_nothing(path):
+    page = client.get(path).text
+    note = page.split('id="review-list"')[1].split("</section>")[0].split("</p>\n\n")[0]
+    assert re.search(rf'href="mailto:{ADDRESS}\?subject=[\w%]+"', note)
+    said = " ".join(re.sub(r"<[^>]+>", " ", note).split())
+    assert "open yet" in said and "separate from the practice papers" in said
+    # no price and no date: neither is settled
+    assert not re.search(r"R ?\d|\bfree\b|January|\b20\d\d\b", said)
+
+
 def test_no_other_address_is_written_anywhere_a_reader_lands():
     pages = [client.get(p).text for p in ("/home", "/help", "/srs/simulated")]
     pages.append(site.get("/").text)
