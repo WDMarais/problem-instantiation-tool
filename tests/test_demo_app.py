@@ -37,10 +37,13 @@ from demo.app import (
     _SHEET_SECTIONS,
     KATEX_LINK,
     MAX_SEED,
-    NEWS_IN_TOOL,
+    NEWS_DAYS,
     PRINT_MAX,
+    NewsFileError,
     UnknownTier,
     _menu_html,
+    _news_in_brief,
+    _news_items,
     _section,
     _static,
     app,
@@ -1201,20 +1204,41 @@ def test_with_the_flag_a_draft_is_served_and_labelled(monkeypatch, a_draft):
         _menu_html.cache_clear()
 
 
-def test_whats_new_lists_every_entry_on_the_landing_page_and_the_newest_in_the_tool():
-    # one list, demo/news.html, feeds both: the landing page shows it all, the
-    # tool's header fold-out the newest few with a link to the rest
+def test_whats_new_is_whole_on_its_page_and_the_newest_days_elsewhere():
+    # one list, demo/news.html, feeds all three: /news shows it all, the tool's header
+    # fold-out the newest days, the landing page those days' bold words only
     def dates(page: str) -> list[str]:
         return re.findall(r'<li><time datetime="([^"]+)"', page)
 
-    everything = dates(client.get("/home").text)
-    in_tool = dates(client.get("/").text)
-    assert len(everything) > NEWS_IN_TOOL
-    assert everything == sorted(
-        set(everything), reverse=True
-    )  # newest first, a day once
-    assert in_tool == everything[:NEWS_IN_TOOL]
-    assert 'href="/home#news-h"' in client.get("/").text
+    everything = client.get("/news").text
+    tool = client.get("/").text
+    landing = client.get("/home").text
+    days = dates(everything)
+    assert len(days) > NEWS_DAYS
+    assert days == sorted(set(days), reverse=True)  # newest first, a day once
+    assert dates(tool) == dates(landing) == days[:NEWS_DAYS]
+    assert 'href="/news"' in tool and 'href="/news"' in landing
+    # an entry's detail is on /news and in the tool, its bold words on all three
+    detail = "saves your marks and times as a file"
+    assert [detail in _words(p) for p in (everything, tool, landing)] == [
+        True,
+        True,
+        False,
+    ]
+    assert all("Back up your marks" in p for p in (everything, tool, landing))
+    # from the landing page's own host, the link goes to the tool's
+    on_site = client.get("/", headers={"host": app_module.SITE_HOST}).text
+    assert f'href="{app_module.PUBLIC_URL}/news"' in on_site
+
+
+def test_every_entry_of_whats_new_has_its_bold_words():
+    for day in _news_items():
+        assert "<b>" in _news_in_brief(day)
+    with pytest.raises(NewsFileError):
+        _news_in_brief(
+            '<li><time datetime="2027-01-01">x</time><ul><li><b>One.</b> a</li>'
+            "<li>no bold words</li></ul></li>"
+        )
 
 
 # ── our own scripts and styles, addressed by their contents ───────────────────

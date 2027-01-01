@@ -1308,11 +1308,11 @@ def home() -> HTMLResponse:
     return _landing_page(tool="", url=f"{PUBLIC_URL}/home")
 
 
-NEWS_IN_TOOL = 3  # days: the tool's header shows the newest; /home#news-h has all
+NEWS_DAYS = 3  # the tool's header and the landing page show the newest; /news has all
 
 
 class NewsFileError(ValueError):
-    """demo/news.html is not a list of <li> entries."""
+    """demo/news.html is not a list of <li> entries, each with its bold words."""
 
 
 def _news_items() -> list[str]:
@@ -1325,6 +1325,17 @@ def _news_items() -> list[str]:
     if not items or not all(i.rstrip().endswith("</li>") for i in items):
         raise NewsFileError(f"{_HERE / 'news.html'}: no <li> entries, or one unclosed")
     return items
+
+
+def _news_in_brief(day: str) -> str:
+    """*day*, one of _news_items, with only the bold words of each entry."""
+    when = re.search(r"<time .*?</time>", day)
+    heads = re.findall(r"<b>(.*?)</b>", day, flags=re.DOTALL)
+    # the day is itself an <li>, and its only one when it has a single entry
+    if when is None or len(heads) != max(day.count("<li>") - 1, 1):
+        raise NewsFileError(f"{day[:60]!r}: each entry needs one <b>")
+    lines = "".join(f"<li><b>{h.rstrip('.')}</b></li>" for h in heads)
+    return f"      <li>{when.group()}<ul>{lines}</ul></li>\n"
 
 
 def _landing_page(*, tool: str, url: str) -> HTMLResponse:
@@ -1353,13 +1364,28 @@ def _landing_page(*, tool: str, url: str) -> HTMLResponse:
         # on the tool's host the brand leads here, to /home; on its own, to /
         .replace("<!--nav-->", nav(tool=tool, home="/" if tool else "/home"))
         .replace("<!--papers-->", papers)
-        .replace("<!--news-->\n", "".join(_news_items()))
+        .replace(
+            "<!--news-->\n",
+            "".join(_news_in_brief(day) for day in _news_items()[:NEWS_DAYS]),
+        )
         .replace(
             "<!--preview-->",
             _preview_tags(
                 "Exam papers with new numbers + memo every time", "", base=url
             ),
         )
+    )
+
+
+@app.get("/news")
+def news_page() -> HTMLResponse:
+    page = with_theme(
+        _with_asset_versions((_HERE / "whatsnew.html").read_text(encoding="utf-8"))
+    )
+    return HTMLResponse(
+        page.replace("<!--nav-->", nav())
+        .replace("<!--news-->\n", "".join(_news_items()))
+        .replace("<!--preview-->", _preview_tags("What's new", "/news"))
     )
 
 
@@ -1420,7 +1446,7 @@ def _tool_page(area: str) -> str:
         .replace("<!--katex-style-->", KATEX_LINK)
         .replace("<!--nav-->", nav(area))
         .replace("<!--menu-->", _menu_html())
-        .replace("<!--news-->\n", "".join(_news_items()[:NEWS_IN_TOOL]))
+        .replace("<!--news-->\n", "".join(_news_items()[:NEWS_DAYS]))
         .replace(
             "<!--preview-->",
             _preview_tags(

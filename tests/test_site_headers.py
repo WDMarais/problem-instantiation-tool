@@ -26,6 +26,7 @@ PAGES = (
     "/",
     "/home",
     "/help",
+    "/news",
     "/teachers",
     "/me",
     "/settings",

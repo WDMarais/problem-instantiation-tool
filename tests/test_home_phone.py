@@ -51,7 +51,7 @@ def browser():
         b.close()
 
 
-PAGES = ["/home", "/help", "/teachers", "/me", "/settings"]
+PAGES = ["/home", "/news", "/help", "/teachers", "/me", "/settings"]
 
 
 @pytest.fixture(params=PAGES)

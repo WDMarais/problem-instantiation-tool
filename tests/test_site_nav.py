@@ -227,7 +227,7 @@ def test_a_class_set_opens_in_the_teachers_viewer(open_page):
 # ── light or dark, set once for every page ────────────────────────────────────
 
 _GROUND = "getComputedStyle(document.body).backgroundColor"
-THEMED = ["/", "/teachers", "/home", "/help", "/me", "/settings", PAPER]
+THEMED = ["/", "/teachers", "/home", "/news", "/help", "/me", "/settings", PAPER]
 THEMED += [
     "/classset/sheet/linear_balance?seed=7",
     "/check/algebra",
