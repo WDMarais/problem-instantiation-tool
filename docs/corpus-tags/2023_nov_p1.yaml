@@ -133,7 +133,7 @@
   marks: 3
   caps: sequences_series
   object: quadratic_pattern
-  asks: general_term
+  asks: show_general_term
   methods:
     - ops: [pattern.quad.coefficient_relations, solve.linear, pattern.quad.coefficient_relations, solve.linear, pattern.quad.coefficient_relations, solve.linear]
       marks: [1, 0, 1, 0, 1, 0]            # 2a, 3a + b, a + b + c: the tick is on each equation
