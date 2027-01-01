@@ -410,6 +410,33 @@ def test_the_memo_sent_later_is_the_memo_alone():
     assert "Paper #0007" in memo  # still says whose it is
 
 
+_PAPER_LINK = re.compile(r'<p class="memo-paper"><a href="([^"]*)" target="_top">')
+
+
+@needs_deno
+@pytest.mark.parametrize(
+    ("path", "parts"),
+    [
+        ("/paper/2025_mj_p1", None),
+        ("/paper/2025_mj_p1", "1.1.2,4.3"),
+        (f"/worksheet/{sorted(app_module.LIVE_WORKSHEETS)[0]}", None),
+    ],
+)
+def test_a_memo_sent_on_its_own_leads_to_its_paper(path, parts):
+    params = {"seed": 7} | ({"parts": parts} if parts else {})
+    memo = client.get(path, params=params | {"memo": "only"}).text
+    (href,) = _PAPER_LINK.findall(memo)
+    got = client.get(html.unescape(href))
+    assert got.status_code == 200
+    # the very page handed out: this seed, these parts, and still no memo on it
+    assert got.text == client.get(path, params=params | {"memo": "0"}).text
+    assert 'id="memo"' not in got.text
+    # a page with its questions on it needs no such link
+    for setting in ("1", "0"):
+        page = client.get(path, params=params | {"memo": setting}).text
+        assert not _PAPER_LINK.search(page)
+
+
 def test_a_memo_setting_that_is_not_one_is_refused():
     page = client.get("/paper/2025_mj_p1", params={"seed": 7, "memo": "maybe"})
     assert page.status_code == 422

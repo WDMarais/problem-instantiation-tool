@@ -8,6 +8,13 @@
   white-space: nowrap;
 }
 
+/* a memo sent on its own: the way to its paper */
+.memo-paper {
+  margin: 0 0 4mm;
+  font: 600 10pt/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.memo-paper a { color: var(--ink, #1a1a1a); }
+
 .sm-intro {
   margin: 0 0 4mm;
   padding: 3mm 4mm;
@@ -173,6 +180,6 @@
 }
 
 @media print {
-  .sm-tally, .sm-intro, .sm-pick { display: none; }
+  .sm-tally, .sm-intro, .sm-pick, .memo-paper { display: none; }
   .memo-row.sm-done .memo-steps { color: inherit; }
 }

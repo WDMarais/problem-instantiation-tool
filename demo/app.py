@@ -513,6 +513,8 @@ def paper_page(
     page = _with_quantity(page, doc, seed)
     page = _with_theme_switch(page, doc)
     page = _with_phone_viewport(page, doc)
+    if memo == "only":
+        page = _with_paper_link(page, doc, seed, parts)
     page = with_nav(page, PAPERS_AREA)
     return HTMLResponse(_with_report_form(page, doc, seed))
 
@@ -772,6 +774,24 @@ def _with_phone_viewport(page: str, doc: str) -> str:
     if "</head>" not in page:
         raise PageIsNotReportable(f"{doc}: the rendered page has no </head>")
     return page.replace("</head>", f"{_PHONE_VIEWPORT}</head>", 1)
+
+
+_MEMO_SECTION = '<section class="qsection" id="memo">'
+
+
+def _with_paper_link(page: str, doc: str, seed: int, parts: str | None) -> str:
+    """Lead from a memo sent on its own back to the paper it marks: the same seed and
+    parts, without the memo, as it was handed out. It leaves the tool's frame, whose
+    menus would still say memo only."""
+    if _MEMO_SECTION not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no memo")
+    kind = "worksheet" if doc.startswith("worksheet/") else "paper"
+    href = f"/{doc}?seed={seed}&memo=0" + (f"&parts={parts}" if parts else "")
+    link = (
+        f'<p class="memo-paper"><a href="{html.escape(href)}" target="_top">'
+        f"See the {kind} for this memo →</a></p>"
+    )
+    return page.replace(_MEMO_SECTION, f"{link}{_MEMO_SECTION}", 1)
 
 
 def _with_self_marking(
