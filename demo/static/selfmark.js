@@ -84,6 +84,10 @@ if (mount && parts.length) {
     fold.append(head, byQuestion);
   }
 
+  // where these marks go, once there are some
+  const report = el('a', { className: 'sm-report', href: '/me/report', textContent: 'See your report →' });
+  redo.after(report);
+
   const MAX_SEED = 9999;
   const seed = Number(mount.dataset.seed);
   function newSeed() {
@@ -198,6 +202,7 @@ if (mount && parts.length) {
     document.dispatchEvent(new Event('pit:scores'));
     const missed = dropped();
     redo.hidden = !missed.length;
+    report.hidden = !done.length;
     redo.textContent = 'Redo what I dropped marks on' +
       ` (${missed.length} part${missed.length === 1 ? '' : 's'}), with new numbers →`;
     redo.href = redoHref();

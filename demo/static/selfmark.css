@@ -82,6 +82,10 @@
 .sm-redo:hover { background: var(--ui-hover, #334155); }
 .sm-redo[hidden] { display: none; }
 
+.sm-report { display: inline-block; margin: 0 12px 2mm 0; padding: 4px 0; }
+.sm-report[hidden] { display: none; }
+@media screen and (pointer: coarse) { .sm-report { padding: 12px 0; } }
+
 /* the same, small, in the tab bar beside the running total */
 .sm-bar-redo {
   align-self: center;
