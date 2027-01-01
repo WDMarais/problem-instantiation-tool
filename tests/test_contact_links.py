@@ -78,6 +78,17 @@ def test_the_review_list_is_an_email_with_a_subject_and_promises_nothing(path):
     assert not re.search(r"R ?\d|\bfree\b|January|\b20\d\d\b", said)
 
 
+def test_the_hero_leads_a_tutor_and_a_rewriter_on_from_either_host():
+    for front, tool in (
+        (client.get("/home").text, ""),
+        (site.get("/").text, "https://beta.chunkingtools.com"),
+    ):
+        hero = front.split('<section class="hero">')[1].split("</section>")[0]
+        for path in ("/teachers", "/check/algebra"):
+            assert f'href="{tool}{path}"' in hero
+            assert client.get(path).status_code == 200
+
+
 def test_no_other_address_is_written_anywhere_a_reader_lands():
     pages = [client.get(p).text for p in ("/home", "/help", "/srs/simulated")]
     pages.append(site.get("/").text)
