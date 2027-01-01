@@ -167,6 +167,9 @@ def test_with_no_results_it_says_how_to_get_some(open_report):
     assert "Nothing to report yet" in said
     # someone opening it on another device is told where the results are
     assert "stay in the browser they were marked in" in said
+    # or how to bring them here, with the button that takes the file on the page
+    assert "Download this attempt" in said and "add the file below" in said
+    assert page.locator("text=Add an attempt from a file").is_visible()
     assert page.errors == []
 
 
