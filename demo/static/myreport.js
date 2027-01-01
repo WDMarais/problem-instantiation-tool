@@ -191,6 +191,8 @@
       body.replaceChildren(
         el('p', {}, 'Nothing to report yet. Work a paper, then mark it against its memo: ',
           'each line you mark is added here.'),
+        el('p', {}, 'Marked one already? Results stay in the browser they were marked in, ' +
+          'so open this page on that phone or computer.'),
         el('p', {}, el('a', { href: '/', textContent: 'Choose a paper' })));
       return;
     }

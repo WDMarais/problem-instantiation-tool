@@ -165,7 +165,10 @@ def test_with_nothing_missed_there_is_still_something_to_do(open_report):
 
 def test_with_no_results_it_says_how_to_get_some(open_report):
     page = open_report([])
-    assert "Nothing to report yet" in page.locator("#my-report").inner_text()
+    said = page.locator("#my-report").inner_text()
+    assert "Nothing to report yet" in said
+    # someone opening it on another device is told where the results are
+    assert "stay in the browser they were marked in" in said
     assert page.errors == []
 
 
