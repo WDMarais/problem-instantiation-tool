@@ -642,6 +642,7 @@ def template_outfit_counting(
     return ProblemCard(
         instruction=(
             "A wardrobe holds the ties, trousers and shirts below, listed by colour. "
+            "Every item is different, even from others of the same colour. "
             "An outfit is one tie, one pair of trousers and one shirt."
         ),
         display_math=_wardrobe_tex(v.wardrobe),
