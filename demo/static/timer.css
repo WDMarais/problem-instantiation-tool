@@ -155,8 +155,17 @@ a.pt-btn { text-decoration: none; }
 
 /* a phone: the clock's pieces flow with the rest of the bar, and while it runs all but
    the time, Pause and the counts wait behind More */
-.pt-more { display: none; }
+.pt-more, .pt-on-paper { display: none; }
 @media screen and (max-width: 560px) {
+  .pt-on-paper:not([hidden]) {
+    display: block;
+    margin: 0 0 4mm;
+    font: 400 10pt/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ui-muted, #475569);
+  }
+  .pt-on-paper a { display: inline-block; padding: 4px 0; color: var(--ink, #1a1a1a); font-weight: 600; }
+  /* not over the memo, where the working is done */
+  body:has(#memo.active) .pt-on-paper { display: none; }
   .pt-clock { display: contents; }
   .pt-face, .pt-tally { align-self: center; }
   .pt-running .pt-more { display: inline-block; }

@@ -268,6 +268,7 @@ def test_the_formulas_page_is_typeset_and_links_the_official_sheet():
     # every formula typeset on the server: no raw TeX left for the reader
     assert "$" not in body and body.count('class="katex"') >= 30
     assert 'href="https://www.education.gov.za/' in body
+    assert "Print this page or copy it out by hand" in " ".join(body.split())
     assert client.get("/static/formulas.css").status_code == 200
 
 

@@ -529,6 +529,33 @@ def _violations(page) -> list[str]:
     return [f"{v['id']}: {[n['target'] for n in v['nodes'][:3]]}" for v in found]
 
 
+@pytest.mark.parametrize("width", [1280, 390])
+def test_a_phone_is_told_to_have_the_formulas_on_paper_until_the_clock_starts(
+    browser, width
+):
+    context = browser.new_context(viewport={"width": width, "height": 800})
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.goto(ORIGIN + PAPER)
+    line = page.locator(".pt-on-paper")
+    assert line.count() == 1 and line.is_visible() == (width == 390)
+    assert line.locator("a").get_attribute("href") == "/formulas"
+    if width == 390:
+        page.emulate_media(media="print")
+        assert line.is_hidden()
+        page.emulate_media(media="screen")
+        page.select_option(".qnav select", "memo")
+        assert line.is_hidden()
+        page.select_option(".qnav select", "q1")
+        assert line.is_visible()
+        page.click(".pt-start")
+        assert line.is_hidden()
+        # a paper with no formulas page of ours has no such line
+        page.goto(ORIGIN + "/paper/0580_2025_specimen_p4?seed=7")
+        assert page.locator(".pt-start").is_visible() and line.count() == 0
+    context.close()
+
+
 def test_the_formulas_page_fits_a_phone(browser):
     context = browser.new_context(
         viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True

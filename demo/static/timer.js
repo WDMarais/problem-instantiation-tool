@@ -161,6 +161,17 @@
   bar.append(barText, barAct, barOk);
   nav.after(bar);
 
+  // on a phone, before the clock starts: switching screens for a formula mid-question
+  // is worse than having them on paper, as the exam does (shown by timer.css)
+  let onPaper = null;
+  if (mount.dataset.formulas) {
+    onPaper = el('p', { className: 'pt-on-paper' });
+    onPaper.append('Have the formulas on paper before you start: ', el('a', {
+      href: mount.dataset.formulas, target: '_blank', textContent: 'print them or copy them out',
+    }), '.');
+    document.querySelector('main.doc').prepend(onPaper);
+  }
+
   let audio = null;
   function beep(times) {
     if (!audio) return;
@@ -188,6 +199,7 @@
   function draw() {
     const running = !!state;
     start.hidden = running;
+    if (onPaper) onPaper.hidden = running;
     face.hidden = pause.hidden = finish.hidden = !running;
     const finished = running && !!state.finished;
     if (finished) pause.hidden = finish.hidden = true;
