@@ -10,6 +10,7 @@ begins another beside it, and marks kept before there were attempts become the f
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime
 from functools import lru_cache
 
 import pytest
@@ -158,35 +159,98 @@ def test_what_a_tap_on_a_mark_stores(page):
     assert _stored(page, "sessionStorage") == {HERE: 1}
 
 
-def test_what_the_clock_stores_to_the_finish(page):
+def _iso(ms: int) -> str:
+    at = datetime.fromtimestamp(ms / 1000, UTC)
+    return at.strftime("%Y-%m-%dT%H:%M:%S.") + f"{ms % 1000:03}Z"
+
+
+def test_finish_puts_the_clock_s_times_in_the_attempt(page):
     page.click(".pt-start")
     page.click("#q1 .pt-tick >> nth=0")
     page.clock.run_for(90_000)
+    _button(page, "Pause")
+    page.clock.run_for(60_000)
+    _button(page, "Resume")
+    page.click('.qnav a[data-target="q2"]')
+    page.clock.run_for(30_000)
+    # until then the clock is the tab's alone
+    assert _stored(page, "localStorage") == {}
     _button(page, "Finish")
     began = (START + 1) * 1000
-    # kept for the tab only: closing it loses the times
-    assert _stored(page, "localStorage") == {}
+    times = {"q1": 90_000, "q2": 30_000}
+    # the pause is in the time of day, and not in the time taken
+    timed = _attempt(
+        started=_iso(began), finished=_iso(began + 180_000), took=120_000, spent=times
+    )
+    assert _stored(page, "localStorage") == {_key(1): timed}
     assert _stored(page, "sessionStorage") == {
+        HERE: 1,
         f"timer:{DOC}:26:": {
-            "start": began,
-            "paused": began + 90_000,
+            "began": began,
+            "start": began + 60_000,
+            "paused": began + 180_000,
             "warned": False,
             "ended": False,
             "finished": True,
-            "spent": {"q1": 90_000},
+            "spent": times,
         },
         f"done:{DOC}:26:": {"1.1.1": True},
     }
+    # the tab closed, the paper is marked in another: the same attempt has both
+    other = page.context.new_page()
+    page.close()
+    other.goto(ORIGIN + PAPER)
+    _mark(other, "1.1.5", 3)
+    assert _stored(other, "localStorage")[_key(1)] == {**timed, "lines": {"1.1.5": 3}}
+
+
+def test_the_clock_again_on_a_finished_paper_is_another_attempt(page):
+    page.click(".pt-start")
+    page.clock.run_for(5_000)
+    _button(page, "Finish")
+    first = _stored(page, "localStorage")[_key(1)]
+    other = page.context.new_page()
+    other.goto(ORIGIN + PAPER)
+    other.once("dialog", lambda d: d.dismiss())
+    other.click(".pt-start")
+    assert other.locator(".pt-start").is_visible(), "a no changes nothing"
+    assert _stored(other, "localStorage") == {_key(1): first}
+    other.once("dialog", lambda d: d.accept())
+    other.click(".pt-start")
+    other.clock.run_for(7_000)
+    _button(other, "Finish")
+    stored = _stored(other, "localStorage")
+    assert stored[_key(1)] == first
+    assert (stored[_key(2)]["took"], stored[_key(2)]["spent"]) == (7_000, {"q1": 7_000})
+
+
+def test_two_tabs_clocks_do_not_write_over_each_other(page):
+    page.click(".pt-start")
+    page.clock.run_for(5_000)
+    other = page.context.new_page()
+    other.goto(ORIGIN + PAPER)
+    other.click(".pt-start")
+    _button(page, "Finish")
+    first = _stored(page, "localStorage")[_key(1)]
+    other.clock.run_for(9_000)
+    _button(other, "Finish")
+    stored = _stored(other, "localStorage")
+    assert stored[_key(1)] == first
+    assert stored[_key(2)]["started"] > first["started"]
 
 
 def test_start_over_begins_an_attempt_beside_the_old_one(page):
     page.click(".pt-start")
+    page.clock.run_for(4_000)
     _mark(page, "1.1.5", 3)
     _button(page, "Start over")
     assert _pressed(page) == 0
     _mark(page, "1.1.5", 4)
+    # never finished, and what it took is kept all the same
+    began = _iso((START + 1) * 1000)
+    first = _attempt(lines={"1.1.5": 3}, started=began, took=4_001, spent={"q1": 4_001})
     assert _stored(page, "localStorage") == {
-        _key(1): _attempt(1, lines={"1.1.5": 3}),
+        _key(1): first,
         _key(2): _attempt(2, lines={"1.1.5": 4}),
         # the re-sit's result is its own, and says which attempt it is from
         "pit.results": {
@@ -199,12 +263,13 @@ def test_start_over_begins_an_attempt_beside_the_old_one(page):
     # Clear my marks empties this attempt, not the first
     page.click(".sm-clear")
     assert _stored(page, "localStorage") == {
-        _key(1): _attempt(1, lines={"1.1.5": 3}),
+        _key(1): first,
         _key(2): _attempt(2),
         "pit.results": {"v": 1, "results": [_row(*SURD, 3, 4)]},
     }
     # and with nothing in it, starting over again needs no third
-    page.click(".pt-start")
+    page.click('.qnav a[data-target="q1"]')
+    page.click("#q1 .pt-tick >> nth=0")
     _button(page, "Start over")
     assert _key(3) not in _stored(page, "localStorage")
 

@@ -16,7 +16,8 @@
 //
 // The time is wall-clock (a background tab's timers are slowed, the clock is not)
 // and kept per tab, paper, variant and redo set: a reload doesn't lose it, and a
-// new tab is a new sitting. Nothing is sent.
+// new tab has a clock of its own. Finish (and Start over) also puts the times in the
+// attempt (attempts.js), which outlasts the tab. Nothing is sent.
 (() => {
   const mount = document.querySelector('.pit-timer');
   const nav = document.querySelector('.qnav');
@@ -60,7 +61,7 @@
     } catch { /* not kept */ }
   }
 
-  // { start, paused (ms or null), warned, ended, finished, spent: { q4: ms, ... } }:
+  // { began, start (began, later by each pause), paused (ms or null), warned, ended, finished, spent: { q4: ms, ... } }:
   // null until started. A finished sitting is paused for good.
   let state = load();
   // { "4.3": true, ... }: the parts ticked done
@@ -71,8 +72,8 @@
     try { sessionStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch { /* not kept */ }
   }
 
-  const elapsed = () =>
-    state ? Math.floor(((state.paused ?? Date.now()) - state.start) / 1000) : 0;
+  const elapsedMs = () => (state ? (state.paused ?? Date.now()) - state.start : 0);
+  const elapsed = () => Math.floor(elapsedMs() / 1000);
 
   // 2:59:07, 9:05, 0:42
   function hms(seconds) {
@@ -371,6 +372,7 @@
     state.paused ??= Date.now();
     state.finished = true;
     save();
+    keepTimes();
     tick();
     const took = elapsed();
     const diff = Math.round(took - BUDGET);
@@ -394,7 +396,15 @@
 
   start.addEventListener('click', () => {
     wakeAudio();
-    state = { start: Date.now(), paused: null, warned: false, ended: false };
+    // this attempt was timed to its finish, in a tab since closed: the clock again is
+    // another sitting
+    if (attempt.get().finished) {
+      if (!confirm('You have finished this paper before. Start a new attempt, from ' +
+        'blank? The marks and times you have now are kept.')) return;
+      startOver();
+    }
+    const now = Date.now();
+    state = { began: now, start: now, paused: null, warned: false, ended: false };
     save();
     tick();
   });
@@ -410,9 +420,21 @@
     save();
     tick();
   });
+  // the clock's times, into the attempt, which outlasts the tab
+  function keepTimes() {
+    if (!state) return;
+    account();
+    attempt.time({
+      began: state.began ?? state.start,  // a clock started before there was `began`
+      took: elapsedMs(),
+      spent: state.spent || {},
+      finished: state.finished ? state.paused : null,
+    });
+  }
   // The clock and the ticks are cleared, and the page goes on to a new attempt: the
-  // old one keeps its marks (attempts.js), and self-marking shows the new one's.
+  // old one keeps its marks and times (attempts.js), and self-marking shows the new one's.
   function startOver() {
+    keepTimes();
     state = null;
     done = {};
     saveDone();
@@ -425,7 +447,7 @@
     const marked = Object.values(window.pitScores || {}).some(s => s.marked);
     if (!state && !Object.keys(done).length && !marked) return;
     if (!confirm('Start this paper over? The clock, your done ticks and your marks ' +
-      'start again from blank. The marks you have now stay in your report.')) return;
+      'start again from blank. The marks and times you have now are kept.')) return;
     startOver();
     tick();
   });
