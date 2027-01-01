@@ -24,6 +24,21 @@ _ME = """
 </section>
 """
 
+# a list of who to tell, kept in our mail and not on the site: no price, date or
+# promise that it will open
+_REVIEW = """
+<section id="review-list">
+  <h2>A plan from a person</h2>
+  <p>Being planned, and not open yet: a person who reads the papers you've marked and
+     writes you a plan, with what to work on and in what order. It's separate from the
+     practice papers and from the report above.</p>
+  <p class="go"><a
+     href="mailto:hello@chunkingtools.com?subject=Personal%20review%20list">Ask
+     us to tell you if it opens →</a></p>
+  <p>The link opens your own mail app. Nothing is kept on this site.</p>
+</section>
+"""
+
 _SETTINGS = """
 <section>
   <h2>Light or dark</h2>
@@ -44,7 +59,7 @@ _SETTINGS = """
 
 @router.get(ME)
 def me(request: Request) -> HTMLResponse:
-    body = _ME + checks_html(drafts=request.app.state.drafts)
+    body = _ME + checks_html(drafts=request.app.state.drafts) + _REVIEW
     return HTMLResponse(page("My page", body, area=ME))
 
 

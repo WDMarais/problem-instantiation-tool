@@ -108,6 +108,23 @@ def test_all_correct_scores_full_and_a_wrong_answer_loses_only_its_mark():
     assert _rate(inst, {"only_prob": decimal}).marks_awarded == 3
 
 
+def test_the_card_says_same_coloured_items_are_different():
+    # the enumeration above counts physical items; read as identical by colour, the
+    # wardrobe gives a smaller count, so the card has to say which is meant
+    from worksheets.templates.probability import template_outfit_counting
+
+    for seed in _SEEDS:
+        p = _eng().instantiate(outfit_counting.id, seed=seed).params
+        card = template_outfit_counting(p)
+        assert "different, even from others of the same colour" in card.instruction
+        by_colour = 1
+        for cat in CATEGORIES:
+            by_colour *= len(p[cat])
+        assert by_colour < p["total"], seed
+        total_line = card.subparts[0].memo_steps[-1]
+        assert str(len(_outfits(p))) in str(total_line), seed
+
+
 def test_template_builds_three_parts_and_is_registered():
     from worksheets.generate import PROBLEMS
     from worksheets.templates.probability import template_outfit_counting
