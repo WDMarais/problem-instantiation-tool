@@ -2,6 +2,7 @@
 .formulas .official { margin-top: 10px; color: var(--muted, #475569); max-width: 60ch; }
 .formulas section:not(.hero) p { margin: 8px 0; line-height: 2.4; font-size: 17px; }
 .formulas .katex { white-space: nowrap; }
+.formulas .on-paper { margin-top: 10px; max-width: 60ch; }
 @media print {
-  .formulas .hero .lede, .formulas .official { display: none; }
+  .formulas .hero .lede, .formulas .on-paper, .formulas .official { display: none; }
 }

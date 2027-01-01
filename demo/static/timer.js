@@ -102,21 +102,25 @@
   const face = el('span', { className: 'pt-face', role: 'timer' });
   const pause = el('button', { type: 'button', className: 'pt-btn' });
   const finish = el('button', {
-    type: 'button', className: 'pt-btn', textContent: 'Finish',
+    type: 'button', className: 'pt-btn pt-extra', textContent: 'Finish',
     title: 'Stop the clock: this sitting is done',
   });
   // always there, so a paper come back to can be worked fresh
   const over = el('button', {
-    type: 'button', className: 'pt-btn', textContent: 'Start over',
+    type: 'button', className: 'pt-btn pt-extra', textContent: 'Start over',
     title: 'A fresh attempt: the clock, the done ticks and your marks from blank',
   });
   // "38 of 150 marks done · exam pace 45"; a phone gets "38/150 · pace 45"
   const tally = el('span', { className: 'pt-tally' });
-  box.append(start, face, pause, finish, over, tally);
+  // on a phone, while the clock runs, the bar holds the time and Pause, and the rest
+  // (.pt-extra, and the light/dark switch) waits behind More, so the paper keeps the
+  // screen; a wider window shows them all and no More (timer.css)
+  const more = el('button', { type: 'button', className: 'pt-btn pt-more', textContent: 'More' });
+  box.append(start, face, pause, more, finish, over, tally);
   // an NSC paper's formulas, in a tab of their own so the clock's tab stays put
   if (mount.dataset.formulas) {
     over.before(el('a', {
-      className: 'pt-btn', href: mount.dataset.formulas, target: '_blank',
+      className: 'pt-btn pt-extra', href: mount.dataset.formulas, target: '_blank',
       textContent: 'Formulas', title: 'The formulas the exam gives you, in a new tab',
     }));
   }
@@ -157,6 +161,17 @@
   bar.append(barText, barAct, barOk);
   nav.after(bar);
 
+  // on a phone, before the clock starts: switching screens for a formula mid-question
+  // is worse than having them on paper, as the exam does (shown by timer.css)
+  let onPaper = null;
+  if (mount.dataset.formulas) {
+    onPaper = el('p', { className: 'pt-on-paper' });
+    onPaper.append('Have the formulas on paper before you start: ', el('a', {
+      href: mount.dataset.formulas, target: '_blank', textContent: 'print them or copy them out',
+    }), '.');
+    document.querySelector('main.doc').prepend(onPaper);
+  }
+
   let audio = null;
   function beep(times) {
     if (!audio) return;
@@ -184,11 +199,13 @@
   function draw() {
     const running = !!state;
     start.hidden = running;
+    if (onPaper) onPaper.hidden = running;
     face.hidden = pause.hidden = finish.hidden = !running;
     const finished = running && !!state.finished;
     if (finished) pause.hidden = finish.hidden = true;
     box.classList.toggle('pt-paused', running && state.paused != null && !finished);
     box.classList.toggle('pt-finished', finished);
+    box.classList.toggle('pt-running', running);
     drawDone();
     if (!running) return;
     const left = BUDGET - elapsed();
@@ -276,7 +293,7 @@
   // its time beside the exam's time for its marks, and the total of both, so the
   // whole sitting reads against the exam's pace. Self-marking's marks join it once
   // given.
-  const timesBtn = el('button', { type: 'button', className: 'pt-btn', textContent: 'Times' });
+  const timesBtn = el('button', { type: 'button', className: 'pt-btn pt-extra', textContent: 'Times' });
   const times = el('div', { className: 'pt-times', id: 'pt-times', hidden: true });
   // a landmark of its own: it sits between the bar and the paper
   times.setAttribute('role', 'region');
@@ -288,7 +305,7 @@
   // redrawn each second while open; the Close button stays put, so focus does too
   const timesBody = el('div');
   const close = el('button', { type: 'button', className: 'pt-btn', textContent: 'Close' });
-  close.addEventListener('click', () => { showTimes(false); timesBtn.focus(); });
+  close.addEventListener('click', () => { showTimes(false); (timesBtn.offsetParent ? timesBtn : more).focus(); });
   times.append(timesBody, close);
   function showTimes(on) {
     times.hidden = !on;
@@ -296,6 +313,24 @@
     drawTimes();
   }
   timesBtn.addEventListener('click', () => showTimes(times.hidden));
+
+  // More opens and closes the rest of the bar; picking one of them closes it again.
+  // What sticks under the bar moves with its height.
+  function showMore(on) {
+    box.classList.toggle('pt-open', on);
+    more.setAttribute('aria-expanded', String(on));
+    bar.style.top = `${nav.offsetHeight}px`;
+    drawTimes();
+  }
+  more.addEventListener('click', () => showMore(!box.classList.contains('pt-open')));
+  for (const extra of box.querySelectorAll('.pt-extra')) {
+    extra.addEventListener('click', () => {
+      if (!box.classList.contains('pt-open')) return;
+      showMore(false);
+      if (!extra.offsetParent) more.focus();
+    });
+  }
+  showMore(false);
 
   const cell = (tag, text) => el(tag, { textContent: text });
   function drawTimes() {

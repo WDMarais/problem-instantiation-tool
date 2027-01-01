@@ -529,6 +529,87 @@ def _violations(page) -> list[str]:
     return [f"{v['id']}: {[n['target'] for n in v['nodes'][:3]]}" for v in found]
 
 
+@pytest.mark.parametrize("width", [1280, 390])
+def test_a_phone_is_told_to_have_the_formulas_on_paper_until_the_clock_starts(
+    browser, width
+):
+    context = browser.new_context(viewport={"width": width, "height": 800})
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.goto(ORIGIN + PAPER)
+    line = page.locator(".pt-on-paper")
+    assert line.count() == 1 and line.is_visible() == (width == 390)
+    assert line.locator("a").get_attribute("href") == "/formulas"
+    if width == 390:
+        page.emulate_media(media="print")
+        assert line.is_hidden()
+        page.emulate_media(media="screen")
+        page.select_option(".qnav select", "memo")
+        assert line.is_hidden()
+        page.select_option(".qnav select", "q1")
+        assert line.is_visible()
+        page.click(".pt-start")
+        assert line.is_hidden()
+        # a paper with no formulas page of ours has no such line
+        page.goto(ORIGIN + "/paper/0580_2025_specimen_p4?seed=7")
+        assert page.locator(".pt-start").is_visible() and line.count() == 0
+    context.close()
+
+
+def test_the_formulas_page_fits_a_phone(browser):
+    context = browser.new_context(
+        viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True
+    )
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.goto(ORIGIN + "/formulas")
+    assert page.locator(".katex").count() >= 30
+    assert page.evaluate("document.documentElement.scrollWidth") <= 360
+    context.close()
+
+
+def _bar_height(page) -> int:
+    return page.evaluate("document.querySelector('.qnav').offsetHeight")
+
+
+@pytest.mark.parametrize("width", [360, 390])
+def test_on_a_phone_the_running_clock_keeps_the_bar_small(browser, width):
+    context = browser.new_context(
+        viewport={"width": width, "height": 800}, has_touch=True, is_mobile=True
+    )
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.clock.install()
+    page.goto(ORIGIN + PAPER)
+    idle = _bar_height(page)
+    more = page.locator(".pt-more")
+    assert more.is_hidden()
+    page.click(".pt-start")
+    _ticked(page, 1)
+    _go(page, "01:00:00")
+    assert "pace 50" in page.locator(".pt-tally").inner_text()
+    # the time and Pause stay in reach, and starting the clock doesn't grow the bar
+    assert page.locator(".pt-face").is_visible()
+    assert page.locator(".pt-btn:text('Pause')").is_visible()
+    assert _bar_height(page) <= idle
+    # the rest is behind More, which closes once one of them is picked
+    extras = page.locator(".pt-extra")
+    assert extras.all_inner_texts() == ["Finish", "Formulas", "Times", "Start over"]
+    assert not any(e.is_visible() for e in extras.all())
+    more.click()
+    assert more.get_attribute("aria-expanded") == "true"
+    assert all(e.is_visible() for e in extras.all())
+    assert page.locator(".pit-theme").is_visible()
+    page.click(".pt-extra:text('Times')")
+    assert page.locator(".pt-times").is_visible() and extras.first.is_hidden()
+    assert more.get_attribute("aria-expanded") == "false"
+    top = page.evaluate("parseFloat(document.querySelector('.pt-times').style.top)")
+    assert top == _bar_height(page)
+    page.click(".pt-times .pt-btn:text('Close')")
+    assert page.evaluate("document.activeElement.className").endswith("pt-more")
+    context.close()
+
+
 @pytest.mark.parametrize("scheme", ["light", "dark"])
 @pytest.mark.parametrize("width", [1280, 390])
 def test_every_state_of_a_worked_paper_passes_axe(browser, scheme, width):
@@ -551,8 +632,11 @@ def test_every_state_of_a_worked_paper_passes_axe(browser, scheme, width):
     assert _violations(page) == [], "time up"
     # the memo, self-marked, with the table of times open
     page.click(".pt-alert .pt-btn")
+    # (a phone keeps Times behind More, and picks its tab from a list)
+    if width < 600:
+        page.click(".pt-more")
+        assert _violations(page) == [], "More open"
     page.click(".pt-btn:text('Times')")
-    # (a phone picks its tab from a list)
     if width < 600:
         page.select_option(".qnav select", "memo")
     else:
