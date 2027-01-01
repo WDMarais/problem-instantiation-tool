@@ -31,6 +31,7 @@ from worksheets.paper import (
     _slot_html,
     build_paper,
     question_of,
+    shows_result,
 )
 
 _STATIC = StaticContent(
@@ -390,7 +391,8 @@ def test_the_2024_nov_p1_draft_asks_what_the_library_fills(seed):
         ("5.4", 3, 2),
         ("5.5", 2, 0),
         ("6.1", 3, 2),
-        ("6.2", 3, 2),
+        # a show-that on some seeds: then none of it is the engine's
+        ("6.2", 3, 0 if shows_result("2024 November P1", "6.2", seed) else 2),
         ("6.3", 4, 1),
         ("6.4", 5, 1),
         ("7.1", 3, 3),
@@ -440,9 +442,10 @@ def test_the_2024_nov_p1_draft_reaches_this_much_of_the_source():
     # gap filled, → 138/93. Q7.3 whole (loan_extra_payment, 2026-11-15): the flat
     # 7.3.1 card becomes the loan stem with 7.3.2, → 145/96
     # Q5.5 (hand-marked transformation, 2026-11-15): → 147/96. Q1.3
-    # (telescoping_product, 2026-11-15): the last gap filled, → 150/97
+    # (telescoping_product, 2026-11-15): the last gap filled, → 150/97; 6.2 is a
+    # show-that at this seed (2027-01-01), its 2 engine marks by hand, → 150/95
     assert sum(rs.slot.marks for rs in asked) == 150
-    assert sum(rs.auto_marks or 0 for rs in asked) == 97
+    assert sum(rs.auto_marks or 0 for rs in asked) == 95
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
@@ -468,7 +471,8 @@ def test_the_2024_nov_p2_draft_asks_what_the_library_fills(seed):
         ("2.6", 2, 2),
         ("3.1", 2, 1),
         ("3.2", 2, 1),
-        ("3.3", 1, 1),
+        # a show-that on some seeds: then none of it is the engine's
+        ("3.3", 1, 0 if shows_result("2024 November P2", "3.3", seed) else 1),
         ("3.4", 2, 1),
         ("3.5", 2, 1),
         ("3.6", 4, 1),
@@ -524,11 +528,11 @@ def test_the_2024_nov_p2_draft_reaches_this_much_of_the_source():
     # 137/62, and Q9 whole (cyclic_quad_half_angle, 2026-11-17, replacing a
     # 2-mark stand-in; 9.2 by hand) to 141/62, and Q10.2 whole
     # (diameter_chord_proportion, 2026-11-18; the length engine-graded) to 150/63:
-    # the whole paper.
+    # the whole paper. 3.3 is a show-that at this seed (2027-01-01): → 150/62.
     rendered = build_paper(PAPERS["2024_nov_p2"], seed=0)
     asked = [rs for rs in rendered if not rs.is_stem]
     assert sum(rs.slot.marks for rs in asked) == 150
-    assert sum(rs.auto_marks or 0 for rs in asked) == 63
+    assert sum(rs.auto_marks or 0 for rs in asked) == 62
 
 
 @pytest.mark.parametrize("seed", [1, 7, 412])
