@@ -37,17 +37,29 @@ TIMED = {
 }
 
 
-def _add(page, text, name="mine.json") -> str:  # noqa: F811
-    """Adds a file to the report; what the page says of it."""
+ASKED = "#my-report .mr-asked"
+
+
+def _pick(page, text, name="mine.json"):  # noqa: F811
+    """Picks a file to add, and waits for the page to ask its day or settle it."""
     page.set_input_files(
         "#my-report input[type=file]",
         {"name": name, "mimeType": "application/json", "buffer": text.encode()},
     )
     said = page.locator("#my-report [role=status]")
     page.wait_for_function(
-        "() => /^Added|was not added/.test("
-        "document.querySelector('#my-report [role=status]').textContent)"
+        "() => document.querySelector('#my-report .mr-asked') || /^Added|was not added/"
+        ".test(document.querySelector('#my-report [role=status]').textContent)"
     )
+    return said
+
+
+def _add(page, text, name="mine.json") -> str:  # noqa: F811
+    """Adds a file to the report, as sat today if it asks; what the page says of it."""
+    said = _pick(page, text, name)
+    if page.locator(ASKED).count():
+        page.click(f"{ASKED} >> text=Add")
+        said.filter(has_text="dded").wait_for()
     return said.inner_text()
 
 
@@ -110,6 +122,45 @@ def test_a_tutor_s_marking_is_added_beside_the_student_s_own(page):  # noqa: F81
     page.reload()
     _mark(page, "2.1.1", 2)
     assert _stored(page, "localStorage")[_key(2)]["marked_by"] == "self"
+
+
+def test_an_attempt_with_no_times_asks_for_its_day(page):  # noqa: F811
+    page.goto(REPORT)
+    before = _stored(page, "localStorage")
+    text = json.dumps(_attempt(marked_by="ai", lines={"1.1.5": 3}))
+    said = _pick(page, text)
+    assert "When was this paper sat?" in page.locator(ASKED).inner_text()
+    day = page.locator(f"{ASKED} input")
+    today = page.evaluate("pitResults.today()")
+    assert day.input_value() == today == day.get_attribute("max")
+    page.click(f"{ASKED} >> text=Cancel")
+    said.filter(has_text="was not added").wait_for()
+    assert said.inner_text() == "mine.json was not added: no date was given."
+    assert page.locator(ASKED).count() == 0
+    assert _stored(page, "localStorage") == before, "nothing is kept"
+
+    _pick(page, text)
+    for refused in ("", "2099-01-01"):
+        day.fill(refused)
+        page.click(f"{ASKED} >> text=Add")
+        assert page.locator(ASKED).count() == 1, "it still asks"
+        assert _stored(page, "localStorage") == before
+    day.fill("2026-12-01")
+    page.click(f"{ASKED} >> text=Add")
+    said.filter(has_text="Added: ").wait_for()
+    stored = _stored(page, "localStorage")
+    assert [r["date"] for r in stored["pit.results"]["results"]] == ["2026-12-01"]
+    assert stored[_key(1)]["started"] is None, "a day is not a time on the clock"
+    assert "1 question marked, 1 Dec 2026: " in page.locator("#my-report").inner_text()
+
+
+def test_an_attempt_with_times_or_a_fault_is_not_asked_its_day(page):  # noqa: F811
+    page.goto(REPORT)
+    _pick(page, json.dumps(_attempt(lines={"1.9": 1})))
+    assert page.locator(ASKED).count() == 0, "refused before it is asked"
+    said = _pick(page, json.dumps(_attempt(lines={"1.1.5": 3}, **TIMED)))
+    said.filter(has_text="Added: ").wait_for()
+    assert page.locator(ASKED).count() == 0
 
 
 @pytest.mark.parametrize(

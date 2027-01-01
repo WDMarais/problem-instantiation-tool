@@ -60,6 +60,10 @@ window.pitAttempts = (() => {
   class DuplicateAttemptError extends AttemptError {
     constructor(why) { super('DuplicateAttemptError', why); }
   }
+  // it doesn't say when it was sat, and nor did the person adding it
+  class AttemptUndatedError extends AttemptError {
+    constructor(why) { super('AttemptUndatedError', why); }
+  }
   // this browser's storage didn't take it
   class AttemptNotKeptError extends AttemptError {
     constructor(why) { super('AttemptNotKeptError', why); }
@@ -291,8 +295,9 @@ window.pitAttempts = (() => {
   // Takes an attempt from a file's text: checked against its own paper, line by line,
   // then kept as a tap on each mark would be. It is numbered after the attempts here
   // already. Returns it as kept; refuses with one of the errors above, and then
-  // nothing is kept.
-  async function take(text) {
+  // nothing is kept. Its results are dated the day it was sat: where it has no times,
+  // *askDay* is called once the rest is right, for "YYYY-MM-DD", or null for no answer.
+  async function take(text, askDay) {
     let raw;
     try { raw = JSON.parse(text); } catch { throw new AttemptFormatError('it is not JSON'); }
     const a = checked(raw);
@@ -315,14 +320,15 @@ window.pitAttempts = (() => {
     const twin = list(a.doc, a.seed).find(b => same(b) === same(a));
     if (twin) throw new DuplicateAttemptError(`it is here already, as attempt ${twin.attempt}`);
 
+    const ended = a.finished ?? a.started;
+    const day = ended === null ? await askDay() : window.pitResults.today(new Date(ended));
+    if (day === null) throw new AttemptUndatedError('no date was given');
+
     const added = { ...a, attempt: nextNumber(a.doc, a.seed) };
     write(added);
     if (!kept) throw new AttemptNotKeptError('this browser is not keeping data for the site');
     const skills = JSON.parse(page.querySelector('.pit-selfmark').dataset.skills);
-    // on the day it was sat, where it says
-    const day = added.finished ?? added.started;
-    keepResults(added, lines, skills,
-      window.pitResults.today(day === null ? new Date() : new Date(day)));
+    keepResults(added, lines, skills, day);
     return added;
   }
 
@@ -351,6 +357,7 @@ window.pitAttempts = (() => {
     UnknownPaperError,
     AttemptLineError,
     DuplicateAttemptError,
+    AttemptUndatedError,
     AttemptNotKeptError,
   };
 })();

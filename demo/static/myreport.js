@@ -230,13 +230,28 @@
     const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true });
     const add = el('button', { type: 'button', textContent: 'Add an attempt from a file' });
     add.addEventListener('click', () => file.click());
+    const asked = el('div');
+    const askDay = () => new Promise(resolve => {
+      const today = window.pitResults.today();
+      const day = el('input', { type: 'date', required: true, max: today, value: today });
+      const cancel = el('button', { type: 'button', textContent: 'Cancel' });
+      const form = el('form', { className: 'mr-asked' },
+        el('label', {}, 'When was this paper sat? ', day),
+        el('button', { type: 'submit', textContent: 'Add' }), cancel);
+      const answer = a => { asked.replaceChildren(); resolve(a); };
+      form.addEventListener('submit', e => { e.preventDefault(); answer(day.value); });
+      cancel.addEventListener('click', () => answer(null));
+      said.textContent = '';
+      asked.replaceChildren(form);
+      day.focus();
+    });
     file.addEventListener('change', async () => {
       const [picked] = file.files;
       if (!picked) return;
       add.disabled = true;
       said.textContent = `Checking ${picked.name} against its paper...`;
       try {
-        const a = await window.pitAttempts.take(await picked.text());
+        const a = await window.pitAttempts.take(await picked.text(), askDay);
         const lines = Object.keys(a.lines).length;
         const title = papers[a.doc.split('/')[1]] || a.doc;
         said.textContent = `Added: ${title}, paper #${String(a.seed).padStart(4, '0')}, ` +
@@ -250,7 +265,7 @@
       file.value = '';  // so the same file can be picked again
       add.disabled = false;
     });
-    return el('div', { className: 'mr-actions' }, add, file, said);
+    return el('div', { className: 'mr-actions' }, add, file, asked, said);
   }
 
   // ── the text ────────────────────────────────────────────────────────────────
