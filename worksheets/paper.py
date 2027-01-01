@@ -138,7 +138,12 @@ class PartPick:
     steps' ``"part"`` tag). ``marks`` is this paper's headline for it — another
     year may give 3 where 2025 gave 2 — defaulting to the part's own; ``suffix``
     numbers it (e.g. ``"4.1"``), defaulting to its 1-based position among the
-    picks."""
+    picks.
+
+    ``show`` names the part's "show that" form, a paper-only part that prints the
+    result: ``SHOW_THAT_SHARE`` of seeds print it in place of ``key``
+    (``shows_result``). The part keeps its number, its marks and its name in a
+    student's record (``RenderedSlot.part`` stays ``key``) either way."""
 
     key: str
     marks: int | None = None
@@ -146,6 +151,22 @@ class PartPick:
     stand_in: str | None = None  # a STAND_IN_KINDS entry; None → the slot's own
     # this paper's hand ticks on the part's keyed memo lines (see PaperSlot)
     hand_ticks: tuple[tuple[str, int], ...] = ()
+    show: str | None = None  # the "show that" form's key; None → always ``key``
+
+
+# How many seeds in how many print a part's "show that" form, where it has one: the
+# source always does, and "determine" stays common enough to practise (the user,
+# 2027-01-01).
+SHOW_THAT_SHARE = (2, 3)
+
+
+def shows_result(source: str, number: str, seed: int | None) -> bool:
+    """Whether part ``number`` of the paper ``source`` prints its "show that" form at
+    ``seed``. Drawn on a stream of its own, so the choice moves no number in the
+    paper, and the same link always prints the same form."""
+    shown, of = SHOW_THAT_SHARE
+    key = None if seed is None else f"show that|{source}|{number}|{seed}"
+    return random.Random(key).randrange(of) < shown
 
 
 # What a STAND-IN slot differs from its source item in, as ``PaperSlot.stand_in``
@@ -369,18 +390,37 @@ def _is_part_of(number: str, parent: str) -> bool:
     return SlotNumber.parse(number).is_part_of(SlotNumber.parse(parent))
 
 
-def _pick_subparts(slot, subparts) -> list:
+def _pick_number(slot, pick: PartPick, position: int) -> str:
+    """A picked part's printed number, by its suffix or else its 1-based position
+    among the picks."""
+    suffix = pick.suffix if pick.suffix is not None else str(position)
+    return part_number(slot.number, suffix)
+
+
+def _shown_parts(slot, source: str, seed: int | None) -> frozenset[str]:
+    """The keys of ``slot``'s picks that print their "show that" form at ``seed``."""
+    return frozenset(
+        pick.key
+        for i, pick in enumerate(_picks(slot), start=1)
+        if pick.show is not None
+        and shows_result(source, _pick_number(slot, pick, i), seed)
+    )
+
+
+def _pick_subparts(slot, subparts, shown: frozenset[str] = frozenset()) -> list:
     """The sub-parts ``slot.parts`` asks for, in its order, each with the pick's
     marks (default: the part's own) and number (default: its 1-based position
     among the picks — a part's own suffix is its default paper's numbering, not
-    this one's). Raises for a repeated or unknown key, a pick worth no marks, or
+    this one's). A pick in ``shown`` takes its "show that" form, under the pick's own
+    key. Raises for a repeated or unknown key, a pick worth no marks, or
     one worth fewer marks than the engine grades."""
     by_key = {sp.part: sp for sp in subparts}
     keys = [p.key for p in _picks(slot)]
     repeated = sorted({k for k in keys if keys.count(k) > 1})
     if repeated:
         raise ValueError(f"slot {slot.number}: parts {repeated} picked more than once")
-    unknown = [k for k in keys if k not in by_key]
+    forms = [p.show for p in _picks(slot) if p.show is not None]
+    unknown = [k for k in keys + forms if k not in by_key]
     if unknown:
         raise ValueError(
             f"slot {slot.number}: {slot.problem_id} has no parts {unknown}; its "
@@ -389,6 +429,8 @@ def _pick_subparts(slot, subparts) -> list:
     picked = []
     for i, pick in enumerate(_picks(slot), start=1):
         sp = by_key[pick.key]
+        if pick.key in shown:
+            sp = replace(by_key[pick.show], part=pick.key)
         marks = sp.marks if pick.marks is None else pick.marks
         if marks <= 0:
             raise ValueError(
@@ -405,13 +447,15 @@ def _pick_subparts(slot, subparts) -> list:
     return picked
 
 
-def _picked_marks(problem, slot) -> int:
+def _picked_marks(problem, slot, shown: frozenset[str] = frozenset()) -> int:
     """The canonical total over ``slot``'s picked parts: the marks on the verifier
     steps the engine keeps for them (``select_part_steps``). A picked part with no
-    steps — wholly hand-marked — adds nothing."""
+    steps — wholly hand-marked — adds nothing. A pick in ``shown`` counts as its
+    "show that" form."""
     spec = problem.verifier_spec
     tagged = {s.get("part") for s in (spec if isinstance(spec, list) else [spec])}
-    graded = list(dict.fromkeys(p.key for p in _picks(slot) if p.key in tagged))
+    picked = (p.show if p.key in shown else p.key for p in _picks(slot))
+    graded = list(dict.fromkeys(k for k in picked if k in tagged))
     if not graded:
         return 0
     return sum(
@@ -436,19 +480,22 @@ def _prices_single_answer(problem, slot, gen_marks: int) -> bool:
     return slot.auto_marks < gen_marks
 
 
-def _expand_compound(slot, card, gen_marks: int | None) -> list[RenderedSlot]:
+def _expand_compound(
+    slot, card, gen_marks: int | None, shown: frozenset[str] = frozenset()
+) -> list[RenderedSlot]:
     """Expand one compound (shared-stem) slot into a stem RenderedSlot (instruction +
     diagram, no marks) followed by one RenderedSlot per sub-part, all from the single
     instantiation ``card``. ``slot.parts`` picks which sub-parts appear
-    (``_pick_subparts``); ``gen_marks`` is then the picked parts' canonical total.
+    (``_pick_subparts``), those in ``shown`` as their "show that" form; ``gen_marks``
+    is then the picked parts' canonical total.
     The honest mark split is enforced across the sub-parts: every sub-part's
     ``auto_marks`` sums to the generator's canonical verifier total (a checkable
     claim about what the engine grades), and the headline ``marks`` sum to the
     slot's declared total — the compound analogue of the per-slot check."""
     subparts = card.subparts
     if slot.parts is not None:
-        # a pick may name a paper-only part, another marking of one on the card
-        subparts = _pick_subparts(slot, subparts + card.paper_parts)
+        # a pick may name a paper-only part, another form of one on the card
+        subparts = _pick_subparts(slot, subparts + card.paper_parts, shown)
     auto_sum = sum(sp.auto_marks for sp in subparts)
     marks_sum = sum(sp.marks for sp in subparts)
     if gen_marks is not None and auto_sum != gen_marks:
@@ -543,9 +590,11 @@ def build_paper(spec: PaperSpec, *, seed: int | None = None) -> list[RenderedSlo
                         f"slot {slot.number}: hand_ticks on a compound slot "
                         f"({slot.problem_id}) — a part's PartPick sets its own"
                     )
+                shown: frozenset[str] = frozenset()
                 if slot.parts is not None:
-                    gen_marks = _picked_marks(entry.problem, slot)
-                out.extend(_expand_compound(slot, card, gen_marks))
+                    shown = _shown_parts(slot, spec.source, seed)
+                    gen_marks = _picked_marks(entry.problem, slot, shown)
+                out.extend(_expand_compound(slot, card, gen_marks, shown))
                 continue
             if slot.parts is not None:
                 raise ValueError(
