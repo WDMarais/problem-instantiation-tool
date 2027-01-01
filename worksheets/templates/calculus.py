@@ -883,6 +883,26 @@ def _dr_coefficients(p: dict) -> PartText:
     )
 
 
+def _dr_coefficients_show(p: dict) -> PartText:
+    """ "coefficients" with p, q and r printed: the factors (two) and the expansion
+    (one) earn the marks, by hand."""
+    a, r, s = p["a"], p["c_x"], p["a_x"]
+    lead = {1: "", -1: "-"}.get(a, str(a))
+    sq = sympy.expand((_X - r) ** 2)
+    return PartText(
+        rf"Show that $p = {p['p']}$, $q = {p['q']}$ and $r = {p['r']}$.",
+        [
+            MemoLine.of(  # C is a double root, A a single one
+                Ticked(rf"h(x) = {lead}(x {_signed(-r)})^2", hand=1),
+                Ticked(rf"(x {_signed(-s)})", hand=1),
+            ),
+            rf"= {lead}({sympy.latex(sq)})(x {_signed(-s)})",
+            MemoLine(rf"= {sympy.latex(h_of(a, r, s))}", hand=1),
+            rf"p = {p['p']},\quad q = {p['q']},\quad r = {p['r']}",
+        ],
+    )
+
+
 def _dr_ob(p: dict) -> PartText:
     return PartText(
         r"Write down the length of $OB$.",
@@ -944,6 +964,9 @@ DOUBLE_ROOT_PARTS = (
     PartSpec("ob", _dr_ob, default_marks=1),
     PartSpec("inflection", _dr_inflection, default_marks=4),
     PartSpec("tangent", _dr_tangent, default_marks=5),
+    PartSpec(
+        "coefficients_show", _dr_coefficients_show, default_marks=3, paper_only=True
+    ),
 )
 
 

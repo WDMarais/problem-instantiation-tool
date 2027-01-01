@@ -54,7 +54,8 @@ class PartSpec:
     render: Callable[[Any], PartText]
     default_marks: int  # headline marks
     suffix: str | None = None  # printed number; None → its 1-based position
-    paper_only: bool = False  # another paper's marking of a part (see SubPart)
+    # another marking or form of a part, for papers to pick (see SubPart)
+    paper_only: bool = False
 
 
 def bind_conv(parts: tuple[PartSpec, ...], conv: Conventions) -> tuple[PartSpec, ...]:
