@@ -2,62 +2,36 @@
 // per mark it carries, and the paper keeps a running total: overall in the tab bar, and
 // per question at the head of the memo, so a student sees which questions to go back to.
 //
-// The marks stay in this browser, kept per paper and variant; nothing is sent. A memo
+// The marks stay in this browser, kept per attempt (attempts.js); nothing is sent. A memo
 // line is marked as a whole, the way a student checks their work against a memo by hand.
 // Grading the working line by line is a later step.
 const mount = document.querySelector('.pit-selfmark');
 const memo = document.querySelector('#memo .memo');
-const rows = memo ? [...memo.querySelectorAll('.memo-row')] : [];
 
 const el = (tag, props) => Object.assign(document.createElement(tag), props);
-const KEY = mount && `selfmark:${mount.dataset.doc}:${mount.dataset.seed}`;
-
-// storage can be missing or throw (private windows, blocked site data); marking still
-// works for the visit, it just isn't remembered
-function load() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
-}
-function save(marks) {
-  try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch { /* not kept */ }
-}
 
 // each mark is also kept as a result for the report (/me/report): what the line
 // tests, and whether it got full marks. A line that names no skill has none.
 const SKILLS = mount ? JSON.parse(mount.dataset.skills) : {};
-const source = num => `${mount.dataset.doc}/${mount.dataset.seed}/${num}`;
 // A record results.js refuses (a device whose clock is far out gives no real day) is
 // not kept, and the console says so; the marking goes on.
-function keepResults(lines, marks) {
-  try { putResults(lines, marks); } catch (e) {
-    if (!(e instanceof window.pitResults.ResultRecordError)) throw e;
+function keepResults(lines) {
+  const results = window.pitResults;
+  if (!results) return;  // results.js didn't load; marking works without it
+  try {
+    window.pitAttempts.keepResults(attempt.get(), lines, SKILLS, results.today());
+  } catch (e) {
+    if (!(e instanceof results.ResultRecordError)) throw e;
     console.error('This mark is not kept for the report:', e);
   }
 }
-function putResults(lines, marks) {
-  const results = window.pitResults;
-  if (!results) return;  // results.js didn't load; marking works without it
-  const known = lines.filter(p => SKILLS[p.num]);
-  results.put(known.filter(p => marks[p.num] !== undefined).map(p => ({
-    skill: SKILLS[p.num],
-    result: marks[p.num] === p.out ? 'passed' : 'missed',
-    date: results.today(),
-    how: 'self',
-    from: source(p.num),
-    marks: [marks[p.num], p.out],
-  })));
-  known.filter(p => marks[p.num] === undefined)
-    .forEach(p => results.remove(source(p.num), SKILLS[p.num]));
-}
 
-const parts = rows.map(row => {
-  const num = row.querySelector('.memo-num').textContent.trim();
-  const out = Number(row.querySelector('.memo-marks').textContent.replace(/\D/g, ''));
-  // the server names each line's question: "5" of "5(a)", "1" of "1.2"
-  return { row, num, out, head: row.dataset.q };
-}).filter(p => p.out > 0);
+// the sitting these marks belong to (attempts.js), which keeps them
+const attempt = mount && window.pitAttempts.here(mount);
+const parts = mount ? window.pitAttempts.linesOf(document) : [];
 
 if (mount && parts.length) {
-  let marks = load();
+  let marks = { ...attempt.get().lines };
   const total = parts.reduce((sum, p) => sum + p.out, 0);
   const heads = [...new Set(parts.map(p => p.head))];
 
@@ -73,6 +47,19 @@ if (mount && parts.length) {
   const intro = el('div', { className: 'sm-intro' });
   const byQuestion = el('div', { className: 'sm-questions' });
   const clear = el('button', { type: 'button', className: 'sm-clear', textContent: 'Clear my marks' });
+  // this sitting as a file: to keep, to send to someone, or to add to the report on
+  // another device (/me/report)
+  const download = el('button', {
+    type: 'button', className: 'sm-download', textContent: 'Download this attempt',
+  });
+  download.addEventListener('click', () => {
+    document.dispatchEvent(new Event('pit:attempt-read'));
+    const a = attempt.get();
+    const url = URL.createObjectURL(
+      new Blob([window.pitAttempts.fileText(a)], { type: 'application/json' }));
+    el('a', { href: url, download: window.pitAttempts.fileName(a) }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
   // the parts marked below full marks, again with new numbers: the same questions
   // from another student's paper, opened beside this one so these marks stay in view
   const redo = el('a', { className: 'sm-redo', target: '_blank', rel: 'noopener' });
@@ -83,7 +70,7 @@ if (mount && parts.length) {
         'the marks you earned. Your marks stay in this browser; nothing is sent. ' +
         '<a href="/help#students" target="_blank" rel="noopener">How to work a paper →</a>',
     }),
-    byQuestion, redo, clear,
+    byQuestion, redo, download, clear,
   );
   // past a row's worth of questions (the bar switches to a dropdown at the same
   // point), the chips fold under one line, so the memo doesn't open on a wall of them
@@ -115,8 +102,8 @@ if (mount && parts.length) {
 
   function clearMarks() {
     marks = {};
-    save(marks);
-    keepResults(parts, marks);
+    attempt.mark(marks);
+    keepResults(parts);
     parts.forEach(paint);
     sum();
   }
@@ -124,8 +111,13 @@ if (mount && parts.length) {
     if (!Object.keys(marks).length || !confirm('Clear all the marks on this paper?')) return;
     clearMarks();
   });
-  // the bar's Start over (timer.js), which has asked already
-  document.addEventListener('pit:start-over', clearMarks);
+  // the page is on a new attempt (Start over, which has asked already): the old one
+  // keeps its marks, and their results
+  document.addEventListener('pit:attempt', () => {
+    marks = { ...attempt.get().lines };
+    parts.forEach(paint);
+    sum();
+  });
   // a line the page can mark itself (a tap item, taps.js; an explain item's
   // ticked points, explain.js): its mark, unless the student has given one by
   // hand and the answer hasn't changed since
@@ -134,8 +126,8 @@ if (mount && parts.length) {
     const p = parts.find(q => q.num === num);
     if (!p || (marks[num] !== undefined && !replace)) return;
     marks[num] = Math.min(mark, p.out);
-    save(marks);
-    keepResults([p], marks);
+    attempt.mark(marks);
+    keepResults([p]);
     paint(p);
     sum();
   });
@@ -150,8 +142,8 @@ if (mount && parts.length) {
       // a second tap on the chosen mark takes it back to unmarked
       b.addEventListener('click', () => {
         if (marks[p.num] === m) delete marks[p.num]; else marks[p.num] = m;
-        save(marks);
-        keepResults([p], marks);
+        attempt.mark(marks);
+        keepResults([p]);
         paint(p);
         sum();
       });

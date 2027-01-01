@@ -62,6 +62,7 @@ def report_page(papers: Mapping[str, PaperSpec]) -> str:
         area=ME,
         head=f'<link rel="stylesheet" href="{static("myreport.css")}">\n',
         script=f'<script src="{static("results.js")}" defer></script>\n'
+        f'<script src="{static("attempts.js")}" defer></script>\n'
         f'<script src="{static("myreport.js")}" defer></script>\n',
     )
 

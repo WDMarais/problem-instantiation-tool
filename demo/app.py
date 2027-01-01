@@ -500,13 +500,14 @@ def paper_page(
         sub=sub,
     )
     page = _linked_fonts(page)
+    page = _with_attempts(page, doc)
     if memo != "only":
         marks = sum(rs.slot.marks for rs in rendered)
         formulas = spec.curriculum == "nsc"
         page = _with_timer(page, doc, seed, marks, parts, formulas=formulas)
     if memo != "0":
         skills = paper_skills(rendered)
-        page = _with_self_marking(page, doc, seed, skills)
+        page = _with_self_marking(page, doc, seed, skills, parts)
     page = _with_taps(page, doc, seed)
     page = _with_explain(page, doc, seed)
     page = _with_quantity(page, doc, seed)
@@ -708,6 +709,15 @@ async def sequences_step(request: Request) -> Response:
 SECONDS_PER_MARK = 72
 
 
+def _with_attempts(page: str, doc: str) -> str:
+    """What keeps a sitting in the reader's browser, for the clock and self-marking,
+    which both write to it: ahead of them in the page."""
+    if "</body>" not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no </body>")
+    attempts = f'<script src="{_static("attempts.js")}" defer></script>'
+    return page.replace("</body>", f"{attempts}</body>", 1)
+
+
 def _with_timer(
     page: str,
     doc: str,
@@ -765,7 +775,7 @@ def _with_phone_viewport(page: str, doc: str) -> str:
 
 
 def _with_self_marking(
-    page: str, doc: str, seed: int, skills: Mapping[str, str]
+    page: str, doc: str, seed: int, skills: Mapping[str, str], parts: str | None
 ) -> str:
     """Let a student mark their own paper against the memo on the page. *skills* says
     what each memo line tests, by number, for the marks kept for the report.
@@ -778,6 +788,7 @@ def _with_self_marking(
     marking = (
         f'<link rel="stylesheet" href="{_static("selfmark.css")}">'
         f'<div class="pit-selfmark" data-doc="{doc}" data-seed="{seed}" '
+        f'data-parts="{parts or ""}" '
         f'data-skills="{html.escape(json.dumps(skills))}" hidden></div>'
         f'<script src="{_static("results.js")}" defer></script>'
         f'<script type="module" src="{_static("selfmark.js")}"></script>'

@@ -1,0 +1,147 @@
+"""An attempt as a file (demo/static/attempts.js): downloaded from the paper's page, and
+added to the report (/me/report) on another device, where it reads as it did on the
+first. What is refused, by name, and that a refused file leaves nothing behind. In a
+browser, on a generated paper, with made-up marks. Requests go to the app in-process.
+"""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from tests.test_attempt_storage import (  # noqa: F401
+    DOC,
+    ORIGIN,
+    PAPER,
+    _attempt,
+    _button,
+    _key,
+    _mark,
+    _pressed,
+    _row,
+    _serve,
+    _stored,
+    browser,
+    page,
+    pytestmark,
+)
+
+REPORT = f"{ORIGIN}/me/report"
+TIMED = {
+    "started": "2026-12-30T08:00:00.000Z",
+    # past midnight at the reader's own clock (UTC+2), so their 31 December
+    "finished": "2026-12-30T22:30:00.000Z",
+    "took": 7_957_000,
+    "spent": {"q1": 1_080_000, "q2": 1_272_000},
+}
+
+
+def _add(page, text, name="mine.json") -> str:  # noqa: F811
+    """Adds a file to the report; what the page says of it."""
+    page.set_input_files(
+        "#my-report input[type=file]",
+        {"name": name, "mimeType": "application/json", "buffer": text.encode()},
+    )
+    said = page.locator("#my-report [role=status]")
+    page.wait_for_function(
+        "() => /^Added|was not added/.test("
+        "document.querySelector('#my-report [role=status]').textContent)"
+    )
+    return said.inner_text()
+
+
+def test_an_attempt_goes_to_a_file_and_back_on_another_device(page, browser):  # noqa: F811
+    page.click(".pt-start")
+    page.clock.run_for(60_000)
+    _mark(page, "1.1.5", 3)
+    _mark(page, "2.1.1", 2)
+    _button(page, "Pause")
+    with page.expect_download() as got:
+        page.click("text=Download this attempt")
+    assert got.value.suggested_filename == "attempt-2024_nov_p1-0026-1.json"
+    text = got.value.path().read_text(encoding="utf-8")
+    here = _stored(page, "localStorage")
+    sent = json.loads(text)
+    assert sent == here[_key(1)], "the file is the record"
+    assert sent["spent"] == {"q1": 60_001}, "with the clock's times so far"
+
+    context = browser.new_context(timezone_id="Africa/Johannesburg")
+    context.route(f"{ORIGIN}/**", _serve)
+    other = context.new_page()
+    other.clock.install(time=1_798_700_000)
+    other.goto(REPORT)
+    assert _add(other, text) == (
+        "Added: 2024 November P1, paper #0026, attempt 1, with 2 lines marked."
+    )
+    assert _stored(other, "localStorage") == here, "as if marked there"
+    assert "2 questions marked" in other.locator("#my-report").inner_text()
+    assert _add(other, text).endswith("it is here already, as attempt 1.")
+    assert _stored(other, "localStorage") == here
+    other.goto(ORIGIN + PAPER)
+    assert _pressed(other) == 2
+    context.close()
+
+
+def test_a_tutor_s_marking_is_added_beside_the_student_s_own(page):  # noqa: F811
+    _mark(page, "1.1.5", 4)
+    page.goto(REPORT)
+    theirs = _attempt(marked_by="tutor", lines={"1.1.5": 3}, **TIMED)
+    assert ", attempt 2, with 1 line marked." in _add(page, json.dumps(theirs))
+    stored = _stored(page, "localStorage")
+    assert stored[_key(1)] == _attempt(1, lines={"1.1.5": 4})
+    assert stored[_key(2)] == {**theirs, "attempt": 2}
+    surd = ("1.1.5", "part:surd_equation")
+    assert stored["pit.results"]["results"] == [
+        _row(*surd, 4, 4),
+        # on the reader's day it was finished
+        {**_row(*surd, 3, 4, seed="26:2"), "date": "2026-12-31"},
+    ]
+    said = page.locator("#my-report").inner_text()
+    assert "1 marked by the student against the memo, 1 marked by a tutor." in said
+    assert "question 1.1.5, paper #0026, attempt 2" in said
+    page.click("text=Copy as text")
+    text = page.locator("textarea").input_value()
+    assert "3/4 (marked by a tutor; 2024 November P1, question 1.1.5" in text
+    # a mark the student then changes makes it their own marking
+    page.goto(ORIGIN + PAPER)
+    page.evaluate("sessionStorage.clear()")
+    page.reload()
+    _mark(page, "2.1.1", 2)
+    assert _stored(page, "localStorage")[_key(2)]["marked_by"] == "self"
+
+
+@pytest.mark.parametrize(
+    "change, why",
+    [
+        ({"lines": {"1.1.5": 3, "1.9": 1}}, "its paper has no line: 1.9"),
+        ({"lines": {"1.1.5": 5}}, "more marks than the line carries: 1.1.5 (5 of 4)"),
+        ({"parts": "2.1.1", "lines": {"1.1.5": 3}}, "its paper has no line: 1.1.5"),
+        ({**TIMED, "spent": {"q40": 5}}, "its paper has no question: q40"),
+        ({"doc": "paper/1999_nov_p1"}, "this site has no paper/1999_nov_p1 number 26"),
+        ({"parts": "99.1"}, f"this site has no {DOC} number 26 with parts 99.1"),
+        ({"doc": "../me"}, "doc is not a paper"),
+        ({"v": 2}, "its version is 2, not 1"),
+        ({"seed": 0}, "seed is not 1 to 9999"),
+        ({"lines": {"1.1.5": -1}}, "the mark for 1.1.5 is not one"),
+        ({"marked_by": "me"}, "marked_by is not self, tutor, hub"),
+        ({"name": "someone"}, "it has fields an attempt doesn't: name"),
+        ({"finished": TIMED["finished"]}, "it is finished but never started"),
+        ({"started": "2099-01-01T00:00:00.000Z"}, "started is in the future"),
+        ({"confidence": {"1.1.5": "sure"}}, "confidence is not used yet"),
+    ],
+)
+def test_a_file_that_does_not_fit_is_refused_by_name(page, change, why):  # noqa: F811
+    page.goto(REPORT)
+    said = _add(page, json.dumps({**_attempt(), **change}))
+    assert said == f"mine.json was not added: {why}."
+    assert _stored(page, "localStorage") == {}
+
+
+def test_a_file_that_is_not_an_attempt_is_refused(page):  # noqa: F811
+    page.goto(REPORT)
+    assert _add(page, "hello") == "mine.json was not added: it is not JSON."
+    assert _add(page, "[]") == "mine.json was not added: it is not an attempt record."
+    assert _stored(page, "localStorage") == {}
+    name = "a<img src=x>.json"  # shown as written, never as markup
+    assert _add(page, "", name).startswith(name)
