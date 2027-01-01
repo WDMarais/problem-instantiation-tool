@@ -529,6 +529,18 @@ def _violations(page) -> list[str]:
     return [f"{v['id']}: {[n['target'] for n in v['nodes'][:3]]}" for v in found]
 
 
+def test_the_formulas_page_fits_a_phone(browser):
+    context = browser.new_context(
+        viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True
+    )
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.goto(ORIGIN + "/formulas")
+    assert page.locator(".katex").count() >= 30
+    assert page.evaluate("document.documentElement.scrollWidth") <= 360
+    context.close()
+
+
 def _bar_height(page) -> int:
     return page.evaluate("document.querySelector('.qnav').offsetHeight")
 
