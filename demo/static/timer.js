@@ -11,7 +11,8 @@
 //
 // Finish ends the sitting: the clock stops for good, and the bar gives the time it
 // took against the exam's, with the times table and the report a tap away. Ticking
-// the last part offers it; Start over is the way back.
+// the last part offers it; Start over begins another attempt, and keeps this one's
+// marks (attempts.js).
 //
 // The time is wall-clock (a background tab's timers are slowed, the clock is not)
 // and kept per tab, paper, variant and redo set: a reload doesn't lose it, and a
@@ -24,6 +25,9 @@
   const BUDGET = Number(mount.dataset.seconds);
   const WARN_AT = 10 * 60;
   const KEY = `timer:${mount.dataset.doc}:${mount.dataset.seed}:${mount.dataset.parts}`;
+
+  // this sitting's record, shared with self-marking (attempts.js)
+  const attempt = window.pitAttempts.here(mount);
 
   const DONE_KEY = `done:${mount.dataset.doc}:${mount.dataset.seed}:${mount.dataset.parts}`;
   // pace is only shown once it can mean something: 10 marks' worth of time
@@ -98,7 +102,7 @@
   // always there, so a paper come back to can be worked fresh
   const over = el('button', {
     type: 'button', className: 'pt-btn', textContent: 'Start over',
-    title: 'Clear the clock, the done ticks and your marks on this paper',
+    title: 'A fresh attempt: the clock, the done ticks and your marks from blank',
   });
   // "38 of 150 marks done · exam pace 45"; a phone gets "38/150 · pace 45"
   const tally = el('span', { className: 'pt-tally' });
@@ -406,19 +410,23 @@
     save();
     tick();
   });
-  // the clock, the ticks, and self-marking's marks (selfmark.js clears its own on
-  // pit:start-over)
-  over.addEventListener('click', () => {
-    const marked = Object.values(window.pitScores || {}).some(s => s.marked);
-    if (!state && !Object.keys(done).length && !marked) return;
-    if (!confirm('Start this paper over? This clears the clock, your done ticks ' +
-      'and your marks.')) return;
+  // The clock and the ticks are cleared, and the page goes on to a new attempt: the
+  // old one keeps its marks (attempts.js), and self-marking shows the new one's.
+  function startOver() {
     state = null;
     done = {};
     saveDone();
     bar.hidden = true;
     save();
+    attempt.begin();
     document.dispatchEvent(new Event('pit:start-over'));
+  }
+  over.addEventListener('click', () => {
+    const marked = Object.values(window.pitScores || {}).some(s => s.marked);
+    if (!state && !Object.keys(done).length && !marked) return;
+    if (!confirm('Start this paper over? The clock, your done ticks and your marks ' +
+      'start again from blank. The marks you have now stay in your report.')) return;
+    startOver();
     tick();
   });
   // after a reload a running clock has no sound until the page is touched

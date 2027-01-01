@@ -2,11 +2,15 @@
 which storage, and the shape of its value; and the result rows a tap on a mark writes
 for the report. On a generated paper, under a fake clock. Requests go to the app
 in-process.
+
+The marks are in an attempt record (demo/static/attempts.js), one a sitting: Start over
+begins another beside it, and marks kept before there were attempts become the first.
 """
 
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 
 import pytest
 from fastapi.testclient import TestClient
@@ -35,8 +39,13 @@ PAPER = f"/{DOC}?seed=26"
 START = 1_798_700_000  # seconds: 31 Dec 2026
 
 
+@lru_cache(maxsize=None)  # a paper takes seconds to build, and every test opens one
+def _get(path: str):
+    return client.get(path)
+
+
 def _serve(route):
-    got = client.get(route.request.url.removeprefix(ORIGIN))
+    got = _get(route.request.url.removeprefix(ORIGIN))
     route.fulfill(
         status=got.status_code,
         body=got.content,
@@ -73,14 +82,50 @@ def _stored(page, storage: str) -> dict:
     return {k: json.loads(v) for k, v in got}
 
 
-def _mark(page, number: str, mark: int) -> None:
+def _memo(page) -> None:
+    # the page picks its tab once more just after loading: let that timer run first
+    page.clock.run_for(1)
     page.click('.qnav a[data-target="memo"]')
+
+
+def _mark(page, number: str, mark: int) -> None:
+    _memo(page)
     row = page.locator("#memo .memo-row", has=page.locator(f'text="{number}"'))
     row.locator(f'.sm-pick button[data-mark="{mark}"]').click()
 
 
 def _button(page, text: str) -> None:
     page.click(f".pt-clock .pt-btn:text-is('{text}')")
+
+
+def _attempt(number=1, **fields):
+    return {
+        "v": 1,
+        "doc": DOC,
+        "seed": 26,
+        "parts": "",
+        "attempt": number,
+        "started": None,
+        "finished": None,
+        "took": None,
+        "marked_by": "self",
+        "lines": {},
+        "spent": {},
+        "confidence": {},
+        **fields,
+    }
+
+
+def _key(number: int) -> str:
+    return f"attempt:{DOC}:26:{number}"
+
+
+HERE = f"attempt-here:{DOC}:26:"
+
+
+def _pressed(page) -> int:
+    _memo(page)
+    return page.locator('.sm-pick button[aria-pressed="true"]').count()
 
 
 def _row(number, skill, got, out, seed="26"):
@@ -107,10 +152,10 @@ def test_what_a_tap_on_a_mark_stores(page):
     _mark(page, "1.1.5", 3)
     _mark(page, "2.1.1", 2)
     assert _stored(page, "localStorage") == {
-        f"selfmark:{DOC}:26": {"1.1.5": 3, "2.1.1": 2},
+        _key(1): _attempt(lines={"1.1.5": 3, "2.1.1": 2}),
         "pit.results": {"v": 1, "results": [_row(*SURD, 3, 4), _row(*SUM, 2, 2)]},
     }
-    assert _stored(page, "sessionStorage") == {}
+    assert _stored(page, "sessionStorage") == {HERE: 1}
 
 
 def test_what_the_clock_stores_to_the_finish(page):
@@ -134,12 +179,105 @@ def test_what_the_clock_stores_to_the_finish(page):
     }
 
 
-def test_what_start_over_leaves(page):
+def test_start_over_begins_an_attempt_beside_the_old_one(page):
     page.click(".pt-start")
     _mark(page, "1.1.5", 3)
     _button(page, "Start over")
+    assert _pressed(page) == 0
+    _mark(page, "1.1.5", 4)
     assert _stored(page, "localStorage") == {
-        f"selfmark:{DOC}:26": {},
-        "pit.results": {"v": 1, "results": []},
+        _key(1): _attempt(1, lines={"1.1.5": 3}),
+        _key(2): _attempt(2, lines={"1.1.5": 4}),
+        # the re-sit's result is its own, and says which attempt it is from
+        "pit.results": {
+            "v": 1,
+            "results": [_row(*SURD, 3, 4), _row(*SURD, 4, 4, seed="26:2")],
+        },
     }
-    assert _stored(page, "sessionStorage") == {f"done:{DOC}:26:": {}}
+    page.reload()
+    assert _pressed(page) == 1, "still on the second"
+    # Clear my marks empties this attempt, not the first
+    page.click(".sm-clear")
+    assert _stored(page, "localStorage") == {
+        _key(1): _attempt(1, lines={"1.1.5": 3}),
+        _key(2): _attempt(2),
+        "pit.results": {"v": 1, "results": [_row(*SURD, 3, 4)]},
+    }
+    # and with nothing in it, starting over again needs no third
+    page.click(".pt-start")
+    _button(page, "Start over")
+    assert _key(3) not in _stored(page, "localStorage")
+
+
+def test_a_tab_stays_on_its_attempt_and_a_new_one_opens_the_latest(page):
+    _mark(page, "1.1.5", 3)
+    other = page.context.new_page()
+    other.on("dialog", lambda d: d.accept())
+    other.goto(ORIGIN + PAPER)
+    assert _pressed(other) == 1, "the same attempt, to mark it later"
+    _button(other, "Start over")
+    page.reload()
+    assert _pressed(page) == 1
+    third = page.context.new_page()
+    third.goto(ORIGIN + PAPER)
+    assert _pressed(third) == 0
+
+
+def test_a_redo_set_is_an_attempt_of_its_own(page):
+    _mark(page, "1.1.5", 3)
+    page.goto(f"{ORIGIN}{PAPER}&parts=1.1.5,2.1.1")
+    assert _pressed(page) == 0
+    _mark(page, "1.1.5", 4)
+    stored = _stored(page, "localStorage")
+    assert stored[_key(1)] == _attempt(1, lines={"1.1.5": 3})
+    assert stored[_key(2)] == _attempt(2, parts="1.1.5,2.1.1", lines={"1.1.5": 4})
+
+
+@pytest.mark.parametrize(
+    "parts, marks, whose",
+    [
+        ("", {"1.1.5": 3, "2.1.1": 2}, ""),
+        # found by a redo set that has every line: it was that set's
+        ("1.1.5,2.1.1", {"1.1.5": 3}, "1.1.5,2.1.1"),
+        # a line it lacks: the whole paper's, and the redo set starts blank
+        ("2.1.1", {"1.1.5": 3, "2.1.1": 2}, ""),
+    ],
+)
+def test_marks_from_before_attempts_become_the_first(page, parts, marks, whose):
+    old = f"selfmark:{DOC}:26"
+    page.evaluate("([k, v]) => localStorage.setItem(k, v)", [old, json.dumps(marks)])
+    page.goto(f"{ORIGIN}{PAPER}" + (f"&parts={parts}" if parts else ""))
+    assert _pressed(page) == (len(marks) if whose == parts else 0)
+    want = {_key(1): _attempt(parts=whose, lines=marks)}
+    assert _stored(page, "localStorage") == want
+
+
+def test_old_marks_it_cannot_read_are_left_alone(page):
+    old = f"selfmark:{DOC}:26"
+    page.evaluate('k => localStorage.setItem(k, \'{"1.1.5": "x"}\')', old)
+    page.reload()
+    assert _pressed(page) == 0
+    assert _stored(page, "localStorage") == {old: {"1.1.5": "x"}}
+
+
+def test_an_attempt_it_cannot_read_is_not_written_over(page):
+    odd = {**_attempt(), "v": 99}
+    page.evaluate("([k, v]) => localStorage.setItem(k, v)", [_key(1), json.dumps(odd)])
+    page.reload()
+    _mark(page, "1.1.5", 3)
+    stored = _stored(page, "localStorage")
+    assert stored[_key(1)] == odd
+    assert stored[_key(2)] == _attempt(2, lines={"1.1.5": 3})
+
+
+def test_with_no_storage_the_visit_still_works(page):
+    page.add_init_script(
+        "Storage.prototype.getItem = Storage.prototype.setItem ="
+        " () => { throw new Error('blocked'); };"
+    )
+    page.reload()
+    _mark(page, "1.1.5", 3)
+    _mark(page, "2.1.1", 2)
+    assert _pressed(page) == 2
+    _button(page, "Start over")
+    assert _pressed(page) == 0

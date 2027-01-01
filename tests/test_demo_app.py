@@ -145,6 +145,7 @@ def _document(served: str) -> str:
     served = served.replace(PHONE_VIEWPORT, "", 1)
     assert served.count(NAV) == 1, "the served page carries no nav"
     served = served.replace(NAV, "", 1)
+    served = served.replace(ATTEMPTS, "", 1)
     clock, found, rest = served.partition(TIMER)
     if found:
         served = clock + rest.partition("</script>")[2]
@@ -194,6 +195,7 @@ def test_a_paper_handed_out_before_its_memo_carries_none():
 
 
 NAV = shell.nav(shell.PAPERS)
+ATTEMPTS = f'<script src="{_static("attempts.js")}" defer></script>'
 SELF_MARKING = f'<link rel="stylesheet" href="{_static("selfmark.css")}">'
 TIMER = f'<link rel="stylesheet" href="{_static("timer.css")}">'
 THEME_SWITCH = (
