@@ -64,6 +64,11 @@
   // { began, start (began, later by each pause), paused (ms or null), warned, ended, finished, spent: { q4: ms, ... } }:
   // null until started. A finished sitting is paused for good.
   let state = load();
+  // a clock started before there was `began`: fixed now, as `start` moves at each pause
+  if (state && state.began === undefined) {
+    state.began = state.start;
+    save();
+  }
   // { "4.3": true, ... }: the parts ticked done
   let done = (() => {
     try { return JSON.parse(sessionStorage.getItem(DONE_KEY)) || {}; } catch { return {}; }
@@ -424,7 +429,7 @@
     if (!state) return;
     account();
     attempt.time({
-      began: state.began ?? state.start,  // a clock started before there was `began`
+      began: state.began,
       took: elapsedMs(),
       spent: state.spent || {},
       finished: state.finished ? state.paused : null,

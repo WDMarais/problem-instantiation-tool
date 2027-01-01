@@ -258,6 +258,28 @@ def test_times_with_no_start_are_not_written_over(page):
     assert (stored[_key(2)]["took"], stored[_key(2)]["lines"]) == (2_000, {})
 
 
+def test_a_clock_from_before_attempts_stays_one_sitting(page):
+    page.click(".pt-start")
+    page.clock.run_for(5_000)
+    page.evaluate(
+        "k => { const s = JSON.parse(sessionStorage.getItem(k)); delete s.began;"
+        " window.addEventListener('pagehide',"
+        " () => sessionStorage.setItem(k, JSON.stringify(s))); }",
+        f"timer:{DOC}:26:",
+    )
+    page.evaluate("localStorage.clear()")
+    page.reload()
+    assert "began" in _stored(page, "sessionStorage")[f"timer:{DOC}:26:"]
+    page.reload()  # writes the times
+    _button(page, "Pause")
+    page.clock.run_for(60_000)
+    _button(page, "Resume")
+    page.clock.run_for(5_000)
+    _button(page, "Finish")
+    attempts = [k for k in _stored(page, "localStorage") if k.startswith("attempt:")]
+    assert attempts == [_key(1)]
+
+
 def test_two_tabs_clocks_do_not_write_over_each_other(page):
     page.click(".pt-start")
     page.clock.run_for(5_000)
