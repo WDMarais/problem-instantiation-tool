@@ -20,6 +20,9 @@
     color: var(--ink); background: var(--panel); border: 1px solid var(--faint); border-radius: 6px;
 }
 .mr-actions p { flex-basis: 100%; }
+.mr-asked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mr-asked input { font: 14px var(--ui); min-height: 44px; margin-left: 6px; padding: 0 10px;
+    color: var(--ink); background: var(--panel); border: 1px solid var(--faint); border-radius: 6px; }
 .mr-actions textarea { width: 100%; padding: 10px; font: 13px/1.45 ui-monospace, Consolas, monospace;
     color: var(--ink); background: var(--panel); border: 1px solid var(--rule); }
 
