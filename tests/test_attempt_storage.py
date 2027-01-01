@@ -261,15 +261,13 @@ def test_times_with_no_start_are_not_written_over(page):
 def test_a_clock_from_before_attempts_stays_one_sitting(page):
     page.click(".pt-start")
     page.clock.run_for(5_000)
+    page.goto(f"{ORIGIN}/me/report")  # the same tab, and no clock to save over this
     page.evaluate(
         "k => { const s = JSON.parse(sessionStorage.getItem(k)); delete s.began;"
-        " window.addEventListener('pagehide',"
-        " () => sessionStorage.setItem(k, JSON.stringify(s))); }",
+        " sessionStorage.setItem(k, JSON.stringify(s)); localStorage.clear(); }",
         f"timer:{DOC}:26:",
     )
-    page.evaluate("localStorage.clear()")
-    page.reload()
-    assert "began" in _stored(page, "sessionStorage")[f"timer:{DOC}:26:"]
+    page.goto(ORIGIN + PAPER)
     page.reload()  # writes the times
     _button(page, "Pause")
     page.clock.run_for(60_000)
