@@ -44,6 +44,25 @@ window.pitAttempts = (() => {
   class AttemptFormatError extends AttemptError {
     constructor(why) { super('AttemptFormatError', why); }
   }
+  // a file for a paper the site doesn't have
+  class UnknownPaperError extends AttemptError {
+    constructor(why) { super('UnknownPaperError', why); }
+  }
+  // a record with lines, questions or marks its paper doesn't have; `names` has them
+  class AttemptLineError extends AttemptError {
+    constructor(why, names) {
+      super('AttemptLineError', `${why}: ${names.join(', ')}`);
+      this.names = names;
+    }
+  }
+  // the same sitting is here already
+  class DuplicateAttemptError extends AttemptError {
+    constructor(why) { super('DuplicateAttemptError', why); }
+  }
+  // this browser's storage didn't take it
+  class AttemptNotKeptError extends AttemptError {
+    constructor(why) { super('AttemptNotKeptError', why); }
+  }
 
   const whole = (n, least) => Number.isSafeInteger(n) && n >= least;
   const isTime = t => typeof t === 'string' && !Number.isNaN(Date.parse(t)) &&
@@ -94,10 +113,12 @@ window.pitAttempts = (() => {
   function entries(prefix) {
     const found = new Map();
     try {
-      for (const k of Object.keys(localStorage)) found.set(k, localStorage.getItem(k));
+      for (const k of Object.keys(localStorage)) {
+        if (k.startsWith(prefix)) found.set(k, localStorage.getItem(k));
+      }
     } catch { kept = false; }
-    if (!kept) for (const [k, text] of visit) found.set(k, text);
-    return [...found].filter(([k]) => k.startsWith(prefix));
+    if (!kept) for (const [k, text] of visit) if (k.startsWith(prefix)) found.set(k, text);
+    return [...found];
   }
 
   function write(record) {
@@ -127,7 +148,9 @@ window.pitAttempts = (() => {
     v: VERSION, doc, seed, parts, attempt, started: null, finished: null, took: null,
     marked_by: 'self', lines: {}, spent: {}, confidence: {},
   });
-  const isBlank = a => !a.started && !Object.keys(a.lines).length;
+  // (one timed away from the site can have times and no start)
+  const isTimed = a => a.started !== null || a.took !== null;
+  const isBlank = a => !isTimed(a) && !Object.keys(a.lines).length;
 
   // Marks from before there were attempts ("selfmark:<doc>:<seed>", line to mark)
   // become the first attempt. They didn't say which parts they were for: those of the
@@ -187,15 +210,15 @@ window.pitAttempts = (() => {
     return {
       get,
       begin,
-      isBlank: () => isBlank(get()),
+      isTimed: () => isTimed(get()),
       // marks given on the page are the student's own, whoever gave the ones before
       mark: lines => change({ lines: { ...lines }, marked_by: 'self' }),
-      // The clock's times. Another tab may have finished this attempt on a clock of
-      // its own: then these belong to a sitting beside it.
+      // The clock's times. Another tab may have timed this attempt on a clock of its
+      // own: then these belong to a sitting beside it.
       time({ began, took, spent, finished = null }) {
         const started = new Date(began).toISOString();
         const now = get();
-        if (now.finished && now.started !== started) begin();
+        if (isTimed(now) && now.started !== started) begin();
         change({
           started, took: Math.round(took), spent: { ...spent },
           finished: finished === null ? null : new Date(finished).toISOString(),
@@ -245,12 +268,87 @@ window.pitAttempts = (() => {
       .forEach(p => results.remove(sourceOf(a, p.num), skills[p.num]));
   }
 
+  // ── to a file and back ──────────────────────────────────────────────────────
+
+  const fileName = a => `attempt-${a.doc.split('/')[1]}-${String(a.seed).padStart(4, '0')}` +
+    `-${a.attempt}.json`;
+  const fileText = a => `${JSON.stringify(a, null, 2)}\n`;
+
+  // the paper an attempt is of, as the site serves it
+  async function pageOf(a) {
+    const parts = a.parts && `&parts=${encodeURIComponent(a.parts)}`;
+    const reply = await fetch(`/${a.doc}?seed=${a.seed}${parts}`);
+    if (reply.status === 404 || reply.status === 422) {
+      throw new UnknownPaperError(`this site has no ${a.doc} number ${a.seed}` +
+        (a.parts && ` with parts ${a.parts}`));
+    }
+    if (!reply.ok) throw new Error(`${a.doc}: ${reply.status}`);
+    return new DOMParser().parseFromString(await reply.text(), 'text/html');
+  }
+
+  // Takes an attempt from a file's text: checked against its own paper, line by line,
+  // then kept as a tap on each mark would be. It is numbered after the attempts here
+  // already. Returns it as kept; refuses with one of the errors above, and then
+  // nothing is kept.
+  async function take(text) {
+    let raw;
+    try { raw = JSON.parse(text); } catch { throw new AttemptFormatError('it is not JSON'); }
+    const a = checked(raw);
+    const page = await pageOf(a);
+    const lines = linesOf(page);
+    const outOf = new Map(lines.map(p => [p.num, p.out]));
+    const strange = Object.keys(a.lines).filter(num => !outOf.has(num));
+    if (strange.length) throw new AttemptLineError('its paper has no line', strange);
+    const over = Object.entries(a.lines).filter(([num, mark]) => mark > outOf.get(num))
+      .map(([num, mark]) => `${num} (${mark} of ${outOf.get(num)})`);
+    if (over.length) throw new AttemptLineError('more marks than the line carries', over);
+    const noQuestion = Object.keys(a.spent).filter(q => !page.querySelector(`#${q}.qsection`));
+    if (noQuestion.length) throw new AttemptLineError('its paper has no question', noQuestion);
+
+    moveOldMarks(a.doc, a.seed, a.parts);
+    // the same sitting under another number is still the same sitting
+    const same = x => JSON.stringify({
+      ...x, attempt: 0, lines: Object.entries(x.lines).sort(), spent: Object.entries(x.spent).sort(),
+    });
+    const twin = list(a.doc, a.seed).find(b => same(b) === same(a));
+    if (twin) throw new DuplicateAttemptError(`it is here already, as attempt ${twin.attempt}`);
+
+    const added = { ...a, attempt: nextNumber(a.doc, a.seed) };
+    write(added);
+    if (!kept) throw new AttemptNotKeptError('this browser is not keeping data for the site');
+    const skills = JSON.parse(page.querySelector('.pit-selfmark').dataset.skills);
+    // on the day it was sat, where it says
+    const day = added.finished ?? added.started;
+    keepResults(added, lines, skills,
+      window.pitResults.today(day === null ? new Date() : new Date(day)));
+    return added;
+  }
+
+  // who marked the line a result came from: "self" where its attempt isn't here
+  function markerOf(from) {
+    const [kind, id, place] = from.split('/');
+    const [seed, n = '1'] = (place || '').split(':');
+    const key = keyOf(`${kind}/${id}`, seed, n);
+    let text;
+    try { text = localStorage.getItem(key); } catch { text = visit.get(key); }
+    return (text && parse(key, text)?.marked_by) || 'self';
+  }
+
   return {
     here,
     list,
     checked,
     linesOf,
     keepResults,
+    fileName,
+    fileText,
+    take,
+    markerOf,
+    AttemptError,
     AttemptFormatError,
+    UnknownPaperError,
+    AttemptLineError,
+    DuplicateAttemptError,
+    AttemptNotKeptError,
   };
 })();

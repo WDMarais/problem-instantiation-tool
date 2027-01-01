@@ -47,6 +47,19 @@ if (mount && parts.length) {
   const intro = el('div', { className: 'sm-intro' });
   const byQuestion = el('div', { className: 'sm-questions' });
   const clear = el('button', { type: 'button', className: 'sm-clear', textContent: 'Clear my marks' });
+  // this sitting as a file: to keep, to send to someone, or to add to the report on
+  // another device (/me/report)
+  const download = el('button', {
+    type: 'button', className: 'sm-download', textContent: 'Download this attempt',
+  });
+  download.addEventListener('click', () => {
+    document.dispatchEvent(new Event('pit:attempt-read'));
+    const a = attempt.get();
+    const url = URL.createObjectURL(
+      new Blob([window.pitAttempts.fileText(a)], { type: 'application/json' }));
+    el('a', { href: url, download: window.pitAttempts.fileName(a) }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
   // the parts marked below full marks, again with new numbers: the same questions
   // from another student's paper, opened beside this one so these marks stay in view
   const redo = el('a', { className: 'sm-redo', target: '_blank', rel: 'noopener' });
@@ -57,7 +70,7 @@ if (mount && parts.length) {
         'the marks you earned. Your marks stay in this browser; nothing is sent. ' +
         '<a href="/help#students" target="_blank" rel="noopener">How to work a paper →</a>',
     }),
-    byQuestion, redo, clear,
+    byQuestion, redo, download, clear,
   );
   // past a row's worth of questions (the bar switches to a dropdown at the same
   // point), the chips fold under one line, so the memo doesn't open on a wall of them

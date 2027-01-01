@@ -16,8 +16,8 @@
 //
 // The time is wall-clock (a background tab's timers are slowed, the clock is not)
 // and kept per tab, paper, variant and redo set: a reload doesn't lose it, and a
-// new tab has a clock of its own. Finish (and Start over) also puts the times in the
-// attempt (attempts.js), which outlasts the tab. Nothing is sent.
+// new tab has a clock of its own. Finish, Start over and closing the tab also put the
+// times in the attempt (attempts.js), which outlasts the tab. Nothing is sent.
 (() => {
   const mount = document.querySelector('.pit-timer');
   const nav = document.querySelector('.qnav');
@@ -396,10 +396,9 @@
 
   start.addEventListener('click', () => {
     wakeAudio();
-    // this attempt was timed to its finish, in a tab since closed: the clock again is
-    // another sitting
-    if (attempt.get().finished) {
-      if (!confirm('You have finished this paper before. Start a new attempt, from ' +
+    // this attempt was timed already, in another tab: the clock again is another sitting
+    if (attempt.isTimed()) {
+      if (!confirm('You have timed this paper before. Start a new attempt, from ' +
         'blank? The marks and times you have now are kept.')) return;
       startOver();
     }
@@ -431,6 +430,11 @@
       finished: state.finished ? state.paused : null,
     });
   }
+  // something is about to read the attempt (its download): give it the times so far
+  document.addEventListener('pit:attempt-read', keepTimes);
+  // and a tab closed without Finish doesn't lose them
+  window.addEventListener('pagehide', keepTimes);
+
   // The clock and the ticks are cleared, and the page goes on to a new attempt: the
   // old one keeps its marks and times (attempts.js), and self-marking shows the new one's.
   function startOver() {

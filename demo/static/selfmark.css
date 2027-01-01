@@ -102,7 +102,7 @@
   .sm-bar-redo .sm-wide { display: none; }
 }
 
-.sm-clear {
+.sm-clear, .sm-download {
   font: inherit;
   font-size: 9pt;
   padding: 2px 10px;
@@ -112,6 +112,7 @@
   color: var(--ui-muted, #475569);
   cursor: pointer;
 }
+.sm-download { margin-right: 8px; }
 
 .sm-pick {
   display: flex;
@@ -161,7 +162,7 @@
 @media screen and (pointer: coarse) {
   .sm-pick { gap: 6px; }
   .sm-pick button { min-width: 40px; min-height: 44px; padding: 0; }
-  .sm-clear { min-height: 44px; }
+  .sm-clear, .sm-download { min-height: 44px; }
   .sm-bar-redo { position: relative; min-height: 36px; }
   .sm-bar-redo::after { content: ""; position: absolute; inset: -5px -2px; }
   .sm-redo { padding: 12px 14px; }

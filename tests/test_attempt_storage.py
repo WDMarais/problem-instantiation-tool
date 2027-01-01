@@ -224,6 +224,40 @@ def test_the_clock_again_on_a_finished_paper_is_another_attempt(page):
     assert (stored[_key(2)]["took"], stored[_key(2)]["spent"]) == (7_000, {"q1": 7_000})
 
 
+def test_a_tab_closed_without_finish_keeps_its_times(page):
+    page.click(".pt-start")
+    page.clock.run_for(5_000)
+    page.goto("about:blank")
+    other = page.context.new_page()
+    other.goto(ORIGIN + PAPER)
+    first = _stored(other, "localStorage")[_key(1)]
+    assert (first["took"], first["spent"]) == (5_000, {"q1": 5_000})
+    assert first["started"] and first["finished"] is None
+    # timing it again asks, and is another attempt: the first's times stay
+    other.once("dialog", lambda d: d.accept())
+    other.click(".pt-start")
+    other.clock.run_for(2_000)
+    _button(other, "Finish")
+    stored = _stored(other, "localStorage")
+    assert stored[_key(1)] == first
+    assert stored[_key(2)]["took"] == 2_000
+
+
+def test_times_with_no_start_are_not_written_over(page):
+    # a sitting timed away from the site, and added from a file
+    first = _attempt(took=60_000, spent={"q1": 60_000}, lines={"1.1.5": 3})
+    page.evaluate(
+        "([k, v]) => localStorage.setItem(k, v)", [_key(1), json.dumps(first)]
+    )
+    page.reload()
+    page.click(".pt-start")  # asked, and accepted
+    page.clock.run_for(2_000)
+    _button(page, "Finish")
+    stored = _stored(page, "localStorage")
+    assert stored[_key(1)] == first
+    assert (stored[_key(2)]["took"], stored[_key(2)]["lines"]) == (2_000, {})
+
+
 def test_two_tabs_clocks_do_not_write_over_each_other(page):
     page.click(".pt-start")
     page.clock.run_for(5_000)

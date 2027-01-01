@@ -143,9 +143,8 @@ window.pitResults = (() => {
     // whether the last write reached this browser's storage
     saved: () => kept,
 
-    // today on this device
-    today() {
-      const d = new Date();
+    // today on this device, or the day it was at *d*
+    today(d = new Date()) {
       const two = n => String(n).padStart(2, '0');
       return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
     },

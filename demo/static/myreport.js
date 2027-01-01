@@ -36,7 +36,10 @@
     }
     if (kind !== 'paper' || !papers[id]) return { text: from };
     const number = part.join('/');
-    return { paper: id, number, text: `${papers[id]}, question ${number}, paper #${seed.padStart(4, '0')}` };
+    // a re-sit says which: "710:2" (attempts.js)
+    const [variant, attempt] = seed.split(':');
+    const sitting = `paper #${variant.padStart(4, '0')}${attempt ? `, attempt ${attempt}` : ''}`;
+    return { paper: id, number, text: `${papers[id]}, question ${number}, ${sitting}` };
   }
 
   // a part of a question goes by the question's name
@@ -65,7 +68,14 @@
   }
 
   const STATE = { passed: 'Right', unsure: 'Not sure yet', missed: 'Missed' };
-  const HOW = { self: 'marked by the student', checked: 'marked by the site' };
+  const HOW = {
+    self: 'marked by the student',
+    tutor: 'marked by a tutor',
+    hub: 'marked by ChunkingTools',
+    checked: 'marked by the site',
+  };
+  // a mark against a memo is its attempt's marker's; a check is the site's
+  const markedBy = r => (r.how === 'checked' ? 'checked' : window.pitAttempts.markerOf(r.from));
   const HOW_TO_READ =
     'Right: full marks last time. Missed: less than full marks. Not sure yet: right one ' +
     'time and not the other, of the last two, so it needs one more try.';
@@ -83,11 +93,11 @@
     ].filter(Boolean).join(' and ');
   };
   const counts = ({ all }) => {
-    const self = all.filter(r => r.how === 'self').length;
-    return [
-      self && `${self} marked by the student against the memo`,
-      all.length - self && `${all.length - self} marked by the site`,
-    ].filter(Boolean).join(', ');
+    const by = all.map(markedBy);
+    return Object.keys(HOW).map(who => {
+      const n = by.filter(w => w === who).length;
+      return n && `${n} ${HOW[who]}${who === 'self' ? ' against the memo' : ''}`;
+    }).filter(Boolean).join(', ');
   };
   const span = ({ all }) => {
     const [a, b] = [day(all[0].date), day(all.at(-1).date)];
@@ -171,17 +181,21 @@
     ];
   }
 
+  // the report, redrawn at each change; adding a file stays put under it
+  const body = el('div');
+  mount.replaceChildren(body, addFile());
+
   function draw() {
     const s = summary();
     if (!s.all.length) {
-      mount.replaceChildren(
+      body.replaceChildren(
         el('p', {}, 'Nothing to report yet. Work a paper, then mark it against its memo: ',
           'each line you mark is added here.'),
         el('p', {}, el('a', { href: '/', textContent: 'Choose a paper' })));
       return;
     }
     const left = untried(s);
-    mount.replaceChildren(
+    body.replaceChildren(
       el('p', { className: 'mr-lead', textContent:
         `${howMany(s)}, ${span(s)}: ${counts(s)}.` }),
       ...next(s),
@@ -197,12 +211,43 @@
     );
   }
 
+  // An attempt downloaded from a paper's page (attempts.js), added to this report. The
+  // file is read here; the site is only asked for its paper.
+  function addFile() {
+    const said = el('p', { className: 'mr-note' });
+    said.setAttribute('role', 'status');
+    const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true });
+    const add = el('button', { type: 'button', textContent: 'Add an attempt from a file' });
+    add.addEventListener('click', () => file.click());
+    file.addEventListener('change', async () => {
+      const [picked] = file.files;
+      if (!picked) return;
+      add.disabled = true;
+      said.textContent = `Checking ${picked.name} against its paper...`;
+      try {
+        const a = await window.pitAttempts.take(await picked.text());
+        const lines = Object.keys(a.lines).length;
+        const title = papers[a.doc.split('/')[1]] || a.doc;
+        said.textContent = `Added: ${title}, paper #${String(a.seed).padStart(4, '0')}, ` +
+          `attempt ${a.attempt}, with ${count(lines, 'line')} marked.`;
+      } catch (e) {
+        if (!(e instanceof window.pitAttempts.AttemptError)) console.error(e);
+        const why = e instanceof window.pitAttempts.AttemptError ? e.message
+          : 'the paper could not be opened to check it. Try again';
+        said.textContent = `${picked.name} was not added: ${why}.`;
+      }
+      file.value = '';  // so the same file can be picked again
+      add.disabled = false;
+    });
+    return el('div', { className: 'mr-actions' }, add, file, said);
+  }
+
   // ── the text ────────────────────────────────────────────────────────────────
 
   function text() {
     const s = summary();
     const row = i => `- ${i.name} [${i.topic}]: ` +
-      `${i.results.map(r => `${r.date} ${marksOf(r) || r.result} (${HOW[r.how]}` +
+      `${i.results.map(r => `${r.date} ${marksOf(r) || r.result} (${HOW[markedBy(r)]}` +
         `${r.scaffolded ? ', form of the answer given' : ''}; ${sourceOf(r.from).text})`).join('; ')}`;
     const section = (title, items) =>
       [`## ${title} (${items.length})`, ...(items.length ? items.map(row) : ['- none']), ''];
