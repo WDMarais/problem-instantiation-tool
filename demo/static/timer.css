@@ -153,6 +153,17 @@ a.pt-btn { text-decoration: none; }
   .pt-narrow { display: inline; }
 }
 
+/* a phone: the clock's pieces flow with the rest of the bar, and while it runs all but
+   the time, Pause and the counts wait behind More */
+.pt-more { display: none; }
+@media screen and (max-width: 560px) {
+  .pt-clock { display: contents; }
+  .pt-face, .pt-tally { align-self: center; }
+  .pt-running .pt-more { display: inline-block; }
+  .qnav .pt-running:not(.pt-open) .pt-extra,
+  .qnav:has(.pt-running:not(.pt-open)) .pit-theme { display: none; }
+}
+
 /* a finger: 44px targets. The tab bar sticks to the top, so its buttons are drawn
    at 36px and reach the rest with an invisible margin; the tick grows into the
    empty working space beside it. */
