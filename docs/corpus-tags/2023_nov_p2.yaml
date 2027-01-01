@@ -118,7 +118,7 @@
   caps: analytical_geometry
   object: circle_tangent_line
   givens: [circle_origin_equation, point_partial]
-  asks: coordinate
+  asks: show_coordinate
   methods:
     - ops: [substitute.point_on_graph, select.by_quadrant]
       marks: [1, 1]
@@ -549,7 +549,7 @@
   marks: 2
   caps: trigonometry
   object: triangles_2d
-  asks: length_symbolic
+  asks: show_length
   uses: ["7.1"]
   methods:
     - ops: [trig.ratio_right_triangle]
