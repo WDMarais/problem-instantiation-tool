@@ -547,3 +547,14 @@ def test_every_state_of_a_worked_paper_passes_axe(browser, scheme, width):
     page.locator(".sm-pick button").first.click()
     assert _violations(page) == [], "memo"
     context.close()
+
+
+def test_the_memo_leads_to_the_report_once_a_line_is_marked(page):
+    page.click('.qnav a[data-target="memo"]')
+    link = page.locator(".sm-intro a:text('See your report')")
+    assert link.is_hidden()
+    mark = page.locator(".sm-pick button").first
+    mark.click()
+    assert link.is_visible() and link.get_attribute("href") == "/me/report"
+    mark.click()  # taken back
+    assert link.is_hidden()
