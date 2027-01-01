@@ -168,7 +168,7 @@ def test_the_srs_preview_follows_the_free_card_and_says_it_is_planned_as_paid(ho
     assert link.is_visible() and box["height"] >= 44
     card = home.locator("section.card").bounding_box()
     assert box["y"] >= card["y"] + card["height"]
-    assert "paid" in home.locator(".coming").inner_text()
+    assert "paid" in home.locator(".coming:has(#srs-preview)").inner_text()
     assert "paid" not in home.locator(".hero").inner_text()
 
 
