@@ -331,6 +331,19 @@ def test_a_page_in_the_background_counts_for_no_question(page):
     assert ["Q2", "5:00", _exam(page, "q2")] in _times(page)
 
 
+@pytest.mark.parametrize("width", [1280, 390])
+def test_the_formulas_link_is_in_the_bar_at_any_width(browser, width):
+    # on a phone the question tabs become a dropdown and the bar's links are hidden:
+    # this one isn't a tab
+    context = browser.new_context(viewport={"width": width, "height": 800})
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.goto(ORIGIN + PAPER)
+    link = page.locator(".pt-clock a:text-is('Formulas')")
+    assert link.is_visible() and link.get_attribute("href") == "/formulas"
+    context.close()
+
+
 def test_a_phone_gets_the_short_count(browser):
     context = browser.new_context(viewport={"width": 390, "height": 800})
     context.route(f"{ORIGIN}/**", _serve)

@@ -141,6 +141,9 @@
 .pt-act { display: inline-flex; gap: 6px; }
 .pt-act:empty { display: none; }
 a.pt-btn { text-decoration: none; }
+/* on a phone the question tabs are a dropdown and the paper hides the bar's links
+   (.qnav.has-select a); the formulas link isn't a tab, so it stays */
+.qnav.has-select a.pt-btn { display: inline-flex; align-items: center; }
 .pt-finished .pt-face { color: var(--good-ink, #166534); }
 
 /* the short count wherever the long one would push the bar onto a second row (with
