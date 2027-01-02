@@ -528,6 +528,7 @@ def paper_page(
         marks = sum(rs.slot.marks for rs in rendered)
         formulas = spec.curriculum == "nsc"
         page = _with_timer(page, doc, seed, marks, parts, formulas=formulas)
+        page = _with_question_links(page, doc, seed, memo, parts)
     if memo != "0":
         skills = paper_skills(rendered)
         page = _with_self_marking(page, doc, seed, skills, parts)
@@ -810,6 +811,34 @@ def _with_phone_viewport(page: str, doc: str) -> str:
     if "</head>" not in page:
         raise PageIsNotReportable(f"{doc}: the rendered page has no </head>")
     return page.replace("</head>", f"{_PHONE_VIEWPORT}</head>", 1)
+
+
+def _with_question_links(
+    page: str, doc: str, seed: int, memo: str, parts: str | None
+) -> str:
+    """Links to one question of a paper. The whole paper gets a "copy link" under each
+    part (question.js); a page of some *parts* gets, at its foot and so after the
+    question and its memo, the same parts with new numbers and the way to the whole
+    paper, at this seed and opened at the same question."""
+    if "</main>" not in page or "</body>" not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no </main> or </body>")
+    if parts:
+        kind = "worksheet" if doc.startswith("worksheet/") else "paper"
+        first = question_of(parts.split(",")[0])
+        href = f"/{doc}?seed={seed}" + ("&memo=0" if memo == "0" else "") + f"#q{first}"
+        foot = (
+            '<p class="pit-again"><button type="button" hidden>New numbers</button>'
+            f'<a href="{html.escape(href)}" target="_top">'
+            f"Open the full {kind} →</a></p>"
+        )
+        before, _, after = page.rpartition("</main>")
+        page = f"{before}{foot}</main>{after}"
+    links = (
+        f'<link rel="stylesheet" href="{_static("question.css")}">'
+        f'<div class="pit-question" data-parts="{parts or ""}" hidden></div>'
+        f'<script src="{_static("question.js")}" defer></script>'
+    )
+    return page.replace("</body>", f"{links}</body>", 1)
 
 
 _MEMO_SECTION = '<section class="qsection" id="memo">'

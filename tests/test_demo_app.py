@@ -139,9 +139,10 @@ def _document(served: str) -> str:
     """The served page with the site's own controls taken back off it, and the
     KaTeX fonts it links put back inline.
 
-    The site adds its nav and a report form (and, to a paper, a clock, a phone's
-    viewport and, under a memo, self-marking) to a document it serves, and links the
-    fonts every page shares; everything else about the page has to be the generators'
+    The site adds its nav and a report form (and, to a paper, a clock, links to its
+    questions, a phone's viewport and, under a memo, self-marking) to a document it
+    serves, and links the fonts every page shares; everything else about the page
+    has to be the generators'
     output, byte for byte.
     """
     served = served.replace(THEME_PICKED, "", 1).replace(THEME_SWITCH, "", 1)
@@ -152,6 +153,9 @@ def _document(served: str) -> str:
     clock, found, rest = served.partition(TIMER)
     if found:
         served = clock + rest.partition("</script>")[2]
+    links, found, rest = served.partition(QUESTION_LINKS)
+    if found:
+        served = links + rest.partition("</script>")[2]
     marking, found, rest = served.partition(SELF_MARKING)
     if found:  # its block ends with selfmark.js, after results.js
         end = f'<script type="module" src="{_static("selfmark.js")}"></script>'
@@ -200,6 +204,7 @@ def test_a_paper_handed_out_before_its_memo_carries_none():
 NAV = shell.nav(shell.PAPERS)
 ATTEMPTS = f'<script src="{_static("attempts.js")}" defer></script>'
 SELF_MARKING = f'<link rel="stylesheet" href="{_static("selfmark.css")}">'
+QUESTION_LINKS = f'<link rel="stylesheet" href="{_static("question.css")}">'
 TIMER = f'<link rel="stylesheet" href="{_static("timer.css")}">'
 THEME_SWITCH = (
     f'<link rel="stylesheet" href="{_static("theme.css")}">'
@@ -362,6 +367,29 @@ def test_a_page_of_some_parts_says_which_and_only_a_redo_says_redo(parts, redo, 
     page = client.get("/paper/2025_mj_p1", params=params).text
     marks = re.findall(r'<span class="slot-marks">\((\d+)\)</span>', page)
     assert PAPER_SUB.findall(page) == [said.format(sum(int(m) for m in marks))]
+
+
+@needs_deno
+@pytest.mark.parametrize(
+    ("extra", "href"),
+    [
+        ({}, "/paper/2025_mj_p1?seed=7#q4"),
+        # a memo held back stays held back on the whole paper
+        ({"memo": "0"}, "/paper/2025_mj_p1?seed=7&amp;memo=0#q4"),
+    ],
+)
+def test_a_page_of_some_parts_leads_to_its_whole_paper(extra, href):
+    params = {"seed": 7, "parts": "4.3"} | extra
+    page = client.get("/paper/2025_mj_p1", params=params).text
+    assert page.count('class="pit-again"') == 1
+    assert f'<a href="{href}" target="_top">Open the full paper →</a>' in page
+    whole = client.get("/paper/2025_mj_p1", params={"seed": 7} | extra).text
+    assert 'class="pit-again"' not in whole
+    # both carry the script that copies a link or draws new numbers
+    for p in (page, whole):
+        assert f'<script src="{_static("question.js")}" defer></script>' in p
+    memo = client.get("/paper/2025_mj_p1", params=params | {"memo": "only"}).text
+    assert "pit-again" not in memo and "pit-question" not in memo
 
 
 @needs_deno

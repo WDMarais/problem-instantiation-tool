@@ -468,6 +468,77 @@ def test_a_redo_set_has_its_own_clock(page):
     )
 
 
+# ── a link to one question ────────────────────────────────────────────────────
+
+COPIED = """() => {
+  window.copied = [];
+  Object.defineProperty(navigator, 'clipboard', {
+    value: { writeText: async t => { window.copied.push(t); } },
+  });
+}"""
+
+
+def _part_numbers(page) -> list[str]:
+    nums = page.locator(".qsection .slot:not(.stem) .slot-num").all_inner_texts()
+    return [n.strip() for n in nums]
+
+
+@pytest.mark.parametrize("held_back", ["", "&memo=0"])
+def test_each_part_of_a_paper_copies_a_link_to_itself_alone(page, held_back):
+    page.add_init_script(f"({COPIED})()")
+    page.goto(f"{ORIGIN}/paper/2026_mj_p1?seed=7{held_back}#q6")
+    numbers = page.locator("#q6 .slot:not(.stem) .slot-num").all_text_contents()
+    links = page.locator("#q6 .pit-copy-link")
+    assert links.count() == len(numbers) > 1
+    at = numbers.index("6.2.2(b)")
+    shown = page.locator("#q6 .slot:not(.stem)").nth(at).locator(".slot-instruction")
+    asked = shown.inner_text()
+    links.nth(at).click()
+    page.locator(".pit-copied:text('Copied')").wait_for()
+    (link,) = page.evaluate("window.copied")
+    # the paper, the part, its number, and whether the memo is held back: no more
+    assert link == f"{ORIGIN}/paper/2026_mj_p1?parts=6.2.2(b){held_back}&seed=7"
+    page.goto(link)
+    assert _part_numbers(page) == ["6.2.2(b)"]
+    assert page.locator(".slot:not(.stem) .slot-instruction").inner_text() == asked
+    assert page.locator(".pit-copy-link").count() == 0
+    assert page.locator("#memo").count() == (0 if held_back else 1)
+
+
+def test_without_a_clipboard_the_link_is_shown_to_copy(page):
+    page.add_init_script(
+        "Object.defineProperty(navigator, 'clipboard', { value: undefined })"
+    )
+    page.goto(ORIGIN + PAPER)
+    page.locator(".pit-copy-link").first.click()
+    link = f"{ORIGIN}/paper/2025_mj_p1?parts=1.1.1&seed=7"
+    page.locator(f".pit-copied:text('{link}')").wait_for()
+    assert page.evaluate("getSelection().toString()") == link
+
+
+@pytest.mark.parametrize("rest", ["", "&memo=0", "&redo=1"])
+def test_new_numbers_draws_the_same_parts_again(page, rest):
+    page.goto(f"{ORIGIN}/paper/2025_mj_p1?parts=1.1.2,4.3&seed=7{rest}")
+    page.click(".pit-again button")
+    page.wait_for_url(lambda u: "seed=7&" not in u and not u.endswith("seed=7"))
+    m = re.fullmatch(
+        re.escape(f"{ORIGIN}/paper/2025_mj_p1?parts=1.1.2,4.3&seed=")
+        + r"(\d+)"
+        + re.escape(rest),
+        page.url,
+    )
+    assert m and 1 <= int(m[1]) <= 9999
+    assert page.locator(".slot-num", has_text="1.1.2").count() == 1
+    assert page.locator(".paper-id").inner_text() == f"Paper #{int(m[1]):04d}"
+
+
+def test_the_links_never_print(page):
+    page.emulate_media(media="print")
+    assert page.locator(".pit-copy-link").first.is_hidden()
+    page.goto(ORIGIN + PAPER + "&parts=1.1.2")
+    assert page.locator(".pit-again").is_hidden()
+
+
 # ── light and dark ────────────────────────────────────────────────────────────
 
 COLOURS = """() => {
@@ -607,6 +678,20 @@ def test_on_a_phone_the_running_clock_keeps_the_bar_small(browser, width):
     assert top == _bar_height(page)
     page.click(".pt-times .pt-btn:text('Close')")
     assert page.evaluate("document.activeElement.className").endswith("pt-more")
+    context.close()
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_a_page_of_one_question_passes_axe_on_a_phone(browser, scheme):
+    context = browser.new_context(
+        viewport={"width": 390, "height": 800}, color_scheme=scheme
+    )
+    context.route(f"{ORIGIN}/**", _serve)
+    page = context.new_page()
+    page.goto(ORIGIN + "/paper/2026_mj_p1?parts=1.1.4&seed=710")
+    assert page.locator(".pit-again button").is_visible()
+    assert _violations(page) == []
+    assert page.evaluate("document.documentElement.scrollWidth") <= 390
     context.close()
 
 
