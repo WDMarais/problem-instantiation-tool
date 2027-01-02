@@ -451,18 +451,45 @@ MemoSetting = Literal["1", "0", "only"]
 # Cambridge's "14(a)(ii)"
 _PART = r"[\d.]+(\([a-z]+\))*"
 Parts = Annotated[str | None, Query(max_length=400, pattern=rf"^{_PART}(,{_PART})*$")]
+# on a redo link (self-marking's, the report's): the parts are being tried again. A
+# link to a question without it may be someone's first sight of the site
+Redo = Literal["1"] | None
+_PARTS_NAMED = 4  # more than this many part numbers don't fit a phone's line
+
+
+def _parts_heading(rendered: list[RenderedSlot], source: str, redo: bool) -> str:
+    """The line under the title of a page with some of a paper's parts: which they
+    are, or, for a *redo* set, how many of the paper's."""
+    numbers = [rs.slot.number for rs in rendered if not rs.is_stem]
+    marks = sum(rs.slot.marks for rs in rendered)
+    worth = f"{marks} mark{'s' * (marks != 1)}"
+    count = len(numbers)
+    if redo:
+        what = f"Redo: {count} part{'s' * (count != 1)} of {source}, new numbers"
+    elif count == 1:
+        what = f"Question {numbers[0]}"
+    elif count <= _PARTS_NAMED:
+        what = f"Questions {', '.join(numbers[:-1])} and {numbers[-1]}"
+    else:
+        what = f"{count} questions from this paper"
+    return f"{what} · {worth}"
 
 
 @app.get("/paper/{pid}")
 def paper(
-    pid: str, seed: Seed = None, memo: MemoSetting = "1", parts: Parts = None
+    pid: str,
+    seed: Seed = None,
+    memo: MemoSetting = "1",
+    parts: Parts = None,
+    redo: Redo = None,
 ) -> Response:
     spec = _paper_spec(pid)
     if seed is None:
         if parts:
             raise HTTPException(422, "a redo set names its seed")
         return _pin(f"/paper/{pid}")
-    return paper_page(pid, spec, seed, _build_paper(pid, spec, seed), memo, parts)
+    rendered = _build_paper(pid, spec, seed)
+    return paper_page(pid, spec, seed, rendered, memo, parts, redo=redo is not None)
 
 
 def paper_page(
@@ -473,6 +500,7 @@ def paper_page(
     memo: str = "1",
     parts: str | None = None,
     kind: str = "paper",
+    redo: bool = False,
 ) -> Response:
     """The /paper page for a paper already built at *seed* (the seed sweep builds it
     once, to pin and to render), or the /worksheet page: *kind* starts its address."""
@@ -485,12 +513,7 @@ def paper_page(
             rendered = select_parts(rendered, parts.split(","))
         except UnknownPart as e:
             raise HTTPException(404, f"{pid}: {e}") from None
-        marks = sum(rs.slot.marks for rs in rendered)
-        count = sum(not rs.is_stem for rs in rendered)
-        sub = (
-            f"Redo: {count} part{'s' * (count != 1)} of {spec.source}, "
-            f"new numbers · {marks} marks"
-        )
+        sub = _parts_heading(rendered, spec.source, redo)
     page = render_paper_html(
         spec,
         rendered,
@@ -505,6 +528,7 @@ def paper_page(
         marks = sum(rs.slot.marks for rs in rendered)
         formulas = spec.curriculum == "nsc"
         page = _with_timer(page, doc, seed, marks, parts, formulas=formulas)
+        page = _with_question_links(page, doc, seed, memo, parts)
     if memo != "0":
         skills = paper_skills(rendered)
         page = _with_self_marking(page, doc, seed, skills, parts)
@@ -521,7 +545,11 @@ def paper_page(
 
 @app.get("/worksheet/{name}")
 def practice_worksheet(
-    name: str, seed: Seed = None, memo: MemoSetting = "1", parts: Parts = None
+    name: str,
+    seed: Seed = None,
+    memo: MemoSetting = "1",
+    parts: Parts = None,
+    redo: Redo = None,
 ) -> Response:
     """A practice worksheet on one topic (worksheets/practice_sets.py; a draft unless
     it is in LIVE)."""
@@ -531,7 +559,16 @@ def practice_worksheet(
             raise HTTPException(422, "a redo set names its seed")
         return _pin(f"/worksheet/{name}")
     rendered = _build_paper(name, spec, seed)
-    return paper_page(name, spec, seed, rendered, memo, parts, kind="worksheet")
+    return paper_page(
+        name,
+        spec,
+        seed,
+        rendered,
+        memo,
+        parts,
+        kind="worksheet",
+        redo=redo is not None,
+    )
 
 
 # the maths editor of the expression pad, loaded by pad.js where a page has one
@@ -774,6 +811,34 @@ def _with_phone_viewport(page: str, doc: str) -> str:
     if "</head>" not in page:
         raise PageIsNotReportable(f"{doc}: the rendered page has no </head>")
     return page.replace("</head>", f"{_PHONE_VIEWPORT}</head>", 1)
+
+
+def _with_question_links(
+    page: str, doc: str, seed: int, memo: str, parts: str | None
+) -> str:
+    """Links to one question of a paper. The whole paper gets a "copy link" under each
+    part (question.js); a page of some *parts* gets, at its foot and so after the
+    question and its memo, the same parts with new numbers and the way to the whole
+    paper, at this seed and opened at the same question."""
+    if "</main>" not in page or "</body>" not in page:
+        raise PageIsNotReportable(f"{doc}: the rendered page has no </main> or </body>")
+    if parts:
+        kind = "worksheet" if doc.startswith("worksheet/") else "paper"
+        first = question_of(parts.split(",")[0])
+        href = f"/{doc}?seed={seed}" + ("&memo=0" if memo == "0" else "") + f"#q{first}"
+        foot = (
+            '<p class="pit-again"><button type="button" hidden>New numbers</button>'
+            f'<a href="{html.escape(href)}" target="_top">'
+            f"Open the full {kind} →</a></p>"
+        )
+        before, _, after = page.rpartition("</main>")
+        page = f"{before}{foot}</main>{after}"
+    links = (
+        f'<link rel="stylesheet" href="{_static("question.css")}">'
+        f'<div class="pit-question" data-parts="{parts or ""}" hidden></div>'
+        f'<script src="{_static("question.js")}" defer></script>'
+    )
+    return page.replace("</body>", f"{links}</body>", 1)
 
 
 _MEMO_SECTION = '<section class="qsection" id="memo">'

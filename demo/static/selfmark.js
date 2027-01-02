@@ -100,7 +100,7 @@ if (mount && parts.length) {
   function dropped() { return parts.filter(p => marks[p.num] !== undefined && p.out > marks[p.num]); }
   function redoHref() {
     const nums = dropped().map(p => p.num).join(',');
-    return `${location.pathname}?seed=${newSeed()}&parts=${nums}`;
+    return `${location.pathname}?seed=${newSeed()}&parts=${nums}&redo=1`;
   }
   memo.querySelector('h2').after(intro);
 
